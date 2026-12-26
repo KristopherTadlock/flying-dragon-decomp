@@ -1,0 +1,8 @@
+[
+ {
+  "name": "midi15",
+  "opt": "-O3",
+  "funcs": ["func_80115CC8", "func_80115D18", "func_80115D48"],
+  "static": ["func_80115CC8", "func_80115D18"]
+ }
+]

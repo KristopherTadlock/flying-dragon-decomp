@@ -74,3 +74,28 @@ match_test fast mode tries -O1/-O2/-O3. compile_src bypasses asm-processor
 for -O3 pieces without GLOBAL_ASM (asm-processor rejects -O3). Rescanning
 all prior wave candidates at -O3 integrated 4 more. Workers: always check
 -O3 for float-arg / home-slot near misses.
+
+## TU groups: -O3 static-callee context (2026-12-26, wave 60)
+Some libultra/audio functions never match standalone at any opt level
+but match exactly compiled together at IDO 5.3 -O3 with callees defined
+`static` in the same TU. IDO interprocedural register allocation then
+uses $t6-$t9 temps, preserves $a2/$a3 across static calls, and passes
+params in $t2/$t3 with results in $t1 (e.g. VLQ readers). This explains
+most "custom register convention" near misses in the audio/MIDI region.
+Support: `docs/tu_groups.json` lists contiguous groups; `tools/gen_src.py`
+emits the group extent as one piece whose source is `src/tu/<name>.c`
+verbatim, compiled at the group opt level; static members get
+absolute-address aliases in `undefined_aliases.txt` so external
+references link (IDO strips static symbol names). First group:
+midi15 = func_80115CC8 + func_80115D18 (static) + func_80115D48,
+byte-exact as a TU (standalone diffs were 36/6/187). Also verified
+exact-in-context but not yet integrated: func_80109C40/func_80109D04/
+func_8010A05C (needs func_80109D64 between D04 and A05C matched in
+context too; D04 has trailing duplicate jr/nop padding) and
+func_80115848 (needs func_80115894 exact in context; currently 170
+masked diffs). Workers: for near misses with $t6-$t9 temps or
+caller-saved regs preserved across calls, build a multi-function TU
+with static callees at -O3 and compare masked/located bytes; report
+the whole group, not just the assigned function.
+Checkpoint wave 60: 922 of 1,322 main functions, 177,200 of 523,792
+main code bytes, ROM byte-identical. Overlay still unsplit.

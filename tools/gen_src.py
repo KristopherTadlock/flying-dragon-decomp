@@ -54,6 +54,20 @@ def main():
     o1 = set(json.loads(o1_path.read_text())) if o1_path.exists() else set()
     o3_path = ROOT / "docs" / "o3.json"
     o3 = set(json.loads(o3_path.read_text())) if o3_path.exists() else set()
+    # Multi-function TU groups (docs/tu_groups.json): functions that
+    # only match compiled together (IDO -O3 interprocedural register
+    # allocation with static callees: $t6-$t9 temps, $a2/$a3 preserved
+    # across static calls, params in $t2/$t3). The whole contiguous
+    # group is one piece whose source is src/tu/<name>.c verbatim.
+    # Static members get absolute-address aliases so external
+    # references still link (IDO strips static symbol names).
+    tu_path = ROOT / "docs" / "tu_groups.json"
+    tu_groups = json.loads(tu_path.read_text()) if tu_path.exists() else []
+    func_by_name = {f["name"]: f for f in funcs}
+    for g in tu_groups:
+        g["start"] = func_by_name[g["funcs"][0]]["off"]
+        last = func_by_name[g["funcs"][-1]]
+        g["end"] = last["off"] + last["size"]
     piece_flags = {}
     empty_pieces = {}
     subs = []
@@ -65,12 +79,19 @@ def main():
         fname = f"f{start:X}"
         file_funcs = [f for f in funcs if start <= f["off"] < end]
         ro_funcs = [f for f in file_funcs if f["name"] in rodata or f["name"] in o1 or f["name"] in o3]
-        points = sorted({start, end} | {f["off"] for f in ro_funcs} | {f["off"] + f["size"] for f in ro_funcs})
+        file_groups = [g for g in tu_groups if start <= g["start"] < end]
+        for g in file_groups:
+            assert g["end"] <= end, f"TU group {g['name']} crosses file boundary"
+        points = sorted({start, end} | {f["off"] for f in ro_funcs} | {f["off"] + f["size"] for f in ro_funcs}
+                        | {g["start"] for g in file_groups} | {g["end"] for g in file_groups})
         for a, b in zip(points, points[1:]):
             if a == b:
                 continue
             ro = next((f for f in ro_funcs if f["off"] == a and f["off"] + f["size"] == b), None)
-            if ro:
+            grp = next((g for g in file_groups if g["start"] == a and g["end"] == b), None)
+            if grp:
+                pname = f"{fname}_tu_{grp['name']}"
+            elif ro:
                 pname = f"{fname}_{ro['name']}"
             elif a == start:
                 pname = fname
@@ -85,11 +106,20 @@ def main():
                 piece_flags[pname] = "-O1"
             if ro and ro["name"] in o3:
                 piece_flags[pname] = "-O3"
+            if grp:
+                piece_flags[pname] = grp.get("opt", "-O3")
+                for name in grp.get("static", []):
+                    aliases[name] = func_by_name[name]["off"] - 0x1000 + 0x80096400
             piece_funcs = [f for f in file_funcs if a <= f["off"] < b]
             if not piece_funcs:
                 # zero padding between split functions; object has no
                 # .text, fix_ld.py inserts the gap in the linker script
                 empty_pieces[pname] = b - a
+            if grp:
+                # TU group piece: hand-maintained source verbatim
+                (ROOT / "src" / f"{pname}.c").write_text(
+                    (ROOT / "src" / "tu" / f"{grp['name']}.c").read_text())
+                continue
             parts = ['#include "common.h"', ""]
             declared = {f["name"] for f in piece_funcs if f["name"] in matched}
             for f in piece_funcs:

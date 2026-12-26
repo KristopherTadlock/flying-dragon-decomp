@@ -440,6 +440,8 @@ SECTIONS
         build/src/f80024.o(.text);
         build/src/f80380.o(.text);
         build/src/f80400.o(.text);
+        build/src/f80400_tu_midi15.o(.text);
+        build/src/f80A20.o(.text);
         build/src/f80AD0.o(.text);
         build/src/f80B10.o(.text);
         build/src/f80B60.o(.text);
@@ -773,6 +775,8 @@ SECTIONS
         build/src/f80024.o(.data);
         build/src/f80380.o(.data);
         build/src/f80400.o(.data);
+        build/src/f80400_tu_midi15.o(.data);
+        build/src/f80A20.o(.data);
         build/src/f80AD0.o(.data);
         build/src/f80B10.o(.data);
         build/src/f80B60.o(.data);
@@ -1139,6 +1143,8 @@ SECTIONS
         build/src/f80024.o(.rodata);
         build/src/f80380.o(.rodata);
         build/src/f80400.o(.rodata);
+        build/src/f80400_tu_midi15.o(.rodata);
+        build/src/f80A20.o(.rodata);
         build/src/f80AD0.o(.rodata);
         build/src/f80B10.o(.rodata);
         build/src/f80B60.o(.rodata);
