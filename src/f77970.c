@@ -46,7 +46,3 @@ void func_8010D080(void) {
 extern char D_8020EAC8_func_8010D0C4[];
 void func_80104470_func_8010D0C4();
 void func_8010D0C4(void) { func_80104470_func_8010D0C4(D_8020EAC8_func_8010D0C4, 0, 0); }
-
-#pragma GLOBAL_ASM("asm/nonmatchings/f77970/func_8010D0F0.s")
-
-#pragma GLOBAL_ASM("asm/nonmatchings/f77970/func_8010D1D0.s")

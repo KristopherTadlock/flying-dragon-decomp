@@ -1,0 +1,10 @@
+void func_8010F260(short *a) {
+    int i; int x; short v; double d; double e;
+    x = a[0] << 14; v = x >> 15;
+    a[1] = 0x4000 - v;
+    *(int *)&a[0x16] = 1;
+    for (i = 0; i < 8; i++)
+        a[i + 4] = 0;
+    d = v / 16384.0; e = d; a[i + 4] = v; i++;
+    for (; i < 16; i++) { e *= d; a[i + 4] = (short)(e * 16384.0); }
+}

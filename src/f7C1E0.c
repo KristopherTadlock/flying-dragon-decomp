@@ -1,6 +1,27 @@
 #include "common.h"
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f7C1E0/func_801115E0.s")
+int func_801021C0(int);
+void func_80107D70(void*);
+void func_80107DA0(void*,void*);
+typedef struct Node_func_801115E0{struct Node_func_801115E0*next;int pad;int f8;short type;}Node_func_801115E0;
+typedef struct{char pad[8];Node_func_801115E0*f8;}A0_func_801115E0;
+void func_801115E0(A0_func_801115E0*a0,short a1){
+Node_func_801115E0*s0;
+Node_func_801115E0*s1;
+struct{int x;int p[2];}v_func_801115E0;
+v_func_801115E0.x=func_801021C0(1);
+s0=a0->f8;
+while(s0!=0){
+s1=s0->next;
+if(a1==s0->type){
+if(s1!=0)s1->f8+=s0->f8;
+func_80107D70(s0);
+func_80107DA0(s0,a0);
+}
+s0=s1;
+}
+func_801021C0(v_func_801115E0.x);
+}
 
 int func_801021C0_func_8011168C(int);
 void func_80107D70_func_8011168C(void *);
@@ -220,7 +241,51 @@ Node_func_80111FB0 *func_80111FB0(S_func_80111FB0 *a0, u8 a1, u8 a2, u8 a3) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f7C1E0/func_8011293C.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f7C1E0/func_80112F60.s")
+typedef struct Node_func_80112F60 {
+    struct Node_func_80112F60 *next;
+    char pad4[4];
+    int f8;
+    short fC;
+    char padE[2];
+    void *f10;
+    void *f14;
+} Node_func_80112F60;
+typedef struct {
+    char pad[0x37];
+    unsigned char f37;
+} Obj_func_80112F60;
+typedef struct {
+    char pad[0x48];
+    char f48[8];
+    Node_func_80112F60 *f50;
+    char pad54[0x24];
+    void (*f78)(void *);
+} Main_func_80112F60;
+void func_80107D70_func_80112F60(Node_func_80112F60 *);
+void func_80107DA0_func_80112F60(Node_func_80112F60 *, void *);
+void func_80112F60(Main_func_80112F60 *a0, Obj_func_80112F60 *a1)
+{
+    Node_func_80112F60 *n;
+    Node_func_80112F60 *next;
+    short type;
+    for (n = a0->f50; n != 0; n = next) {
+        type = n->fC;
+        next = n->next;
+        if ((type == 0x16 || type == 0x17) && a1 == n->f10) {
+            a0->f78(n->f14);
+            func_80107D70_func_80112F60(n);
+            if (next != 0)
+                next->f8 += n->f8;
+            func_80107DA0_func_80112F60(n, &a0->f48);
+            if (type == 0x16)
+                a1->f37 &= 0xFE;
+            else
+                a1->f37 &= 0xFD;
+            if (a1->f37 == 0)
+                return;
+        }
+    }
+}
 
 
 struct Elem_func_80113064 { int unk0; char pad[0xC]; };

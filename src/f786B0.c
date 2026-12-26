@@ -27,7 +27,16 @@ extern int D_8020EAE8_func_8010DB44[];
 int func_80104470_func_8010DB44();
 int func_8010DB44(void) { return func_80104470_func_8010DB44(D_8020EAE8_func_8010DB44, 0, 0); }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f786B0/func_8010DB70.s")
+
+unsigned short func_8010DB70(u8 *a, int n)
+{
+    register int s = 0;
+    register u8 *p = a;
+    register int i;
+    for (i = 0; i < n; i++)
+        s += *p++;
+    return (unsigned short)(s & 0xffff);
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f786B0/func_8010DBE4.s")
 

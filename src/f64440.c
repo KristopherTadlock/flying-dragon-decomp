@@ -353,7 +353,27 @@ int func_800FF29C(struct A0_func_800FF29C *arg0, struct A1_func_800FF29C *arg1, 
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f64440/func_800FF440.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f64440/func_800FF9D8.s")
+typedef struct{char pad[0x190];int f190;char pad2[728-0x194];}E_func_800FF9D8;
+typedef struct{char pad[0xB8];unsigned char*list;}A_func_800FF9D8;
+typedef struct{char pad[4];short f4;char pad2[0x16-6];short f16;}B_func_800FF9D8;
+typedef struct{char pad[0x7A];unsigned char f7A;}C_func_800FF9D8;
+extern int D_8020AE9C_func_800FF9D8;extern A_func_800FF9D8*D_8020AD68_func_800FF9D8;extern E_func_800FF9D8*D_801224C0_func_800FF9D8;extern B_func_800FF9D8*D_8020AD64_func_800FF9D8;extern C_func_800FF9D8*D_8020AD60_func_800FF9D8;extern int D_8020C050_func_800FF9D8;
+void func_800FF9D8(void) {
+    E_func_800FF9D8 *e; unsigned char *p; short v;
+    e = &D_801224C0_func_800FF9D8[D_8020AE9C_func_800FF9D8];
+    p = D_8020AD68_func_800FF9D8->list;
+    if (0xFF != *p) {
+        v = D_8020AD64_func_800FF9D8->f4;
+        for (;;) {
+            if (v == (short)*p) break;
+            p++;
+            if (0xFF == *p) break;
+        }
+    }
+    if (0xFF == *p) D_8020AD60_func_800FF9D8->f7A &= 0xF7;
+    if (D_8020AD64_func_800FF9D8->f4 == 0 && D_8020C050_func_800FF9D8 != 0) return;
+    D_8020AD64_func_800FF9D8->f16 = e->f190;
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f64440/func_800FFA98.s")
 

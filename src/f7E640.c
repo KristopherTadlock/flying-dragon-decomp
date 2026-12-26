@@ -22,5 +22,3 @@ void func_80114074(void) {
         }
     }
 }
-
-#pragma GLOBAL_ASM("asm/nonmatchings/f7E640/func_80114130.s")
