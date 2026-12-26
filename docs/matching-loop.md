@@ -99,3 +99,18 @@ with static callees at -O3 and compare masked/located bytes; report
 the whole group, not just the assigned function.
 Checkpoint wave 60: 922 of 1,322 main functions, 177,200 of 523,792
 main code bytes, ROM byte-identical. Overlay still unsplit.
+
+Wave 61 TU update: IDO -O3 IPA emits functions in REVERSE definition
+order, so TU source is written in reverse ROM order (with prototypes)
+for emission to match ROM order. A tiny static helper inlined at every
+call can be the missing piece; its emitted stub occupies its ROM slot
+(func_80115840, a u8 byte reader). Whole MIDI TU func_80115800..
+func_80115C70 (10 functions, src/tu/midi58.c) is byte-exact at -O3;
+the midi15 trio after it is a separate TU (merging breaks D18/D48).
+Audio quad func_80109C40/D04/D64/A05C in reverse-order TU: A05C exact,
+D04 padding-only (trailing duplicate jr/nop), C40 12 masked diffs,
+D64 89; func_8010A170 exact-ish (1) when included. func_8010BAE4
+(2 diffs) / func_8010BA9C (27) resist all TU contexts and sit between
+handwritten thread asm; likely handwritten, GLOBAL_ASM disposition.
+Checkpoint wave 61: 926 of 1,322 main functions, 178,308 of 523,792
+main code bytes, ROM byte-identical.

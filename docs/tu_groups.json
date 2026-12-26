@@ -2,7 +2,34 @@
  {
   "name": "midi15",
   "opt": "-O3",
-  "funcs": ["func_80115CC8", "func_80115D18", "func_80115D48"],
-  "static": ["func_80115CC8", "func_80115D18"]
+  "funcs": [
+   "func_80115CC8",
+   "func_80115D18",
+   "func_80115D48"
+  ],
+  "static": [
+   "func_80115CC8",
+   "func_80115D18"
+  ]
+ },
+ {
+  "name": "midi58",
+  "opt": "-O3",
+  "funcs": [
+   "func_80115800",
+   "func_8011581C",
+   "func_80115838",
+   "func_80115840",
+   "func_80115848",
+   "func_80115894",
+   "func_80115A18",
+   "func_80115B38",
+   "func_80115C1C",
+   "func_80115C70"
+  ],
+  "static": [
+   "func_80115840",
+   "func_80115848"
+  ]
  }
 ]

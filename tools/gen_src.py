@@ -78,8 +78,10 @@ def main():
         start, end = bounds[i], bounds[i + 1]
         fname = f"f{start:X}"
         file_funcs = [f for f in funcs if start <= f["off"] < end]
-        ro_funcs = [f for f in file_funcs if f["name"] in rodata or f["name"] in o1 or f["name"] in o3]
         file_groups = [g for g in tu_groups if start <= g["start"] < end]
+        ro_funcs = [f for f in file_funcs
+                    if (f["name"] in rodata or f["name"] in o1 or f["name"] in o3)
+                    and not any(g["start"] <= f["off"] < g["end"] for g in file_groups)]
         for g in file_groups:
             assert g["end"] <= end, f"TU group {g['name']} crosses file boundary"
         points = sorted({start, end} | {f["off"] for f in ro_funcs} | {f["off"] + f["size"] for f in ro_funcs}
