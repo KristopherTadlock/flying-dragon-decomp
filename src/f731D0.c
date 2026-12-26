@@ -1,5 +1,7 @@
 #include "common.h"
 
+
+
 void func_801116FC_func_801085D0(void *, s16 *, s32);
 void func_801085D0(char *arg0) {
     s16 sp18[8];

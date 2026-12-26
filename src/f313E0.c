@@ -46,6 +46,7 @@
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f313E0/func_800C9010.s")
 
+
 struct S_func_800C90C8 { s32 unk0; s32 unk4; };
 extern s32 D_8012DFD0[];
 void func_800C90C8(struct S_func_800C90C8 **arg0, s32 arg1) {

@@ -50,7 +50,19 @@ int func_80111AB0(struct S_func_80111AB0*a0,int a1){int t=a0->unk24-a1; if(t>=0)
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f7C0F0/func_80111E7C.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f7C0F0/func_80111EF4.s")
+typedef struct { char pad[0x20]; unsigned char *unk20; char pad2[0xD]; unsigned char unk31; } A_func_80111EF4;
+typedef struct { char pad[0x60]; unsigned char *unk60; } B_func_80111EF4;
+unsigned char func_80111EF4(A_func_80111EF4 *a, B_func_80111EF4 *b) {
+    int v;
+    v = a->unk20[0xC] + b->unk60[a->unk31 * 16 + 7] - 0x40;
+    if (v <= 0) {
+        v = 0;
+    }
+    if (v >= 0x7F) {
+        v = 0x7F;
+    }
+    return v;
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f7C0F0/func_80111F3C.s")
 

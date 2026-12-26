@@ -10,7 +10,16 @@
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f14D90/func_800AA344.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f14D90/func_800AABF0.s")
+
+extern char D_80182038[],D_801841E8[]; void func_800AA344(void); void func_801041D0(char*,int,void*,void*,char*,int); void func_80104320(char*);
+void func_800AABF0(void*a){
+func_801041D0(D_80182038,
+2,
+func_800AA344,
+a,
+D_801841E8,
+0x73);
+func_80104320(D_80182038);}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f14D90/func_800AAC44.s")
 

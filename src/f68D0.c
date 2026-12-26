@@ -13,7 +13,15 @@ void func_8009BCD0(void) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f68D0/func_8009BD00.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f68D0/func_8009C120.s")
+int func_801041D0_func_8009C120();
+int func_80104320_func_8009C120();
+int func_8009BD00();
+extern int D_80146C50;
+extern int D_80148E08;
+void func_8009C120(int arg0) {
+    func_801041D0_func_8009C120(&D_80146C50, 6, func_8009BD00, arg0, &D_80148E08, 10);
+    func_80104320_func_8009C120(&D_80146C50);
+}
 
 extern int D_80146C10;
 void func_80102070_func_8009C174();

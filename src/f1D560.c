@@ -26,7 +26,16 @@ void func_800B2998(void) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f1D560/func_800B2A68.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f1D560/func_800B2B80.s")
+struct Src_func_800B2B80{char pad0[0x10];int i10;char pad1[4];float f18;char pad2[4];float f20;char pad3[4];float f28;char pad4[0xd4];float f100;};
+struct Dst_func_800B2B80{float a;float b;float c;float d;short s;};
+extern struct Src_func_800B2B80*D_801224C0;
+extern struct Dst_func_800B2B80 D_80209008;
+extern struct Dst_func_800B2B80 D_8020901C;
+void func_800B2B80(struct Src_func_800B2B80*a0){
+struct Dst_func_800B2B80*dst;
+dst=(a0==D_801224C0)?&D_80209008:&D_8020901C;
+dst->a=a0->f28;dst->b=a0->f18;dst->c=a0->f20;dst->d=a0->f100;dst->s=a0->i10;
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f1D560/func_800B2BD0.s")
 
@@ -43,6 +52,8 @@ void func_800B2EA8(S_func_800B2EA8 *arg0, char arg1, char arg2) {
     arg0->unk2 = D_8020C050;
     arg0->unk4 = D_80122488;
 }
+
+
 
 typedef struct { u8 unk0; u8 unk1; u16 unk2; int unk4; } S_func_800B2ED4;
 extern int D_8020C050_func_800B2ED4;

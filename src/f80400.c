@@ -1,5 +1,6 @@
 #include "common.h"
 
+
 struct Src_func_80115800 { char pad0[8]; int f8; int fC; char pad1[0xA]; s16 f1A; };
 struct Dst_func_80115800 { int f0; int f4; char pad[4]; s16 fC; };
 void func_80115800(struct Src_func_80115800 *src, struct Dst_func_80115800 *dst) {

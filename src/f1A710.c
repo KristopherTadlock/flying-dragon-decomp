@@ -16,6 +16,7 @@
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f1A710/func_800B0E40.s")
 
+
 struct S_func_800B1004 { char pad[0x17C]; s32 unk17C; char pad2[0x1C]; s32 unk19C; };
 void func_800B085C_func_800B1004(struct S_func_800B1004 *);
 void func_800B1004(struct S_func_800B1004 *arg0) {

@@ -10,17 +10,41 @@ void *func_8009B570(void *a0) { return (char *)a0 + 0x3C; }
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f5F90/func_8009B578.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f5F90/func_8009B634.s")
+typedef struct B_func_8009B634 B_func_8009B634;
+typedef struct { char pad[0x668]; B_func_8009B634 *unk668; } A_func_8009B634;
+struct B_func_8009B634 { int unk0; int unk4; };
+extern int func_801021C0_func_8009B634(int);
+int func_8009B634(A_func_8009B634 *a0, B_func_8009B634 *a1, int a2) {
+    int x;
+    x = func_801021C0_func_8009B634(1);
+    a1->unk4 = a2;
+    a1->unk0 = (int)a0->unk668;
+    a0->unk668 = a1;
+    return func_801021C0_func_8009B634(x);
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f5F90/func_8009B684.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f5F90/func_8009B70C.s")
+
+
+typedef struct Node_func_8009B70C { struct Node_func_8009B70C *next; void *unk4; } Node_func_8009B70C;
+typedef struct { char pad[0x668]; Node_func_8009B70C *unk668; } S_func_8009B70C;
+void func_80104470_func_8009B70C(void*, int, int);
+void func_8009B70C(S_func_8009B70C *a0, int a1) {
+    Node_func_8009B70C *s0;
+    s0 = a0->unk668;
+    while (s0 != 0) {
+        func_80104470_func_8009B70C(s0->unk4, a1, 0);
+        s0 = s0->next;
+    }
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f5F90/func_8009B75C.s")
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f5F90/func_8009B8E0.s")
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f5F90/func_8009BA34.s")
+
 
 extern char D_801405F4;
 extern s8 D_801295B0;

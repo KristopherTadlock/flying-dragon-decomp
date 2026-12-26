@@ -74,7 +74,15 @@ int func_800C6204(int a) {
     return 10 - i;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f2E540/func_800C6244.s")
+
+void func_800CB6A0();
+int func_800C6244(int a0){
+u8 buf[0x1c];
+int r;
+func_800CB6A0(a0,buf);
+r=(buf[0]<4 && buf[0x15]<16) ? buf[0x15]+buf[0]*15 : 0x3d;
+return r;
+}
 
 struct S_func_800C6290 { short unk0; short unk2; };
 extern struct S_func_800C6290 D_8020A7C4;

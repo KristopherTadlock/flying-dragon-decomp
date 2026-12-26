@@ -1,5 +1,6 @@
 #include "common.h"
 
+
 struct Inner_func_800C9100 { char pad[0x2c1]; u8 b; };
 struct Outer_func_800C9100 { char pad[0x70]; struct Inner_func_800C9100 *p; };
 int func_800C9100(struct Outer_func_800C9100 *a) { return a->p->b ? 0 : 1; }
@@ -9,6 +10,7 @@ int func_800C9124(void) {
     func_800C9100_func_800C9124();
     return 1;
 }
+
 
 extern s32 D_8020AD40;
 s32 func_800C9100_func_800C9148(s32);
@@ -133,6 +135,7 @@ void func_800C9C68(void) {
 
 extern int func_800C9730_func_800C9DE4(int, int);
 int func_800C9DE4(int a0) { return func_800C9730_func_800C9DE4(a0, 0xA); }
+
 
 void func_800C9490_func_800C9E04(s32, s32, s32, s32, s32);
 void func_800C9E04(s32 arg0) {

@@ -2,7 +2,20 @@
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f11CA0/func_800A70A0.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f11CA0/func_800A72D8.s")
+
+
+extern int D_8020C288;
+void func_8009B2A4_func_800A72D8(int, int);
+void func_800A72D8(void) {
+    if (D_8020C288 == 0xFF) {
+        return;
+    }
+    if (D_8020C288 == 0) {
+        func_8009B2A4_func_800A72D8(1, 0x5C);
+    } else {
+        func_8009B2A4_func_800A72D8(1, 0x5B);
+    }
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f11CA0/func_800A7324.s")
 

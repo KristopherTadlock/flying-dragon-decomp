@@ -4,6 +4,8 @@
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f64440/func_800F98D8.s")
 
+
+
 struct S_func_800F992C { u8 unk0; u8 unk1; u8 unk2; u8 unk3; u8 unk4; u8 unk5; u8 unk6; u8 unk7; u8 unk8; u8 unk9; s16 unkA; s16 unkC; };
 void func_800F992C(struct S_func_800F992C *arg0) {
     arg0->unk0 = 0;
@@ -32,7 +34,17 @@ p++;
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f64440/func_800F99A8.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f64440/func_800F9A60.s")
+struct S_func_800F9A60 { char pad[0x2FC]; };
+extern struct S_func_800F9A60 D_8020AEA8_func_800F9A60;
+extern struct S_func_800F9A60 D_8020B4A0_func_800F9A60;
+void func_800F99A8_func_800F9A60(struct S_func_800F9A60 *arg0);
+void func_800F9A60(void) {
+    struct S_func_800F9A60 *p = &D_8020AEA8_func_800F9A60, *end = &D_8020B4A0_func_800F9A60;
+    do {
+        func_800F99A8_func_800F9A60(p);
+        p++;
+    } while (p != end);
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f64440/func_800F9AA8.s")
 
@@ -53,7 +65,18 @@ void func_800F9BFC(void) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f64440/func_800F9C44.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f64440/func_800F9E58.s")
+extern char D_8020B780[];
+extern char D_8020C038[];
+extern void func_800F9C44_func_800F9E58(char *);
+void func_800F9E58(void) {
+    char *p;
+    char *end;
+    p = D_8020B780; end = D_8020C038;
+    do {
+        func_800F9C44_func_800F9E58(p);
+        p += 0x45C;
+    } while (p != end);
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f64440/func_800F9EA0.s")
 

@@ -22,6 +22,7 @@ void func_80107DA0(struct Node_func_80107DA0 *arg0, struct Node_func_80107DA0 **
     *arg1 = arg0;
 }
 
+
 extern s32 D_801342F0;
 void func_8010EF90_func_80107DC4(s32);
 void func_80107DC4(s32 arg0) {
@@ -72,6 +73,7 @@ void func_80107F70(void) {}
 #pragma GLOBAL_ASM("asm/nonmatchings/f72810/func_80107F78.s")
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f72810/func_80108210.s")
+
 
 int func_80108510(void) {
     return *(volatile u32 *)0xA4500004;

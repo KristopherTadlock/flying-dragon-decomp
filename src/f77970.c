@@ -20,23 +20,32 @@
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f77970/func_8010D004.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f77970/func_8010D030.s")
-
+int func_80103990_func_8010D030();
+int func_80104470_func_8010D030();
 extern int D_801343D0;
-extern int D_8020EAC8[];
+extern int D_8020EAC0;
+extern int D_8020EAC8;
+void func_8010D030(void) {
+    D_801343D0 = 1;
+    func_80103990_func_8010D030(&D_8020EAC8, &D_8020EAC0, 1);
+    func_80104470_func_8010D030(&D_8020EAC8, 0, 0);
+}
+
+extern int D_801343D0_func_8010D080;
+extern int D_8020EAC8_func_8010D080[];
 void func_8010D030_func_8010D080(void);
 void func_80102070_func_8010D080(int *, int *, int);
 void func_8010D080(void) {
     int x;
-    if (D_801343D0 == 0) {
+    if (D_801343D0_func_8010D080 == 0) {
         func_8010D030_func_8010D080();
     }
-    func_80102070_func_8010D080(D_8020EAC8, &x, 1);
+    func_80102070_func_8010D080(D_8020EAC8_func_8010D080, &x, 1);
 }
 
 extern char D_8020EAC8_func_8010D0C4[];
-void func_80104470();
-void func_8010D0C4(void) { func_80104470(D_8020EAC8_func_8010D0C4, 0, 0); }
+void func_80104470_func_8010D0C4();
+void func_8010D0C4(void) { func_80104470_func_8010D0C4(D_8020EAC8_func_8010D0C4, 0, 0); }
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f77970/func_8010D0F0.s")
 

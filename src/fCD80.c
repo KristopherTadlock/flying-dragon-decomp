@@ -52,6 +52,7 @@ int func_800A3508(void) {
 #pragma GLOBAL_ASM("asm/nonmatchings/fCD80/func_800A4338.s")
 
 
+
 int func_800A4400(u8 a, int b) {
     int t = a + b;
     int r = t;
