@@ -70,6 +70,11 @@
   "size": 44
  },
  {
+  "func": "func_800C9FE8",
+  "off": 657488,
+  "size": 28
+ },
+ {
   "func": "func_800CA4A0",
   "off": 657584,
   "size": 32

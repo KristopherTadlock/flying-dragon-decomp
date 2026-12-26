@@ -36,7 +36,10 @@
   "data": 472
  },
  "A0764.data": {
-  "data": 332
+  "data": 236
+ },
+ "A086C.data": {
+  "data": 68
  },
  "A08D0.data": {
   "data": 176
@@ -200,11 +203,18 @@
   "text": 10528
  },
  "f33D00": {
-  "text": 5024
+  "text": 3816
+ },
+ "f33D00_func_800C9FE8": {
+  "rodata": 28,
+  "text": 424
  },
  "f33D00_func_800CA4A0": {
   "rodata": 32,
   "text": 344
+ },
+ "f34D90": {
+  "text": 784
  },
  "f351F8": {
   "text": 824

@@ -19,6 +19,15 @@ int func_800CA994(void) {
     return 0;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f35530/func_800CA99C.s")
+extern int D_8012E4F0_func_800CA99C[];
+int func_800CA99C(int arg0) {
+    int r;
+    if (arg0 == 10) {
+        return 20;
+    }
+    r = D_8012E4F0_func_800CA99C[arg0];
+    return r;
+}
+void func_800CA9C4(void) {}
 
 void func_800CA9CC(int a) {}
