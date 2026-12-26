@@ -1,5 +1,10 @@
 [
  {
+  "func": "func_80099728",
+  "off": 652328,
+  "size": 152
+ },
+ {
   "func": "func_8009ACEC",
   "off": 652728,
   "size": 20
@@ -33,6 +38,11 @@
   "func": "func_800B8700",
   "off": 656112,
   "size": 52
+ },
+ {
+  "func": "func_800B95F0",
+  "off": 656176,
+  "size": 28
  },
  {
   "func": "func_800BB008",
@@ -108,6 +118,11 @@
   "func": "func_800EACC0",
   "off": 660072,
   "size": 52
+ },
+ {
+  "func": "func_800EC148",
+  "off": 660228,
+  "size": 248
  },
  {
   "func": "func_800F53E0",
