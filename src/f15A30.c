@@ -64,27 +64,66 @@ void func_800AB78C(int a0) {
     func_80104320_func_800AB78C(D_801FE688);
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f15A30/func_800AB7E0.s")
+
+typedef struct { int unk0; int unk4; u8 unk8; u8 unk9; char pad[2]; char *unkC; int unk10; int unk14; int unk18; } A_func_800AB7E0;
+typedef struct { int unk0; int unk4; int unk8; int unkC; } B_func_800AB7E0;
+typedef struct { char pad[4]; int unk4; } C_func_800AB7E0;
+extern char D_801841F0_func_800AB7E0;
+extern void *D_80200A48;
+extern A_func_800AB7E0 D_802008B0;
+extern char D_802008D0;
+extern B_func_800AB7E0 D_801297E4[];
+extern int D_801295B8_func_800AB7E0;
+extern C_func_800AB7E0 *D_801295B4;
+void *func_80107BB0_func_800AB7E0();
+void func_801096C0_func_800AB7E0();
+void func_800AB6E4_func_800AB7E0();
+void func_80109A38_func_800AB7E0();
+void func_80096730_func_800AB7E0();
+void func_80109934_func_800AB7E0();
+void func_80109A80_func_800AB7E0();
+void func_800AB7E0(u8 arg0) {
+    B_func_800AB7E0 *p;
+    int size;
+    D_80200A48 = func_80107BB0_func_800AB7E0(0, 0, &D_801841F0_func_800AB7E0, 1, 0x10000);
+    D_802008B0.unk0 = 0x20;
+    D_802008B0.unk4 = 0x40;
+    D_802008B0.unk8 = 0x10;
+    D_802008B0.unkC = &D_801841F0_func_800AB7E0;
+    D_802008B0.unk10 = 0;
+    D_802008B0.unk14 = 0;
+    D_802008B0.unk18 = 0;
+    D_802008B0.unk9 = 0;
+    func_801096C0_func_800AB7E0(&D_802008D0, &D_802008B0);
+    p = &D_801297E4[arg0];
+    func_800AB6E4_func_800AB7E0(p->unk8);
+    func_80109A38_func_800AB7E0(D_801295B8_func_800AB7E0, p->unk8);
+    size = p->unk4 - p->unk0;
+    D_801295B4 = func_80107BB0_func_800AB7E0(0, 0, &D_801841F0_func_800AB7E0, 1, size);
+    func_80096730_func_800AB7E0(p->unk0, D_801295B4, size);
+    func_80109934_func_800AB7E0(D_801295B4, p->unkC);
+    func_80109A80_func_800AB7E0(&D_802008D0, D_801295B4->unk4);
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f15A30/func_800AB910.s")
 
 
 struct S_func_800AB9B4 { char pad[0x2C]; s32 f2C; };
-extern struct S_func_800AB9B4 D_802008D0;
+extern struct S_func_800AB9B4 D_802008D0_func_800AB9B4;
 extern char D_80200950;
-extern s32 D_80200A48;
+extern s32 D_80200A48_func_800AB9B4;
 extern void func_80109AC0_func_800AB9B4();
 extern void func_8010A05C_func_800AB9B4();
 extern void func_8010A5C0_func_800AB9B4();
 extern void func_8010A600_func_800AB9B4();
 s32 func_800AB9B4(void) {
-    if (D_802008D0.f2C != 0) {
+    if (D_802008D0_func_800AB9B4.f2C != 0) {
         return 0;
     }
-    func_80109AC0_func_800AB9B4(&D_802008D0, 0x6590);
-    func_8010A05C_func_800AB9B4(&D_80200950, D_80200A48);
-    func_8010A5C0_func_800AB9B4(&D_802008D0, &D_80200950);
-    func_8010A600_func_800AB9B4(&D_802008D0);
+    func_80109AC0_func_800AB9B4(&D_802008D0_func_800AB9B4, 0x6590);
+    func_8010A05C_func_800AB9B4(&D_80200950, D_80200A48_func_800AB9B4);
+    func_8010A5C0_func_800AB9B4(&D_802008D0_func_800AB9B4, &D_80200950);
+    func_8010A600_func_800AB9B4(&D_802008D0_func_800AB9B4);
     return 1;
 }
 
@@ -139,7 +178,31 @@ void func_800ABF20(u8 a0, int a1) {
     func_8010AFF0_func_800ABF20(D_80200A50_func_800ABF20);
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f15A30/func_800ABF74.s")
+
+
+
+
+typedef struct { char pad[0xE]; s16 unkE; } S_func_800ABF74;
+extern S_func_800ABF74 *D_80200AA8_func_800ABF74[];
+extern s16 *D_80200AB8_func_800ABF74[];
+extern char D_80200A50_func_800ABF74;
+void func_8010AE40_func_800ABF74(char *, s16);
+s32 func_800AC160_func_800ABF74(u8, u32);
+void func_8010AFF0_func_800ABF74(char *);
+void func_80096450_func_800ABF74(s32);
+void func_800ABF74(u8 arg0) {
+    u32 i;
+    if (D_80200AA8_func_800ABF74[arg0] != 0 && D_80200AA8_func_800ABF74[arg0]->unkE != 0) {
+        i = 0; do {
+            func_8010AE40_func_800ABF74(&D_80200A50_func_800ABF74, D_80200AB8_func_800ABF74[arg0][i]);
+            if (func_800AC160_func_800ABF74(arg0, i) == 1) {
+                func_8010AFF0_func_800ABF74(&D_80200A50_func_800ABF74);
+                func_80096450_func_800ABF74(1);
+            }
+            i++;
+        } while (i < (u32) D_80200AA8_func_800ABF74[arg0]->unkE);
+    }
+}
 
 void func_80096450_func_800AC05C(int);
 int func_800AC160_func_800AC05C(unsigned char, unsigned int);

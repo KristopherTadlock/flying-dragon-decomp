@@ -1,0 +1,30 @@
+struct A { char pad[0x2d8]; };
+struct B { char pad[0x2fc]; };
+struct C { char pad[0x45c]; };
+struct D { char pad[0x170]; };
+extern int D_8020AE9C;
+extern int D_8020AEA0;
+extern struct A *D_801224C0;
+extern struct A *D_8020AD5C;
+extern struct B *D_8020AD60;
+extern struct C *D_8020AD64;
+extern struct D *D_8020AD68;
+extern struct A *D_8020AD6C;
+extern struct B *D_8020AD70;
+extern struct C *D_8020AD74;
+extern struct D *D_8020AD78;
+extern struct B D_8020AEA8[];
+extern struct C D_8020B780[];
+extern struct D D_8020B4A0[];
+void func_800DC350(int arg0, int arg1) {
+    D_8020AE9C = arg0;
+    D_8020AEA0 = arg1;
+    D_8020AD5C = D_801224C0 + arg0;
+    D_8020AD60 = &D_8020AEA8[arg0];
+    D_8020AD64 = &D_8020B780[arg0];
+    D_8020AD68 = &D_8020B4A0[arg0];
+    D_8020AD6C = D_801224C0 + arg1;
+    D_8020AD70 = &D_8020AEA8[arg1];
+    D_8020AD74 = &D_8020B780[arg1];
+    D_8020AD78 = &D_8020B4A0[arg1];
+}
