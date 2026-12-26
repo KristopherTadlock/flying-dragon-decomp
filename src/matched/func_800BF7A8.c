@@ -1,0 +1,29 @@
+extern int D_8020C038;
+extern int D_8020FFDC;
+extern int D_8020FFE8;
+extern int D_8012CCC4[];
+extern char D_80208290[];
+extern int D_80209184;
+extern int D_80209188;
+void func_800AB910();
+void func_80096450();
+void func_800AB9B4();
+void func_800C2270();
+void func_800BF7A8(void) {
+    int v;
+    if (D_8020C038 == 0) {
+        v = D_8020FFDC;
+    } else {
+        v = D_8020FFE8;
+    }
+    if (v == 0x14) {
+        func_800AB910(0x13);
+    } else {
+        func_800AB910(D_8012CCC4[v]);
+    }
+    func_80096450(1);
+    func_800AB9B4();
+    func_800C2270(D_80208290, 4, 4, 0xC014, 0xD);
+    D_80209184 = 0;
+    D_80209188 = 0x168;
+}

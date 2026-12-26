@@ -25,7 +25,29 @@ void func_800A30D0(void) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/fCD80/func_800A31E0.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/fCD80/func_800A32C0.s")
+typedef struct {
+    char pad[0x10];
+    int unk10;
+    float unk14;
+    float unk18;
+    float unk1C;
+    char pad2[0x40 - 0x20];
+} Entry_func_800A32C0;
+
+extern int D_8016B438_func_800A32C0;
+extern Entry_func_800A32C0 *D_8016B468_func_800A32C0;
+extern short *D_8016B434;
+
+void func_800A32C0(void)
+{
+    int i;
+
+    i = D_8016B438_func_800A32C0 >> 6;
+    D_8016B468_func_800A32C0[i].unk10 = D_8016B438_func_800A32C0 | 0x8000;
+    D_8016B468_func_800A32C0[i].unk14 = *D_8016B434++;
+    D_8016B468_func_800A32C0[i].unk18 = *D_8016B434++;
+    D_8016B468_func_800A32C0[i].unk1C = *D_8016B434++;
+}
 
 void func_800A3370(void) {
 }
@@ -122,7 +144,18 @@ void func_800A4EC8(int arg0) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/fCD80/func_800A4F5C.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/fCD80/func_800A50C8.s")
+extern int D_80129114[];
+extern int D_80129164[];
+extern int D_801291B0[];
+extern char D_80208290[];
+void func_800C1F70_func_800A50C8();
+void func_800A516C_func_800A50C8();
+void func_800A50C8(int arg0) {
+    arg0 = D_80129114[arg0];
+    func_800C1F70_func_800A50C8(D_80208290, 0x16, 3, D_80129164[arg0], 0, 8, 0);
+    func_800C1F70_func_800A50C8(D_80208290, 5, 0x13, D_801291B0[arg0], 0, 8, 0);
+    func_800A516C_func_800A50C8(arg0);
+}
 
 extern short D_80208330;
 extern short D_80208332;

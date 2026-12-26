@@ -75,7 +75,40 @@ a->unk8 = 0;
 a->unkC = 0;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f2B320/func_800C0A68.s")
+typedef struct Node_func_800C0A68 {
+    char pad[0x10];
+    struct Node_func_800C0A68 *unk10;
+    struct Node_func_800C0A68 *unk14;
+} Node_func_800C0A68;
+
+void *func_80122324_func_800C0A68(int);
+void func_800C0A10_func_800C0A68(Node_func_800C0A68 *, int, int, int, int);
+
+Node_func_800C0A68 *func_800C0A68(int arg0)
+{
+    Node_func_800C0A68 *head;
+    Node_func_800C0A68 *prev;
+    Node_func_800C0A68 *cur;
+
+    prev = 0;
+    head = 0;
+    if (arg0 != 0) {
+        do {
+            cur = func_80122324_func_800C0A68(0x18);
+            if (prev == 0) {
+                head = cur;
+            } else {
+                prev->unk14 = cur;
+            }
+            cur->unk10 = func_80122324_func_800C0A68(0x18);
+            cur->unk14 = 0;
+            func_800C0A10_func_800C0A68(cur, 0, 0, 0, 0);
+            arg0--;
+            prev = cur;
+        } while (arg0 != 0);
+    }
+    return head;
+}
 
 struct S_func_800C0B00 { int f0; char pad[0x10]; struct S_func_800C0B00 *f14; };
 void *func_800C0A10_func_800C0B00();

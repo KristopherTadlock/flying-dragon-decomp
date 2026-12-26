@@ -29,7 +29,24 @@ void func_800CD198(s32 arg0, s32 arg1) {
     p[0xD5] |= p[0xD4];
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f379F0/func_800CD208.s")
+
+typedef struct { char pad[0x54]; int f54; int f58; char pad2[8]; int f64; } A_func_800CD208;
+typedef struct { char pad[0xE6]; unsigned char fE6; unsigned char fE7; char pad2[0x18]; } B_func_800CD208;
+extern A_func_800CD208 D_8020FE80_func_800CD208;
+extern int D_8012249C_func_800CD208;
+extern B_func_800CD208 D_80215BC0_func_800CD208[];
+void func_800CD208(int a0, int a1, int a2) {
+    B_func_800CD208 *p;
+    if (D_8020FE80_func_800CD208.f54 == 0 && D_8020FE80_func_800CD208.f64 < 2 && D_8020FE80_func_800CD208.f58 == 2 && D_8012249C_func_800CD208 == 0) {
+        p = &D_80215BC0_func_800CD208[a0];
+        if (p->fE6 < a1) {
+            p->fE6 = (unsigned int)a1 > 255 ? 255 : a1;
+        }
+        if (p->fE7 < a2) {
+            p->fE7 = (unsigned int)a2 > 255 ? 255 : a2;
+        }
+    }
+}
 
 struct S_func_800CD2A8 { char pad[0x54]; int f54; int f58; char pad2[8]; int f64; };
 struct T_func_800CD2A8 { char pad[0xF2]; unsigned short fF2; char pad2[0xC]; };

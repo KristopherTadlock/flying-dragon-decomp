@@ -27,7 +27,29 @@ int func_800B035C(struct S_func_800B035C *arg0) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f1A710/func_800B03E4.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f1A710/func_800B0614.s")
+struct S_func_800B0614 { int f0; int f4; char pad[4]; int fC; char pad2[0x2C8]; };
+extern struct S_func_800B0614 *D_801224C0;
+extern struct S_func_800B0614 *D_8020AD6C;
+void func_8011CCAC_func_800B0614(int);
+void func_80099F88_func_800B0614(struct S_func_800B0614 *, struct S_func_800B0614 *);
+void func_800B0614(void) {
+    int i;
+    struct S_func_800B0614 *p;
+    p = D_801224C0; for (i = 0; i != 2; i++) {
+        func_8011CCAC_func_800B0614(p->fC);
+        if (p->f4 < 0x15) {
+            if (p == D_801224C0) {
+                D_8020AD6C = D_801224C0 + 1;
+            } else {
+                D_8020AD6C = D_801224C0;
+            }
+            if (D_8020AD6C->f0 >= 0) {
+                func_80099F88_func_800B0614(p, D_8020AD6C);
+            }
+        }
+        p++;
+    }
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f1A710/func_800B06C0.s")
 

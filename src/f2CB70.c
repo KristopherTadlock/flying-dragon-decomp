@@ -49,7 +49,32 @@ void func_800C2F50(int a,int b,int c,int d){if(d>=0){S_func_800C2F50*e=&D_8012CF
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f2CB70/func_800C2FA0.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f2CB70/func_800C3080.s")
+
+
+
+
+
+
+
+
+
+void func_800C3114_func_800C3080();
+extern s32 D_8013F974;
+extern s32 D_8013F97C;
+extern s32 D_8013F984;
+extern s32 D_802092E8_func_800C3080;
+s32 func_800C3080(s32 arg0, u16 arg1, s32 arg2) {
+    u32 x = arg1;
+    if ((D_8013F974 & 0xC000C000) || ((D_8013F97C | D_8013F984) & 0xC000)) {
+        D_802092E8_func_800C3080 = 0;
+    }
+    if (D_802092E8_func_800C3080 == 0) {
+        func_800C3114_func_800C3080(arg0, x, arg2);
+        return 1;
+    }
+    D_802092E8_func_800C3080--;
+    return 0;
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f2CB70/func_800C3114.s")
 

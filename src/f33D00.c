@@ -71,7 +71,23 @@ int func_800C947C(unsigned short *a0) { *a0 &= ~2; return 1; }
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f33D00/func_800C9490.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f33D00/func_800C9654.s")
+
+typedef struct { char pad[0x2C1]; unsigned char f2C1; } A_func_800C9654;
+typedef struct { char pad[0x14]; unsigned short f14; unsigned short f16; } B_func_800C9654;
+typedef struct { unsigned short f0; char pad[0x6E]; A_func_800C9654 *f70; B_func_800C9654 *f74; } S_func_800C9654;
+extern int D_80208FA0;
+int func_800B3A40_func_800C9654(int, int, int, int, int, int, int, float, int, int);
+int func_800C9654(S_func_800C9654 *a0) {
+    if ((a0->f0 & 0x4000) || a0->f70->f2C1 != 0) {
+    a0->f74->f14 = 0xFFFF;
+    a0->f0 |= 0x4000;
+    if (D_80208FA0 == 0) {
+        func_800B3A40_func_800C9654(a0->f0, a0->f74->f16, 0, 0, 0, 0, 0, 0.0f, 0, 0);
+    }
+        return 0;
+    }
+    return 1;
+}
 
 typedef struct Inner_func_800C9700 { char pad[0x14]; unsigned short unk14; } Inner_func_800C9700;
 typedef struct Outer_func_800C9700 { unsigned short unk0; char pad[0x72]; Inner_func_800C9700 *unk74; } Outer_func_800C9700;
@@ -83,7 +99,23 @@ int func_800C9700(Outer_func_800C9700 *arg0) {
     return 1;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f33D00/func_800C9730.s")
+      
+
+s32 func_800C9FE8(); void func_800B3A40_func_800C9730(s32,s32,s32,s32,s32,s32,s32,f32,s32,s32);
+typedef struct T_func_800C9730 { char pad[0x14]; u16 f14; u16 f16; } T_func_800C9730;
+typedef struct { u16 f0; char pad[0x3E]; s32 f40; char pad2[0x30]; T_func_800C9730 *f74; } S_func_800C9730;
+extern s32 D_80208FA0_func_800C9730;
+s32 func_800C9730(S_func_800C9730 *arg0, s32 arg1) {
+    arg0->f40 = arg1;
+    if (func_800C9FE8(arg0, arg1) == 0 || (arg0->f0 & 0x5000) != 0) {
+        arg0->f0 |= 0x1000;
+        arg0->f74->f14 = 0xFFFF;
+        if (D_80208FA0_func_800C9730 == 0)
+            func_800B3A40_func_800C9730(arg0->f0, arg0->f74->f16, 0, 0, 0, 0, 0, 0.0f, 0, 0);
+        return 0;
+    }
+    return 1;
+}
 
 extern int func_800C9654_func_800C97D8(void *arg0);
 int func_800C97D8(void *arg0) {
@@ -167,7 +199,26 @@ void func_800C9C68(void) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f33D00/func_800C9C88.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f33D00/func_800C9D5C.s")
+struct A_func_800C9D5C { char pad[8]; int x; };
+struct B_func_800C9D5C { char pad[0x14]; unsigned short x; };
+struct S_func_800C9D5C { unsigned short f0; char pad[0x59]; unsigned char f5B; char pad2[3]; unsigned char f5F; char pad3[0x10]; struct A_func_800C9D5C *f70; struct B_func_800C9D5C *f74; };
+int func_800C9490_func_800C9D5C(struct S_func_800C9D5C *, int, int, int, int);
+int func_800C9D5C(struct S_func_800C9D5C *arg0) {
+    struct A_func_800C9D5C *p;
+    int v;
+    p = arg0->f70;
+    v = p->x;
+    if (v != -1) {
+        if (v < 0xA4 || v >= 0xA8) {
+            arg0->f0 = arg0->f0 & 0xDFFF; arg0->f5F = 0xE6;
+        }
+    }
+    if (arg0->f5B == 0) {
+        arg0->f74->x = 0xFFFF;
+        return 0;
+    }
+    return func_800C9490_func_800C9D5C(arg0, 0x18, 0, 0xF, 2);
+}
 
 extern int func_800C9730_func_800C9DE4(int, int);
 int func_800C9DE4(int a0) { return func_800C9730_func_800C9DE4(a0, 0xA); }

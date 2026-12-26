@@ -85,7 +85,38 @@ void func_800A8830(void) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f11CA0/func_800A8FE4.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f11CA0/func_800A9104.s")
+
+
+
+
+
+
+
+
+
+typedef struct { char pad30[0x30]; s16 unk30; char pad45C[0x42A]; } S_func_800A9104;
+extern S_func_800A9104 D_8020B780[];
+extern s32 D_8020C27C;
+extern s32 D_8020C288_func_800A9104;
+extern s32 D_8020FF78;
+void func_800A9104(void) {
+    s32 lo;
+    s32 hi;
+    if (D_8020B780[0].unk30 == D_8020B780[1].unk30) {
+        D_8020C288_func_800A9104 = 0xFF;
+        lo = (D_8020C27C & 0xF) + 1;
+        hi = ((D_8020C27C >> 4) & 0xF) + 1;
+        if (lo < D_8020FF78 && hi < D_8020FF78) {
+            D_8020C27C += 0x11;
+        }
+    } else if (D_8020B780[1].unk30 < D_8020B780[0].unk30) {
+        D_8020C288_func_800A9104 = 0;
+        D_8020C27C += 1;
+    } else {
+        D_8020C288_func_800A9104 = 1;
+        D_8020C27C += 0x10;
+    }
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f11CA0/func_800A91B8.s")
 

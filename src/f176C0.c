@@ -18,7 +18,36 @@ void func_800ACAC0(void) {
     D_801224C0 = (int)D_8013EFE0;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f176C0/func_800ACB18.s")
+
+
+
+
+
+
+
+
+
+s32 func_80122324();
+extern s32 D_801224C0_func_800ACB18;
+extern s32 D_801224C4_func_800ACB18;
+extern s32 D_80129F34_func_800ACB18;
+extern s32 D_80129F38_func_800ACB18;
+extern s32 D_80129F3C_func_800ACB18;
+extern s32 D_80129F40_func_800ACB18;
+void func_800ACB18(s32 arg0, s32 arg1, s32 arg2) {
+    if (arg0 != 0) {
+        D_80129F34_func_800ACB18 = arg0;
+        D_80129F3C_func_800ACB18 = func_80122324(arg0 * 0x18);
+    }
+    if (arg1 != 0) {
+        D_80129F38_func_800ACB18 = arg1;
+        D_80129F40_func_800ACB18 = func_80122324(arg1 * 0x18);
+    }
+    if (arg2 != 0) {
+        D_801224C4_func_800ACB18 = arg2;
+        D_801224C0_func_800ACB18 = func_80122324(arg2 * 0x2D8);
+    }
+}
 
 void func_800ACBC8(int *arg0) {
     arg0[0] += (int)arg0;

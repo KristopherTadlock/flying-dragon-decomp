@@ -63,7 +63,34 @@ void func_800C7F5C(void) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f313E0/func_800C86D0.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f313E0/func_800C8B40.s")
+
+
+
+
+
+
+
+
+
+typedef struct Inner_func_800C8B40 { char pad4[4]; void *unk4; s32 unk8; } Inner_func_800C8B40;
+typedef struct S_func_800C8B40 { u16 unk0; char pad14[0x12]; Inner_func_800C8B40 *unk14; void *unk18; Inner_func_800C8B40 *unk1C; char pad78[0x58]; } S_func_800C8B40;
+extern S_func_800C8B40 *D_8020A7DC_func_800C8B40;
+void func_8011DDC0_func_800C8B40();
+void func_800C8B40(S_func_800C8B40 *arg0) {
+    s32 i;
+    S_func_800C8B40 *p;
+    if (arg0->unk1C != 0) {
+        for (i = 0, p = D_8020A7DC_func_800C8B40; i != 0x22; i++, p++) {
+            if ((p->unk0 & 0x8000) && (p->unk14->unk4 == arg0->unk14 || p->unk18 == arg0->unk14)) {
+                p->unk0 = 0;
+                func_8011DDC0_func_800C8B40(p->unk14);
+            }
+        }
+        arg0->unk1C->unk8 = 0;
+    }
+    arg0->unk0 = 0;
+    func_8011DDC0_func_800C8B40(arg0->unk14);
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f313E0/func_800C8BE8.s")
 

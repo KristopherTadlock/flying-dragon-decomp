@@ -41,7 +41,41 @@ void func_800D5ED0(void) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f40AD0/func_800D7998.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f40AD0/func_800D7AC0.s")
+typedef struct {
+    char pad[4];
+    short unk4;
+    char pad2[0x406 - 6];
+    short unk406;
+    char pad3[1];
+    unsigned char unk409;
+    char pad4[2];
+    unsigned char unk40C;
+} Entry_func_800D7AC0;
+
+extern Entry_func_800D7AC0 *D_8020AD74_func_800D7AC0;
+extern Entry_func_800D7AC0 *D_8020AD64_func_800D7AC0;
+
+void func_800D7AC0(void)
+{
+    if (D_8020AD74_func_800D7AC0->unk4 == D_8020AD74_func_800D7AC0->unk406) {
+        if (D_8020AD74_func_800D7AC0->unk40C != 0) {
+            if (D_8020AD74_func_800D7AC0->unk409 < 0x10) {
+                D_8020AD74_func_800D7AC0->unk409++;
+            }
+            D_8020AD74_func_800D7AC0->unk40C = 0;
+            return;
+        }
+        D_8020AD74_func_800D7AC0->unk406 = D_8020AD64_func_800D7AC0->unk4;
+        D_8020AD74_func_800D7AC0->unk409 = 1;
+        return;
+    }
+    if (D_8020AD74_func_800D7AC0->unk40C != 0) {
+        if (D_8020AD74_func_800D7AC0->unk409 < 0x10) {
+            D_8020AD74_func_800D7AC0->unk409++;
+        }
+        D_8020AD74_func_800D7AC0->unk40C = 0;
+    }
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f40AD0/func_800D7B60.s")
 
@@ -274,11 +308,62 @@ void func_800DC16C(unsigned short *a, unsigned short b, unsigned short c, unsign
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f40AD0/func_800DC350.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f40AD0/func_800DC480.s")
+extern int D_8020AD5C[];
+extern int D_8020AD60_func_800DC480[];
+extern int D_8020AD64_func_800DC480[];
+extern int D_8020AD68[];
+extern int D_8020AD6C_func_800DC480[];
+extern int D_8020AD70[];
+extern int D_8020AD74_func_800DC480[];
+extern int D_8020AD78[];
+extern int D_8020AE9C[];
+extern int D_8020AEA0[];
+void func_800DC480(void) {
+    int t;
+    t = D_8020AD5C[0];
+    D_8020AD5C[0] = D_8020AD6C_func_800DC480[0];
+    D_8020AD6C_func_800DC480[0] = t;
+    t = D_8020AD60_func_800DC480[0];
+    D_8020AD60_func_800DC480[0] = D_8020AD70[0];
+    D_8020AD70[0] = t;
+    t = D_8020AD64_func_800DC480[0];
+    D_8020AD64_func_800DC480[0] = D_8020AD74_func_800DC480[0];
+    D_8020AD74_func_800DC480[0] = t;
+    t = D_8020AD68[0];
+    D_8020AD68[0] = D_8020AD78[0];
+    D_8020AD78[0] = t;
+    t = D_8020AE9C[0];
+    D_8020AE9C[0] = D_8020AEA0[0];
+    D_8020AEA0[0] = t;
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f40AD0/func_800DC524.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f40AD0/func_800DD56C.s")
+struct S_func_800DD56C { char pad[0xA3]; unsigned char fA3; char pad2[0xEC]; int f190; char pad3[0x2C5]; unsigned char f459; };
+extern struct S_func_800DD56C *D_8020AD60_func_800DD56C;
+extern struct S_func_800DD56C *D_8020AD64_func_800DD56C;
+extern int D_8020AE9C_func_800DD56C;
+extern unsigned int D_8013F974;
+int func_800DD56C(int arg0) {
+    unsigned int w;
+    int v;
+    struct S_func_800DD56C *p;
+    if ((D_8020AD60_func_800DD56C->fA3 & 0xC0) == 0xC0) {
+        p = D_8020AD64_func_800DD56C;
+        v = p->f190;
+        if (v >= 2 && v < 5) {
+            if (D_8020AE9C_func_800DD56C != 0) {
+                w = D_8013F974 >> 0x10;
+            } else {
+                w = D_8013F974;
+            }
+            if (w & 8) arg0 |= 8;
+            if (w & 1) arg0 |= 4;
+            if (w & 2) { p->f459 = 1; arg0 |= 0x400; }
+        }
+    }
+    return arg0;
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f40AD0/func_800DD60C.s")
 
@@ -339,7 +424,27 @@ void func_800DED84(void) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f40AD0/func_800DF0FC.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f40AD0/func_800DF26C.s")
+typedef struct {
+    char pad[0x40];
+    unsigned char unk40;
+    char pad2[0x2FC - 0x41];
+} Entry_func_800DF26C;
+
+extern Entry_func_800DF26C D_8020AEA8[];
+
+void func_800DF26C(int arg0, int arg1)
+{
+    Entry_func_800DF26C *p;
+
+    p = &D_8020AEA8[arg0];
+    p->unk40 = 0;
+    if (arg1 & 0x40) {
+        p->unk40 |= 1;
+    }
+    if (arg1 & 0x80) {
+        p->unk40 |= 2;
+    }
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f40AD0/func_800DF2C0.s")
 
@@ -347,7 +452,24 @@ void func_800DED84(void) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f40AD0/func_800DF81C.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f40AD0/func_800DFB4C.s")
+struct S_func_800DFB4C { char pad[0x28]; float f28; char pad2[0x13]; unsigned char f3F; char pad3[0x130]; float f170; };
+extern struct S_func_800DFB4C *D_8020AD5C_func_800DFB4C;
+extern struct S_func_800DFB4C *D_8020AD64_func_800DFB4C;
+extern double D_80136420;
+float func_800F5500(float, float);
+void func_800ED978_func_800DFB4C(int);
+int func_800DFB4C(int arg0) {
+    double x;
+    D_8020AD64_func_800DFB4C->f3F = D_8020AD64_func_800DFB4C->f3F & 0xF8;
+    D_8020AD64_func_800DFB4C->f3F = D_8020AD64_func_800DFB4C->f3F | 4;
+    x = func_800F5500(D_8020AD5C_func_800DFB4C->f28, D_8020AD5C_func_800DFB4C->f170);
+    D_8020AD64_func_800DFB4C->f3F = D_8020AD64_func_800DFB4C->f3F & 0xFB;
+    if (D_80136420 < x) {
+        return 0;
+    }
+    func_800ED978_func_800DFB4C(arg0);
+    return 1;
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f40AD0/func_800DFBE8.s")
 
@@ -429,11 +551,11 @@ void func_800E3F64(void) {
 #pragma GLOBAL_ASM("asm/nonmatchings/f40AD0/func_800E4E7C.s")
 
 struct S_func_800E500C { char pad[0x190]; int f190; };
-extern struct S_func_800E500C *D_8020AD5C;
+extern struct S_func_800E500C *D_8020AD5C_func_800E500C;
 extern int D_8020FED4_func_800E500C;
 void func_800ED978_func_800E500C();
 void func_800E500C(void) {
-    if (D_8020AD5C->f190 == 0x19 || D_8020AD5C->f190 == 0x1F || D_8020AD5C->f190 == 0x25) {
+    if (D_8020AD5C_func_800E500C->f190 == 0x19 || D_8020AD5C_func_800E500C->f190 == 0x1F || D_8020AD5C_func_800E500C->f190 == 0x25) {
         if (D_8020FED4_func_800E500C != 0) {
             func_800ED978_func_800E500C(0x96);
         } else {
@@ -452,11 +574,53 @@ void func_800E500C(void) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f40AD0/func_800E6804.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f40AD0/func_800E68D4.s")
+struct S_func_800E68D4 { char pad[0x25]; unsigned char f25; unsigned char f26; char pad2[0x4F]; unsigned char f76; char pad3[0xAF]; unsigned short f126; };
+extern struct S_func_800E68D4 *D_8020AD60_func_800E68D4;
+extern struct S_func_800E68D4 *D_8020AD64_func_800E68D4;
+extern struct S_func_800E68D4 *D_8020AD6C_func_800E68D4;
+extern struct S_func_800E68D4 *D_8020AD74_func_800E68D4;
+int func_800E68D4(void) {
+    int v;
+    int a;
+    v = !(D_8020AD64_func_800E68D4->f26 & 0x80) ? 0x80 : 0;
+    if (!(((D_8020AD60_func_800E68D4->f76 & 0x80) ^ v) & 0x80)) {
+        a = D_8020AD64_func_800E68D4->f25;
+        if ((a & 0x10) && D_8020AD6C_func_800E68D4->f126 != 0) {
+            D_8020AD64_func_800E68D4->f25 = a & 0xE7;
+            return 1;
+        }
+    }
+    D_8020AD74_func_800E68D4->f25 = D_8020AD74_func_800E68D4->f25 & 0xE7;
+    return 0;
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f40AD0/func_800E696C.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f40AD0/func_800E6CDC.s")
+
+typedef struct { char pad[4]; int f4; } A_func_800E6CDC;
+typedef struct { char pad[0x43]; unsigned char f43; } B_func_800E6CDC;
+extern A_func_800E6CDC *D_8020AD5C_func_800E6CDC;
+extern B_func_800E6CDC *D_8020AD60_func_800E6CDC;
+int func_800D6020(void);
+int func_800F286C(int);
+void func_800ED978_func_800E6CDC(int);
+int func_800E6CDC(void) {
+    if (func_800D6020() == 0) {
+        if (D_8020AD5C_func_800E6CDC->f4 == 255 || D_8020AD5C_func_800E6CDC->f4 == 8) {
+            if (D_8020AD60_func_800E6CDC->f43 & 0x80) {
+                if (func_800F286C(0x1A) != 1) {
+                    if (D_8020AD5C_func_800E6CDC->f4 == 255) {
+                        func_800ED978_func_800E6CDC(0x8F);
+                    } else {
+                        func_800ED978_func_800E6CDC(0x8D);
+                    }
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
 
 
 
@@ -619,7 +783,37 @@ void func_800EBB9C(void) {
     }
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f40AD0/func_800EBBFC.s")
+
+
+
+
+
+
+
+
+
+typedef struct { char pad126[0x126]; u16 unk126; char pad18C[0x64]; u32 unk18C; s32 unk190; } S_func_800EBBFC;
+typedef struct { char pad44[0x44]; u8 unk44; } S2_func_800EBBFC;
+typedef struct { char pad2[2]; u8 unk2; } S3_func_800EBBFC;
+extern S_func_800EBBFC *D_8020AD5C_func_800EBBFC;
+extern S2_func_800EBBFC *D_8020AD60_func_800EBBFC;
+extern S3_func_800EBBFC *D_8020AD64_func_800EBBFC;
+void func_800FCFC4_func_800EBBFC();
+void func_800DF2C0_func_800EBBFC(s32, f32);
+void func_800EBBFC(void) {
+    s32 v;
+    if (D_8020AD5C_func_800EBBFC->unk126 != 0) {
+        func_800FCFC4_func_800EBBFC();
+    }
+    v = D_8020AD5C_func_800EBBFC->unk190;
+    if (v < 0xD) {
+        func_800DF2C0_func_800EBBFC(D_8020AD60_func_800EBBFC->unk44 & 0xC0, 30.0f);
+        v = D_8020AD5C_func_800EBBFC->unk190;
+    }
+    if (v + 1 == D_8020AD5C_func_800EBBFC->unk18C) {
+        D_8020AD64_func_800EBBFC->unk2 &= 0xF7;
+    }
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f40AD0/func_800EBC94.s")
 
@@ -830,8 +1024,8 @@ int func_800F2C78(int a0,int a1){
 }
 
 
-extern int D_8020AE9C; extern unsigned char D_8020C262,D_8020C264;
-void func_800F2D08(void){if(D_8020AE9C){if(D_8020C264<100)D_8020C264++;}else{if(D_8020C262<100)D_8020C262++;}}
+extern int D_8020AE9C_func_800F2D08; extern unsigned char D_8020C262,D_8020C264;
+void func_800F2D08(void){if(D_8020AE9C_func_800F2D08){if(D_8020C264<100)D_8020C264++;}else{if(D_8020C262<100)D_8020C262++;}}
 
 extern int D_8020AE9C_func_800F2D5C;
 extern unsigned char D_8020C263;
