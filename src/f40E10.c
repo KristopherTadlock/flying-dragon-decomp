@@ -386,5 +386,3 @@ void func_800D80A8(S_func_800D80A8 *s, int x) {
     s->b = x;
     s->a = x;
 }
-
-#pragma GLOBAL_ASM("asm/nonmatchings/f40E10/func_800D80E8.s")

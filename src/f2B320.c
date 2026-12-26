@@ -259,5 +259,3 @@ int func_800C1AF0(S_func_800C1AF0 *arg0) {
     func_800C1BE4_func_800C1AF0(arg0->unk14);
     return 1;
 }
-
-#pragma GLOBAL_ASM("asm/nonmatchings/f2B320/func_800C1BE4.s")
