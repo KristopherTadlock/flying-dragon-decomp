@@ -54,9 +54,41 @@ void func_80111920(struct A0_func_80111920 *arg0, struct Src_func_80111920 *arg1
     arg0->unk60[arg2].unk4 = arg1->unkC;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f7C1E0/func_80111974.s")
+typedef struct { char pad[4]; short unk4; unsigned char unk6; unsigned char unk7; unsigned char unk8; unsigned char unk9; unsigned char unkA; unsigned char unkB; float unkC; } E_func_80111974;
+typedef struct { char pad[0x60]; E_func_80111974 *unk60; } S_func_80111974;
+void func_80111974(S_func_80111974 *a, int i) {
+    a->unk60[i].unk6 = 0;
+    a->unk60[i].unkA = 0;
+    a->unk60[i].unk7 = 0x40;
+    a->unk60[i].unk9 = 0x7f;
+    a->unk60[i].unk8 = 5;
+    a->unk60[i].unkB = 0;
+    a->unk60[i].unk4 = 0xc8;
+    a->unk60[i].unkC = 1.0f;
+}
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f7C1E0/func_801119F4.s")
+typedef struct { char pad[0x34]; unsigned char count; } S_func_801119F4;
+typedef struct { char pad[8]; void *unk8; void *unkC; } T_func_801119F4;
+void func_80111974_func_801119F4(S_func_801119F4 *, int);
+void func_80111920_func_801119F4(S_func_801119F4 *, void *, int);
+void func_801119F4(S_func_801119F4 *s, T_func_801119F4 *t) {
+    void *v;
+    int *p;
+    int i;
+    p = (int *)t;
+    do {
+        v = (void *)p[3];
+        p++;
+    } while (v == 0);
+    for (i = 0; i < s->count; i++) {
+        func_80111974_func_801119F4(s, i);
+        func_80111920_func_801119F4(s, v, i);
+    }
+    if (t->unk8 != 0) {
+        func_80111974_func_801119F4(s, i);
+        func_80111920_func_801119F4(s, t->unk8, 9);
+    }
+}
 
 void func_80111AA8(void) {}
 

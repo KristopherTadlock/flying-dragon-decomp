@@ -1,0 +1,14 @@
+#define SP_MEM_ADDR_REG (*(volatile int *)0xA4040000)
+#define SP_DRAM_ADDR_REG (*(volatile int *)0xA4040004)
+#define SP_RD_LEN_REG (*(volatile int *)0xA4040008)
+#define SP_WR_LEN_REG (*(volatile int *)0xA404000C)
+int func_8010CAF0(void);
+int func_80104C50();
+int func_8010CA60(int a0, int a1, int a2, int a3) {
+    if (func_8010CAF0()) return -1;
+    SP_MEM_ADDR_REG = a1;
+    SP_DRAM_ADDR_REG = func_80104C50(a2);
+    if (a0 == 0) SP_WR_LEN_REG = a3 - 1;
+    else SP_RD_LEN_REG = a3 - 1;
+    return 0;
+}
