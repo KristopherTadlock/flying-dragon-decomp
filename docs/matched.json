@@ -1830,6 +1830,11 @@
   "size": 260
  },
  {
+  "name": "func_800CF7D0",
+  "off": 238544,
+  "size": 340
+ },
+ {
   "name": "func_800CFC08",
   "off": 239624,
   "size": 56
