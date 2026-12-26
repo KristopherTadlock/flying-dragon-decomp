@@ -1,0 +1,114 @@
+#include "common.h"
+
+#pragma GLOBAL_ASM("asm/nonmatchings/f1050/func_80096450.s")
+
+#pragma GLOBAL_ASM("asm/nonmatchings/f1050/func_800965DC.s")
+
+#pragma GLOBAL_ASM("asm/nonmatchings/f1050/func_800966C8.s")
+
+#pragma GLOBAL_ASM("asm/nonmatchings/f1050/func_80096730.s")
+
+#pragma GLOBAL_ASM("asm/nonmatchings/f1050/func_800967CC.s")
+
+#pragma GLOBAL_ASM("asm/nonmatchings/f1050/func_80096B24.s")
+
+#pragma GLOBAL_ASM("asm/nonmatchings/f1050/func_80097248.s")
+
+#pragma GLOBAL_ASM("asm/nonmatchings/f1050/func_800972F4.s")
+
+#pragma GLOBAL_ASM("asm/nonmatchings/f1050/func_8009732C.s")
+
+#pragma GLOBAL_ASM("asm/nonmatchings/f1050/func_800973C4.s")
+
+#pragma GLOBAL_ASM("asm/nonmatchings/f1050/func_8009746C.s")
+
+#pragma GLOBAL_ASM("asm/nonmatchings/f1050/func_800975C8.s")
+
+#pragma GLOBAL_ASM("asm/nonmatchings/f1050/func_80097720.s")
+
+#pragma GLOBAL_ASM("asm/nonmatchings/f1050/func_80097880.s")
+
+#pragma GLOBAL_ASM("asm/nonmatchings/f1050/func_80097A98.s")
+
+#pragma GLOBAL_ASM("asm/nonmatchings/f1050/func_80098708.s")
+
+#pragma GLOBAL_ASM("asm/nonmatchings/f1050/func_80098794.s")
+
+#pragma GLOBAL_ASM("asm/nonmatchings/f1050/func_800987F8.s")
+
+#pragma GLOBAL_ASM("asm/nonmatchings/f1050/func_80098888.s")
+
+#pragma GLOBAL_ASM("asm/nonmatchings/f1050/func_80098980.s")
+
+#pragma GLOBAL_ASM("asm/nonmatchings/f1050/func_80098A80.s")
+
+#pragma GLOBAL_ASM("asm/nonmatchings/f1050/func_80098AF0.s")
+
+#pragma GLOBAL_ASM("asm/nonmatchings/f1050/func_80098B28.s")
+
+#pragma GLOBAL_ASM("asm/nonmatchings/f1050/func_80098B58.s")
+
+#pragma GLOBAL_ASM("asm/nonmatchings/f1050/func_80098BAC.s")
+
+#pragma GLOBAL_ASM("asm/nonmatchings/f1050/func_80098BE4.s")
+
+#pragma GLOBAL_ASM("asm/nonmatchings/f1050/func_80098E40.s")
+
+extern u8 D_80123138;
+extern int D_8012312C;
+int func_80098E70(int a) {
+    int old;
+    D_80123138 = 0;
+    old = D_8012312C;
+    D_8012312C = a;
+    return old;
+}
+
+#pragma GLOBAL_ASM("asm/nonmatchings/f1050/func_80098E8C.s")
+
+#pragma GLOBAL_ASM("asm/nonmatchings/f1050/func_80098EDC.s")
+
+#pragma GLOBAL_ASM("asm/nonmatchings/f1050/func_80099130.s")
+
+#pragma GLOBAL_ASM("asm/nonmatchings/f1050/func_800993A8.s")
+
+#pragma GLOBAL_ASM("asm/nonmatchings/f1050/func_800995AC.s")
+
+#pragma GLOBAL_ASM("asm/nonmatchings/f1050/func_80099650.s")
+
+#pragma GLOBAL_ASM("asm/nonmatchings/f1050/func_80099728.s")
+
+#pragma GLOBAL_ASM("asm/nonmatchings/f1050/func_80099A78.s")
+
+#pragma GLOBAL_ASM("asm/nonmatchings/f1050/func_80099F88.s")
+
+#pragma GLOBAL_ASM("asm/nonmatchings/f1050/func_8009A498.s")
+
+#pragma GLOBAL_ASM("asm/nonmatchings/f1050/func_8009A5D8.s")
+
+#pragma GLOBAL_ASM("asm/nonmatchings/f1050/func_8009A674.s")
+
+#pragma GLOBAL_ASM("asm/nonmatchings/f1050/func_8009A708.s")
+
+#pragma GLOBAL_ASM("asm/nonmatchings/f1050/func_8009A904.s")
+
+#pragma GLOBAL_ASM("asm/nonmatchings/f1050/func_8009A954.s")
+
+#pragma GLOBAL_ASM("asm/nonmatchings/f1050/func_8009AAAC.s")
+
+#pragma GLOBAL_ASM("asm/nonmatchings/f1050/func_8009AB24.s")
+
+void func_8009AB54(int arg0, int arg1) {
+}
+
+void func_8009AB60(void) {}
+
+#pragma GLOBAL_ASM("asm/nonmatchings/f1050/func_8009AB68.s")
+
+#pragma GLOBAL_ASM("asm/nonmatchings/f1050/func_8009AC04.s")
+
+#pragma GLOBAL_ASM("asm/nonmatchings/f1050/func_8009ACB8.s")
+
+#pragma GLOBAL_ASM("asm/nonmatchings/f1050/func_8009ACEC.s")
+
+#pragma GLOBAL_ASM("asm/nonmatchings/f1050/func_8009AD84.s")

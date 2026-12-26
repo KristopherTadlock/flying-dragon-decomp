@@ -1,0 +1,457 @@
+[
+ {
+  "name": "func_80098E70",
+  "off": 14960,
+  "size": 28
+ },
+ {
+  "name": "func_8009AB54",
+  "off": 22356,
+  "size": 12
+ },
+ {
+  "name": "func_8009AB60",
+  "off": 22368,
+  "size": 8
+ },
+ {
+  "name": "func_8009B568",
+  "off": 24936,
+  "size": 8
+ },
+ {
+  "name": "func_8009B570",
+  "off": 24944,
+  "size": 8
+ },
+ {
+  "name": "func_8009BCD0",
+  "off": 26832,
+  "size": 48
+ },
+ {
+  "name": "func_8009F9A0",
+  "off": 42400,
+  "size": 8
+ },
+ {
+  "name": "func_800A1EE4",
+  "off": 51940,
+  "size": 36
+ },
+ {
+  "name": "func_800A3370",
+  "off": 57200,
+  "size": 8
+ },
+ {
+  "name": "func_800A34E4",
+  "off": 57572,
+  "size": 36
+ },
+ {
+  "name": "func_800A4400",
+  "off": 61440,
+  "size": 64
+ },
+ {
+  "name": "func_800A739C",
+  "off": 73628,
+  "size": 36
+ },
+ {
+  "name": "func_800A76F0",
+  "off": 74480,
+  "size": 24
+ },
+ {
+  "name": "func_800ABA5C",
+  "off": 91740,
+  "size": 36
+ },
+ {
+  "name": "func_800ABA80",
+  "off": 91776,
+  "size": 36
+ },
+ {
+  "name": "func_800AC66C",
+  "off": 94828,
+  "size": 8
+ },
+ {
+  "name": "func_800AC91C",
+  "off": 95516,
+  "size": 8
+ },
+ {
+  "name": "func_800AC924",
+  "off": 95524,
+  "size": 8
+ },
+ {
+  "name": "func_800ACA94",
+  "off": 95892,
+  "size": 32
+ },
+ {
+  "name": "func_800ACC78",
+  "off": 96376,
+  "size": 12
+ },
+ {
+  "name": "func_800AE02C",
+  "off": 101420,
+  "size": 12
+ },
+ {
+  "name": "func_800AF790",
+  "off": 107408,
+  "size": 144
+ },
+ {
+  "name": "func_800AF8FC",
+  "off": 107772,
+  "size": 8
+ },
+ {
+  "name": "func_800B4048",
+  "off": 126024,
+  "size": 20
+ },
+ {
+  "name": "func_800B51B4",
+  "off": 130484,
+  "size": 8
+ },
+ {
+  "name": "func_800C62D4",
+  "off": 200404,
+  "size": 32
+ },
+ {
+  "name": "func_800C9180",
+  "off": 212352,
+  "size": 12
+ },
+ {
+  "name": "func_800C947C",
+  "off": 213116,
+  "size": 20
+ },
+ {
+  "name": "func_800C9700",
+  "off": 213760,
+  "size": 48
+ },
+ {
+  "name": "func_800C97D8",
+  "off": 213976,
+  "size": 32
+ },
+ {
+  "name": "func_800C97F8",
+  "off": 214008,
+  "size": 32
+ },
+ {
+  "name": "func_800C9818",
+  "off": 214040,
+  "size": 32
+ },
+ {
+  "name": "func_800C9838",
+  "off": 214072,
+  "size": 32
+ },
+ {
+  "name": "func_800C98B8",
+  "off": 214200,
+  "size": 32
+ },
+ {
+  "name": "func_800C98D8",
+  "off": 214232,
+  "size": 32
+ },
+ {
+  "name": "func_800C98F8",
+  "off": 214264,
+  "size": 32
+ },
+ {
+  "name": "func_800C9A68",
+  "off": 214632,
+  "size": 32
+ },
+ {
+  "name": "func_800C9C28",
+  "off": 215080,
+  "size": 32
+ },
+ {
+  "name": "func_800C9C48",
+  "off": 215112,
+  "size": 32
+ },
+ {
+  "name": "func_800C9C68",
+  "off": 215144,
+  "size": 32
+ },
+ {
+  "name": "func_800C9DE4",
+  "off": 215524,
+  "size": 32
+ },
+ {
+  "name": "func_800CA994",
+  "off": 218516,
+  "size": 8
+ },
+ {
+  "name": "func_800CA9CC",
+  "off": 218572,
+  "size": 8
+ },
+ {
+  "name": "func_800CB1D8",
+  "off": 220632,
+  "size": 8
+ },
+ {
+  "name": "func_800CB8C0",
+  "off": 222400,
+  "size": 16
+ },
+ {
+  "name": "func_800CF1DC",
+  "off": 237020,
+  "size": 16
+ },
+ {
+  "name": "func_800D04A8",
+  "off": 241832,
+  "size": 32
+ },
+ {
+  "name": "func_800D04C8",
+  "off": 241864,
+  "size": 32
+ },
+ {
+  "name": "func_800D04E8",
+  "off": 241896,
+  "size": 32
+ },
+ {
+  "name": "func_800D07A0",
+  "off": 242592,
+  "size": 20
+ },
+ {
+  "name": "func_800D1CFC",
+  "off": 248060,
+  "size": 32
+ },
+ {
+  "name": "func_800D4A5C",
+  "off": 259676,
+  "size": 28
+ },
+ {
+  "name": "func_800DA798",
+  "off": 283544,
+  "size": 28
+ },
+ {
+  "name": "func_800DB4E4",
+  "off": 286948,
+  "size": 24
+ },
+ {
+  "name": "func_800E1628",
+  "off": 311848,
+  "size": 8
+ },
+ {
+  "name": "func_800E3F4C",
+  "off": 322380,
+  "size": 24
+ },
+ {
+  "name": "func_800E838C",
+  "off": 339852,
+  "size": 32
+ },
+ {
+  "name": "func_800E83AC",
+  "off": 339884,
+  "size": 8
+ },
+ {
+  "name": "func_800EA614",
+  "off": 348692,
+  "size": 8
+ },
+ {
+  "name": "func_800EAC08",
+  "off": 350216,
+  "size": 8
+ },
+ {
+  "name": "func_800EC620",
+  "off": 356896,
+  "size": 16
+ },
+ {
+  "name": "func_800ED7B4",
+  "off": 361396,
+  "size": 8
+ },
+ {
+  "name": "func_800F3300",
+  "off": 384768,
+  "size": 12
+ },
+ {
+  "name": "func_800F338C",
+  "off": 384908,
+  "size": 28
+ },
+ {
+  "name": "func_800F54F8",
+  "off": 393464,
+  "size": 8
+ },
+ {
+  "name": "func_80102050",
+  "off": 445520,
+  "size": 16
+ },
+ {
+  "name": "func_80102060",
+  "off": 445536,
+  "size": 16
+ },
+ {
+  "name": "func_801045F0",
+  "off": 455152,
+  "size": 32
+ },
+ {
+  "name": "func_80104C30",
+  "off": 456752,
+  "size": 32
+ },
+ {
+  "name": "func_80107F28",
+  "off": 469800,
+  "size": 24
+ },
+ {
+  "name": "func_80107F70",
+  "off": 469872,
+  "size": 8
+ },
+ {
+  "name": "func_80108510",
+  "off": 471312,
+  "size": 12
+ },
+ {
+  "name": "func_80109830",
+  "off": 476208,
+  "size": 16
+ },
+ {
+  "name": "func_8010A2DC",
+  "off": 478940,
+  "size": 8
+ },
+ {
+  "name": "func_8010A630",
+  "off": 479792,
+  "size": 8
+ },
+ {
+  "name": "func_8010AE40",
+  "off": 481856,
+  "size": 20
+ },
+ {
+  "name": "func_8010B040",
+  "off": 482368,
+  "size": 32
+ },
+ {
+  "name": "func_8010B250",
+  "off": 482896,
+  "size": 24
+ },
+ {
+  "name": "func_8010C3D0",
+  "off": 487376,
+  "size": 12
+ },
+ {
+  "name": "func_8010C6F0",
+  "off": 488176,
+  "size": 12
+ },
+ {
+  "name": "func_8010C700",
+  "off": 488192,
+  "size": 12
+ },
+ {
+  "name": "func_8010EF90",
+  "off": 498576,
+  "size": 8
+ },
+ {
+  "name": "func_80111AA8",
+  "off": 509608,
+  "size": 8
+ },
+ {
+  "name": "func_80114B10",
+  "off": 522000,
+  "size": 28
+ },
+ {
+  "name": "func_80115424",
+  "off": 524324,
+  "size": 24
+ },
+ {
+  "name": "func_80115800",
+  "off": 525312,
+  "size": 28
+ },
+ {
+  "name": "func_8011581C",
+  "off": 525340,
+  "size": 28
+ },
+ {
+  "name": "func_80115838",
+  "off": 525368,
+  "size": 8
+ },
+ {
+  "name": "func_80115840",
+  "off": 525376,
+  "size": 8
+ },
+ {
+  "name": "func_80115E20",
+  "off": 526880,
+  "size": 16
+ },
+ {
+  "name": "func_801161D0",
+  "off": 527824,
+  "size": 48
+ }
+]

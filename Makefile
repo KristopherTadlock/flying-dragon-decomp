@@ -40,14 +40,14 @@ $(BUILD)/asm/%.o: asm/%.s
 
 $(BUILD)/src/%.o: src/%.c
 	@mkdir -p $(dir $@)
-	$(IDO_CC) $(IDO_FLAGS) -o $@ $<
+	$(PYTHON) tools/asm-processor/build.py $(IDO_CC) -- mips-linux-gnu-as -march=vr4300 -mabi=32 -I include -- $(IDO_FLAGS) -o $@ $<
 
 $(BUILD)/assets/%.o: assets/%.bin
 	@mkdir -p $(dir $@)
 	$(OBJCOPY) -I binary -O elf32-tradbigmips --rename-section .data=.data,alloc,load,readonly,data,contents $< $@
 
 $(BUILD)/flyingdragon.elf: $(OBJS) flyingdragon.ld undefined_syms.txt undefined_syms_auto.txt undefined_funcs_auto.txt
-	$(LD) -T undefined_syms.txt -T undefined_syms_auto.txt -T undefined_funcs_auto.txt -T flyingdragon.ld \
+	$(LD) -T undefined_aliases.txt -T undefined_syms.txt -T undefined_syms_auto.txt -T undefined_funcs_auto.txt -T flyingdragon.ld \
 		-Map $(BUILD)/flyingdragon.map -o $@
 
 $(BUILD)/flyingdragon.z64: $(BUILD)/flyingdragon.elf
