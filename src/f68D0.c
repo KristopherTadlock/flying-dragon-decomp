@@ -42,7 +42,52 @@ short func_8009C174(void) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f68D0/func_8009CD20.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f68D0/func_8009CFE4.s")
+  
+struct Gfx_func_8009CFE4 { s32 unk0; s32 unk4; };
+extern s32 D_8012A084_func_8009CFE4;
+extern s32 D_8013F7C8_func_8009CFE4;
+extern s32 D_8013F848_func_8009CFE4;
+extern s32 D_8013F858_func_8009CFE4;
+extern s32 D_8013F868_func_8009CFE4;
+extern s32 D_8013F86C_func_8009CFE4;
+extern f32 D_8013F870_func_8009CFE4;
+extern f32 D_8013F874_func_8009CFE4;
+extern u16 D_8013F878_func_8009CFE4;
+extern struct Gfx_func_8009CFE4 *D_801696C8_func_8009CFE4[];
+void func_80103720_func_8009CFE4(s32 *, s32);
+void func_80104F00_func_8009CFE4(s32, u16 *, s32, s32, f32, f32, f32);
+void func_8009CFE4(s32 arg0) {
+    s32 pad[6];
+    s32 sp2C;
+    struct Gfx_func_8009CFE4 *g;
+    func_80104F00_func_8009CFE4(arg0, &D_8013F878_func_8009CFE4, D_8013F86C_func_8009CFE4, 0x3FAAAAAB, D_8013F870_func_8009CFE4, D_8013F874_func_8009CFE4, 1.0f);
+    sp2C = arg0 + 0x40;
+    func_80103720_func_8009CFE4(&D_8013F7C8_func_8009CFE4, sp2C);
+    if (D_8012A084_func_8009CFE4 != 0 || D_8013F868_func_8009CFE4 != 0) {
+        g = D_801696C8_func_8009CFE4[0];
+        D_801696C8_func_8009CFE4[0] = g + 1;
+        g->unk0 = 0x03840010; g->unk4 = (s32)&D_8013F848_func_8009CFE4;
+        g = D_801696C8_func_8009CFE4[0];
+        D_801696C8_func_8009CFE4[0] = g + 1;
+        g->unk0 = 0x03820010; g->unk4 = (s32)&D_8013F858_func_8009CFE4;
+    }
+    g = D_801696C8_func_8009CFE4[0];
+    D_801696C8_func_8009CFE4[0] = g + 1;
+    g->unk0 = 0xBC00000E;
+    g->unk4 = D_8013F878_func_8009CFE4;
+    g = D_801696C8_func_8009CFE4[0];
+    D_801696C8_func_8009CFE4[0] = g + 1;
+    g->unk0 = 0x01030040;
+    g->unk4 = arg0;
+    g = D_801696C8_func_8009CFE4[0];
+    D_801696C8_func_8009CFE4[0] = g + 1;
+    g->unk0 = 0x01010040;
+    g->unk4 = sp2C;
+    g = D_801696C8_func_8009CFE4[0];
+    D_801696C8_func_8009CFE4[0] = g + 1;
+    g->unk4 = 0;
+    g->unk0 = 0xE7000000;
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f68D0/func_8009D144.s")
 

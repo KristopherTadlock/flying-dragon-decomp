@@ -210,7 +210,50 @@ void func_800C8B40(S_func_800C8B40 *arg0) {
     func_8011DDC0_func_800C8B40(arg0->unk14);
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f313E0/func_800C8BE8.s")
+
+typedef struct { char pad0[0x14]; u16 unk14; char pad16[0x16]; } A_func_800C8BE8;
+typedef struct { char pad0[8]; int unk8; int unkC; char pad10[8]; } B_func_800C8BE8;
+typedef struct { u16 unk0; char pad2[0x76]; } C_func_800C8BE8;
+extern A_func_800C8BE8 *D_8020A7E0_func_800C8BE8;
+extern A_func_800C8BE8 *D_8020A7E4_func_800C8BE8;
+extern B_func_800C8BE8 *D_8020A7D0_func_800C8BE8;
+extern C_func_800C8BE8 *D_8020A7DC_func_800C8BE8;
+extern int **D_8020A7EC_func_800C8BE8;
+extern int **D_8020A7F0_func_800C8BE8;
+extern int **D_8020A7F4_func_800C8BE8;
+void func_800C8BE8(void) {
+    int i;
+    A_func_800C8BE8 *p;
+    A_func_800C8BE8 *q;
+    B_func_800C8BE8 *r;
+    C_func_800C8BE8 *s;
+    for (i = 0, p = D_8020A7E0_func_800C8BE8, q = D_8020A7E4_func_800C8BE8; i < 7; i++, p++, q++) {
+        p->unk14 = -1;
+        q->unk14 = -1;
+    }
+    r = D_8020A7D0_func_800C8BE8;
+    for (i = 0; i < 0x1A; i++, r++) {
+        r->unk8 = 0;
+        r->unkC = 0;
+    }
+    i = 0;
+    s = D_8020A7DC_func_800C8BE8;
+    if (D_8020A7EC_func_800C8BE8 != 0 && *D_8020A7EC_func_800C8BE8 != 0) {
+        i++;
+        s++;
+    }
+    if (D_8020A7F0_func_800C8BE8 != 0 && *D_8020A7F0_func_800C8BE8 != 0) {
+        i++;
+        s++;
+    }
+    if (D_8020A7F4_func_800C8BE8 != 0 && *D_8020A7F4_func_800C8BE8 != 0) {
+        i++;
+        s++;
+    }
+    for (; i < 0x22; i++, s++) {
+        s->unk0 = 0;
+    }
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f313E0/func_800C8CD8.s")
 
