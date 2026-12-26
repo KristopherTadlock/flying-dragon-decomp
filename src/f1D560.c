@@ -42,7 +42,51 @@ void func_800B29E0(struct Src_func_800B29E0 *arg0, s32 arg1, s32 arg2) {
     }
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f1D560/func_800B2A68.s")
+
+
+typedef struct { char pad[8]; f32 f8; f32 fC; f32 f10; f32 f14; s16 f18; s16 f1A; u8 f1C; char pad2[3]; f32 f20; f32 f24; f32 f28; f32 f2C; s16 f30; s16 f32; u8 f34; char pad3[3]; f32 f38; f32 f3C; f32 f40; } Out_func_800B2A68;
+typedef struct { f32 f0; f32 f4; f32 f8; f32 fC; s16 f10; char pad[2]; f32 f14; f32 f18; f32 f1C; f32 f20; s16 f24; } In_func_800B2A68;
+typedef struct { char pad[0x27C]; s32 f27C; char pad2[0x39]; u8 f2B9; char pad3[0x1E]; } P_func_800B2A68;
+extern s32 D_80209004_func_800B2A68;
+extern In_func_800B2A68 D_80209008_func_800B2A68;
+extern P_func_800B2A68 *D_801224C0_func_800B2A68;
+extern f32 D_8020C2AC_func_800B2A68;
+extern f32 D_8020C2B0_func_800B2A68;
+extern f32 D_8020C2B4_func_800B2A68;
+void *func_800B2F00_func_800B2A68(s32);
+void func_800B2EA8_func_800B2A68(void *, s32, s32);
+void func_800B2A68(void) {
+    Out_func_800B2A68 *o;
+    P_func_800B2A68 *p;
+    P_func_800B2A68 *q;
+    if (D_80209004_func_800B2A68 == 0) {
+        o = func_800B2F00_func_800B2A68(0x44);
+        func_800B2EA8_func_800B2A68(o, 3, 0x44);
+        p = D_801224C0_func_800B2A68; q = D_801224C0_func_800B2A68 + 1; o->f18 = 0;
+        if (p->f27C != 0) {
+            o->f18 |= 1;
+        }
+        o->f8 = D_80209008_func_800B2A68.f0;
+        o->fC = D_80209008_func_800B2A68.f4;
+        o->f10 = D_80209008_func_800B2A68.f8;
+        o->f14 = D_80209008_func_800B2A68.fC;
+        o->f1A = D_80209008_func_800B2A68.f10;
+        o->f1C = p->f2B9;
+        o->f30 = 0;
+        if (q->f27C != 0) {
+            o->f30 |= 1;
+        }
+        o->f20 = D_80209008_func_800B2A68.f14;
+        o->f24 = D_80209008_func_800B2A68.f18;
+        o->f28 = D_80209008_func_800B2A68.f1C;
+        o->f2C = D_80209008_func_800B2A68.f20;
+        o->f32 = D_80209008_func_800B2A68.f24;
+        o->f34 = q->f2B9;
+        o->f38 = D_8020C2B4_func_800B2A68;
+        o->f3C = D_8020C2AC_func_800B2A68;
+        o->f40 = D_8020C2B0_func_800B2A68;
+    }
+}
 
 struct Src_func_800B2B80{char pad0[0x10];int i10;char pad1[4];float f18;char pad2[4];float f20;char pad3[4];float f28;char pad4[0xd4];float f100;};
 struct Dst_func_800B2B80{float a;float b;float c;float d;short s;};

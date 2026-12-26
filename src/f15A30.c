@@ -145,7 +145,28 @@ void func_800AB7E0(u8 arg0) {
     func_80109A80_func_800AB7E0(&D_802008D0_func_800AB7E0, D_801295B4_func_800AB7E0->unk4);
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f15A30/func_800AB910.s")
+int func_800ABA80_func_800AB910(void);
+void func_800ABA5C_func_800AB910(void);
+void func_80096730_func_800AB910(int, int, int);
+typedef struct { int unk0; int unk4; } Elem_func_800AB910;
+typedef struct { short unk0; short unk2; } Hdr_func_800AB910;
+extern Hdr_func_800AB910 *D_801295B8_func_800AB910;
+extern int D_80200A48_func_800AB910;
+int func_800AB910(int arg0) {
+    int a1; int a2; int x; Elem_func_800AB910 *p;
+    if (func_800ABA80_func_800AB910() != 0) {
+        func_800ABA5C_func_800AB910();
+        while (func_800ABA80_func_800AB910() != 0) {}
+    }
+    arg0 -= 2;
+    a1 = arg0;
+    p = (Elem_func_800AB910 *)D_801295B8_func_800AB910;
+    if (((Hdr_func_800AB910 *)p)->unk2 < a1) return 0;
+    a2 = p[a1 + 1].unk0; x = p[a1].unk4;
+    if (a2 & 1) a2 += 1;
+    func_80096730_func_800AB910(x, D_80200A48_func_800AB910, a2);
+    return 1;
+}
 
 
 struct S_func_800AB9B4 { char pad[0x2C]; s32 f2C; };
