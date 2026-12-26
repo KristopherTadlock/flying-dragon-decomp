@@ -206,7 +206,33 @@ int func_800C9AB8(int a0) {
     return func_800C9490_func_800C9AB8(a0, 5, 10, 0, 3);
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f33D00/func_800C9AE8.s")
+
+  
+struct T_func_800C9AE8{char pad[0x14];u16 f14;u16 f16;};
+struct A_func_800C9AE8{u16 f0;char pad[0xC-2];s32 fC;char pad2[0x38-0x10];float f38;char pad3[0x5C-0x3C];u8 f5C;char pad4[1];u8 f5E;char pad5[0x74-0x5F];struct T_func_800C9AE8*f74;};
+extern s32 D_80208FA0_func_800C9AE8; extern char D_80135C10[];
+void func_800B3A40_func_800C9AE8(s32,u16,s32,s32,s32,s32,s32,float,s32,s32);
+void func_800AC384_func_800C9AE8(s32);
+void func_800C8CD8_func_800C9AE8(struct A_func_800C9AE8*,s32,s32,s32,s32,s32,void*);
+s32 func_800C9AE8(struct A_func_800C9AE8*arg0){
+ if(arg0->f38<0.0f || (arg0->f0&0x5000)){
+  arg0->fC=0;
+  arg0->f0|=0x5000;
+  if(arg0->f5C==0){
+   if(D_80208FA0_func_800C9AE8==0) func_800B3A40_func_800C9AE8(arg0->f0,arg0->f74->f16,0,0,0,0,0,0.0f,0,0);
+   func_800AC384_func_800C9AE8(0x81); func_800AC384_func_800C9AE8(0x90); func_800AC384_func_800C9AE8(0x96);
+  }
+  if(arg0->f5E==0){
+   func_800C8CD8_func_800C9AE8(arg0,0x19,0,0xF,5,0x1A,D_80135C10+arg0->f5C*8);
+   arg0->f5C++;
+   arg0->f5E=2;
+   if(arg0->f5C>=8){ arg0->f74->f14=0xFFFF; return 0; }
+  } else {
+   arg0->f5E--;
+  }
+ }
+ return 1;
+}
 
 extern int func_800C9730_func_800C9C28(int, int);
 int func_800C9C28(int a) { return func_800C9730_func_800C9C28(a, 0); }
@@ -253,12 +279,12 @@ void func_800C9E04(s32 arg0) {
 
 
 typedef struct { char pad[0x38]; float unk38; } S_func_800C9E34;
-extern char D_80135C10[];
+extern char D_80135C10_func_800C9E34[];
 void func_800C8CD8_func_800C9E34(S_func_800C9E34 *, int, int, int, int, int, char *);
 void func_800C9730_func_800C9E34(S_func_800C9E34 *, int);
 void func_800C9E34(S_func_800C9E34 *a) {
     if (a->unk38 < 0.0f) {
-        func_800C8CD8_func_800C9E34(a, 0x25, 0, 0x96, 6, 16, D_80135C10);
+        func_800C8CD8_func_800C9E34(a, 0x25, 0, 0x96, 6, 16, D_80135C10_func_800C9E34);
     }
     func_800C9730_func_800C9E34(a, 10);
 }
