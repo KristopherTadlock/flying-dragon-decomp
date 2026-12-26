@@ -80,6 +80,11 @@
   "size": 28
  },
  {
+  "func": "func_800CA220",
+  "off": 657520,
+  "size": 60
+ },
+ {
   "func": "func_800CA4A0",
   "off": 657584,
   "size": 32
@@ -93,6 +98,11 @@
   "func": "func_800CE4EC",
   "off": 657792,
   "size": 40
+ },
+ {
+  "func": "func_800CE828",
+  "off": 657832,
+  "size": 52
  },
  {
   "func": "func_800CFC40",
@@ -158,6 +168,11 @@
   "func": "func_800F5500",
   "off": 661072,
   "size": 20
+ },
+ {
+  "func": "func_800F558C",
+  "off": 661096,
+  "size": 60
  },
  {
   "func": "func_800F8218",

@@ -14,5 +14,3 @@ void func_800CA190(S_func_800CA190 *arg0, int arg1, T_func_800CA190 *arg2, float
     arg2->unk4 = -arg0->unk100;
     func_800C8EB0_func_800CA190(arg1, arg2, arg3, arg0);
 }
-
-#pragma GLOBAL_ASM("asm/nonmatchings/f34D90/func_800CA220.s")

@@ -287,7 +287,63 @@ int func_80098BAC(int arg0) {
     return 0;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f1050/func_80098BE4.s")
+
+
+
+
+
+
+
+
+extern s32 D_8013F96C_func_80098BE4;
+extern u16 D_8013F976_func_80098BE4;
+extern u16 D_8013F982_func_80098BE4;
+void func_80098BE4(s16 *a0, s16 *a1, s16 *a2, s16 *a3) {
+    u16 in;
+    u16 v;
+    if (D_8013F96C_func_80098BE4 != 0) {
+        in = D_8013F976_func_80098BE4;
+        v = 0;
+        if (in & 0x800) v |= 0x1000;
+        if (in & 0x400) v |= 0x2000;
+        if (in & 0x200) v |= 0x4000;
+        if (in & 0x100) v |= 0x8000;
+        if (in & 0x8) v |= 0x40;
+        if (in & 0x4) v |= 0x200;
+        if (in & 0x2) v |= 0x80;
+        if (in & 0x1) v |= 0x100;
+        if (in & 0x20) v |= 0x20;
+        if (in & 0x10) v |= 0x10;
+        if (in & 0x8000) v |= 0x8;
+        if (in & 0x4000) v |= 0x4;
+        if (in & 0x1000) v |= 0x800;
+        if (in & 0x2000) v |= 0x400;
+        if (in & 0x40) v |= 0x1;
+        if (in & 0x80) v |= 0x2;
+        *a1 = ~*a0 & v;
+        *a0 = v;
+        in = D_8013F982_func_80098BE4;
+        v = 0;
+        if (in & 0x800) v |= 0x1000;
+        if (in & 0x400) v |= 0x2000;
+        if (in & 0x200) v |= 0x4000;
+        if (in & 0x100) v |= 0x8000;
+        if (in & 0x8) v |= 0x40;
+        if (in & 0x4) v |= 0x200;
+        if (in & 0x2) v |= 0x80;
+        if (in & 0x1) v |= 0x100;
+        if (in & 0x20) v |= 0x20;
+        if (in & 0x10) v |= 0x10;
+        if (in & 0x8000) v |= 0x8;
+        if (in & 0x4000) v |= 0x4;
+        if (in & 0x1000) v |= 0x800;
+        if (in & 0x2000) v |= 0x400;
+        if (in & 0x40) v |= 0x1;
+        if (in & 0x80) v |= 0x2;
+        *a3 = ~*a2 & v;
+        *a2 = v;
+    }
+}
 
 struct S_func_80098E40{char pad[0xc];int x;};int func_8011CA88();void func_8011D370();void func_80098E40(struct S_func_80098E40 *a,int b,int c){func_8011D370(func_8011CA88(a->x,b,c),c);}
 

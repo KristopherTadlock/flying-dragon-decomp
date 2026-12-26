@@ -1,10 +1,8 @@
 #include "common.h"
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f6018C/func_800F558C.s")
+#pragma GLOBAL_ASM("asm/nonmatchings/f6040C/func_800F580C.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f6018C/func_800F580C.s")
-
-#pragma GLOBAL_ASM("asm/nonmatchings/f6018C/func_800F5A8C.s")
+#pragma GLOBAL_ASM("asm/nonmatchings/f6040C/func_800F5A8C.s")
 
 typedef struct { char pad[0x126]; unsigned short unk126; char pad2[0x28]; unsigned short unk150; unsigned short unk152; char pad3[0x3C]; int unk190; } S_func_800F7280;
 typedef struct { char pad[0x14]; short unk14; } T_func_800F7280;
@@ -97,7 +95,7 @@ int func_800F73C0(void) {
     return 0;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f6018C/func_800F747C.s")
+#pragma GLOBAL_ASM("asm/nonmatchings/f6040C/func_800F747C.s")
 
 typedef struct { char pad[0x18]; float unk18; float unk1C; float unk20; char pad2[0x2C-0x24]; float unk2C; short unk30; char pad4[0x37-0x32]; unsigned char unk37; char pad5[0x3E-0x38]; unsigned char unk3E; unsigned char unk3F; char pad6[0x45-0x40]; unsigned char unk45; char pad7[0x49-0x46]; unsigned char unk49; char pad8[0x88-0x4A]; unsigned char unk88; char pad9[0x104-0x89]; int unk104; char pad10[0x2C0-0x108]; unsigned char unk2C0; } S_func_800F807C;
 extern S_func_800F807C *D_8020AD74_func_800F807C;
