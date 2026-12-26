@@ -133,7 +133,32 @@ float func_80098794(float a, float b, float c) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f1050/func_800987F8.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f1050/func_80098888.s")
+extern double D_80134800;
+extern double D_80134808;
+extern double D_80134810;
+extern double D_80134818;
+float func_80098888(float arg0, float arg1, float arg2) {
+    float d;
+    float ad;
+    float r;
+    d = arg1 - arg0;
+    if (arg1 < arg0) {
+        if ((double)d < D_80134800) {
+            d = (float)((double)d + D_80134808);
+        }
+    } else {
+        if ((double)d > D_80134810) {
+            d = (float)((double)d - D_80134818);
+        }
+    }
+    ad = 0 < d ? d : -d;
+    if (d >= 0) {
+        if (ad <= arg2) r = arg1; else r = arg0 + arg2;
+    } else {
+        if (ad <= arg2) r = arg1; else r = arg0 - arg2;
+    }
+    return r;
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f1050/func_80098980.s")
 
@@ -394,7 +419,8 @@ void func_8009AC04(void) {
     }
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f1050/func_8009ACB8.s")
+typedef struct{u16 unk0;u16 unk2;}S_func_8009ACB8;extern S_func_8009ACB8 D_80122450_func_8009ACB8;extern int D_80122460_func_8009ACB8;
+int func_8009ACB8(void){if(D_80122450_func_8009ACB8.unk2&1){D_80122450_func_8009ACB8.unk2=0;D_80122450_func_8009ACB8.unk0=0;}return D_80122460_func_8009ACB8=0;}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f1050/func_8009ACEC.s")
 

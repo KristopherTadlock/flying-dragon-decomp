@@ -152,4 +152,19 @@ func_8010AE40_func_800AC160(D_80200A50_func_800AC160,D_80200AB8_func_800AC160[a0
 func_8010B040(D_80200A50_func_800AC160);
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f15A30/func_800AC1B4.s")
+typedef struct { char pad[0xe]; short fE; } T_func_800AC1B4;
+extern T_func_800AC1B4 *D_80200AA8_func_800AC1B4[];
+extern short *D_80200AB8_func_800AC1B4[];
+extern char D_80200A50_func_800AC1B4[];
+void func_8010AE40_func_800AC1B4(char *, short);
+int func_8010B040_func_800AC1B4(char *);
+int func_800AC1B4(unsigned char arg0) {
+    int i;
+    for (i = 0; i < (unsigned int)D_80200AA8_func_800AC1B4[arg0]->fE; i++) {
+        func_8010AE40_func_800AC1B4(D_80200A50_func_800AC1B4, D_80200AB8_func_800AC1B4[arg0][i]);
+        if (func_8010B040_func_800AC1B4(D_80200A50_func_800AC1B4) == 1) {
+            return i;
+        }
+    }
+    return -1;
+}

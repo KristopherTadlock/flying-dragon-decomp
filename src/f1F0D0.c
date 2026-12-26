@@ -571,7 +571,28 @@ int func_800BB5EC(int a0) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f1F0D0/func_800BB768.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f1F0D0/func_800BB8D8.s")
+extern unsigned char D_80209268[];
+extern int D_80209278;
+extern unsigned char D_8012C3AC[];
+extern unsigned char D_8012C3B8[];
+int func_800BAEC4(int);
+void func_800BB8D8(void) {
+    int i;
+    for (i = 0; i < 0x10; i++) {
+        D_80209268[i] = 0xFF;
+    }
+    if (func_800BAEC4(0x6E) == 0) {
+        for (i = 0; i < 12; i++) {
+            D_80209268[i] = D_8012C3AC[i];
+        }
+        D_80209278 = 8;
+    } else {
+        for (i = 0; i < 12; i++) {
+            D_80209268[i] = D_8012C3B8[i];
+        }
+        D_80209278 = 9;
+    }
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f1F0D0/func_800BB9C4.s")
 
@@ -776,7 +797,39 @@ int func_800BD90C(void) {
 int func_8009B2A4_func_800BD980();
 int func_800BD980(int arg0) { if (arg0 != 0) { return func_8009B2A4_func_800BD980(0, arg0 + 0x13, arg0); } return 1; }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f1F0D0/func_800BD9B8.s")
+typedef struct { int a; int b; int c; int d; } E_func_800BD9B8;
+extern int D_80209190;
+extern int D_8020919C;
+extern int D_8020C038_func_800BD9B8;
+extern int D_80209168_func_800BD9B8;
+extern char D_8020FE80_func_800BD9B8[];
+extern E_func_800BD9B8 D_8012CBC8[];
+extern int D_802091D8;
+extern int D_802091D4;
+extern int D_802091D0;
+extern int D_802091CC;
+int func_800BDAB8_func_800BD9B8(void);
+void func_800A1CF4_func_800BD9B8(char *);
+void func_800BD9B8(int arg0) {
+    int v;
+    if (arg0 == 2) {
+        D_80209190 = 6;
+    } else {
+        v = func_800BDAB8_func_800BD9B8();
+        if (v == D_80209190) {
+            D_8020919C++;
+        } else {
+            D_8020919C = 0;
+        }
+        D_80209190 = v;
+    }
+    (D_8020FE80_func_800BD9B8 + D_8020C038_func_800BD9B8 * 0x58 + D_80209168_func_800BD9B8 * 8)[0x2D39] = D_80209190;
+    func_800A1CF4_func_800BD9B8(D_8020FE80_func_800BD9B8);
+    D_802091D8 = D_8012CBC8[arg0].a;
+    D_802091D4 = D_8012CBC8[arg0].b;
+    D_802091D0 = D_8012CBC8[arg0].c;
+    D_802091CC = D_8012CBC8[arg0].d;
+}
 
 extern int D_80209164;
 extern int D_80209168_func_800BDAB8;

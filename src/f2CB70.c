@@ -39,7 +39,11 @@ int func_800C2300(int a, int b, int c, int d, int e, int f) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f2CB70/func_800C2A1C.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f2CB70/func_800C2AB8.s")
+typedef struct{u16 f[6];}E_func_800C2AB8;typedef struct{char pad[0x11D4];E_func_800C2AB8 arr[1];}S_func_800C2AB8;extern S_func_800C2AB8 D_8020FE80;extern int D_8020C038;
+int func_800C2AB8(u16 *a0){int i;for(i=0;i<6;i++)
+a0[i]=D_8020FE80.arr[D_8020C038].f[i];
+a0[i]=0xFF80;
+return i;}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f2CB70/func_800C2BA0.s")
 
