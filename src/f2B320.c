@@ -74,7 +74,20 @@ void func_800C0974(struct S_func_800C0974 *arg0, struct S_func_800C0974 *arg1) {
     arg1->f12 = arg0->f12;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f2B320/func_800C09D0.s")
+      
+typedef struct { s16 unk0; s16 unk2; s16 unk4; s16 unk6; s16 unk8; s16 unkA; u8 unkC; u8 unkD; u8 unkE; u8 unkF; } S_func_800C09D0;
+extern S_func_800C09D0 D_80122450;
+S_func_800C09D0 *func_800C09D0(s32 arg0) {
+    D_80122450.unk0 = arg0;
+    D_80122450.unk2 = 0;
+    D_80122450.unk4 = 0;
+    D_80122450.unk6 = 0;
+    D_80122450.unk8 = 0x140;
+    D_80122450.unkA = 0xF0;
+    D_80122450.unkC = D_80122450.unkD = D_80122450.unkE = 0;
+    D_80122450.unkF = 0x80;
+    return &D_80122450;
+}
 
       
 
@@ -171,6 +184,40 @@ void func_800C1A64(struct S_func_800C1A64 *arg0) {
     func_800AE038_func_800C1A64(arg0->unk0, arg0->unk4, arg0->unk6, arg0->unk8, arg0->unkA, arg0->unkC, arg0->unkE, arg0->unk10, arg0->unk12, arg0->unk14, arg0->unk16);
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f2B320/func_800C1AF0.s")
+typedef struct { int unk0; char pad[4]; int unk8; char pad2[8]; int *unk14; } S_func_800C1AF0;
+extern char D_8012CF3C;
+extern int D_8020FED4;
+void func_800C082C_func_800C1AF0();
+int *func_800C0A68_func_800C1AF0();
+void func_800C0B00_func_800C1AF0();
+void func_800AC384_func_800C1AF0();
+void func_800C1BE4_func_800C1AF0();
+int func_800C1AF0(S_func_800C1AF0 *arg0) {
+    func_800C082C_func_800C1AF0(3);
+    if (arg0->unk8 != 0) {
+        arg0->unk8--;
+    } else {
+        switch (arg0->unk0) {
+        case 0:
+            arg0->unk14 = func_800C0A68_func_800C1AF0(1);
+            func_800C0B00_func_800C1AF0(arg0->unk14, 0xF, 0x30, 0x80, &D_8012CF3C);
+            if (D_8020FED4 != 0) {
+                arg0->unk8 = 6;
+            } else {
+                arg0->unk8 = 0xC;
+            }
+            arg0->unk0++;
+            func_800AC384_func_800C1AF0(0x23);
+            break;
+        case 1:
+            if (*arg0->unk14 == 0) {
+                return 0;
+            }
+            break;
+        }
+    }
+    func_800C1BE4_func_800C1AF0(arg0->unk14);
+    return 1;
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f2B320/func_800C1BE4.s")

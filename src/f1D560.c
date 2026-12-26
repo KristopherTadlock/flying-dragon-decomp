@@ -159,14 +159,49 @@ void func_800B31B4(void) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f1D560/func_800B322C.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f1D560/func_800B32EC.s")
+      
+typedef struct { char pad[8]; u8 unk8; char pad9; u16 unkA; s16 unkC; char padE[2]; f32 unk10; } S_func_800B32EC;
+typedef struct { char pad[0x174]; s16 unk174; char pad176[0x146]; s32 unk2BC; char pad2C0[0x18]; } T_func_800B32EC;
+extern S_func_800B32EC *D_80208FB4;
+extern s32 D_80208FB8;
+extern T_func_800B32EC *D_801224C0_func_800B32EC;
+void func_800B2ED4_func_800B32EC(); void func_800AFCA0_func_800B32EC(); void func_800B103C_func_800B32EC(); void func_800B06C0_func_800B32EC();
+void func_800B085C_func_800B32EC(); void func_800B0E40_func_800B32EC(); void func_800B1184_func_800B32EC(); void func_800B03E4_func_800B32EC(); void func_800B3A0C_func_800B32EC();
+void func_800B32EC(void) {
+    u8 v;
+    s16 flag;
+    u8 sp2B;
+    u8 sp2A;
+    S_func_800B32EC *p;
+    T_func_800B32EC *q;
+    p = D_80208FB4;
+    func_800B2ED4_func_800B32EC(p, &sp2B, &sp2A);
+    v = p->unk8;
+    if (v != 0) {
+        flag = 2;
+    } else {
+        flag = 1;
+    }
+    D_80208FB8 |= flag;
+    q = &D_801224C0_func_800B32EC[v];
+    q->unk2BC = (s32)p->unk10;
+    q->unk174 = p->unkC;
+    func_800AFCA0_func_800B32EC(q, p->unkA, 0, &D_80208FB8);
+    func_800B103C_func_800B32EC(q);
+    func_800B06C0_func_800B32EC(q, p->unkA, 0);
+    func_800B085C_func_800B32EC(q);
+    func_800B0E40_func_800B32EC(q);
+    func_800B1184_func_800B32EC(q);
+    func_800B03E4_func_800B32EC(q);
+    func_800B3A0C_func_800B32EC(sp2A);
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f1D560/func_800B33E0.s")
 
 
 struct A_func_800B3508 { char pad[8]; u8 f8; };
 struct B_func_800B3508 { char pad[0x2C3]; u8 f2C3; char pad2[0x2D8-0x2C4]; };
-extern struct A_func_800B3508 *D_80208FB4;
+extern struct A_func_800B3508 *D_80208FB4_func_800B3508;
 extern struct B_func_800B3508 *D_801224C0_func_800B3508;
 void func_800B2ED4_func_800B3508();
 void func_800B3A0C_func_800B3508();
@@ -175,7 +210,7 @@ void func_800B3508(void) {
     u8 x;
     u8 y;
     struct A_func_800B3508 *p;
-    p = D_80208FB4;
+    p = D_80208FB4_func_800B3508;
     func_800B2ED4_func_800B3508(p, &x, &y);
     q = &D_801224C0_func_800B3508[p->f8];
     q->f2C3 = 2;

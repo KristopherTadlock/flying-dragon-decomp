@@ -1,6 +1,17 @@
 #include "common.h"
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f64440/func_800F9840.s")
+
+typedef struct { char pad[0xA2]; unsigned short xA2; unsigned short xA4; char pad2[2]; unsigned char xA8; unsigned char a[9]; unsigned char b[9]; } Dst_func_800F9840;
+typedef struct { char pad[0x114]; unsigned char a[1][9]; char pad2[9]; unsigned char b[1][9]; } G_func_800F9840;
+extern G_func_800F9840 D_8020FE80;
+void func_800F9840(Dst_func_800F9840 *arg0, int arg1) {
+    int i;
+    arg0->xA2 = 0; arg0->xA4 = 0; arg0->xA8 = 0;
+    for (i = 0; i < 9; i++) {
+        arg0->a[i] = D_8020FE80.a[arg1][i];
+        arg0->b[i] = D_8020FE80.b[arg1][i];
+    }
+}
 
 
 struct Elem_func_800F98D8 { char pad[0x2FC]; };

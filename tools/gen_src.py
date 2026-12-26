@@ -58,7 +58,7 @@ def main():
                 # conflicting extern/prototype for an already-declared
                 # symbol: rename to a per-function alias (linker resolves
                 # it to the same address, see undefined_aliases.txt)
-                decl_names = re.findall(r'extern\s+struct\s*\{[^}]*\}\s*(\w+)', code)
+                decl_names = re.findall(r'extern\s+struct\s*\{[^}]*\}\s*(\w+)', code) + re.findall(r'extern[^;]*\(\*(\w+)\)', code)
                 for line in code.splitlines():
                     for stmt in line.split(";"):
                         m = re.match(r"\s*extern\s+.*?\b(\w+)\s*(?:\[[^]]*\])?\s*$", stmt)

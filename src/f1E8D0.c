@@ -62,4 +62,39 @@ void func_800B4304(int arg0, unsigned short arg1) {
     }
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f1E8D0/func_800B43D8.s")
+void func_800B40E4_func_800B43D8();
+void func_800B424C_func_800B43D8();
+typedef struct { char pad[0x24]; } S_func_800B43D8;
+extern S_func_800B43D8 D_8012A8F0[];
+extern int D_8016B528_func_800B43D8;
+void func_800B43D8(int arg0, unsigned short arg1) {
+    unsigned char buf1[0x10];
+    unsigned char buf2[0x10];
+    unsigned char buf3[0x10];
+    unsigned char *p1;
+    unsigned char *p2;
+    unsigned char *p3;
+    char *p;
+    int count;
+    int i;
+    if (D_8016B528_func_800B43D8 != 0) {
+        func_800B40E4_func_800B43D8(arg0, buf1, buf2, buf3);
+        p1 = buf1;
+        p2 = buf2;
+        p3 = buf3;
+        p = (char *)&D_8012A8F0[arg0];
+        for (count = 0, i = 0; i < 13; i++) {
+            if (*p3 != 0) {
+                func_800B424C_func_800B43D8(*p2, *p1, *p2, p, arg1);
+                count++;
+                p += 4;
+                if (count >= 9) {
+                    break;
+                }
+            }
+            p1++;
+            p2++;
+            p3++;
+        }
+    }
+}
