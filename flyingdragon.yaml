@@ -479,9 +479,25 @@ segments:
     bss_size: 0xB270
     subsegments:
       - [0xA9BE0, c, ov1]
+      - [0xB0F48, c, ov1_func_8031D148]
+      - [0xB107C, c, ov1_B107C]
+      - [0xB2CE8, c, ov1_func_8031EEE8]
+      - [0xB2DC8, c, ov1_B2DC8]
+      - [0xDF158, c, ov1_func_8034B358]
+      - [0xDF264, c, ov1_DF264]
+      - [0xE128C, c, ov1_func_8034D48C]
+      - [0xE1304, c, ov1_E1304]
       - [0xE4708, c, ov1_E4708]
       - [0xE4710, c, ov1_E4710]
       - [0xE5360, data]
+      - [0xEBF50, data, rodata_func_8031D148]
+      - [0xEBF74, data]
+      - [0xEC01C, data, rodata_func_8031EEE8]
+      - [0xEC040, data]
+      - [0xEC9B8, data, rodata_func_8034B358]
+      - [0xEC9E4, data]
+      - [0xECA34, data, rodata_func_8034D48C]
+      - [0xECA60, data]
       - { type: bss, vram: 0x8035A780 }
 
   - type: bin

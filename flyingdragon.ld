@@ -1175,11 +1175,19 @@ SECTIONS
 
     overlay1_ROM_START = __romPos;
     overlay1_VRAM = ADDR(.overlay1);
-    .overlay1 0x80315DE0 : AT(overlay1_ROM_START) SUBALIGN(16)
+    .overlay1 0x80315DE0 : AT(overlay1_ROM_START) SUBALIGN(4)
     {
         FILL(0x00000000);
         overlay1_TEXT_START = .;
         build/src/ov1.o(.text);
+        build/src/ov1_func_8031D148.o(.text);
+        build/src/ov1_B107C.o(.text);
+        build/src/ov1_func_8031EEE8.o(.text);
+        build/src/ov1_B2DC8.o(.text);
+        build/src/ov1_func_8034B358.o(.text);
+        build/src/ov1_DF264.o(.text);
+        build/src/ov1_func_8034D48C.o(.text);
+        build/src/ov1_E1304.o(.text);
         build/src/ov1_E4708.o(.text);
         . = . + 8;
         build/src/ov1_E4710.o(.text);
@@ -1188,14 +1196,34 @@ SECTIONS
         overlay1_TEXT_SIZE = ABSOLUTE(overlay1_TEXT_END - overlay1_TEXT_START);
         overlay1_DATA_START = .;
         build/src/ov1.o(.data);
+        build/src/ov1_func_8031D148.o(.data);
+        build/src/ov1_B107C.o(.data);
+        build/src/ov1_func_8031EEE8.o(.data);
+        build/src/ov1_B2DC8.o(.data);
+        build/src/ov1_func_8034B358.o(.data);
+        build/src/ov1_DF264.o(.data);
+        build/src/ov1_func_8034D48C.o(.data);
+        build/src/ov1_E1304.o(.data);
         build/src/ov1_E4708.o(.data);
         build/src/ov1_E4710.o(.data);
         build/asm/data/E5360.data.o(.data);
+        build/src/ov1_func_8031D148.o(.rodata);
+        build/asm/data/EBF74.data.o(.data);
+        build/src/ov1_func_8031EEE8.o(.rodata);
+        build/asm/data/EC040.data.o(.data);
+        build/src/ov1_func_8034B358.o(.rodata);
+        build/asm/data/EC9E4.data.o(.data);
+        build/src/ov1_func_8034D48C.o(.rodata);
+        build/asm/data/ECA60.data.o(.data);
         . = ALIGN(., 16);
         overlay1_DATA_END = .;
         overlay1_DATA_SIZE = ABSOLUTE(overlay1_DATA_END - overlay1_DATA_START);
         overlay1_RODATA_START = .;
         build/src/ov1.o(.rodata);
+        build/src/ov1_B107C.o(.rodata);
+        build/src/ov1_B2DC8.o(.rodata);
+        build/src/ov1_DF264.o(.rodata);
+        build/src/ov1_E1304.o(.rodata);
         build/src/ov1_E4708.o(.rodata);
         build/src/ov1_E4710.o(.rodata);
         . = ALIGN(., 16);

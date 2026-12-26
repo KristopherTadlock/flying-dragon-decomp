@@ -98,6 +98,21 @@
  "A2148.data": {
   "data": 31384
  },
+ "E5360.data": {
+  "data": 27632
+ },
+ "EBF74.data": {
+  "data": 168
+ },
+ "EC040.data": {
+  "data": 2424
+ },
+ "EC9E4.data": {
+  "data": 80
+ },
+ "ECA60.data": {
+  "data": 6944
+ },
  "f1050": {
   "text": 13016
  },
@@ -1134,12 +1149,40 @@
   "text": 9432
  },
  "ov1": {
-  "text": 240424
+  "text": 29544
+ },
+ "ov1_B107C": {
+  "text": 7276
+ },
+ "ov1_B2DC8": {
+  "text": 181136
+ },
+ "ov1_DF264": {
+  "text": 8232
+ },
+ "ov1_E1304": {
+  "text": 13316
  },
  "ov1_E4708": {
   "text": 8
  },
  "ov1_E4710": {
   "text": 3152
+ },
+ "ov1_func_8031D148": {
+  "rodata": 36,
+  "text": 308
+ },
+ "ov1_func_8031EEE8": {
+  "rodata": 36,
+  "text": 224
+ },
+ "ov1_func_8034B358": {
+  "rodata": 44,
+  "text": 268
+ },
+ "ov1_func_8034D48C": {
+  "rodata": 44,
+  "text": 120
  }
 }

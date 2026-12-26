@@ -48,6 +48,9 @@ def main():
     # can be placed at the original table address.
     rodata_path = ROOT / "docs" / "rodata.json"
     rodata = {e["func"]: e for e in json.loads(rodata_path.read_text())} if rodata_path.exists() else {}
+    ov_rodata_path = ROOT / "docs" / "overlay1-rodata.json"
+    ov_rodata = {e["func"]: e for e in json.loads(ov_rodata_path.read_text())} if ov_rodata_path.exists() else {}
+    rodata.update(ov_rodata)
     # Libultra functions that only match at -O1 also get their own
     # piece, compiled with that flag (docs/piece_flags.json).
     o1_path = ROOT / "docs" / "o1.json"
@@ -194,7 +197,7 @@ def main():
     # data blob, split around carved rodata extents (placeholder data
     # subsegments; tools/fix_ld.py swaps in the C objects' .rodata)
     cur = 0x80E00
-    for e in sorted(rodata.values(), key=lambda e: e["off"]):
+    for e in sorted((e for e in rodata.values() if e["off"] < 0xA9BE0), key=lambda e: e["off"]):
         if e["off"] > cur:
             subs.append(f"      - [{cur:#X}, data]".replace("0X", "0x"))
             section_sizes[f"{cur:X}.data"] = {"data": e["off"] - cur}
@@ -219,8 +222,24 @@ def main():
     if ov_subs:
         m = re.search(r"(  - name: overlay1\n(?:.*\n)*?    subsegments:\n)((?:      - .*\n)+)(      - \{ type: bss)", yaml)
         assert m, "overlay1 subsegments not found in yaml"
-        yaml = (yaml[: m.start()] + m.group(1) + "\n".join(ov_subs)
-                + "\n      - [0xE5360, data]\n" + m.group(3) + yaml[m.end():])
+        # overlay data blob, split around carved rodata extents
+        ov_data_subs = []
+        cur = 0xE5360
+        for e in sorted(ov_rodata.values(), key=lambda e: e["off"]):
+            if e["off"] > cur:
+                ov_data_subs.append(f"      - [{cur:#X}, data]".replace("0X", "0x"))
+                section_sizes[f"{cur:X}.data"] = {"data": e["off"] - cur}
+            ov_data_subs.append(
+                f"      - [{e['off']:#X}, data, rodata_{e['func']}]".replace("0X", "0x"))
+            cur = e["off"] + e["size"]
+        if cur < 0xEE580:
+            ov_data_subs.append(f"      - [{cur:#X}, data]".replace("0X", "0x"))
+            section_sizes[f"{cur:X}.data"] = {"data": 0xEE580 - cur}
+        yaml = (yaml[: m.start()] + m.group(1) + "\n".join(ov_subs + ov_data_subs)
+                + "\n" + m.group(3) + yaml[m.end():])
+    (ROOT / "docs" / "section_sizes.json").write_text(
+        json.dumps(section_sizes, indent=1, sort_keys=True) + "\n"
+    )
     (ROOT / "flyingdragon.yaml").write_text(yaml)
     (ROOT / "undefined_aliases.txt").write_text(
         "".join(f"{a} = {v:#x};\n" for a, v in sorted(aliases.items()))

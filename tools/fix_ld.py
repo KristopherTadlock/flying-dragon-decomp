@@ -19,6 +19,8 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 
 def piece_name(func_off, func):
+    if func_off >= 0xA9BE0:  # overlay1 piece
+        return f"ov1_{func}"
     bounds = [0x1050] + [
         int(x, 16)
         for x in re.findall(r"\[0x([0-9A-F]+), asm\]", (ROOT / "docs" / "file-boundaries.txt").read_text())
@@ -49,9 +51,19 @@ def main():
         ".main entry_VRAM_END : AT(main_ROM_START) SUBALIGN(16)",
         ".main entry_VRAM_END : AT(main_ROM_START) SUBALIGN(4)",
     )
+    ld = ld.replace(
+        ".overlay1 0x80315DE0 : AT(overlay1_ROM_START) SUBALIGN(16)",
+        ".overlay1 0x80315DE0 : AT(overlay1_ROM_START) SUBALIGN(4)",
+    )
     funcs = {f["name"]: f for f in json.loads((ROOT / "docs" / "functions.json").read_text())}
-    rodata_path = ROOT / "docs" / "rodata.json"
-    entries = json.loads(rodata_path.read_text()) if rodata_path.exists() else []
+    ov_funcs_path = ROOT / "docs" / "overlay1-functions.json"
+    if ov_funcs_path.exists():
+        funcs.update({f["name"]: f for f in json.loads(ov_funcs_path.read_text())})
+    entries = []
+    for name in ("rodata.json", "overlay1-rodata.json"):
+        rp = ROOT / "docs" / name
+        if rp.exists():
+            entries += json.loads(rp.read_text())
     for e in entries:
         func = e["func"]
         piece = piece_name(funcs[func]["off"], func)
