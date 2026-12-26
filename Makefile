@@ -16,12 +16,12 @@ LD := ld.lld
 OBJCOPY := llvm-objcopy
 endif
 
-ASM_OBJS := $(BUILD)/asm/header.o $(BUILD)/asm/1000.o $(BUILD)/asm/1050.o \
-            $(BUILD)/asm/F040.o \
-            $(BUILD)/asm/data/80E00.data.o $(BUILD)/asm/data/A9BE0.bss.o
-# C objects matched with IDO 5.3 (docs/compiler-fingerprint.md), in ROM order
-# interleaved with asm via flyingdragon.ld; order here is only for make.
-C_OBJS := $(BUILD)/src/clamp.o
+ASM_OBJS := $(patsubst asm/%.s,$(BUILD)/asm/%.o,$(wildcard asm/*.s asm/data/*.s))
+# C objects matched with IDO 5.3 (docs/compiler-fingerprint.md); ROM order
+# is in flyingdragon.ld, order here is only for make.
+C_OBJS := $(patsubst src/%.c,$(BUILD)/src/%.o,$(wildcard src/*.c))
+BIN_OBJS := $(BUILD)/assets/ipl3.o $(BUILD)/assets/A9BE0.o
+OBJS := $(ASM_OBJS) $(C_OBJS) $(BIN_OBJS)
 BIN_OBJS := $(BUILD)/assets/ipl3.o $(BUILD)/assets/A9BE0.o
 OBJS := $(ASM_OBJS) $(C_OBJS) $(BIN_OBJS)
 

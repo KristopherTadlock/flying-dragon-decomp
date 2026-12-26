@@ -67,8 +67,16 @@ segments:
     bss_size: 0xD0E90
     subsegments:
       - [0x1050, asm]
+      - [0x68D0, c, func_8009BCD0]
+      - [0x6900, asm]
       - [0xF000, c, clamp]
       - [0xF040, asm]
+      - [0x1A390, c, func_800AF790]
+      - [0x1A420, asm]
+      - [0x34300, c, func_800C9700]
+      - [0x34330, asm]
+      - [0x364C0, c, func_800CB8C0]
+      - [0x364D0, asm]
       - [0x80E00, data]
       - { type: bss, vram: 0x8013EFE0 }
 

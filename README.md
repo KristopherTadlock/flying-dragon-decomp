@@ -14,9 +14,9 @@ Target ROM (supply your own dump as `baserom.z64`, never committed):
 Status: **milestone 0 done (2026-12-25)** — the ROM splits into header,
 IPL3, entry, main (1,322 functions of asm + data), and one large bin segment,
 and relinks byte-identically (SHA-1 above). Compiler fingerprinted as IDO 5.3 `-O2 -mips2 -G0`
-(see `docs/compiler-fingerprint.md`). Function-by-function C matching has started: `src/clamp.c`
-(`func_800A4400`) is matched and the full ROM still verifies byte-identical.
-Progress: 1 of 1,322 functions, 64 of 523,792 main code bytes.
+(see `docs/compiler-fingerprint.md`). Function-by-function C matching is underway; matched functions live in
+`src/` and the full ROM still verifies byte-identical after each batch.
+Progress: 5 of 1,322 functions, 320 of 523,792 main code bytes.
 
 Build:
 
