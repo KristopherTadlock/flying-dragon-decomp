@@ -88,7 +88,27 @@ void func_800DA21C(int arg0) {
     }
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f436B0/func_800DA290.s")
+struct S_func_800DA290 { char pad[0x1a4]; unsigned char a; unsigned char b; char pad2[0x3fc-0x1a6]; int c; char pad3[0x45c-0x400]; };
+extern struct S_func_800DA290 D_8020B780_func_800DA290[];
+extern unsigned char D_8020C268_func_800DA290;
+extern unsigned char D_8020C269_func_800DA290;
+extern int D_8012FCC0_func_800DA290[];
+void func_800DA290(int arg0) {
+    unsigned char v;
+    struct S_func_800DA290 *p;
+    p = &D_8020B780_func_800DA290[arg0];
+    if (arg0 == 0) {
+        v = D_8020C269_func_800DA290;
+    } else {
+        v = D_8020C268_func_800DA290;
+    }
+    p->c = v;
+
+    p->b = D_8012FCC0_func_800DA290[v];
+    if (p->b < p->a) {
+        p->a = p->b;
+    }
+}
 
 void func_800DA304(int *a0) {
     int v = *a0;

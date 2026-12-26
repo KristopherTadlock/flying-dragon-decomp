@@ -1,6 +1,64 @@
 #include "common.h"
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f1A710/func_800AFB10.s")
+typedef struct { float unk0; float unk4; float unk8; int unkC; } V4_func_800AFB10;
+typedef struct { float unk0; float unk4; float unk8; } V3_func_800AFB10;
+typedef struct { char pad[8]; int unk8; } Arg_func_800AFB10;
+extern Arg_func_800AFB10 *D_8013FD40_func_800AFB10;
+extern int D_801224A8_func_800AFB10;
+extern V4_func_800AFB10 D_8013FCE8_func_800AFB10;
+extern int D_8020C050_func_800AFB10;
+extern int D_8013FA0C_func_800AFB10;
+extern float D_8013FD2C_func_800AFB10;
+extern float D_8013FCCC_func_800AFB10;
+extern V4_func_800AFB10 D_8013FCD8_func_800AFB10;
+extern V4_func_800AFB10 D_8013FCB8_func_800AFB10;
+extern V3_func_800AFB10 D_8013FCF8_func_800AFB10;
+extern V3_func_800AFB10 D_8013FD08_func_800AFB10;
+extern float D_8013FD5C_func_800AFB10;
+extern float D_8013FD60_func_800AFB10;
+extern float D_8013FD64_func_800AFB10;
+extern float D_8013FD68_func_800AFB10;
+extern float D_8013FD6C_func_800AFB10;
+extern float D_8013FD70_func_800AFB10;
+int func_800AFB10(Arg_func_800AFB10 *arg0) {
+    int ret;
+    ret = 0;
+    if (arg0 != 0 && arg0 != D_8013FD40_func_800AFB10) {
+        return 0;
+    }
+    if (D_801224A8_func_800AFB10 != 0) {
+        return 0;
+    }
+    if (D_8013FCE8_func_800AFB10.unkC == 2 && D_8020C050_func_800AFB10 != 0) {
+        return 0;
+    }
+    if (D_8013FCE8_func_800AFB10.unkC != 0) {
+        if (D_8013FA0C_func_800AFB10 != 0 && arg0->unk8 == 0xEF) {
+            D_8013FCE8_func_800AFB10.unk0 = 0.0f;
+            D_8013FCE8_func_800AFB10.unk4 = D_8013FD2C_func_800AFB10;
+            D_8013FCD8_func_800AFB10.unk8 = 0.0f;
+            D_8013FCD8_func_800AFB10.unk4 = D_8013FCD8_func_800AFB10.unk8;
+            D_8013FCD8_func_800AFB10.unk0 = D_8013FCD8_func_800AFB10.unk4;
+            D_8013FCB8_func_800AFB10 = D_8013FCD8_func_800AFB10;
+        } else {
+            D_8013FCE8_func_800AFB10.unk0 = 0.0f;
+            D_8013FCE8_func_800AFB10.unk4 = D_8013FCCC_func_800AFB10;
+            D_8013FCD8_func_800AFB10.unk8 = 0.0f;
+            D_8013FCD8_func_800AFB10.unk4 = D_8013FCD8_func_800AFB10.unk8;
+            D_8013FCD8_func_800AFB10.unk0 = D_8013FCD8_func_800AFB10.unk4;
+            D_8013FCB8_func_800AFB10.unk0 = D_8013FCD8_func_800AFB10.unk0;
+        }
+        ret = 1;
+        D_8013FCE8_func_800AFB10.unkC = 0;
+    }
+    D_8013FCF8_func_800AFB10.unk0 = D_8013FD5C_func_800AFB10;
+    D_8013FCF8_func_800AFB10.unk4 = D_8013FD60_func_800AFB10;
+    D_8013FCF8_func_800AFB10.unk8 = D_8013FD64_func_800AFB10;
+    D_8013FD08_func_800AFB10.unk0 = D_8013FD68_func_800AFB10;
+    D_8013FD08_func_800AFB10.unk4 = D_8013FD6C_func_800AFB10;
+    D_8013FD08_func_800AFB10.unk8 = D_8013FD70_func_800AFB10;
+    return ret;
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f1A710/func_800AFCA0.s")
 

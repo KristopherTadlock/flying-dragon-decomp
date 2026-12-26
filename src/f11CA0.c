@@ -73,7 +73,69 @@ void func_800A8830(void) {
     func_800F5480_func_800A8830(1);
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f11CA0/func_800A889C.s")
+typedef struct { char pad[0xA0]; int fA0[20]; int padx; int fF4[20]; char pad2[0x2FC-0x144]; int f2FC[32]; int f37C[32]; char pad3[0x45C-0x3FC]; } P_func_800A889C;
+typedef struct { char pad[0xEC]; int fEC; int fF0; char pad2[0x25C-0xF4]; unsigned char f25C[32]; unsigned char f27C[32]; char pad3[0x2C6-0x29C]; unsigned char f2C6[32]; unsigned char f2E6[10]; char pad4[0x2FC-0x2F0]; } Q_func_800A889C;
+extern P_func_800A889C D_8020B780_func_800A889C[];
+extern Q_func_800A889C D_8020AEA8_func_800A889C[];
+extern char D_8020C038_func_800A889C;
+extern int D_8020C044_func_800A889C;
+extern int D_8020C048_func_800A889C;
+extern int D_8020C04C_func_800A889C;
+extern int D_8020C040_func_800A889C;
+extern int D_8020C050_func_800A889C;
+extern int D_8020C09C_func_800A889C;
+extern int D_8020C0A0_func_800A889C;
+extern int D_8020C0A4_func_800A889C;
+extern int D_8020C0A8_func_800A889C;
+extern int D_8020C0AC_func_800A889C;
+extern int D_8020C0B0_func_800A889C;
+extern int D_8020C0B4_func_800A889C;
+extern int D_8020C0B8_func_800A889C;
+extern int D_8020C0C8_func_800A889C;
+extern char D_8020C26C_func_800A889C;
+void func_800A889C(void) {
+    P_func_800A889C *p;
+    Q_func_800A889C *q;
+    int i;
+    D_8020C044_func_800A889C = 0;
+    D_8020C048_func_800A889C = 0;
+    D_8020C04C_func_800A889C = 0;
+    D_8020C040_func_800A889C = 0;
+    D_8020C050_func_800A889C = 0;
+    D_8020C09C_func_800A889C = 0;
+    D_8020C0A0_func_800A889C = 0;
+    D_8020C0A4_func_800A889C = 0;
+    D_8020C0A8_func_800A889C = 0;
+    D_8020C0AC_func_800A889C = 0;
+    D_8020C0B0_func_800A889C = 0;
+    D_8020C0B4_func_800A889C = 0;
+    D_8020C0B8_func_800A889C = 0;
+    D_8020C0C8_func_800A889C = 0;
+    D_8020C26C_func_800A889C = 0;
+    for (q = D_8020AEA8_func_800A889C, p = D_8020B780_func_800A889C; ; ) {
+        q->fF0 = 0;
+        q->fEC = 0;
+        for (i = 0; i < 0x20; i++) {
+            q->f25C[i] = 0;
+            q->f27C[i] = 0;
+            q->f2C6[i] = 0xFF;
+        }
+        for (i = 0; i < 0xA; i++) {
+            q->f2E6[i] = 0xFF;
+        }
+        for (i = 0; i < 0x14; i++) {
+            p->fA0[i] = 0;
+            p->fF4[i] = 0;
+        }
+        for (i = 0; i < 0x20; i++) {
+            p->f2FC[i] = 0;
+            p->f37C[i] = 0;
+        }
+        p++;
+        q++;
+        if (p == (P_func_800A889C *)&D_8020C038_func_800A889C) break;
+    }
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f11CA0/func_800A89E4.s")
 

@@ -107,6 +107,42 @@ int func_800A056C(int a0, int a1) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f8270/func_800A05F8.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f8270/func_800A0BC8.s")
+extern char D_0091EE20_func_800A0BC8[];
+extern char D_00925C40_func_800A0BC8[];
+extern int D_80122420_func_800A0BC8;
+extern int D_80122424_func_800A0BC8;
+extern char D_8016B170_func_800A0BC8[];
+extern char D_8016B188_func_800A0BC8[];
+extern char D_8016B1A0_func_800A0BC8[];
+extern char D_8016B340_func_800A0BC8[];
+extern char D_8016B358_func_800A0BC8[];
+extern unsigned char D_8012246C_func_800A0BC8;
+extern unsigned char D_80122470_func_800A0BC8;
+extern unsigned char D_80122474_func_800A0BC8;
+extern int D_80123134_func_800A0BC8;
+int func_80122300_func_800A0BC8();
+int func_800AE8FC_func_800A0BC8();
+int func_800967CC_func_800A0BC8();
+int func_800ACBFC_func_800A0BC8();
+int func_800A056C_func_800A0BC8();
+int func_800AE02C_func_800A0BC8();
+int func_80098A80_func_800A0BC8();
+int func_800ACB18_func_800A0BC8();
+int func_800A0D60();
+void func_800A0BC8(void) {
+    int v;
+    func_80122300_func_800A0BC8();
+    func_800AE8FC_func_800A0BC8(); v = func_800967CC_func_800A0BC8(D_0091EE20_func_800A0BC8, 0, D_00925C40_func_800A0BC8 - D_0091EE20_func_800A0BC8);
+    func_800ACBFC_func_800A0BC8(D_8016B170_func_800A0BC8, v, 0, 0, D_80122420_func_800A0BC8, D_80122424_func_800A0BC8, 0, 0, 0x400, 0x400);
+    func_800ACBFC_func_800A0BC8(D_8016B188_func_800A0BC8, v + 0x18, 0, 0, D_80122420_func_800A0BC8, D_80122424_func_800A0BC8, 0, 0, 0x400, 0x400);
+    func_800ACBFC_func_800A0BC8(D_8016B1A0_func_800A0BC8, v + 0x30, 0, 0, D_80122420_func_800A0BC8, D_80122424_func_800A0BC8, 0, 0, 0x400, 0x400);
+    func_800A056C_func_800A0BC8(0x1F, D_8016B340_func_800A0BC8);
+    func_800A056C_func_800A0BC8(0x20, D_8016B358_func_800A0BC8);
+    D_8012246C_func_800A0BC8 = D_80122470_func_800A0BC8 = D_80122474_func_800A0BC8 = 0;
+    func_800AE02C_func_800A0BC8();
+    func_80098A80_func_800A0BC8(func_800A0D60, 0);
+    D_80123134_func_800A0BC8 = 1;
+    func_800ACB18_func_800A0BC8(0xFA0, 0xC8, 0);
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f8270/func_800A0D60.s")
