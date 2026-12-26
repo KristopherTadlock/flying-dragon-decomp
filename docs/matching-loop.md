@@ -129,3 +129,10 @@ C90/E18/FA4 spill layout still unmatched. Remaining main after
 wave 62: 290 game + 64 libultra-region + 40 asm-only functions.
 Checkpoint wave 62: 928 of 1,322 main functions, 178,812 of 523,792
 main code bytes, ROM byte-identical.
+
+Wave 63: overlay 1 matching begins; 82 of 96 smallest overlay
+functions matched exact in one wave (mostly -O2, a few -O1 pieces).
+Padding gaps between overlay functions must be gen_src split points
+or the gap collapses and later code shifts. Checkpoint: main 928/
+1,322 functions (178,812/523,792 bytes), overlay1 82/394 functions
+(9,884/243,572 bytes), ROM byte-identical.

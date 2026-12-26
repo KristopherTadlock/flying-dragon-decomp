@@ -479,6 +479,8 @@ segments:
     bss_size: 0xB270
     subsegments:
       - [0xA9BE0, c, ov1]
+      - [0xE4708, c, ov1_E4708]
+      - [0xE4710, c, ov1_E4710]
       - [0xE5360, data]
       - { type: bss, vram: 0x8035A780 }
 

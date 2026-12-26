@@ -97,6 +97,13 @@ def main():
             assert g["end"] <= end, f"TU group {g['name']} crosses file boundary"
         points = sorted({start, end} | {f["off"] for f in ro_funcs} | {f["off"] + f["size"] for f in ro_funcs}
                         | {g["start"] for g in file_groups} | {g["end"] for g in file_groups})
+        if fname == "ov1":
+            # padding gaps between overlay functions (e.g. 8 bytes after
+            # func_803508E4) must be split points, else the gap collapses
+            # in the piece and everything after shifts
+            for f1, f2 in zip(file_funcs, file_funcs[1:]):
+                if f2["off"] > f1["off"] + f1["size"]:
+                    points = sorted(set(points) | {f1["off"] + f1["size"], f2["off"]})
         for a, b in zip(points, points[1:]):
             if a == b:
                 continue
