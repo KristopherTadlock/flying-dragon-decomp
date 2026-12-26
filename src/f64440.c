@@ -3,24 +3,24 @@
 
 typedef struct { char pad[0xA2]; unsigned short xA2; unsigned short xA4; char pad2[2]; unsigned char xA8; unsigned char a[9]; unsigned char b[9]; } Dst_func_800F9840;
 typedef struct { char pad[0x114]; unsigned char a[1][9]; char pad2[9]; unsigned char b[1][9]; } G_func_800F9840;
-extern G_func_800F9840 D_8020FE80;
+extern G_func_800F9840 D_8020FE80_func_800F9840;
 void func_800F9840(Dst_func_800F9840 *arg0, int arg1) {
     int i;
     arg0->xA2 = 0; arg0->xA4 = 0; arg0->xA8 = 0;
     for (i = 0; i < 9; i++) {
-        arg0->a[i] = D_8020FE80.a[arg1][i];
-        arg0->b[i] = D_8020FE80.b[arg1][i];
+        arg0->a[i] = D_8020FE80_func_800F9840.a[arg1][i];
+        arg0->b[i] = D_8020FE80_func_800F9840.b[arg1][i];
     }
 }
 
 
 struct Elem_func_800F98D8 { char pad[0x2FC]; };
-extern struct Elem_func_800F98D8 D_8020AEA8[];
+extern struct Elem_func_800F98D8 D_8020AEA8_func_800F98D8[];
 extern void func_800F9840_func_800F98D8();
 void func_800F98D8(void) {
     s32 i;
     for (i = 0; i < 2; i++) {
-        func_800F9840_func_800F98D8(&D_8020AEA8[i], i);
+        func_800F9840_func_800F98D8(&D_8020AEA8_func_800F98D8[i], i);
     }
 }
 
@@ -44,13 +44,13 @@ void func_800F992C(struct S_func_800F992C *arg0) {
 
 struct S_func_800F9960 { char pad[0x2FC]; };
 extern struct S_func_800F9960 D_8020AEA8_func_800F9960;
-extern struct S_func_800F9960 D_8020B4A0;
+extern struct S_func_800F9960 D_8020B4A0_func_800F9960;
 void func_800F992C_func_800F9960();
 void func_800F9960(void) { struct S_func_800F9960 *p;
 p = &D_8020AEA8_func_800F9960; do {
 func_800F992C_func_800F9960(p);
 p++;
-} while (p != &D_8020B4A0); }
+} while (p != &D_8020B4A0_func_800F9960); }
 
 typedef struct {
     char pad0[16];
@@ -205,13 +205,13 @@ void func_800F9BFC(void) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f64440/func_800F9C44.s")
 
-extern char D_8020B780[];
-extern char D_8020C038[];
+extern char D_8020B780_func_800F9E58[];
+extern char D_8020C038_func_800F9E58[];
 extern void func_800F9C44_func_800F9E58(char *);
 void func_800F9E58(void) {
     char *p;
     char *end;
-    p = D_8020B780; end = D_8020C038;
+    p = D_8020B780_func_800F9E58; end = D_8020C038_func_800F9E58;
     do {
         func_800F9C44_func_800F9E58(p);
         p += 0x45C;
@@ -225,24 +225,24 @@ void func_800F9E58(void) {
 void func_800FB548_func_800FAD88();
 typedef struct { char pad[0x114]; int unk114; char pad2[0x148-0x118]; unsigned short unk148; unsigned short unk14A; unsigned char *unk14C; char pad3[0x190-0x150]; int unk190; } S6C_func_800FAD88;
 typedef struct { char pad[4]; short unk4; } S74_func_800FAD88;
-extern S6C_func_800FAD88 *D_8020AD6C;
-extern S74_func_800FAD88 *D_8020AD74;
+extern S6C_func_800FAD88 *D_8020AD6C_func_800FAD88;
+extern S74_func_800FAD88 *D_8020AD74_func_800FAD88;
 int func_800FAD88(int arg0) {
     unsigned char *p;
-    if (D_8020AD74->unk4 == 0xBE || D_8020AD74->unk4 == 0xBF) {
+    if (D_8020AD74_func_800FAD88->unk4 == 0xBE || D_8020AD74_func_800FAD88->unk4 == 0xBF) {
         return 0;
     }
-    p = D_8020AD6C->unk14C;
+    p = D_8020AD6C_func_800FAD88->unk14C;
     if (p == 0) {
         return 0;
     }
-    if (D_8020AD6C->unk190 < D_8020AD6C->unk148 + 1 || D_8020AD6C->unk14A + 1 < D_8020AD6C->unk190) {
+    if (D_8020AD6C_func_800FAD88->unk190 < D_8020AD6C_func_800FAD88->unk148 + 1 || D_8020AD6C_func_800FAD88->unk14A + 1 < D_8020AD6C_func_800FAD88->unk190) {
         return 0;
     }
     for (; *p != 0; p++) {
-        if (D_8020AD6C->unk114 == *p) {
+        if (D_8020AD6C_func_800FAD88->unk114 == *p) {
             if (arg0 == 0) {
-                func_800FB548_func_800FAD88(1, D_8020AD6C, arg0);
+                func_800FB548_func_800FAD88(1, D_8020AD6C_func_800FAD88, arg0);
             }
             return 1;
         }
@@ -257,12 +257,12 @@ int func_800FAD88(int arg0) {
       
 
 typedef struct { char pad[0x25]; u8 f25; u8 f26; } S_func_800FB4A8;
-extern S_func_800FB4A8 *D_8020AD74_func_800FB4A8; extern S_func_800FB4A8 *D_8020AD64;
+extern S_func_800FB4A8 *D_8020AD74_func_800FB4A8; extern S_func_800FB4A8 *D_8020AD64_func_800FB4A8;
 void func_800FB4A8(u8 *arg0, f32 *arg1, f32 arg2) {
     if (D_8020AD74_func_800FB4A8->f25 & 0x80) {
-        if ((arg0[0] ^ D_8020AD64->f26) & 0x80) *arg1 += arg2; else *arg1 -= arg2;
+        if ((arg0[0] ^ D_8020AD64_func_800FB4A8->f26) & 0x80) *arg1 += arg2; else *arg1 -= arg2;
     } else {
-        if (((arg0[0] ^ D_8020AD64->f26) & 0x80) == 0) *arg1 += arg2; else *arg1 -= arg2;
+        if (((arg0[0] ^ D_8020AD64_func_800FB4A8->f26) & 0x80) == 0) *arg1 += arg2; else *arg1 -= arg2;
     }
 }
 

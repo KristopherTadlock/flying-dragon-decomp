@@ -1,17 +1,17 @@
 #include "common.h"
 
 typedef struct { int unk0; int unk4; } Ent_func_800C0720;
-extern Ent_func_800C0720 D_8012CF48[]; extern int D_8013FA0C; extern char D_8016B500; extern void *D_802092A0; extern int D_80209290[];
+extern Ent_func_800C0720 D_8012CF48_func_800C0720[]; extern int D_8013FA0C_func_800C0720; extern char D_8016B500_func_800C0720; extern void *D_802092A0_func_800C0720; extern int D_80209290_func_800C0720[];
 int func_80122324(); int func_800967CC(); void func_800ACBFC_func_800C0720();
 void func_800C0720(int arg0) {
     int a1; int buf; int v1; Ent_func_800C0720 *e; int a0;
-    if (arg0 == 4) { D_802092A0 = &D_8016B500; return; }
+    if (arg0 == 4) { D_802092A0_func_800C0720 = &D_8016B500_func_800C0720; return; }
     buf = func_80122324(0x14);
-    if (D_8013FA0C == 0) { v1 = arg0; } else { v1 = arg0 + 5; }
-    e = &D_8012CF48[v1];
+    if (D_8013FA0C_func_800C0720 == 0) { v1 = arg0; } else { v1 = arg0 + 5; }
+    e = &D_8012CF48_func_800C0720[v1];
     a0 = e->unk0;
     a1 = func_800967CC(a0, 0, e->unk4 - a0);
-    D_80209290[arg0] = buf;
+    D_80209290_func_800C0720[arg0] = buf;
     func_800ACBFC_func_800C0720(buf, a1, 0, 0, 0, 0, 0, 0, 0x400, 0x400);
 }
 
@@ -76,17 +76,17 @@ void func_800C0974(struct S_func_800C0974 *arg0, struct S_func_800C0974 *arg1) {
 
       
 typedef struct { s16 unk0; s16 unk2; s16 unk4; s16 unk6; s16 unk8; s16 unkA; u8 unkC; u8 unkD; u8 unkE; u8 unkF; } S_func_800C09D0;
-extern S_func_800C09D0 D_80122450;
+extern S_func_800C09D0 D_80122450_func_800C09D0;
 S_func_800C09D0 *func_800C09D0(s32 arg0) {
-    D_80122450.unk0 = arg0;
-    D_80122450.unk2 = 0;
-    D_80122450.unk4 = 0;
-    D_80122450.unk6 = 0;
-    D_80122450.unk8 = 0x140;
-    D_80122450.unkA = 0xF0;
-    D_80122450.unkC = D_80122450.unkD = D_80122450.unkE = 0;
-    D_80122450.unkF = 0x80;
-    return &D_80122450;
+    D_80122450_func_800C09D0.unk0 = arg0;
+    D_80122450_func_800C09D0.unk2 = 0;
+    D_80122450_func_800C09D0.unk4 = 0;
+    D_80122450_func_800C09D0.unk6 = 0;
+    D_80122450_func_800C09D0.unk8 = 0x140;
+    D_80122450_func_800C09D0.unkA = 0xF0;
+    D_80122450_func_800C09D0.unkC = D_80122450_func_800C09D0.unkD = D_80122450_func_800C09D0.unkE = 0;
+    D_80122450_func_800C09D0.unkF = 0x80;
+    return &D_80122450_func_800C09D0;
 }
 
       
@@ -168,10 +168,10 @@ void func_800C0B5C(A_func_800C0B5C *a, A_func_800C0B5C *b) {
 
 typedef struct { int w0; char p[4]; int w8; char p2[8]; int w14; } A_func_800C131C;
 extern int D_8013FA0C_func_800C131C;
-extern int D_8020FED4;
-extern char D_8012CE40;
-extern char D_8012CE4C;
-extern char D_8012CE58;
+extern int D_8020FED4_func_800C131C;
+extern char D_8012CE40_func_800C131C;
+extern char D_8012CE4C_func_800C131C;
+extern char D_8012CE58_func_800C131C;
 void func_800C082C_func_800C131C(int);
 int func_800C0A68_func_800C131C(int);
 void func_800C0B00_func_800C131C(int, int, int, int, char *);
@@ -186,13 +186,13 @@ int func_800C131C(A_func_800C131C *arg0) {
         case 0:
             arg0->w14 = func_800C0A68_func_800C131C(2);
             if (D_8013FA0C_func_800C131C == 0) {
-                func_800C0B00_func_800C131C(arg0->w14, 8, 0x30, 0x70, &D_8012CE40);
-                func_800C0B00_func_800C131C(arg0->w14, 8, 0xA0, 0x70, &D_8012CE58);
+                func_800C0B00_func_800C131C(arg0->w14, 8, 0x30, 0x70, &D_8012CE40_func_800C131C);
+                func_800C0B00_func_800C131C(arg0->w14, 8, 0xA0, 0x70, &D_8012CE58_func_800C131C);
             } else {
-                func_800C0B00_func_800C131C(arg0->w14, 8, 0x30, 0x70, &D_8012CE4C);
-                func_800C0B00_func_800C131C(arg0->w14, 8, 0x90, 0x70, &D_8012CE58);
+                func_800C0B00_func_800C131C(arg0->w14, 8, 0x30, 0x70, &D_8012CE4C_func_800C131C);
+                func_800C0B00_func_800C131C(arg0->w14, 8, 0x90, 0x70, &D_8012CE58_func_800C131C);
             }
-            if (D_8020FED4 != 0) {
+            if (D_8020FED4_func_800C131C != 0) {
                 arg0->w8 = 0x28;
             } else {
                 arg0->w8 = 0x50;
@@ -214,18 +214,18 @@ int func_800C131C(A_func_800C131C *arg0) {
 
       
 struct S_func_800C1A64 { s32 unk0; s16 unk4; s16 unk6; s16 unk8; s16 unkA; s16 unkC; s16 unkE; s16 unk10; s16 unk12; s16 unk14; s16 unk16; };
-extern char D_8012CF30[];
+extern char D_8012CF30_func_800C1A64[];
 void func_800AE02C_func_800C1A64();
 void func_800C08E4_func_800C1A64();
 void func_800AE038_func_800C1A64();
 void func_800C1A64(struct S_func_800C1A64 *arg0) {
     func_800AE02C_func_800C1A64(arg0);
-    func_800C08E4_func_800C1A64(arg0, 0xD0, 0xD0, D_8012CF30);
+    func_800C08E4_func_800C1A64(arg0, 0xD0, 0xD0, D_8012CF30_func_800C1A64);
     func_800AE038_func_800C1A64(arg0->unk0, arg0->unk4, arg0->unk6, arg0->unk8, arg0->unkA, arg0->unkC, arg0->unkE, arg0->unk10, arg0->unk12, arg0->unk14, arg0->unk16);
 }
 
 typedef struct { int unk0; char pad[4]; int unk8; char pad2[8]; int *unk14; } S_func_800C1AF0;
-extern char D_8012CF3C;
+extern char D_8012CF3C_func_800C1AF0;
 extern int D_8020FED4_func_800C1AF0;
 void func_800C082C_func_800C1AF0();
 int *func_800C0A68_func_800C1AF0();
@@ -240,7 +240,7 @@ int func_800C1AF0(S_func_800C1AF0 *arg0) {
         switch (arg0->unk0) {
         case 0:
             arg0->unk14 = func_800C0A68_func_800C1AF0(1);
-            func_800C0B00_func_800C1AF0(arg0->unk14, 0xF, 0x30, 0x80, &D_8012CF3C);
+            func_800C0B00_func_800C1AF0(arg0->unk14, 0xF, 0x30, 0x80, &D_8012CF3C_func_800C1AF0);
             if (D_8020FED4_func_800C1AF0 != 0) {
                 arg0->unk8 = 6;
             } else {

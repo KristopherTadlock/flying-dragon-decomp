@@ -23,12 +23,12 @@ void func_80107DA0(struct Node_func_80107DA0 *arg0, struct Node_func_80107DA0 **
 }
 
 
-extern s32 D_801342F0;
+extern s32 D_801342F0_func_80107DC4;
 void func_8010EF90_func_80107DC4(s32);
 void func_80107DC4(s32 arg0) {
-    if (D_801342F0 != 0) {
+    if (D_801342F0_func_80107DC4 != 0) {
         func_8010EF90_func_80107DC4(arg0);
-        D_801342F0 = 0;
+        D_801342F0_func_80107DC4 = 0;
     }
 }
 

@@ -22,13 +22,13 @@
 
 int func_80103990_func_8010D030();
 int func_80104470_func_8010D030();
-extern int D_801343D0;
-extern int D_8020EAC0;
-extern int D_8020EAC8;
+extern int D_801343D0_func_8010D030;
+extern int D_8020EAC0_func_8010D030;
+extern int D_8020EAC8_func_8010D030;
 void func_8010D030(void) {
-    D_801343D0 = 1;
-    func_80103990_func_8010D030(&D_8020EAC8, &D_8020EAC0, 1);
-    func_80104470_func_8010D030(&D_8020EAC8, 0, 0);
+    D_801343D0_func_8010D030 = 1;
+    func_80103990_func_8010D030(&D_8020EAC8_func_8010D030, &D_8020EAC0_func_8010D030, 1);
+    func_80104470_func_8010D030(&D_8020EAC8_func_8010D030, 0, 0);
 }
 
 extern int D_801343D0_func_8010D080;

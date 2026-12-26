@@ -87,15 +87,15 @@ void func_8009BA34(char *arg0, struct A_func_8009BA34_func_8009BA34 *arg1) {
 }
 
 
-extern char D_801405F4;
-extern s8 D_801295B0;
+extern char D_801405F4_func_8009BAEC;
+extern s8 D_801295B0_func_8009BAEC;
 void func_801040F0_func_8009BAEC();
 void func_8009BAEC(int arg0) {
     if (arg0 == 0) {
         arg0 = 2;
     }
-    func_801040F0_func_8009BAEC(&D_801405F4, 0x29A, arg0);
-    D_801295B0 = arg0;
+    func_801040F0_func_8009BAEC(&D_801405F4_func_8009BAEC, 0x29A, arg0);
+    D_801295B0_func_8009BAEC = arg0;
 }
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f5F90/func_8009BB2C.s")

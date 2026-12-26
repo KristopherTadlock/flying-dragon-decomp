@@ -90,6 +90,9 @@ def main():
                             m2 = re.match(r"\s*[\w\s\*]+\b(\w+)\s*\([^)]*\)\s*$", stmt)
                             if m or m2:
                                 decl_names.append((m or m2).group(1))
+                            if stmt.strip().startswith("extern"):
+                                # multi-declarator externs: extern s32 A, B, C;
+                                decl_names += re.findall(r"\b(?:D|func)_[0-9A-F]{8}\b", stmt)
                     for name in decl_names:
                         if name and name in declared and name != f["name"]:
                             addr = re.search(r"_(\w{8})$", name)

@@ -1,15 +1,15 @@
 #include "common.h"
 
-extern float D_80137510;
-extern float D_80137514;
+extern float D_80137510_func_80113740;
+extern float D_80137514_func_80113740;
 float func_80113740(int n) {
     float result;
     float base;
     result = 1.0f;
     if (n >= 0) {
-        base = D_80137510;
+        base = D_80137510_func_80113740;
     } else {
-        base = D_80137514;
+        base = D_80137514_func_80113740;
         n = -n;
     }
     while (n != 0) {

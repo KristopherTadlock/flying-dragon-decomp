@@ -1,14 +1,14 @@
 #include "common.h"
 
-extern int D_801343E0;
-extern char D_8020EAE0;
-extern char D_8020EAE8;
+extern int D_801343E0_func_8010DAB0;
+extern char D_8020EAE0_func_8010DAB0;
+extern char D_8020EAE8_func_8010DAB0;
 void func_80103990_func_8010DAB0(char *arg0, char *arg1, int arg2);
 void func_80104470_func_8010DAB0(char *arg0, int arg1, int arg2);
 void func_8010DAB0(void) {
-    D_801343E0 = 1;
-    func_80103990_func_8010DAB0(&D_8020EAE8, &D_8020EAE0, 1);
-    func_80104470_func_8010DAB0(&D_8020EAE8, 0, 0);
+    D_801343E0_func_8010DAB0 = 1;
+    func_80103990_func_8010DAB0(&D_8020EAE8_func_8010DAB0, &D_8020EAE0_func_8010DAB0, 1);
+    func_80104470_func_8010DAB0(&D_8020EAE8_func_8010DAB0, 0, 0);
 }
 
 extern int D_801343E0_func_8010DB00;
