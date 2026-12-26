@@ -1,0 +1,19 @@
+typedef struct { char pad[0x124]; unsigned short unk124; } S5C;
+typedef struct { char pad[4]; short unk4; } S64;
+extern S5C *D_8020AD5C;
+extern S64 *D_8020AD64;
+int func_800D6020(void) {
+    short v;
+    if (D_8020AD5C->unk124 != 0) {
+        v = D_8020AD64->unk4;
+        if (v == 1 || v == 2 || v == 3 || v == 4 || v == 6 || v == 7 || v == 0xAA || v == 0x111 || v == 0x118 || v == 0x11C) {
+            return 0;
+        }
+        return 1;
+    }
+    v = D_8020AD64->unk4;
+    if (v == 0xAB || v == 0x11D || v == 0x11E || v == 0x11F) {
+        return 1;
+    }
+    return 0;
+}

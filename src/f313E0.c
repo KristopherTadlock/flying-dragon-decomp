@@ -108,7 +108,15 @@ void func_800C8FB0(void) {
     D_8020A7E8 = func_800AF910(D_8013F790.a - D_8013F790.d, D_8013F790.c - D_8013F790.f) * D_80135BC0 - D_80135BC8;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f313E0/func_800C9010.s")
+extern int D_80208FA0;
+void func_800B3A40_func_800C9010(unsigned short, unsigned short, unsigned short, int, int, int, int, float, int, int);
+void func_800C7280_func_800C9010(unsigned short, unsigned short, unsigned short, int, int, int, int, float, int, int);
+void func_800C9010(unsigned short a, unsigned short b, unsigned short c, int d, int e, int f, int g, float h, int i, int j) {
+    if (D_80208FA0 == 0) {
+        func_800B3A40_func_800C9010(a, b, c, d, e, f, g, h, i, j);
+    }
+    func_800C7280_func_800C9010(a, b, c, d, e, f, g, h, i, j);
+}
 
 
 struct S_func_800C90C8 { s32 unk0; s32 unk4; };

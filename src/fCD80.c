@@ -102,7 +102,26 @@ return ret;
 
 #pragma GLOBAL_ASM("asm/nonmatchings/fCD80/func_800A4258.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/fCD80/func_800A4338.s")
+
+typedef struct { char pad[0xC]; int unkC; } A_func_800A4338;
+typedef struct { char pad[0x20]; int unk20; float unk24; float unk28; float unk2C; int unk30; float unk34; float unk38; float unk3C; } S_func_800A4338;
+extern S_func_800A4338 *D_8016B468_func_800A4338;
+void func_8011C920();
+void func_800A4338(A_func_800A4338 *arg0, int arg1) {
+    int x;
+    int y;
+    int z;
+    if ((*(S_func_800A4338*)(arg1 * 64 + (int)D_8016B468_func_800A4338)).unk20 != 0) {
+        (*(S_func_800A4338*)(arg1 * 64 + (int)D_8016B468_func_800A4338)).unk20--;
+        (*(S_func_800A4338*)(arg1 * 64 + (int)D_8016B468_func_800A4338)).unk34 += (*(S_func_800A4338*)(arg1 * 64 + (int)D_8016B468_func_800A4338)).unk24;
+        x = (*(S_func_800A4338*)(arg1 * 64 + (int)D_8016B468_func_800A4338)).unk34;
+        (*(S_func_800A4338*)(arg1 * 64 + (int)D_8016B468_func_800A4338)).unk38 += (*(S_func_800A4338*)(arg1 * 64 + (int)D_8016B468_func_800A4338)).unk28;
+        y = (*(S_func_800A4338*)(arg1 * 64 + (int)D_8016B468_func_800A4338)).unk38;
+        (*(S_func_800A4338*)(arg1 * 64 + (int)D_8016B468_func_800A4338)).unk3C += (*(S_func_800A4338*)(arg1 * 64 + (int)D_8016B468_func_800A4338)).unk2C;
+        z = (*(S_func_800A4338*)(arg1 * 64 + (int)D_8016B468_func_800A4338)).unk3C;
+        func_8011C920(arg0->unkC, (*(S_func_800A4338*)(arg1 * 64 + (int)D_8016B468_func_800A4338)).unk30, x, y, z);
+    }
+}
 
 
 

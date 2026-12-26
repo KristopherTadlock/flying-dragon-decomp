@@ -82,7 +82,31 @@ int func_800F42AC(void) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f5DA00/func_800F446C.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f5DA00/func_800F4C64.s")
+extern int D_8020AF64;
+extern int D_8020B260;
+extern int D_8020AEAC[];
+struct S_func_800F4C64_func_800F4C64 { char pad[0x72]; short unk72; char pad2; char unk75; char pad3[0x6A]; int unkE0; char pad4[0x218]; };
+extern struct S_func_800F4C64_func_800F4C64 D_8020AEA8_func_800F4C64[];
+void func_800F4C64(void) {
+    int i;
+    D_8020AF64 = 0;
+    for (i = 0, D_8020B260 = 0; i < 2; i++) {
+        D_8020AEAC[i * 4 + 0x30] = 0;
+        D_8020AEAC[i * 4 + 0xEF] = 0;
+        D_8020AEAC[i * 4 + 0x31] = 0;
+        D_8020AEAC[i * 4 + 0xF0] = 0;
+        D_8020AEAC[i * 4 + 0x32] = 0;
+        D_8020AEAC[i * 4 + 0xF1] = 0;
+        D_8020AEAC[i * 4 + 0x2F] = 0;
+        D_8020AEAC[i * 4 + 0xEE] = 0;
+    }
+    D_8020AEA8_func_800F4C64[0].unkE0 = 0;
+    D_8020AEA8_func_800F4C64[1].unkE0 = 0;
+    D_8020AEA8_func_800F4C64[0].unk72 = 0;
+    D_8020AEA8_func_800F4C64[1].unk72 = 0;
+    D_8020AEA8_func_800F4C64[0].unk75 = 0;
+    D_8020AEA8_func_800F4C64[1].unk75 = 0;
+}
 
       
 struct S_func_800F4CD0 { char pad[0x2C0]; u8 unk2C0; char pad2[0x598-0x2C1]; u8 unk598; };
@@ -169,7 +193,25 @@ void func_800F8330(int a){func_800DC480();func_800ED978(a);D_8020AD64->f49|=4;D_
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f5DA00/func_800F83C4.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f5DA00/func_800F8840.s")
+typedef struct { char pad[0x58]; int unk58; char pad2[0x100]; int unk15C; char pad3[4]; int unk164; int unk168; char pad4[4]; int unk170; } S_func_800F8840;
+typedef struct { char pad[0xA3]; unsigned char unkA3; char pad2[0x2FB]; unsigned char unk39F; } T_func_800F8840;
+extern S_func_800F8840 D_8020FE80;
+extern T_func_800F8840 D_8020AEA8_func_800F8840;
+extern int D_8020C104;
+int func_800F8840(void) {
+    if (D_8020FE80.unk58 == 1 && D_8020C104 == 0) {
+        return 1;
+    }
+    if (D_8020FE80.unk58 == 2) {
+        if ((D_8020AEA8_func_800F8840.unkA3 & 0xC0) == 0x40 && (D_8020FE80.unk164 != 0 || D_8020FE80.unk15C == 0x11 || D_8020FE80.unk15C == 0x14)) {
+            return 1;
+        }
+        if ((D_8020AEA8_func_800F8840.unk39F & 0xC0) == 0x40 && (D_8020FE80.unk170 != 0 || D_8020FE80.unk168 == 0x11 || D_8020FE80.unk168 == 0x14)) {
+            return 1;
+        }
+    }
+    return 0;
+}
 
 struct S_func_800F8908 { char pad[0xE4]; int fE4; int fE8; int fEC; char pad2[0x2FC-0xF0]; };
 extern struct S_func_800F8908 D_8020AEA8_func_800F8908[];

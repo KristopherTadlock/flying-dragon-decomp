@@ -66,7 +66,25 @@ void func_8009B70C(S_func_8009B70C *a0, int a1) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f5F90/func_8009B8E0.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f5F90/func_8009BA34.s")
+struct A_func_8009BA34_func_8009BA34 { char pad[0xC]; int unkC; };
+struct L_func_8009BA34_func_8009BA34 { int unk0; int unk4; };
+int func_801049D0();
+int func_80104A10();
+void func_8009B634_func_8009BA34(char *, struct L_func_8009BA34_func_8009BA34 *, char *);
+void func_80102070_func_8009BA34(char *, int *, int);
+void func_8009B684_func_8009BA34(char *, struct L_func_8009BA34_func_8009BA34 *);
+void func_8009BA34(char *arg0, struct A_func_8009BA34_func_8009BA34 *arg1) {
+    int sp44;
+    struct L_func_8009BA34_func_8009BA34 sp3C;
+    int x;
+    sp44 = 0;
+    x = arg1->unkC;
+    while (func_801049D0() == x || func_80104A10() == x) {
+        func_8009B634_func_8009BA34(arg0, &sp3C, arg0 + 0x11C);
+        func_80102070_func_8009BA34(arg0 + 0x11C, &sp44, 1);
+        func_8009B684_func_8009BA34(arg0, &sp3C);
+    }
+}
 
 
 extern char D_801405F4;
