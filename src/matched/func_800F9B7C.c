@@ -1,0 +1,4 @@
+typedef signed char s8;typedef unsigned char u8;typedef short s16;typedef unsigned short u16;typedef int s32;typedef unsigned int u32;typedef float f32;
+
+typedef struct{char pad[0x180];int f180;int f184;int f188;int f18C;int f190;int f194;int f198;int f19C;int f1A0;int f1A4;short f1A8;short f1AA;int f1AC;int f1B0;int f1B4;int f1B8;int f1BC;int f1C0;int f1C4;int f1C8;int f1CC;int f1D0;short f1D4;short f1D6;int f1D8;int f1DC;int f1E0;int f1E4;int f1E8;int f1EC;int f1F0;}S;
+void func_800F9B7C(S*a){a->f180=0;a->f184=0;a->f188=0;a->f18C=0;a->f190=0;a->f194=0;a->f198=0;a->f19C=0;a->f1A0=0;a->f1A4=0;a->f1A8=0;a->f1AA=0;a->f1AC=0;a->f1B0=0;a->f1B4=0;a->f1B8=0;a->f1BC=0;a->f1C0=0;a->f1C4=0;a->f1C8=0;a->f1CC=0;a->f1D0=0;a->f1D4=0;a->f1D6=0;a->f1D8=0;a->f1DC=0;a->f1E0=0;a->f1E4=0;a->f1E8=0;a->f1EC=0;a->f1F0=0;}

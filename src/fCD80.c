@@ -50,7 +50,27 @@ int func_800A3508(void) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/fCD80/func_800A3E44.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/fCD80/func_800A3F24.s")
+
+typedef struct{int f0;int f4;}E_func_800A3F24;
+extern E_func_800A3F24*D_80129040[];
+int func_80122324();
+void func_80096730();
+int func_800A3F24(int a,int b){
+int ret;
+int start;
+int size;
+E_func_800A3F24*e;
+e=&D_80129040[a][b];
+start=e->f0;
+size=e->f4-start;
+if(size!=0){
+ret=func_80122324(size);
+func_80096730(start,ret,size);
+}else{
+ret=0;
+}
+return ret;
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/fCD80/func_800A3F98.s")
 
@@ -83,13 +103,51 @@ int func_800A4400(u8 a, int b) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/fCD80/func_800A4CD4.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/fCD80/func_800A4EC8.s")
+     
+
+extern int D_8012907C[][2];
+extern int D_80129F28;
+int func_80122324_func_800A4EC8();
+int func_800967CC();
+void func_800ACBFC();
+void func_800A4EC8(int arg0) {
+    int x;
+    int start;
+    int size;
+    start = D_8012907C[arg0][0];
+    size = D_8012907C[arg0][1] - start;
+    D_80129F28 = func_80122324_func_800A4EC8(0x14);
+    func_800ACBFC(D_80129F28, func_800967CC(start, 0, size), 0, 0, 0, 0, 0, 0, 0x400, 0x400);
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/fCD80/func_800A4F5C.s")
 
 #pragma GLOBAL_ASM("asm/nonmatchings/fCD80/func_800A50C8.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/fCD80/func_800A516C.s")
+extern short D_80208330;
+extern short D_80208332;
+extern short D_80208334;
+extern short D_80208336;
+extern short D_80208338;
+extern short D_8020833A;
+extern short D_8020833C;
+extern short D_8020833E;
+extern short D_80208340;
+extern short D_80208342;
+void func_800A4EC8_func_800A516C();
+void func_800A516C(int arg0) {
+    D_80208330 = 0x20;
+    D_80208332 = 0x10;
+    D_80208334 = 0x80;
+    D_80208336 = 0x80;
+    D_80208338 = 0;
+    D_8020833A = 0;
+    D_8020833E = 0;
+    D_8020833C = D_8020833E;
+    D_80208342 = 0x400;
+    D_80208340 = D_80208342;
+    func_800A4EC8_func_800A516C(arg0, &D_80208342);
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/fCD80/func_800A51F8.s")
 

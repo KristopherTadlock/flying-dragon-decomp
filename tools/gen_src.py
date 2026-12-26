@@ -27,7 +27,7 @@ def rename_types(code, func):
     names |= set(re.findall(r"\}\s*(\w+)\s*;", code))
     names |= set(re.findall(r"struct\s+(\w+)\s*\{", code))
     for n in sorted(names, key=len, reverse=True):
-        if n in ("s8", "u8", "s16", "u16", "s32", "u32", "f32", "f64"):
+        if n.startswith(("D_","func_")) or n in ("s8","u8","s16","u16","s32","u32","f32","f64","break","continue","return","if","else","while","for","do","switch","case","default","goto","sizeof","void","char","short","int","long","float","double","signed","unsigned","struct","union","enum","typedef","extern","static","const","volatile"):
             continue
         code = re.sub(r"\b" + n + r"\b", f"{n}_{func}", code)
     code = re.sub(r'^#include[^\n]*\n', '', code, flags=re.M)  # strip includes
@@ -58,7 +58,7 @@ def main():
                 # conflicting extern/prototype for an already-declared
                 # symbol: rename to a per-function alias (linker resolves
                 # it to the same address, see undefined_aliases.txt)
-                decl_names = []
+                decl_names = re.findall(r'extern\s+struct\s*\{[^}]*\}\s*(\w+)', code)
                 for line in code.splitlines():
                     for stmt in line.split(";"):
                         m = re.match(r"\s*extern\s+.*?\b(\w+)\s*(?:\[[^]]*\])?\s*$", stmt)

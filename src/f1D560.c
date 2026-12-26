@@ -22,18 +22,36 @@ void func_800B2998(void) {
     *(int *)D_80208FA8 = 0;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f1D560/func_800B29E0.s")
+      
+struct Src_func_800B29E0 { char pad[8]; s32 unk8; char pad2[0x174-0xc]; s16 unk174; char pad3[0x2D8-0x176]; };
+struct Dst_func_800B29E0 { char pad[8]; u8 unk8; char pad2[1]; s16 unkA; s16 unkC; char pad3[2]; f32 unk10; };
+extern s32 D_80209004_func_800B29E0;
+extern struct Src_func_800B29E0 *D_801224C0;
+extern f32 D_8013FCEC;
+struct Dst_func_800B29E0 *func_800B2F00();
+void func_800B2EA8_func_800B29E0();
+void func_800B29E0(struct Src_func_800B29E0 *arg0, s32 arg1, s32 arg2) {
+    struct Dst_func_800B29E0 *p;
+    if (D_80209004_func_800B29E0 == 0) {
+        p = func_800B2F00(0x14, arg1, arg2, arg0);
+        func_800B2EA8_func_800B29E0(p, 1, 0x14);
+        p->unk8 = ((u32)arg0 - (u32)D_801224C0) / 0x2D8;
+        p->unkA = arg0->unk8;
+        p->unk10 = D_8013FCEC;
+        p->unkC = arg0->unk174;
+    }
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f1D560/func_800B2A68.s")
 
 struct Src_func_800B2B80{char pad0[0x10];int i10;char pad1[4];float f18;char pad2[4];float f20;char pad3[4];float f28;char pad4[0xd4];float f100;};
 struct Dst_func_800B2B80{float a;float b;float c;float d;short s;};
-extern struct Src_func_800B2B80*D_801224C0;
+extern struct Src_func_800B2B80*D_801224C0_func_800B2B80;
 extern struct Dst_func_800B2B80 D_80209008;
 extern struct Dst_func_800B2B80 D_8020901C;
 void func_800B2B80(struct Src_func_800B2B80*a0){
 struct Dst_func_800B2B80*dst;
-dst=(a0==D_801224C0)?&D_80209008:&D_8020901C;
+dst=(a0==D_801224C0_func_800B2B80)?&D_80209008:&D_8020901C;
 dst->a=a0->f28;dst->b=a0->f18;dst->c=a0->f20;dst->d=a0->f100;dst->s=a0->i10;
 }
 
@@ -41,12 +59,12 @@ dst->a=a0->f28;dst->b=a0->f18;dst->c=a0->f20;dst->d=a0->f100;dst->s=a0->i10;
 struct S_func_800B2BD0 { char pad[8]; u8 f8; char pad2[0x2D8-9]; };
 extern int D_80209004_func_800B2BD0;
 extern struct S_func_800B2BD0 *D_801224C0_func_800B2BD0;
-struct S_func_800B2BD0 *func_800B2F00();
+struct S_func_800B2BD0 *func_800B2F00_func_800B2BD0();
 void func_800B2EA8_func_800B2BD0();
 void func_800B2BD0(struct S_func_800B2BD0 *arg0) {
     struct S_func_800B2BD0 *p;
     if (D_80209004_func_800B2BD0 == 0) {
-        p = func_800B2F00(0xC);
+        p = func_800B2F00_func_800B2BD0(0xC);
         func_800B2EA8_func_800B2BD0(p, 4, 0xC);
         p->f8 = ((unsigned int)arg0 - (unsigned int)D_801224C0_func_800B2BD0) / 0x2D8;
     }

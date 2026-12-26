@@ -4,7 +4,26 @@
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f1A710/func_800AFCA0.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f1A710/func_800B035C.s")
+     
+
+struct S_func_800B035C { char pad[0xc]; int fc; int f10; char pad2[0xf0]; unsigned int f104; };
+int func_8011CBAC();
+int func_8011CC2C();
+int func_800B035C(struct S_func_800B035C *arg0) {
+    int ret;
+    if (arg0->f10 == 0) {
+        ret = func_8011CC2C(arg0->fc, arg0);
+        if (ret == 5) {
+            arg0->f104 |= 0xc0000000;
+        }
+    } else {
+        ret = func_8011CBAC(arg0->fc, arg0);
+        if (ret == 1) {
+            arg0->f104 |= 0xc0000000;
+        }
+    }
+    return ret;
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f1A710/func_800B03E4.s")
 

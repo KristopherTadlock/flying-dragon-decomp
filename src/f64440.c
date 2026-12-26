@@ -55,19 +55,33 @@ void func_800F9A60(void) {
     } while (p != end);
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f64440/func_800F9AA8.s")
+struct S_func_800F9AA8 { char pad[0x6F]; unsigned char f6F; unsigned char f70; unsigned char f71; unsigned short f72; unsigned char f74; unsigned char f75; unsigned char f76; unsigned char f77; unsigned char f78; unsigned char f79; unsigned char f7A; char pad2; unsigned short f7C; char pad3[2]; int f80; unsigned short f84; unsigned char f86; unsigned char f87; unsigned char f88; unsigned char f89; unsigned char f8A; unsigned char f8B; unsigned short f8C; unsigned short f8E; unsigned short f90; unsigned short f92; unsigned short f94; unsigned short f96; unsigned short f98; unsigned short f9A; unsigned short f9C; unsigned short f9E; unsigned char fA0; char pad4[0x2F0-0xA1]; int f2F0; int f2F4; int f2F8; };
+void func_800F9AA8(struct S_func_800F9AA8 *a0) {
+    a0->f6F = 0; a0->f70 = 0; a0->f71 = 0; a0->f72 = 0;
+    a0->f74 = 0; a0->f75 = 0; a0->f76 = 0; a0->f77 = 0;
+    a0->f78 = 0; a0->f79 = 0; a0->f7A = 0; a0->f7C = 0;
+    a0->f80 = 0; a0->f84 = 0; a0->f86 = 0; a0->f87 = 0;
+    a0->f88 = 0; a0->f89 = 0; a0->f8A = 0; a0->f8B = 0;
+    a0->f8C = 0; a0->f8E = 0; a0->f90 = 0; a0->f92 = 0;
+    a0->f94 = 0; a0->f96 = 0; a0->f98 = 0; a0->f9A = 0;
+    a0->f9C = 0; a0->f9E = 0; a0->fA0 = 0;
+    a0->f2F0 = 0; a0->f2F4 = 0; a0->f2F8 = 0;
+}
 
 struct S_func_800F9B34 { char pad[0x2FC]; };
 extern struct S_func_800F9B34 D_8020AEA8_func_800F9B34[];
 extern struct S_func_800F9B34 D_8020B4A0_func_800F9B34;
-void func_800F9AA8();
+void func_800F9AA8_func_800F9B34();
 void func_800F9B34(void) {
     char *p; char *end;
     p = (char *)D_8020AEA8_func_800F9B34; end = (char *)&D_8020B4A0_func_800F9B34;
-    do { func_800F9AA8(p); p += 0x2FC; } while (p != end);
+    do { func_800F9AA8_func_800F9B34(p); p += 0x2FC; } while (p != end);
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f64440/func_800F9B7C.s")
+
+
+typedef struct{char pad[0x180];int f180;int f184;int f188;int f18C;int f190;int f194;int f198;int f19C;int f1A0;int f1A4;short f1A8;short f1AA;int f1AC;int f1B0;int f1B4;int f1B8;int f1BC;int f1C0;int f1C4;int f1C8;int f1CC;int f1D0;short f1D4;short f1D6;int f1D8;int f1DC;int f1E0;int f1E4;int f1E8;int f1EC;int f1F0;}S_func_800F9B7C;
+void func_800F9B7C(S_func_800F9B7C*a){a->f180=0;a->f184=0;a->f188=0;a->f18C=0;a->f190=0;a->f194=0;a->f198=0;a->f19C=0;a->f1A0=0;a->f1A4=0;a->f1A8=0;a->f1AA=0;a->f1AC=0;a->f1B0=0;a->f1B4=0;a->f1B8=0;a->f1BC=0;a->f1C0=0;a->f1C4=0;a->f1C8=0;a->f1CC=0;a->f1D0=0;a->f1D4=0;a->f1D6=0;a->f1D8=0;a->f1DC=0;a->f1E0=0;a->f1E4=0;a->f1E8=0;a->f1EC=0;a->f1F0=0;}
 
 extern char D_8020AEA8_func_800F9BFC;
 extern char D_8020B4A0_func_800F9BFC;

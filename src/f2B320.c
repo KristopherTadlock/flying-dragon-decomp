@@ -18,7 +18,32 @@ int *func_800C08AC(void) {
     return p;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f2B320/func_800C08E4.s")
+      
+struct S_func_800C08E4 { s32 unk0; s16 unk4; s16 unk6; s16 unk8; s16 unkA; s16 unkC; s16 unkE; s16 unk10; s16 unk12; s16 unk14; s16 unk16; };
+struct T_func_800C08E4 { s16 unk0; s16 unk2; s16 unk4; s16 unk6; s16 unk8; s16 unkA; };
+extern s32 D_80209290_func_800C08E4[];
+void func_800C08E4(struct S_func_800C08E4 *arg0, s32 arg1, s32 arg2, struct T_func_800C08E4 *arg3) {
+    arg0->unk4 = arg1;
+    arg0->unk6 = arg2;
+    arg0->unk12 = -0x100;
+    arg0->unk16 = 0x400;
+    arg0->unk14 = arg0->unk16;
+    if (arg3 == 0) {
+        arg0->unkA = 0;
+        arg0->unkE = 0;
+        arg0->unk0 = 0;
+        arg0->unk10 = 0;
+        arg0->unk8 = arg0->unkA;
+        arg0->unkC = arg0->unkE;
+        return;
+    }
+    arg0->unk0 = D_80209290_func_800C08E4[arg3->unk0];
+    arg0->unk8 = arg3->unk2;
+    arg0->unkA = arg3->unk4;
+    arg0->unkC = arg3->unk6;
+    arg0->unkE = arg3->unk8;
+    arg0->unk10 = arg3->unkA;
+}
 
 
 struct S_func_800C0974 { s32 f0; s16 f4; s16 f6; s16 f8; s16 fA; s16 fC; s16 fE; s16 f10; s16 f12; s16 f14; s16 f16; };
@@ -88,7 +113,17 @@ void func_800C0B5C(A_func_800C0B5C *a, A_func_800C0B5C *b) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f2B320/func_800C1870.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f2B320/func_800C1A64.s")
+      
+struct S_func_800C1A64 { s32 unk0; s16 unk4; s16 unk6; s16 unk8; s16 unkA; s16 unkC; s16 unkE; s16 unk10; s16 unk12; s16 unk14; s16 unk16; };
+extern char D_8012CF30[];
+void func_800AE02C_func_800C1A64();
+void func_800C08E4_func_800C1A64();
+void func_800AE038_func_800C1A64();
+void func_800C1A64(struct S_func_800C1A64 *arg0) {
+    func_800AE02C_func_800C1A64(arg0);
+    func_800C08E4_func_800C1A64(arg0, 0xD0, 0xD0, D_8012CF30);
+    func_800AE038_func_800C1A64(arg0->unk0, arg0->unk4, arg0->unk6, arg0->unk8, arg0->unkA, arg0->unkC, arg0->unkE, arg0->unk10, arg0->unk12, arg0->unk14, arg0->unk16);
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f2B320/func_800C1AF0.s")
 

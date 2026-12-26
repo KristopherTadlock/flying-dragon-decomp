@@ -23,7 +23,30 @@ int func_8009B634(A_func_8009B634 *a0, B_func_8009B634 *a1, int a2) {
     return func_801021C0_func_8009B634(x);
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f5F90/func_8009B684.s")
+struct Node_func_8009B684 { struct Node_func_8009B684 *next; };
+struct S_func_8009B684 { char pad[0x668]; struct Node_func_8009B684 *head; };
+int func_801021C0_func_8009B684();
+void func_8009B684(struct S_func_8009B684 *arg0, struct Node_func_8009B684 *arg1) {
+    struct Node_func_8009B684 *cur;
+    struct Node_func_8009B684 *prev;
+    int v;
+    cur = arg0->head;
+    prev = 0;
+    v = func_801021C0_func_8009B684(1);
+    while (cur != 0) {
+        if (cur == arg1) {
+            if (prev != 0) {
+                prev->next = arg1->next;
+            } else {
+                arg0->head = arg1->next;
+            }
+            break;
+        }
+        prev = cur;
+        cur = cur->next;
+    }
+    func_801021C0_func_8009B684(v);
+}
 
 
 

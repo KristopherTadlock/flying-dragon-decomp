@@ -1,6 +1,21 @@
 #include "common.h"
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f16E90/func_800AC290.s")
+     
+
+extern unsigned char D_80129B54[];
+int func_800AC160();
+void func_800ABF20_func_800AC290();
+void func_800AC290(int arg0) {
+    int i;
+    unsigned char *p;
+    p = D_80129B54;
+    for (i = 0; i != 0x2d; i++) {
+        if (arg0 == *p && func_800AC160(0, i) != 0) {
+            func_800ABF20_func_800AC290(0, i);
+        }
+        p++;
+    }
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f16E90/func_800AC30C.s")
 

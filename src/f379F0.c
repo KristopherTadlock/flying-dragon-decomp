@@ -115,4 +115,4 @@ void func_800CDBF0(void) {
     }
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f379F0/func_800CDC48.s")
+void func_800CDC48(int*a0,int*a1,int a2){ (*a0)++; *a1+=a2; if(*a1>999999998||*a1<-999999998){ *a1/=*a0; *a0=1; } }

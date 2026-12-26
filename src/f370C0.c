@@ -66,7 +66,9 @@ void func_800CCBC0(void) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f370C0/func_800CCBFC.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f370C0/func_800CCD38.s")
+extern int D_8020C288; extern int D_8020FFDC; extern int D_8020FFE8; extern unsigned short D_8012E708[]; extern char D_80208290_func_800CCD38;
+void func_800C2270_func_800CCD38(char*,int,int,int,int);
+void func_800CCD38(void){ int v; if(D_8020C288==0) v=D_8020FFDC-9; else v=D_8020FFE8-9; func_800C2270_func_800CCD38(&D_80208290_func_800CCD38,4,0x14,D_8012E708[v]+0xC000,1); }
 
 extern int D_80208290_func_800CCDAC;
 void func_800C2300_func_800CCDAC();
