@@ -1,0 +1,41 @@
+# Matching loop brief (2026-12-25)
+
+Goal (Michael, 2026-12-25 22:49 PT): continue until all functions are
+matched in C and the full ROM recompiles byte-identical. Then create the
+GitHub repo and push (not before; visibility still undecided).
+
+State at brief time: 5 of 1,322 main functions matched (320 of 523,792
+code bytes), commit `b5c8176`, `make verify` byte-identical
+(SHA-1 `5472fe1dcaaacaecba8d1bed8eab4a2146e58665`).
+
+## Method that works
+
+- Compiler: IDO 5.3 `-O2 -mips2 -G0 -non_shared -Wab,-r4300_mul`
+  (`~/workspace/tools/ido/5.3/cc`; see `docs/compiler-fingerprint.md`).
+  Libultra objects may use different flags (try `-O1`); check per file.
+- Extract a function: `python3 tools/extract_func.py func_XXXXXXXX`,
+  draft with `.venv/bin/m2c -t mips-ido-c /tmp/fd-match/func_XXXXXXXX.s`,
+  clean up types/structs, test with
+  `python3 tools/match_test.py candidate.c func_XXXXXXXX ROM_OFF SIZE [SYM=ADDR ...]`
+  and require `IDO 5.3 -O2 -mips2: MATCH`.
+- IDO 5.3 scheduling is sensitive to source line formatting: assignments
+  on separate lines vs same line can change the match. Try both.
+- Integrate: add a splat `c` subsegment in `flyingdragon.yaml` in ROM
+  order (carve only 16-aligned starts with 16-multiple sizes, or whole
+  original files from `docs/file-boundaries.txt`), put C in `src/`,
+  `make split`, `rm -rf build && make verify` must stay byte-identical,
+  commit locally with progress counts, update README progress line.
+- Prefer whole original files (boundaries list) over isolated functions
+  as the queue progresses; context fixes register-allocation near-misses.
+- Park near-misses with byte-diff counts in `docs/near-misses.md`
+  (known: `func_800C09D0` 4 bytes, `func_8010B040` 2 bytes).
+- Overlay: ROM ~0xA9C00-0x100000 unsplit; loader candidate
+  `func_8009B2A4` walks a 0x28-byte segment table at `D_80122990`.
+  Split and match it once main is substantially done, or earlier if it
+  unblocks understanding. Data/assets may remain extracted blobs
+  (gitignored) as in standard decomp projects; code must be C.
+- Never commit/push `baserom.z64`, `asm/`, `assets/`, `build/`.
+  Never push to GitHub until Michael says the recompiled ROM is ready
+  to publish. Local commits only, author Muse <muse@localhost>.
+- Report aggregate progress (functions, bytes, %, verify status,
+  blockers) at each checkpoint, not just per-function landings.
