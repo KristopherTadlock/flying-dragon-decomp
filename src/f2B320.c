@@ -1,14 +1,27 @@
 #include "common.h"
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f2B320/func_800C0720.s")
+typedef struct { int unk0; int unk4; } Ent_func_800C0720;
+extern Ent_func_800C0720 D_8012CF48[]; extern int D_8013FA0C; extern char D_8016B500; extern void *D_802092A0; extern int D_80209290[];
+int func_80122324(); int func_800967CC(); void func_800ACBFC_func_800C0720();
+void func_800C0720(int arg0) {
+    int a1; int buf; int v1; Ent_func_800C0720 *e; int a0;
+    if (arg0 == 4) { D_802092A0 = &D_8016B500; return; }
+    buf = func_80122324(0x14);
+    if (D_8013FA0C == 0) { v1 = arg0; } else { v1 = arg0 + 5; }
+    e = &D_8012CF48[v1];
+    a0 = e->unk0;
+    a1 = func_800967CC(a0, 0, e->unk4 - a0);
+    D_80209290[arg0] = buf;
+    func_800ACBFC_func_800C0720(buf, a1, 0, 0, 0, 0, 0, 0, 0x400, 0x400);
+}
 
-void func_800AE02C();void func_801223E8();extern int D_80209290[];void func_800C07EC(int a){func_800AE02C();if(a!=4)func_801223E8(D_80209290[a]);}
+void func_800AE02C();void func_801223E8();extern int D_80209290_func_800C07EC[];void func_800C07EC(int a){func_800AE02C();if(a!=4)func_801223E8(D_80209290_func_800C07EC[a]);}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f2B320/func_800C082C.s")
 
-extern int *func_80122324(int);
+extern int *func_80122324_func_800C08AC(int);
 int *func_800C08AC(void) {
-    int *p = func_80122324(0x1C);
+    int *p = func_80122324_func_800C08AC(0x1C);
     p[0] = 0;
     p[1] = 0;
     p[2] = 0;

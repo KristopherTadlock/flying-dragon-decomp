@@ -1,0 +1,34 @@
+typedef struct {
+    int unk0;
+    int unk4;
+    char pad8[4];
+    int unkC;
+    char pad10[0x284 - 0x10];
+    unsigned char unk284;
+    char pad285[0x2C2 - 0x285];
+    unsigned char unk2C2;
+    char pad2C3[0x2D8 - 0x2C3];
+} S;
+extern int D_8013F868;
+extern S *D_801224C0;
+extern int D_8013FB3C;
+int func_8011D310(int, unsigned char, int, int);
+int func_8011D2B8(int, unsigned char, int, int);
+void func_800B28A0(S *, int);
+void func_800A1C10(int arg0) {
+    S *p;
+    int i;
+    D_8013F868 = 0;
+    for (i = 0, p = D_801224C0; i < 2; i++) {
+        if (p->unk0 != -1) {
+            if (p->unk2C2 == 0) {
+                p->unkC = func_8011D310(i, p->unk284, p->unk4, D_8013FB3C);
+            } else {
+                p->unkC = func_8011D2B8(i, p->unk284, p->unk4, D_8013FB3C);
+                D_8013F868 = 1;
+            }
+            func_800B28A0(p, p->unk4);
+        }
+        p++;
+    }
+}

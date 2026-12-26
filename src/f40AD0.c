@@ -214,7 +214,17 @@ u8 func_800D8B28(void *arg0, u8 arg1, u8 arg2) {
     return 0;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f40AD0/func_800D8BB4.s")
+extern int D_8012FD4C[];
+int func_800D8BB4(int arg0, int arg1) {
+    int i;
+    i = 0;
+    while (D_8012FD4C[i] != 0xFF) {
+        if (D_8012FD4C[i] == arg0 && D_8012FD4C[i + 1] == arg1) goto done;
+        i += 3;
+    }
+done:
+    return D_8012FD4C[i + 2];
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f40AD0/func_800D8C18.s")
 
@@ -845,7 +855,45 @@ void func_800EA010(void) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f40AD0/func_800EA444.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f40AD0/func_800EA528.s")
+typedef struct {
+    char pad0[0x79];
+    unsigned char unk79;
+} A_func_800EA528;
+typedef struct {
+    char pad0[0x130];
+    unsigned short unk130;
+    char pad132[0x190 - 0x132];
+    int unk190;
+} B_func_800EA528;
+typedef struct {
+    char pad0[0x42];
+    short unk42;
+    char pad44[0xA3 - 0x44];
+    unsigned char unkA3;
+} C_func_800EA528;
+extern A_func_800EA528 *D_8020AD64_func_800EA528;
+extern B_func_800EA528 *D_8020AD5C_func_800EA528;
+extern C_func_800EA528 *D_8020AD60_func_800EA528;
+void func_800E0E28_func_800EA528(void);
+void func_800ED978_func_800EA528(int);
+void func_800EA528(void) {
+    func_800E0E28_func_800EA528();
+    if (D_8020AD64_func_800EA528->unk79 & 4) {
+        if (D_8020AD5C_func_800EA528->unk130 != 0 && D_8020AD5C_func_800EA528->unk190 + 1 >= D_8020AD5C_func_800EA528->unk130) {
+            D_8020AD64_func_800EA528->unk79 &= 0xFB;
+            func_800ED978_func_800EA528(0xA7);
+        }
+    } else {
+        if (D_8020AD5C_func_800EA528->unk130 != 0 && D_8020AD5C_func_800EA528->unk190 + 1 >= D_8020AD5C_func_800EA528->unk130) {
+            if (D_8020AD60_func_800EA528->unkA3 & 0x40) {
+                D_8020AD64_func_800EA528->unk79 |= 4;
+            }
+            if (D_8020AD60_func_800EA528->unk42 & 0x100) {
+                D_8020AD64_func_800EA528->unk79 |= 4;
+            }
+        }
+    }
+}
 
 void func_800EA614(void) {
 }

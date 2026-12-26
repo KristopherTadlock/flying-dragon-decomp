@@ -17,7 +17,23 @@ void func_800AC290(int arg0) {
     }
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f16E90/func_800AC30C.s")
+extern unsigned char D_80129B84[];
+void func_800ABF74_func_800AC30C(unsigned char);
+void func_80096450_func_800AC30C(int);
+void func_800ABD30_func_800AC30C(unsigned char);
+void func_800ABC0C_func_800AC30C(unsigned char, unsigned char);
+void func_800AC30C(unsigned char arg0, unsigned char arg1) {
+    unsigned char *p[2];
+    if (arg1 != D_80129B84[arg0]) {
+        p[1] = &D_80129B84[arg0];
+        func_800ABF74_func_800AC30C(arg0);
+        func_80096450_func_800AC30C(1);
+        func_800ABD30_func_800AC30C(arg0);
+        func_80096450_func_800AC30C(1);
+        *p[1] = arg1;
+        func_800ABC0C_func_800AC30C(arg0, arg1);
+    }
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f16E90/func_800AC384.s")
 
