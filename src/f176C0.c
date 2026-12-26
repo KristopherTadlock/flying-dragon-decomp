@@ -4,7 +4,12 @@
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f176C0/func_800ACB18.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f176C0/func_800ACBC8.s")
+void func_800ACBC8(int *arg0) {
+    arg0[0] += (int)arg0;
+    arg0[1] += (int)arg0;
+    arg0[2] += (int)arg0;
+    arg0[3] += (int)arg0;
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f176C0/func_800ACBFC.s")
 

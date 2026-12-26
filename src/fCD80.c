@@ -27,7 +27,11 @@ void func_800A34E4(void) {
     func_800AC384_func_800A34E4(D_8016B438);
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/fCD80/func_800A3508.s")
+extern int D_8016B438_func_800A3508;
+extern int (*D_80129060[])();
+int func_800A3508(void) {
+    return D_80129060[D_8016B438_func_800A3508]();
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/fCD80/func_800A3540.s")
 
@@ -83,7 +87,8 @@ int func_800A4400(u8 a, int b) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/fCD80/func_800A561C.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/fCD80/func_800A56BC.s")
+void func_800A4044();
+void func_800A56BC(int arg0) { if (arg0 == 0) { arg0 = 0x11; } func_800A4044(arg0); }
 
 #pragma GLOBAL_ASM("asm/nonmatchings/fCD80/func_800A56E4.s")
 

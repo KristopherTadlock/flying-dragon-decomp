@@ -57,10 +57,14 @@ def main():
                 # conflicting extern/prototype for an already-declared
                 # symbol: rename to a per-function alias (linker resolves
                 # it to the same address, see undefined_aliases.txt)
+                decl_names = []
                 for line in code.splitlines():
-                    m = re.match(r"\s*extern\s+.*?\b(\w+)\s*(?:\[[^]]*\])?\s*;", line)
-                    m2 = re.match(r"\s*[\w\s\*]+\b(\w+)\s*\([^)]*\)\s*;", line)
-                    name = (m or m2).group(1) if (m or m2) else None
+                    for stmt in line.split(";"):
+                        m = re.match(r"\s*extern\s+.*?\b(\w+)\s*(?:\[[^]]*\])?\s*$", stmt)
+                        m2 = re.match(r"\s*[\w\s\*]+\b(\w+)\s*\([^)]*\)\s*$", stmt)
+                        if m or m2:
+                            decl_names.append((m or m2).group(1))
+                for name in decl_names:
                     if name and name in declared and name != f["name"]:
                         addr = re.search(r"_(\w{8})$", name)
                         if addr:

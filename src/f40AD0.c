@@ -64,7 +64,12 @@
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f40AD0/func_800DA290.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f40AD0/func_800DA304.s")
+void func_800DA304(int *a0) {
+    int v = *a0;
+    if (v != 0 && v != -1) {
+        *a0 = v - 1;
+    }
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f40AD0/func_800DA328.s")
 
@@ -308,7 +313,14 @@ void func_800EA614(void) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f40AD0/func_800EA61C.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f40AD0/func_800EABD4.s")
+typedef struct { char pad[4]; short unk4; char pad2[0x29-6]; unsigned char unk29; } A_func_800EABD4;
+typedef struct { char pad[0x188]; short unk188; } B_func_800EABD4;
+extern A_func_800EABD4 *D_8020AD64_func_800EABD4;
+extern B_func_800EABD4 *D_8020AD5C;
+void func_800EABD4(void) {
+    D_8020AD64_func_800EABD4->unk29 &= 0x7F;
+    D_8020AD5C->unk188 = D_8020AD64_func_800EABD4->unk4 | 0x8000;
+}
 
 void func_800EAC08(void) {
 }

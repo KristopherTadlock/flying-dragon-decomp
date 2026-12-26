@@ -2,7 +2,10 @@
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f35530/func_800CA930.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f35530/func_800CA96C.s")
+extern int func_8009B2A4_func_800CA96C(int, int);
+int func_800CA96C(char a0) {
+    return func_8009B2A4_func_800CA96C(1, 0x2E);
+}
 
 int func_800CA994(void) {
     return 0;

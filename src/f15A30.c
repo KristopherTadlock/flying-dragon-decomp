@@ -20,12 +20,18 @@
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f15A30/func_800AB9B4.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f15A30/func_800ABA28.s")
+extern int D_802008D0[];
+int func_80109AC0_func_800ABA28();
+int func_8010A600_func_800ABA28();
+int func_800ABA28(void) {
+    func_80109AC0_func_800ABA28(D_802008D0, 0x6590);
+    return func_8010A600_func_800ABA28(D_802008D0);
+}
 
-extern char D_802008D0;
+extern char D_802008D0_func_800ABA5C;
 extern void func_801085D0_func_800ABA5C(void *arg0);
 void func_800ABA5C(void) {
-    func_801085D0_func_800ABA5C(&D_802008D0);
+    func_801085D0_func_800ABA5C(&D_802008D0_func_800ABA5C);
 }
 
 extern int D_802008D0_func_800ABA80;

@@ -24,7 +24,9 @@
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f77970/func_8010D080.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f77970/func_8010D0C4.s")
+extern char D_8020EAC8[];
+void func_80104470();
+void func_8010D0C4(void) { func_80104470(D_8020EAC8, 0, 0); }
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f77970/func_8010D0F0.s")
 

@@ -16,9 +16,25 @@
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f1D560/func_800B2C98.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f1D560/func_800B2EA8.s")
+extern int D_8020C050;
+extern int D_80122488;
+typedef struct { char unk0; char unk1; short unk2; int unk4; } S_func_800B2EA8;
+void func_800B2EA8(S_func_800B2EA8 *arg0, char arg1, char arg2) {
+    arg0->unk0 = arg1;
+    arg0->unk1 = arg2;
+    arg0->unk2 = D_8020C050;
+    arg0->unk4 = D_80122488;
+}
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f1D560/func_800B2ED4.s")
+typedef struct { u8 unk0; u8 unk1; u16 unk2; int unk4; } S_func_800B2ED4;
+extern int D_8020C050_func_800B2ED4;
+extern int D_8020904C;
+void func_800B2ED4(S_func_800B2ED4 *a0, u8 *a1, u8 *a2) {
+    *a1 = a0->unk0;
+    *a2 = a0->unk1;
+    D_8020C050_func_800B2ED4 = a0->unk2;
+    D_8020904C = a0->unk4;
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f1D560/func_800B2F00.s")
 
@@ -42,7 +58,14 @@
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f1D560/func_800B3844.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f1D560/func_800B3A0C.s")
+extern char *D_80208FB4;
+extern char *D_80208FA4;
+void func_800B3A0C(int a0) {
+    D_80208FB4 += a0;
+    if (D_80208FB4[1] == 0) {
+        D_80208FB4 = D_80208FA4;
+    }
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f1D560/func_800B3A40.s")
 

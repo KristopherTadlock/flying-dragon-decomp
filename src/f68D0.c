@@ -15,7 +15,14 @@ void func_8009BCD0(void) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f68D0/func_8009C120.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f68D0/func_8009C174.s")
+extern int D_80146C10;
+void func_80102070_func_8009C174();
+short func_8009C174(void) {
+    short *p;
+    p = 0;
+    func_80102070_func_8009C174(&D_80146C10, &p, 1);
+    return *p;
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f68D0/func_8009C1A8.s")
 

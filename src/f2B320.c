@@ -6,7 +6,17 @@
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f2B320/func_800C082C.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f2B320/func_800C08AC.s")
+extern int *func_80122324(int);
+int *func_800C08AC(void) {
+    int *p = func_80122324(0x1C);
+    p[0] = 0;
+    p[1] = 0;
+    p[2] = 0;
+    p[3] = 0;
+    p[4] = 0;
+    p[5] = 0;
+    return p;
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f2B320/func_800C08E4.s")
 
