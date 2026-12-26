@@ -137,7 +137,19 @@ void func_80111AA8(void) {}
 struct S_func_80111AB0{char pad[0x24];int unk24;};
 int func_80111AB0(struct S_func_80111AB0*a0,int a1){int t=a0->unk24-a1; if(t>=0) return t; return 1000;}
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f7C1E0/func_80111AD4.s")
+
+
+typedef struct { char pad[0x20]; u8 *f20; char pad2[0xC]; u8 f30; u8 f31; char pad3[1]; u8 f33; char pad4[2]; u8 f36; } A0_func_80111AD4;
+typedef struct { char pad[0x32]; s16 f32; char pad2[0x2C]; u8 *f60; } A1_func_80111AD4;
+int func_80111AD4(A0_func_80111AD4 *a0, A1_func_80111AD4 *a1) {
+    int x;
+    int y;
+    x = (a0->f36 * a0->f33 * a0->f30) >> 6;
+    y = (a0->f20[13] * a1->f60[a0->f31 * 16 + 9] * a1->f32) >> 14;
+    x *= y;
+    x = (unsigned int)x >> 15;
+    return (s16)x;
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f7C1E0/func_80111B5C.s")
 

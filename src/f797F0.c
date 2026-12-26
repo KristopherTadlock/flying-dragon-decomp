@@ -2,7 +2,7 @@
 
 extern unsigned char D_801343F4_func_8010EBF0;
 extern char D_8020FDB0_func_8010EBF0;
-void func_8010ECC0(void*,int);
+void func_8010ECC0_func_8010EBF0(void*,int);
 int func_8010DA00(int,void*);
 void func_80102070(void*,void*,int);
 void func_8010ED84_func_8010EBF0(void*,void*);
@@ -12,7 +12,7 @@ int saved;
 int local;
 S_func_8010EBF0 s;
 D_801343F4_func_8010EBF0=250;
-func_8010ECC0(a1,0);
+func_8010ECC0_func_8010EBF0(a1,0);
 func_8010DA00(1,&D_8020FDB0_func_8010EBF0);
 func_80102070(a0,&local,1);
 saved=func_8010DA00(0,&D_8020FDB0_func_8010EBF0);
@@ -24,7 +24,28 @@ if(s.f2&4)return 4;
 return saved;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f797F0/func_8010ECC0.s")
+extern unsigned char D_8020E920_func_8010ECC0;
+extern unsigned char D_8020FDB0_func_8010ECC0[];
+typedef struct { unsigned char b[6]; } Tmp_func_8010ECC0;
+void func_8010ECC0(int n, unsigned char a1) {
+    int i;
+    Tmp_func_8010ECC0 tmp;
+    unsigned char *p;
+    D_8020E920_func_8010ECC0 = 0xFE;
+    *(int *)(D_8020FDB0_func_8010ECC0 + 0x3C) = 1;
+    tmp.b[0] = 1;
+    tmp.b[1] = 3;
+    tmp.b[2] = a1;
+    tmp.b[3] = 0xFF;
+    tmp.b[4] = 0xFF;
+    tmp.b[5] = 0xFF;
+    p = D_8020FDB0_func_8010ECC0;
+    for (i = 0; i < n; i++)
+        *p++ = 0;
+    *(Tmp_func_8010ECC0 *)p = tmp;
+    p += 6;
+    *p = 0xFE;
+}
 
  
 extern u8 D_8020FDB0_func_8010ED84[];

@@ -46,6 +46,27 @@ unsigned short func_8010DB70(u8 *a, int n)
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f786B0/func_8010E194.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f786B0/func_8010E340.s")
+typedef struct { int f0; void *f4; void *f8; char fC[0x65 - 0xC]; unsigned char f65; } S_func_8010E340;
+int func_8010EB70(void *, int);
+int func_8010E940(void *, void *, int, void *);
+int func_801146B0(void *, void *, int);
+int func_8010E340(S_func_8010E340 *s) {
+    char buf[0x20];
+    int v;
+    if (s->f65) {
+        v = func_8010EB70(s, 0);
+        if (v == 2) v = func_8010EB70(s, 0);
+        if (v != 0) return v;
+    }
+    v = func_8010E940(s->f4, s->f8, 1, buf);
+    if (v != 0) {
+        if (v != 2) return v;
+        v = func_8010E940(s->f4, s->f8, 1, buf);
+        if (v != 0) return v;
+    }
+    v = func_801146B0(s->fC, buf, 0x20);
+    if (v != 0) return 2;
+    return 0;
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f786B0/func_8010E414.s")

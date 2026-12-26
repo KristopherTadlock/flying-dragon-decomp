@@ -1,7 +1,5 @@
 #include "common.h"
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f72810/func_80107C10.s")
-
 typedef struct Node_func_80107D70 { struct Node_func_80107D70 *unk0; struct Node_func_80107D70 *unk4; } Node_func_80107D70;
 void func_80107D70(Node_func_80107D70 *arg0) {
     if (arg0->unk0 != 0) {
@@ -32,7 +30,7 @@ void func_80107DC4(s32 arg0) {
     }
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f72810/func_80107DFC.s")
+#pragma GLOBAL_ASM("asm/nonmatchings/f72970/func_80107DFC.s")
 
 struct A0_func_80107E38 { char pad[0x44]; int unk44; };
 extern double D_80136EE0_func_80107E38;
@@ -88,9 +86,9 @@ struct Node_func_80107F40 *func_80107F40(void) {
 
 void func_80107F70(void) {}
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f72810/func_80107F78.s")
+#pragma GLOBAL_ASM("asm/nonmatchings/f72970/func_80107F78.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f72810/func_80108210.s")
+#pragma GLOBAL_ASM("asm/nonmatchings/f72970/func_80108210.s")
 
 
 int func_80108510(void) {
