@@ -30,7 +30,16 @@ void func_80107DC4(s32 arg0) {
     }
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f72970/func_80107DFC.s")
+
+extern s32 *D_801342F0_func_80107DFC;
+void func_80108210_func_80107DFC();
+void func_80107DFC(s32 *arg0, s32 *arg1) {
+    if (D_801342F0_func_80107DFC == 0) {
+        D_801342F0_func_80107DFC = arg0;
+        func_80108210_func_80107DFC(arg0, arg1);
+    }
+}
+void func_80107E30(void) {}
 
 struct A0_func_80107E38 { char pad[0x44]; int unk44; };
 extern double D_80136EE0_func_80107E38;

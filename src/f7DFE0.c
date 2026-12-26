@@ -1,7 +1,5 @@
 #include "common.h"
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f7DF30/func_80113330.s")
-
 
 typedef struct { char pad[8]; void (*fn)(); } Inner_func_801133E0;
 typedef struct { char pad[0xC]; Inner_func_801133E0 *fC; char pad2[0xC8]; int fD8; } Mid_func_801133E0;

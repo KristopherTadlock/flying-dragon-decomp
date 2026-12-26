@@ -1,7 +1,5 @@
 #include "common.h"
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f6D540/func_80102940.s")
-
 void func_801029E0(float a[4][4], float b[4][4], float c[4][4]) {
     int i;
     int j;

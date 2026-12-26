@@ -640,9 +640,73 @@ void func_800FDF94(void) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f64440/func_800FE52C.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f64440/func_800FE720.s")
+       
+typedef struct { u8 pad[4]; s32 unk4; u8 pad2[4]; s32 unkC; u8 pad3[0x28 - 0x10]; f32 unk28; u8 pad4[0x114 - 0x2C]; s32 unk114; } S_func_800FE720;
+extern S_func_800FE720 *D_8020AD5C_func_800FE720;
+extern S_func_800FE720 *D_8020AD6C_func_800FE720;
+extern s32 D_8020AD64_func_800FE720;
+extern u8 D_80132EF4_func_800FE720[];
+s32 func_8011CA88(s32, s32);
+void func_800FE9A4_func_800FE720(void);
+void func_800C9010(s32, u8, s32, f32 *, void *, S_func_800FE720 *, s32, f32, s32, s32);
+void func_800FE720(S_func_800FE720 *arg0, s32 arg1) {
+    s32 v1;
+    struct { f32 x; f32 y; f32 z; s32 w; } sp44_func_800FE720;
+    f32 angle;
+    v1 = func_8011CA88(arg0->unkC, arg0->unk114);
+    if (arg1 < 14) {
+        if (arg0->unk4 >= 9 && arg0->unk4 != 20) {
+            arg1 += 13;
+        }
+    }
+    sp44_func_800FE720.w = 0;
+    sp44_func_800FE720.z = 0.0f;
+    sp44_func_800FE720.y = 0.0f;
+    sp44_func_800FE720.x = 0.0f;
+    if (arg0 == D_8020AD5C_func_800FE720) {
+        angle = D_8020AD6C_func_800FE720->unk28;
+    } else {
+        angle = D_8020AD5C_func_800FE720->unk28;
+    }
+    angle += 180.0f;
+    while (angle >= 360.0f) {
+        angle -= 360.0f;
+    }
+    func_800C9010(0, D_80132EF4_func_800FE720[arg1], 1, &sp44_func_800FE720.x, arg1 < 31 ? 0 : (void *) func_800FE9A4_func_800FE720, arg0, D_8020AD64_func_800FE720, angle, arg0->unk114, v1);
+}
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f64440/func_800FE840.s")
+typedef struct { char pad[4]; unsigned int f4; int f8; } S_func_800FE840;
+extern S_func_800FE840 *D_8020AD5C_func_800FE840;
+extern unsigned int D_8020AD40_func_800FE840;
+extern void *D_8020AD6C_func_800FE840;
+void func_800FE720_func_800FE840(void *, int);
+void func_800FE840(void) {
+    switch (D_8020AD5C_func_800FE840->f4) {
+    case 0:
+        if (D_8020AD5C_func_800FE840->f8 == 150 || D_8020AD5C_func_800FE840->f8 == 151 || D_8020AD5C_func_800FE840->f8 == 152) {
+            if (D_8020AD40_func_800FE840 != 3) func_800FE720_func_800FE840(D_8020AD6C_func_800FE840, 26);
+        }
+        if (D_8020AD5C_func_800FE840->f8 == 156) {
+            if (D_8020AD40_func_800FE840 != 3) func_800FE720_func_800FE840(D_8020AD6C_func_800FE840, 27);
+        }
+        break;
+    case 1:
+        if (D_8020AD5C_func_800FE840->f8 == 144 || D_8020AD5C_func_800FE840->f8 == 145) {
+            if (D_8020AD40_func_800FE840 != 3) func_800FE720_func_800FE840(D_8020AD6C_func_800FE840, 28);
+        }
+        break;
+    case 3:
+        if (D_8020AD5C_func_800FE840->f8 == 143 || D_8020AD5C_func_800FE840->f8 == 150) {
+            if (D_8020AD40_func_800FE840 != 3) func_800FE720_func_800FE840(D_8020AD6C_func_800FE840, 29);
+        }
+        break;
+    case 6:
+        if (D_8020AD5C_func_800FE840->f8 == 165) {
+            func_800FE720_func_800FE840(D_8020AD6C_func_800FE840, 30);
+        }
+        break;
+    }
+}
 
 extern u8 D_80131090_func_800FE9A4[5][7];extern u8 D_80132F18_func_800FE9A4[5][7][3];typedef struct{char pad[0x58];u8 out[3];char pad2[0x11];int f6c;char pad3[4];char *p74;}S_func_800FE9A4;
 int func_800FE9A4(S_func_800FE9A4*a){int i;int j;int k;u8 key;key=a->p74[0x2ec];for(i=0;i<5;i++){for(j=0;j<7;j++){if(D_80131090_func_800FE9A4[i][j]==key)break;}if(j!=7)break;}if(i==5)return 0;for(k=0;k<3;k++)a->out[k]=D_80132F18_func_800FE9A4[i][j][k];a->f6c=0;return 1;}
@@ -707,7 +771,18 @@ int func_800FF29C(struct A0_func_800FF29C *arg0, struct A1_func_800FF29C *arg1, 
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f64440/func_800FF2F8.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f64440/func_800FF3E8.s")
+ 
+typedef struct { char pad0[8]; s32 unk8; char padC[0x190-0xC]; s32 unk190; char pad194[0x1A0-0x194]; f32 unk1A0; char pad1A4[4]; f32 unk1A8; char pad1AC[0x2C8-0x1AC]; f32 unk2C8; f32 unk2CC; } S_func_800FF3E8;
+void func_800FF3E8(S_func_800FF3E8 *arg0) {
+    if (((arg0->unk8 == 1) || (arg0->unk8 == 2)) && (arg0->unk190 == 0)) {
+        arg0->unk1A0 = arg0->unk2C8;
+        arg0->unk1A8 = arg0->unk2CC;
+        return;
+    }
+    arg0->unk2C8 = arg0->unk1A0;
+    arg0->unk2CC = arg0->unk1A8;
+}
+void func_800FF438(void) {}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f64440/func_800FF440.s")
 
