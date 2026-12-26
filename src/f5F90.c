@@ -1,6 +1,49 @@
 #include "common.h"
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f5F90/func_8009B390.s")
+typedef struct { short unk0; short unk2; char unk4[0x38]; char unk3C[0x38]; char unk74[0x38]; char unkAC[0x38]; char unkE4[0x38]; char unk11C[0x3C]; char unk158[0x1B0]; char unk308[0x1B0]; char unk4B8[0x1B0]; int unk668; int unk66C; int unk670; int unk674; unsigned int unk678; } S_func_8009B390;
+extern char D_80133110_func_8009B390[][80];
+extern char D_80142C10_func_8009B390[];
+extern char D_80144C10_func_8009B390[];
+extern char D_80146C10_func_8009B390[];
+void func_80103990_func_8009B390();
+void func_80103D00_func_8009B390();
+void func_80104010_func_8009B390();
+void func_80104080_func_8009B390();
+void func_801040F0_func_8009B390();
+void func_80104160_func_8009B390();
+void func_801041D0_func_8009B390();
+void func_80104320_func_8009B390();
+void func_8009B578();
+void func_8009B75C();
+void func_8009B8E0();
+void func_8009B390(S_func_8009B390 *a, unsigned char arg1, unsigned char arg2) {
+    a->unk66C = 0;
+    a->unk670 = 0;
+    a->unk674 = 0;
+    a->unk668 = 0;
+    a->unk678 = 1;
+    a->unk0 = 1;
+    a->unk2 = 3;
+    func_80103990_func_8009B390(a->unk74, a->unk74 + 0x18, 8);
+    func_80103990_func_8009B390(a->unkAC, a->unkAC + 0x18, 8);
+    func_80103990_func_8009B390(a->unkE4, a->unkE4 + 0x18, 8);
+    func_80103990_func_8009B390(a->unk3C, a->unk3C + 0x18, 8);
+    func_80103990_func_8009B390(a->unk4, a->unk4 + 0x18, 8);
+    func_80103990_func_8009B390(a->unk11C, a->unk11C + 0x18, 8);
+    func_80103D00_func_8009B390(0xFE);
+    func_80104010_func_8009B390(D_80133110_func_8009B390[arg1]);
+    func_80104080_func_8009B390(1);
+    func_801040F0_func_8009B390(a->unk74, 0x29A, arg2);
+    func_80104160_func_8009B390(4, a->unkAC, 0x29B);
+    func_80104160_func_8009B390(9, a->unkE4, 0x29C);
+    func_80104160_func_8009B390(14, a->unk74, 0x29D);
+    func_801041D0_func_8009B390(a->unk158, 0x13, func_8009B578, a, D_80142C10_func_8009B390, 0x78);
+    func_80104320_func_8009B390(a->unk158);
+    func_801041D0_func_8009B390(a->unk308, 0x12, func_8009B75C, a, D_80144C10_func_8009B390, 0x6E);
+    func_80104320_func_8009B390(a->unk308);
+    func_801041D0_func_8009B390(a->unk4B8, 0x11, func_8009B8E0, a, D_80146C10_func_8009B390, 0x64);
+    func_80104320_func_8009B390(a->unk4B8);
+}
 
 int func_8009B568(int arg0) {
     return arg0 + 4;

@@ -712,7 +712,60 @@ void func_800DF26C(int arg0, int arg1)
     }
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f436B0/func_800DF2C0.s")
+struct A_func_800DF2C0 { char pad[0x104]; int f104; char pad2[0x16C - 0x108]; int f16C; char pad3[0x2B9 - 0x170]; unsigned char f2B9; };
+struct B_func_800DF2C0 { char pad[0x26]; unsigned char f26; };
+struct C_func_800DF2C0 { char pad[0x18]; float f18; };
+extern int D_801224A4_func_800DF2C0;
+extern struct A_func_800DF2C0 *D_8020AD5C_func_800DF2C0;
+extern struct B_func_800DF2C0 *D_8020AD64_func_800DF2C0;
+extern struct C_func_800DF2C0 *D_8020AD60_func_800DF2C0;
+extern int D_8020FED4_func_800DF2C0;
+void func_800DF2C0(int a0, float a1) {
+    if (D_801224A4_func_800DF2C0 * 2 < 0) {
+        return;
+    }
+    if (D_8020AD5C_func_800DF2C0->f2B9 != 0) {
+        return;
+    }
+    if (D_8020AD5C_func_800DF2C0->f104 * 4 < 0) {
+        return;
+    }
+    if (a0 == 0) {
+        return;
+    }
+    if ((unsigned int)D_8020AD5C_func_800DF2C0->f16C >= 0x230) {
+        return;
+    }
+    if (D_8020AD64_func_800DF2C0->f26 & 0x80) {
+        if (a0 & 0x80) {
+            if (D_8020FED4_func_800DF2C0 != 0) {
+                D_8020AD60_func_800DF2C0->f18 += a1;
+            } else {
+                D_8020AD60_func_800DF2C0->f18 += a1 * 0.5;
+            }
+        } else {
+            if (D_8020FED4_func_800DF2C0 != 0) {
+                D_8020AD60_func_800DF2C0->f18 -= a1;
+            } else {
+                D_8020AD60_func_800DF2C0->f18 -= a1 * 0.5;
+            }
+        }
+    } else {
+        if (a0 & 0x80) {
+            if (D_8020FED4_func_800DF2C0 != 0) {
+                D_8020AD60_func_800DF2C0->f18 -= a1;
+            } else {
+                D_8020AD60_func_800DF2C0->f18 -= a1 * 0.5;
+            }
+        } else {
+            if (D_8020FED4_func_800DF2C0 != 0) {
+                D_8020AD60_func_800DF2C0->f18 += a1;
+            } else {
+                D_8020AD60_func_800DF2C0->f18 += a1 * 0.5;
+            }
+        }
+    }
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f436B0/func_800DF4B0.s")
 

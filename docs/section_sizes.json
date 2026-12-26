@@ -9,19 +9,28 @@
   "data": 8
  },
  "9F6B8.data": {
-  "data": 3064
+  "data": 236
+ },
+ "9F7B8.data": {
+  "data": 2572
+ },
+ "A01E0.data": {
+  "data": 208
  },
  "A02C4.data": {
   "data": 44
  },
  "A0324.data": {
-  "data": 440
+  "data": 360
+ },
+ "A04B8.data": {
+  "data": 36
  },
  "A0508.data": {
   "data": 472
  },
- "A0738.data": {
-  "data": 376
+ "A0764.data": {
+  "data": 332
  },
  "A08D0.data": {
   "data": 176
@@ -30,7 +39,10 @@
   "data": 72
  },
  "A0A24.data": {
-  "data": 652
+  "data": 388
+ },
+ "A0BD8.data": {
+  "data": 216
  },
  "A0CCC.data": {
   "data": 660
@@ -60,6 +72,9 @@
   "rodata": 20,
   "text": 152
  },
+ "f107BC": {
+  "text": 2628
+ },
  "f11200": {
   "text": 2720
  },
@@ -78,8 +93,12 @@
  "f176C0": {
   "text": 11856
  },
- "f1A510": {
-  "text": 512
+ "f1A510_func_800AF910": {
+  "rodata": 28,
+  "text": 500
+ },
+ "f1A704": {
+  "text": 12
  },
  "f1A710": {
   "text": 11856
@@ -104,12 +123,19 @@
   "rodata": 52,
   "text": 356
  },
+ "f1F0D0_func_800BB008": {
+  "rodata": 44,
+  "text": 556
+ },
  "f1F0D0_func_800BE384": {
   "rodata": 44,
   "text": 264
  },
  "f23464": {
-  "text": 23328
+  "text": 10148
+ },
+ "f25E34": {
+  "text": 12624
  },
  "f2908C": {
   "text": 8276
@@ -134,11 +160,18 @@
   "rodata": 44,
   "text": 244
  },
+ "f2E540_func_800C53BC": {
+  "rodata": 44,
+  "text": 480
+ },
  "f2E920": {
   "text": 1820
  },
  "f2F130": {
-  "text": 8880
+  "text": 3724
+ },
+ "f3019C": {
+  "text": 4676
  },
  "f313E0": {
   "text": 10528
@@ -176,11 +209,18 @@
   "rodata": 52,
   "text": 296
  },
+ "f388D0_func_800D37C0": {
+  "rodata": 48,
+  "text": 476
+ },
  "f391B4": {
   "text": 5772
  },
  "f3A968": {
-  "text": 24936
+  "text": 14936
+ },
+ "f3E59C": {
+  "text": 9524
  },
  "f40AD0": {
   "text": 536
@@ -841,10 +881,14 @@
   "rodata": 32,
   "text": 364
  },
+ "fCD80_func_800A59BC": {
+  "rodata": 20,
+  "text": 512
+ },
  "fD758": {
   "text": 2080
  },
  "fE0E4": {
-  "text": 12572
+  "text": 9432
  }
 }

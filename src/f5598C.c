@@ -187,7 +187,62 @@ void func_800EC620(int a) { D_8020AD64_func_800EC620->f = a; }
 
 int func_800ED7B4(int a) { return a; }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f5598C/func_800ED7BC.s")
+extern char *D_8020AD64_func_800ED7BC;
+int func_800ED7BC(int a0) {
+    if (a0 >= 0x13 && a0 < 0x18) {
+        switch (*(short *)(D_8020AD64_func_800ED7BC + 4)) {
+        case 0x13:
+            switch (a0) {
+            case 0x14: a0 = 0x10E; break;
+            case 0x15: a0 = 0x10F; break;
+            case 0x16: break;
+            case 0x17:
+            case 0xAA: a0 = 0x111; break;
+            default: break;
+            }
+            break;
+        case 0x14:
+            switch (a0) {
+            case 0x13: a0 = 0x112; break;
+            case 0x15: a0 = 0x113; break;
+            case 0x16: break;
+            case 0x17: a0 = 0xAA; break;
+            default: break;
+            }
+            break;
+        case 0x15:
+            switch (a0) {
+            case 0x13: a0 = 0x115; break;
+            case 0x14: a0 = 0x116; break;
+            case 0x16: break;
+            case 0x17:
+            case 0xAA: a0 = 0x118; break;
+            default: break;
+            }
+            break;
+        case 0x17:
+        case 0xAB:
+            switch (a0) {
+            case 0x13: a0 = 0x11D; break;
+            case 0x14: a0 = 0xAB; break;
+            case 0x15: a0 = 0x11E; break;
+            case 0x16: break;
+            default: break;
+            }
+            break;
+        default:
+            break;
+        }
+    }
+    if (a0 == 0xAA) {
+        switch ((unsigned char)D_8020AD64_func_800ED7BC[0x4D]) {
+        case 1: a0 = 0x111; break;
+        case 3: a0 = 0x118; break;
+        case 5: a0 = 0x11C; break;
+        }
+    }
+    return a0;
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f5598C/func_800ED978.s")
 
@@ -420,7 +475,59 @@ void func_800F1B94(int a, int b) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f5598C/func_800F1BDC.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f5598C/func_800F1DD8.s")
+      
+typedef struct { char pad0[4]; s32 unk4; char pad8[0x3A]; s16 unk42; char pad44[0x43]; u8 unk87; char pad88[0x78]; f32 unk100; s32 unk104; char pad108[0x64]; u32 unk16C; } S_func_800F1DD8;
+typedef struct { char pad0[4]; s16 unk4; } T_func_800F1DD8;
+extern S_func_800F1DD8 *D_8020AD5C_func_800F1DD8;
+extern S_func_800F1DD8 *D_8020AD60_func_800F1DD8;
+extern T_func_800F1DD8 *D_8020AD64_func_800F1DD8;
+extern S_func_800F1DD8 *D_8020AD6C_func_800F1DD8;
+s32 func_800D04A8_func_800F1DD8();
+void func_800ED978_func_800F1DD8();
+s32 func_800F1DD8(void) {
+    s32 id;
+    f32 dist;
+    if (D_8020AD60_func_800F1DD8->unk87 != 0) {
+        return func_800D04A8_func_800F1DD8();
+    }
+    if (!(D_8020AD60_func_800F1DD8->unk42 & 0x380)) {
+        return 0;
+    }
+    if (D_8020AD60_func_800F1DD8->unk42 & 0x100) {
+        if (D_8020AD5C_func_800F1DD8->unk4 == 0xD && D_8020AD5C_func_800F1DD8->unk16C < 0xC8U) {
+            if (D_8020AD6C_func_800F1DD8->unk100 < D_8020AD5C_func_800F1DD8->unk100) {
+                dist = D_8020AD5C_func_800F1DD8->unk100 - D_8020AD6C_func_800F1DD8->unk100;
+            } else {
+                dist = -(D_8020AD5C_func_800F1DD8->unk100 - D_8020AD6C_func_800F1DD8->unk100);
+            }
+            if (dist < 100.0f) {
+                id = 0x7B;
+                goto call;
+            }
+        }
+        if (0xD == D_8020AD64_func_800F1DD8->unk4) {
+            id = 0x68;
+        }
+        id = D_8020AD64_func_800F1DD8->unk4 == 0xE ? 0x6B : id;
+        id = D_8020AD64_func_800F1DD8->unk4 == 0xF ? 0x6E : id;
+    } else if (((u8 *)D_8020AD60_func_800F1DD8)[0x43] & 0x80) {
+        if (0xD == D_8020AD64_func_800F1DD8->unk4) {
+            id = 0x67;
+        }
+        id = D_8020AD64_func_800F1DD8->unk4 == 0xE ? 0x6A : id;
+        id = D_8020AD64_func_800F1DD8->unk4 == 0xF ? 0x6D : id;
+    } else {
+        if (0xD == D_8020AD64_func_800F1DD8->unk4) {
+            id = 0x68;
+        }
+        id = D_8020AD64_func_800F1DD8->unk4 == 0xE ? 0x6B : id;
+        id = D_8020AD64_func_800F1DD8->unk4 == 0xF ? 0x6E : id;
+    }
+call:
+    func_800ED978_func_800F1DD8(id);
+    D_8020AD5C_func_800F1DD8->unk104 |= 0x40000;
+    return 1;
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f5598C/func_800F1F90.s")
 

@@ -1,6 +1,51 @@
 #include "common.h"
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f15A30/func_800AAE30.s")
+      
+typedef struct { s32 unk0; s32 unk4; s32 unk8; s32 unkC; void *unk10; void *unk14; s32 unk18; u8 unk1C; char pad1D[3]; s32 unk20; } S_func_800AAE30;
+extern char D_801841F0_func_800AAE30;
+extern char D_80184200_func_800AAE30;
+extern s32 D_801FE320_func_800AAE30;
+extern s32 D_801FE324_func_800AAE30;
+extern s32 D_801FE328_func_800AAE30;
+extern s32 D_801FE32C_func_800AAE30;
+extern s32 D_801FE330_func_800AAE30;
+extern s32 D_801FE334_func_800AAE30;
+extern s32 D_801FE338_func_800AAE30;
+extern char D_801FE350_func_800AAE30;
+extern char D_801FE368_func_800AAE30;
+extern char D_801FE380_func_800AAE30;
+extern char D_801FE384_func_800AAE30;
+extern char D_80200838_func_800AAE30;
+extern S_func_800AAE30 D_80200888_func_800AAE30;
+extern u8 D_80200AD8_func_800AAE30;
+void func_80103990_func_800AAE30();
+void func_80107B70_func_800AAE30();
+s32 func_80107BB0();
+s32 func_80107C10();
+void func_80107DFC_func_800AAE30();
+void func_800AB18C_func_800AAE30();
+void func_800AAE30(void) {
+    func_80107B70_func_800AAE30(&D_801841F0_func_800AAE30, &D_80184200_func_800AAE30, 0x7A120);
+    D_801FE320_func_800AAE30 = func_80107BB0(0, 0, &D_801841F0_func_800AAE30, 1, 0x9C40);
+    D_801FE324_func_800AAE30 = func_80107BB0(0, 0, &D_801841F0_func_800AAE30, 1, 0x9C40);
+    D_801FE328_func_800AAE30 = func_80107BB0(0, 0, &D_801841F0_func_800AAE30, 1, 0x40);
+    D_801FE32C_func_800AAE30 = func_80107BB0(0, 0, &D_801841F0_func_800AAE30, 1, 0x40);
+    D_801FE330_func_800AAE30 = func_80107BB0(0, 0, &D_801841F0_func_800AAE30, 1, 0x8000);
+    D_801FE334_func_800AAE30 = func_80107BB0(0, 0, &D_801841F0_func_800AAE30, 1, 0x8000);
+    D_801FE338_func_800AAE30 = func_80107BB0(0, 0, &D_801841F0_func_800AAE30, 1, 0x8000);
+    func_80103990_func_800AAE30(&D_801FE350_func_800AAE30, &D_801FE380_func_800AAE30, 1);
+    func_80103990_func_800AAE30(&D_801FE368_func_800AAE30, &D_801FE384_func_800AAE30, 1);
+    D_80200888_func_800AAE30.unk18 = func_80107C10(0x5622);
+    D_80200888_func_800AAE30.unk0 = 0x40;
+    D_80200888_func_800AAE30.unk4 = 0x30;
+    D_80200888_func_800AAE30.unk8 = 0x40;
+    D_80200888_func_800AAE30.unk10 = func_800AB18C_func_800AAE30;
+    D_80200888_func_800AAE30.unk1C = 1;
+    D_80200888_func_800AAE30.unk14 = &D_801841F0_func_800AAE30;
+    D_80200888_func_800AAE30.unk20 = 0;
+    func_80107DFC_func_800AAE30(&D_80200838_func_800AAE30, &D_80200888_func_800AAE30);
+    D_80200AD8_func_800AAE30 = 0;
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f15A30/func_800AAFF0.s")
 
@@ -24,7 +69,7 @@ extern S_func_800AB18C D_80200AFC_func_800AB18C[];
 extern S_func_800AB18C D_80200D54_func_800AB18C;
 extern char D_801841F0_func_800AB18C;
 void func_80107DA0_func_800AB18C(S_func_800AB18C *, S_func_800AB18C *);
-s32 func_80107BB0(s32, s32, char *, s32, s32);
+s32 func_80107BB0_func_800AB18C(s32, s32, char *, s32, s32);
 void func_800AAFF0(void);
 void *func_800AB18C(H_func_800AB18C **arg0) {
     s32 i;
@@ -38,9 +83,9 @@ void *func_800AB18C(H_func_800AB18C **arg0) {
         for (i = 0; i < 30; i++) {
             q = &D_80200AE8_func_800AB18C[i];
             func_80107DA0_func_800AB18C(&D_80200AFC_func_800AB18C[i], q);
-            D_80200AE8_func_800AB18C[i].unk10 = func_80107BB0(0, 0, &D_801841F0_func_800AB18C, 1, 0x1000);
+            D_80200AE8_func_800AB18C[i].unk10 = func_80107BB0_func_800AB18C(0, 0, &D_801841F0_func_800AB18C, 1, 0x1000);
         }
-        D_80200AE8_func_800AB18C[i].unk10 = func_80107BB0(0, 0, &D_801841F0_func_800AB18C, 1, 0x1000);
+        D_80200AE8_func_800AB18C[i].unk10 = func_80107BB0_func_800AB18C(0, 0, &D_801841F0_func_800AB18C, 1, 0x1000);
     }
     *arg0 = &D_80200AD8_func_800AB18C;
     return (void *)func_800AAFF0;
