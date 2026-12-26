@@ -385,6 +385,9 @@ SECTIONS
         build/src/f7B16C.o(.text);
         build/src/f7B380.o(.text);
         build/src/f7BFE0.o(.text);
+        build/src/f7BFE0_func_80111410.o(.text);
+        build/src/f7C0E8.o(.text);
+        . = . + 8;
         build/src/f7C0F0.o(.text);
         build/src/f7C0F0_func_801115B0.o(.text);
         build/src/f7C1E0.o(.text);
@@ -717,6 +720,8 @@ SECTIONS
         build/src/f7B16C.o(.data);
         build/src/f7B380.o(.data);
         build/src/f7BFE0.o(.data);
+        build/src/f7BFE0_func_80111410.o(.data);
+        build/src/f7C0E8.o(.data);
         build/src/f7C0F0.o(.data);
         build/src/f7C0F0_func_801115B0.o(.data);
         build/src/f7C1E0.o(.data);
@@ -1078,6 +1083,8 @@ SECTIONS
         build/src/f7B16C.o(.rodata);
         build/src/f7B380.o(.rodata);
         build/src/f7BFE0.o(.rodata);
+        build/src/f7BFE0_func_80111410.o(.rodata);
+        build/src/f7C0E8.o(.rodata);
         build/src/f7C0F0.o(.rodata);
         build/src/f7C0F0_func_801115B0.o(.rodata);
         build/src/f7C1E0.o(.rodata);
@@ -1409,6 +1416,8 @@ SECTIONS
         build/src/f7B16C.o(.bss);
         build/src/f7B380.o(.bss);
         build/src/f7BFE0.o(.bss);
+        build/src/f7BFE0_func_80111410.o(.bss);
+        build/src/f7C0E8.o(.bss);
         build/src/f7C0F0.o(.bss);
         build/src/f7C0F0_func_801115B0.o(.bss);
         build/src/f7C1E0.o(.bss);

@@ -28,7 +28,51 @@ void func_80115840(void) {}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f80400/func_80115894.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f80400/func_80115A18.s")
+typedef struct { int pad; int f4; int f8; int fC; char pad2[0xA]; short f1A; } S_func_80115A18;
+typedef struct { int f0; int f4; int f8; short fC; } D_func_80115A18;
+typedef struct { short type; char pad[14]; } E_func_80115A18;
+extern void func_80115894_func_80115A18(S_func_80115A18 *, E_func_80115A18 *);
+void func_80115A18(S_func_80115A18 *s, D_func_80115A18 *dst, unsigned int limit) {
+    E_func_80115A18 ev;
+    int save8;
+    int cur8;
+    int saveC;
+    int curC;
+    short save1A;
+    short cur1A;
+    if (limit == 0) {
+        dst->f0 = s->f4;
+        dst->fC = 0;
+        dst->f4 = 0;
+        dst->f8 = 0;
+        return;
+    }
+    save8 = s->f8;
+    save1A = s->f1A;
+    saveC = s->fC;
+    s->f1A = 0;
+    s->fC = 0;
+    s->f8 = s->f4;
+    do {
+        cur8 = s->f8;
+        cur1A = s->f1A;
+        curC = s->fC;
+        func_80115894_func_80115A18(s, &ev);
+        if (ev.type == 4) {
+            cur8 = s->f8;
+            cur1A = s->f1A;
+            curC = s->fC;
+            break;
+        }
+    } while ((unsigned int)s->fC < limit);
+    dst->f0 = cur8;
+    dst->fC = cur1A;
+    dst->f4 = curC;
+    dst->f8 = s->fC;
+    s->f8 = save8;
+    s->f1A = save1A;
+    s->fC = saveC;
+}
 
 extern double D_80137550_func_80115B38;
 typedef struct { char pad[0x18]; short f18; } S_func_80115B38;

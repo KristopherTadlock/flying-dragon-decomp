@@ -9,5 +9,3 @@ int func_801113E0(S_func_801113E0 *arg0, int arg1, int arg2) {
     }
     return 0;
 }
-
-#pragma GLOBAL_ASM("asm/nonmatchings/f7BFE0/func_80111410.s")

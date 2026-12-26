@@ -343,6 +343,8 @@ segments:
       - [0x7B16C, c, f7B16C]
       - [0x7B380, c, f7B380]
       - [0x7BFE0, c, f7BFE0]
+      - [0x7C010, c, f7BFE0_func_80111410]
+      - [0x7C0E8, c, f7C0E8]
       - [0x7C0F0, c, f7C0F0]
       - [0x7C1B0, c, f7C0F0_func_801115B0]
       - [0x7C1E0, c, f7C1E0]
