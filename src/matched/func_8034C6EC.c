@@ -1,0 +1,68 @@
+typedef signed char s8;
+typedef unsigned char u8;
+typedef short s16;
+typedef unsigned short u16;
+typedef int s32;
+typedef unsigned int u32;
+typedef float f32;
+typedef double f64;
+typedef struct { char unk0[4]; u8 unk4; char unk5[0x13]; } Local;
+typedef struct { char pad[0x5FC]; s16 f5FC; s16 f5FE; } Big;
+extern s32 D_8035ACF4;
+extern s32 D_802092FC;
+extern s32 D_80209170;
+extern char D_80208290[];
+extern Big D_8035E158;
+extern s32 D_8020C2C8;
+extern s32 D_8035ACF0;
+extern s32 D_8035ACB4;
+extern s32 D_8035ACAC;
+extern void func_800CB6A0(s32, Local *);
+extern void func_800AB910(s32);
+extern void func_80096450(s32);
+extern void func_800AB9B4(void);
+extern void func_800C2270(char *, s32, s32, s32, s32);
+extern void func_8033E048(s32, s32, s32, s32);
+extern void func_800AC384(s32);
+extern void func_8033B754(s32);
+void func_8034C6EC(void) {
+    Local local;
+    if (D_8035ACF4 == 0) {
+        func_800CB6A0(D_802092FC, &local);
+        switch (local.unk4) {
+        case 0:
+        case 1:
+            func_800AB910(0x26);
+            break;
+        case 2:
+            func_800AB910(0x27);
+            break;
+        case 3:
+            func_800AB910(0x28);
+            break;
+        default:
+            func_800AB910(0x29);
+            break;
+        }
+        func_80096450(1);
+        func_800AB9B4();
+        func_800C2270(D_80208290, 4, 0x14, 0xC13C, 0xB);
+        func_8033E048(D_802092FC, 0x80, 0x50, 0x3F);
+        D_8035E158.f5FC = 0x400;
+        D_8035E158.f5FE = 0x400;
+    } else {
+        func_800C2270(D_80208290, 4, 0x14, 0xC13D, 0xB);
+        func_8033E048(D_80209170, 0x80, 0x50, 0x3F);
+        D_8035E158.f5FC = 0x400;
+        D_8035E158.f5FE = 0x400;
+    }
+    D_8020C2C8 = 0;
+    if (D_8035ACF4 == 0) {
+        func_800AC384(0x8E);
+    } else {
+        func_800AC384(0xC9);
+    }
+    D_8020C2C8 = 1;
+    func_8033B754(0);
+    D_8035ACAC = D_8035ACB4 = D_8035ACF0 = 0;
+}
