@@ -42,15 +42,17 @@ def table_vrams(func):
 
 def try_candidate(cand, func, info, rom):
     last = None, "no-table"
-    for tvram in table_vrams(func):
-        entry, reason = try_at(cand, func, info, rom, tvram)
-        if entry is not None:
-            return entry, reason
-        last = None, reason
+    for opt in ("-O2", "-O3", "-O1"):
+        for tvram in table_vrams(func):
+            entry, reason = try_at(cand, func, info, rom, tvram, opt)
+            if entry is not None:
+                entry["opt"] = opt
+                return entry, reason
+            last = None, reason
     return last
 
 
-def try_at(cand, func, info, rom, tvram):
+def try_at(cand, func, info, rom, tvram, opt="-O2"):
     rom_off = tvram - VRAM_BASE + ROM_BASE
     if not (0x80E00 <= rom_off < 0xA9BE0):
         return None, "table-outside-data"
@@ -62,7 +64,7 @@ def try_at(cand, func, info, rom, tvram):
         td = pathlib.Path(td)
         obj = td / "t.o"
         r = subprocess.run(
-            [str(IDO), "-c", "-G0", "-O2", "-mips2", "-non_shared",
+            [str(IDO), "-c", "-G0", opt, "-mips2", "-non_shared",
              "-Wab,-r4300_mul", "-I", str(ROOT / "include"),
              "-o", str(obj), str(cand)],
             capture_output=True, text=True, timeout=60)
@@ -126,6 +128,8 @@ def main():
     matched = json.loads((ROOT / "docs/matched.json").read_text())
     matched_names = {e["name"] for e in matched}
     rodata = json.loads((ROOT / "docs/rodata.json").read_text())
+    o1 = json.loads((ROOT / "docs/o1.json").read_text())
+    o3 = json.loads((ROOT / "docs/o3.json").read_text())
     rom = (ROOT / "baserom.z64").read_bytes()
 
     def wave_no(p):
@@ -155,12 +159,19 @@ def main():
         matched.append({"name": func, "off": funcs[func]["off"],
                         "size": funcs[func]["size"]})
         matched_names.add(func)
+        opt = entry.pop("opt", "-O2")
         rodata.append(entry)
+        if opt == "-O1" and func not in o1:
+            o1.append(func)
+        if opt == "-O3" and func not in o3:
+            o3.append(func)
         integrated.append((func, entry["off"], entry["size"]))
     matched.sort(key=lambda e: e["off"])
     rodata.sort(key=lambda e: e["off"])
     (ROOT / "docs/matched.json").write_text(json.dumps(matched, indent=1) + "\n")
     (ROOT / "docs/rodata.json").write_text(json.dumps(rodata, indent=1) + "\n")
+    (ROOT / "docs/o1.json").write_text(json.dumps(sorted(o1), indent=1) + "\n")
+    (ROOT / "docs/o3.json").write_text(json.dumps(sorted(o3), indent=1) + "\n")
     print(f"integrated {len(integrated)} rodata functions, registry {len(matched)}")
     for func, off, size in integrated:
         print(f"  {func} table ROM {off:#x} size {size}")

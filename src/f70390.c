@@ -55,4 +55,25 @@ arg0->unk2=temp.unk6;
 arg0->unk3=temp.unk7;
 }}}
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f70390/func_801058A0.s")
+typedef struct { unsigned char a; unsigned char b; unsigned char c; unsigned char d; unsigned short e; signed char f; signed char g; } Item_func_801058A0;
+typedef struct { Item_func_801058A0 items[7]; int pad38; int unk3c; char pad40; unsigned char count; } S_func_801058A0;
+extern S_func_801058A0 D_8020E8E0_func_801058A0;
+extern unsigned char D_8020E921_func_801058A0;
+void func_801058A0(void) {
+    Item_func_801058A0 *q = D_8020E8E0_func_801058A0.items;
+    Item_func_801058A0 local;
+    int i;
+    for (i = 0; i < 15; i++)
+        ((int *)&D_8020E8E0_func_801058A0)[i] = 0;
+    D_8020E8E0_func_801058A0.unk3c = 1;
+    local.a = 0xFF;
+    local.b = 1;
+    local.c = 4;
+    local.d = 1;
+    local.e = 0xFFFF;
+    local.f = -1;
+    local.g = -1;
+    for (i = 0; i < D_8020E921_func_801058A0; i++)
+        *q++ = local;
+    q->a = 0xFE;
+}

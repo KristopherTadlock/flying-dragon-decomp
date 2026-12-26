@@ -151,4 +151,69 @@ int func_80111AD4(A0_func_80111AD4 *a0, A1_func_80111AD4 *a1) {
     return (s16)x;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f7C1E0/func_80111B5C.s")
+
+
+typedef struct Node_func_80111B5C {
+    struct Node_func_80111B5C *next;
+    char pad[4];
+    int f8;
+    s16 fC;
+    char pad2[2];
+    void *f10;
+} Node_func_80111B5C;
+typedef struct Sub_func_80111B5C {
+    char pad[0x24];
+    int f24;
+    char pad2[0x30 - 0x28];
+    u8 f30;
+    char pad3[2];
+    u8 f33;
+    u8 f34;
+} Sub_func_80111B5C;
+typedef struct B_func_80111B5C {
+    char pad[0x10];
+    Sub_func_80111B5C *f10;
+} B_func_80111B5C;
+typedef struct A_func_80111B5C {
+    char pad[0x14];
+    void *f14;
+    char pad2[4];
+    int f1C;
+    char pad3[0x48 - 0x20];
+    char f48[8];
+    Node_func_80111B5C *f50;
+} A_func_80111B5C;
+typedef struct Local_func_80111B5C { s16 f0; char pad[2]; B_func_80111B5C *f4; char pad2[4]; } Local_func_80111B5C;
+extern void func_80107D70_func_80111B5C(Node_func_80111B5C *n);
+extern void func_80107DA0_func_80111B5C(Node_func_80111B5C *n, void *p);
+extern void func_80115E20_func_80111B5C(void *a, B_func_80111B5C *b, int c);
+extern void func_801133E0_func_80111B5C(void *a, B_func_80111B5C *b, int c, int d);
+extern void func_801116FC_func_80111B5C(void *a, Local_func_80111B5C *b, int c);
+void func_80111B5C(A_func_80111B5C *arg0, B_func_80111B5C *arg1, int a2) {
+    Sub_func_80111B5C *sub = arg1->f10;
+    Local_func_80111B5C local;
+    char pad[8];
+    if (sub->f34 == 0) {
+        Node_func_80111B5C *node = arg0->f50;
+        while (node != 0) {
+            Node_func_80111B5C *next = node->next;
+            if (node->fC == 6 && node->f10 == arg1) {
+                if (next != 0) {
+                    next->f8 += node->f8;
+                }
+                func_80107D70_func_80111B5C(node);
+                func_80107DA0_func_80111B5C(node, arg0->f48);
+            }
+            node = next;
+        }
+    }
+    sub->f33 = 0;
+    sub->f34 = 3;
+    sub->f30 = 0;
+    sub->f24 = arg0->f1C + a2;
+    func_80115E20_func_80111B5C(arg0->f14, arg1, 0);
+    func_801133E0_func_80111B5C(arg0->f14, arg1, 0, a2);
+    local.f0 = 5;
+    local.f4 = arg1;
+    func_801116FC_func_80111B5C(arg0->f48, &local, a2);
+}
