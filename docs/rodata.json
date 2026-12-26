@@ -1,1 +1,22 @@
-[{"func":"func_800C443C","off":657164,"size":44}]
+[
+ {
+  "func": "func_800C3C50",
+  "off": 657120,
+  "size": 44
+ },
+ {
+  "func": "func_800C443C",
+  "off": 657164,
+  "size": 44
+ },
+ {
+  "func": "func_800CFC40",
+  "off": 657904,
+  "size": 52
+ },
+ {
+  "func": "func_800D8680",
+  "off": 659296,
+  "size": 100
+ }
+]

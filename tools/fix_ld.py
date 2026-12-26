@@ -29,7 +29,20 @@ def piece_name(func_off, func):
     raise ValueError(func)
 
 
+def fix_data_asm():
+    # Carved data pieces may start at 4 mod 8; GNU as would then insert
+    # padding before .double directives (it aligns relative to the
+    # section start, not the absolute VRAM). The original spacing is
+    # already explicit in the asm, so disable auto-alignment.
+    for asm in (ROOT / "asm" / "data").glob("*.s"):
+        text = asm.read_text()
+        fixed = re.sub(r"(?m)^(\s*(?:/\*.*?\*/\s*)?\.double\b)", r"    .align 0\n\1", text)
+        if fixed != text:
+            asm.write_text(fixed)
+
+
 def main():
+    fix_data_asm()
     ld_path = ROOT / "flyingdragon.ld"
     ld = ld_path.read_text()
     ld = ld.replace(

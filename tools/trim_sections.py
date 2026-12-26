@@ -43,22 +43,40 @@ def main():
         end = data.index(b"\0", start)
         return data[start:end].decode()
 
+    # collect headers first; padding a section inserts bytes into the
+    # file, shifting later section offsets and the section header table
+    headers = []
     for i in range(e_shnum):
-        off, f = sh(i)
-        name = name_of(f)
+        _, f = sh(i)
+        headers.append([name_of(f), f])
+    for name, f in headers:
         if name not in (".text", ".rodata", ".data", ".bss"):
             continue
         f[8] = 4  # sh_addralign
         key = name[1:]
-        if key in expected:
-            want = expected[key]
-            if f[5] > want:
-                excess = data[f[4] + want:f[4] + f[5]]
-                if any(excess):
-                    sys.exit(f"{obj}: {name} excess {len(excess)} bytes are not padding")
-                f[5] = want
-            elif f[5] < want:
-                sys.exit(f"{obj}: {name} size {f[5]:#x} < expected {want:#x}")
+        if key not in expected:
+            continue
+        want = expected[key]
+        if f[5] > want:
+            excess = data[f[4] + want:f[4] + f[5]]
+            if any(excess):
+                sys.exit(f"{obj}: {name} excess {len(excess)} bytes are not padding")
+            f[5] = want
+        elif f[5] < want:
+            # trailing original padding after the last function is not
+            # emitted for split pieces; insert zero bytes to restore it
+            diff = want - f[5]
+            insert_at = f[4] + f[5]
+            data[insert_at:insert_at] = b"\0" * diff
+            for _, g in headers:
+                if g is not f and g[4] >= insert_at and g[1] != 8:  # not SHT_NOBITS
+                    g[4] += diff
+            if e_shoff >= insert_at:
+                e_shoff += diff
+            f[5] = want
+    data[0x20:0x24] = struct.pack(">I", e_shoff)
+    for i, (_, f) in enumerate(headers):
+        off = e_shoff + i * e_shentsize
         data[off:off + 40] = struct.pack(">10I", *f)
     obj.write_bytes(data)
 
