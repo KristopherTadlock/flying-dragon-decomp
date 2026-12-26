@@ -41,14 +41,40 @@ int func_801077A0(S_func_801077A0 *s, int a1) {
     return ret;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f723A0/func_80107908.s")
+
+
+
+
+
+
+
+
+int func_8010EE20(int);
+typedef struct { unsigned char b[39]; } B_func_80107908;
+void func_80107908(int count, unsigned char *dst) {
+    register unsigned char *p = dst;
+    B_func_80107908 buf;
+    int i;
+    buf.b[0] = 0xff;
+    buf.b[1] = 0x23;
+    buf.b[2] = 1;
+    buf.b[3] = 3;
+    buf.b[4] = 0xc0;
+    buf.b[5] = func_8010EE20(1536) | 0xc000;
+    if (count != 0) for (i = 0; i < count; i++) {
+        *p++ = 0;
+    }
+    *(B_func_80107908 *)p = buf;
+    p += 39;
+    *p = 0xfe;
+}
 
 
 typedef struct { int f0; int f4; int f8; char pad[0x59]; unsigned char f65; } S_func_80107A14;
 extern unsigned char D_8020E970_func_80107A14[];
 int func_8010EB70(S_func_80107A14 *, int);
 int func_8010E940(int, int, int, unsigned char *);
-void func_80107908(int, unsigned char *);
+void func_80107908_func_80107A14(int, unsigned char *);
 int func_80107A14(int a0, S_func_80107A14 *s, int a2) {
     int v;
     unsigned char buf[0x20];
@@ -70,7 +96,7 @@ int func_80107A14(int a0, S_func_80107A14 *s, int a2) {
     if (v == 2) v = 4;
     if (v != 0) return v;
     if (buf[0x1F] != 0x80) return 0xB;
-    if (!(s->f0 & 8)) func_80107908(a2, D_8020E970_func_80107A14 + a2 * 0x40);
+    if (!(s->f0 & 8)) func_80107908_func_80107A14(a2, D_8020E970_func_80107A14 + a2 * 0x40);
     s->f0 = 8;
     return 0;
 }
