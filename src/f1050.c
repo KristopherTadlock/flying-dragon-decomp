@@ -495,7 +495,3 @@ void func_8009AC04(void) {
 
 typedef struct{u16 unk0;u16 unk2;}S_func_8009ACB8;extern S_func_8009ACB8 D_80122450_func_8009ACB8;extern int D_80122460_func_8009ACB8;
 int func_8009ACB8(void){if(D_80122450_func_8009ACB8.unk2&1){D_80122450_func_8009ACB8.unk2=0;D_80122450_func_8009ACB8.unk0=0;}return D_80122460_func_8009ACB8=0;}
-
-#pragma GLOBAL_ASM("asm/nonmatchings/f1050/func_8009ACEC.s")
-
-#pragma GLOBAL_ASM("asm/nonmatchings/f1050/func_8009AD84.s")

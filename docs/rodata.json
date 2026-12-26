@@ -1,5 +1,25 @@
 [
  {
+  "func": "func_8009ACEC",
+  "off": 652728,
+  "size": 20
+ },
+ {
+  "func": "func_800A2A18",
+  "off": 652912,
+  "size": 32
+ },
+ {
+  "func": "func_800B322C",
+  "off": 656048,
+  "size": 20
+ },
+ {
+  "func": "func_800BE384",
+  "off": 656604,
+  "size": 44
+ },
+ {
   "func": "func_800C3C50",
   "off": 657120,
   "size": 44
@@ -10,13 +30,43 @@
   "size": 44
  },
  {
+  "func": "func_800CE4EC",
+  "off": 657792,
+  "size": 40
+ },
+ {
   "func": "func_800CFC40",
   "off": 657904,
   "size": 52
  },
  {
+  "func": "func_800D60E8",
+  "off": 658608,
+  "size": 28
+ },
+ {
   "func": "func_800D8680",
   "off": 659296,
   "size": 100
+ },
+ {
+  "func": "func_800D8A0C",
+  "off": 659396,
+  "size": 44
+ },
+ {
+  "func": "func_800EACC0",
+  "off": 660072,
+  "size": 52
+ },
+ {
+  "func": "func_800F53E0",
+  "off": 661064,
+  "size": 4
+ },
+ {
+  "func": "func_800F8218",
+  "off": 661284,
+  "size": 52
  }
 ]

@@ -140,6 +140,11 @@
   "size": 52
  },
  {
+  "name": "func_8009ACEC",
+  "off": 22764,
+  "size": 152
+ },
+ {
   "name": "func_8009B170",
   "off": 23920,
   "size": 308
@@ -243,6 +248,11 @@
   "name": "func_800A1EE4",
   "off": 51940,
   "size": 36
+ },
+ {
+  "name": "func_800A2A18",
+  "off": 54808,
+  "size": 320
  },
  {
   "name": "func_800A30D0",
@@ -700,6 +710,11 @@
   "size": 120
  },
  {
+  "name": "func_800B322C",
+  "off": 122412,
+  "size": 192
+ },
+ {
   "name": "func_800B32EC",
   "off": 122604,
   "size": 244
@@ -1083,6 +1098,11 @@
   "name": "func_800BE2F8",
   "off": 167672,
   "size": 140
+ },
+ {
+  "name": "func_800BE384",
+  "off": 167812,
+  "size": 264
  },
  {
   "name": "func_800BF08C",
@@ -1775,6 +1795,11 @@
   "size": 196
  },
  {
+  "name": "func_800CE4EC",
+  "off": 233708,
+  "size": 200
+ },
+ {
   "name": "func_800CE5B4",
   "off": 233908,
   "size": 112
@@ -2000,6 +2025,11 @@
   "size": 28
  },
  {
+  "name": "func_800D5378",
+  "off": 262008,
+  "size": 344
+ },
+ {
   "name": "func_800D59E8",
   "off": 263656,
   "size": 56
@@ -2018,6 +2048,11 @@
   "name": "func_800D6020",
   "off": 265248,
   "size": 200
+ },
+ {
+  "name": "func_800D60E8",
+  "off": 265448,
+  "size": 296
  },
  {
   "name": "func_800D7104",
@@ -2045,6 +2080,11 @@
   "size": 284
  },
  {
+  "name": "func_800D7FD8",
+  "off": 273368,
+  "size": 208
+ },
+ {
   "name": "func_800D80A8",
   "off": 273576,
   "size": 64
@@ -2063,6 +2103,11 @@
   "name": "func_800D899C",
   "off": 275868,
   "size": 112
+ },
+ {
+  "name": "func_800D8A0C",
+  "off": 275980,
+  "size": 164
  },
  {
   "name": "func_800D8AB0",
@@ -2350,6 +2395,11 @@
   "size": 176
  },
  {
+  "name": "func_800EACC0",
+  "off": 350400,
+  "size": 204
+ },
+ {
   "name": "func_800EBB54",
   "off": 354132,
   "size": 72
@@ -2383,6 +2433,11 @@
   "name": "func_800ED7B4",
   "off": 361396,
   "size": 8
+ },
+ {
+  "name": "func_800EEC44",
+  "off": 366660,
+  "size": 312
  },
  {
   "name": "func_800EED7C",
@@ -2520,6 +2575,11 @@
   "size": 128
  },
  {
+  "name": "func_800F53E0",
+  "off": 393184,
+  "size": 160
+ },
+ {
   "name": "func_800F5480",
   "off": 393344,
   "size": 120
@@ -2543,6 +2603,11 @@
   "name": "func_800F73C0",
   "off": 401344,
   "size": 188
+ },
+ {
+  "name": "func_800F8218",
+  "off": 405016,
+  "size": 280
  },
  {
   "name": "func_800F8330",

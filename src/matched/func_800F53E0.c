@@ -1,0 +1,16 @@
+extern float D_8013FCCC;
+struct A { char pad[0x28]; float f28; };
+struct B { char pad[0x26]; unsigned char b26; char pad2[0xE]; unsigned char b35; };
+void func_800F53E0(struct A *arg0, struct B *arg1) {
+    float angle;
+    arg1->b35 &= 0x7F;
+    arg1->b26 &= 0x7F;
+    angle = arg0->f28 + D_8013FCCC;
+    if (360.0 <= (double)angle) {
+        angle = (float)((double)angle - 360.0);
+    }
+    if (angle > 90.0f && angle < 270.0f) {
+        arg1->b35 |= 0x80;
+        arg1->b26 |= 0x80;
+    }
+}

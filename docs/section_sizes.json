@@ -1,18 +1,49 @@
 {
  "80E00.data": {
-  "data": 129248
+  "data": 124856
+ },
+ "9F5CC.data": {
+  "data": 164
+ },
+ "9F690.data": {
+  "data": 3104
+ },
+ "A02C4.data": {
+  "data": 536
+ },
+ "A0508.data": {
+  "data": 472
  },
  "A0738.data": {
-  "data": 696
+  "data": 584
+ },
+ "A09A8.data": {
+  "data": 72
  },
  "A0A24.data": {
-  "data": 1340
+  "data": 652
  },
- "A0FC4.data": {
-  "data": 35868
+ "A0CCC.data": {
+  "data": 660
+ },
+ "A0FF0.data": {
+  "data": 632
+ },
+ "A129C.data": {
+  "data": 940
+ },
+ "A164C.data": {
+  "data": 216
+ },
+ "A1758.data": {
+  "data": 33928
  },
  "f1050": {
-  "text": 19744
+  "text": 18588
+ },
+ "f1050_func_8009ACEC": {
+  "rodata": 20,
+  "text": 152
  },
  "f11200": {
   "text": 2720
@@ -39,13 +70,27 @@
   "text": 11856
  },
  "f1D560": {
-  "text": 4976
+  "text": 2252
+ },
+ "f1D560_func_800B322C": {
+  "rodata": 20,
+  "text": 192
+ },
+ "f1DEEC": {
+  "text": 2532
  },
  "f1E8D0": {
   "text": 2048
  },
  "f1F0D0": {
-  "text": 49168
+  "text": 40628
+ },
+ "f1F0D0_func_800BE384": {
+  "rodata": 44,
+  "text": 264
+ },
+ "f2908C": {
+  "text": 8276
  },
  "f2B0E0": {
   "text": 576
@@ -92,33 +137,78 @@
   "text": 3808
  },
  "f388D0": {
-  "text": 8048
+  "text": 2076
+ },
+ "f388D0_func_800CE4EC": {
+  "rodata": 40,
+  "text": 200
  },
  "f388D0_func_800CFC40": {
   "rodata": 52,
   "text": 296
  },
+ "f391B4": {
+  "text": 5772
+ },
  "f3A968": {
   "text": 24936
  },
  "f40AD0": {
-  "text": 10160
+  "text": 536
+ },
+ "f40AD0_func_800D60E8": {
+  "rodata": 28,
+  "text": 296
  },
  "f40AD0_func_800D8680": {
   "rodata": 100,
   "text": 124
  },
+ "f40AD0_func_800D8A0C": {
+  "rodata": 44,
+  "text": 164
+ },
+ "f40AD0_func_800EACC0": {
+  "rodata": 52,
+  "text": 204
+ },
+ "f40E10": {
+  "text": 9328
+ },
  "f432FC": {
-  "text": 108292
+  "text": 784
+ },
+ "f436B0": {
+  "text": 74256
+ },
+ "f5598C": {
+  "text": 32884
+ },
+ "f5984": {
+  "text": 1004
  },
  "f5D70": {
   "text": 544
  },
  "f5DA00": {
-  "text": 23440
+  "text": 9696
+ },
+ "f5DA00_func_800F53E0": {
+  "rodata": 4,
+  "text": 160
+ },
+ "f5DA00_func_800F8218": {
+  "rodata": 52,
+  "text": 280
  },
  "f5F90": {
   "text": 2368
+ },
+ "f60080": {
+  "text": 11672
+ },
+ "f62F30": {
+  "text": 1632
  },
  "f63590": {
   "text": 3760
@@ -517,6 +607,13 @@
   "text": 4304
  },
  "fCD80": {
-  "text": 17536
+  "text": 2200
+ },
+ "fCD80_func_800A2A18": {
+  "rodata": 32,
+  "text": 320
+ },
+ "fD758": {
+  "text": 15016
  }
 }

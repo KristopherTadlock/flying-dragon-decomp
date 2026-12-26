@@ -70,6 +70,15 @@ def try_candidate(cand, func, info, rom):
             return None, "has-data-bss"
         if not sizes.get(".rodata", 0):
             return None, "no-rodata"
+        # IDO section alignment is 16; original tables are 4-aligned.
+        # Lower it or ld.lld pads the section to a 16 boundary and the
+        # text comparison fails on the table address low half.
+        subprocess.run(["mips-linux-gnu-objcopy",
+                        "--set-section-alignment", ".rodata=4",
+                        "--set-section-alignment", ".text=4",
+                        str(obj), str(td / "t2.o")],
+                       check=True, capture_output=True)
+        obj = td / "t2.o"
         script = td / "t.ld"
         script.write_text(
             f"SECTIONS {{ .text {vram:#x} : {{ *(.text) }} "

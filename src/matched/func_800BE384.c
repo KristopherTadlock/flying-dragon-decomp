@@ -1,0 +1,35 @@
+typedef struct { unsigned char unk0; char pad; unsigned char unk2; } S;
+typedef struct { int unk0; } T;
+extern S D_802091EC;
+extern int D_8020C294;
+extern T *D_80209204;
+int func_800BE210(int, int);
+void func_800BE2F8(int, int);
+int func_800BE384(void) {
+    int a0;
+    a0 = 0xFF;
+    if (D_802091EC.unk2 != 0 || D_802091EC.unk0 == 0x11) {
+        switch (D_802091EC.unk0) {
+        case 9: a0 = 0xBE; break;
+        case 10: a0 = 0xBF; break;
+        case 11: a0 = 0xC0; break;
+        case 12: a0 = 0xC1; break;
+        case 13: a0 = 0xC2; break;
+        case 14: a0 = 0xC3; break;
+        case 16: a0 = 0xC4; break;
+        case 17:
+            if (D_8020C294 != 0) {
+                a0 = 0xBD;
+            }
+            break;
+        case 18: a0 = 0xC5; break;
+        case 19: a0 = 0xC6; break;
+        }
+        if (a0 != 0xFF) {
+            if (func_800BE210(a0, D_80209204->unk0 - 9) == 0) {
+                func_800BE2F8(a0, D_80209204->unk0 - 9);
+            }
+        }
+    }
+    return a0;
+}
