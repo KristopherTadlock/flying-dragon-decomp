@@ -183,7 +183,40 @@ int func_800C98F8(void *arg0) {
     return func_800C9654_func_800C98F8(arg0);
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f33D00/func_800C9918.s")
+typedef struct { char pad[0x10]; float unk10; short unk14; char pad2[4]; short unk1A; char pad3[8]; short unk24; char pad4[2]; short unk28; short unk2A; } T_func_800C9918;
+typedef struct { unsigned short unk0; char pad[0x12]; int unk14; char pad2[0x58]; int unk70; T_func_800C9918 *unk74; } A_func_800C9918;
+void func_800C9010_func_800C9918(int, int, int, int, int, int, T_func_800C9918 *, float, int, int);
+void func_800C9654_func_800C9918();
+void func_800C9918(A_func_800C9918 *arg0) {
+    T_func_800C9918 *t0 = arg0->unk74;
+    T_func_800C9918 *v0;
+    short v1;
+    if (arg0->unk0 & 0x1000) {
+        v0 = t0;
+        v1 = t0->unk1A;
+        if (v1 == 3) {
+            v1 = v0->unk2A;
+            v0->unk1A = 0;
+            if (v1 < 4) {
+                arg0->unk0 &= 0xEFFF;
+                v0->unk14 = 0;
+                v0->unk2A++;
+                if (v1 < 3) {
+                    v0->unk24 = 2;
+                } else {
+                    v0->unk28 = 0xD;
+                }
+            }
+        } else {
+            if (v1 == 0) {
+                func_800C9010_func_800C9918(0, 0x90, 1, 0, 0, arg0->unk70, arg0->unk74, v0->unk10, 0, arg0->unk14);
+                v1 = v0->unk1A;
+            }
+            v0->unk1A = v1 + 1;
+        }
+    }
+    func_800C9654_func_800C9918(arg0);
+}
 
 void func_800C9490();
 void func_800C9A08(int arg0) { func_800C9490(arg0, 4, 0x92, 5, 3); }
