@@ -111,7 +111,10 @@ def main():
             if grp:
                 piece_flags[pname] = grp.get("opt", "-O3")
                 for name in grp.get("static", []):
-                    aliases[name] = func_by_name[name]["off"] - 0x1000 + 0x80096400
+                    # static helper stubs may not be inventory entries
+                    # (e.g. func_80109838 inside func_80109830's extent)
+                    aliases[name] = (func_by_name[name]["off"] - 0x1000 + 0x80096400
+                                     if name in func_by_name else int(name[5:], 16))
             piece_funcs = [f for f in file_funcs if a <= f["off"] < b]
             if not piece_funcs:
                 # zero padding between split functions; object has no

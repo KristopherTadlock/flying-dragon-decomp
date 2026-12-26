@@ -114,3 +114,18 @@ D64 89; func_8010A170 exact-ish (1) when included. func_8010BAE4
 handwritten thread asm; likely handwritten, GLOBAL_ASM disposition.
 Checkpoint wave 61: 926 of 1,322 main functions, 178,308 of 523,792
 main code bytes, ROM byte-identical.
+
+Wave 62 TU update: audio bank TU func_80109830..func_80109934 exact
+at -O3 (src/tu/bank.c) — three inlined static helpers whose stubs are
+the "empty functions" at 80109830/80109838/8010992C. Audio TU extent
+is func_80109B00..func_8010A44C; in reverse-order -O3 TU all exact
+except func_80109C40 (4 bytes, comparison operand order) and
+func_80109D64 (79 bytes); D04's trailing jr/nop is stub slot
+func_80109D5C (empty static called at D64 start). Game near misses
+(98EDC/A4CD4/ADC70/AF450/D055C/F19B4) are -O2 coloring/scheduling;
+TU context does not move them. Libultra file 80114B30..8011577C is
+-O3 reverse-order but helpers non-static (static inlines/clones);
+C90/E18/FA4 spill layout still unmatched. Remaining main after
+wave 62: 290 game + 64 libultra-region + 40 asm-only functions.
+Checkpoint wave 62: 928 of 1,322 main functions, 178,812 of 523,792
+main code bytes, ROM byte-identical.
