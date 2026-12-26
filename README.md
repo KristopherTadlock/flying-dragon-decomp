@@ -13,8 +13,8 @@ Target ROM (supply your own dump as `baserom.z64`, never committed):
 
 Status: **milestone 0 done (2026-12-25)** — the ROM splits into header,
 IPL3, entry, main (1,322 functions of asm + data), and one large bin segment,
-and relinks byte-identically (SHA-1 above). Next: compiler fingerprinting
-(splat detects IDO), then function-by-function C matching.
+and relinks byte-identically (SHA-1 above). Compiler fingerprinted as IDO 5.3 `-O2 -mips2 -G0`
+(see `docs/compiler-fingerprint.md`). Next: function-by-function C matching.
 
 Build:
 
