@@ -10,6 +10,7 @@ differ in the relocated fields unless the reference is via %hi/%lo of an
 extern with the right address -- define such externs with asm labels or
 compare with that in mind.
 """
+import os
 import pathlib
 import struct
 import subprocess
@@ -17,8 +18,8 @@ import sys
 import tempfile
 
 IDO = pathlib.Path.home() / "workspace/tools/ido"
-VERSIONS = ["5.3", "6.2", "7.1"]
-FLAGSETS = [
+VERSIONS = ["5.3"] if os.environ.get("FD_MATCH_FAST") else ["5.3", "6.2", "7.1"]
+FLAGSETS = [["-O1", "-mips2"], ["-O2", "-mips2"]] if os.environ.get("FD_MATCH_FAST") else [
     ["-O0", "-mips2"], ["-O1", "-mips2"], ["-O2", "-mips2"], ["-O3", "-mips2"],
     ["-O1", "-mips1"], ["-O2", "-mips1"],
     ["-O1", "-mips3"], ["-O2", "-mips3"],

@@ -24,7 +24,17 @@ void func_800ACC78(void) { D_80129F44 = 0; }
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f176C0/func_800ADAC4.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f176C0/func_800ADB80.s")
+struct Inner_func_800ADB80 { short *unk0; char pad[0x10]; unsigned char unk14; };
+struct S_func_800ADB80 { char pad[0x10]; struct Inner_func_800ADB80 *unk10; };
+short *func_800ADB80(struct S_func_800ADB80 *s, int a1, int a2, unsigned short a3) {
+    struct Inner_func_800ADB80 *inner;
+    short *ptr;
+    inner = s->unk10;
+    if (inner == 0) return 0;
+    ptr = inner->unk0 + (a2 * inner->unk14 + a1);
+    *ptr = a3;
+    return ptr;
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f176C0/func_800ADBC8.s")
 

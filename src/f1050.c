@@ -73,7 +73,7 @@ int func_80098BAC(int arg0) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f1050/func_80098BE4.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f1050/func_80098E40.s")
+struct S_func_80098E40{char pad[0xc];int x;};int func_8011CA88();void func_8011D370();void func_80098E40(struct S_func_80098E40 *a,int b,int c){func_8011D370(func_8011CA88(a->x,b,c),c);}
 
 extern u8 D_80123138;
 extern int D_8012312C;

@@ -9,6 +9,7 @@ Then regenerates src/f*.c. Caller runs make split + verify + commit.
 import json
 import pathlib
 import re
+import os
 import shutil
 import subprocess
 import sys
@@ -39,7 +40,8 @@ for c in sorted(pathlib.Path("/tmp").glob(f"fd-wave{wave}-*/*.c")):
             defs.append(f"{k}={v}")
     out = subprocess.run(
         ["python3", "tools/match_test.py", str(c), name, hex(f["off"]), hex(f["size"]), *defs],
-        cwd=ROOT, capture_output=True, text=True,
+        cwd=ROOT, capture_output=True, text=True, timeout=120,
+        env={**os.environ, "FD_MATCH_FAST": "1"},
     ).stdout
     if "IDO 5.3 -O2 -mips2: MATCH" in out:
         shutil.copy(c, ROOT / "src/matched" / f"{name}.c")

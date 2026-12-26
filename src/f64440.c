@@ -20,7 +20,15 @@ void func_800F992C(struct S_func_800F992C *arg0) {
     arg0->unkC = 0;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f64440/func_800F9960.s")
+struct S_func_800F9960 { char pad[0x2FC]; };
+extern struct S_func_800F9960 D_8020AEA8;
+extern struct S_func_800F9960 D_8020B4A0;
+void func_800F992C_func_800F9960();
+void func_800F9960(void) { struct S_func_800F9960 *p;
+p = &D_8020AEA8; do {
+func_800F992C_func_800F9960(p);
+p++;
+} while (p != &D_8020B4A0); }
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f64440/func_800F99A8.s")
 
@@ -32,7 +40,16 @@ void func_800F992C(struct S_func_800F992C *arg0) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f64440/func_800F9B7C.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f64440/func_800F9BFC.s")
+extern char D_8020AEA8_func_800F9BFC;
+extern char D_8020B4A0_func_800F9BFC;
+void func_800F9B7C_func_800F9BFC();
+void func_800F9BFC(void) {
+    char *p = &D_8020AEA8_func_800F9BFC, *end = &D_8020B4A0_func_800F9BFC;
+    do {
+        func_800F9B7C_func_800F9BFC(p);
+        p += 0x2FC;
+    } while (p != end);
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f64440/func_800F9C44.s")
 

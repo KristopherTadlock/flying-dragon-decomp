@@ -1,6 +1,14 @@
 #include "common.h"
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f35530/func_800CA930.s")
+extern unsigned char D_8020A808;
+int func_8009B2A4_func_800CA930();
+int func_800CA930(void) {
+    func_8009B2A4_func_800CA930(1, 0x2F);
+    if (D_8020A808 == 0) {
+        return 0;
+    }
+    return 1;
+}
 
 extern int func_8009B2A4_func_800CA96C(int, int);
 int func_800CA96C(char a0) {

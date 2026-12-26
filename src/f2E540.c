@@ -1,6 +1,6 @@
 #include "common.h"
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f2E540/func_800C3940.s")
+void func_800C3988();extern int D_8020A71C,D_8020A720,D_8020A724,D_8020A728;void func_800C3940(int x){D_8020A71C=D_8020A720=D_8020A724=D_8020A728=0;func_800C3988(x,&D_8020A720);}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f2E540/func_800C3988.s")
 
@@ -66,14 +66,30 @@
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f2E540/func_800C5CC8.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f2E540/func_800C6204.s")
+extern int D_8012DB18[];
+int func_800C6204(int a) {
+    int i;
+    for (i = 0; a < D_8012DB18[i]; i++) {
+    }
+    return 10 - i;
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f2E540/func_800C6244.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f2E540/func_800C6290.s")
+struct S_func_800C6290 { short unk0; short unk2; };
+extern struct S_func_800C6290 D_8020A7C4;
+extern unsigned char D_8020C265;
+extern unsigned char D_8020C264;
+extern unsigned char D_8020C263;
+extern unsigned char D_8020C262;
+void func_800C6290(void) {
+    D_8020A7C4.unk2 = 0;
+    D_8020A7C4.unk0 = D_8020A7C4.unk2;
+    D_8020C262 = D_8020C263 = D_8020C264 = D_8020C265 = 0;
+}
 
-extern short D_8020A7C4[];
-void func_800C62D4(int a0, int a1) { D_8020A7C4[a0] += a1; }
+extern short D_8020A7C4_func_800C62D4[];
+void func_800C62D4(int a0, int a1) { D_8020A7C4_func_800C62D4[a0] += a1; }
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f2E540/func_800C62F4.s")
 

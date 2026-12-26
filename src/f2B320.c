@@ -2,7 +2,7 @@
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f2B320/func_800C0720.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f2B320/func_800C07EC.s")
+void func_800AE02C();void func_801223E8();extern int D_80209290[];void func_800C07EC(int a){func_800AE02C();if(a!=4)func_801223E8(D_80209290[a]);}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f2B320/func_800C082C.s")
 

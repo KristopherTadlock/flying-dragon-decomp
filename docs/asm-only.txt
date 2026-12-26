@@ -1,0 +1,7 @@
+entrypoint
+func_8010C6E0
+func_8010C6F0
+func_8010C700
+func_8010CC00
+func_8010B2F0
+func_80114240

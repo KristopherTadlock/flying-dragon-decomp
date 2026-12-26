@@ -1,8 +1,26 @@
 #include "common.h"
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f1D560/func_800B2960.s")
+extern int D_80209004;
+extern int D_80208FA0;
+extern int D_80208FA4;
+int func_80122324(int);
+void func_800B2960(void) {
+    D_80208FA0 = D_80209004 = 0;
+    D_80208FA4 = func_80122324(0x3E84);
+}
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f1D560/func_800B2998.s")
+extern int D_80209004_func_800B2998;
+extern int D_80208FA0_func_800B2998;
+extern int D_80208FA4_func_800B2998;
+extern int D_80208FA8;
+extern int D_80208FAC;
+extern int D_80208FB0;
+void func_800B2998(void) {
+    D_80208FA0_func_800B2998 = D_80209004_func_800B2998 = 0;
+    D_80208FA8 = D_80208FB0 = D_80208FA4_func_800B2998;
+    D_80208FAC = D_80208FA8 + 0x3E80;
+    *(int *)D_80208FA8 = 0;
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f1D560/func_800B29E0.s")
 
@@ -59,11 +77,11 @@ void func_800B2ED4(S_func_800B2ED4 *a0, u8 *a1, u8 *a2) {
 #pragma GLOBAL_ASM("asm/nonmatchings/f1D560/func_800B3844.s")
 
 extern char *D_80208FB4;
-extern char *D_80208FA4;
+extern char *D_80208FA4_func_800B3A0C;
 void func_800B3A0C(int a0) {
     D_80208FB4 += a0;
     if (D_80208FB4[1] == 0) {
-        D_80208FB4 = D_80208FA4;
+        D_80208FB4 = D_80208FA4_func_800B3A0C;
     }
 }
 

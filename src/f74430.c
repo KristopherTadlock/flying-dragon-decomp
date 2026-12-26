@@ -9,4 +9,10 @@ void func_80109838(void) {}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f74430/func_80109934.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f74430/func_80109A38.s")
+typedef struct { short pad; short count; int val; } S_func_80109A38;
+void func_80109A38(S_func_80109A38 *a, int b) {
+    int i;
+    for (i = 0; i < a->count; i++) {
+        a[i].val += b;
+    }
+}

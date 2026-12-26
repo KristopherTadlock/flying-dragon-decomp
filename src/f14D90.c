@@ -25,4 +25,15 @@ void func_800AADA8(void) {
     }
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f14D90/func_800AADE4.s")
+struct S_func_800AADE4 { char pad[4]; int unk4; };
+struct T_func_800AADE4 { char pad[0x30]; int unk30; };
+extern volatile int D_801295A8;
+extern struct T_func_800AADE4 *D_801295A4;
+int func_800AADE4(int arg0, struct S_func_800AADE4 *arg1) {
+    arg1->unk4 = arg0;
+    D_801295A8 = 1;
+    D_801295A4 = (struct T_func_800AADE4 *)arg1;
+    while (D_801295A8 != 0) {
+    }
+    return D_801295A4->unk30;
+}
