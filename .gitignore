@@ -1,0 +1,9 @@
+# ROM and anything extracted from it: never committed
+baserom.z64
+*.z64
+*.n64
+*.v64
+asm/
+assets/
+build/
+__pycache__/
