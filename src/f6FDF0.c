@@ -21,7 +21,3 @@ void func_8010536C(void) {
 }
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f6FDF0/func_801053E0.s")
-
-#pragma GLOBAL_ASM("asm/nonmatchings/f6FDF0/func_80105550.s")
-
-#pragma GLOBAL_ASM("asm/nonmatchings/f6FDF0/func_80105620.s")

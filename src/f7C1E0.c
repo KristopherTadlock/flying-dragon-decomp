@@ -24,7 +24,28 @@ void func_8011168C(struct S_func_8011168C *a0) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f7C1E0/func_801116FC.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f7C1E0/func_80111820.s")
+int func_801021C0_func_80111820(int);
+void func_80107D70_func_80111820(void *);
+void func_80107DA0_func_80111820(void *, void *);
+void func_80115780_func_80111820(void *, void *, int);
+typedef struct { char pad[8]; void *f8; } A0_func_80111820;
+typedef struct { char pad[8]; int f8; char data[16]; } Node_func_80111820;
+int func_80111820(A0_func_80111820 *a0, short *a1) {
+    Node_func_80111820 *s0; int ret; int v;
+    v = func_801021C0_func_80111820(1);
+    s0 = (Node_func_80111820 *)a0->f8;
+    if (s0 != 0) {
+        func_80107D70_func_80111820(s0);
+        func_80115780_func_80111820(s0->data, a1, 0x10);
+        func_80107DA0_func_80111820(s0, a0);
+        ret = s0->f8;
+    } else {
+        *a1 = -1;
+        ret = 0;
+    }
+    func_801021C0_func_80111820(v);
+    return ret;
+}
 
 struct A0_func_801118AC { int unk0; int unk4; int unk8; int unkC; int unk10; };
 struct Elem_func_801118AC { char pad[0x1C]; };
@@ -129,7 +150,27 @@ void func_80111D30(struct Q_func_80111D30 *q, char *p) {
     }
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f7C1E0/func_80111DA0.s")
+typedef struct { char pad[0x18]; void *f18; char pad2[8]; int f24; char pad3[4]; int f2C; char pad4[0x48-0x30]; char q[0x7C-0x48]; int f7C; void *f80; int f84; } S_func_80111DA0;
+typedef struct { char pad[8]; int f8; } T_func_80111DA0;
+extern int func_80115C70_func_80111DA0(void *, int *);
+extern int func_80115838_func_80111DA0(void *);
+extern void func_8011581C_func_80111DA0(void *, int);
+extern void func_801116FC_func_80111DA0(void *, void *, int);
+typedef struct { short type; char pad[14]; } Msg_func_80111DA0;
+void func_80111DA0(S_func_80111DA0 *a3) {
+    Msg_func_80111DA0 msg; int sp24; void *a2;
+    a2 = a3->f18;
+    if (a3->f2C == 1 && a2 != 0) {
+        if (func_80115C70_func_80111DA0(a2, &sp24) != 0) {
+            if (a3->f84 != 0 && func_80115838_func_80111DA0(a2) + sp24 >= ((T_func_80111DA0 *)a3->f80)->f8) {
+                func_8011581C_func_80111DA0(a2, a3->f7C);
+                if (a3->f84 != -1) a3->f84 = a3->f84 - 1;
+            }
+            msg.type = 0;
+            func_801116FC_func_80111DA0((char *)a3 + 0x48, &msg, a3->f24 * sp24);
+        }
+    }
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f7C1E0/func_80111E7C.s")
 

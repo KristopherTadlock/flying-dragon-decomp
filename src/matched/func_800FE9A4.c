@@ -1,0 +1,2 @@
+typedef unsigned char u8;extern u8 D_80131090[5][7];extern u8 D_80132F18[5][7][3];typedef struct{char pad[0x58];u8 out[3];char pad2[0x11];int f6c;char pad3[4];char *p74;}S;
+int func_800FE9A4(S*a){int i;int j;int k;u8 key;key=a->p74[0x2ec];for(i=0;i<5;i++){for(j=0;j<7;j++){if(D_80131090[i][j]==key)break;}if(j!=7)break;}if(i==5)return 0;for(k=0;k<3;k++)a->out[k]=D_80132F18[i][j][k];a->f6c=0;return 1;}

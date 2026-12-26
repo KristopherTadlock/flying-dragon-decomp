@@ -30,7 +30,11 @@ void func_80115840(void) {}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f80400/func_80115A18.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f80400/func_80115B38.s")
+extern double D_80137550_func_80115B38;
+typedef struct { char pad[0x18]; short f18; } S_func_80115B38;
+unsigned int func_80115B38(S_func_80115B38 *s, float a1, int a2) {
+    return (unsigned int)((double)a1 * D_80137550_func_80115B38 * (double)s->f18 / (double)(unsigned int)a2);
+}
 
 typedef struct { char pad[0x18]; short x; } S_func_80115C1C;
 extern double D_80137558_func_80115C1C;
