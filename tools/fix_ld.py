@@ -72,6 +72,12 @@ def main():
         line = f"        build/src/{piece}.o(.text);\n"
         if line in ld and f"{line}        . = . + {size};\n" not in ld:
             ld = ld.replace(line, f"{line}        . = . + {size};\n", 1)
+    # C pieces must not contribute .bss/.scommon: a candidate may define
+    # a D_ global in its TU (needed for -O1 codegen), but gen_src.py
+    # renames it to an alias assigned the real address, and its storage
+    # is the data/bss segment symbol. Keeping the piece .bss would
+    # inflate main_bss and shift everything after it.
+    ld = re.sub(r"(?m)^\s*build/src/[\w.]+\.o\(\.(?:bss|scommon)\);\n", "", ld)
     ld_path.write_text(ld)
 
 

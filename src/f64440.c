@@ -707,7 +707,45 @@ void func_800FDF94(void) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f64440/func_800FE04C.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f64440/func_800FE52C.s")
+       
+typedef struct { char pad[0xC]; s32 unkC; } Sub_func_800FE52C;
+typedef struct Obj_func_800FE52C { u16 unk0; char pad2[0x12]; void *unk14; char pad18[0x1C]; Sub_func_800FE52C sub; char pad44[0x2C]; s32 unk70; s32 unk74; } Obj_func_800FE52C;
+typedef struct Entry_func_800FE52C { Obj_func_800FE52C *unk0; char pad4[0xC]; f32 unk10; u16 unk14; char pad16[0x16]; } Entry_func_800FE52C;
+extern Entry_func_800FE52C *D_8020A7E0_func_800FE52C;
+extern Entry_func_800FE52C *D_8020A7E4_func_800FE52C;
+s32 func_8011D6EC(void*,void*);
+void func_800C9010_func_800FE52C(s32,u16,s32,s32,s32,s32,s32,f32,s32,void*);
+void func_800AC384_func_800FE52C(s32);
+void func_800FE52C(void) {
+    Entry_func_800FE52C *a; Entry_func_800FE52C *b; Obj_func_800FE52C *obj0; Obj_func_800FE52C *obj1; s32 i; s32 j; Sub_func_800FE52C *sub;
+    for (i = 0, a = D_8020A7E0_func_800FE52C; i < 7; i++, a++) {
+        if (a->unk14 == 0xFFFF) continue;
+        b = D_8020A7E4_func_800FE52C;
+        for (j = 0; j < 7; j++, b++) {
+            if (b->unk14 == 0xFFFF) continue;
+            obj0 = a->unk0;
+            if (!(obj0->unk0 & 0x2000)) continue;
+            obj1 = b->unk0;
+            if (!(obj1->unk0 & 0x2000)) continue;
+            if (!func_8011D6EC(obj0->unk14, obj1->unk14)) continue;
+            sub = &obj0->sub;
+        if (sub->unkC != 0) {
+            obj0->unk0 |= 0x1000;
+            if (sub->unkC & 0x1000) sub->unkC |= 0x2000;
+            func_800C9010_func_800FE52C(0, sub->unkC & 0xFFF, 0, 0, 0, obj0->unk70, obj0->unk74, a->unk10, 0, obj0->unk14);
+            func_800AC384_func_800FE52C(0x97);
+        }
+            sub = &obj1->sub;
+        if (sub->unkC != 0) {
+            obj1->unk0 |= 0x1000;
+            if (sub->unkC & 0x1000) sub->unkC |= 0x2000;
+            func_800C9010_func_800FE52C(0, sub->unkC & 0xFFF, 0, 0, 0, obj1->unk70, obj1->unk74, b->unk10, 0, obj1->unk14);
+            func_800AC384_func_800FE52C(0x97);
+        }
+            break;
+        }
+    }
+}
 
        
 typedef struct { u8 pad[4]; s32 unk4; u8 pad2[4]; s32 unkC; u8 pad3[0x28 - 0x10]; f32 unk28; u8 pad4[0x114 - 0x2C]; s32 unk114; } S_func_800FE720;
@@ -717,7 +755,7 @@ extern s32 D_8020AD64_func_800FE720;
 extern u8 D_80132EF4_func_800FE720[];
 s32 func_8011CA88(s32, s32);
 void func_800FE9A4_func_800FE720(void);
-void func_800C9010(s32, u8, s32, f32 *, void *, S_func_800FE720 *, s32, f32, s32, s32);
+void func_800C9010_func_800FE720(s32, u8, s32, f32 *, void *, S_func_800FE720 *, s32, f32, s32, s32);
 void func_800FE720(S_func_800FE720 *arg0, s32 arg1) {
     s32 v1;
     struct { f32 x; f32 y; f32 z; s32 w; } sp44_func_800FE720;
@@ -741,7 +779,7 @@ void func_800FE720(S_func_800FE720 *arg0, s32 arg1) {
     while (angle >= 360.0f) {
         angle -= 360.0f;
     }
-    func_800C9010(0, D_80132EF4_func_800FE720[arg1], 1, &sp44_func_800FE720.x, arg1 < 31 ? 0 : (void *) func_800FE9A4_func_800FE720, arg0, D_8020AD64_func_800FE720, angle, arg0->unk114, v1);
+    func_800C9010_func_800FE720(0, D_80132EF4_func_800FE720[arg1], 1, &sp44_func_800FE720.x, arg1 < 31 ? 0 : (void *) func_800FE9A4_func_800FE720, arg0, D_8020AD64_func_800FE720, angle, arg0->unk114, v1);
 }
 
 typedef struct { char pad[4]; unsigned int f4; int f8; } S_func_800FE840;

@@ -602,8 +602,11 @@
  "f6F8D0": {
   "text": 656
  },
- "f6FB60": {
-  "text": 656
+ "f6FB60_func_80104F60": {
+  "text": 652
+ },
+ "f6FDEC": {
+  "text": 4
  },
  "f6FDF0": {
   "text": 496
@@ -777,7 +780,7 @@
  "f76BCC": {
   "text": 4
  },
- "f76BD0": {
+ "f76BD0_func_8010BFD0": {
   "text": 140
  },
  "f76BD0_func_8010C05C": {

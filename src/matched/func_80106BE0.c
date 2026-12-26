@@ -1,0 +1,65 @@
+typedef signed char s8;
+typedef unsigned char u8;
+typedef short s16;
+typedef unsigned short u16;
+typedef int s32;
+typedef unsigned int u32;
+typedef float f32;
+typedef double f64;
+typedef struct Buf {
+    s32 unk0;
+    u16 unk4;
+    char pad6[6];
+    char unkC[4];
+    char unk10[16];
+} Buf;
+typedef struct A {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+    char padC[0x50 - 0xC];
+    s32 unk50;
+    char pad54[8];
+    s32 unk5C;
+} A;
+s32 func_8010E340(A *);
+s32 func_8010E940(s32, s32, s32, Buf *);
+s32 func_80106BE0(A *arg0, u16 arg1, s32 arg2, char *arg3, char *arg4, s32 *arg5) {
+    s32 i;
+    s32 ret;
+    Buf buf;
+    s32 flag;
+    s32 j;
+    if (!(arg0->unk0 & 1)) {
+        return 5;
+    }
+    ret = func_8010E340(arg0);
+    if (ret != 0) {
+        return ret;
+    }
+    for (i = 0; i < arg0->unk50; i++) {
+        ret = func_8010E940(arg0->unk4, arg0->unk8, (u16)(arg0->unk5C + i), &buf);
+        if (ret != 0) {
+            return ret;
+        }
+        if (buf.unk4 == arg1 && buf.unk0 == arg2) {
+        flag = 0;
+        if (arg3 != 0) {
+            for (j = 0; j < 16; j++) {
+                if (buf.unk10[j] != arg3[j]) { flag = 1; break; }
+            }
+        }
+        if (arg4 != 0 && flag == 0) {
+            for (j = 0; j < 4; j++) {
+                if (buf.unkC[j] != arg4[j]) { flag = 1; break; }
+            }
+        }
+        if (flag == 0) {
+            *arg5 = i;
+            return ret;
+        }
+        }
+    }
+    *arg5 = -1;
+    return 5;
+}

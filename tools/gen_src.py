@@ -100,6 +100,14 @@ def main():
                     # symbol: rename to a per-function alias (linker resolves
                     # it to the same address, see undefined_aliases.txt)
                     decl_names = re.findall(r'extern\s+struct\s*\{[^}]*\}\s*(\w+)', code) + re.findall(r'extern[^;]*\(\*(\w+)\)', code)
+                    # tentative definition of a D_ global in the candidate
+                    # TU (needed for -O1 codegen): rename to alias so it
+                    # does not collide with the data/bss segment symbol
+                    def_names = re.findall(r"(?m)^[\w\* ]+?\b(D_[0-9A-F]{8})\s*(?:\[[^]]*\])?\s*;", code)
+                    for name in def_names:
+                        alias = f"{name}_{f['name']}"
+                        code = re.sub(r"\b" + name + r"\b", alias, code)
+                        aliases[alias] = int(name[2:], 16)
                     for line in code.splitlines():
                         for stmt in line.split(";"):
                             m = re.match(r"\s*extern\s+.*?\b(\w+)\s*(?:\[[^]]*\])*\s*$", stmt)
