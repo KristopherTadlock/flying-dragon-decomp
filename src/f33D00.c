@@ -25,7 +25,29 @@ int func_800C9180(int arg0) {
     return 1;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f33D00/func_800C918C.s")
+extern unsigned char D_80135BD0[];
+struct S_func_800C918C {
+    unsigned short unk0;
+    char pad[0x6E];
+    int *unk70;
+};
+int func_800C918C(struct S_func_800C918C *arg0) {
+    int i;
+    int *p;
+    unsigned char *src;
+    unsigned char *dst;
+    arg0->unk0 |= 0x440;
+    p = arg0->unk70;
+    src = D_80135BD0 + p[1] * 3;
+    i = 0;
+    dst = (unsigned char *)arg0;
+    do {
+        i++;
+        dst++;
+        dst[0x57] = *src++;
+    } while (i != 3);
+    return 1;
+}
 
 typedef struct { char pad[0x104]; int unk104; } T_func_800C91E4;
 typedef struct { char pad[0x70]; T_func_800C91E4 *unk70; } S_func_800C91E4;

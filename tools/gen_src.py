@@ -61,7 +61,7 @@ def main():
                 decl_names = re.findall(r'extern\s+struct\s*\{[^}]*\}\s*(\w+)', code) + re.findall(r'extern[^;]*\(\*(\w+)\)', code)
                 for line in code.splitlines():
                     for stmt in line.split(";"):
-                        m = re.match(r"\s*extern\s+.*?\b(\w+)\s*(?:\[[^]]*\])?\s*$", stmt)
+                        m = re.match(r"\s*extern\s+.*?\b(\w+)\s*(?:\[[^]]*\])*\s*$", stmt)
                         m2 = re.match(r"\s*[\w\s\*]+\b(\w+)\s*\([^)]*\)\s*$", stmt)
                         if m or m2:
                             decl_names.append((m or m2).group(1))

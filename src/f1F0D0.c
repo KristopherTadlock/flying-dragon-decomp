@@ -831,7 +831,33 @@ void func_800BC630(void) {
     func_800C2300_func_800BC630(D_80208290_func_800BC630, 4, 0x14, 2, 1, 0);
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f1F0D0/func_800BC66C.s")
+int func_800AB910_func_800BC66C(int);
+void func_80096450_func_800BC66C(int);
+void func_800AB9B4_func_800BC66C(void);
+void func_800C2270_func_800BC66C(void *, int, int, int, int);
+extern int D_8012C968[];
+extern int D_8012C5A0[][11];
+extern int D_80208290_func_800BC66C;
+extern int *D_80209218;
+extern int *D_80209210;
+extern int *D_80209204_func_800BC66C;
+extern int D_8020922C;
+void func_800BC66C(void) {
+    int v;
+    int temp;
+    func_800AB910_func_800BC66C(D_8012C968[*D_80209218]);
+    func_80096450_func_800BC66C(1);
+    func_800AB9B4_func_800BC66C();
+    if (*D_80209218 == 0) {
+        v = 0;
+    } else {
+        v = 11;
+    }
+    v += *D_80209210 - 9;
+    temp = D_8012C5A0[v][*D_80209204_func_800BC66C];
+    func_800C2270_func_800BC66C(&D_80208290_func_800BC66C, 4, 0x14, temp + 0xC000, 1);
+    D_8020922C = 0;
+}
 
 extern char D_80208290_func_800BC740;
 void func_800C2300_func_800BC740();
@@ -840,24 +866,24 @@ void func_800BC740(void) {
 }
 
 
-extern int *D_80209218;
-extern int *D_80209210;
+extern int *D_80209218_func_800BC77C;
+extern int *D_80209210_func_800BC77C;
 extern int *D_80209204_func_800BC77C;
 extern int D_8012CB78[];
 extern int D_8012C994[][11];
 extern char D_80208290_func_800BC77C;
-extern int D_8020922C;
+extern int D_8020922C_func_800BC77C;
 void func_800AB910_func_800BC77C(); void func_80096450_func_800BC77C(); void func_800AB9B4_func_800BC77C(); void func_800C2270_func_800BC77C();
 void func_800BC77C(void) {
     int x;
     int v;
-    func_800AB910_func_800BC77C(D_8012CB78[*D_80209218]);
+    func_800AB910_func_800BC77C(D_8012CB78[*D_80209218_func_800BC77C]);
     func_80096450_func_800BC77C(1);
     func_800AB9B4_func_800BC77C();
-    x = *D_80209210 - 9;
+    x = *D_80209210_func_800BC77C - 9;
     v = D_8012C994[x][*D_80209204_func_800BC77C];
     func_800C2270_func_800BC77C(&D_80208290_func_800BC77C, 4, 0x14, v + 0xC000, 1);
-    D_8020922C = 0;
+    D_8020922C_func_800BC77C = 0;
 }
 
 extern int D_80208290_func_800BC830;
