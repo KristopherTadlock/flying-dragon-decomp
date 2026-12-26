@@ -1,6 +1,64 @@
 #include "common.h"
 
-#pragma GLOBAL_ASM("asm/nonmatchings/ov1_B107C/func_8031D27C.s")
+
+extern s32 D_8035FA50_func_8031D27C;
+extern s32 D_8035FA5C_func_8031D27C;
+extern s32 D_8035F3A8_func_8031D27C;
+extern s32 D_80208290_func_8031D27C;
+extern u16 D_80352A38_func_8031D27C[];
+void func_800C1F70_func_8031D27C(s32 *, s32, s32, s32, s32, s32, s32);
+void func_8031D27C(s32 a0) {
+    if (a0 & 0x100) {
+        D_8035FA5C_func_8031D27C = 0;
+        if (D_8035FA50_func_8031D27C == 0) {
+            if (D_8035F3A8_func_8031D27C == 1) {
+                D_8035FA50_func_8031D27C = 1;
+            } else {
+                D_8035FA50_func_8031D27C = 0;
+                if (D_8035F3A8_func_8031D27C == 0) {
+                    D_8035F3A8_func_8031D27C = 1;
+                }
+                D_8035F3A8_func_8031D27C--;
+            }
+        } else {
+            D_8035FA50_func_8031D27C++;
+            if (D_8035FA50_func_8031D27C == 21) {
+                D_8035FA50_func_8031D27C = 20;
+            }
+            if (D_8035FA50_func_8031D27C == 20) {
+                if (D_8035F3A8_func_8031D27C == 0) {
+                    D_8035F3A8_func_8031D27C = 1;
+                }
+                D_8035F3A8_func_8031D27C--;
+            }
+        }
+    } else {
+        D_8035FA50_func_8031D27C = 0;
+        if (D_8035FA5C_func_8031D27C == 0) {
+            if (D_8035F3A8_func_8031D27C == 5) {
+                D_8035FA5C_func_8031D27C = 1;
+            } else {
+                D_8035FA5C_func_8031D27C = 0;
+                D_8035F3A8_func_8031D27C++;
+                if (D_8035F3A8_func_8031D27C == 7) {
+                    D_8035F3A8_func_8031D27C = 6;
+                }
+            }
+        } else {
+            D_8035FA5C_func_8031D27C++;
+            if (D_8035FA5C_func_8031D27C == 21) {
+                D_8035FA5C_func_8031D27C = 20;
+            }
+            if (D_8035FA5C_func_8031D27C == 20) {
+                D_8035F3A8_func_8031D27C++;
+                if (D_8035F3A8_func_8031D27C == 7) {
+                    D_8035F3A8_func_8031D27C = 6;
+                }
+            }
+        }
+    }
+    func_800C1F70_func_8031D27C(&D_80208290_func_8031D27C, 20, 6, D_80352A38_func_8031D27C[D_8035F3A8_func_8031D27C], 0, 0, 0);
+}
 
 
 

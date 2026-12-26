@@ -1,0 +1,81 @@
+#include "common.h"
+
+
+
+
+
+
+
+
+
+extern s32 D_8035EB38_func_8032E818;
+extern s32 D_8035EB48_func_8032E818;
+extern s32 D_8035EB4C_func_8032E818;
+extern s32 D_8035EB50_func_8032E818;
+extern char D_80208290_func_8032E818[];
+extern s16 D_80122450_func_8032E818;
+extern s32 D_8035EB08_func_8032E818;
+extern s32 D_8035EB0C_func_8032E818;
+extern s32 D_8035EB30_func_8032E818;
+extern s32 D_8035EB34_func_8032E818;
+extern void func_80333D80_func_8032E818(void);
+extern void func_8009B2A4_func_8032E818(s32, s32);
+extern void func_803326B0_func_8032E818(void);
+extern void func_800ADAC4_func_8032E818(char *, s32, s32, s32, s32, s32);
+extern void func_800C1F70_func_8032E818(char *, s32, s32, s32, s32, s32, s32);
+extern void func_800AC384_func_8032E818(s32);
+void func_8032E818(s32 arg0, s16 arg1) {
+    s32 *state;
+    s32 *timer;
+    if (arg0 == 0) {
+        timer = &D_8035EB4C_func_8032E818;
+        state = &D_8035EB38_func_8032E818;
+    } else {
+        timer = &D_8035EB50_func_8032E818;
+        state = &D_8035EB48_func_8032E818;
+    }
+    switch (*state) {
+    case 0:
+        func_80333D80_func_8032E818();
+        func_8009B2A4_func_8032E818(0, 5);
+        func_803326B0_func_8032E818();
+        *timer = 10;
+        (*state)++;
+        break;
+    case 1:
+        if (--*timer == 0) {
+            (*state)++;
+        }
+        break;
+    case 2:
+        func_800ADAC4_func_8032E818(D_80208290_func_8032E818, 4, 5, 0x22, 4, 0xFFFF);
+        func_800C1F70_func_8032E818(D_80208290_func_8032E818, 4, 5, 0x803A, 0, 3, 0);
+        func_800ADAC4_func_8032E818(D_80208290_func_8032E818, 4, 0x17, 0x22, 4, 0xFFFF);
+        func_800C1F70_func_8032E818(D_80208290_func_8032E818, 4, 0x17, 0x803A, 0, 3, 0);
+        D_80122450_func_8032E818 = 0;
+        func_800AC384_func_8032E818(0xB8);
+        (*state)++;
+        *timer = 0x3C;
+        break;
+    case 3:
+        if (--*timer == 0) {
+            (*state)++;
+        }
+        break;
+    case 4:
+        if (arg0 == 0) {
+            D_8035EB08_func_8032E818 = 12;
+            D_8035EB0C_func_8032E818 = 12;
+            D_8035EB30_func_8032E818 = 0;
+            D_8035EB34_func_8032E818 = 0;
+        } else {
+            D_8035EB08_func_8032E818 = 12;
+            D_8035EB0C_func_8032E818 = 12;
+            D_8035EB34_func_8032E818 = 0;
+            D_8035EB30_func_8032E818 = 0;
+        }
+        D_8035EB38_func_8032E818 = 0;
+        D_8035EB48_func_8032E818 = 0;
+        break;
+    }
+}
