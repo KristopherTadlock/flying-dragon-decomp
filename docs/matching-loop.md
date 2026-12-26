@@ -39,3 +39,15 @@ code bytes), commit `b5c8176`, `make verify` byte-identical
   to publish. Local commits only, author Muse <muse@localhost>.
 - Report aggregate progress (functions, bytes, %, verify status,
   blockers) at each checkpoint, not just per-function landings.
+
+- Rodata migration (2026-12-26): switch/FP functions that match modulo
+  compiler-generated rodata placement are integrated via
+  `docs/rodata.json` (func, ROM offset, size of the jump table / FP
+  constants). `tools/gen_src.py` splits the containing file so the
+  function is its own piece, carves the extent out of the data blob as
+  a placeholder subsegment, and writes `docs/section_sizes.json`;
+  `tools/fix_ld.py` (run by `make split`) swaps the placeholder for
+  the C object's `.rodata` and lowers `.main` to SUBALIGN(4);
+  `tools/trim_sections.py` trims IDO/GNU 16-byte section padding to
+  exact extents during the build. First migrated: `func_800C443C`
+  (jump table ROM 0xA070C, 44 bytes), ROM still byte-identical.

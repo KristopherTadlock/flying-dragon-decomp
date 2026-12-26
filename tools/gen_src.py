@@ -42,46 +42,89 @@ def main():
         int(x, 16)
         for x in re.findall(r"\[0x([0-9A-F]+), asm\]", (ROOT / "docs" / "file-boundaries.txt").read_text())
     ] + [0x80E00]
+    # Compiler-generated rodata extents (jump tables / FP constants)
+    # carved out of the data blob; see tools/fix_ld.py. A function with
+    # a rodata extent gets its own split piece so its object's .rodata
+    # can be placed at the original table address.
+    rodata_path = ROOT / "docs" / "rodata.json"
+    rodata = {e["func"]: e for e in json.loads(rodata_path.read_text())} if rodata_path.exists() else {}
     subs = []
     aliases = {}
+    section_sizes = {}
+    piece_names = set()
     for i in range(len(bounds) - 1):
         start, end = bounds[i], bounds[i + 1]
         fname = f"f{start:X}"
-        subs.append(f"      - [{start:#X}, c, {fname}]".replace("0X", "0x"))
         file_funcs = [f for f in funcs if start <= f["off"] < end]
-        parts = ['#include "common.h"', ""]
-        declared = {f["name"] for f in file_funcs if f["name"] in matched}
-        for f in file_funcs:
-            if f["name"] in matched:
-                code = (ROOT / "src" / "matched" / f"{f['name']}.c").read_text()
-                code = rename_types(code, f["name"])
-                # conflicting extern/prototype for an already-declared
-                # symbol: rename to a per-function alias (linker resolves
-                # it to the same address, see undefined_aliases.txt)
-                decl_names = re.findall(r'extern\s+struct\s*\{[^}]*\}\s*(\w+)', code) + re.findall(r'extern[^;]*\(\*(\w+)\)', code)
-                for line in code.splitlines():
-                    for stmt in line.split(";"):
-                        m = re.match(r"\s*extern\s+.*?\b(\w+)\s*(?:\[[^]]*\])*\s*$", stmt)
-                        m2 = re.match(r"\s*[\w\s\*]+\b(\w+)\s*\([^)]*\)\s*$", stmt)
-                        if m or m2:
-                            decl_names.append((m or m2).group(1))
-                for name in decl_names:
-                    if name and name in declared and name != f["name"]:
-                        addr = re.search(r"_(\w{8})$", name)
-                        if addr:
-                            alias = f"{name}_{f['name']}"
-                            code = re.sub(r"\b" + name + r"\b", alias, code)
-                            aliases[alias] = int(addr.group(1), 16)
-                    elif name:
-                        declared.add(name)
-                parts.append(code.rstrip())
+        ro_funcs = [f for f in file_funcs if f["name"] in rodata]
+        points = sorted({start, end} | {f["off"] for f in ro_funcs} | {f["off"] + f["size"] for f in ro_funcs})
+        for a, b in zip(points, points[1:]):
+            if a == b:
+                continue
+            ro = next((f for f in ro_funcs if f["off"] == a and f["off"] + f["size"] == b), None)
+            if ro:
+                pname = f"{fname}_{ro['name']}"
+            elif a == start:
+                pname = fname
             else:
-                parts.append(f'#pragma GLOBAL_ASM("asm/nonmatchings/{fname}/{f["name"]}.s")')
-            parts.append("")
-        # padding between last function end and file end is handled by
-        # splat/asm-processor alignment; verify catches discrepancies.
-        (ROOT / "src" / f"{fname}.c").write_text("\n".join(parts))
-    subs.append("      - [0x80E00, data]")
+                pname = f"f{a:X}"
+            piece_names.add(pname)
+            subs.append(f"      - [{a:#X}, c, {pname}]".replace("0X", "0x"))
+            section_sizes[pname] = {"text": b - a}
+            if ro:
+                section_sizes[pname]["rodata"] = rodata[ro["name"]]["size"]
+            piece_funcs = [f for f in file_funcs if a <= f["off"] < b]
+            parts = ['#include "common.h"', ""]
+            declared = {f["name"] for f in piece_funcs if f["name"] in matched}
+            for f in piece_funcs:
+                if f["name"] in matched:
+                    code = (ROOT / "src" / "matched" / f"{f['name']}.c").read_text()
+                    code = rename_types(code, f["name"])
+                    # conflicting extern/prototype for an already-declared
+                    # symbol: rename to a per-function alias (linker resolves
+                    # it to the same address, see undefined_aliases.txt)
+                    decl_names = re.findall(r'extern\s+struct\s*\{[^}]*\}\s*(\w+)', code) + re.findall(r'extern[^;]*\(\*(\w+)\)', code)
+                    for line in code.splitlines():
+                        for stmt in line.split(";"):
+                            m = re.match(r"\s*extern\s+.*?\b(\w+)\s*(?:\[[^]]*\])*\s*$", stmt)
+                            m2 = re.match(r"\s*[\w\s\*]+\b(\w+)\s*\([^)]*\)\s*$", stmt)
+                            if m or m2:
+                                decl_names.append((m or m2).group(1))
+                    for name in decl_names:
+                        if name and name in declared and name != f["name"]:
+                            addr = re.search(r"_(\w{8})$", name)
+                            if addr:
+                                alias = f"{name}_{f['name']}"
+                                code = re.sub(r"\b" + name + r"\b", alias, code)
+                                aliases[alias] = int(addr.group(1), 16)
+                        elif name:
+                            declared.add(name)
+                    parts.append(code.rstrip())
+                else:
+                    parts.append(f'#pragma GLOBAL_ASM("asm/nonmatchings/{pname}/{f["name"]}.s")')
+                parts.append("")
+            # padding between last function end and piece end is handled by
+            # splat/asm-processor alignment; verify catches discrepancies.
+            (ROOT / "src" / f"{pname}.c").write_text("\n".join(parts))
+    # remove stale generated pieces from earlier splits
+    for stale in (ROOT / "src").glob("f*.c"):
+        if stale.stem not in piece_names:
+            stale.unlink()
+    # data blob, split around carved rodata extents (placeholder data
+    # subsegments; tools/fix_ld.py swaps in the C objects' .rodata)
+    cur = 0x80E00
+    for e in sorted(rodata.values(), key=lambda e: e["off"]):
+        if e["off"] > cur:
+            subs.append(f"      - [{cur:#X}, data]".replace("0X", "0x"))
+            section_sizes[f"{cur:X}.data"] = {"data": e["off"] - cur}
+        subs.append(f"      - [{e['off']:#X}, data, rodata_{e['func']}]".replace("0X", "0x"))
+        cur = e["off"] + e["size"]
+    if cur < 0xA9BE0:
+        subs.append(f"      - [{cur:#X}, data]".replace("0X", "0x"))
+        section_sizes[f"{cur:X}.data"] = {"data": 0xA9BE0 - cur}
+    (ROOT / "docs" / "section_sizes.json").write_text(
+        json.dumps(section_sizes, indent=1, sort_keys=True) + "\n"
+    )
     yaml = (ROOT / "flyingdragon.yaml").read_text()
     m = re.search(r"(    subsegments:\n)((?:      - .*\n)+)(      - \{ type: bss)", yaml)
     assert m

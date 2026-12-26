@@ -33,14 +33,17 @@ all: $(BUILD)/flyingdragon.z64
 
 split:
 	$(PYTHON) -m splat split flyingdragon.yaml
+	$(PYTHON) tools/fix_ld.py
 
 $(BUILD)/asm/%.o: asm/%.s
 	@mkdir -p $(dir $@)
 	$(AS)
+	$(PYTHON) tools/trim_sections.py $@
 
 $(BUILD)/src/%.o: src/%.c
 	@mkdir -p $(dir $@)
 	$(PYTHON) tools/asm-processor/build.py $(IDO_CC) -- mips-linux-gnu-as -march=vr4300 -mabi=32 -I include -- $(IDO_FLAGS) -o $@ $<
+	$(PYTHON) tools/trim_sections.py $@
 
 $(BUILD)/assets/%.o: assets/%.bin
 	@mkdir -p $(dir $@)

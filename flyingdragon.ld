@@ -68,7 +68,7 @@ SECTIONS
 
     main_ROM_START = __romPos;
     main_VRAM = ADDR(.main);
-    .main entry_VRAM_END : AT(main_ROM_START) SUBALIGN(16)
+    .main entry_VRAM_END : AT(main_ROM_START) SUBALIGN(4)
     {
         FILL(0x00000000);
         main_TEXT_START = .;
@@ -94,6 +94,8 @@ SECTIONS
         build/src/f2B320.o(.text);
         build/src/f2CB70.o(.text);
         build/src/f2E540.o(.text);
+        build/src/f2E540_func_800C443C.o(.text);
+        build/src/f2F130.o(.text);
         build/src/f313E0.o(.text);
         build/src/f33D00.o(.text);
         build/src/f35530.o(.text);
@@ -258,6 +260,8 @@ SECTIONS
         build/src/f2B320.o(.data);
         build/src/f2CB70.o(.data);
         build/src/f2E540.o(.data);
+        build/src/f2E540_func_800C443C.o(.data);
+        build/src/f2F130.o(.data);
         build/src/f313E0.o(.data);
         build/src/f33D00.o(.data);
         build/src/f35530.o(.data);
@@ -397,6 +401,8 @@ SECTIONS
         build/src/f80BD0.o(.data);
         build/src/f80CA0.o(.data);
         build/asm/data/80E00.data.o(.data);
+        build/src/f2E540_func_800C443C.o(.rodata);
+        build/asm/data/A0738.data.o(.data);
         . = ALIGN(., 16);
         main_DATA_END = .;
         main_DATA_SIZE = ABSOLUTE(main_DATA_END - main_DATA_START);
@@ -423,6 +429,7 @@ SECTIONS
         build/src/f2B320.o(.rodata);
         build/src/f2CB70.o(.rodata);
         build/src/f2E540.o(.rodata);
+        build/src/f2F130.o(.rodata);
         build/src/f313E0.o(.rodata);
         build/src/f33D00.o(.rodata);
         build/src/f35530.o(.rodata);
@@ -592,6 +599,8 @@ SECTIONS
         build/src/f2B320.o(.bss);
         build/src/f2CB70.o(.bss);
         build/src/f2E540.o(.bss);
+        build/src/f2E540_func_800C443C.o(.bss);
+        build/src/f2F130.o(.bss);
         build/src/f313E0.o(.bss);
         build/src/f33D00.o(.bss);
         build/src/f35530.o(.bss);

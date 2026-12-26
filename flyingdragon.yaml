@@ -88,6 +88,8 @@ segments:
       - [0x2B320, c, f2B320]
       - [0x2CB70, c, f2CB70]
       - [0x2E540, c, f2E540]
+      - [0x2F03C, c, f2E540_func_800C443C]
+      - [0x2F130, c, f2F130]
       - [0x313E0, c, f313E0]
       - [0x33D00, c, f33D00]
       - [0x35530, c, f35530]
@@ -227,6 +229,8 @@ segments:
       - [0x80BD0, c, f80BD0]
       - [0x80CA0, c, f80CA0]
       - [0x80E00, data]
+      - [0xA070C, data, rodata_func_800C443C]
+      - [0xA0738, data]
       - { type: bss, vram: 0x8013EFE0 }
 
   - type: bin

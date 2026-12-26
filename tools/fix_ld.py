@@ -1,0 +1,58 @@
+#!/usr/bin/env python3
+"""Post-process the splat-generated linker script for rodata migration.
+
+docs/rodata.json lists compiler-generated rodata extents (jump tables,
+FP constants) carved out of the main data blob. gen_src.py declares
+each extent as a placeholder data subsegment named rodata_<func>, so
+splat places it at the right ROM offset in the .data group. This
+script, run after `make split`, swaps that placeholder for the C
+object's .rodata section (the split piece containing only that
+function) and drops the object's auto-linked .rodata line from the
+.rodata group. It also lowers .main SUBALIGN to 4: original sections
+were 4-aligned, and split pieces are not 16-byte multiples.
+"""
+import json
+import pathlib
+import re
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+
+
+def piece_name(func_off, func):
+    bounds = [0x1050] + [
+        int(x, 16)
+        for x in re.findall(r"\[0x([0-9A-F]+), asm\]", (ROOT / "docs" / "file-boundaries.txt").read_text())
+    ] + [0x80E00]
+    for i in range(len(bounds) - 1):
+        if bounds[i] <= func_off < bounds[i + 1]:
+            return f"f{bounds[i]:X}_{func}"
+    raise ValueError(func)
+
+
+def main():
+    ld_path = ROOT / "flyingdragon.ld"
+    ld = ld_path.read_text()
+    ld = ld.replace(
+        ".main entry_VRAM_END : AT(main_ROM_START) SUBALIGN(16)",
+        ".main entry_VRAM_END : AT(main_ROM_START) SUBALIGN(4)",
+    )
+    funcs = {f["name"]: f for f in json.loads((ROOT / "docs" / "functions.json").read_text())}
+    rodata_path = ROOT / "docs" / "rodata.json"
+    entries = json.loads(rodata_path.read_text()) if rodata_path.exists() else []
+    for e in entries:
+        func = e["func"]
+        piece = piece_name(funcs[func]["off"], func)
+        placeholder = f"build/asm/data/rodata_{func}.data.o(.data);"
+        if placeholder not in ld:
+            continue  # already fixed, or split not run since registry change
+        marker = f"__RODATA_{func}__"
+        ld = ld.replace(placeholder, marker)
+        auto = f"        build/src/{piece}.o(.rodata);\n"
+        assert auto in ld, f"auto rodata line for {piece} not found"
+        ld = ld.replace(auto, "", 1)
+        ld = ld.replace(marker, f"build/src/{piece}.o(.rodata);")
+    ld_path.write_text(ld)
+
+
+if __name__ == "__main__":
+    main()
