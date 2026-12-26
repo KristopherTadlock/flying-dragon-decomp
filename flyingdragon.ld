@@ -1173,19 +1173,57 @@ SECTIONS
     main_ROM_END = __romPos;
     main_VRAM_END = .;
 
-    A9BE0_ROM_START = __romPos;
-    A9BE0_VRAM = ADDR(.A9BE0);
-    .A9BE0 main_VRAM_END : AT(A9BE0_ROM_START) SUBALIGN(16)
+    overlay1_ROM_START = __romPos;
+    overlay1_VRAM = ADDR(.overlay1);
+    .overlay1 0x80315DE0 : AT(overlay1_ROM_START) SUBALIGN(16)
     {
         FILL(0x00000000);
-        A9BE0_DATA_START = .;
-        build/assets/A9BE0.o(.data);
-        A9BE0_DATA_END = .;
-        A9BE0_DATA_SIZE = ABSOLUTE(A9BE0_DATA_END - A9BE0_DATA_START);
+        overlay1_TEXT_START = .;
+        build/src/ov1.o(.text);
+        . = ALIGN(., 16);
+        overlay1_TEXT_END = .;
+        overlay1_TEXT_SIZE = ABSOLUTE(overlay1_TEXT_END - overlay1_TEXT_START);
+        overlay1_DATA_START = .;
+        build/src/ov1.o(.data);
+        build/asm/data/E5360.data.o(.data);
+        . = ALIGN(., 16);
+        overlay1_DATA_END = .;
+        overlay1_DATA_SIZE = ABSOLUTE(overlay1_DATA_END - overlay1_DATA_START);
+        overlay1_RODATA_START = .;
+        build/src/ov1.o(.rodata);
+        . = ALIGN(., 16);
+        overlay1_RODATA_END = .;
+        overlay1_RODATA_SIZE = ABSOLUTE(overlay1_RODATA_END - overlay1_RODATA_START);
     }
-    __romPos += SIZEOF(.A9BE0);
-    A9BE0_ROM_END = __romPos;
-    A9BE0_VRAM_END = .;
+    overlay1_bss_VRAM = ADDR(.overlay1_bss);
+    .overlay1_bss (NOLOAD) : SUBALIGN(16)
+    {
+        FILL(0x00000000);
+        overlay1_BSS_START = .;
+        build/asm/data/EE580.bss.o(.bss);
+        . = ALIGN(., 16);
+        overlay1_BSS_END = .;
+        overlay1_BSS_SIZE = ABSOLUTE(overlay1_BSS_END - overlay1_BSS_START);
+    }
+    __romPos += SIZEOF(.overlay1);
+    __romPos = ALIGN(__romPos, 16);
+    . = ALIGN(., 16);
+    overlay1_ROM_END = __romPos;
+    overlay1_VRAM_END = .;
+
+    EE580_ROM_START = __romPos;
+    EE580_VRAM = ADDR(.EE580);
+    .EE580 overlay1_VRAM_END : AT(EE580_ROM_START) SUBALIGN(16)
+    {
+        FILL(0x00000000);
+        EE580_DATA_START = .;
+        build/assets/EE580.o(.data);
+        EE580_DATA_END = .;
+        EE580_DATA_SIZE = ABSOLUTE(EE580_DATA_END - EE580_DATA_START);
+    }
+    __romPos += SIZEOF(.EE580);
+    EE580_ROM_END = __romPos;
+    EE580_VRAM_END = .;
 
     /DISCARD/ :
     {

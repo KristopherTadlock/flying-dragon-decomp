@@ -48,7 +48,8 @@ def text_bytes(obj: pathlib.Path) -> bytes:
 def main() -> int:
     src, symbol, rom_off, size = sys.argv[1], sys.argv[2], int(sys.argv[3], 0), int(sys.argv[4], 0)
     defsyms = sys.argv[5:]  # NAME=ADDR for externs, applied by linking
-    vram = rom_off - 0x1000 + 0x80096400
+    # func_XXXXXXXX names encode VRAM (main and overlay alike)
+    vram = int(symbol[5:], 16) if symbol.startswith("func_8") else rom_off - 0x1000 + 0x80096400
     rom = pathlib.Path("baserom.z64").read_bytes()
     orig = rom[rom_off:rom_off + size]
     print(f"{symbol}: orig {orig.hex(' ')}")

@@ -22,3 +22,17 @@ reproducible from ROM 0x8D590 with 0x28 stride.
 Main overlay (entry 1) text is 0x3B780 bytes — comparable to main code.
 Matching it requires splitting as its own splat segment at VRAM
 0x80315DE0 once main is substantially done.
+
+## Split (2026-12-26, wave 63)
+Overlay 1 is now a splat code segment (ROM 0xA9BE0, VRAM 0x80315DE0,
+bss_size 0xB270, data at ROM 0xE5360); remaining ROM is a bin segment
+from 0xEE580 following overlay1 VRAM. Relink byte-identical.
+Inventory: docs/overlay1-functions.json (394 functions, 243,572 text
+bytes, one 8-byte padding gap after func_803508E4, 4 pad bytes before
+data). Registry: docs/overlay1-matched.json. gen_src.py generates the
+overlay as one file (src/ov1.c, pieces split around o1/o3/TU
+functions like main); tools/integrate_overlay.py N integrates exact
+matches; tools/overlay_lists.py assigns smallest-first. Overlay
+rodata carving not yet supported: switch/FP functions matching modulo
+jump-table/FP-constant address park as near misses. Other overlays
+(entries 0, 4, 5, 6+) still in the bin segment.
