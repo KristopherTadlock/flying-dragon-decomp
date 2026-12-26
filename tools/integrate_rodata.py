@@ -29,11 +29,12 @@ def table_vram(func):
         m = re.search(r"jtbl_([0-9A-Fa-f]{8})", text)
         if m:
             return int(m.group(1), 16)
-        # FP constant / rodata object referenced as D_ in the data region
-        for m in re.finditer(r"D_([0-9A-Fa-f]{8})", text):
-            addr = int(m.group(1), 16)
-            if 0x80116200 <= addr < 0x8013EFE0:
-                return addr
+        # FP constant / rodata object referenced as D_ in the data region;
+        # the function's own rodata starts at the lowest such address
+        addrs = [int(m.group(1), 16) for m in re.finditer(r"D_([0-9A-Fa-f]{8})", text)]
+        addrs = [a for a in addrs if 0x80116200 <= a < 0x8013EFE0]
+        if addrs:
+            return min(addrs)
     return None
 
 
