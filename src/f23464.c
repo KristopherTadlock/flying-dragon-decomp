@@ -179,7 +179,30 @@ int arg1;
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f23464/func_800B95F0.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f23464/func_800B98A0.s")
+typedef struct { char pad[0x190]; int unk190; } S_func_800B98A0;
+extern unsigned short D_80209230_func_800B98A0;
+unsigned int func_80098B28();
+int func_800B98A0(S_func_800B98A0 *arg0) {
+    unsigned int s1;
+    unsigned short s0;
+    s1 = func_80098B28();
+    s1 ^= func_80098B28();
+    s1 += func_80098B28();
+    s1 ^= func_80098B28();
+    s1 >>= 8;
+    s0 = s1 % arg0->unk190;
+    if (arg0->unk190 == 0) {
+        return 0xFF;
+    }
+    if (s0 == D_80209230_func_800B98A0) {
+        for (; s0 == 0; s0--) {
+            s1 = func_80098B28();
+        }
+        s0 = s1 % arg0->unk190;
+    }
+    D_80209230_func_800B98A0 = s0;
+    return ((unsigned char *)((unsigned short *)arg0 + s0))[0];
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f23464/func_800B9998.s")
 
@@ -259,10 +282,10 @@ int func_800BAEC4(unsigned char arg0) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f23464/func_800BB234.s")
 
-int func_80098B28(void);
+int func_80098B28_func_800BB5EC(void);
 int func_800BB5EC(int a0) {
-    int x = func_80098B28();
-    int y = func_80098B28();
+    int x = func_80098B28_func_800BB5EC();
+    int y = func_80098B28_func_800BB5EC();
     x = (x + y) >> 8;
     if (a0 == 0) return 0;
     return x % a0;

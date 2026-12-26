@@ -814,7 +814,56 @@ void func_800D54D0(void) {
     }
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f3A968/func_800D5628.s")
+typedef struct { char pad28[0x28]; float f28; char pad124[0x124 - 0x2C]; unsigned short unk124; char pad170[0x170 - 0x126]; float f170; char pad190[0x190 - 0x174]; int unk190; } A_func_800D5628;
+typedef struct { char pad14[0x14]; short unk14; char pad28[0x28 - 0x16]; unsigned char unk28; char pad36[0x36 - 0x29]; unsigned char unk36; } B_func_800D5628;
+extern A_func_800D5628 *D_8020AD5C_func_800D5628;
+extern B_func_800D5628 *D_8020AD64_func_800D5628;
+extern double D_80136098_func_800D5628;
+extern int D_8020FED8_func_800D5628;
+extern int D_8020C104_func_800D5628;
+extern int D_8020C2E4_func_800D5628;
+extern int D_8020C0F4_func_800D5628;
+extern int D_8020FED4_func_800D5628;
+extern int D_8020C0C0_func_800D5628;
+extern int D_8020C0F0_func_800D5628;
+extern unsigned char D_801305B4_func_800D5628[];
+extern unsigned char D_801305A0_func_800D5628[];
+float func_800CE1E0_func_800D5628(float, float);
+void func_800D59E8_func_800D5628(int);
+void func_800D5628(void) {
+    int x;
+    if (func_800CE1E0_func_800D5628(D_8020AD5C_func_800D5628->f28, D_8020AD5C_func_800D5628->f170) > D_80136098_func_800D5628) {
+        if (D_8020AD5C_func_800D5628->unk124 != 3 && D_8020AD5C_func_800D5628->unk124 != 4) {
+            if (!(D_8020FED8_func_800D5628 == 1 && D_8020C104_func_800D5628 == 0 && D_8020C2E4_func_800D5628 != 0)) {
+                D_8020AD64_func_800D5628->unk36 = 0x1F;
+                D_8020AD64_func_800D5628->unk28 |= 0x88;
+                return;
+            }
+        }
+    }
+    if (D_8020AD64_func_800D5628->unk14 == 0x16 && D_8020AD5C_func_800D5628->unk190 >= 2) {
+        if (D_8020C0F4_func_800D5628 == 0) {
+            if (D_8020FED4_func_800D5628 != 0) {
+                x = D_801305B4_func_800D5628[D_8020C0C0_func_800D5628];
+            } else {
+                x = D_801305A0_func_800D5628[D_8020C0C0_func_800D5628];
+            }
+            func_800D59E8_func_800D5628(x);
+            D_8020C0F0_func_800D5628 = 0;
+            if (D_8020FED4_func_800D5628 != 0) {
+                D_8020C0F4_func_800D5628 = 0x1E;
+            } else {
+                D_8020C0F4_func_800D5628 = 0x3C;
+            }
+            return;
+        } else {
+            D_8020C0F4_func_800D5628--;
+            return;
+        }
+    }
+    D_8020AD64_func_800D5628->unk36 = 0x30;
+    D_8020AD64_func_800D5628->unk28 |= 0x88;
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f3A968/func_800D57C4.s")
 

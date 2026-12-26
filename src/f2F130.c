@@ -198,7 +198,54 @@ void func_800C4AA8(s32 arg0, s32 arg1) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f2F130/func_800C4B54.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f2F130/func_800C4D24.s")
+typedef struct { float unk0; float unk4; float unk8; float unkC; float unk10; float unk14; } F6_func_800C4D24;
+extern void *D_8016B478_func_800C4D24;
+extern int *D_8016B474_func_800C4D24;
+extern F6_func_800C4D24 *D_8016B47C_func_800C4D24;
+extern F6_func_800C4D24 D_8013F790_func_800C4D24;
+extern int D_8020A72C_func_800C4D24;
+extern struct { char pad[4]; float unk4; } D_8013F880;
+extern int D_8020C038_func_800C4D24;
+extern int D_8013F974_func_800C4D24;
+extern int D_8013F980_func_800C4D24;
+void *func_801206A8();
+void *func_80120D14();
+F6_func_800C4D24 *func_80120B60_func_800C4D24();
+void func_800FF440_func_800C4D24();
+void func_800A48C4_func_800C4D24();
+void func_80097A98_func_800C4D24();
+void func_801223E8_func_800C4D24();
+void func_800C4D24(int arg0, int arg1) {
+    int v;
+    D_8016B478_func_800C4D24 = func_801206A8(2, arg0);
+    D_8016B474_func_800C4D24 = func_80120D14(D_8016B478_func_800C4D24, 1);
+    if (arg1 != 0) {
+        func_80120B60_func_800C4D24(D_8016B474_func_800C4D24);
+    }
+    while (1) {
+        if (D_8020A72C_func_800C4D24 == 0) {
+            func_800FF440_func_800C4D24();
+        }
+        if (*D_8016B474_func_800C4D24 == 5 || *D_8016B474_func_800C4D24 == 0) {
+            break;
+        }
+        D_8016B47C_func_800C4D24 = func_80120B60_func_800C4D24(D_8016B474_func_800C4D24);
+        D_8013F790_func_800C4D24.unk0 = D_8016B47C_func_800C4D24->unk0;
+        D_8013F790_func_800C4D24.unk4 = D_8016B47C_func_800C4D24->unk4;
+        D_8013F790_func_800C4D24.unk8 = D_8016B47C_func_800C4D24->unk8;
+        D_8013F790_func_800C4D24.unkC = D_8016B47C_func_800C4D24->unkC;
+        D_8013F790_func_800C4D24.unk10 = D_8016B47C_func_800C4D24->unk10;
+        D_8013F790_func_800C4D24.unk14 = D_8016B47C_func_800C4D24->unk14;
+        D_8013F880.unk4 = D_8013F790_func_800C4D24.unk10;
+        func_800A48C4_func_800C4D24();
+        func_80097A98_func_800C4D24();
+        v = D_8020C038_func_800C4D24 == 0 ? D_8013F974_func_800C4D24 : D_8013F980_func_800C4D24;
+        if (v & 0x1000) {
+            D_8020A72C_func_800C4D24 = 1;
+        }
+    }
+    func_801223E8_func_800C4D24(D_8016B478_func_800C4D24);
+}
 
 typedef struct { char pad[0x58]; int unk58; } S_func_800C4EBC;
 typedef struct { int unk0; } T_func_800C4EBC;

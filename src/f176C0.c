@@ -149,11 +149,41 @@ void func_800AE02C(void) { D_80129F48_func_800AE02C = 0; }
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f176C0/func_800AE038.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f176C0/func_800AE19C.s")
+
+typedef struct { int unk0; s16 unk4; s16 unk6; s16 unk8; s16 unkA; s16 unkC; s16 unkE; s16 unk10; s16 unk12; s16 unk14; s16 unk16; } S_func_800AE19C;
+extern S_func_800AE19C *D_80129F40_func_800AE19C; extern int D_80129F48_func_800AE19C;
+int func_800ADEA8();
+int func_800AE19C(int arg0, int arg1, int arg2) {
+    S_func_800AE19C *p; int i; int u;
+    p = D_80129F40_func_800AE19C;
+    for (i = 0; i < (arg2 = D_80129F48_func_800AE19C); i++, p++) {
+        u = (p->unk12 >> 2) & 0x3F;
+        if (u == arg1) arg0 = func_800ADEA8(arg0, p->unk0, p->unk4, p->unk6, p->unk8, p->unkA, p->unkC, p->unkE, p->unk10, p->unk12, p->unk14, p->unk16);
+    }
+    return arg0;
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f176C0/func_800AE274.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f176C0/func_800AE8FC.s")
+extern int D_802082BC_func_800AE8FC;
+extern int D_802082A4_func_800AE8FC;
+extern int D_802082C0_func_800AE8FC;
+extern int D_80122420_func_800AE8FC;
+extern int D_80122424_func_800AE8FC;
+extern char D_80208290_func_800AE8FC;
+extern char D_802082A8_func_800AE8FC;
+extern char D_8B46A0;
+extern char D_8C7DC0;
+int func_800967CC(int, int, int);
+void func_800ACBFC_func_800AE8FC(char *, int, int, int, int, int, int, int, int, int);
+void func_800AE8FC(void) {
+    int v;
+    D_802082A4_func_800AE8FC = D_802082BC_func_800AE8FC = 0;
+    v = func_800967CC((int)&D_8B46A0, 0, &D_8C7DC0 - &D_8B46A0);
+    func_800ACBFC_func_800AE8FC(&D_80208290_func_800AE8FC, v, 0, 0, D_80122420_func_800AE8FC, D_80122424_func_800AE8FC, 0, 0, 0x400, 0x400);
+    func_800ACBFC_func_800AE8FC(&D_802082A8_func_800AE8FC, v + 0x18, 0, 0, D_80122420_func_800AE8FC, D_80122424_func_800AE8FC, 0, 0, 0x400, 0x400);
+    D_802082C0_func_800AE8FC = 1;
+}
 
 typedef struct{char pad[16];int unk10;}S_func_800AE9E4;
 extern int D_802082A0_func_800AE9E4;

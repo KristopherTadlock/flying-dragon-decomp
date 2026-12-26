@@ -33,7 +33,7 @@ for c in sorted(pathlib.Path("/tmp").glob(f"fd-wave{wave}-*/*.c")):
     f = funcs[name]
     text = c.read_text()
     defs = []
-    for s in set(re.findall(r"\b(?:D|func)_([0-9A-Fa-f]{8})\b", text)):
+    for s in set(re.findall(r"\b(?:D|func)_([0-9A-Fa-f]{6,8})\b", text)):
         full = ("D_" + s) if "D_" + s in text else ("func_" + s)
         if full != name:
             defs.append(f"{full}=0x{s}")
