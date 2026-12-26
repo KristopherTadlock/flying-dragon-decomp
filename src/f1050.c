@@ -131,7 +131,29 @@ float func_80098794(float a, float b, float c) {
     return a - c;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f1050/func_800987F8.s")
+
+
+f32 func_800987F8(f32 arg0, f32 arg1, f32 arg2) {
+    f32 fv0;
+    arg0 += arg2;
+    if (arg0 > 360.0f) {
+        arg0 -= 360.0f;
+    }
+    if (arg0 < 0.0f) {
+        arg0 += 360.0f;
+    }
+    if (arg2 < 0) {
+        arg2 = -arg2;
+    }
+    fv0 = arg1 - arg0;
+    if (arg1 < arg0) {
+        fv0 = -fv0;
+    }
+    if (fv0 <= arg2) {
+        arg0 = arg1;
+    }
+    return arg0;
+}
 
 extern double D_80134800;
 extern double D_80134808;
@@ -264,7 +286,40 @@ void func_800995AC(int arg0, int arg1) {
     func_80096450_func_800995AC(1);
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f1050/func_80099650.s")
+
+struct S_func_80099650 { short unk0; short unk2; short unk4; short unk6; short unk8; short unkA; u8 unkC; u8 unkD; u8 unkE; u8 unkF; };
+extern struct S_func_80099650 D_80122450_func_80099650;
+extern int D_8012312C_func_80099650;
+extern int D_80123134_func_80099650;
+extern int D_80122420_func_80099650;
+extern int D_80122424_func_80099650;
+void func_80096450_func_80099650(int);
+void func_800966C8_func_80099650(int);
+void func_80099650(int arg0) {
+    int i;
+    int saved;
+    if (D_8012312C_func_80099650 != -1) {
+        saved = D_80123134_func_80099650;
+        D_80123134_func_80099650 = 0;
+        D_80122450_func_80099650.unk2 = 0;
+        D_80122450_func_80099650.unk4 = 0;
+        D_80122450_func_80099650.unk6 = 0;
+        D_80122450_func_80099650.unk8 = D_80122420_func_80099650;
+        D_80122450_func_80099650.unkA = D_80122424_func_80099650;
+        D_80122450_func_80099650.unkC = D_80122450_func_80099650.unkD = D_80122450_func_80099650.unkE = 0;
+        D_80122450_func_80099650.unk0 = 0xFF;
+        i = 0;
+        do {
+            D_80122450_func_80099650.unkF = i;
+            func_80096450_func_80099650(1);
+            i += arg0;
+        } while (i < 0xFF);
+        D_80122450_func_80099650.unk0 = 0;
+        D_8012312C_func_80099650 = -1;
+        func_800966C8_func_80099650(1);
+        D_80123134_func_80099650 = saved;
+    }
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f1050/func_80099728.s")
 
