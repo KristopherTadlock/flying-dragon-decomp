@@ -30,6 +30,7 @@ def rename_types(code, func):
         if n in ("s8", "u8", "s16", "u16", "s32", "u32", "f32", "f64"):
             continue
         code = re.sub(r"\b" + n + r"\b", f"{n}_{func}", code)
+    code = re.sub(r'^#include[^\n]*\n', '', code, flags=re.M)  # strip includes
     # drop duplicate basic typedefs (common.h provides them)
     code = re.sub(r"typedef\s+(?:signed\s+|unsigned\s+)?(?:char|short|int|float|double)\s+(?:s8|u8|s16|u16|s32|u32|f32|f64)\s*;", "", code)
     return code

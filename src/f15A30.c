@@ -26,14 +26,32 @@ void func_800AB78C(int a0) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f15A30/func_800AB910.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f15A30/func_800AB9B4.s")
 
-extern int D_802008D0[];
+struct S_func_800AB9B4 { char pad[0x2C]; s32 f2C; };
+extern struct S_func_800AB9B4 D_802008D0;
+extern char D_80200950;
+extern s32 D_80200A48;
+extern void func_80109AC0_func_800AB9B4();
+extern void func_8010A05C_func_800AB9B4();
+extern void func_8010A5C0_func_800AB9B4();
+extern void func_8010A600_func_800AB9B4();
+s32 func_800AB9B4(void) {
+    if (D_802008D0.f2C != 0) {
+        return 0;
+    }
+    func_80109AC0_func_800AB9B4(&D_802008D0, 0x6590);
+    func_8010A05C_func_800AB9B4(&D_80200950, D_80200A48);
+    func_8010A5C0_func_800AB9B4(&D_802008D0, &D_80200950);
+    func_8010A600_func_800AB9B4(&D_802008D0);
+    return 1;
+}
+
+extern int D_802008D0_func_800ABA28[];
 int func_80109AC0_func_800ABA28();
 int func_8010A600_func_800ABA28();
 int func_800ABA28(void) {
-    func_80109AC0_func_800ABA28(D_802008D0, 0x6590);
-    return func_8010A600_func_800ABA28(D_802008D0);
+    func_80109AC0_func_800ABA28(D_802008D0_func_800ABA28, 0x6590);
+    return func_8010A600_func_800ABA28(D_802008D0_func_800ABA28);
 }
 
 extern char D_802008D0_func_800ABA5C;

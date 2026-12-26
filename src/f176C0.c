@@ -1,6 +1,22 @@
 #include "common.h"
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f176C0/func_800ACAC0.s")
+extern int D_80129F34;
+extern int D_80129F38;
+extern int D_80129F3C;
+extern int D_80129F40;
+extern int D_801224C4;
+extern int D_801224C0;
+extern char D_80200D60[];
+extern char D_80207DE0[];
+extern char D_8013EFE0[];
+void func_800ACAC0(void) {
+    D_80129F34 = 0x4B0;
+    D_80129F3C = (int)D_80200D60;
+    D_80129F38 = 0x32;
+    D_80129F40 = (int)D_80207DE0;
+    D_801224C4 = 2;
+    D_801224C0 = (int)D_8013EFE0;
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f176C0/func_800ACB18.s")
 
@@ -63,7 +79,15 @@ void func_800AE02C(void) { D_80129F48 = 0; }
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f176C0/func_800AF248.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f176C0/func_800AF3EC.s")
+extern int D_802082C4;
+extern int D_802082F8;
+extern int D_802082C0;
+extern int *D_802082D8;
+void func_800AE9E4(void);
+void func_801223E8_func_800AF3EC(int);
+void func_800AF3EC(void) {
+    if (D_802082C4 != 0) { D_802082C4 = D_802082F8 = 0; if (D_802082C0 == 2) func_800AE9E4(); func_801223E8_func_800AF3EC(*D_802082D8); }
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f176C0/func_800AF450.s")
 

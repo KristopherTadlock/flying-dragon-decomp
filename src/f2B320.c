@@ -20,17 +20,63 @@ int *func_800C08AC(void) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f2B320/func_800C08E4.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f2B320/func_800C0974.s")
+
+struct S_func_800C0974 { s32 f0; s16 f4; s16 f6; s16 f8; s16 fA; s16 fC; s16 fE; s16 f10; s16 f12; s16 f14; s16 f16; };
+void func_800C0974(struct S_func_800C0974 *arg0, struct S_func_800C0974 *arg1) {
+    arg1->f0 = arg0->f0;
+    arg1->f4 = arg0->f4;
+    arg1->f6 = arg0->f6;
+    arg1->f14 = arg0->f14;
+    arg1->f16 = arg0->f16;
+    arg1->f8 = arg0->f8;
+    arg1->fA = arg0->fA;
+    arg1->fC = arg0->fC;
+    arg1->fE = arg0->fE;
+    arg1->f10 = arg0->f10;
+    arg1->f12 = arg0->f12;
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f2B320/func_800C09D0.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f2B320/func_800C0A10.s")
+      
+
+void func_800C08E4_func_800C0A10();
+struct S_func_800C0A10 { s32 unk0; s32 unk4; s32 unk8; s32 unkC; s32 unk10; };
+void func_800C0A10(struct S_func_800C0A10 *a, s32 b, s32 c1, s32 d, s32 e) {
+    func_800C08E4_func_800C0A10(a->unk10, c1, d, e);
+    a->unk0 = b;
+a->unk4 = 0;
+a->unk8 = 0;
+a->unkC = 0;
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f2B320/func_800C0A68.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f2B320/func_800C0B00.s")
+struct S_func_800C0B00 { int f0; char pad[0x10]; struct S_func_800C0B00 *f14; };
+void *func_800C0A10_func_800C0B00();
+void *func_800C0B00(struct S_func_800C0B00 *a0, int a1, int a2, int a3, int a4) {
+    while (a0 != 0 && a0->f0 != 0) {
+        a0 = a0->f14;
+    }
+    if (a0 != 0) {
+        func_800C0A10_func_800C0B00(a0, a1, a2, a3, a4);
+    }
+    return a0;
+}
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f2B320/func_800C0B5C.s")
+
+typedef struct { int unk0; int unk4; int unk8; int unkC; } S_func_800C0B5C;
+typedef struct { S_func_800C0B5C s; void *unk10; } A_func_800C0B5C;
+void func_800C0974_func_800C0B5C(void *, void *);
+void func_800C0B5C(A_func_800C0B5C *a, A_func_800C0B5C *b) {
+    A_func_800C0B5C *x = a;
+    A_func_800C0B5C *y = b;
+    func_800C0974_func_800C0B5C(x->unk10, y->unk10);
+    y->s.unk0 = x->s.unk0;
+    y->s.unk4 = x->s.unk4;
+    y->s.unk8 = x->s.unk8;
+    y->s.unkC = x->s.unkC;
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f2B320/func_800C0BB8.s")
 

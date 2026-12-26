@@ -1,6 +1,21 @@
 #include "common.h"
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f313E0/func_800C67E0.s")
+extern int D_8020A7E4;
+extern int D_8020A7E0;
+extern int D_8020A7D8;
+extern int D_8020A7D4;
+extern int D_8020A7D0;
+extern int D_8020A7DC;
+extern int D_8020A7F4;
+extern int D_8020A7F0;
+extern int D_8020A7EC;
+void func_800C67E0(void) {
+    D_8020A7E0 = D_8020A7E4 = 0;
+    D_8020A7D4 = D_8020A7D8 = 0;
+    D_8020A7D0 = 0;
+    D_8020A7DC = 0;
+    D_8020A7EC = D_8020A7F0 = D_8020A7F4 = 0;
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f313E0/func_800C683C.s")
 
@@ -24,7 +39,21 @@
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f313E0/func_800C7E20.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f313E0/func_800C7F5C.s")
+
+struct S_func_800C7F5C { u16 f0; char pad[0x78-2]; };
+extern struct S_func_800C7F5C *D_8020A7DC_func_800C7F5C;
+void func_800C86D0_func_800C7F5C();
+void func_800C7F5C(void) {
+    struct S_func_800C7F5C *p;
+    int i;
+    p = D_8020A7DC_func_800C7F5C;
+    for (i = 0; i < 0x22; i++) {
+        if (p->f0 & 0x8000) {
+            func_800C86D0_func_800C7F5C(p);
+        }
+        p++;
+    }
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f313E0/func_800C7FBC.s")
 
@@ -42,7 +71,15 @@
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f313E0/func_800C8EB0.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f313E0/func_800C8FB0.s")
+typedef struct { float a; float b; float c; float d; float e; float f; } S_func_800C8FB0;
+extern S_func_800C8FB0 D_8013F790;
+extern double D_80135BC0;
+extern double D_80135BC8;
+extern float D_8020A7E8;
+float func_800AF910(float, float);
+void func_800C8FB0(void) {
+    D_8020A7E8 = func_800AF910(D_8013F790.a - D_8013F790.d, D_8013F790.c - D_8013F790.f) * D_80135BC0 - D_80135BC8;
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f313E0/func_800C9010.s")
 

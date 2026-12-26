@@ -4,7 +4,22 @@
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f1050/func_800965DC.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f1050/func_800966C8.s")
+      
+
+void func_80096450_func_800966C8();
+void func_80102070_func_800966C8();
+extern s32 D_80122494;
+extern char D_8013F9B0[];
+void func_800966C8(void) {
+    s32 x;
+    x = D_80122494;
+    func_80096450_func_800966C8();
+    if (x == D_80122494) {
+        do {
+            func_80102070_func_800966C8(D_8013F9B0, 0, 1);
+        } while (x == D_80122494);
+    }
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f1050/func_80096730.s")
 
@@ -35,7 +50,21 @@ void func_800972F4(void) { if (D_8013FA24 != 0) { D_8013FA24 = 0; func_801223E8_
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f1050/func_80098708.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f1050/func_80098794.s")
+
+float func_80098794(float a, float b, float c) {
+    float d = b - a;
+    if (a < b) {
+        if (d <= c) {
+            return b;
+        }
+        return a + c;
+    }
+    d = -d;
+    if (d <= c) {
+        return b;
+    }
+    return a - c;
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f1050/func_800987F8.s")
 
@@ -43,7 +72,25 @@ void func_800972F4(void) { if (D_8013FA24 != 0) { D_8013FA24 = 0; func_801223E8_
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f1050/func_80098980.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f1050/func_80098A80.s")
+
+extern s32 func_801021C0_func_80098A80();
+extern void func_80103450_func_80098A80();
+extern void func_800ACAC0_func_80098A80();
+extern s32 D_80122480;
+extern s32 D_8012247C;
+extern char D_80146C50;
+extern s32 D_80123134;
+extern s32 D_80122468;
+void func_80098A80(s32 arg0, s32 arg1) {
+    s32 v = func_801021C0_func_80098A80(1);
+    D_80122480 = arg0;
+    D_8012247C = arg1;
+    func_80103450_func_80098A80(&D_80146C50, 10);
+    D_80123134 = 0;
+    func_801021C0_func_80098A80(v);
+    func_800ACAC0_func_80098A80();
+    D_80122468 = 0;
+}
 
 extern int D_80122484;
 int func_801021C0_func_80098AF0();

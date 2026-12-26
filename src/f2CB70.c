@@ -6,7 +6,21 @@
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f2CB70/func_800C2270.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f2CB70/func_800C2300.s")
+
+extern void *D_802092B4;
+int func_800C2360(int, int, int, int, int, int);
+void func_801223E8_func_800C2300(void *);
+int func_800C2300(int a, int b, int c, int d, int e, int f) {
+    int v;
+    if (!D_802092B4) {
+        return 1;
+    }
+    v = func_800C2360(a, b, c, d, e, f);
+    if (v) {
+        func_801223E8_func_800C2300(D_802092B4);
+    }
+    return v;
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f2CB70/func_800C2360.s")
 

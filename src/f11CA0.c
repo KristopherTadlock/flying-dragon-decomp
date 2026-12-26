@@ -37,7 +37,24 @@ void func_800A76F0(void) { D_8020ADC4++; }
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f11CA0/func_800A7708.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f11CA0/func_800A8830.s")
+
+extern char *D_801224C0;
+void func_800A889C_func_800A8830(void);
+void func_800A89E4_func_800A8830(int);
+void func_800A9F58_func_800A8830(int);
+void func_80100EDC_func_800A8830(char *);
+void func_800F5480_func_800A8830(int);
+void func_800A8830(void) {
+    func_800A889C_func_800A8830();
+    func_800A89E4_func_800A8830(0);
+    func_800A89E4_func_800A8830(1);
+    func_800A9F58_func_800A8830(0);
+    func_800A9F58_func_800A8830(1);
+    func_80100EDC_func_800A8830(D_801224C0);
+    func_80100EDC_func_800A8830(D_801224C0 + 0x2d8);
+    func_800F5480_func_800A8830(0);
+    func_800F5480_func_800A8830(1);
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f11CA0/func_800A889C.s")
 
