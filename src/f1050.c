@@ -95,7 +95,41 @@ void func_8009732C(void) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f1050/func_800973C4.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f1050/func_8009746C.s")
+typedef struct { float unk0; float unk4; unsigned char unk8; unsigned char unk9; unsigned char unkA; } S_func_8009746C;
+extern double D_801347D8_func_8009746C;
+extern double D_801347E0_func_8009746C;
+extern float func_801021B0_func_8009746C(float);
+extern float func_80102420_func_8009746C(float);
+extern float func_80102590_func_8009746C(float);
+void func_8009746C(S_func_8009746C *arg0, signed char *arg1, unsigned char *arg2) {
+    float a;
+    float b;
+    float c;
+    float p;
+    float d;
+    float scale;
+    float t;
+    float q;
+    double k1;
+    double k2;
+    k1 = D_801347D8_func_8009746C;
+    k2 = D_801347E0_func_8009746C;
+    a = func_80102420_func_8009746C(arg0->unk0 * k1 / k2);
+    b = func_80102420_func_8009746C(arg0->unk4 * k1 / k2);
+    c = func_80102590_func_8009746C(arg0->unk0 * k1 / k2);
+    d = func_80102590_func_8009746C(arg0->unk4 * k1 / k2);
+    p = a * b;
+    d = -d;
+    q = c * b;
+    t = p * p + d * d + q * q;
+    scale = 120.0f / func_801021B0_func_8009746C(t);
+    arg1[0] = p * scale;
+    arg1[1] = d * scale;
+    arg1[2] = q * scale;
+    arg2[0] = arg0->unk8;
+    arg2[1] = arg0->unk9;
+    arg2[2] = arg0->unkA;
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f1050/func_800975C8.s")
 
