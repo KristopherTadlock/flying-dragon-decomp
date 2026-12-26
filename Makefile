@@ -17,9 +17,16 @@ OBJCOPY := llvm-objcopy
 endif
 
 ASM_OBJS := $(BUILD)/asm/header.o $(BUILD)/asm/1000.o $(BUILD)/asm/1050.o \
+            $(BUILD)/asm/F040.o \
             $(BUILD)/asm/data/80E00.data.o $(BUILD)/asm/data/A9BE0.bss.o
+# C objects matched with IDO 5.3 (docs/compiler-fingerprint.md), in ROM order
+# interleaved with asm via flyingdragon.ld; order here is only for make.
+C_OBJS := $(BUILD)/src/clamp.o
 BIN_OBJS := $(BUILD)/assets/ipl3.o $(BUILD)/assets/A9BE0.o
-OBJS := $(ASM_OBJS) $(BIN_OBJS)
+OBJS := $(ASM_OBJS) $(C_OBJS) $(BIN_OBJS)
+
+IDO_CC ?= $(HOME)/workspace/tools/ido/5.3/cc
+IDO_FLAGS := -c -G0 -O2 -mips2 -non_shared -Wab,-r4300_mul -I include
 
 .PHONY: all split verify clean
 all: $(BUILD)/flyingdragon.z64
@@ -30,6 +37,10 @@ split:
 $(BUILD)/asm/%.o: asm/%.s
 	@mkdir -p $(dir $@)
 	$(AS)
+
+$(BUILD)/src/%.o: src/%.c
+	@mkdir -p $(dir $@)
+	$(IDO_CC) $(IDO_FLAGS) -o $@ $<
 
 $(BUILD)/assets/%.o: assets/%.bin
 	@mkdir -p $(dir $@)
