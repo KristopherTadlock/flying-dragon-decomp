@@ -144,7 +144,38 @@ void func_803180F0(void) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/ov1/func_80318FD4.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/ov1/func_80319220.s")
+       
+typedef struct { s16 f; char pad[14]; } E_func_80319220;
+typedef struct { s32 x; s32 y; } P_func_80319220;
+extern s32 D_8035E798_func_80319220;
+extern E_func_80319220 D_80352084_func_80319220[];
+extern s32 D_8020FED4_func_80319220;
+extern s32 D_8035EAD0_func_80319220[];
+extern P_func_80319220 D_8035EAB0_func_80319220[];
+s32 func_80319220(s32 a0, s32 a1) {
+    s32 v;
+    if (D_8035E798_func_80319220 == 4) {
+        a0 ^= 1;
+    }
+    v = D_80352084_func_80319220[a1].f;
+    if (v == 0x14 || v == 0x11 || v == 0x13) {
+        if (D_8020FED4_func_80319220 == 0) {
+            if (D_8035EAD0_func_80319220[a0] == 0) {
+                v = 8; goto done;
+            }
+        } else if (v == 0x11) {
+            if (D_8035EAB0_func_80319220[a0].x == 0) {
+                v = 0xF; goto done;
+            }
+        } else {
+            if (D_8035EAB0_func_80319220[a0].y == 0) {
+                v = D_8035EAB0_func_80319220[a0].x == 0 ? 0xF : 0x11;
+            }
+        }
+    }
+done:
+    return v;
+}
 
 
 

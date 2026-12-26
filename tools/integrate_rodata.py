@@ -26,9 +26,10 @@ ROM_BASE = 0x1000
 def table_vrams(func):
     for asm in glob.glob(str(ROOT / "asm/nonmatchings" / "*" / f"{func}.s")):
         text = pathlib.Path(asm).read_text()
-        m = re.search(r"jtbl_([0-9A-Fa-f]{8})", text)
-        if m:
-            return [int(m.group(1), 16)]
+        ms = sorted({int(m.group(1), 16)
+                     for m in re.finditer(r"jtbl_([0-9A-Fa-f]{8})", text)})
+        if ms:
+            return ms
         # FP constant / rodata object referenced as D_ in the data region.
         # The function's own rodata may start at any of these (lower ones
         # can be real data globals, e.g. func_800D6B40), so try each;

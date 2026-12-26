@@ -1,0 +1,24 @@
+typedef signed char s8;
+typedef unsigned char u8;
+typedef short s16;
+typedef unsigned short u16;
+typedef int s32;
+typedef unsigned int u32;
+typedef float f32;
+typedef double f64;
+typedef struct { s16 x; s16 y; } P;
+typedef struct { s32 unk0; P *unk4; } Obj;
+extern char D_80208290[];
+void func_800AE02C(void);
+void func_800AE038(char *, s16, s16, s32, s32, s32, s32, s32, s32, s32, s32);
+void func_80326EA8(Obj *arg0, s32 arg1, s32 arg2) {
+    if (arg2 != 2) {
+        func_800AE02C();
+    }
+    if (arg2 == 0 || arg2 == 2) {
+        func_800AE038(D_80208290, arg0->unk4[arg1].x, arg0->unk4[arg1].y, 8, 8, 0x1C0, 0xE0, 0x11, -0x8000, 0x400, 0x400);
+        func_800AE038(D_80208290, arg0->unk4[arg1].x + 0x28, arg0->unk4[arg1].y, 8, 8, 0x1C8, 0xE0, 0x11, -0x8000, 0x400, 0x400);
+        func_800AE038(D_80208290, arg0->unk4[arg1].x, arg0->unk4[arg1].y + 0x28, 8, 8, 0x1C0, 0xE8, 0x11, -0x8000, 0x400, 0x400);
+        func_800AE038(D_80208290, arg0->unk4[arg1].x + 0x28, arg0->unk4[arg1].y + 0x28, 8, 8, 0x1C8, 0xE8, 0x11, -0x8000, 0x400, 0x400);
+    }
+}
