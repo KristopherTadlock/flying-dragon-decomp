@@ -6,4 +6,8 @@ baserom.z64
 asm/
 assets/
 build/
+.venv/
 __pycache__/
+undefined_funcs_auto.txt
+undefined_syms_auto.txt
+flyingdragon.d

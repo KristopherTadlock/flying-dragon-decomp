@@ -24,14 +24,13 @@ Hashes match the known USA dump, so this is the standard retail image.
 ## Initial segment analysis — hypotheses, not yet proven
 
 - `_start` at ROM `0x1000`: clears BSS at `0x8013efe0` (size `0xd0e90`),
-  sets stack to `0x8016d550`, jumps to `0x800ba190`. This is consistent
+  sets stack to `0x8016d550`, jumps to `main` at `0x800aa190` (ROM `0x14d90`). This is consistent
   with the main segment loading at VRAM `0x80096400` (the header entry
   field): ROM `0x1000` ↔ `0x80096400`, so BSS start `0x8013efe0`
   corresponds to ROM `0xa9be0`.
-- Main code: roughly ROM `0x1000`–`0x8d000`. 5,976 `jal` sites in
-  `0x1000`–`0x90000`, 5,800 of them targeting inside the segment, 1,256
-  unique in-segment targets — order of ~1,300 functions including libultra.
-- Main data/rodata: roughly ROM `0x8d000`–`0xa9be0` (`jr ra` density drops
+- Main code: ROM `0x1050`–`0x80e00` (splat's split; 1,322 functions,
+  5,593 `jal` sites) including libultra.
+- Main data/rodata: ROM `0x80e00`–`0xa9be0` (`jr ra` density drops
   to zero). Contains the credits strings (`0x9f7e8`) and RSP microcode
   (F3DEX/F3DLX.Rej/F3DLP.Rej/L3DEX 1.23 strings at `0xa27c0`+).
 - A second code-like region at ROM `~0xa9c00`–`0x100000`: `jal` targets
@@ -49,7 +48,14 @@ Hashes match the known USA dump, so this is the standard retail image.
 ## Open questions
 
 1. Exact main-segment end and overlay load address(es)/boundaries.
-2. Why `_start` jumps to `0x800ba190`, which does not look like a normal
-   prologue under the `0x80096400` mapping.
-3. Compiler and per-file flags.
-4. Compression format(s) for assets, if any.
+2. Compiler version and per-file flags (splat's detector says IDO).
+3. Compression format(s) for assets, if any.
+
+## Milestone 0 — verified 2026-12-25
+
+Toolchain installed: GNU binutils 2.42 (`binutils-mips-linux-gnu`),
+ninja 1.11.1, splat 0.50.1 in `.venv` (see `tools/setup.sh`).
+`make split && make verify` rebuilds `build/flyingdragon.z64`
+byte-identical to `baserom.z64` (SHA-1 `5472fe1d…`, `cmp` clean).
+The only fix needed beyond splat's generated config was
+`undefined_syms.txt` for hardware registers / libultra globals.

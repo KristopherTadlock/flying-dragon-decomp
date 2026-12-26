@@ -1,0 +1,77 @@
+name: Flying Dragon (North America)
+sha1: 5472fe1dcaaacaecba8d1bed8eab4a2146e58665
+options:
+  basename: flyingdragon
+  target_path: baserom.z64
+  elf_path: build/flyingdragon.elf
+  base_path: .
+  platform: n64
+  compiler: IDO
+
+  # asm_path: asm
+  # src_path: src
+  # build_path: build
+  # create_asm_dependencies: True
+
+  ld_script_path: flyingdragon.ld
+  ld_dependencies: True
+
+  find_file_boundaries: True
+  header_encoding: ASCII
+
+  o_as_suffix: True
+  use_legacy_include_asm: False
+  mips_abi_float_regs: o32
+
+  # section_order: [".text", ".data", ".rodata", ".bss"]
+  # auto_link_sections: [".data", ".rodata", ".bss"]
+
+  symbol_addrs_path:
+    - symbol_addrs.txt
+  reloc_addrs_path:
+    - reloc_addrs.txt
+
+  undefined_funcs_auto_path: undefined_funcs_auto.txt
+  undefined_syms_auto_path: undefined_syms_auto.txt
+
+  extensions_path: tools/splat_ext
+
+  # string_encoding: ASCII
+  # data_string_encoding: ASCII
+  rodata_string_guesser_level: 2
+  data_string_guesser_level: 2
+  libultra_symbols: True
+  hardware_regs: True
+  gfx_ucode: f3dex
+segments:
+  - name: header
+    type: header
+    start: 0x0
+
+  - name: ipl3
+    type: bin
+    start: 0x40
+
+  - name: entry
+    type: code
+    start: 0x1000
+    vram: 0x80096400
+    subsegments:
+      - [0x1000, hasm]
+
+  - name: main
+    type: code
+    start: 0x1050
+    vram: 0x80096450
+    follows_vram: entry
+    bss_size: 0xD0E90
+    subsegments:
+      - [0x1050, asm]
+      - [0x80E00, data]
+      - { type: bss, vram: 0x8013EFE0 }
+
+  - type: bin
+    start: 0xA9BE0
+    follows_vram: main
+
+  - [0xC00000]

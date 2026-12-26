@@ -11,9 +11,17 @@ Target ROM (supply your own dump as `baserom.z64`, never committed):
 - MD5: `272b359d8f8ac48acbf053c262f422e4`
 - Game code `NFDE`, title `FLYING DRAGON`, libultra 2.0I (header field)
 
-Status: ROM identified and initial segment analysis done
-(see `docs/rom-identification.md`). No build system yet — milestone 0 is an
-asm-only split/relink that reproduces the ROM exactly before any C is written.
+Status: **milestone 0 done (2026-12-25)** — the ROM splits into header,
+IPL3, entry, main (1,322 functions of asm + data), and one large bin segment,
+and relinks byte-identically (SHA-1 above). Next: compiler fingerprinting
+(splat detects IDO), then function-by-function C matching.
+
+Build:
+
+    tools/setup.sh        # binutils-mips-linux-gnu, ninja, splat venv
+    cp /path/to/rom.z64 baserom.z64
+    make split            # splat: asm/, assets/, linker script
+    make verify           # assemble + link + compare SHA-1
 
 Rules:
 

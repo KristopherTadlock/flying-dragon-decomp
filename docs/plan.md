@@ -1,7 +1,7 @@
 # Plan
 
 1. **ROM identification** — done 2026-12-25 (see `rom-identification.md`).
-2. **Milestone 0: asm-only rebuild.** Split the ROM into segments
+2. **Milestone 0: asm-only rebuild — done 2026-12-25, byte-identical.** Split the ROM into segments
    (header/bootcode, main code/data, overlay(s), assets, padding), write
    the linker script, relink disassembly into a byte-identical ROM.
    No C until this is green; it proves the layout.
@@ -19,3 +19,6 @@
 6. **Readability pass.** Renames, comments, types, and file organization
    freely; structural refactors only while the checksum stays green, or
    behind `NON_MATCHING`. The checksum is the referee.
+7. **Publish.** Once the decompilation rebuilds the ROM successfully,
+   create a new GitHub repo and upload the results (Michael, 2026-12-25).
+   Code/config/tooling only — no ROM or extracted assets, ever.
