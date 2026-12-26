@@ -1,0 +1,33 @@
+typedef signed char s8;
+typedef unsigned char u8;
+typedef short s16;
+typedef unsigned short u16;
+typedef int s32;
+typedef unsigned int u32;
+typedef float f32;
+typedef double f64;
+extern s32 D_8013F97C;
+extern s32 D_80208290;
+extern s32 D_80357BAC[];
+extern s32 D_8035FB14;
+void func_800AC384(s32);
+void func_800ADAC4(s32 *, s32, s32, s32, s32, s32);
+void func_800C1F70(s32 *, s32, s32, s32, s32, s32, s32);
+void func_80344E2C(void) {
+    if (D_8013F97C & 0x03000300) {
+        func_800AC384(0x1F);
+        if (D_8013F97C & 0x02000200) {
+            D_8035FB14--;
+            if (D_8035FB14 < 0) {
+                D_8035FB14 = 0x33;
+            }
+        } else {
+            D_8035FB14++;
+            if (D_8035FB14 >= 0x34) {
+                D_8035FB14 = 0;
+            }
+        }
+    }
+    func_800ADAC4(&D_80208290, 7, 0x15, 0x17, 2, 0xFFFF);
+    func_800C1F70(&D_80208290, 7, 0x15, D_80357BAC[D_8035FB14], 0, 0, 0);
+}

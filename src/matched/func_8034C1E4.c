@@ -1,0 +1,48 @@
+typedef signed char s8;
+typedef unsigned char u8;
+typedef short s16;
+typedef unsigned short u16;
+typedef int s32;
+typedef unsigned int u32;
+typedef float f32;
+typedef double f64;
+extern s16 D_80123138;
+extern s32 D_80209170[];
+extern s32 D_802092F8;
+extern s32 D_802092FC;
+extern s32 D_8020FE80[];
+extern s32 D_8035ACF4;
+void func_80096450(s32);
+void func_80098E70(s32);
+void func_800A59BC(s32, s32, s32, s32, s32, void *, void *, s32, s32);
+void func_800AB910(s32);
+void func_800AB9B4(void);
+void func_8034C328(void);
+void func_8034C404(void);
+void func_8034C6EC(void);
+void func_8034C894(void);
+void func_8034CDCC(void);
+void func_8034C1E4(s32 arg0, s32 arg1, s32 arg2) {
+    s32 x;
+    s32 y;
+    s32 z;
+    if (arg2 == 0) {
+        x = D_8020FE80[87];
+        y = D_8020FE80[88];
+        z = D_8020FE80[89];
+    } else {
+        x = D_8020FE80[90];
+        y = D_8020FE80[91];
+        z = D_8020FE80[92];
+    }
+    func_800AB910(0x2E);
+    func_80096450(1);
+    func_800AB9B4();
+    D_802092F8 = D_80209170[0] = arg0;
+    D_802092FC = arg1;
+    func_800A59BC(2, 0, x, y, z, func_8034C328, func_8034C404, 0, 0);
+    func_80098E70(1);
+    func_8034CDCC();
+    D_80123138 = 0xFF;
+    func_800A59BC(3, D_8035ACF4 ^ 1, x, y, z, func_8034C6EC, func_8034C894, 0, 0);
+}

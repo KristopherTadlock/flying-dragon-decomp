@@ -1,0 +1,12 @@
+typedef signed char s8;typedef unsigned char u8;typedef short s16;typedef unsigned short u16;typedef int s32;typedef unsigned int u32;typedef float f32;typedef double f64;
+
+extern s32 D_80208290;
+void func_800C1F70(s32 *, s32, s32, s32, s32, s32, s32);
+void func_8034CF94(void) {
+    func_800C1F70(&D_80208290, 11, 5, 0x819F, 0, 0, 0x9000);
+    func_800C1F70(&D_80208290, 13, 5, 0x819B, 0, 0, 0x7000);
+    func_800C1F70(&D_80208290, 25, 5, 0x819F, 0, 0, 0x9000);
+    func_800C1F70(&D_80208290, 14, 8, 0x819C, 0, 0, 0x7000);
+    func_800C1F70(&D_80208290, 18, 10, 0x819D, 0, 0, 0x7000);
+    func_800C1F70(&D_80208290, 5, 14, 0x811D, 0, 0, 0x7000);
+}
