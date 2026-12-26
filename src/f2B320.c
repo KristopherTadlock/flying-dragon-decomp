@@ -166,7 +166,47 @@ void func_800C0B5C(A_func_800C0B5C *a, A_func_800C0B5C *b) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f2B320/func_800C10D8.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f2B320/func_800C131C.s")
+typedef struct { int w0; char p[4]; int w8; char p2[8]; int w14; } A_func_800C131C;
+extern int D_8013FA0C_func_800C131C;
+extern int D_8020FED4;
+extern char D_8012CE40;
+extern char D_8012CE4C;
+extern char D_8012CE58;
+void func_800C082C_func_800C131C(int);
+int func_800C0A68_func_800C131C(int);
+void func_800C0B00_func_800C131C(int, int, int, int, char *);
+void func_800AC384_func_800C131C(int);
+void func_800C1BE4_func_800C131C(int);
+int func_800C131C(A_func_800C131C *arg0) {
+    func_800C082C_func_800C131C(3);
+    if (arg0->w8 != 0) {
+        arg0->w8--;
+    } else {
+        switch (arg0->w0) {
+        case 0:
+            arg0->w14 = func_800C0A68_func_800C131C(2);
+            if (D_8013FA0C_func_800C131C == 0) {
+                func_800C0B00_func_800C131C(arg0->w14, 8, 0x30, 0x70, &D_8012CE40);
+                func_800C0B00_func_800C131C(arg0->w14, 8, 0xA0, 0x70, &D_8012CE58);
+            } else {
+                func_800C0B00_func_800C131C(arg0->w14, 8, 0x30, 0x70, &D_8012CE4C);
+                func_800C0B00_func_800C131C(arg0->w14, 8, 0x90, 0x70, &D_8012CE58);
+            }
+            if (D_8020FED4 != 0) {
+                arg0->w8 = 0x28;
+            } else {
+                arg0->w8 = 0x50;
+            }
+            arg0->w0++;
+            func_800AC384_func_800C131C(0x22);
+            break;
+        case 1:
+            return 0;
+        }
+    }
+    func_800C1BE4_func_800C131C(arg0->w14);
+    return 1;
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f2B320/func_800C1470.s")
 
@@ -186,7 +226,7 @@ void func_800C1A64(struct S_func_800C1A64 *arg0) {
 
 typedef struct { int unk0; char pad[4]; int unk8; char pad2[8]; int *unk14; } S_func_800C1AF0;
 extern char D_8012CF3C;
-extern int D_8020FED4;
+extern int D_8020FED4_func_800C1AF0;
 void func_800C082C_func_800C1AF0();
 int *func_800C0A68_func_800C1AF0();
 void func_800C0B00_func_800C1AF0();
@@ -201,7 +241,7 @@ int func_800C1AF0(S_func_800C1AF0 *arg0) {
         case 0:
             arg0->unk14 = func_800C0A68_func_800C1AF0(1);
             func_800C0B00_func_800C1AF0(arg0->unk14, 0xF, 0x30, 0x80, &D_8012CF3C);
-            if (D_8020FED4 != 0) {
+            if (D_8020FED4_func_800C1AF0 != 0) {
                 arg0->unk8 = 6;
             } else {
                 arg0->unk8 = 0xC;

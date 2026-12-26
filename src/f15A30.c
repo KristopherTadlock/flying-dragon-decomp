@@ -4,7 +4,47 @@
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f15A30/func_800AAFF0.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f15A30/func_800AB18C.s")
+       
+typedef struct S_func_800AB18C {
+    s32 unk0;
+    s32 unk4;
+    struct S_func_800AB18C *unk8;
+    s32 unkC;
+    s32 unk10;
+} S_func_800AB18C;
+typedef struct {
+    u8 unk0;
+    char pad[3];
+    s32 unk4;
+    S_func_800AB18C *unk8;
+} H_func_800AB18C;
+extern H_func_800AB18C D_80200AD8;
+extern S_func_800AB18C D_80200AE8[];
+extern S_func_800AB18C D_80200AFC[];
+extern S_func_800AB18C D_80200D54;
+extern char D_801841F0;
+void func_80107DA0_func_800AB18C(S_func_800AB18C *, S_func_800AB18C *);
+s32 func_80107BB0(s32, s32, char *, s32, s32);
+void func_800AAFF0(void);
+void *func_800AB18C(H_func_800AB18C **arg0) {
+    s32 i;
+    S_func_800AB18C *q;
+    if (D_80200AD8.unk0 == 0) {
+        D_80200AD8.unk8 = &D_80200AE8[0];
+        D_80200AD8.unk4 = 0;
+        D_80200AD8.unk0 = 1;
+        D_80200AE8[0].unk4 = 0;
+        D_80200AE8[0].unk0 = 0;
+        for (i = 0; i < 30; i++) {
+            q = &D_80200AE8[i];
+            func_80107DA0_func_800AB18C(&D_80200AFC[i], q);
+            D_80200AE8[i].unk10 = func_80107BB0(0, 0, &D_801841F0, 1, 0x1000);
+        }
+        D_80200AE8[i].unk10 = func_80107BB0(0, 0, &D_801841F0, 1, 0x1000);
+    }
+    *arg0 = &D_80200AD8;
+    return (void *)func_800AAFF0;
+}
 
 typedef struct Node_func_800AB284 { struct Node_func_800AB284 *unk0; int unk4; int unk8; int unkC; } Node_func_800AB284;
 typedef struct { int unk0; Node_func_800AB284 *unk4; Node_func_800AB284 *unk8; } Head_func_800AB284;
@@ -12,23 +52,23 @@ void func_80107D70_func_800AB284(Node_func_800AB284 *);
 void func_80107DA0_func_800AB284(Node_func_800AB284 *, Node_func_800AB284 *);
 extern int D_801295BC;
 extern unsigned int D_801295C0;
-extern Head_func_800AB284 D_80200AD8;
+extern Head_func_800AB284 D_80200AD8_func_800AB284;
 void func_800AB284(void) {
     Node_func_800AB284 *node;
     Node_func_800AB284 *next;
-    node = D_80200AD8.unk4;
+    node = D_80200AD8_func_800AB284.unk4;
     if (node != 0) {
         do {
             next = node->unk0;
             if ((unsigned int)(node->unkC + 2) < D_801295C0) {
-                if (node == D_80200AD8.unk4) {
-                    D_80200AD8.unk4 = node->unk0;
+                if (node == D_80200AD8_func_800AB284.unk4) {
+                    D_80200AD8_func_800AB284.unk4 = node->unk0;
                 }
                 func_80107D70_func_800AB284(node);
-                if (D_80200AD8.unk8 != 0) {
-                    func_80107DA0_func_800AB284(node, D_80200AD8.unk8);
+                if (D_80200AD8_func_800AB284.unk8 != 0) {
+                    func_80107DA0_func_800AB284(node, D_80200AD8_func_800AB284.unk8);
                 } else {
-                    D_80200AD8.unk8 = node;
+                    D_80200AD8_func_800AB284.unk8 = node;
                     node->unk0 = 0;
                     node->unk4 = 0;
                 }
@@ -44,14 +84,14 @@ void func_800AB284(void) {
 
 struct S_func_800AB6E4_func_800AB6E4 { char pad[2]; short unk2; };
 extern struct S_func_800AB6E4_func_800AB6E4 *D_801295B8;
-extern int D_801841F0[];
-struct S_func_800AB6E4_func_800AB6E4 *func_80107BB0(int, int, int *, int, int);
+extern int D_801841F0_func_800AB6E4[];
+struct S_func_800AB6E4_func_800AB6E4 *func_80107BB0_func_800AB6E4(int, int, int *, int, int);
 void func_80096730(int, struct S_func_800AB6E4_func_800AB6E4 *, int);
 void func_800AB6E4(int arg0) {
     int size;
-    func_80096730(arg0, D_801295B8 = func_80107BB0(0, 0, D_801841F0, 1, 4), 4);
+    func_80096730(arg0, D_801295B8 = func_80107BB0_func_800AB6E4(0, 0, D_801841F0_func_800AB6E4, 1, 4), 4);
     size = D_801295B8->unk2 * 8 + 4;
-    func_80096730(arg0, D_801295B8 = func_80107BB0(0, 0, D_801841F0, 1, size), size);
+    func_80096730(arg0, D_801295B8 = func_80107BB0_func_800AB6E4(0, 0, D_801841F0_func_800AB6E4, 1, size), size);
 }
 
 extern char D_801FE688[];
