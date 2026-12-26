@@ -73,5 +73,3 @@ void func_8010536C(void) {
     D_8020D698_func_8010536C.rls = IO_READ(0xA4600030);
     D_8020D698_func_8010536C.domain = 1;
 }
-
-#pragma GLOBAL_ASM("asm/nonmatchings/f6FDF0/func_801053E0.s")
