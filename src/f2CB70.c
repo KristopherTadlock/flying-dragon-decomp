@@ -47,7 +47,40 @@ int func_800C2300(int a, int b, int c, int d, int e, int f) {
 typedef struct{int f0;int f4;char pad[8];} S_func_800C2F50; extern S_func_800C2F50 D_8012CF90[]; void func_800ADAC4(int,int,int,int,int,int);
 void func_800C2F50(int a,int b,int c,int d){if(d>=0){S_func_800C2F50*e=&D_8012CF90[d];int x=e->f0;int y=e->f4;if(x)func_800ADAC4(a,b,c,x,y,0xFFFF);}}
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f2CB70/func_800C2FA0.s")
+      
+typedef struct { char pad[8]; s32 unk8; s32 unkC; } S_func_800C2FA0;
+extern s32 D_8013F974;
+extern S_func_800C2FA0 D_8012CF90_func_800C2FA0[];
+extern s32 D_802092EC_func_800C2FA0;
+void func_800AEA3C_func_800C2FA0(s32, s32, s32, u16 *);
+s32 func_800C2FA0(s32 arg0, s32 arg1) {
+    s32 a;
+    s32 b;
+    struct { u16 a; u16 b; } buf_func_800C2FA0;
+    if (arg1 < 0) {
+        return 1;
+    }
+    a = D_8012CF90_func_800C2FA0[arg1].unk8;
+    b = D_8012CF90_func_800C2FA0[arg1].unkC;
+    if (D_8013F974 & 0xC000C000) {
+        buf_func_800C2FA0.a = 0xFFFA;
+        buf_func_800C2FA0.b = 0xFFFC;
+        func_800AEA3C_func_800C2FA0(arg0, a, b, &buf_func_800C2FA0.a);
+        return 1;
+    }
+    D_802092EC_func_800C2FA0++;
+    D_802092EC_func_800C2FA0 %= 20;
+    if (D_802092EC_func_800C2FA0 < 10) {
+        buf_func_800C2FA0.a = 0xCA;
+        buf_func_800C2FA0.b = 0xFFFC;
+        func_800AEA3C_func_800C2FA0(arg0, a, b, &buf_func_800C2FA0.a);
+    } else {
+        buf_func_800C2FA0.a = 0xFFFA;
+        buf_func_800C2FA0.b = 0xFFFC;
+        func_800AEA3C_func_800C2FA0(arg0, a, b, &buf_func_800C2FA0.a);
+    }
+    return 0;
+}
 
 
 
@@ -59,13 +92,13 @@ void func_800C2F50(int a,int b,int c,int d){if(d>=0){S_func_800C2F50*e=&D_8012CF
 
 
 void func_800C3114_func_800C3080();
-extern s32 D_8013F974;
+extern s32 D_8013F974_func_800C3080;
 extern s32 D_8013F97C;
 extern s32 D_8013F984;
 extern s32 D_802092E8_func_800C3080;
 s32 func_800C3080(s32 arg0, u16 arg1, s32 arg2) {
     u32 x = arg1;
-    if ((D_8013F974 & 0xC000C000) || ((D_8013F97C | D_8013F984) & 0xC000)) {
+    if ((D_8013F974_func_800C3080 & 0xC000C000) || ((D_8013F97C | D_8013F984) & 0xC000)) {
         D_802092E8_func_800C3080 = 0;
     }
     if (D_802092E8_func_800C3080 == 0) {

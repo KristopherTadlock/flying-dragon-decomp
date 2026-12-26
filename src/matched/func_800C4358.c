@@ -1,0 +1,16 @@
+extern int D_8020C038; extern unsigned char D_802106ED[]; extern int D_8020A71C; extern int D_8020A720; extern int D_8020A710; extern int D_8020A714;
+void func_800C4358(int a) {
+    if (a == 1) {
+        if (D_802106ED[D_8020C038 * 1932 + a] < 10 && D_8020A71C == 0) {
+            return;
+        }
+        D_8020A710 = 0xC106;
+        D_8020A714 = 0xC107;
+    } else if (a == 7) {
+        if (D_802106ED[D_8020C038 * 1932 + a] < 5 && D_8020A720 == 0) {
+            return;
+        }
+        D_8020A710 = 0xC108;
+        D_8020A714 = 0xC109;
+    }
+}

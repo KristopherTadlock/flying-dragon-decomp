@@ -207,7 +207,30 @@ void func_800A516C(int arg0) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/fCD80/func_800A5460.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/fCD80/func_800A561C.s")
+void func_800A52B0_func_800A561C(void);
+int func_800A5460(void);
+extern int D_8016B454;
+extern int D_8016B458;
+void func_800A561C(void) {
+    while (1) {
+        if (D_8016B454 < 0) {
+            if (D_8016B458 & 2) {
+                func_800A52B0_func_800A561C();
+            }
+            return;
+        }
+        if (D_8016B454 != 0) {
+            D_8016B454--;
+        }
+        if (D_8016B454 != 0) {
+            func_800A52B0_func_800A561C();
+            return;
+        }
+        if (func_800A5460() == 0) {
+            D_8016B454 = -1;
+        }
+    }
+}
 
 void func_800A4044();
 void func_800A56BC(int arg0) { if (arg0 == 0) { arg0 = 0x11; } func_800A4044(arg0); }

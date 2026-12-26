@@ -751,7 +751,31 @@ s32 func_800E6E64(void) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f40AD0/func_800E7B64.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f40AD0/func_800E7FA0.s")
+typedef struct { char pad[0x104]; unsigned int unk104; char pad2[0x1E]; unsigned short unk126; char pad3[0x68]; int unk190; } S_func_800E7FA0;
+typedef struct { char pad[0x25]; unsigned char unk25; } T_func_800E7FA0;
+void func_800F54F8_func_800E7FA0(void);
+void func_800FCFC4_func_800E7FA0(void);
+void func_800AC384_func_800E7FA0();
+int func_800E11A4(void);
+extern S_func_800E7FA0 *D_8020AD5C_func_800E7FA0;
+extern T_func_800E7FA0 *D_8020AD64_func_800E7FA0;
+void func_800E7FA0(void) {
+    func_800F54F8_func_800E7FA0();
+    if (D_8020AD5C_func_800E7FA0->unk126 != 0) {
+        func_800FCFC4_func_800E7FA0();
+    }
+    if ((D_8020AD5C_func_800E7FA0->unk104 >> 30) != 0 && !(D_8020AD64_func_800E7FA0->unk25 & 0x20)) {
+        func_800AC384_func_800E7FA0(6);
+    }
+    if (func_800E11A4() != 1) {
+        if (D_8020AD5C_func_800E7FA0->unk190 >= 0x18) {
+            D_8020AD5C_func_800E7FA0->unk104 &= 0xFFFBFFFF;
+            D_8020AD5C_func_800E7FA0->unk104 |= 0x80000;
+        } else {
+            D_8020AD5C_func_800E7FA0->unk104 &= 0xFFF7FFFF;
+        }
+    }
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f40AD0/func_800E8080.s")
 
@@ -963,7 +987,21 @@ int func_800ED7B4(int a) { return a; }
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f40AD0/func_800EEC44.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f40AD0/func_800EED7C.s")
+int func_800EEC44();
+typedef struct { char pad[0x15E]; short unk15E; char pad2[0x2F0-0x160]; int unk2F0; } S_func_800EED7C;
+extern S_func_800EED7C *D_8020AD64_func_800EED7C;
+extern int D_8020FED4_func_800EED7C;
+int func_800EED7C(unsigned short *arg0) {
+    if (D_8020FED4_func_800EED7C != 0 && (D_8020AD64_func_800EED7C->unk2F0 & 0x40000000) && func_800EEC44() == 1) {
+        return 1;
+    }
+    for (; *arg0 != 0xFF; arg0++) {
+        if (D_8020AD64_func_800EED7C->unk15E == *arg0 && func_800EEC44() == 1) {
+            return 1;
+        }
+    }
+    return 0;
+}
 
 struct S_func_800EEE4C { char pad[4]; short unk4; };
 extern struct S_func_800EEE4C *D_8020AD64_func_800EEE4C;
