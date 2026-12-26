@@ -18,5 +18,3 @@ void func_80103560(float m[4][4], float l, float r, float b, float t, float n, f
         }
     }
 }
-
-#pragma GLOBAL_ASM("asm/nonmatchings/f6E160/func_801036B4.s")

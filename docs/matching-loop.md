@@ -63,3 +63,14 @@ code bytes), commit `b5c8176`, `make verify` byte-identical
   92,276 of 523,792 main code bytes, ROM byte-identical.
   Remaining main: ~399 game + ~206 libultra-region functions;
   overlay still unsplit (see docs/overlay.md).
+
+## -O3 pieces (2026-12-26, wave 40)
+Some libultra float-arg wrappers (gu*-style, mtc1/mfc1 round-trips) match
+only at IDO 5.3 -O3, e.g. func_801028E4, func_80103298, func_80103404,
+func_801036B4, func_8010B1FC, func_8010F08C, func_8010F740. Support mirrors
+-O1: docs/o3.json, gen_src splits the function into its own piece with
+piece flag -O3, integrate_wave accepts -O3 MATCH (preferring -O2, then -O1),
+match_test fast mode tries -O1/-O2/-O3. compile_src bypasses asm-processor
+for -O3 pieces without GLOBAL_ASM (asm-processor rejects -O3). Rescanning
+all prior wave candidates at -O3 integrated 4 more. Workers: always check
+-O3 for float-arg / home-slot near misses.

@@ -21,6 +21,15 @@ def main():
     piece_flags = json.loads(flags_path.read_text()) if flags_path.exists() else {}
     opt = piece_flags.get(pathlib.Path(src).stem, "-O2")
     ido_cc = os.environ.get("IDO_CC", str(pathlib.Path.home() / "workspace/tools/ido/5.3/cc"))
+    if opt == "-O3" and "GLOBAL_ASM" not in (ROOT / src).read_text():
+        # asm-processor does not accept -O3; -O3 pieces are single
+        # matched functions with no GLOBAL_ASM, compile directly.
+        cmd = [ido_cc, "-c", "-G0", opt, "-mips2", "-non_shared",
+               "-Wab,-r4300_mul", "-I", "include", "-o", out, src]
+        subprocess.run(cmd, cwd=ROOT, check=True)
+        subprocess.run([sys.executable, str(ROOT / "tools/trim_sections.py"), out],
+                       cwd=ROOT, check=True)
+        return
     cmd = [
         sys.executable, str(ROOT / "tools/asm-processor/build.py"), ido_cc,
         "--", "mips-linux-gnu-as", "-march=vr4300", "-mabi=32", "-I", "include",

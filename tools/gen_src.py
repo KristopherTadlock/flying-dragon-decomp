@@ -52,6 +52,8 @@ def main():
     # piece, compiled with that flag (docs/piece_flags.json).
     o1_path = ROOT / "docs" / "o1.json"
     o1 = set(json.loads(o1_path.read_text())) if o1_path.exists() else set()
+    o3_path = ROOT / "docs" / "o3.json"
+    o3 = set(json.loads(o3_path.read_text())) if o3_path.exists() else set()
     piece_flags = {}
     empty_pieces = {}
     subs = []
@@ -62,7 +64,7 @@ def main():
         start, end = bounds[i], bounds[i + 1]
         fname = f"f{start:X}"
         file_funcs = [f for f in funcs if start <= f["off"] < end]
-        ro_funcs = [f for f in file_funcs if f["name"] in rodata or f["name"] in o1]
+        ro_funcs = [f for f in file_funcs if f["name"] in rodata or f["name"] in o1 or f["name"] in o3]
         points = sorted({start, end} | {f["off"] for f in ro_funcs} | {f["off"] + f["size"] for f in ro_funcs})
         for a, b in zip(points, points[1:]):
             if a == b:
@@ -81,6 +83,8 @@ def main():
                 section_sizes[pname]["rodata"] = rodata[ro["name"]]["size"]
             if ro and ro["name"] in o1:
                 piece_flags[pname] = "-O1"
+            if ro and ro["name"] in o3:
+                piece_flags[pname] = "-O3"
             piece_funcs = [f for f in file_funcs if a <= f["off"] < b]
             if not piece_funcs:
                 # zero padding between split functions; object has no

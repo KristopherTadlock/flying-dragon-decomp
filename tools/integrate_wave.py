@@ -25,6 +25,8 @@ for line in (ROOT / "undefined_syms.txt").read_text().splitlines():
 reg = {e["name"]: e for e in json.loads((ROOT / "docs/matched.json").read_text())}
 o1_path = ROOT / "docs" / "o1.json"
 o1 = set(json.loads(o1_path.read_text())) if o1_path.exists() else set()
+o3_path = ROOT / "docs" / "o3.json"
+o3 = set(json.loads(o3_path.read_text())) if o3_path.exists() else set()
 matched, other = [], []
 for c in sorted(pathlib.Path("/tmp").glob(f"fd-wave{wave}-*/*.c")):
     name = c.stem
@@ -45,12 +47,15 @@ for c in sorted(pathlib.Path("/tmp").glob(f"fd-wave{wave}-*/*.c")):
         cwd=ROOT, capture_output=True, text=True, timeout=120,
         env={**os.environ, "FD_MATCH_FAST": "1"},
     ).stdout
-    if "IDO 5.3 -O2 -mips2: MATCH" in out or "IDO 5.3 -O1 -mips2: MATCH" in out:
+    if any(f"IDO 5.3 -O{k} -mips2: MATCH" in out for k in (1, 2, 3)):
         shutil.copy(c, ROOT / "src/matched" / f"{name}.c")
         reg[name] = {"name": name, "off": f["off"], "size": f["size"]}
         matched.append(name)
         if "IDO 5.3 -O2 -mips2: MATCH" not in out:
-            o1.add(name)  # libultra piece, compiled -O1 (see gen_src.py)
+            if "IDO 5.3 -O1 -mips2: MATCH" in out:
+                o1.add(name)  # libultra piece, compiled -O1 (see gen_src.py)
+            else:
+                o3.add(name)  # piece compiled -O3 (see gen_src.py)
     else:
         m = re.search(r"IDO 5\.3 -O2 -mips2: (\d+) bytes, (\d+) byte diffs", out)
         other.append((name, m.group(2) if m else "err"))
@@ -58,6 +63,7 @@ for c in sorted(pathlib.Path("/tmp").glob(f"fd-wave{wave}-*/*.c")):
     json.dumps(sorted(reg.values(), key=lambda e: e["off"]), indent=1)
 )
 o1_path.write_text(json.dumps(sorted(o1), indent=1) + "\n")
+o3_path.write_text(json.dumps(sorted(o3), indent=1) + "\n")
 print(f"wave {wave}: {len(matched)} new matches, registry {len(reg)} functions, "
       f"{sum(e['size'] for e in reg.values())} bytes")
 print("near/failed:", other)
