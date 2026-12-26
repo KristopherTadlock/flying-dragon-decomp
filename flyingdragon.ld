@@ -147,6 +147,8 @@ SECTIONS
         build/src/f40AD0.o(.text);
         build/src/f40AD0_func_800D60E8.o(.text);
         build/src/f40E10.o(.text);
+        build/src/f40AD0_func_800D6B40.o(.text);
+        build/src/f4186C.o(.text);
         build/src/f40AD0_func_800D80E8.o(.text);
         build/src/f40AD0_func_800D8680.o(.text);
         build/src/f432FC.o(.text);
@@ -506,6 +508,8 @@ SECTIONS
         build/src/f40AD0.o(.data);
         build/src/f40AD0_func_800D60E8.o(.data);
         build/src/f40E10.o(.data);
+        build/src/f40AD0_func_800D6B40.o(.data);
+        build/src/f4186C.o(.data);
         build/src/f40AD0_func_800D80E8.o(.data);
         build/src/f40AD0_func_800D8680.o(.data);
         build/src/f432FC.o(.data);
@@ -791,6 +795,8 @@ SECTIONS
         build/asm/data/A0BD8.data.o(.data);
         build/src/f40AD0_func_800D60E8.o(.rodata);
         build/asm/data/A0CCC.data.o(.data);
+        build/src/f40AD0_func_800D6B40.o(.rodata);
+        build/asm/data/A0D30.data.o(.data);
         build/src/f40AD0_func_800D80E8.o(.rodata);
         build/src/f40AD0_func_800D8680.o(.rodata);
         build/src/f40AD0_func_800D8A0C.o(.rodata);
@@ -867,6 +873,7 @@ SECTIONS
         build/src/f3E59C.o(.rodata);
         build/src/f40AD0.o(.rodata);
         build/src/f40E10.o(.rodata);
+        build/src/f4186C.o(.rodata);
         build/src/f432FC.o(.rodata);
         build/src/f436B0.o(.rodata);
         build/src/f4C228.o(.rodata);
@@ -1180,6 +1187,8 @@ SECTIONS
         build/src/f40AD0.o(.bss);
         build/src/f40AD0_func_800D60E8.o(.bss);
         build/src/f40E10.o(.bss);
+        build/src/f40AD0_func_800D6B40.o(.bss);
+        build/src/f4186C.o(.bss);
         build/src/f40AD0_func_800D80E8.o(.bss);
         build/src/f40AD0_func_800D8680.o(.bss);
         build/src/f432FC.o(.bss);

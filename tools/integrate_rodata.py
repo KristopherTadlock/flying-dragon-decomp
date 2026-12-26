@@ -23,25 +23,34 @@ VRAM_BASE = 0x80096400
 ROM_BASE = 0x1000
 
 
-def table_vram(func):
+def table_vrams(func):
     for asm in glob.glob(str(ROOT / "asm/nonmatchings" / "*" / f"{func}.s")):
         text = pathlib.Path(asm).read_text()
         m = re.search(r"jtbl_([0-9A-Fa-f]{8})", text)
         if m:
-            return int(m.group(1), 16)
-        # FP constant / rodata object referenced as D_ in the data region;
-        # the function's own rodata starts at the lowest such address
+            return [int(m.group(1), 16)]
+        # FP constant / rodata object referenced as D_ in the data region.
+        # The function's own rodata may start at any of these (lower ones
+        # can be real data globals, e.g. func_800D6B40), so try each;
+        # integration still requires exact text+rodata equality.
         addrs = [int(m.group(1), 16) for m in re.finditer(r"D_([0-9A-Fa-f]{8})", text)]
-        addrs = [a for a in addrs if 0x80116200 <= a < 0x8013EFE0]
+        addrs = sorted({a for a in addrs if 0x80116200 <= a < 0x8013EFE0})
         if addrs:
-            return min(addrs)
-    return None
+            return addrs
+    return []
 
 
 def try_candidate(cand, func, info, rom):
-    tvram = table_vram(func)
-    if tvram is None:
-        return None, "no-table"
+    last = None, "no-table"
+    for tvram in table_vrams(func):
+        entry, reason = try_at(cand, func, info, rom, tvram)
+        if entry is not None:
+            return entry, reason
+        last = None, reason
+    return last
+
+
+def try_at(cand, func, info, rom, tvram):
     rom_off = tvram - VRAM_BASE + ROM_BASE
     if not (0x80E00 <= rom_off < 0xA9BE0):
         return None, "table-outside-data"

@@ -51,7 +51,53 @@ D_801841E8_func_800AABF0,
 0x73);
 func_80104320_func_800AABF0(D_80182038);}
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f14D90/func_800AAC44.s")
+typedef struct {
+    char pad0[6];
+    unsigned short unk6;
+    unsigned short unk8;
+    unsigned short unkA;
+    unsigned short unkC;
+    unsigned short unkE;
+    unsigned short unk10;
+    unsigned short unk12;
+} S_func_800AAC44;
+extern S_func_800AAC44 D_80182000_func_800AAC44[];
+extern int D_80182028_func_800AAC44[];
+void func_800AAC44(void) {
+    int i;
+    S_func_800AAC44 *s;
+    for (i = 0, s = D_80182000_func_800AAC44; i < 2; i++, s++) {
+        if (s->unk8 != 0) {
+            continue;
+        }
+        if (D_80182028_func_800AAC44[i] == 0) {
+            continue;
+        }
+        if (s->unk6 != 2) {
+            continue;
+        }
+        if (s->unk12 != 0) {
+            s->unk12--;
+        } else {
+            s->unkE = 0;
+        }
+        if (s->unkC > 0) {
+            s->unkC--;
+            s->unk8 = 2;
+        }
+        if (s->unkE == 0) {
+            if (s->unkA != 1) {
+                continue;
+            }
+            s->unkC = 2;
+            s->unk8 = 2;
+        } else {
+s->unk10 += s->unkE;
+            if ((s->unk10 & 0xFF00) != 0) { if (s->unkA != 1) { s->unk8 = 1; } } else if (s->unkA == 1) { s->unkC = 2; s->unk8 = 2; }
+            s->unk10 &= 0xFF;
+        }
+    }
+}
 
 typedef struct { char pad[0xE]; unsigned short a; unsigned short b; unsigned short c; } S_func_800AAD48;
 extern int D_8020FF80_func_800AAD48[];
