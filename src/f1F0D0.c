@@ -464,7 +464,21 @@ void func_800B8990(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     func_800B7A08_func_800B8990(arg0, arg1 + arg2 - n, n, arg3);
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f1F0D0/func_800B8A2C.s")
+extern int D_8020C090; extern int D_8020C088; extern int D_8020C084; extern int D_8020C08C;
+extern char D_80208290_func_800B8A2C[]; extern char D_8012C36C[]; extern char D_8012C378[]; extern char D_8012C384[]; extern char D_8012C390[];
+void func_800B8990_func_800B8A2C(); void func_800AEA3C_func_800B8A2C();
+void func_800B8A2C(void) {
+    if (D_8020C090 < D_8020C088) D_8020C090 = D_8020C088;
+    func_800B8990_func_800B8A2C(2, 0x13, 2, 0x42 - D_8020C084);
+    func_800B8990_func_800B8A2C(2, 0x21, 3, D_8020C090);
+    func_800B8990_func_800B8A2C(4, 0x21, 3, D_8020C088);
+    switch (D_8020C08C) {
+    case 0: func_800AEA3C_func_800B8A2C(D_80208290_func_800B8A2C, 6, 6, D_8012C36C); break;
+    case 1: func_800AEA3C_func_800B8A2C(D_80208290_func_800B8A2C, 6, 6, D_8012C378); break;
+    case 2: func_800AEA3C_func_800B8A2C(D_80208290_func_800B8A2C, 6, 6, D_8012C384); break;
+    case 3: func_800AEA3C_func_800B8A2C(D_80208290_func_800B8A2C, 6, 6, D_8012C390); break;
+    }
+}
 
 extern int D_80208290_func_800B8B6C;
 extern int D_8012C314;
@@ -776,7 +790,27 @@ void func_800BC3C4(void) {
     func_800C2300_func_800BC3C4(D_80208290_func_800BC3C4, 4, 0x14, 2, 0xC, 0);
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f1F0D0/func_800BC400.s")
+int func_800BB768();
+int func_800AB910_func_800BC400();
+int func_80096450_func_800BC400();
+int func_800AB9B4_func_800BC400();
+int func_800C2270_func_800BC400();
+struct S_func_800BC400 { int a; int b; int c; };
+extern struct S_func_800BC400 D_8012C3C4[];
+extern int D_8012C4F0[];
+extern int D_8012C4C4[];
+extern char D_80208290_func_800BC400;
+void func_800BC400(void) {
+    int dummy;
+    int x;
+    int y;
+    x = func_800BB768();
+    func_800AB910_func_800BC400(D_8012C4F0[D_8012C3C4[x].a]);
+    func_80096450_func_800BC400(1);
+    func_800AB9B4_func_800BC400();
+    y = D_8012C4C4[D_8012C3C4[x].a];
+    func_800C2270_func_800BC400(&D_80208290_func_800BC400, 4, 0x14, y + 0xC000, 0xC);
+}
 
 extern int D_80208290_func_800BC4B0;
 void func_800C2300_func_800BC4B0();
@@ -928,9 +962,9 @@ void func_800BD878(void){ *D_80209210_func_800BD878=0xF; func_800C0130_func_800B
 
 extern int D_802091A0;
 extern int D_80209198;
-int func_800BB768();
+int func_800BB768_func_800BD90C();
 int func_800BD90C(void) {
-    if (func_800BB768() >= 5 && D_802091A0 > 0) {
+    if (func_800BB768_func_800BD90C() >= 5 && D_802091A0 > 0) {
         D_80209198 = 0;
         D_802091A0 = 0;
         return 2;

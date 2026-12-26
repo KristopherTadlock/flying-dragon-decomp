@@ -81,7 +81,23 @@ void func_800ACC78(void) { D_80129F44 = 0; }
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f176C0/func_800AD32C.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f176C0/func_800ADA54.s")
+typedef struct { unsigned short *unk0; char pad[0x10]; unsigned char unk14; unsigned char unk15; } Inner_func_800ADA54;
+typedef struct { char pad[0x10]; Inner_func_800ADA54 *unk10; } Outer_func_800ADA54;
+void func_800ADA54(Outer_func_800ADA54 *a0) {
+    Inner_func_800ADA54 *v0;
+    unsigned short *p;
+    int i;
+    int w;
+    int h;
+    int n;
+    v0 = a0->unk10;
+    if (v0 != 0) {
+        w = v0->unk14 ? v0->unk14 : 0x100;
+        h = v0->unk15 ? v0->unk15 : 0x100;
+        n = h * w;
+        i = 0; p = v0->unk0; for (; i < n; i++) *p++ = 0xFFFF;
+    }
+}
 
 typedef struct { unsigned short *unk0; char pad[0x10]; unsigned char unk14; } T_func_800ADAC4;
 typedef struct { char pad[0x10]; T_func_800ADAC4 *unk10; } S_func_800ADAC4;
