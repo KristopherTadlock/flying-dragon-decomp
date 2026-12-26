@@ -42,8 +42,7 @@ $(BUILD)/asm/%.o: asm/%.s
 
 $(BUILD)/src/%.o: src/%.c
 	@mkdir -p $(dir $@)
-	$(PYTHON) tools/asm-processor/build.py $(IDO_CC) -- mips-linux-gnu-as -march=vr4300 -mabi=32 -I include -- $(IDO_FLAGS) -o $@ $<
-	$(PYTHON) tools/trim_sections.py $@
+	IDO_CC=$(IDO_CC) $(PYTHON) tools/compile_src.py $@ $<
 
 $(BUILD)/assets/%.o: assets/%.bin
 	@mkdir -p $(dir $@)

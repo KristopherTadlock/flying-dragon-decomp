@@ -48,6 +48,11 @@ def main():
     # can be placed at the original table address.
     rodata_path = ROOT / "docs" / "rodata.json"
     rodata = {e["func"]: e for e in json.loads(rodata_path.read_text())} if rodata_path.exists() else {}
+    # Libultra functions that only match at -O1 also get their own
+    # piece, compiled with that flag (docs/piece_flags.json).
+    o1_path = ROOT / "docs" / "o1.json"
+    o1 = set(json.loads(o1_path.read_text())) if o1_path.exists() else set()
+    piece_flags = {}
     subs = []
     aliases = {}
     section_sizes = {}
@@ -56,7 +61,7 @@ def main():
         start, end = bounds[i], bounds[i + 1]
         fname = f"f{start:X}"
         file_funcs = [f for f in funcs if start <= f["off"] < end]
-        ro_funcs = [f for f in file_funcs if f["name"] in rodata]
+        ro_funcs = [f for f in file_funcs if f["name"] in rodata or f["name"] in o1]
         points = sorted({start, end} | {f["off"] for f in ro_funcs} | {f["off"] + f["size"] for f in ro_funcs})
         for a, b in zip(points, points[1:]):
             if a == b:
@@ -71,8 +76,10 @@ def main():
             piece_names.add(pname)
             subs.append(f"      - [{a:#X}, c, {pname}]".replace("0X", "0x"))
             section_sizes[pname] = {"text": b - a}
-            if ro:
+            if ro and ro["name"] in rodata:
                 section_sizes[pname]["rodata"] = rodata[ro["name"]]["size"]
+            if ro and ro["name"] in o1:
+                piece_flags[pname] = "-O1"
             piece_funcs = [f for f in file_funcs if a <= f["off"] < b]
             parts = ['#include "common.h"', ""]
             declared = {f["name"] for f in piece_funcs if f["name"] in matched}
@@ -127,6 +134,9 @@ def main():
         section_sizes[f"{cur:X}.data"] = {"data": 0xA9BE0 - cur}
     (ROOT / "docs" / "section_sizes.json").write_text(
         json.dumps(section_sizes, indent=1, sort_keys=True) + "\n"
+    )
+    (ROOT / "docs" / "piece_flags.json").write_text(
+        json.dumps(piece_flags, indent=1, sort_keys=True) + "\n"
     )
     yaml = (ROOT / "flyingdragon.yaml").read_text()
     m = re.search(r"(    subsegments:\n)((?:      - .*\n)+)(      - \{ type: bss)", yaml)
