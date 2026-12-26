@@ -920,6 +920,11 @@
   "size": 112
  },
  {
+  "name": "func_800B35FC",
+  "off": 123388,
+  "size": 488
+ },
+ {
   "name": "func_800B37E4",
   "off": 123876,
   "size": 96
@@ -1043,6 +1048,11 @@
   "name": "func_800B6460",
   "off": 135264,
   "size": 552
+ },
+ {
+  "name": "func_800B6688",
+  "off": 135816,
+  "size": 528
  },
  {
   "name": "func_800B6CDC",
@@ -1545,6 +1555,11 @@
   "size": 72
  },
  {
+  "name": "func_800C3988",
+  "off": 189832,
+  "size": 712
+ },
+ {
   "name": "func_800C3C50",
   "off": 190544,
   "size": 208
@@ -1733,6 +1748,11 @@
   "name": "func_800C8BE8",
   "off": 210920,
   "size": 240
+ },
+ {
+  "name": "func_800C8CD8",
+  "off": 211160,
+  "size": 472
  },
  {
   "name": "func_800C8EB0",
@@ -2228,6 +2248,11 @@
   "name": "func_800CEE30",
   "off": 236080,
   "size": 280
+ },
+ {
+  "name": "func_800CEF48",
+  "off": 236360,
+  "size": 660
  },
  {
   "name": "func_800CF1DC",
@@ -2848,6 +2873,11 @@
   "name": "func_800E83AC",
   "off": 339884,
   "size": 8
+ },
+ {
+  "name": "func_800E83B4",
+  "off": 339892,
+  "size": 536
  },
  {
   "name": "func_800E85CC",
