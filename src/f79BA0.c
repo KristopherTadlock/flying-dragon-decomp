@@ -11,9 +11,27 @@ s->a = 0;
 s->b = 1;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f79BA0/func_8010EFE4.s")
+void func_80114B10_func_8010EFE4();
+void func_8010F810();
+void func_8010F7E0();
+struct S_func_8010EFE4 { char pad[0x14]; int a; int b; int c; };
+void func_8010EFE4(struct S_func_8010EFE4 *s, int x, int y) {
+    func_80114B10_func_8010EFE4(s, func_8010F810, func_8010F7E0, 7);
+    s->a = 0;
+    s->b = y;
+    s->c = x;
+}
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f79BA0/func_8010F038.s")
+typedef struct { char pad[0x14]; int f14; int f18; int f1C; } S_func_8010F038;
+void func_80114B10_func_8010F038();
+int func_801113E0();
+int func_80111410();
+void func_8010F038(S_func_8010F038 *a0, int a1, int a2) {
+    func_80114B10_func_8010F038(a0, func_80111410, func_801113E0, 6);
+    a0->f14 = 0;
+    a0->f18 = a2;
+    a0->f1C = a1;
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f79BA0/func_8010F08C.s")
 

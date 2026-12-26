@@ -34,7 +34,13 @@ void func_80107DC4(s32 arg0) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f72810/func_80107DFC.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f72810/func_80107E38.s")
+struct A0_func_80107E38 { char pad[0x44]; int unk44; };
+extern double D_80136EE0_func_80107E38;
+int func_80107E38(struct A0_func_80107E38 *arg0, int arg1) {
+    float f;
+    f = ((float) arg1 * (float) arg0->unk44) / D_80136EE0_func_80107E38 + 0.5;
+    return (int) f & ~0xF;
+}
 
 void func_80107D70_func_80107E90(int); void func_80107DA0_func_80107E90(int,int);
 void func_80107E90(int a0,int a1){
@@ -42,7 +48,19 @@ func_80107D70_func_80107E90(a1);
 func_80107DA0_func_80107E90(a1,a0+0x14);
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f72810/func_80107EC8.s")
+      
+
+void func_80107D70_func_80107EC8(); void func_80107DA0_func_80107EC8();
+typedef struct { char pad[4]; char q[4]; char pad2[0x14-8]; void *f14; } S_func_80107EC8;
+void func_80107EC8(S_func_80107EC8 *a0) {
+    void *node;
+    node = a0->f14;
+    while (node != 0) {
+        func_80107D70_func_80107EC8(node);
+        func_80107DA0_func_80107EC8(node, a0->q);
+        node = a0->f14;
+    }
+}
 
 struct Node_func_80107F28 { struct Node_func_80107F28 *next; };
 struct Head_func_80107F28 { char pad[0x2C]; struct Node_func_80107F28 *next; };

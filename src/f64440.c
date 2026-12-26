@@ -296,7 +296,22 @@ void func_800FB4A8(u8 *arg0, f32 *arg1, f32 arg2) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f64440/func_800FF12C.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f64440/func_800FF29C.s")
+
+struct A0_func_800FF29C { char pad[8]; int unk8; };
+struct A1_func_800FF29C { char pad[0x2F0]; int unk2F0; };
+struct A2_func_800FF29C { char pad[0x130]; s16 *unk130; };
+int func_800FF29C(struct A0_func_800FF29C *arg0, struct A1_func_800FF29C *arg1, struct A2_func_800FF29C *arg2) {
+    s16 *p;
+    if ((arg1->unk2F0 << 2) < 0) {
+        return 0;
+    }
+    for (p = arg2->unk130; *p != 0xFFF; p++) {
+        if (*p == arg0->unk8) {
+            return 0;
+        }
+    }
+    return 1;
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f64440/func_800FF2F8.s")
 

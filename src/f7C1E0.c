@@ -1,0 +1,164 @@
+#include "common.h"
+
+#pragma GLOBAL_ASM("asm/nonmatchings/f7C1E0/func_801115E0.s")
+
+int func_801021C0_func_8011168C(int);
+void func_80107D70_func_8011168C(void *);
+void func_80107DA0_func_8011168C(void *, void *);
+struct Node_func_8011168C { struct Node_func_8011168C *next; };
+struct S_func_8011168C { char pad[8]; struct Node_func_8011168C *f8; };
+void func_8011168C(struct S_func_8011168C *a0) {
+    struct Node_func_8011168C *node;
+    struct Node_func_8011168C *next;
+    int saved;
+    saved = func_801021C0_func_8011168C(1);
+    node = a0->f8;
+    while (node != 0) {
+        next = node->next;
+        func_80107D70_func_8011168C(node);
+        func_80107DA0_func_8011168C(node, a0);
+        node = next;
+    }
+    func_801021C0_func_8011168C(saved);
+}
+
+#pragma GLOBAL_ASM("asm/nonmatchings/f7C1E0/func_801116FC.s")
+
+#pragma GLOBAL_ASM("asm/nonmatchings/f7C1E0/func_80111820.s")
+
+struct A0_func_801118AC { int unk0; int unk4; int unk8; int unkC; int unk10; };
+struct Elem_func_801118AC { char pad[0x1C]; };
+extern void func_80107DA0_func_801118AC(struct Elem_func_801118AC *, struct A0_func_801118AC *);
+void func_801118AC(struct A0_func_801118AC *arg0, struct Elem_func_801118AC *arg1, int arg2) {
+    int i;
+    arg0->unk10 = 0;
+    arg0->unk8 = 0;
+    arg0->unkC = 0;
+    arg0->unk0 = 0;
+    arg0->unk4 = 0;
+    for (i = 0; i < arg2; i++) {
+        func_80107DA0_func_801118AC(&arg1[i], arg0);
+    }
+}
+
+
+
+struct Src_func_80111920 { u8 unk0; u8 unk1; u8 unk2; char pad[9]; s16 unkC; };
+struct Dst_func_80111920 { struct Src_func_80111920 *unk0; s16 unk4; u8 unk6; u8 unk7; u8 unk8; u8 unk9; char pad[6]; };
+struct A0_func_80111920 { char pad[0x60]; struct Dst_func_80111920 *unk60; };
+void func_80111920(struct A0_func_80111920 *arg0, struct Src_func_80111920 *arg1, int arg2) {
+    arg0->unk60[arg2].unk0 = arg1;
+    arg0->unk60[arg2].unk7 = arg1->unk1;
+    arg0->unk60[arg2].unk9 = arg1->unk0;
+    arg0->unk60[arg2].unk8 = arg1->unk2;
+    arg0->unk60[arg2].unk4 = arg1->unkC;
+}
+
+#pragma GLOBAL_ASM("asm/nonmatchings/f7C1E0/func_80111974.s")
+
+#pragma GLOBAL_ASM("asm/nonmatchings/f7C1E0/func_801119F4.s")
+
+void func_80111AA8(void) {}
+
+struct S_func_80111AB0{char pad[0x24];int unk24;};
+int func_80111AB0(struct S_func_80111AB0*a0,int a1){int t=a0->unk24-a1; if(t>=0) return t; return 1000;}
+
+#pragma GLOBAL_ASM("asm/nonmatchings/f7C1E0/func_80111AD4.s")
+
+#pragma GLOBAL_ASM("asm/nonmatchings/f7C1E0/func_80111B5C.s")
+
+#pragma GLOBAL_ASM("asm/nonmatchings/f7C1E0/func_80111C88.s")
+
+struct Node_func_80111D30 { struct Node_func_80111D30 *next; };
+struct Q_func_80111D30 { char pad[0x64]; struct Node_func_80111D30 *head; struct Node_func_80111D30 *tail; struct Node_func_80111D30 *free; };
+void func_80111D30(struct Q_func_80111D30 *q, char *p) {
+    struct Node_func_80111D30 *prev;
+    struct Node_func_80111D30 *cur;
+    struct Node_func_80111D30 *node;
+    prev = 0;
+    cur = q->head;
+    node = (struct Node_func_80111D30 *)(p - 4);
+    while (cur) {
+        if (cur == node) {
+            if (prev) {
+                prev->next = cur->next;
+            } else {
+                q->head = cur->next;
+            }
+            if (cur == q->tail) {
+                q->tail = prev;
+            }
+            cur->next = q->free;
+            q->free = cur;
+            return;
+        }
+        prev = cur;
+        cur = cur->next;
+    }
+}
+
+#pragma GLOBAL_ASM("asm/nonmatchings/f7C1E0/func_80111DA0.s")
+
+#pragma GLOBAL_ASM("asm/nonmatchings/f7C1E0/func_80111E7C.s")
+
+typedef struct { char pad[0x20]; unsigned char *unk20; char pad2[0xD]; unsigned char unk31; } A_func_80111EF4;
+typedef struct { char pad[0x60]; unsigned char *unk60; } B_func_80111EF4;
+unsigned char func_80111EF4(A_func_80111EF4 *a, B_func_80111EF4 *b) {
+    int v;
+    v = a->unk20[0xC] + b->unk60[a->unk31 * 16 + 7] - 0x40;
+    if (v <= 0) {
+        v = 0;
+    }
+    if (v >= 0x7F) {
+        v = 0x7F;
+    }
+    return v;
+}
+
+typedef struct Node_func_80111F3C { struct Node_func_80111F3C *next; char pad[0x2D]; unsigned char b31; unsigned char b32; char pad2[2]; unsigned char b35; } Node_func_80111F3C;
+typedef struct { char pad[0x64]; Node_func_80111F3C *head; } S_func_80111F3C;
+Node_func_80111F3C *func_80111F3C(S_func_80111F3C *s, unsigned char a, unsigned char b) { Node_func_80111F3C *n = s->head; while (n != 0) { if (n->b32 == a && n->b31 == b && n->b35 != 3 && n->b35 != 4) return n; n = n->next; } return 0; }
+
+
+typedef struct Node_func_80111FB0 { struct Node_func_80111FB0 *next; char pad[0x10]; struct Node_func_80111FB0 *f14; char pad2[0x19]; u8 f31; u8 f32; u8 f33; } Node_func_80111FB0;
+typedef struct { char pad[0x64]; Node_func_80111FB0 *f64; Node_func_80111FB0 *f68; Node_func_80111FB0 *f6C; } S_func_80111FB0;
+Node_func_80111FB0 *func_80111FB0(S_func_80111FB0 *a0, u8 a1, u8 a2, u8 a3) {
+    Node_func_80111FB0 *node = a0->f6C;
+    if (node != 0) {
+        a0->f6C = node->next;
+        node->next = 0;
+        if (a0->f64 == 0) {
+            a0->f64 = node;
+        } else {
+            a0->f68->next = node;
+        }
+        a0->f68 = node;
+        node->f31 = a3;
+        node->f32 = a1;
+        node->f33 = a2;
+        node->f14 = node;
+    }
+    return node;
+}
+
+#pragma GLOBAL_ASM("asm/nonmatchings/f7C1E0/func_80112020.s")
+
+#pragma GLOBAL_ASM("asm/nonmatchings/f7C1E0/func_8011211C.s")
+
+#pragma GLOBAL_ASM("asm/nonmatchings/f7C1E0/func_8011293C.s")
+
+#pragma GLOBAL_ASM("asm/nonmatchings/f7C1E0/func_80112F60.s")
+
+
+struct Elem_func_80113064 { int unk0; char pad[0xC]; };
+struct A0_func_80113064 { char pad[0x34]; u8 unk34; char pad2[0x2B]; struct Elem_func_80113064 *unk60; };
+extern void func_80111974_func_80113064(struct A0_func_80113064 *, int);
+void func_80113064(struct A0_func_80113064 *arg0) {
+    int i;
+    for (i = 0; i < arg0->unk34; i++) {
+        arg0->unk60[i].unk0 = 0;
+        func_80111974_func_80113064(arg0, i);
+    }
+}
+
+#pragma GLOBAL_ASM("asm/nonmatchings/f7C1E0/func_801130D4.s")

@@ -53,6 +53,7 @@ def main():
     o1_path = ROOT / "docs" / "o1.json"
     o1 = set(json.loads(o1_path.read_text())) if o1_path.exists() else set()
     piece_flags = {}
+    empty_pieces = {}
     subs = []
     aliases = {}
     section_sizes = {}
@@ -81,6 +82,10 @@ def main():
             if ro and ro["name"] in o1:
                 piece_flags[pname] = "-O1"
             piece_funcs = [f for f in file_funcs if a <= f["off"] < b]
+            if not piece_funcs:
+                # zero padding between split functions; object has no
+                # .text, fix_ld.py inserts the gap in the linker script
+                empty_pieces[pname] = b - a
             parts = ['#include "common.h"', ""]
             declared = {f["name"] for f in piece_funcs if f["name"] in matched}
             for f in piece_funcs:
@@ -137,6 +142,9 @@ def main():
     )
     (ROOT / "docs" / "piece_flags.json").write_text(
         json.dumps(piece_flags, indent=1, sort_keys=True) + "\n"
+    )
+    (ROOT / "docs" / "empty_pieces.json").write_text(
+        json.dumps(empty_pieces, indent=1, sort_keys=True) + "\n"
     )
     yaml = (ROOT / "flyingdragon.yaml").read_text()
     m = re.search(r"(    subsegments:\n)((?:      - .*\n)+)(      - \{ type: bss)", yaml)

@@ -64,6 +64,14 @@ def main():
         assert auto in ld, f"auto rodata line for {piece} not found"
         ld = ld.replace(auto, "", 1)
         ld = ld.replace(marker, f"build/src/{piece}.o(.rodata);")
+    # zero-padding pieces with no functions have no .text section;
+    # insert the gap explicitly (FILL(0) in .main makes it zeros)
+    empty_path = ROOT / "docs" / "empty_pieces.json"
+    empty = json.loads(empty_path.read_text()) if empty_path.exists() else {}
+    for piece, size in empty.items():
+        line = f"        build/src/{piece}.o(.text);\n"
+        if line in ld and f"{line}        . = . + {size};\n" not in ld:
+            ld = ld.replace(line, f"{line}        . = . + {size};\n", 1)
     ld_path.write_text(ld)
 
 
