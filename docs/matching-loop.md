@@ -51,3 +51,15 @@ code bytes), commit `b5c8176`, `make verify` byte-identical
   `tools/trim_sections.py` trims IDO/GNU 16-byte section padding to
   exact extents during the build. First migrated: `func_800C443C`
   (jump table ROM 0xA070C, 44 bytes), ROM still byte-identical.
+
+- Libultra -O1 (2026-12-26): per-piece optimization via
+  `docs/o1.json` + `docs/piece_flags.json` + `tools/compile_src.py`;
+  `tools/integrate_wave.py` accepts -O1 MATCH and records it.
+  `tools/wave_lists.py libultra` assigns libultra-region functions.
+  Zero-padding pieces between split functions are recorded in
+  `docs/empty_pieces.json`; `tools/fix_ld.py` inserts the gap.
+  Wave 26 (first libultra wave) matched 47 functions.
+- Current checkpoint (wave 30): 717 of 1,322 main functions,
+  92,276 of 523,792 main code bytes, ROM byte-identical.
+  Remaining main: ~399 game + ~206 libultra-region functions;
+  overlay still unsplit (see docs/overlay.md).
