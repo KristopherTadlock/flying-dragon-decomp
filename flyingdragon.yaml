@@ -339,6 +339,8 @@ segments:
       - [0x7A340, c, f7A340_func_8010F740]
       - [0x7A3D8, c, f7A3D8]
       - [0x7A3E0, c, f7A3E0]
+      - [0x7A410, c, f7A3E0_func_8010F810]
+      - [0x7A530, c, f7A530]
       - [0x7B080, c, f7B080_func_80110480]
       - [0x7B16C, c, f7B16C]
       - [0x7B380, c, f7B380]
