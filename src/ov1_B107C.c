@@ -250,7 +250,39 @@ void func_8031D934(s32 arg0) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/ov1_B107C/func_8031E948.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/ov1_B107C/func_8031EC1C.s")
+
+extern char D_80208290_func_8031EC1C[];
+extern s32 D_8020FED4_func_8031EC1C;
+extern s32 D_80352AD4_func_8031EC1C[];
+extern u16 D_80352AF4_func_8031EC1C[];
+extern s32 D_8035FA18_func_8031EC1C;
+extern s32 D_8035FA1C_func_8031EC1C;
+extern void func_800C1F70_func_8031EC1C(s32, s32, s32, s32, s32, s32, s32);
+extern void func_8031E948_func_8031EC1C(s32, s32);
+extern s32 D_8035F8B8_func_8031EC1C[][2][9];
+void func_8031EC1C(s32 arg0, s32 arg1) {
+    s32 cur; s32 i; s32 j; s32 sel; s32 target;
+    if (arg0 == 0) sel = D_8035FA18_func_8031EC1C; else sel = D_8035FA1C_func_8031EC1C;
+    cur = D_8035F8B8_func_8031EC1C[D_8020FED4_func_8031EC1C][arg0][arg1];
+    target = D_80352AD4_func_8031EC1C[sel];
+    if (cur != target) {
+        for (j = 0; j < 8; j++) {
+            if (D_8035F8B8_func_8031EC1C[D_8020FED4_func_8031EC1C][arg0][j] == target) {
+                D_8035F8B8_func_8031EC1C[D_8020FED4_func_8031EC1C][arg0][j] = cur;
+                D_8035F8B8_func_8031EC1C[D_8020FED4_func_8031EC1C][arg0][arg1] = target;
+            }
+        }
+    }
+    func_8031E948_func_8031EC1C(arg0, 0x400);
+    sel = arg0 == 0 ? 0x10 : 0x15;
+    for (i = 0; i < 8; i++) {
+        for (j = 0; j < 8; j++) {
+            if (D_80352AD4_func_8031EC1C[i] == D_8035F8B8_func_8031EC1C[D_8020FED4_func_8031EC1C][arg0][j]) {
+                func_800C1F70_func_8031EC1C((s32)D_80208290_func_8031EC1C, sel, i * 2 + 0xA, D_80352AF4_func_8031EC1C[j], 0, 0, 0);
+            }
+        }
+    }
+}
 
 
 

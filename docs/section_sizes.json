@@ -129,7 +129,10 @@
   "data": 168
  },
  "EC040.data": {
-  "data": 88
+  "data": 40
+ },
+ "EC07C.data": {
+  "data": 28
  },
  "EC0DC.data": {
   "data": 160
@@ -1298,7 +1301,10 @@
   "text": 7276
  },
  "ov1_B2DC8": {
-  "text": 32984
+  "text": 20812
+ },
+ "ov1_B8190": {
+  "text": 11536
  },
  "ov1_BB2D8": {
   "text": 1312
@@ -1351,6 +1357,10 @@
  "ov1_func_8031EEE8": {
   "rodata": 36,
   "text": 224
+ },
+ "ov1_func_80324114": {
+  "rodata": 20,
+  "text": 636
  },
  "ov1_func_803270A0": {
   "rodata": 44,
