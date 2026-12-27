@@ -1,0 +1,93 @@
+typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef float f32; typedef double f64;
+extern char D_80208290[];
+extern char D_80356670[];
+extern char D_80356A18[];
+extern char D_80356A2C[];
+extern char D_80356A40[];
+extern char D_80356A54[];
+extern char D_80356A68[];
+extern char D_80356A7C[];
+extern char D_80356A90[];
+extern s32 D_8013F97C;
+extern s32 D_8013F984;
+extern s32 D_8020C038;
+void func_80096450(s32);
+void func_800AC384(s32);
+void func_800ADAC4(char *, s32, s32, s32, s32, s32);
+void func_800AEA3C(char *, s32, s32, char *);
+void func_8033BA70(char *, s32, s32);
+void func_803405D8(void);
+void func_80343D70(s32);
+void func_803443C0(s32);
+s32 func_803426E0(volatile s32 arg0, s32 *arg1) {
+    s32 v;
+    s32 input;
+    func_800ADAC4(D_80208290, 0x1E, 0x12, 0xC, 8, 0xFFFF);
+    func_803443C0(1);
+    switch (arg0) {
+    case 0:
+        func_800AEA3C(D_80208290, 0x1E, 0x14, D_80356A18);
+        func_800AEA3C(D_80208290, 0x1E, 0x16, D_80356A2C);
+        break;
+    case 1:
+        func_800AEA3C(D_80208290, 0x1E, 0x14, D_80356A40);
+        func_800AEA3C(D_80208290, 0x1E, 0x16, D_80356A54);
+        break;
+    case 2:
+        func_800AEA3C(D_80208290, 0x1E, 0x14, D_80356A68);
+        func_800AEA3C(D_80208290, 0x1E, 0x16, D_80356A7C);
+        func_800AEA3C(D_80208290, 0x1E, 0x18, D_80356A90);
+        break;
+    }
+    func_803405D8();
+    func_8033BA70(D_80356670, *arg1, 0);
+    while (1) {
+        func_80096450(1);
+        func_80343D70(0);
+        if (D_8020C038 == 0) {
+            input = D_8013F97C;
+        } else {
+            input = D_8013F984;
+        }
+        if (input & 0x8000) {
+            func_800AC384(0x1F);
+            v = *arg1 + 1;
+            if (arg0 != 2 && v >= 2) {
+                v = 0;
+            }
+            break;
+        }
+        if (input & 0x4000) {
+            func_800AC384(0xC9);
+            v = 0;
+            break;
+        }
+        if (input & 0xC00) {
+            func_800AC384(0x1F);
+            func_8033BA70(D_80356670, *arg1, 1);
+            if (input & 0x800) {
+                *arg1 = *arg1 - 1;
+                if (*arg1 < 0) {
+                    *arg1 = 0;
+                }
+            } else if (arg0 == 2) {
+                *arg1 = *arg1 + 1;
+                if (*arg1 >= 3) {
+                    *arg1 = 2;
+                }
+            } else {
+                *arg1 = *arg1 + 1;
+                if (*arg1 >= 2) {
+                    *arg1 = 1;
+                }
+            }
+            func_8033BA70(D_80356670, *arg1, 0);
+        }
+    }
+    func_8033BA70(D_80356670, *arg1, 1);
+    func_800ADAC4(D_80208290, 0x1A, 0x12, 0xC, 8, 0xFFFF);
+    func_80096450(1);
+    func_80343D70(0);
+    func_803443C0(0);
+    return v;
+}
