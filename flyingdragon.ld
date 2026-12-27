@@ -1186,7 +1186,8 @@ SECTIONS
     {
         FILL(0x00000000);
         overlay1_TEXT_START = .;
-        build/src/ov1.o(.text);
+        build/src/ov1_func_80315DE0.o(.text);
+        build/src/ov1_A9DD8.o(.text);
         build/src/ov1_func_80319E20.o(.text);
         build/src/ov1_ADD78.o(.text);
         build/src/ov1_func_8031D148.o(.text);
@@ -1210,7 +1211,8 @@ SECTIONS
         overlay1_TEXT_END = .;
         overlay1_TEXT_SIZE = ABSOLUTE(overlay1_TEXT_END - overlay1_TEXT_START);
         overlay1_DATA_START = .;
-        build/src/ov1.o(.data);
+        build/src/ov1_func_80315DE0.o(.data);
+        build/src/ov1_A9DD8.o(.data);
         build/src/ov1_func_80319E20.o(.data);
         build/src/ov1_ADD78.o(.data);
         build/src/ov1_func_8031D148.o(.data);
@@ -1230,6 +1232,8 @@ SECTIONS
         build/src/ov1_E4708.o(.data);
         build/src/ov1_E4710.o(.data);
         build/asm/data/E5360.data.o(.data);
+        build/src/ov1_func_80315DE0.o(.rodata);
+        build/asm/data/EBE90.data.o(.data);
         build/src/ov1_func_80319E20.o(.rodata);
         build/asm/data/EBF30.data.o(.data);
         build/src/ov1_func_8031D148.o(.rodata);
@@ -1249,7 +1253,7 @@ SECTIONS
         overlay1_DATA_END = .;
         overlay1_DATA_SIZE = ABSOLUTE(overlay1_DATA_END - overlay1_DATA_START);
         overlay1_RODATA_START = .;
-        build/src/ov1.o(.rodata);
+        build/src/ov1_A9DD8.o(.rodata);
         build/src/ov1_ADD78.o(.rodata);
         build/src/ov1_B107C.o(.rodata);
         build/src/ov1_B2DC8.o(.rodata);

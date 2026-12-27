@@ -1,8 +1,6 @@
 #include "common.h"
 
-#pragma GLOBAL_ASM("asm/nonmatchings/ov1/func_80315DE0.s")
-
-#pragma GLOBAL_ASM("asm/nonmatchings/ov1/func_80315FD8.s")
+#pragma GLOBAL_ASM("asm/nonmatchings/ov1_A9DD8/func_80315FD8.s")
 
        
 extern s32 D_8035E790_func_803167F4;
@@ -12,7 +10,7 @@ void func_803167F4(void) {
     }
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/ov1/func_8031682C.s")
+#pragma GLOBAL_ASM("asm/nonmatchings/ov1_A9DD8/func_8031682C.s")
 
 
 
@@ -37,7 +35,7 @@ void func_80316884(s32 t) {
     }
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/ov1/func_8031696C.s")
+#pragma GLOBAL_ASM("asm/nonmatchings/ov1_A9DD8/func_8031696C.s")
 
        
 extern s16 D_8035AC8C_func_80316DB4;
@@ -83,15 +81,15 @@ void func_80316DB4(void) {
     D_8035ACE0_func_80316DB4 = 0x320;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/ov1/func_80316E7C.s")
+#pragma GLOBAL_ASM("asm/nonmatchings/ov1_A9DD8/func_80316E7C.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/ov1/func_80317278.s")
+#pragma GLOBAL_ASM("asm/nonmatchings/ov1_A9DD8/func_80317278.s")
 
 
 void func_803174D0(void) {
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/ov1/func_803174D8.s")
+#pragma GLOBAL_ASM("asm/nonmatchings/ov1_A9DD8/func_803174D8.s")
 
 
 
@@ -136,13 +134,13 @@ void func_803180F0(void) {
     }
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/ov1/func_803182F8.s")
+#pragma GLOBAL_ASM("asm/nonmatchings/ov1_A9DD8/func_803182F8.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/ov1/func_80318A6C.s")
+#pragma GLOBAL_ASM("asm/nonmatchings/ov1_A9DD8/func_80318A6C.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/ov1/func_80318F28.s")
+#pragma GLOBAL_ASM("asm/nonmatchings/ov1_A9DD8/func_80318F28.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/ov1/func_80318FD4.s")
+#pragma GLOBAL_ASM("asm/nonmatchings/ov1_A9DD8/func_80318FD4.s")
 
        
 typedef struct { s16 f; char pad[14]; } E_func_80319220;
@@ -221,7 +219,7 @@ s32 func_803192F4(s32 arg0, s32 arg1) {
     return v;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/ov1/func_803193B0.s")
+#pragma GLOBAL_ASM("asm/nonmatchings/ov1_A9DD8/func_803193B0.s")
 
 
 

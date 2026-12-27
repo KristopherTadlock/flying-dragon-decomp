@@ -482,7 +482,8 @@ segments:
     vram: 0x80315DE0
     bss_size: 0xB270
     subsegments:
-      - [0xA9BE0, c, ov1]
+      - [0xA9BE0, c, ov1_func_80315DE0]
+      - [0xA9DD8, c, ov1_A9DD8]
       - [0xADC20, c, ov1_func_80319E20]
       - [0xADD78, c, ov1_ADD78]
       - [0xB0F48, c, ov1_func_8031D148]
@@ -502,6 +503,8 @@ segments:
       - [0xE4708, c, ov1_E4708]
       - [0xE4710, c, ov1_E4710]
       - [0xE5360, data]
+      - [0xEBD38, data, rodata_func_80315DE0]
+      - [0xEBE90, data]
       - [0xEBF1C, data, rodata_func_80319E20]
       - [0xEBF30, data]
       - [0xEBF50, data, rodata_func_8031D148]
