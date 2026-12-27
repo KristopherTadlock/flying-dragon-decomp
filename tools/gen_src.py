@@ -54,6 +54,18 @@ def main():
                 (0, 0xEE580, 0xFB3F0, 0xFE810, "ov0"),
                 (5, 0xFE810, 0x100280, 0x100330, "ov5"),
                 (4, 0x100330, 0x100440, 0x102610, "ov4")]
+    # Character overlays 6-21: one 0x3E0 init function each, alternating
+    # VRAM 0x803AE800/0x803B1C00 (symbol names collide with overlay5/4
+    # and each other; matched sources are src/matched/ov<N>_<func>.c and
+    # definitions are renamed ov<N>_<func> in the generated piece).
+    # Compiled IDO 5.3 -O2 -mips1, not -mips2.
+    char_starts = [0xB93EF0, 0xB97010, 0xB9A130, 0xB9CB60, 0xB9F590,
+                   0xBA26A0, 0xBA57B0, 0xBA8470, 0xBAB130, 0xBADA70,
+                   0xBB03B0, 0xBB37C0, 0xBB6BD0, 0xBB9930, 0xBBC690,
+                   0xBBF320]
+    for i, s in enumerate(char_starts):
+        end = char_starts[i + 1] if i + 1 < len(char_starts) else 0xBC1FB0
+        overlays.append((6 + i, s, s + 0x3E0, end, f"ov{6 + i}"))
     ov_rodata = {}
     for num, *_ in overlays:
         rp = ROOT / f"docs/overlay{num}-rodata.json"
@@ -95,7 +107,8 @@ def main():
         of = json.loads(fp.read_text()) if fp.exists() else []
         om = {e["name"] for e in json.loads(mp.read_text())} if mp.exists() else set()
         ov_data[num] = (of, om)
-        func_by_name.update({f["name"]: f for f in of})
+        if num < 6:
+            func_by_name.update({f["name"]: f for f in of})
     piece_flags = {}
     empty_pieces = {}
     subs = []
@@ -103,17 +116,18 @@ def main():
     aliases = {}
     section_sizes = {}
     piece_names = set()
-    files = [(bounds[i], bounds[i + 1], f"f{bounds[i]:X}", funcs, matched, subs)
+    files = [(bounds[i], bounds[i + 1], f"f{bounds[i]:X}", funcs, matched, subs, None)
              for i in range(len(bounds) - 1)]
     for num, tstart, dstart, rend, prefix in overlays:
         of, om = ov_data[num]
         if of:
-            files.append((tstart, dstart, prefix, of, om, ov_subs[num]))
-    for start, end, fname, all_funcs, file_matched, file_subs in files:
+            files.append((tstart, dstart, prefix, of, om, ov_subs[num], num))
+    for start, end, fname, all_funcs, file_matched, file_subs, ovnum in files:
         file_funcs = [f for f in all_funcs if start <= f["off"] < end]
         file_groups = [g for g in tu_groups if start <= g["start"] < end]
         ro_funcs = [f for f in file_funcs
-                    if (f["name"] in rodata or f["name"] in o1 or f["name"] in o3 or f["name"] in pad)
+                    if ((f["name"] in rodata and (ovnum is None or ovnum < 6))
+                        or f["name"] in o1 or f["name"] in o3 or f["name"] in pad)
                     and not any(g["start"] <= f["off"] < g["end"] for g in file_groups)]
         for g in file_groups:
             assert g["end"] <= end, f"TU group {g['name']} crosses file boundary"
@@ -150,6 +164,8 @@ def main():
                 piece_flags[pname] = "-O1"
             if ro and ro["name"] in o3:
                 piece_flags[pname] = "-O3"
+            if ovnum is not None and ovnum >= 6:
+                piece_flags[pname] = "-O2 -mips1"
             if grp:
                 piece_flags[pname] = grp.get("opt", "-O3")
                 for name in grp.get("static", []):
@@ -170,7 +186,15 @@ def main():
             declared = {f["name"] for f in piece_funcs if f["name"] in file_matched}
             for f in piece_funcs:
                 if f["name"] in file_matched:
-                    code = (ROOT / "src" / "matched" / f"{f['name']}.c").read_text()
+                    mp = ROOT / "src" / "matched" / f"{f['name']}.c"
+                    if ovnum is not None:
+                        alt = ROOT / "src" / "matched" / f"ov{ovnum}_{f['name']}.c"
+                        if alt.exists():
+                            mp = alt
+                    code = mp.read_text()
+                    if ovnum is not None and ovnum >= 6:
+                        code = re.sub(r"\b" + f["name"] + r"\b",
+                                      f"ov{ovnum}_{f['name']}", code)
                     code = rename_types(code, f["name"])
                     # conflicting extern/prototype for an already-declared
                     # symbol: rename to a per-function alias (linker resolves
@@ -253,8 +277,14 @@ def main():
                 f"      - [{e['off']:#X}, data, rodata_{e['func']}]".replace("0X", "0x"))
             cur = e["off"] + e["size"]
         if cur < rend:
-            ov_data_subs.append(f"      - [{cur:#X}, data]".replace("0X", "0x"))
-            section_sizes[f"{cur:X}.data"] = {"data": rend - cur}
+            if num >= 6:
+                # Character-overlay data overlaps overlay4/5 VRAM; as a
+                # data subsegment splat would emit duplicate D_ symbols
+                # per entry. Keep it an extracted bin blob.
+                ov_data_subs.append(f"      - [{cur:#X}, bin]".replace("0X", "0x"))
+            else:
+                ov_data_subs.append(f"      - [{cur:#X}, data]".replace("0X", "0x"))
+                section_sizes[f"{cur:X}.data"] = {"data": rend - cur}
         yaml = (yaml[: m.start()] + m.group(1) + "\n".join(ov_subs[num] + ov_data_subs)
                 + "\n" + m.group(3) + yaml[m.end():])
     (ROOT / "docs" / "section_sizes.json").write_text(

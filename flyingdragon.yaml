@@ -600,4 +600,168 @@ segments:
     start: 0x102610
     follows_vram: overlay4
 
+  - name: overlay6
+    type: code
+    start: 0xB93EF0
+    vram: 0x803AE800
+    bss_size: 0x0
+    subsegments:
+      - [0xB93EF0, c, ov6]
+      - [0xB942D0, bin]
+      - { type: bss, vram: 0x803B1920 }
+
+  - name: overlay7
+    type: code
+    start: 0xB97010
+    vram: 0x803B1C00
+    bss_size: 0x0
+    subsegments:
+      - [0xB97010, c, ov7]
+      - [0xB973F0, bin]
+      - { type: bss, vram: 0x803B4D20 }
+
+  - name: overlay8
+    type: code
+    start: 0xB9A130
+    vram: 0x803AE800
+    bss_size: 0x0
+    subsegments:
+      - [0xB9A130, c, ov8]
+      - [0xB9A510, bin]
+      - { type: bss, vram: 0x803B1230 }
+
+  - name: overlay9
+    type: code
+    start: 0xB9CB60
+    vram: 0x803B1C00
+    bss_size: 0x0
+    subsegments:
+      - [0xB9CB60, c, ov9]
+      - [0xB9CF40, bin]
+      - { type: bss, vram: 0x803B4630 }
+
+  - name: overlay10
+    type: code
+    start: 0xB9F590
+    vram: 0x803AE800
+    bss_size: 0x0
+    subsegments:
+      - [0xB9F590, c, ov10]
+      - [0xB9F970, bin]
+      - { type: bss, vram: 0x803B1910 }
+
+  - name: overlay11
+    type: code
+    start: 0xBA26A0
+    vram: 0x803B1C00
+    bss_size: 0x0
+    subsegments:
+      - [0xBA26A0, c, ov11]
+      - [0xBA2A80, bin]
+      - { type: bss, vram: 0x803B4D10 }
+
+  - name: overlay12
+    type: code
+    start: 0xBA57B0
+    vram: 0x803AE800
+    bss_size: 0x0
+    subsegments:
+      - [0xBA57B0, c, ov12]
+      - [0xBA5B90, bin]
+      - { type: bss, vram: 0x803B14C0 }
+
+  - name: overlay13
+    type: code
+    start: 0xBA8470
+    vram: 0x803B1C00
+    bss_size: 0x0
+    subsegments:
+      - [0xBA8470, c, ov13]
+      - [0xBA8850, bin]
+      - { type: bss, vram: 0x803B48C0 }
+
+  - name: overlay14
+    type: code
+    start: 0xBAB130
+    vram: 0x803AE800
+    bss_size: 0x0
+    subsegments:
+      - [0xBAB130, c, ov14]
+      - [0xBAB510, bin]
+      - { type: bss, vram: 0x803B1140 }
+
+  - name: overlay15
+    type: code
+    start: 0xBADA70
+    vram: 0x803B1C00
+    bss_size: 0x0
+    subsegments:
+      - [0xBADA70, c, ov15]
+      - [0xBADE50, bin]
+      - { type: bss, vram: 0x803B4540 }
+
+  - name: overlay16
+    type: code
+    start: 0xBB03B0
+    vram: 0x803AE800
+    bss_size: 0x0
+    subsegments:
+      - [0xBB03B0, c, ov16]
+      - [0xBB0790, bin]
+      - { type: bss, vram: 0x803B1C10 }
+
+  - name: overlay17
+    type: code
+    start: 0xBB37C0
+    vram: 0x803B1C00
+    bss_size: 0x0
+    subsegments:
+      - [0xBB37C0, c, ov17]
+      - [0xBB3BA0, bin]
+      - { type: bss, vram: 0x803B5010 }
+
+  - name: overlay18
+    type: code
+    start: 0xBB6BD0
+    vram: 0x803AE800
+    bss_size: 0x0
+    subsegments:
+      - [0xBB6BD0, c, ov18]
+      - [0xBB6FB0, bin]
+      - { type: bss, vram: 0x803B1560 }
+
+  - name: overlay19
+    type: code
+    start: 0xBB9930
+    vram: 0x803B1C00
+    bss_size: 0x0
+    subsegments:
+      - [0xBB9930, c, ov19]
+      - [0xBB9D10, bin]
+      - { type: bss, vram: 0x803B4960 }
+
+  - name: overlay20
+    type: code
+    start: 0xBBC690
+    vram: 0x803AE800
+    bss_size: 0x0
+    subsegments:
+      - [0xBBC690, c, ov20]
+      - [0xBBCA70, bin]
+      - { type: bss, vram: 0x803B1490 }
+
+  - name: overlay21
+    type: code
+    start: 0xBBF320
+    vram: 0x803B1C00
+    bss_size: 0x0
+    subsegments:
+      - [0xBBF320, c, ov21]
+      - [0xBBF700, bin]
+      - { type: bss, vram: 0x803B4890 }
+
+  - type: bin
+    start: 0xBC1FB0
+    follows_vram: overlay21
+
   - [0xC00000]

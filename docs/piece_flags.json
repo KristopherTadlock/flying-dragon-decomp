@@ -79,5 +79,21 @@
  "f7F3D0_func_80114970": "-O1",
  "f7F3D0_func_80114A40": "-O1",
  "f80400_tu_midi15": "-O3",
- "f80400_tu_midi58": "-O3"
+ "f80400_tu_midi58": "-O3",
+ "ov10": "-O2 -mips1",
+ "ov11": "-O2 -mips1",
+ "ov12": "-O2 -mips1",
+ "ov13": "-O2 -mips1",
+ "ov14": "-O2 -mips1",
+ "ov15": "-O2 -mips1",
+ "ov16": "-O2 -mips1",
+ "ov17": "-O2 -mips1",
+ "ov18": "-O2 -mips1",
+ "ov19": "-O2 -mips1",
+ "ov20": "-O2 -mips1",
+ "ov21": "-O2 -mips1",
+ "ov6": "-O2 -mips1",
+ "ov7": "-O2 -mips1",
+ "ov8": "-O2 -mips1",
+ "ov9": "-O2 -mips1"
 }

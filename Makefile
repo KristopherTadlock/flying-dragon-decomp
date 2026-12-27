@@ -20,9 +20,9 @@ ASM_OBJS := $(patsubst asm/%.s,$(BUILD)/asm/%.o,$(wildcard asm/*.s asm/data/*.s)
 # C objects matched with IDO 5.3 (docs/compiler-fingerprint.md); ROM order
 # is in flyingdragon.ld, order here is only for make.
 C_OBJS := $(patsubst src/%.c,$(BUILD)/src/%.o,$(wildcard src/*.c))
-BIN_OBJS := $(BUILD)/assets/ipl3.o $(BUILD)/assets/102610.o
+BIN_OBJS := $(BUILD)/assets/ipl3.o $(BUILD)/assets/102610.o $(BUILD)/assets/BC1FB0.o $(BUILD)/assets/B942D0.o $(BUILD)/assets/B973F0.o $(BUILD)/assets/B9A510.o $(BUILD)/assets/B9CF40.o $(BUILD)/assets/B9F970.o $(BUILD)/assets/BA2A80.o $(BUILD)/assets/BA5B90.o $(BUILD)/assets/BA8850.o $(BUILD)/assets/BAB510.o $(BUILD)/assets/BADE50.o $(BUILD)/assets/BB0790.o $(BUILD)/assets/BB3BA0.o $(BUILD)/assets/BB6FB0.o $(BUILD)/assets/BB9D10.o $(BUILD)/assets/BBCA70.o $(BUILD)/assets/BBF700.o
 OBJS := $(ASM_OBJS) $(C_OBJS) $(BIN_OBJS)
-BIN_OBJS := $(BUILD)/assets/ipl3.o $(BUILD)/assets/102610.o
+BIN_OBJS := $(BUILD)/assets/ipl3.o $(BUILD)/assets/102610.o $(BUILD)/assets/BC1FB0.o $(BUILD)/assets/B942D0.o $(BUILD)/assets/B973F0.o $(BUILD)/assets/B9A510.o $(BUILD)/assets/B9CF40.o $(BUILD)/assets/B9F970.o $(BUILD)/assets/BA2A80.o $(BUILD)/assets/BA5B90.o $(BUILD)/assets/BA8850.o $(BUILD)/assets/BAB510.o $(BUILD)/assets/BADE50.o $(BUILD)/assets/BB0790.o $(BUILD)/assets/BB3BA0.o $(BUILD)/assets/BB6FB0.o $(BUILD)/assets/BB9D10.o $(BUILD)/assets/BBCA70.o $(BUILD)/assets/BBF700.o
 OBJS := $(ASM_OBJS) $(C_OBJS) $(BIN_OBJS)
 
 IDO_CC ?= $(HOME)/workspace/tools/ido/5.3/cc

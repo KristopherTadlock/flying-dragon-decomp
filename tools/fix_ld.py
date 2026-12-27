@@ -49,8 +49,21 @@ def fix_data_asm():
             asm.write_text(fixed)
 
 
+def fix_dlabels():
+    # Character-overlay data contains pointer constants into overlay5
+    # text (e.g. &D_803AEEBC), so splat classifies some overlay5
+    # functions as data and emits dlabel instead of glabel, which
+    # asm-processor rejects. They are functions; restore glabel.
+    for asm in (ROOT / "asm" / "nonmatchings").rglob("*.s"):
+        text = asm.read_text()
+        fixed = re.sub(r"(?m)^dlabel ", "glabel ", text)
+        if fixed != text:
+            asm.write_text(fixed)
+
+
 def main():
     fix_data_asm()
+    fix_dlabels()
     ld_path = ROOT / "flyingdragon.ld"
     ld = ld_path.read_text()
     ld = ld.replace(
@@ -65,7 +78,10 @@ def main():
         ".overlay0 0x803659F0 : AT(overlay0_ROM_START) SUBALIGN(16)",
         ".overlay0 0x803659F0 : AT(overlay0_ROM_START) SUBALIGN(4)",
     )
-    for seg, vram in (("overlay5", "0x803AE800"), ("overlay4", "0x803B1C00")):
+    segs = [("overlay5", "0x803AE800"), ("overlay4", "0x803B1C00")]
+    segs += [(f"overlay{n}", "0x803AE800" if n % 2 == 0 else "0x803B1C00")
+             for n in range(6, 22)]
+    for seg, vram in segs:
         ld = ld.replace(
             f".{seg} {vram} : AT({seg}_ROM_START) SUBALIGN(16)",
             f".{seg} {vram} : AT({seg}_ROM_START) SUBALIGN(4)",

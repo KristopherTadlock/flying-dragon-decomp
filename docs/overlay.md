@@ -62,3 +62,23 @@ D_803B0320 added to undefined_syms.txt. Relink byte-identical.
 Entries 6-21 (per-character, text 0x3E0 each at VRAM
 0x803AE800/0x803B1C00, ROM 0xB93EF0-0xBC1FB0) still bin; their
 text differs per entry (not identical copies).
+
+## Split + matched: character overlays 6-21 (2026-12-27, after wave 93)
+Entries 6-21 are each ONE leaf init function (text 0x3E0, no calls,
+82 word stores to arg0 fields from a packed source struct in the
+entry's data plus 9 pointer constants), alternating VRAM
+0x803AE800 (even) / 0x803B1C00 (odd), ROM 0xB93EF0-0xBC1FB0.
+All 16 matched exact as C: IDO 5.3 `-O2 -mips1` (not -mips2;
+-mips2 scheduling is far off), statement order as in
+src/matched/ov<N>_func_<VRAM>.c, with load-bearing line grouping
+(unk120+unk124 same line; eight tail pointer assignments
+unk13C..unk158 same line — IDO scheduling is line-number
+sensitive). Symbol names collide with overlay5/4 and each other:
+matched sources are per-overlay files, definitions renamed
+ov<N>_<func> in generated pieces, per-piece flags "-O2 -mips1"
+(docs/piece_flags.json, tools/compile_src.py). Data stays extracted
+bin subsegments (data subsegments would emit duplicate D_ symbols
+across overlapping VRAM); remaining ROM bin 0x102610-0xB93EF0 and
+0xBC1FB0-0xC00000. fix_ld.py restores glabel for overlay5 functions
+splat misclassifies as data (char data holds pointers into overlay5
+text). Relink byte-identical.

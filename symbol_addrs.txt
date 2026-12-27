@@ -1,3 +1,6 @@
 // Visit https://github.com/ethteck/splat/wiki/Adding-Symbols for documentation about this file
 entrypoint = 0x80096400; // type:func
 main = 0x800AA190; // type:func
+func_803AED9C = 0x803AED9C; // type:func
+func_803AF6C8 = 0x803AF6C8; // type:func
+func_803B01FC = 0x803B01FC; // type:func
