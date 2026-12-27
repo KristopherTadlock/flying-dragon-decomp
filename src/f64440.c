@@ -686,7 +686,7 @@ extern int D_801224A4_func_800FDF94;
 extern E_func_800FDF94 *D_8020A7E0_func_800FDF94;
 extern E_func_800FDF94 *D_8020A7E4_func_800FDF94;
 void func_800FE52C_func_800FDF94(void);
-void func_800FE04C(void *, int);
+void func_800FE04C_func_800FDF94(void *, int);
 void func_800FDF94(void) {
     E_func_800FDF94 *e;
     int i;
@@ -694,18 +694,124 @@ void func_800FDF94(void) {
         func_800FE52C_func_800FDF94();
         e = D_8020A7E0_func_800FDF94;
         for (i = 0; i < 7; i++) {
-            if (e->f14 != 0xFFFF) func_800FE04C(e->f0, 0);
+            if (e->f14 != 0xFFFF) func_800FE04C_func_800FDF94(e->f0, 0);
             e++;
         }
         e = D_8020A7E4_func_800FDF94;
         for (i = 0; i < 7; i++) {
-            if (e->f14 != 0xFFFF) func_800FE04C(e->f0, 1);
+            if (e->f14 != 0xFFFF) func_800FE04C_func_800FDF94(e->f0, 1);
             e++;
         }
     }
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f64440/func_800FE04C.s")
+
+
+
+
+
+
+
+
+typedef struct { char b[0x300]; } Obj_func_800FE04C;
+#define I(p, o) (*(s32 *)((char *)(p) + (o)))
+#define S(p, o) (*(s16 *)((char *)(p) + (o)))
+#define U(p, o) (*(u16 *)((char *)(p) + (o)))
+#define B(p, o) (*(u8 *)((char *)(p) + (o)))
+#define F(p, o) (*(f32 *)((char *)(p) + (o)))
+#define P(p, o) (*(Obj_func_800FE04C **)((char *)(p) + (o)))
+extern Obj_func_800FE04C *D_8020AD60_func_800FE04C;
+extern Obj_func_800FE04C *D_8020AD64_func_800FE04C;
+extern Obj_func_800FE04C *D_8020AD6C_func_800FE04C;
+extern Obj_func_800FE04C *D_8020AD70_func_800FE04C;
+extern Obj_func_800FE04C *D_8020AD74_func_800FE04C;
+extern s32 D_8020C104_func_800FE04C;
+extern s32 D_8020FED8_func_800FE04C;
+extern void func_800DC350_func_800FE04C(s32, s32);
+extern void func_800DC480_func_800FE04C(void);
+extern void func_800DE5E0_func_800FE04C(void);
+extern void func_800DED20_func_800FE04C(void);
+extern void func_800ED978_func_800FE04C(s32);
+extern s32 func_800FAD88_func_800FE04C(s32);
+extern void func_800FD0E8_func_800FE04C(Obj_func_800FE04C *, Obj_func_800FE04C **);
+extern void func_800FDF08_func_800FE04C(s32);
+extern void func_800FE720_func_800FE04C(Obj_func_800FE04C *, s32);
+extern f32 func_801021B0_func_800FE04C(f32);
+extern s32 func_8011CB10_func_800FE04C(s32, s32, Obj_func_800FE04C **, Obj_func_800FE04C **);
+void func_800FE04C(Obj_func_800FE04C *arg0, s32 arg1) {
+    Obj_func_800FE04C *sp1C;
+    s32 sp18;
+    f32 dx;
+    f32 dz;
+    s16 v;
+    s32 ret;
+    s16 c56 = 0x56;
+    sp1C = P(arg0, 0x74);
+    func_800DC350_func_800FE04C(arg1, arg1 ^ 1);
+    B(D_8020AD60_func_800FE04C, 0x79) = 1;
+    dx = F(P(sp1C, 0), 0x34) - F(D_8020AD6C_func_800FE04C, 0x18);
+    dz = F(P(sp1C, 0), 0x3C) - F(D_8020AD6C_func_800FE04C, 0x20);
+    I(D_8020AD70_func_800FE04C, 0x80) = (u32)func_801021B0_func_800FE04C(dx * dx + dz * dz);
+    if ((I(D_8020AD6C_func_800FE04C, 0x104) & 0x08800000) == 0x08800000 &&
+        (I(D_8020AD6C_func_800FE04C, 0x104) |= 0x400000, I(D_8020AD74_func_800FE04C, 0x148) == 0) &&
+        !(B(D_8020AD74_func_800FE04C, 0x78) & 4) &&
+        !((B(D_8020AD64_func_800FE04C, 0x35) | B(D_8020AD74_func_800FE04C, 0x35)) & 0xC) &&
+        ((v = S(D_8020AD74_func_800FE04C, 4), v < 0x39) || v >= 0x4E) &&
+        v != 0x51 && v != 0x52 && c56 != v && v != 0x5A && c56 != v &&
+        (U(arg0, 0) & 0x2000) && !(U(arg0, 0) & 0x1000) &&
+        (ret = func_8011CB10_func_800FE04C(I(D_8020AD6C_func_800FE04C, 0xC), I(arg0, 0x14), &D_8020AD74_func_800FE04C, &D_8020AD70_func_800FE04C), ret != 0)) {
+        I(D_8020AD6C_func_800FE04C, 0x114) = ret;
+        if (func_800FAD88_func_800FE04C(1) == 0) {
+            func_800DC480_func_800FE04C();
+            func_800DE5E0_func_800FE04C();
+            func_800DED20_func_800FE04C();
+            func_800DC480_func_800FE04C();
+            B(D_8020AD6C_func_800FE04C, 0x2C1) = 1;
+            B(D_8020AD70_func_800FE04C, 0x24) |= 0x80;
+            B(D_8020AD74_func_800FE04C, 0x25) |= 0x20;
+            B(D_8020AD74_func_800FE04C, 0x42) = S(sp1C, 0x28);
+            func_800FD0E8_func_800FE04C(sp1C, &D_8020AD74_func_800FE04C);
+            if ((B(D_8020AD74_func_800FE04C, 0x19) & 1) && S(D_8020AD74_func_800FE04C, 0x30) == 0) {
+                B(D_8020AD74_func_800FE04C, 0x25) |= 0x20;
+            }
+            if (D_8020FED8_func_800FE04C == 1 && D_8020C104_func_800FE04C == 0) {
+                I(D_8020AD74_func_800FE04C, 0x98)++;
+            }
+            sp18 = 1;
+            if (B(D_8020AD74_func_800FE04C, 0x49) & 1) sp18 = 2;
+            if (B(D_8020AD74_func_800FE04C, 0x49) & 2) sp18 = 3;
+            if (B(D_8020AD74_func_800FE04C, 0x49) & 4) sp18 = 5;
+            if (B(D_8020AD74_func_800FE04C, 0x49) & 8) sp18 = 4;
+            func_800FE720_func_800FE04C(D_8020AD6C_func_800FE04C, sp18);
+            func_800FDF08_func_800FE04C(sp18);
+            v = S(sp1C, 0x18);
+            if ((v == 0x18 || v == 0x19) && S(D_8020AD64_func_800FE04C, 4) == 0x87) {
+                func_800ED978_func_800FE04C(0x93);
+                v = S(sp1C, 0x18);
+            }
+            if (v == 0x18 || v == 0x19) {
+                I(D_8020AD74_func_800FE04C, 0x148) = 0x14;
+                v = S(sp1C, 0x18);
+            }
+            if ((v >= 0x22 && v < 0x26) || v == 0x1A || v == 0x1B || v == 0x14 || v == 0x15) {
+                I(D_8020AD6C_func_800FE04C, 0x104) |= 0x800;
+            } else {
+                I(D_8020AD6C_func_800FE04C, 0x104) &= ~0x800;
+            }
+            U(arg0, 0) |= 0x1000;
+        }
+    } else {
+        if (U(arg0, 0) & 0x2000) {
+            I(D_8020AD6C_func_800FE04C, 0x104) |= 0x08000000;
+        }
+        B(D_8020AD70_func_800FE04C, 0x78) = U(sp1C, 0x1E);
+        B(D_8020AD70_func_800FE04C, 0x76) &= 0xEF;
+        B(D_8020AD70_func_800FE04C, 0x76) |= (B(D_8020AD64_func_800FE04C, 0x26) & 0x80) >> 3;
+        B(D_8020AD74_func_800FE04C, 0x26) &= 0xFB;
+        B(D_8020AD74_func_800FE04C, 0x26) |= (B(D_8020AD64_func_800FE04C, 0x26) & 0x80) >> 5;
+        B(D_8020AD74_func_800FE04C, 0x25) |= 8;
+    }
+}
 
        
 typedef struct { char pad[0xC]; s32 unkC; } Sub_func_800FE52C;
