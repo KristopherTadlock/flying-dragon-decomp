@@ -190,3 +190,23 @@ spill-slot plateaus unmoved by mutation. Structural gains:
 Counts unchanged: combined 1,382/1,862, 357,080/843,124 bytes,
 ROM byte-identical. /tmp wiped by VM refresh mid-wave; binutils/
 ninja reinstalled; candidates archived per wave from now on.
+
+## Phase 2 wave 124 (2026-12-27): 0 new exact, several near-closes
+Candidates archived fd-candidates-archive/wave124.tar.gz.
+- Audio TU: func_80109D64 53->2 diff bytes (lbu/sb prev in $v1 vs
+  orig $a1; count/prev reuse type/tmp locals). TU otherwise exact.
+  Closing D64 nets +4 funcs/+1,332B via TU group.
+- Overlay5 ED9C 16 diffs, F6C8 24 (struct-row copies, b114 counter
+  swap outer j/inner i, u32 counters; tail coloring only).
+- Seqplayer TUs mapped: seq 801085D0..801096C0, snd
+  8010A640..8010AC14 (A640 exact in TU though listed asm-only),
+  cseq 80111E7C..801130D4; AC14 8 diffs -O3, 08670 2, 11E7C 22 TU.
+- Env TU 8010F930..80110480, resample 80110480..80110780 (1056C
+  161), aux 80110894..801113E0 (10DDC 41, size exact);
+  func_8010C3E0 = __osViSwapContext, func_8010F300 = reverb init.
+- gu: func_80102750 guRotateF 8, func_80102B50 guLookAtReflectF 12;
+  PFS cluster -O2 size-exact candidates 117-1096 diffs.
+- Overlay0 func_8036FDF4 65->45 (local alias p=arg0); overlay4
+  func_803B1C00 still 114; largest funcs drafted (8009D6C4 display
+  list builder, 8034D9B0 screen state machine).
+Counts unchanged 1,382/1,862, 357,080/843,124, ROM byte-identical.
