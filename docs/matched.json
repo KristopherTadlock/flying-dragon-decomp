@@ -90,6 +90,11 @@
   "size": 28
  },
  {
+  "name": "func_80098E8C",
+  "off": 14988,
+  "size": 80
+ },
+ {
   "name": "func_80098EDC",
   "off": 15068,
   "size": 596
@@ -385,6 +390,11 @@
   "size": 116
  },
  {
+  "name": "func_800A3F98",
+  "off": 60312,
+  "size": 172
+ },
+ {
   "name": "func_800A4178",
   "off": 60792,
   "size": 224
@@ -433,6 +443,11 @@
   "name": "func_800A516C",
   "off": 64876,
   "size": 140
+ },
+ {
+  "name": "func_800A51F8",
+  "off": 65016,
+  "size": 184
  },
  {
   "name": "func_800A561C",
@@ -1485,6 +1500,11 @@
   "size": 360
  },
  {
+  "name": "func_800BF550",
+  "off": 172368,
+  "size": 236
+ },
+ {
   "name": "func_800BF63C",
   "off": 172604,
   "size": 152
@@ -1793,6 +1813,11 @@
   "name": "func_800C53BC",
   "off": 196540,
   "size": 480
+ },
+ {
+  "name": "func_800C5B6C",
+  "off": 198508,
+  "size": 348
  },
  {
   "name": "func_800C6204",

@@ -358,7 +358,21 @@ int func_80098E70(int a) {
     return old;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f1050/func_80098E8C.s")
+       
+struct S_func_80098E8C { u16 a; u16 b; };
+extern struct S_func_80098E8C D_80122450_func_80098E8C;
+extern s32 D_80122464_func_80098E8C;
+extern s32 D_8012312C_func_80098E8C;
+extern void func_800966C8_func_80098E8C(s32);
+extern void func_800AADA8_func_80098E8C(void);
+void func_80098E8C(void) {
+    func_800966C8_func_80098E8C(1);
+    D_80122450_func_80098E8C.a = D_80122450_func_80098E8C.b = 0;
+    D_80122464_func_80098E8C = 0;
+    D_8012312C_func_80098E8C = -1;
+    func_800AADA8_func_80098E8C();
+    func_800966C8_func_80098E8C(1);
+}
 
 
 
