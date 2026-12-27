@@ -136,3 +136,18 @@ Padding gaps between overlay functions must be gen_src split points
 or the gap collapses and later code shifts. Checkpoint: main 928/
 1,322 functions (178,812/523,792 bytes), overlay1 82/394 functions
 (9,884/243,572 bytes), ROM byte-identical.
+
+## Coordinator resume (2026-12-27, waves 118-121)
+In-flight wave verified and committed as wave 118 (dba0eef). Waves
+119-121: main 973->980/1,322 (208,256/523,792 bytes), overlay1
+285->287/394 (108,484/243,572), overlay0 85->86/115 (24,004/52,848),
+overlay5 12/14, overlay4 0/1, character overlays 16/16. Combined
+1,381/1,862 functions, 356,536/843,124 bytes, ROM byte-identical at
+a78c288. Yield has collapsed to ~3-4 matches/wave: remainder is the
+hard tail (register allocation/scheduling plateaus, TU-context and
+handwritten-asm libultra). Low-diff near misses are listed in
+docs/near-misses.md; best candidates in /tmp/fd-wave119*/120*/121*/,
+older waves archived at ~/workspace/projects/fd-candidates-archive/.
+Watch /tmp: worker variant files filled tmpfs (512M) and broke IDO
+temp files + git object writes at wave 121; archive/clean old wave
+dirs periodically. Nothing pushed (Michael: wait until recompiled).

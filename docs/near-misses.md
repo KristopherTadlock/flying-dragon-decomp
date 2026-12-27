@@ -18,3 +18,6 @@
   func_800AA1EC 16 (padding nop only), func_8034D42C 16.
   func_80103530 11-13, func_80108670 41, func_803B1C00 (overlay4) 129,
   func_8036FDF4 (overlay0) 175.
+- Wave 120/121 low-diff: func_80367E4C closed (matched wave 121);
+  func_8009F7AC 3, func_8037180C 5, func_8036F12C 8, func_8010AC14 8,
+  func_80102750 12, func_803712F8 18, func_800F19B4 20.
