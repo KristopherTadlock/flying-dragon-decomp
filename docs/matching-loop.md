@@ -241,3 +241,11 @@ variants (helper/dummy-if/struct-copy/line-grouping/permuter) —
 prev register pinned. Near: func_800ADBC8 2, func_800B3578 12,
 func_8031682C 31, func_803228EC 35, func_800DEEFC 45.
 Candidates archived wave127.tar.gz.
+
+## Phase 2 wave 128 (2026-12-27): 0 new exact
+Closers/fresh/TU batches all regalloc plateaus. Near: func_800F13E8
+16, func_800F286C 18, func_8009A498 20, func_800ADBC8 2,
+func_80108670 2 (mul.s operand canonicalization), func_8010AC14 8.
+f40AD0 is largest remaining file (67 unmatched, 82,596B), -O2 fwd.
+Combined unchanged 1,391/1,862, 364,460/843,124, byte-identical.
+Candidates archived wave128.tar.gz.
