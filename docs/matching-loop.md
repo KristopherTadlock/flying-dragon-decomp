@@ -230,3 +230,14 @@ Near: func_80106A00 1 diff byte, func_801065F4 31, func_8009D670 7,
 func_800A0374 55-67, func_803228EC 38, func_8009B578 padding-only.
 Fresh overlay0/1/main batches all regalloc plateaus 22-462 diffs.
 Candidates archived wave126.tar.gz.
+
+## Phase 2 wave 127 (2026-12-27): +5 functions
+PFS func_80106A00, func_801065F4, func_80105CA4 exact; overlay0
+func_80371520 exact; func_8009B578 exact in TU context (standalone
+padding drops in file piece; integrated manually, verify green).
+Combined 1,391/1,862 functions, 364,460/843,124 bytes, ROM
+byte-identical at 72102aa. D64 still 2 diffs after ~13.5k more
+variants (helper/dummy-if/struct-copy/line-grouping/permuter) —
+prev register pinned. Near: func_800ADBC8 2, func_800B3578 12,
+func_8031682C 31, func_803228EC 35, func_800DEEFC 45.
+Candidates archived wave127.tar.gz.
