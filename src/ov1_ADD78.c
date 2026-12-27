@@ -31,7 +31,53 @@ void func_80319F78(void) {
     func_8031F530_func_80319F78(0, 0x80, 0);
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/ov1_ADD78/func_8031A020.s")
+
+
+
+
+
+
+
+
+typedef struct {
+    char pad[0x54];
+    s32 f54;
+    char pad2[0x58];
+    s32 fB0[1][2];
+    char pad3[0x5C];
+    u8 f114[1][2][9];
+    char pad4[0x12];
+    u8 f138[1][2][9];
+} Big_func_8031A020;
+extern Big_func_8031A020 D_8020FE80_func_8031A020;
+extern s32 D_8035E8B0_func_8031A020[][2];
+void func_8031A020(s32 arg0) {
+    if (D_8035E8B0_func_8031A020[D_8020FE80_func_8031A020.f54][arg0] != D_8020FE80_func_8031A020.fB0[D_8020FE80_func_8031A020.f54][arg0]) {
+        D_8020FE80_func_8031A020.fB0[D_8020FE80_func_8031A020.f54][arg0] = D_8035E8B0_func_8031A020[D_8020FE80_func_8031A020.f54][arg0];
+        if (D_8035E8B0_func_8031A020[D_8020FE80_func_8031A020.f54][arg0] == 0) {
+            D_8020FE80_func_8031A020.f114[D_8020FE80_func_8031A020.f54][arg0][0] = 1;
+            D_8020FE80_func_8031A020.f114[D_8020FE80_func_8031A020.f54][arg0][1] = 0;
+            D_8020FE80_func_8031A020.f114[D_8020FE80_func_8031A020.f54][arg0][2] = 3;
+            D_8020FE80_func_8031A020.f114[D_8020FE80_func_8031A020.f54][arg0][3] = 4;
+            D_8020FE80_func_8031A020.f114[D_8020FE80_func_8031A020.f54][arg0][4] = 2;
+            D_8020FE80_func_8031A020.f114[D_8020FE80_func_8031A020.f54][arg0][5] = 5;
+            D_8020FE80_func_8031A020.f114[D_8020FE80_func_8031A020.f54][arg0][6] = 6;
+            D_8020FE80_func_8031A020.f114[D_8020FE80_func_8031A020.f54][arg0][7] = 7;
+            D_8020FE80_func_8031A020.f114[D_8020FE80_func_8031A020.f54][arg0][8] = 6;
+        }
+        if (D_8035E8B0_func_8031A020[D_8020FE80_func_8031A020.f54][arg0] == 5) {
+            D_8020FE80_func_8031A020.f114[D_8020FE80_func_8031A020.f54][arg0][0] = D_8020FE80_func_8031A020.f138[D_8020FE80_func_8031A020.f54][arg0][0];
+            D_8020FE80_func_8031A020.f114[D_8020FE80_func_8031A020.f54][arg0][1] = D_8020FE80_func_8031A020.f138[D_8020FE80_func_8031A020.f54][arg0][1];
+            D_8020FE80_func_8031A020.f114[D_8020FE80_func_8031A020.f54][arg0][2] = D_8020FE80_func_8031A020.f138[D_8020FE80_func_8031A020.f54][arg0][2];
+            D_8020FE80_func_8031A020.f114[D_8020FE80_func_8031A020.f54][arg0][3] = D_8020FE80_func_8031A020.f138[D_8020FE80_func_8031A020.f54][arg0][3];
+            D_8020FE80_func_8031A020.f114[D_8020FE80_func_8031A020.f54][arg0][4] = D_8020FE80_func_8031A020.f138[D_8020FE80_func_8031A020.f54][arg0][4];
+            D_8020FE80_func_8031A020.f114[D_8020FE80_func_8031A020.f54][arg0][5] = D_8020FE80_func_8031A020.f138[D_8020FE80_func_8031A020.f54][arg0][5];
+            D_8020FE80_func_8031A020.f114[D_8020FE80_func_8031A020.f54][arg0][6] = D_8020FE80_func_8031A020.f138[D_8020FE80_func_8031A020.f54][arg0][6];
+            D_8020FE80_func_8031A020.f114[D_8020FE80_func_8031A020.f54][arg0][7] = D_8020FE80_func_8031A020.f138[D_8020FE80_func_8031A020.f54][arg0][7];
+            D_8020FE80_func_8031A020.f114[D_8020FE80_func_8031A020.f54][arg0][8] = D_8020FE80_func_8031A020.f138[D_8020FE80_func_8031A020.f54][arg0][6];
+        }
+    }
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/ov1_ADD78/func_8031A2E4.s")
 
