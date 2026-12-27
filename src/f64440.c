@@ -824,7 +824,7 @@ typedef struct { char pad[0x18C]; int f18C; char pad2[0x38]; unsigned short *f1C
 typedef struct { char pad[0x54]; int f54; char pad2[0x18]; int f70; } G_func_800FF12C;
 extern G_func_800FF12C D_8020FE80_func_800FF12C;
 extern float D_8020C308_func_800FF12C;
-int func_800FF2F8(S_func_800FF12C *, float);
+int func_800FF2F8_func_800FF12C(S_func_800FF12C *, float);
 void func_800FF12C(S_func_800FF12C *a0, int a1) {
     int v;
     if (a0->f1C8[a1] & 0x8000) {
@@ -836,7 +836,7 @@ void func_800FF12C(S_func_800FF12C *a0, int a1) {
                 a0->f2C4 = 0;
                 a0->f2C5 = 0;
             } else {
-                a0->f2C4 = func_800FF2F8(a0, D_8020C308_func_800FF12C);
+                a0->f2C4 = func_800FF2F8_func_800FF12C(a0, D_8020C308_func_800FF12C);
                 a0->f2C5 = 0;
             }
         } else {
@@ -849,7 +849,7 @@ void func_800FF12C(S_func_800FF12C *a0, int a1) {
                 a0->f2C4 = 0;
                 a0->f2C5 = 0;
             } else {
-                a0->f2C4 = func_800FF2F8(a0, D_8020C308_func_800FF12C);
+                a0->f2C4 = func_800FF2F8_func_800FF12C(a0, D_8020C308_func_800FF12C);
                 a0->f2C5 = 0;
             }
         } else {
@@ -876,7 +876,47 @@ int func_800FF29C(struct A0_func_800FF29C *arg0, struct A1_func_800FF29C *arg1, 
     return 1;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f64440/func_800FF2F8.s")
+
+
+
+
+
+
+
+
+typedef struct { char pad[0x18C]; int f18C; } A_func_800FF2F8;
+typedef struct { char pad[0x35]; unsigned char f35; } T_func_800FF2F8;
+extern A_func_800FF2F8 *D_801224C0_func_800FF2F8;
+extern T_func_800FF2F8 D_8020BBDC_func_800FF2F8;
+extern T_func_800FF2F8 D_8020B780_func_800FF2F8;
+extern T_func_800FF2F8 D_8020B610_func_800FF2F8;
+extern T_func_800FF2F8 D_8020B4A0_func_800FF2F8;
+int func_800FF29C_func_800FF2F8(A_func_800FF2F8 *, T_func_800FF2F8 *, T_func_800FF2F8 *);
+int func_800FF2F8(A_func_800FF2F8 *arg0, float arg1) {
+    int result;
+    T_func_800FF2F8 *a1;
+    T_func_800FF2F8 *a2;
+    if (arg0 == D_801224C0_func_800FF2F8) {
+        a1 = &D_8020BBDC_func_800FF2F8;
+    } else {
+        a1 = &D_8020B780_func_800FF2F8;
+    }
+    if (arg0 == D_801224C0_func_800FF2F8) {
+        a2 = &D_8020B610_func_800FF2F8;
+    } else {
+        a2 = &D_8020B4A0_func_800FF2F8;
+    }
+    if (func_800FF29C_func_800FF2F8(arg0, a1, a2) != 0) {
+        return 0;
+    }
+    if (a1->f35 & 0xC) {
+        return 0;
+    }
+    result = (int)((float)arg0->f18C / arg1);
+    result = arg0->f18C - result;
+    result = arg0->f18C / result;
+    return result;
+}
 
  
 typedef struct { char pad0[8]; s32 unk8; char padC[0x190-0xC]; s32 unk190; char pad194[0x1A0-0x194]; f32 unk1A0; char pad1A4[4]; f32 unk1A8; char pad1AC[0x2C8-0x1AC]; f32 unk2C8; f32 unk2CC; } S_func_800FF3E8;

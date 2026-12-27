@@ -66,7 +66,10 @@
   "data": 20
  },
  "A0A24.data": {
-  "data": 388
+  "data": 76
+ },
+ "A0A84.data": {
+  "data": 292
  },
  "A0BD8.data": {
   "data": 216
@@ -333,6 +336,10 @@
   "rodata": 52,
   "text": 296
  },
+ "f388D0_func_800D0BD0": {
+  "rodata": 20,
+  "text": 544
+ },
  "f388D0_func_800D37C0": {
   "rodata": 48,
   "text": 476
@@ -347,7 +354,10 @@
   "text": 4528
  },
  "f3A968": {
-  "text": 14936
+  "text": 3688
+ },
+ "f3B9F0": {
+  "text": 10704
  },
  "f3E59C": {
   "text": 9524
