@@ -957,7 +957,48 @@ s32 func_80343944(void)
     return r;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/ov1_D4980/func_803439AC.s")
+       
+struct Entry_func_803439AC { u8 f0; u8 f1; u8 f2; u8 f3; u8 pad[2]; };
+struct Elem18_func_803439AC { u16 f0; u8 pad[16]; };
+struct Big_func_803439AC {
+    u8 pad0[0x11EC]; u16 unk11EC[2];
+    u8 pad1[0x3F8E - 0x11F0]; struct Entry_func_803439AC entries[2][11];
+    u8 pad2[0x424E - 0x4012]; struct Elem18_func_803439AC arr[2][100];
+};
+extern s32 D_8020C038_func_803439AC;
+extern struct Big_func_803439AC D_8020FE80_func_803439AC;
+extern u16 D_80214966_func_803439AC[2][100][7];
+extern s32 D_8035FB40_func_803439AC;
+extern s32 D_8035FB44_func_803439AC;
+extern s32 D_8035FB5C_func_803439AC;
+s32 func_80343290_func_803439AC(void);
+s32 func_8034331C_func_803439AC(void);
+s32 func_8034358C_func_803439AC(void);
+void func_803412E4_func_803439AC(void);
+void func_800A1CF4_func_803439AC(char *);
+void func_803439AC(u8 a0, s32 a1, s32 a2) {
+    s32 i;
+    if (a0 < 100) {
+        D_8020FE80_func_803439AC.arr[D_8020C038_func_803439AC][a2].f0 = 0xFF;
+        for (i = 0; i < 11; i++) {
+            if (D_8020FE80_func_803439AC.entries[D_8020C038_func_803439AC][i].f0 == a2) D_8020FE80_func_803439AC.entries[D_8020C038_func_803439AC][i].f0 = 0xFF;
+            if (D_8020FE80_func_803439AC.entries[D_8020C038_func_803439AC][i].f1 == a2) D_8020FE80_func_803439AC.entries[D_8020C038_func_803439AC][i].f1 = 0xFF;
+            if (D_8020FE80_func_803439AC.entries[D_8020C038_func_803439AC][i].f2 == a2) D_8020FE80_func_803439AC.entries[D_8020C038_func_803439AC][i].f2 = 0xFF;
+            if (D_8020FE80_func_803439AC.entries[D_8020C038_func_803439AC][i].f3 == a2) D_8020FE80_func_803439AC.entries[D_8020C038_func_803439AC][i].f3 = 0xFF;
+        }
+    } else {
+        D_80214966_func_803439AC[D_8020C038_func_803439AC][a2][0] = 0xFF;
+    }
+    D_8020FE80_func_803439AC.unk11EC[D_8020C038_func_803439AC] += a1;
+    if (D_8020FE80_func_803439AC.unk11EC[D_8020C038_func_803439AC] >= 0x270F) {
+        D_8020FE80_func_803439AC.unk11EC[D_8020C038_func_803439AC] = 0x270F;
+    }
+    D_8035FB40_func_803439AC = func_80343290_func_803439AC();
+    D_8035FB44_func_803439AC = func_8034331C_func_803439AC();
+    D_8035FB5C_func_803439AC = func_8034358C_func_803439AC();
+    func_803412E4_func_803439AC();
+    func_800A1CF4_func_803439AC((char *)&D_8020FE80_func_803439AC);
+}
 
 
 extern s32 D_80356AAC_func_80343BB8[]; extern u16 D_80356AD4_func_80343BB8[];
