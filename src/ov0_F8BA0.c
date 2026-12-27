@@ -305,7 +305,21 @@ s32 func_803708D8(struct E_func_803708D8 *arg0, u8 arg1) {
     } while (1);
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/ov0_F8BA0/func_80370908.s")
+       
+struct E_func_80370908 { u8 f0; u8 f1; u16 f2; u8 pad[6]; s16 fA; u8 pad2[4]; };
+u8 func_80370908(struct E_func_80370908 *a0, s32 a1) {
+    s32 i;
+    struct E_func_80370908 *p;
+    i = 0;
+    do {
+        p = &a0[i];
+        if (p->fA != p->f2) {
+            i++;
+            continue;
+        }
+        return p->f0;
+    } while (1);
+}
 
        
 typedef struct { u8 f0; u8 pad[7]; u8 f8; u8 f9; s16 fA; u8 fC; u8 fD; u8 fE; u8 fF; } Elem_func_80370938;

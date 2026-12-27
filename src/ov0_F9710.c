@@ -46,7 +46,11 @@ void func_8037175C(s32 *arg0, s32 *arg1, s32 arg2, s32 arg3) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/ov0_F9710/func_80371A28.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/ov0_F9710/func_80371C6C.s")
+       
+struct S_func_80371C6C { s32 f0; s32 sum; s32 a; s32 b; s32 c; s32 d; s32 e; s32 f; s32 g; s32 h; };
+struct R_func_80371C6C { u8 id; u8 th[9]; };
+extern struct R_func_80371C6C D_80375A50_func_80371C6C[];
+void func_80371C6C(struct S_func_80371C6C *a0, struct R_func_80371C6C *p) { s32 i; s32 j; s32 v; a0->sum = a0->h + a0->a + a0->b + a0->c + a0->d + a0->e + a0->f + a0->g; i = 0; p = D_80375A50_func_80371C6C; while (1) { v = p->id; a0->f0 = v; if (v == 0) break; for (j = 1; j < 10; j++) { v = ((s32 *)a0)[j]; if (v < 0) v = 0; if (v < D_80375A50_func_80371C6C[i].th[j-1]) break; } if (j == 10) break; i++; p++; } return; }
 
        
 extern f32 D_803760B0_func_80371D38;
@@ -95,7 +99,65 @@ s32 func_80371EC0(S_func_80371EC0 *a0, s32 a1) {
     return v;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/ov0_F9710/func_80372068.s")
+       
+typedef struct {
+    char pad0[0xC];
+    s32 unkC;
+    char pad10[0xC];
+} E_func_80372068;
+typedef struct {
+    char pad0[0xC];
+    s32 unkC;
+    char pad10[4];
+    u8 unk14[9];
+    char pad1D[0x57];
+    u16 unk74;
+    char pad76[0x32];
+    s16 unkA8;
+    s16 unkAA;
+    char padAC[0x29];
+    u8 unkD5[0x11];
+} S_func_80372068;
+extern u8 D_80375BA8_func_80372068[][5];
+extern u8 D_80375BD8_func_80372068[];
+extern f32 D_803760B0_func_80372068;
+s16 func_80372068(S_func_80372068 *a0, s32 a1) {
+    s32 total;
+    s32 first;
+    s32 i;
+    s32 j;
+    u8 bits;
+    s32 val;
+    total = first = 0;
+    for (i = 0; i < 9; i++) {
+        bits = a0->unkD5[i * 2] & D_80375BD8_func_80372068[i];
+        a0->unk14[i] = bits;
+        j = 0;
+        while (j < 5) {
+            if ((bits & 1) == 0) {
+                break;
+            }
+            val = D_80375BA8_func_80372068[i][j];
+            total += val;
+            if (i == 0) {
+                first += val;
+            }
+            bits >>= 1;
+            j++;
+        }
+    }
+    j = a0->unk74;
+    a0->unkC = total;
+    total = 0;
+    for (i = 0; i < j; i++) {
+        total += ((E_func_80372068 *)a0)[i].unkC;
+    }
+    total = j != 0 ? total / j : 0;
+    total = total * D_803760B0_func_80372068;
+    a0->unkA8 = total;
+    a0->unkAA = first;
+    return a0->unkA8;
+}
 
        
 struct Inner_func_80372210 { s32 x; s32 y; u16 a; u16 b; };
