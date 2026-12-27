@@ -1,0 +1,56 @@
+typedef signed char s8; typedef unsigned char u8;
+typedef short s16; typedef unsigned short u16;
+typedef int s32; typedef unsigned int u32;
+typedef float f32;
+typedef double f64;
+struct A { char pad[6];
+u8 unk6;
+char pad2[0x42-7];
+s16 unk42;
+};
+struct B { char pad[0x28];
+f32 unk28;
+char pad2[0x170-0x2C];
+f32 unk170;
+};
+struct C { char pad[0xA8];
+u8 *unkA8;
+};
+struct D { char pad[0x52];
+u8 unk52;
+char pad2[0x40A-0x53];
+u8 unk40A;
+};
+extern struct A *D_8020AD60;
+extern struct B *D_8020AD5C;
+extern struct C *D_8020AD68;
+extern struct D *D_8020AD64;
+extern f64 D_801369F0;
+extern s32 D_8020FED4;
+f32 func_800F5500(f32, f32);
+void func_800F1B94(s32, s32);
+void func_800ED978(s32);
+s32 func_800F1868(void) {
+    struct { u8 *p;
+u8 buf[3];
+char pad[5];
+f32 f;
+} s;
+    if (D_8020AD60->unk42 & 0x100) { s.buf[1] = 0;
+} else if (*(u8 *)&D_8020AD60->unk42 & 2) { s.buf[1] = 2;
+} else { s.buf[1] = 1;
+}
+    s.f = func_800F5500(D_8020AD5C->unk28, D_8020AD5C->unk170);
+    s.buf[0] = s.f > D_801369F0 ? 1 : 0;
+    s.p = &((u8 (*)[2])D_8020AD68->unkA8)[s.buf[1]][s.buf[0]];
+    s.buf[2] = *s.p;
+    if (s.buf[2] == 0xFF) return 0;
+    if (D_8020FED4 != 0 && s.buf[0] != 0) { func_800F1B94(s.buf[2], 1);
+return 1;
+}
+    func_800ED978(s.buf[2]);
+    D_8020AD60->unk6 &= 0xFFFD;
+    D_8020AD64->unk52 = 0;
+    if (D_8020AD64->unk40A < 0xA) D_8020AD64->unk40A++;
+    return 1;
+}

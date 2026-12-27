@@ -451,7 +451,42 @@ s32 func_800EFDBC(s32 arg0, u16 arg1, u16 arg2, s32 arg3) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f57220/func_800F0DF0.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f57220/func_800F1178.s")
+       
+typedef struct { char pad0[6]; u8 unk6; char pad7[0x3B]; s16 unk42; } S60_func_800F1178;
+typedef struct { char pad0[0x28]; f32 unk28; char pad2C[0x144]; f32 unk170; } S5C_func_800F1178;
+typedef struct { char pad0[0x9C]; u8 *unk9C; } S68_func_800F1178;
+extern S60_func_800F1178 *D_8020AD60_func_800F1178;
+extern S5C_func_800F1178 *D_8020AD5C_func_800F1178;
+extern S68_func_800F1178 *D_8020AD68_func_800F1178;
+extern s32 D_8020FED4_func_800F1178;
+extern f64 D_801369D0_func_800F1178;
+s32 func_800D6020(void);
+f32 func_800F5500(f32, f32);
+void func_800F1B94_func_800F1178(s32, s32);
+void func_800ED978_func_800F1178(s32);
+s32 func_800F1178(void) {
+    struct { u8 *p;
+u8 buf[3];
+char pad[1];
+f32 f;
+} s_func_800F1178;
+    if (func_800D6020() != 0) return 0;
+    if (D_8020AD60_func_800F1178->unk42 & 0x100) { s_func_800F1178.buf[1] = 0;
+} else if (*(u8 *)&D_8020AD60_func_800F1178->unk42 & 2) { s_func_800F1178.buf[1] = 2;
+} else { s_func_800F1178.buf[1] = 1;
+}
+    s_func_800F1178.f = func_800F5500(D_8020AD5C_func_800F1178->unk28, D_8020AD5C_func_800F1178->unk170);
+    s_func_800F1178.buf[0] = s_func_800F1178.f > D_801369D0_func_800F1178 ? 1 : 0;
+    s_func_800F1178.p = &((u8 (*)[2])D_8020AD68_func_800F1178->unk9C)[s_func_800F1178.buf[1]][s_func_800F1178.buf[0]];
+    s_func_800F1178.buf[2] = *s_func_800F1178.p;
+    if (s_func_800F1178.buf[2] == 0xFF) return 0;
+    if (D_8020FED4_func_800F1178 != 0 && s_func_800F1178.buf[0] != 0) { func_800F1B94_func_800F1178(s_func_800F1178.buf[2], 1);
+return 1;
+}
+    func_800ED978_func_800F1178(s_func_800F1178.buf[2]);
+    D_8020AD60_func_800F1178->unk6 &= 0xFFFD;
+    return 1;
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f57220/func_800F12B0.s")
 
@@ -489,7 +524,62 @@ int func_800F1520(void) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f57220/func_800F15E4.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f57220/func_800F1868.s")
+ 
+ 
+ 
+
+
+struct A_func_800F1868 { char pad[6];
+u8 unk6;
+char pad2[0x42-7];
+s16 unk42;
+};
+struct B_func_800F1868 { char pad[0x28];
+f32 unk28;
+char pad2[0x170-0x2C];
+f32 unk170;
+};
+struct C_func_800F1868 { char pad[0xA8];
+u8 *unkA8;
+};
+struct D_func_800F1868 { char pad[0x52];
+u8 unk52;
+char pad2[0x40A-0x53];
+u8 unk40A;
+};
+extern struct A_func_800F1868 *D_8020AD60_func_800F1868;
+extern struct B_func_800F1868 *D_8020AD5C_func_800F1868;
+extern struct C_func_800F1868 *D_8020AD68_func_800F1868;
+extern struct D_func_800F1868 *D_8020AD64_func_800F1868;
+extern f64 D_801369F0_func_800F1868;
+extern s32 D_8020FED4_func_800F1868;
+f32 func_800F5500_func_800F1868(f32, f32);
+void func_800F1B94_func_800F1868(s32, s32);
+void func_800ED978_func_800F1868(s32);
+s32 func_800F1868(void) {
+    struct { u8 *p;
+u8 buf[3];
+char pad[5];
+f32 f;
+} s_func_800F1868;
+    if (D_8020AD60_func_800F1868->unk42 & 0x100) { s_func_800F1868.buf[1] = 0;
+} else if (*(u8 *)&D_8020AD60_func_800F1868->unk42 & 2) { s_func_800F1868.buf[1] = 2;
+} else { s_func_800F1868.buf[1] = 1;
+}
+    s_func_800F1868.f = func_800F5500_func_800F1868(D_8020AD5C_func_800F1868->unk28, D_8020AD5C_func_800F1868->unk170);
+    s_func_800F1868.buf[0] = s_func_800F1868.f > D_801369F0_func_800F1868 ? 1 : 0;
+    s_func_800F1868.p = &((u8 (*)[2])D_8020AD68_func_800F1868->unkA8)[s_func_800F1868.buf[1]][s_func_800F1868.buf[0]];
+    s_func_800F1868.buf[2] = *s_func_800F1868.p;
+    if (s_func_800F1868.buf[2] == 0xFF) return 0;
+    if (D_8020FED4_func_800F1868 != 0 && s_func_800F1868.buf[0] != 0) { func_800F1B94_func_800F1868(s_func_800F1868.buf[2], 1);
+return 1;
+}
+    func_800ED978_func_800F1868(s_func_800F1868.buf[2]);
+    D_8020AD60_func_800F1868->unk6 &= 0xFFFD;
+    D_8020AD64_func_800F1868->unk52 = 0;
+    if (D_8020AD64_func_800F1868->unk40A < 0xA) D_8020AD64_func_800F1868->unk40A++;
+    return 1;
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f57220/func_800F19B4.s")
 
