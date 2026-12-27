@@ -561,8 +561,11 @@ segments:
     vram: 0x803AE800
     bss_size: 0x0
     subsegments:
-      - [0xFE810, c, ov5]
+      - [0xFE810, c, ov5_func_803AE800]
+      - [0xFE8FC, c, ov5_FE8FC]
       - [0x100280, data]
+      - [0x1002F0, data, rodata_func_803AE800]
+      - [0x100328, data]
       - { type: bss, vram: 0x803B0320 }
 
   - name: overlay4

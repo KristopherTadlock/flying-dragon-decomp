@@ -1,1 +1,37 @@
-[]
+[
+ {
+  "name": "func_803AE800",
+  "off": 1042448,
+  "size": 236
+ },
+ {
+  "name": "func_803AE8EC",
+  "off": 1042684,
+  "size": 36
+ },
+ {
+  "name": "func_803AEAE4",
+  "off": 1043188,
+  "size": 216
+ },
+ {
+  "name": "func_803B008C",
+  "off": 1048732,
+  "size": 88
+ },
+ {
+  "name": "func_803B00E4",
+  "off": 1048820,
+  "size": 112
+ },
+ {
+  "name": "func_803B0154",
+  "off": 1048932,
+  "size": 128
+ },
+ {
+  "name": "func_803B01D4",
+  "off": 1049060,
+  "size": 40
+ }
+]
