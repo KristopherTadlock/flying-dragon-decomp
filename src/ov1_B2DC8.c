@@ -1717,9 +1717,3 @@ void func_80326EA8(Obj_func_80326EA8 *arg0, s32 arg1, s32 arg2) {
         func_800AE038_func_80326EA8(D_80208290_func_80326EA8, arg0->unk4[arg1].x + 0x28, arg0->unk4[arg1].y + 0x28, 8, 8, 0x1C8, 0xE8, 0x11, -0x8000, 0x400, 0x400);
     }
 }
-
-#pragma GLOBAL_ASM("asm/nonmatchings/ov1_B2DC8/func_803270A0.s")
-
-#pragma GLOBAL_ASM("asm/nonmatchings/ov1_B2DC8/func_803274D8.s")
-
-#pragma GLOBAL_ASM("asm/nonmatchings/ov1_B2DC8/func_8032765C.s")

@@ -2,7 +2,107 @@
 
 #pragma GLOBAL_ASM("asm/nonmatchings/fF4C4/func_800A48C4.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/fF4C4/func_800A4CD4.s")
+
+
+
+
+
+
+
+
+typedef struct {
+    f32 x;
+    f32 y;
+    u8 c[3];
+} S_func_800A4CD4;
+extern s32 D_8013FB3C_func_800A4CD4;
+extern s32 D_8013FA00_func_800A4CD4;
+extern s32 D_80122460_func_800A4CD4;
+extern s32 D_8013FA24_func_800A4CD4;
+extern s32 D_8016B514_func_800A4CD4;
+extern s32 D_8013FA0C_func_800A4CD4;
+extern s32 D_8013FCD4_func_800A4CD4;
+extern s32 D_8013FD14_func_800A4CD4;
+extern s32 D_8013F960_func_800A4CD4;
+extern s32 D_8013F968_func_800A4CD4;
+extern u8 D_8012246C_func_800A4CD4;
+extern u8 D_80122470_func_800A4CD4;
+extern u8 D_80122474_func_800A4CD4;
+extern u8 D_8013F690_func_800A4CD4[];
+extern s32 D_8013F694_func_800A4CD4;
+extern s32 D_8013F698_func_800A4CD4;
+extern s32 D_8013F69C_func_800A4CD4;
+extern s32 D_8013F6A0_func_800A4CD4;
+extern s32 D_8013F6A4_func_800A4CD4;
+extern s32 D_8013F6A8_func_800A4CD4;
+extern u8 D_8013F6AC_func_800A4CD4[];
+extern s8 D_8013F6B0_func_800A4CD4[];
+extern s32 D_8013FB6C_func_800A4CD4;
+extern s32 D_8013FB70_func_800A4CD4;
+extern s32 D_8013FB74_func_800A4CD4;
+extern s32 D_8013FB78_func_800A4CD4;
+extern s32 D_8013FB7C_func_800A4CD4;
+extern s32 D_8013FB80_func_800A4CD4;
+extern s32 D_8013FB84_func_800A4CD4;
+extern f32 D_8013F870_func_800A4CD4;
+extern f32 D_8013F874_func_800A4CD4;
+void func_8009746C_func_800A4CD4();
+void func_80097880_func_800A4CD4();
+void func_80097A98_func_800A4CD4();
+void func_800A4CD4(void) {
+    S_func_800A4CD4 s;
+    D_8013FB3C_func_800A4CD4 = 0;
+    D_8013FA00_func_800A4CD4 = 0;
+    D_80122460_func_800A4CD4 = 0;
+    D_8013FA24_func_800A4CD4 = 0;
+    D_8016B514_func_800A4CD4 = 0;
+    D_8013FA0C_func_800A4CD4 = 0;
+    D_8013FCD4_func_800A4CD4 = 0;
+    D_8013FD14_func_800A4CD4 = 0;
+    D_8013F960_func_800A4CD4 = 5;
+    D_8013F968_func_800A4CD4 = -0x190;
+    D_8012246C_func_800A4CD4 = 0;
+    D_80122470_func_800A4CD4 = 0;
+    D_80122474_func_800A4CD4 = 0;
+    D_8013F690_func_800A4CD4[0] = 0xFF;
+    D_8013F690_func_800A4CD4[1] = 0xFF;
+    D_8013F690_func_800A4CD4[2] = 0xFF;
+    s.x = 0.0f;
+    s.y = 0.0f;
+    s.c[0] = 0xFF;
+    s.c[1] = 0xFF;
+    s.c[2] = 0xFF;
+    func_8009746C_func_800A4CD4(&s, &D_8013F698_func_800A4CD4, &D_8013F694_func_800A4CD4);
+    s.x = 90.0f;
+    s.y = 0.0f;
+    s.c[0] = 0xFF;
+    s.c[1] = 0xFF;
+    s.c[2] = 0xFF;
+    func_8009746C_func_800A4CD4(&s, &D_8013F6A0_func_800A4CD4, &D_8013F69C_func_800A4CD4);
+    s.x = 180.0f;
+    s.y = 0.0f;
+    s.c[0] = 0xFF;
+    s.c[1] = 0xFF;
+    s.c[2] = 0xFF;
+    func_8009746C_func_800A4CD4(&s, &D_8013F6A8_func_800A4CD4, &D_8013F6A4_func_800A4CD4);
+    D_8013F6B0_func_800A4CD4[2] = 0;
+    D_8013F6B0_func_800A4CD4[1] = D_8013F6B0_func_800A4CD4[2];
+    D_8013F6B0_func_800A4CD4[0] = D_8013F6B0_func_800A4CD4[1];
+    D_8013F6AC_func_800A4CD4[2] = 0;
+    D_8013F6AC_func_800A4CD4[1] = D_8013F6AC_func_800A4CD4[2];
+    D_8013F6AC_func_800A4CD4[0] = D_8013F6AC_func_800A4CD4[1];
+    D_8013FB6C_func_800A4CD4 = 0;
+    D_8013FB70_func_800A4CD4 = 0x3AC;
+    D_8013FB74_func_800A4CD4 = 0x3E8;
+    D_8013FB78_func_800A4CD4 = 0;
+    D_8013FB7C_func_800A4CD4 = 0;
+    D_8013FB80_func_800A4CD4 = 0;
+    D_8013FB84_func_800A4CD4 = 0xFF;
+    func_80097880_func_800A4CD4();
+    D_8013F870_func_800A4CD4 = 20.0f;
+    D_8013F874_func_800A4CD4 = 2000.0f;
+    func_80097A98_func_800A4CD4();
+}
 
      
 

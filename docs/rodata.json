@@ -115,6 +115,11 @@
   "size": 52
  },
  {
+  "func": "func_800D0BD0",
+  "off": 658032,
+  "size": 20
+ },
+ {
   "func": "func_800D37C0",
   "off": 658344,
   "size": 48
