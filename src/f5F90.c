@@ -13,7 +13,7 @@ void func_801040F0_func_8009B390();
 void func_80104160_func_8009B390();
 void func_801041D0_func_8009B390();
 void func_80104320_func_8009B390();
-void func_8009B578();
+void func_8009B578_func_8009B390();
 void func_8009B75C();
 void func_8009B8E0();
 void func_8009B390(S_func_8009B390 *a, unsigned char arg1, unsigned char arg2) {
@@ -37,7 +37,7 @@ void func_8009B390(S_func_8009B390 *a, unsigned char arg1, unsigned char arg2) {
     func_80104160_func_8009B390(4, a->unkAC, 0x29B);
     func_80104160_func_8009B390(9, a->unkE4, 0x29C);
     func_80104160_func_8009B390(14, a->unk74, 0x29D);
-    func_801041D0_func_8009B390(a->unk158, 0x13, func_8009B578, a, D_80142C10_func_8009B390, 0x78);
+    func_801041D0_func_8009B390(a->unk158, 0x13, func_8009B578_func_8009B390, a, D_80142C10_func_8009B390, 0x78);
     func_80104320_func_8009B390(a->unk158);
     func_801041D0_func_8009B390(a->unk308, 0x12, func_8009B75C, a, D_80144C10_func_8009B390, 0x6E);
     func_80104320_func_8009B390(a->unk308);
@@ -51,7 +51,25 @@ int func_8009B568(int arg0) {
 
 void *func_8009B570(void *a0) { return (char *)a0 + 0x3C; }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f5F90/func_8009B578.s")
+extern int D_80123110_func_8009B578;
+void func_80102070_func_8009B578();
+void func_8009B70C_func_8009B578();
+void func_8009B578(char *a0) {
+    int x;
+    x = 0;
+    while (1) {
+        func_80102070_func_8009B578(a0 + 0x74, &x, 1);
+        D_80123110_func_8009B578++;
+        switch (x) {
+        case 0x29A:
+            func_8009B70C_func_8009B578(a0, a0);
+            break;
+        case 0x29D:
+            func_8009B70C_func_8009B578(a0, a0 + 2);
+            break;
+        }
+    }
+}
 
 typedef struct B_func_8009B634 B_func_8009B634;
 typedef struct { char pad[0x668]; B_func_8009B634 *unk668; } A_func_8009B634;
