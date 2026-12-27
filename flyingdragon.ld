@@ -1414,12 +1414,14 @@ SECTIONS
         overlay5_TEXT_START = .;
         build/src/ov5_func_803AE800.o(.text);
         build/src/ov5_FE8FC.o(.text);
+        build/src/ov5_func_803B01FC.o(.text);
         . = ALIGN(., 16);
         overlay5_TEXT_END = .;
         overlay5_TEXT_SIZE = ABSOLUTE(overlay5_TEXT_END - overlay5_TEXT_START);
         overlay5_DATA_START = .;
         build/src/ov5_func_803AE800.o(.data);
         build/src/ov5_FE8FC.o(.data);
+        build/src/ov5_func_803B01FC.o(.data);
         build/asm/data/100280.data.o(.data);
         build/src/ov5_func_803AE800.o(.rodata);
         build/asm/data/100328.data.o(.data);
@@ -1428,6 +1430,7 @@ SECTIONS
         overlay5_DATA_SIZE = ABSOLUTE(overlay5_DATA_END - overlay5_DATA_START);
         overlay5_RODATA_START = .;
         build/src/ov5_FE8FC.o(.rodata);
+        build/src/ov5_func_803B01FC.o(.rodata);
         . = ALIGN(., 16);
         overlay5_RODATA_END = .;
         overlay5_RODATA_SIZE = ABSOLUTE(overlay5_RODATA_END - overlay5_RODATA_START);

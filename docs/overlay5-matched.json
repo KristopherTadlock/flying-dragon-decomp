@@ -15,9 +15,19 @@
   "size": 120
  },
  {
+  "name": "func_803AE988",
+  "off": 1042840,
+  "size": 124
+ },
+ {
   "name": "func_803AEAE4",
   "off": 1043188,
   "size": 216
+ },
+ {
+  "name": "func_803AEBBC",
+  "off": 1043404,
+  "size": 480
  },
  {
   "name": "func_803B008C",
@@ -38,5 +48,10 @@
   "name": "func_803B01D4",
   "off": 1049060,
   "size": 40
+ },
+ {
+  "name": "func_803B01FC",
+  "off": 1049100,
+  "size": 116
  }
 ]

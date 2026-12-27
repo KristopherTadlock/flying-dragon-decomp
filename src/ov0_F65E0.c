@@ -154,7 +154,36 @@ void func_8036E6C0(u16 *a0) {
     a0[i + 3] = 0xFFFC;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/ov0_F65E0/func_8036E834.s")
+       
+extern void func_8036E5A0_func_8036E834(void);
+extern void func_8036E5D4_func_8036E834(s32, s32);
+extern u16 D_80373BCC_func_8036E834[];
+s32 func_8036E834(u16 *p) { s32 len; s32 i; s32 j; s32 k; u16 sum; s32 bitpos; s32 mask; u16 *q;
+    func_8036E5A0_func_8036E834();
+    for (len = 0, q = p; len < 0x20; len++) {
+        if (*q == 0xFFFC || *q == 0xFFFA || *q == 0xFFF9) break;
+        q++;
+    }
+    if (len < 3) return 0;
+    len -= 3;
+    q = p;
+    sum = 0;
+    for (i = 0; i < len; i++) { sum = sum + *q * (i + 1); q++; }
+    if (p[i] != D_80373BCC_func_8036E834[(sum >> 10) & 0x1F]) return 0;
+    if (p[i + 1] != D_80373BCC_func_8036E834[(sum >> 5) & 0x1F]) return 0;
+    bitpos = 0;
+    if (p[i + 2] != D_80373BCC_func_8036E834[sum & 0x1F]) return 0;
+    for (i = 0; i < len; i++) {
+        for (j = 0; j < 0x20; j++) if (*p == D_80373BCC_func_8036E834[j]) break;
+        if (j >= 0x20) return 0;
+        for (k = 0, mask = 0x10; k < 5; k++, mask >>= 1) {
+            func_8036E5D4_func_8036E834(bitpos, j & mask);
+            bitpos++;
+        }
+        p++;
+    }
+    return 1;
+}
 
 
 

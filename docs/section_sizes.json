@@ -1402,11 +1402,14 @@
   "text": 272
  },
  "ov5_FE8FC": {
-  "text": 6532
+  "text": 6416
  },
  "ov5_func_803AE800": {
   "rodata": 56,
   "text": 236
+ },
+ "ov5_func_803B01FC": {
+  "text": 116
  },
  "ov6": {
   "text": 992

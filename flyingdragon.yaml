@@ -584,6 +584,7 @@ segments:
     subsegments:
       - [0xFE810, c, ov5_func_803AE800]
       - [0xFE8FC, c, ov5_FE8FC]
+      - [0x10020C, c, ov5_func_803B01FC]
       - [0x100280, data]
       - [0x1002F0, data, rodata_func_803AE800]
       - [0x100328, data]
