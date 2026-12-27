@@ -53,7 +53,64 @@ void func_800A5CA4(void) {
     }
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f107BC/func_800A5D14.s")
+extern void (*D_8012905C_func_800A5D14)(void);
+extern int D_80129298_func_800A5D14;
+extern int D_8013FA24_func_800A5D14;
+extern char D_8016B340_func_800A5D14;
+extern void (*D_8016B4CC_func_800A5D14)(void);
+extern void *D_8016B4D8_func_800A5D14;
+extern int D_8016B4DC_func_800A5D14;
+extern int D_802082A4_func_800A5D14;
+extern int D_802082BC_func_800A5D14;
+extern char D_4D0370[];
+extern char D_4F0420[];
+extern char D_89DEE0[];
+extern char D_8A41E0[];
+void func_800A5CA4_func_800A5D14(void);
+void func_80097248_func_800A5D14(void);
+void func_800973C4_func_800A5D14(void);
+int func_800967CC(void *, int, int);
+void func_800ACBFC(void *, int, int, int, int, int, int, int, int, int);
+void func_800AE8FC_func_800A5D14(void);
+void func_800A5EDC_func_800A5D14();
+void *func_80122324(int);
+void func_800A5D14(void) {
+    int v;
+    int start;
+    int size;
+    D_8012905C_func_800A5D14 = func_800A5CA4_func_800A5D14;
+    if (D_80129298_func_800A5D14 == 4) {
+        func_800973C4_func_800A5D14();
+    } else {
+        func_80097248_func_800A5D14();
+    }
+    if (D_80129298_func_800A5D14 == 3 && D_8016B4DC_func_800A5D14 != 0) {
+        D_8013FA24_func_800A5D14 = 1;
+    } else {
+        D_8013FA24_func_800A5D14 = 0xE;
+    }
+    func_800AE8FC_func_800A5D14();
+    start = (int) D_4D0370;
+    size = D_4F0420 - D_4D0370;
+    func_800ACBFC(&D_8016B340_func_800A5D14, func_800967CC((void *) start, 0, size), 0, 0, 0, 0, 0, 0, 0x400, 0x400);
+    D_8016B4D8_func_800A5D14 = func_80122324(0x14);
+    start = (int) D_89DEE0;
+    size = D_8A41E0 - D_89DEE0;
+    func_800ACBFC(D_8016B4D8_func_800A5D14, func_800967CC((void *) start, 0, size), 0, 0, 0, 0, 0, 0, 0x400, 0x400);
+    if (D_8016B4DC_func_800A5D14 == 1) {
+        D_802082A4_func_800A5D14 = D_802082BC_func_800A5D14 = 1;
+        func_800A5EDC_func_800A5D14();
+    }
+    if (D_80129298_func_800A5D14 == 3) {
+        D_802082A4_func_800A5D14 = D_802082BC_func_800A5D14 = 1;
+    }
+    if (D_80129298_func_800A5D14 == 4) {
+        D_802082BC_func_800A5D14 = 0;
+    }
+    if (D_8016B4CC_func_800A5D14 != 0) {
+        D_8016B4CC_func_800A5D14();
+    }
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f107BC/func_800A5EDC.s")
 

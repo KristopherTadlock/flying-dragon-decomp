@@ -672,7 +672,55 @@ void func_800A9A90(void) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f11CA0/func_800A9B20.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f11CA0/func_800A9DE8.s")
+       
+typedef struct { char pad[0x30]; s16 unk30; char pad2[0x13C]; s32 unk170; char pad3[0x2E8]; } S_func_800A9DE8;
+extern S_func_800A9DE8 D_8020B780_func_800A9DE8[];
+extern s32 D_8016B540_func_800A9DE8;
+extern s32 D_8016B544_func_800A9DE8;
+extern void *D_80129F28_func_800A9DE8;
+extern char D_8016B530_func_800A9DE8;
+extern s16 D_80208330_func_800A9DE8; extern s16 D_80208332_func_800A9DE8; extern s16 D_80208334_func_800A9DE8; extern s16 D_80208336_func_800A9DE8;
+extern s16 D_80208338_func_800A9DE8; extern s16 D_8020833A_func_800A9DE8; extern s16 D_8020833C_func_800A9DE8; extern s16 D_8020833E_func_800A9DE8;
+extern s16 D_80208340_func_800A9DE8; extern s16 D_80208342_func_800A9DE8;
+void func_800AC384_func_800A9DE8(s32, s32 *);
+void func_800AC91C_func_800A9DE8(S_func_800A9DE8 *, s32 *);
+s32 func_800A9DE8(void) {
+    if (D_8016B540_func_800A9DE8 == 0) {
+        return 0;
+    }
+    switch (D_8016B544_func_800A9DE8) {
+    case 0:
+        if ((((D_8020B780_func_800A9DE8[0].unk30 == 0) && (D_8020B780_func_800A9DE8[1].unk30 != 0) && !(D_8020B780_func_800A9DE8[1].unk30 == D_8020B780_func_800A9DE8[1].unk170)) ||
+             ((D_8020B780_func_800A9DE8[1].unk30 == 0) && (D_8020B780_func_800A9DE8[0].unk30 != 0) && !(D_8020B780_func_800A9DE8[0].unk30 == D_8020B780_func_800A9DE8[0].unk170))) &&
+            (D_80129F28_func_800A9DE8 == 0)) {
+        func_800AC91C_func_800A9DE8(D_8020B780_func_800A9DE8, &D_8016B544_func_800A9DE8);
+        D_80208330_func_800A9DE8 = 0x68;
+        D_80208332_func_800A9DE8 = 0x70;
+        D_80208334_func_800A9DE8 = 0x70;
+        D_80208336_func_800A9DE8 = 0x30;
+        D_80208338_func_800A9DE8 = 0;
+        D_8020833A_func_800A9DE8 = 0;
+        D_8020833C_func_800A9DE8 = 0;
+        D_8020833E_func_800A9DE8 = -0x100;
+        D_80208340_func_800A9DE8 = 0x400;
+        D_80208342_func_800A9DE8 = 0x400;
+        D_80129F28_func_800A9DE8 = &D_8016B530_func_800A9DE8;
+        D_8016B544_func_800A9DE8 += 1;
+        } else {
+            return 0;
+        }
+        break;
+    case 1:
+        func_800AC384_func_800A9DE8(0x21, &D_8016B544_func_800A9DE8);
+        D_8020833C_func_800A9DE8 = 0x10;
+        D_8016B544_func_800A9DE8 += 1;
+        break;
+    default:
+        D_8016B544_func_800A9DE8 += 1;
+        break;
+    }
+    return 1;
+}
 
 
 
