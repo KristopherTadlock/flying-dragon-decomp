@@ -14,7 +14,113 @@ void func_8032EA28(void) {
     }
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/ov1_C2828/func_8032EA9C.s")
+
+
+
+
+
+
+
+
+typedef struct { u8 pad[0x10]; s32 *p; } Seg_func_8032EA9C;
+extern s32 D_8013F97C_func_8032EA9C;
+extern s32 D_8013F984_func_8032EA9C;
+extern Seg_func_8032EA9C D_8016B310_func_8032EA9C;
+extern s32 D_80208290_func_8032EA9C;
+extern s32 D_8020C038_func_8032EA9C;
+extern s32 D_80355094_func_8032EA9C;
+extern u16 D_803551D0_func_8032EA9C[];
+extern s32 D_8035EAE8_func_8032EA9C;
+extern u8 D_8D6B10[];
+extern u8 D_8D6E00[];
+extern void func_80096450_func_8032EA9C(s32);
+extern s32 func_800967CC_func_8032EA9C(u8 *, s32, s32);
+extern void func_800AC384_func_8032EA9C(s32);
+extern void func_800ADA54_func_8032EA9C(s32 *);
+extern void func_800C1F70_func_8032EA9C(s32 *, s32, s32, s32, s32, s32, s32);
+extern void func_80326CF4_func_8032EA9C(s32 *, s32, s32);
+extern void func_803303A8_func_8032EA9C(s32, s32);
+extern void func_8033048C_func_8032EA9C(void);
+extern s32 func_80336140_func_8032EA9C(s32, s32);
+
+s32 func_8032EA9C(void) {
+    s32 i;
+    u8 *p;
+    s32 buttons;
+    s32 ret;
+    func_800ADA54_func_8032EA9C(&D_80208290_func_8032EA9C); func_800967CC_func_8032EA9C(D_8D6B10, *D_8016B310_func_8032EA9C.p, D_8D6E00 - D_8D6B10);
+    i = 0;
+    p = (u8 *)*D_8016B310_func_8032EA9C.p + 0x328;
+    do {
+        i++;
+        p += 2;
+        *(u16 *)(p - 2) = *(u16 *)(p + 0x9E);
+        *(u16 *)(p + 0x9E) = *(u16 *)(p + 0x4E) = 0;
+    } while (i < 0x16);
+    func_800C1F70_func_8032EA9C(&D_80208290_func_8032EA9C, 6, 4, 0x810B, 0, 0, 0x9000);
+    if (D_8020C038_func_8032EA9C == 0) {
+        func_800C1F70_func_8032EA9C(&D_80208290_func_8032EA9C, 0x1C, 3, 0x84C, 6, 4, 0);
+    } else {
+        func_800C1F70_func_8032EA9C(&D_80208290_func_8032EA9C, 0x1C, 3, 0x852, 6, 4, 0);
+    }
+    func_803303A8_func_8032EA9C(D_8020C038_func_8032EA9C, 1);
+    func_8033048C_func_8032EA9C();
+    func_800C1F70_func_8032EA9C(&D_80208290_func_8032EA9C, 6, 6, 0x80CC, 0, 0, 0);
+    func_800C1F70_func_8032EA9C(&D_80208290_func_8032EA9C, 0x11, 6, func_80336140_func_8032EA9C(0x50, D_8020C038_func_8032EA9C) + 0xE000, 3, 1, 0);
+    func_800C1F70_func_8032EA9C(&D_80208290_func_8032EA9C, 0x14, 6, 0x634, 1, 2, 0);
+    func_800C1F70_func_8032EA9C(&D_80208290_func_8032EA9C, 0x15, 6, 0xE064, 3, 0, 0x9000);
+    func_800C1F70_func_8032EA9C(&D_80208290_func_8032EA9C, 6, 8, 0x80CD, 0, 0, 0);
+    func_800C1F70_func_8032EA9C(&D_80208290_func_8032EA9C, 0x11, 8, func_80336140_func_8032EA9C(0x51, D_8020C038_func_8032EA9C) + 0xE000, 3, 1, 0);
+    func_800C1F70_func_8032EA9C(&D_80208290_func_8032EA9C, 0x14, 8, 0x634, 1, 2, 0);
+    func_800C1F70_func_8032EA9C(&D_80208290_func_8032EA9C, 0x15, 8, 0xE064, 3, 0, 0x9000);
+    func_800C1F70_func_8032EA9C(&D_80208290_func_8032EA9C, 4, 0x15, D_803551D0_func_8032EA9C[D_8035EAE8_func_8032EA9C], 0, 3, 0);
+    func_80326CF4_func_8032EA9C(&D_80355094_func_8032EA9C, D_8035EAE8_func_8032EA9C, 0);
+    i = 0;
+    while (1) {
+        func_80096450_func_8032EA9C(0);
+        if (D_8020C038_func_8032EA9C == 0) {
+            buttons = D_8013F97C_func_8032EA9C;
+        } else {
+            buttons = D_8013F984_func_8032EA9C;
+        }
+        if (buttons & 0x8000) {
+            func_800AC384_func_8032EA9C(0x1F);
+            ret = 1;
+            break;
+        }
+        if (buttons & 0x4000) {
+            func_800AC384_func_8032EA9C(0xC9);
+            ret = 0;
+            break;
+        }
+        if (buttons & 0xC00) {
+            func_800AC384_func_8032EA9C(0x1F);
+            if (buttons & 0x800) {
+                buttons = 0;
+                if (D_8035EAE8_func_8032EA9C == 0) {
+                    buttons = 0x80;
+                } else {
+                    D_8035EAE8_func_8032EA9C--;
+                }
+            } else {
+                buttons = 0;
+                if (D_8035EAE8_func_8032EA9C == 1) {
+                    buttons = 0x80;
+                } else {
+                    D_8035EAE8_func_8032EA9C++;
+                }
+            }
+            func_80326CF4_func_8032EA9C(&D_80355094_func_8032EA9C, D_8035EAE8_func_8032EA9C, 0);
+            if (buttons != 0x80) {
+                func_800C1F70_func_8032EA9C(&D_80208290_func_8032EA9C, 4, 0x15, D_803551D0_func_8032EA9C[D_8035EAE8_func_8032EA9C], 0, 3, 0);
+            }
+        }
+        i++;
+        i %= 20;
+        func_80326CF4_func_8032EA9C(&D_80355094_func_8032EA9C, D_8035EAE8_func_8032EA9C, 0);
+    }
+    return ret;
+}
 
 
 
