@@ -1033,7 +1033,17 @@ void func_80343E08(s32 arg0, Arg_func_80343E08 *arg1) {
     }
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/ov1_D4980/func_80343ECC.s")
+       
+typedef struct { s32 unk0; s16 *unk4; } Item_func_80343ECC;
+typedef struct { s32 unk0; s16 unk4; s16 unk6; s32 unk8; s32 unkC; Item_func_80343ECC *unk10; } Entry_func_80343ECC;
+extern Entry_func_80343ECC D_8035A800_func_80343ECC[];
+extern void func_8033B734_func_80343ECC(s32);
+extern void func_8033B6C4_func_80343ECC(s32, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16);
+s32 func_80343ECC(s32 arg0){Item_func_80343ECC *item; s16 *ptr; s32 idx;
+idx=D_8035A800_func_80343ECC[arg0].unk8;
+if(D_8035A800_func_80343ECC[arg0].unkC==0){D_8035A800_func_80343ECC[arg0].unk8++; item=&D_8035A800_func_80343ECC[arg0].unk10[idx]; D_8035A800_func_80343ECC[arg0].unkC=item->unk0; if(D_8035A800_func_80343ECC[arg0].unkC==0xFFFF) return 1;}else{D_8035A800_func_80343ECC[arg0].unkC--; item=&D_8035A800_func_80343ECC[arg0].unk10[idx];}
+ptr=item->unk4; if(ptr==0){func_8033B734_func_80343ECC(D_8035A800_func_80343ECC[arg0].unk0); return 0;}
+func_8033B6C4_func_80343ECC(D_8035A800_func_80343ECC[arg0].unk0, ptr[0]+D_8035A800_func_80343ECC[arg0].unk4, ptr[1]+D_8035A800_func_80343ECC[arg0].unk6, ptr[2],ptr[3],ptr[4],ptr[5],ptr[6],ptr[7],ptr[8],ptr[9]); return 0;}
 
 
 typedef struct { s32 state; s32 f4; s32 f8; s32 fC; } S_func_80343FD8;
