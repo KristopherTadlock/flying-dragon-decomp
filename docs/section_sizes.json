@@ -38,8 +38,8 @@
  "A0324.data": {
   "data": 12
  },
- "A034C.data": {
-  "data": 320
+ "A0460.data": {
+  "data": 44
  },
  "A04B8.data": {
   "data": 36
@@ -224,6 +224,10 @@
   "rodata": 28,
   "text": 688
  },
+ "f1F0D0_func_800B9998": {
+  "rodata": 276,
+  "text": 756
+ },
  "f1F0D0_func_800BB008": {
   "rodata": 44,
   "text": 556
@@ -236,7 +240,10 @@
   "text": 3468
  },
  "f244A0": {
-  "text": 5992
+  "text": 248
+ },
+ "f2488C": {
+  "text": 4988
  },
  "f25E34": {
   "text": 12624
