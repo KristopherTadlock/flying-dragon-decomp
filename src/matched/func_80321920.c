@@ -1,0 +1,116 @@
+typedef signed char s8;
+typedef unsigned char u8;
+typedef short s16;
+typedef unsigned short u16;
+typedef int s32;
+typedef unsigned int u32;
+typedef float f32;
+typedef double f64;
+struct S { u16 unk0; s16 unk2; s16 unk4; s16 unk6; s16 unk8; s16 unkA; u8 unkC; u8 unkD; u8 unkE; u8 unkF; };
+extern struct S D_80122450;
+extern s32 D_8013F97C;
+extern s32 D_8013F984;
+extern s32 D_80208290;
+extern s32 D_802082A4;
+extern s32 D_802082A8;
+extern s32 D_802082BC;
+extern s32 D_8020AAA4;
+extern s32 D_8035E77C;
+extern void func_80096450(s32);
+extern void func_800995AC(s32, s32);
+extern void func_80099650(s32);
+extern void func_8009F9A8(s32);
+extern void func_800AB910(s32);
+extern void func_800AB9B4(void);
+extern void func_800ABA5C(void);
+extern void func_800AC384(s32);
+extern void func_800ACA94(void);
+extern void func_800ADA54(s32 *);
+extern void func_800C1F70(s32 *, s32, s32, s32, s32, s32, s32);
+extern void func_80321CB0(s32);
+extern void func_80321D50(void);
+extern void func_80322108(void);
+s32 func_80321920(void) {
+    s32 state;
+    s32 timer;
+    s32 input;
+    s32 result[1];
+    func_800AB910(0x10);
+    func_80099650(0xC);
+    func_8009F9A8(6);
+    func_800ADA54(&D_802082A8);
+    func_800C1F70(&D_80208290, 0xF, 2, 0x8181, 0, 0, 0);
+    func_80322108();
+    if (D_8020AAA4 & 0x80) {
+        func_800C1F70(&D_80208290, 0xC, 0xE, 0xA44, 4, 4, 0);
+    } else {
+        func_800C1F70(&D_80208290, 0xC, 0xE, 0xA40, 4, 4, 0);
+    }
+    func_800C1F70(&D_80208290, 0x10, 0xE, 0xA78, 4, 4, 0);
+    func_800C1F70(&D_80208290, 0x14, 0xE, 0xB40, 8, 4, 0);
+    func_80321D50();
+    func_800AB9B4();
+    D_802082A4 = D_802082BC = 1;
+    func_800995AC(1, 0xC);
+    D_8035E77C = 0;
+    result[0] = 0;
+    timer = 0;
+    state = 0;
+    while (1) {
+        func_80096450(0);
+        switch (state) {
+        default:
+            break;
+        case 0:
+            timer++;
+            input = D_8013F97C | D_8013F984;
+            if ((input & 0x9000) || timer == 0x4000) {
+                state++;
+            }
+            break;
+        case 1:
+            D_80122450.unk0 = 1;
+            D_80122450.unk2 = 0;
+            D_80122450.unk4 = 0;
+            D_80122450.unk6 = 0;
+            D_80122450.unk8 = 0x140;
+            D_80122450.unkA = 0xF0;
+            D_80122450.unkC = D_80122450.unkD = D_80122450.unkE = 0;
+            D_80122450.unkF = 0xC0;
+            func_800C1F70(&D_802082A8, 0xC, 0x10, 0x80BE, 0, 0, 0);
+            timer = 0;
+            func_800C1F70(&D_802082A8, 0x11, 0x12, 0x80BF, 0, 0, 0);
+            func_800C1F70(&D_802082A8, 0x11, 0x14, 0x80C0, 0, 0, 0);
+            func_80321CB0(0);
+            state++;
+            break;
+        case 2:
+            input = D_8013F97C | D_8013F984;
+            if (input & 0xC00) {
+                func_800AC384(0x1F);
+                func_80321CB0(1);
+                D_8035E77C ^= 1;
+                func_80321CB0(1);
+            }
+            if (input & 0x8000) {
+                func_800AC384(0x1F);
+                state++;
+                result[0] = D_8035E77C ^ 1;
+            }
+            timer = (timer + 1) % 20;
+            if (timer < 0xA) {
+                func_80321CB0(0);
+            } else {
+                func_80321CB0(1);
+            }
+            break;
+        }
+        if (state == 3) {
+            break;
+        }
+        func_80321D50();
+    }
+    func_800ACA94();
+    func_800ABA5C();
+    return result[0];
+}
