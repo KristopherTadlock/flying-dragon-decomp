@@ -414,7 +414,7 @@ extern s32 D_8035EB5C_func_80335D3C;
 extern s32 D_8035EBA4_func_80335D3C;
 void func_800C1F70_func_80335D3C(s32 *, s32, s32, s32, s32, s32, s32);
 s32 func_80339D50_func_80335D3C(s32);
-s32 func_80339E00(s32, s32, s32);
+s32 func_80339E00_func_80335D3C(s32, s32, s32);
 s32 func_8033A01C_func_80335D3C(s32, s32, s32);
 void func_8033A140_func_80335D3C(s32, s32);
 void func_8033A944_func_80335D3C(s32, s32, s32, s32, s32, s32, s32);
@@ -430,26 +430,26 @@ void func_80335D3C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     switch (arg1) {
     case 0:
         total = func_8033A01C_func_80335D3C(D_8020C038_func_80335D3C, D_8035EB5C_func_80335D3C, D_8035EBA4_func_80335D3C);
-        total = func_80339E00(D_8020C038_func_80335D3C, D_8035EB5C_func_80335D3C, 1) + total;
-        total = func_80339E00(D_8020C038_func_80335D3C, D_8035EB5C_func_80335D3C, 2) + total;
-        total = func_80339E00(D_8020C038_func_80335D3C, D_8035EB5C_func_80335D3C, 3) + total;
+        total = func_80339E00_func_80335D3C(D_8020C038_func_80335D3C, D_8035EB5C_func_80335D3C, 1) + total;
+        total = func_80339E00_func_80335D3C(D_8020C038_func_80335D3C, D_8035EB5C_func_80335D3C, 2) + total;
+        total = func_80339E00_func_80335D3C(D_8020C038_func_80335D3C, D_8035EB5C_func_80335D3C, 3) + total;
         break;
     case 1:
-        total = func_80339E00(D_8020C038_func_80335D3C, D_8035EB5C_func_80335D3C, 0);
+        total = func_80339E00_func_80335D3C(D_8020C038_func_80335D3C, D_8035EB5C_func_80335D3C, 0);
         total = func_8033A01C_func_80335D3C(D_8020C038_func_80335D3C, D_8035EB5C_func_80335D3C, D_8035EBA4_func_80335D3C) + total;
-        total = func_80339E00(D_8020C038_func_80335D3C, D_8035EB5C_func_80335D3C, 2) + total;
-        total = func_80339E00(D_8020C038_func_80335D3C, D_8035EB5C_func_80335D3C, 3) + total;
+        total = func_80339E00_func_80335D3C(D_8020C038_func_80335D3C, D_8035EB5C_func_80335D3C, 2) + total;
+        total = func_80339E00_func_80335D3C(D_8020C038_func_80335D3C, D_8035EB5C_func_80335D3C, 3) + total;
         break;
     case 2:
-        total = func_80339E00(D_8020C038_func_80335D3C, D_8035EB5C_func_80335D3C, 0);
-        total = func_80339E00(D_8020C038_func_80335D3C, D_8035EB5C_func_80335D3C, 1) + total;
+        total = func_80339E00_func_80335D3C(D_8020C038_func_80335D3C, D_8035EB5C_func_80335D3C, 0);
+        total = func_80339E00_func_80335D3C(D_8020C038_func_80335D3C, D_8035EB5C_func_80335D3C, 1) + total;
         total = func_8033A01C_func_80335D3C(D_8020C038_func_80335D3C, D_8035EB5C_func_80335D3C, D_8035EBA4_func_80335D3C) + total;
-        total = func_80339E00(D_8020C038_func_80335D3C, D_8035EB5C_func_80335D3C, 3) + total;
+        total = func_80339E00_func_80335D3C(D_8020C038_func_80335D3C, D_8035EB5C_func_80335D3C, 3) + total;
         break;
     case 3:
-        total = func_80339E00(D_8020C038_func_80335D3C, D_8035EB5C_func_80335D3C, 0);
-        total = func_80339E00(D_8020C038_func_80335D3C, D_8035EB5C_func_80335D3C, 1) + total;
-        total = func_80339E00(D_8020C038_func_80335D3C, D_8035EB5C_func_80335D3C, 2) + total;
+        total = func_80339E00_func_80335D3C(D_8020C038_func_80335D3C, D_8035EB5C_func_80335D3C, 0);
+        total = func_80339E00_func_80335D3C(D_8020C038_func_80335D3C, D_8035EB5C_func_80335D3C, 1) + total;
+        total = func_80339E00_func_80335D3C(D_8020C038_func_80335D3C, D_8035EB5C_func_80335D3C, 2) + total;
         total = func_8033A01C_func_80335D3C(D_8020C038_func_80335D3C, D_8035EB5C_func_80335D3C, D_8035EBA4_func_80335D3C) + total;
         break;
     }
@@ -1126,7 +1126,37 @@ s32 func_80339D90(s32 a0, s32 a1) {
     return s0;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/ov1_C2828/func_80339E00.s")
+       
+extern u8 D_80213E0E_func_80339E00[][11][6];
+extern u16 D_802140CE_func_80339E00[][100][9];
+extern u16 D_80212CDE_func_80339E00[][11][100];
+void func_800CB6A0_func_80339E00(s32, void *, s32);
+s32 func_80339D10_func_80339E00(s32);
+s32 func_80339E00(s32 arg0, s32 arg1, s32 arg2) {
+    s32 ret; s32 v; struct { s32 unk0; u8 unk4; char pad[0x17]; } buf_func_80339E00; s16 add;
+    ret = 0;
+    switch (arg2) {
+    case 0: ret = D_80213E0E_func_80339E00[arg0][arg1][0]; break;
+    case 1: ret = D_80213E0E_func_80339E00[arg0][arg1][1]; break;
+    case 2: ret = D_80213E0E_func_80339E00[arg0][arg1][2]; break;
+    case 3: ret = D_80213E0E_func_80339E00[arg0][arg1][3]; break;
+    }
+    if (ret != 0xFF) {
+        ret = D_802140CE_func_80339E00[arg0][ret][0];
+        func_800CB6A0_func_80339E00(ret, &buf_func_80339E00, arg2);
+        v = func_80339D10_func_80339E00(D_80212CDE_func_80339E00[arg0][arg1][ret]);
+switch (buf_func_80339E00.unk4) {
+        case 0: add = 8; break;
+        case 1: add = 6; break;
+        case 2: add = 4; break;
+        case 3: add = 2; break;
+        default: add = 0; break;
+        } ret = v + add;
+    } else {
+        ret = 0;
+    }
+    return ret;
+}
 
 
 

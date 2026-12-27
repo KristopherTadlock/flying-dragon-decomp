@@ -1,6 +1,32 @@
 #include "common.h"
 
-#pragma GLOBAL_ASM("asm/nonmatchings/ov1_E0BCC/func_8034CDCC.s")
+       
+extern s32 D_8035ACF4_func_8034CDCC;
+extern s32 D_8020C038_func_8034CDCC;
+extern s32 D_8013F984_func_8034CDCC;
+extern s32 D_8013F97C_func_8034CDCC;
+extern s32 D_8013F980_func_8034CDCC;
+extern s32 D_8013F974_func_8034CDCC;
+void func_800A56BC_func_8034CDCC(s32);
+void func_80096450_func_8034CDCC(s32);
+void func_8033B754_func_8034CDCC(s32);
+void func_8034CDCC(void) {
+    s32 i;
+    s32 v0;
+    s32 v1;
+    D_8035ACF4_func_8034CDCC = 0;
+    func_800A56BC_func_8034CDCC(0x10);
+    i = 0;
+loop:
+    func_80096450_func_8034CDCC(0);
+    if (D_8020C038_func_8034CDCC == 0) { v0 = D_8013F97C_func_8034CDCC; } else { v0 = D_8013F984_func_8034CDCC; }
+    if (D_8020C038_func_8034CDCC == 0) { v1 = D_8013F974_func_8034CDCC & 0xFFFF; } else { v1 = D_8013F980_func_8034CDCC & 0xFFFF; }
+    v0 |= v1;
+    if (v0 & 0x4000) { D_8035ACF4_func_8034CDCC = 1; }
+    func_8033B754_func_8034CDCC(0);
+    i++;
+    if (i < 32) goto loop;
+}
 
        
 extern s32 D_802082BC_func_8034CEDC; extern s32 D_802082C0_func_8034CEDC; extern s32 D_802082A4_func_8034CEDC;
