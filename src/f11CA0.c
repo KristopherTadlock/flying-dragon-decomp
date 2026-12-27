@@ -674,4 +674,83 @@ void func_800A9A90(void) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f11CA0/func_800A9DE8.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f11CA0/func_800A9F58.s")
+
+
+
+
+
+
+
+
+typedef struct {
+    u16 f0;
+    u8 pad2[5];
+    s8 f7;
+    u8 pad8[2];
+} E_func_800A9F58;
+typedef struct {
+    u8 pad0[0x54];
+    s32 f54;
+    s32 f58;
+} A_func_800A9F58;
+typedef struct {
+    u8 pad0[0xE4];
+    s32 fE4;
+    u8 padE8[0x214];
+} B_func_800A9F58;
+typedef struct {
+    u8 pad0[0x1F8];
+    E_func_800A9F58 arr[2];
+    u8 pad20C[0x250];
+} C_func_800A9F58;
+extern A_func_800A9F58 D_8020FE80_func_800A9F58;
+extern B_func_800A9F58 D_8020AEA8_func_800A9F58[];
+extern C_func_800A9F58 D_8020B780_func_800A9F58[];
+extern u8 D_8020C268_func_800A9F58;
+extern u8 D_8020C269_func_800A9F58;
+extern s32 D_8020917C_func_800A9F58;
+void func_800A9F58(s32 idx) {
+    s32 i;
+    B_func_800A9F58 *b;
+    E_func_800A9F58 *e;
+    s32 v;
+    i = 0;
+    if (D_8020FE80_func_800A9F58.f54 == 0) {
+        b = &D_8020AEA8_func_800A9F58[idx];
+        b->fE4 = 6;
+    } else {
+        if (idx != 0) {
+            b = &D_8020AEA8_func_800A9F58[idx];
+            b->fE4 = D_8020C269_func_800A9F58;
+        } else {
+            b = &D_8020AEA8_func_800A9F58[idx];
+            b->fE4 = D_8020C268_func_800A9F58;
+        }
+        for (i = 0; i < 2; i++) {
+            e = i != 0 ? &D_8020B780_func_800A9F58[idx].arr[0] : &D_8020B780_func_800A9F58[idx].arr[1];
+            if (e->f0 == 0x36 || e->f0 == 0x37) {
+                b->fE4 = b->fE4 + e->f7 / 2 + 1;
+                if (b->fE4 >= 8) {
+                    b->fE4 = 7;
+                }
+            }
+            e = i != 0 ? &D_8020B780_func_800A9F58[idx ^ 1].arr[0] : &D_8020B780_func_800A9F58[idx ^ 1].arr[1];
+            if (e->f0 == 0x38 || e->f0 == 0x39) {
+                b->fE4 = b->fE4 - e->f7 / 2 - 1;
+                if (b->fE4 < 0) {
+                    b->fE4 = 0;
+                }
+            }
+        }
+    }
+    if (D_8020FE80_func_800A9F58.f58 == 1 || D_8020FE80_func_800A9F58.f58 == 3) {
+        goto end;
+    }
+    b->fE4 += (D_8020917C_func_800A9F58 < 4 ? 0 : D_8020917C_func_800A9F58 < 10 ? 1 : 2);
+    if (b->fE4 >= 8) {
+        b->fE4 = 7;
+    }
+end:
+    v = i;
+    return;
+}

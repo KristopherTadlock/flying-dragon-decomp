@@ -360,7 +360,38 @@ int func_80098E70(int a) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f1050/func_80098E8C.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f1050/func_80098EDC.s")
+
+
+
+
+
+
+
+
+struct G_func_80098EDC { s32 w0; s32 w1; };
+extern s32 D_80122420_func_80098EDC;
+extern s32 D_80122424_func_80098EDC;
+extern u32 D_8012242C_func_80098EDC;
+extern u32 D_80122430_func_80098EDC;
+extern u32 D_80122434_func_80098EDC;
+extern u32 D_80122438_func_80098EDC;
+extern s32 D_8013F6C8_func_80098EDC;
+extern s32 D_8013F710_func_80098EDC;
+extern s32 D_8013F750_func_80098EDC;
+extern s32 D_13F750;
+extern struct G_func_80098EDC *D_801696C8_func_80098EDC;
+void func_801036B4(s32 *, f32, f32, f32, f32, f32, f32, f32);
+void func_80103298_func_80098EDC(s32 *, f32, f32, f32, f32, f32, f32, f32, f32, f32);
+void func_801038A8_func_80098EDC();
+void func_80098EDC(void) {
+    func_801036B4(&D_8013F6C8_func_80098EDC, 0.0f, (f32) D_80122420_func_80098EDC, 0.0f, (f32) D_80122424_func_80098EDC, -1.0f, 10.0f, 1.0f);
+    func_80103298_func_80098EDC(&D_8013F710_func_80098EDC, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f);
+    { struct G_func_80098EDC *_g = D_801696C8_func_80098EDC++; _g->w0 = 0x01030040; _g->w1 = (s32) &D_8013F6C8_func_80098EDC; }
+    { struct G_func_80098EDC *_g = D_801696C8_func_80098EDC++; _g->w0 = 0x01010040; _g->w1 = (s32) &D_8013F710_func_80098EDC; }
+    func_801038A8_func_80098EDC(&D_8013F750_func_80098EDC);
+    { struct G_func_80098EDC *_g = D_801696C8_func_80098EDC++; _g->w0 = 0x01020040; _g->w1 = (s32) &D_13F750; }
+    { struct G_func_80098EDC *_g = D_801696C8_func_80098EDC++; _g->w0 = 0xED000000 | (((s32) ((f32) D_8012242C_func_80098EDC * 4.0f) & 0xFFF) << 12) | ((s32) ((f32) D_80122430_func_80098EDC * 4.0f) & 0xFFF); _g->w1 = (((s32) ((f32) D_80122434_func_80098EDC * 4.0f) & 0xFFF) << 12) | ((s32) ((f32) D_80122438_func_80098EDC * 4.0f) & 0xFFF); }
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f1050/func_80099130.s")
 
