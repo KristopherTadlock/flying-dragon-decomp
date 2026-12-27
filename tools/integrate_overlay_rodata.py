@@ -104,9 +104,9 @@ def try_at(cand, func, info, rom, tvram, opt="-O2"):
             f"SECTIONS {{ .text {vram:#x} : {{ *(.text) }} "
             f".rodata {tvram:#x} : {{ *(.rodata) }} }}\n")
         defsyms = []
-        for sym in sorted(set(re.findall(r"\b(?:D|func)_[0-9A-F]{8}\b", code))):
+        for sym in sorted(set(re.findall(r"\b(?:D_[0-9A-F]{6,8}|func_[0-9A-F]{8})\b", code))):
             if sym != func:
-                defsyms.append(f"--defsym={sym}=0x{sym[-8:]}")
+                defsyms.append(f"--defsym={sym}=0x{sym.split('_', 1)[1]}")
         elf = td / "t.elf"
         r = subprocess.run(["ld.lld", "-o", str(elf), str(obj),
                             "-T", str(script)] + defsyms,
