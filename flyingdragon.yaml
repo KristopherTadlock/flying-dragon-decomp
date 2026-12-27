@@ -533,8 +533,18 @@ segments:
       - [0xECA60, data]
       - { type: bss, vram: 0x8035A780 }
 
-  - type: bin
+  - name: overlay0
+    type: code
     start: 0xEE580
-    follows_vram: overlay1
+    vram: 0x803659F0
+    bss_size: 0x440
+    subsegments:
+      - [0xEE580, c, ov0]
+      - [0xFB3F0, data]
+      - { type: bss, vram: 0x80375C80 }
+
+  - type: bin
+    start: 0xFE810
+    follows_vram: overlay0
 
   - [0xC00000]

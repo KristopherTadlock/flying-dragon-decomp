@@ -1304,19 +1304,57 @@ SECTIONS
     overlay1_ROM_END = __romPos;
     overlay1_VRAM_END = .;
 
-    EE580_ROM_START = __romPos;
-    EE580_VRAM = ADDR(.EE580);
-    .EE580 overlay1_VRAM_END : AT(EE580_ROM_START) SUBALIGN(16)
+    overlay0_ROM_START = __romPos;
+    overlay0_VRAM = ADDR(.overlay0);
+    .overlay0 0x803659F0 : AT(overlay0_ROM_START) SUBALIGN(4)
     {
         FILL(0x00000000);
-        EE580_DATA_START = .;
-        build/assets/EE580.o(.data);
-        EE580_DATA_END = .;
-        EE580_DATA_SIZE = ABSOLUTE(EE580_DATA_END - EE580_DATA_START);
+        overlay0_TEXT_START = .;
+        build/src/ov0.o(.text);
+        . = ALIGN(., 16);
+        overlay0_TEXT_END = .;
+        overlay0_TEXT_SIZE = ABSOLUTE(overlay0_TEXT_END - overlay0_TEXT_START);
+        overlay0_DATA_START = .;
+        build/src/ov0.o(.data);
+        build/asm/data/FB3F0.data.o(.data);
+        . = ALIGN(., 16);
+        overlay0_DATA_END = .;
+        overlay0_DATA_SIZE = ABSOLUTE(overlay0_DATA_END - overlay0_DATA_START);
+        overlay0_RODATA_START = .;
+        build/src/ov0.o(.rodata);
+        . = ALIGN(., 16);
+        overlay0_RODATA_END = .;
+        overlay0_RODATA_SIZE = ABSOLUTE(overlay0_RODATA_END - overlay0_RODATA_START);
     }
-    __romPos += SIZEOF(.EE580);
-    EE580_ROM_END = __romPos;
-    EE580_VRAM_END = .;
+    overlay0_bss_VRAM = ADDR(.overlay0_bss);
+    .overlay0_bss (NOLOAD) : SUBALIGN(16)
+    {
+        FILL(0x00000000);
+        overlay0_BSS_START = .;
+        build/asm/data/FE810.bss.o(.bss);
+        . = ALIGN(., 16);
+        overlay0_BSS_END = .;
+        overlay0_BSS_SIZE = ABSOLUTE(overlay0_BSS_END - overlay0_BSS_START);
+    }
+    __romPos += SIZEOF(.overlay0);
+    __romPos = ALIGN(__romPos, 16);
+    . = ALIGN(., 16);
+    overlay0_ROM_END = __romPos;
+    overlay0_VRAM_END = .;
+
+    FE810_ROM_START = __romPos;
+    FE810_VRAM = ADDR(.FE810);
+    .FE810 overlay0_VRAM_END : AT(FE810_ROM_START) SUBALIGN(16)
+    {
+        FILL(0x00000000);
+        FE810_DATA_START = .;
+        build/assets/FE810.o(.data);
+        FE810_DATA_END = .;
+        FE810_DATA_SIZE = ABSOLUTE(FE810_DATA_END - FE810_DATA_START);
+    }
+    __romPos += SIZEOF(.FE810);
+    FE810_ROM_END = __romPos;
+    FE810_VRAM_END = .;
 
     /DISCARD/ :
     {

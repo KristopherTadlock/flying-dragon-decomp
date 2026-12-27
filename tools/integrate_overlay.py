@@ -4,7 +4,7 @@
 Usage: integrate_overlay.py N
 Like integrate_wave.py but for docs/overlay1-*.json. Exact IDO 5.3
 -O1/-O2/-O3 MATCH candidates are copied to src/matched/ and added to
-docs/overlay1-matched.json; -O1/-O3-only matches recorded in
+docs/overlay{ov}-matched.json; -O1/-O3-only matches recorded in
 docs/o1.json / docs/o3.json (gen_src splits those pieces). Then
 regenerates src. Caller runs make split + verify + commit.
 Rodata-modulo overlay matches are NOT integrated yet (no overlay
@@ -20,13 +20,14 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 wave = sys.argv[1]
-funcs = {f["name"]: f for f in json.loads((ROOT / "docs/overlay1-functions.json").read_text())}
+ov = sys.argv[2] if len(sys.argv) > 2 else "1"
+funcs = {f["name"]: f for f in json.loads((ROOT / f"docs/overlay{ov}-functions.json").read_text())}
 known = {}
 for line in (ROOT / "undefined_syms.txt").read_text().splitlines():
     m = re.match(r"(\w+)\s*=\s*(0x[0-9a-fA-F]+)", line)
     if m:
         known[m.group(1)] = m.group(2)
-reg = {e["name"]: e for e in json.loads((ROOT / "docs/overlay1-matched.json").read_text())}
+reg = {e["name"]: e for e in json.loads((ROOT / f"docs/overlay{ov}-matched.json").read_text())}
 o1_path = ROOT / "docs" / "o1.json"
 o1 = set(json.loads(o1_path.read_text())) if o1_path.exists() else set()
 o3_path = ROOT / "docs" / "o3.json"
@@ -63,11 +64,11 @@ for c in sorted(pathlib.Path("/tmp").glob(f"fd-wave{wave}-*/*.c")):
     else:
         m = re.search(r"IDO 5\.3 -O2 -mips2: (\d+) bytes, (\d+) byte diffs", out)
         other.append((name, m.group(2) if m else "err"))
-(ROOT / "docs/overlay1-matched.json").write_text(
+(ROOT / f"docs/overlay{ov}-matched.json").write_text(
     json.dumps(sorted(reg.values(), key=lambda e: e["off"]), indent=1) + "\n")
 o1_path.write_text(json.dumps(sorted(o1), indent=1) + "\n")
 o3_path.write_text(json.dumps(sorted(o3), indent=1) + "\n")
-print(f"wave {wave} overlay1: {len(matched)} new matches {matched}, registry "
+print(f"wave {wave} overlay{ov}: {len(matched)} new matches {matched}, registry "
       f"{len(reg)} functions, {sum(e['size'] for e in reg.values())} bytes")
 print("near/failed:", other)
 subprocess.run(["python3", "tools/gen_src.py"], cwd=ROOT, check=True)

@@ -48,9 +48,14 @@ def main():
     # can be placed at the original table address.
     rodata_path = ROOT / "docs" / "rodata.json"
     rodata = {e["func"]: e for e in json.loads(rodata_path.read_text())} if rodata_path.exists() else {}
-    ov_rodata_path = ROOT / "docs" / "overlay1-rodata.json"
-    ov_rodata = {e["func"]: e for e in json.loads(ov_rodata_path.read_text())} if ov_rodata_path.exists() else {}
-    rodata.update(ov_rodata)
+    # overlays: (num, text_start, data_start, rom_end, piece_prefix)
+    overlays = [(1, 0xA9BE0, 0xE5360, 0xEE580, "ov1"),
+                (0, 0xEE580, 0xFB3F0, 0xFE810, "ov0")]
+    ov_rodata = {}
+    for num, *_ in overlays:
+        rp = ROOT / f"docs/overlay{num}-rodata.json"
+        ov_rodata[num] = {e["func"]: e for e in json.loads(rp.read_text())} if rp.exists() else {}
+        rodata.update(ov_rodata[num])
     # Libultra functions that only match at -O1 also get their own
     # piece, compiled with that flag (docs/piece_flags.json).
     o1_path = ROOT / "docs" / "o1.json"
@@ -74,22 +79,27 @@ def main():
     # Overlay 1 (ROM 0xA9BE0-0xEE580, VRAM 0x80315DE0): one generated
     # file for now, same piece machinery as main. Inventory/registry
     # in docs/overlay1-functions.json / docs/overlay1-matched.json.
-    ov_funcs = json.loads((ROOT / "docs" / "overlay1-functions.json").read_text()) \
-        if (ROOT / "docs" / "overlay1-functions.json").exists() else []
-    ov_matched = {e["name"] for e in json.loads((ROOT / "docs" / "overlay1-matched.json").read_text())} \
-        if (ROOT / "docs" / "overlay1-matched.json").exists() else set()
-    func_by_name.update({f["name"]: f for f in ov_funcs})
+    ov_data = {}
+    for num, *_ in overlays:
+        fp = ROOT / f"docs/overlay{num}-functions.json"
+        mp = ROOT / f"docs/overlay{num}-matched.json"
+        of = json.loads(fp.read_text()) if fp.exists() else []
+        om = {e["name"] for e in json.loads(mp.read_text())} if mp.exists() else set()
+        ov_data[num] = (of, om)
+        func_by_name.update({f["name"]: f for f in of})
     piece_flags = {}
     empty_pieces = {}
     subs = []
-    ov_subs = []
+    ov_subs = {num: [] for num, *_ in overlays}
     aliases = {}
     section_sizes = {}
     piece_names = set()
     files = [(bounds[i], bounds[i + 1], f"f{bounds[i]:X}", funcs, matched, subs)
              for i in range(len(bounds) - 1)]
-    if ov_funcs:
-        files.append((0xA9BE0, 0xE5360, "ov1", ov_funcs, ov_matched, ov_subs))
+    for num, tstart, dstart, rend, prefix in overlays:
+        of, om = ov_data[num]
+        if of:
+            files.append((tstart, dstart, prefix, of, om, ov_subs[num]))
     for start, end, fname, all_funcs, file_matched, file_subs in files:
         file_funcs = [f for f in all_funcs if start <= f["off"] < end]
         file_groups = [g for g in tu_groups if start <= g["start"] < end]
@@ -100,7 +110,7 @@ def main():
             assert g["end"] <= end, f"TU group {g['name']} crosses file boundary"
         points = sorted({start, end} | {f["off"] for f in ro_funcs} | {f["off"] + f["size"] for f in ro_funcs}
                         | {g["start"] for g in file_groups} | {g["end"] for g in file_groups})
-        if fname == "ov1":
+        if fname.startswith("ov"):
             # padding gaps between overlay functions (e.g. 8 bytes after
             # func_803508E4) must be split points, else the gap collapses
             # in the piece and everything after shifts
@@ -118,8 +128,8 @@ def main():
                 pname = f"{fname}_{ro['name']}"
             elif a == start:
                 pname = fname
-            elif fname == "ov1":
-                pname = f"ov1_{a:X}"
+            elif fname.startswith("ov"):
+                pname = f"{fname}_{a:X}"
             else:
                 pname = f"f{a:X}"
             piece_names.add(pname)
@@ -191,7 +201,7 @@ def main():
             # splat/asm-processor alignment; verify catches discrepancies.
             (ROOT / "src" / f"{pname}.c").write_text("\n".join(parts))
     # remove stale generated pieces from earlier splits
-    for stale in list((ROOT / "src").glob("f*.c")) + list((ROOT / "src").glob("ov1*.c")):
+    for stale in list((ROOT / "src").glob("f*.c")) + list((ROOT / "src").glob("ov*.c")):
         if stale.stem not in piece_names:
             stale.unlink()
     # data blob, split around carved rodata extents (placeholder data
@@ -219,23 +229,24 @@ def main():
     m = re.search(r"(    subsegments:\n)((?:      - .*\n)+)(      - \{ type: bss)", yaml)
     assert m
     yaml = yaml[: m.start()] + m.group(1) + "\n".join(subs) + "\n" + m.group(3) + yaml[m.end():]
-    if ov_subs:
-        m = re.search(r"(  - name: overlay1\n(?:.*\n)*?    subsegments:\n)((?:      - .*\n)+)(      - \{ type: bss)", yaml)
-        assert m, "overlay1 subsegments not found in yaml"
-        # overlay data blob, split around carved rodata extents
+    for num, tstart, dstart, rend, prefix in overlays:
+        if not ov_subs[num]:
+            continue
+        m = re.search(rf"(  - name: overlay{num}\n(?:.*\n)*?    subsegments:\n)((?:      - .*\n)+)(      - \{{ type: bss)", yaml)
+        assert m, f"overlay{num} subsegments not found in yaml"
         ov_data_subs = []
-        cur = 0xE5360
-        for e in sorted(ov_rodata.values(), key=lambda e: e["off"]):
+        cur = dstart
+        for e in sorted(ov_rodata[num].values(), key=lambda e: e["off"]):
             if e["off"] > cur:
                 ov_data_subs.append(f"      - [{cur:#X}, data]".replace("0X", "0x"))
                 section_sizes[f"{cur:X}.data"] = {"data": e["off"] - cur}
             ov_data_subs.append(
                 f"      - [{e['off']:#X}, data, rodata_{e['func']}]".replace("0X", "0x"))
             cur = e["off"] + e["size"]
-        if cur < 0xEE580:
+        if cur < rend:
             ov_data_subs.append(f"      - [{cur:#X}, data]".replace("0X", "0x"))
-            section_sizes[f"{cur:X}.data"] = {"data": 0xEE580 - cur}
-        yaml = (yaml[: m.start()] + m.group(1) + "\n".join(ov_subs + ov_data_subs)
+            section_sizes[f"{cur:X}.data"] = {"data": rend - cur}
+        yaml = (yaml[: m.start()] + m.group(1) + "\n".join(ov_subs[num] + ov_data_subs)
                 + "\n" + m.group(3) + yaml[m.end():])
     (ROOT / "docs" / "section_sizes.json").write_text(
         json.dumps(section_sizes, indent=1, sort_keys=True) + "\n"
@@ -244,8 +255,9 @@ def main():
     (ROOT / "undefined_aliases.txt").write_text(
         "".join(f"{a} = {v:#x};\n" for a, v in sorted(aliases.items()))
     )
-    print(f"{len(bounds)-1} files, {len(funcs)} functions, {len(matched)} matched; "
-          f"overlay1 {len(ov_funcs)} functions, {len(ov_matched)} matched")
+    print(f"{len(bounds)-1} files, {len(funcs)} functions, {len(matched)} matched; " +
+          "; ".join(f"overlay{num} {len(ov_data[num][0])} functions, {len(ov_data[num][1])} matched"
+                    for num, *_ in overlays))
 
 
 if __name__ == "__main__":

@@ -15,14 +15,17 @@ import pathlib
 import re
 import shutil
 import subprocess
+import sys
 import tempfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 IDO = pathlib.Path.home() / "workspace/tools/ido/5.3/cc"
-# Overlay 1: text VRAM 0x80315DE0 at ROM 0xA9BE0, data ROM
-# 0xE5360-0xEE580 (VRAM 0x80351560-0x8035A780).
-VRAM_BASE = 0x80315DE0
-ROM_BASE = 0xA9BE0
+# Overlay config: num -> (text VRAM, text ROM, data ROM start, data ROM end,
+# data VRAM start, data VRAM end). Usage: integrate_overlay_rodata.py [num]
+OV = sys.argv[1] if len(sys.argv) > 1 else "1"
+CFG = {"1": (0x80315DE0, 0xA9BE0, 0xE5360, 0xEE580, 0x80351560, 0x8035A780),
+       "0": (0x803659F0, 0xEE580, 0xFB3F0, 0xFE810, 0x80372860, 0x80375C80)}
+VRAM_BASE, ROM_BASE, DATA_ROM_LO, DATA_ROM_HI, DATA_VRAM_LO, DATA_VRAM_HI = CFG[OV]
 
 
 def table_vrams(func):
@@ -37,7 +40,7 @@ def table_vrams(func):
         # can be real data globals, e.g. func_800D6B40), so try each;
         # integration still requires exact text+rodata equality.
         addrs = [int(m.group(1), 16) for m in re.finditer(r"D_([0-9A-Fa-f]{8})", text)]
-        addrs = sorted({a for a in addrs if 0x80351560 <= a < 0x8035A780})
+        addrs = sorted({a for a in addrs if DATA_VRAM_LO <= a < DATA_VRAM_HI})
         if addrs:
             return addrs
     return []
@@ -57,7 +60,7 @@ def try_candidate(cand, func, info, rom):
 
 def try_at(cand, func, info, rom, tvram, opt="-O2"):
     rom_off = tvram - VRAM_BASE + ROM_BASE
-    if not (0xE5360 <= rom_off < 0xEE580):
+    if not (DATA_ROM_LO <= rom_off < DATA_ROM_HI):
         return None, "table-outside-data"
     code = cand.read_text()
     if f"D_{tvram:08X}" in code or f"jtbl_{tvram:08X}" in code:
@@ -127,10 +130,10 @@ def try_at(cand, func, info, rom, tvram, opt="-O2"):
 
 
 def main():
-    funcs = {f["name"]: f for f in json.loads((ROOT / "docs/overlay1-functions.json").read_text())}
-    matched = json.loads((ROOT / "docs/overlay1-matched.json").read_text())
+    funcs = {f["name"]: f for f in json.loads((ROOT / f"docs/overlay{OV}-functions.json").read_text())}
+    matched = json.loads((ROOT / f"docs/overlay{OV}-matched.json").read_text())
     matched_names = {e["name"] for e in matched}
-    rp = ROOT / "docs/overlay1-rodata.json"
+    rp = ROOT / f"docs/overlay{OV}-rodata.json"
     rodata = json.loads(rp.read_text()) if rp.exists() else []
     o1 = json.loads((ROOT / "docs/o1.json").read_text())
     o3 = json.loads((ROOT / "docs/o3.json").read_text())
@@ -172,8 +175,8 @@ def main():
         integrated.append((func, entry["off"], entry["size"]))
     matched.sort(key=lambda e: e["off"])
     rodata.sort(key=lambda e: e["off"])
-    (ROOT / "docs/overlay1-matched.json").write_text(json.dumps(matched, indent=1) + "\n")
-    (ROOT / "docs/overlay1-rodata.json").write_text(json.dumps(rodata, indent=1) + "\n")
+    (ROOT / f"docs/overlay{OV}-matched.json").write_text(json.dumps(matched, indent=1) + "\n")
+    (ROOT / f"docs/overlay{OV}-rodata.json").write_text(json.dumps(rodata, indent=1) + "\n")
     (ROOT / "docs/o1.json").write_text(json.dumps(sorted(o1), indent=1) + "\n")
     (ROOT / "docs/o3.json").write_text(json.dumps(sorted(o3), indent=1) + "\n")
     print(f"integrated {len(integrated)} rodata functions, registry {len(matched)}")

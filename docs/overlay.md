@@ -36,3 +36,17 @@ matches; tools/overlay_lists.py assigns smallest-first. Overlay
 rodata carving not yet supported: switch/FP functions matching modulo
 jump-table/FP-constant address park as near misses. Other overlays
 (entries 0, 4, 5, 6+) still in the bin segment.
+
+## Split: overlay 0 (2026-12-27, after wave 78)
+Overlay 0 (entry 0) is now a splat code segment (ROM 0xEE580-0xFE810,
+VRAM 0x803659F0, text to ROM 0xFB3F0, data 0xFB3F0-0xFE810, bss
+0x80375C80 size 0x440); remaining ROM is a bin segment from 0xFE810
+following overlay0 VRAM. Inventory: docs/overlay0-functions.json
+(115 functions, 52,848 text bytes, no padding gaps). Registry:
+docs/overlay0-matched.json. gen_src.py / fix_ld.py /
+integrate_overlay.py / overlay_lists.py /
+integrate_overlay_rodata.py generalized to overlay number
+(overlay_lists.py [skip] [per] [num]; integrate_overlay.py N [num];
+integrate_overlay_rodata.py [num]). Added LEO_C2_BUFF = 0xA5000000
+to undefined_syms.txt (referenced by overlay0 data). Relink
+byte-identical. Other overlays (entries 4, 5, 6+) still bin.
