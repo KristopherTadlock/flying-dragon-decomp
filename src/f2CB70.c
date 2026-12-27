@@ -24,7 +24,7 @@ s32 func_800C2360();
 void func_801223E8_func_800C1F70();
 void func_800C34F8_func_800C1F70();
 void func_800ADB80();
-s32 func_800C2A1C();
+s32 func_800C2A1C_func_800C1F70();
 void func_800C1F70(s32 a0, s32 a1, s32 a2, s32 a3, s32 arg4, s32 arg5, s32 *arg6) {
     s32 i;
     s32 j;
@@ -50,7 +50,7 @@ void func_800C1F70(s32 a0, s32 a1, s32 a2, s32 a3, s32 arg4, s32 arg5, s32 *arg6
         }
     } else {
         D_802092B8_func_800C1F70 = 0;
-        v0 = func_800C2A1C(D_80209510_func_800C1F70, arg5, a3 & 0x7FFF);
+        v0 = func_800C2A1C_func_800C1F70(D_80209510_func_800C1F70, arg5, a3 & 0x7FFF);
         D_80209510_func_800C1F70[v0] = 0xFFFC;
         D_802092E0_func_800C1F70 = a1;
         D_802092E4_func_800C1F70 = a2;
@@ -97,7 +97,18 @@ int func_800C2300(int a, int b, int c, int d, int e, int f) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f2CB70/func_800C2360.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f2CB70/func_800C2A1C.s")
+unsigned short *func_800C21BC_func_800C2A1C(int, int);
+void func_801223E8_func_800C2A1C(unsigned short *);
+int func_800C2A1C(unsigned short *arg0, int arg1, int arg2) {
+    unsigned short *src;
+    int i;
+    unsigned short *dst;
+    unsigned short *p;
+    src = func_800C21BC_func_800C2A1C(arg1, arg2);
+    if (src == 0) { i = 0; dst = arg0; } else { dst = arg0; i = 0; p = src; do { *dst = *p; if (*p++ == 0xFFFC) break; i++; dst++; } while (i != 0x100); func_801223E8_func_800C2A1C(src); }
+    *dst = 0xFF80;
+    return i;
+}
 
 typedef struct{u16 f[6];}E_func_800C2AB8;typedef struct{char pad[0x11D4];E_func_800C2AB8 arr[1];}S_func_800C2AB8;extern S_func_800C2AB8 D_8020FE80_func_800C2AB8;extern int D_8020C038_func_800C2AB8;
 int func_800C2AB8(u16 *a0){int i;for(i=0;i<6;i++)
