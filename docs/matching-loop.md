@@ -151,3 +151,10 @@ older waves archived at ~/workspace/projects/fd-candidates-archive/.
 Watch /tmp: worker variant files filled tmpfs (512M) and broke IDO
 temp files + git object writes at wave 121; archive/clean old wave
 dirs periodically. Nothing pushed (Michael: wait until recompiled).
+Wave 122 (72 functions attempted across all segments incl. 12 low-diff
+near misses): 0 new matches. Yield: w118 +3, w119 +3, w120 +3,
+w121 +4, w122 +0. Remaining 481 functions / 486,588 bytes are
+register-allocation/scheduling plateaus, TU-context libultra, and
+44 asm-only handwritten functions. Next coordinator: whole-TU/file
+context matching and large-scale permuter search are the untried
+levers; smallest-first fresh waves are exhausted.
