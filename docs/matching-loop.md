@@ -210,3 +210,15 @@ Candidates archived fd-candidates-archive/wave124.tar.gz.
   func_803B1C00 still 114; largest funcs drafted (8009D6C4 display
   list builder, 8034D9B0 screen state machine).
 Counts unchanged 1,382/1,862, 357,080/843,124, ROM byte-identical.
+
+## Phase 2 wave 125 (2026-12-27): +3 functions, overlay5 complete
+Overlay5 ED9C/F6C8 matched (line-grouping f-loop + single-word
+struct-copy field f5D08/f2EB4 — $at load tell; struct-copy lever is
+general). guRotateF func_80102750 matched (line grouping, volatile
+zx). Combined 1,385/1,862 functions, 362,332/843,124 bytes, ROM
+byte-identical at c11a58a. D64 still 2 diffs (helper/permuter
+exhausted; whole-dispatch helper + larger permuter remain).
+guMtxL2F 80, guLookAtReflectF 12, FDF4 45, AE5C 101, overlay4 106,
+seq stub-pair mechanism solved (empty static called from TU),
+090AC frame exact, env/aux frame-size gaps = unidentified locals.
+Candidates archived wave125.tar.gz.
