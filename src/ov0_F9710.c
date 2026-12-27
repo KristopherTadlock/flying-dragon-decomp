@@ -48,13 +48,75 @@ void func_8037175C(s32 *arg0, s32 *arg1, s32 arg2, s32 arg3) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/ov0_F9710/func_80371C6C.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/ov0_F9710/func_80371D38.s")
+       
+extern f32 D_803760B0_func_80371D38;
+struct Elem_func_80371D38 { char pad[4]; s32 unk4; char pad2[0x14]; };
+struct S_func_80371D38 { char pad[4]; s32 unk4; char pad2[0x6C]; u16 unk74; char pad3[0x2E]; s16 unkA4; char pad4[0x1E]; s32 unkC4; s32 unkC8; };
+s32 func_80371D38(struct S_func_80371D38 *arg0, s32 arg1) {
+    s32 i;
+    s32 count;
+    s32 v;
+    v = arg0->unkC4 != 0 ? arg0->unkC8 / arg0->unkC4 : 0;
+    count = arg0->unk74;
+    arg0->unk4 = v;
+    v = 0;
+    for (i = 0; i < count; i++) {
+        v += ((struct Elem_func_80371D38 *)arg0)[i].unk4;
+    }
+    v = count != 0 ? v / count : 0;
+    v = v + 0xC8;
+    v *= v; v /= 4000; v = (s32)((f32)v * D_803760B0_func_80371D38);
+    if (v < 0) v = 0;
+    if (v >= 0x29) v = 0x28;
+    arg0->unkA4 = v;
+    return v;
+}
 
-#pragma GLOBAL_ASM("asm/nonmatchings/ov0_F9710/func_80371EC0.s")
+       
+extern f32 D_803760B0_func_80371EC0;
+typedef struct { u8 pad[8]; s32 f8; u8 pad2[0x10]; } Elem_func_80371EC0;
+typedef struct { Elem_func_80371EC0 elems[4]; u8 pad[4]; u16 count; u8 pad2[0x30]; s16 fA6; u8 pad3[0x24]; s32 fCC; s32 fD0; } S_func_80371EC0;
+s32 func_80371EC0(S_func_80371EC0 *a0, s32 a1) {
+    s32 v;
+    s32 i;
+    s32 n;
+    if (a0->fCC != 0) { v = a0->fD0 / a0->fCC; } else { v = 0; }
+    a0->elems[0].f8 = v;
+    n = a0->count;
+    v = 0;
+    for (i = 0; i < n; i++) v += a0->elems[i].f8;
+    if (n != 0) v = v / n; else v = 100;
+    if (v < 30) v = 30;
+    if (v > 100) v = 100;
+    if (v < 40) v = 70 - v; else v = (100 - v) / 2;
+    v = (s32)((f32)v * D_803760B0_func_80371EC0);
+    if (v >= 41) v = 40;
+    a0->fA6 = v;
+    return v;
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/ov0_F9710/func_80372068.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/ov0_F9710/func_80372210.s")
+       
+struct Inner_func_80372210 { s32 x; s32 y; u16 a; u16 b; };
+struct G_func_80372210 { s32 pad[0x19]; s32 idx; s32 pad2[0x3D]; s32 f15C; s32 pad3[2]; s32 f168; };
+struct Out_func_80372210 { u8 pad[0xAC]; s16 fAC; };
+extern struct G_func_80372210 D_8020FE80_func_80372210;
+s32 func_80372210(struct Out_func_80372210 *arg0, s32 arg1) {
+    s32 v; s32 val; struct Inner_func_80372210 *q;
+    if (arg1 == 0) v = D_8020FE80_func_80372210.f15C; else v = D_8020FE80_func_80372210.f168;
+    if (v >= 20) v = 8;
+    q = (struct Inner_func_80372210 *)((u8 *)&D_8020FE80_func_80372210 + arg1 * 0x78C + v * 0x5C + D_8020FE80_func_80372210.idx * 0x24 + 0x184);
+    val = q->x + q->y;
+    if (q->x >= 1000000000 || q->y < -999999999) {
+        if (val >= 0) { q->x = val; q->y = 0; } else { q->x = 0; q->y = val; }
+    }
+    if (val > 40) val = 40; if (val < -40) val = -40;
+    if (q->a >= 20) val = ((q->b * 100 / q->a) * 2 - 100) / 10 + val;
+    if (val > 40) val = 40; if (val < -40) val = -40;
+    arg0->fAC = val;
+    return val;
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/ov0_F9710/func_80372398.s")
 

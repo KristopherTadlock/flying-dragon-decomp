@@ -540,9 +540,17 @@ segments:
     bss_size: 0x440
     subsegments:
       - [0xEE580, c, ov0]
+      - [0xF64C4, c, ov0_func_8036D934]
+      - [0xF65E0, c, ov0_F65E0]
+      - [0xF8A88, c, ov0_func_8036FEF8]
+      - [0xF8BA0, c, ov0_F8BA0]
       - [0xF96D0, c, ov0_func_80370B40]
       - [0xF9710, c, ov0_F9710]
       - [0xFB3F0, data]
+      - [0xFCE14, data, rodata_func_8036D934]
+      - [0xFCE40, data]
+      - [0xFE490, data, rodata_func_8036FEF8]
+      - [0xFE4D0, data]
       - { type: bss, vram: 0x80375C80 }
 
   - type: bin

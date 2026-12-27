@@ -26,6 +26,7 @@ def rename_types(code, func):
     names = set(re.findall(r"typedef\s+(?:struct\s+\w+\s*\{[^}]*\}|[\w\s\*]+?)\s+(\w+)\s*;", code, re.S))
     names |= set(re.findall(r"\}\s*(\w+)\s*;", code))
     names |= set(re.findall(r"struct\s+(\w+)\s*\{", code))
+    names |= set(re.findall(r"typedef\s+[\w\s]+?\*\s*(\w+)\s*;", code))
     for n in sorted(names, key=len, reverse=True):
         if n.startswith(("D_","func_")) or n in ("s8","u8","s16","u16","s32","u32","f32","f64","break","continue","return","if","else","while","for","do","switch","case","default","goto","sizeof","void","char","short","int","long","float","double","signed","unsigned","struct","union","enum","typedef","extern","static","const","volatile"):
             continue

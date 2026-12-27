@@ -16,7 +16,7 @@ IPL3, entry, main (1,322 functions of asm + data), and one large bin segment,
 and relinks byte-identically (SHA-1 above). Compiler fingerprinted as IDO 5.3 `-O2 -mips2 -G0`
 (see `docs/compiler-fingerprint.md`). Function-by-function C matching is underway; matched functions live in
 `src/` and the full ROM still verifies byte-identical after each batch.
-Progress: 940 of 1,322 main functions, 188076 of 523,792 main code bytes; overlay 1: 263 of 394 functions, 92052 of 243,572 text bytes; overlay 0: 43 of 115 functions, 4776 of 52,848 text bytes.
+Progress: 940 of 1,322 main functions, 188076 of 523,792 main code bytes; overlay 1: 263 of 394 functions, 92052 of 243,572 text bytes; overlay 0: 66 of 115 functions, 12068 of 52,848 text bytes.
 
 Build:
 

@@ -135,7 +135,13 @@
   "data": 6944
  },
  "FB3F0.data": {
-  "data": 13344
+  "data": 6692
+ },
+ "FCE40.data": {
+  "data": 5712
+ },
+ "FE4D0.data": {
+  "data": 832
  },
  "f1050": {
   "text": 13016
@@ -1187,10 +1193,24 @@
   "text": 4344
  },
  "ov0": {
-  "text": 45392
+  "text": 32580
+ },
+ "ov0_F65E0": {
+  "text": 9384
+ },
+ "ov0_F8BA0": {
+  "text": 2864
  },
  "ov0_F9710": {
   "text": 7392
+ },
+ "ov0_func_8036D934": {
+  "rodata": 44,
+  "text": 284
+ },
+ "ov0_func_8036FEF8": {
+  "rodata": 64,
+  "text": 280
  },
  "ov0_func_80370B40": {
   "text": 64

@@ -1,0 +1,47 @@
+typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef float f32; typedef double f64;
+extern s32 D_80376014;
+extern s32 D_80376020;
+extern s32 D_80376024;
+extern s32 D_8013F97C;
+extern void func_8036CF58(void);
+extern void func_80096450(s32);
+extern void func_8036D36C(void);
+extern void func_800AC384(s32);
+extern void func_8036D178(void);
+s32 func_8036CDDC(void) {
+    func_8036CF58();
+    while (1) {
+        func_80096450(1);
+        func_8036D36C();
+        if (D_8013F97C & 0x8000) {
+            func_800AC384(0x1F);
+            return 1;
+        }
+        if (D_8013F97C & 0x4000) {
+            func_800AC384(0x1F);
+            return 0;
+        }
+        if (D_8013F97C & 0x800) {
+            if (D_80376020 != 0) {
+                func_800AC384(0x1F);
+                D_80376020--;
+            } else if (D_80376014 != 0) {
+                func_800AC384(0x1F);
+                D_80376014--;
+                func_8036D178();
+            }
+        }
+        if (D_8013F97C & 0x400) {
+            if (D_80376020 != 9) {
+                func_800AC384(0x1F);
+                D_80376020++;
+            } else if (D_80376014 != 6) {
+                func_800AC384(0x1F);
+                D_80376014++;
+                func_8036D178();
+            }
+        }
+        D_80376024 = D_80376014 + D_80376020;
+        func_8036CF58();
+    }
+}
