@@ -222,3 +222,11 @@ guMtxL2F 80, guLookAtReflectF 12, FDF4 45, AE5C 101, overlay4 106,
 seq stub-pair mechanism solved (empty static called from TU),
 090AC frame exact, env/aux frame-size gaps = unidentified locals.
 Candidates archived wave125.tar.gz.
+
+## Phase 2 wave 126 (2026-12-27): +1 function
+func_800973C4 matched (dummy-if + line grouping). Combined
+1,386/1,862 functions, 362,500/843,124 bytes, ROM byte-identical.
+Near: func_80106A00 1 diff byte, func_801065F4 31, func_8009D670 7,
+func_800A0374 55-67, func_803228EC 38, func_8009B578 padding-only.
+Fresh overlay0/1/main batches all regalloc plateaus 22-462 diffs.
+Candidates archived wave126.tar.gz.

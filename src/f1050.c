@@ -145,7 +145,22 @@ void func_8009732C(void) {
     }
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f1050/func_800973C4.s")
+extern char D_8CD050[];
+extern char D_8D1210[];
+extern char D_8D1BD0[];
+extern char D_8D1E20[];
+extern int D_80122420_func_800973C4;
+extern int D_80122424_func_800973C4;
+extern char D_8013FA10_func_800973C4[];
+extern int *D_8013FA20_func_800973C4;
+extern int D_8013FA24_func_800973C4;
+int func_800967CC_func_800973C4(char *, int, int);
+void func_800ACBFC_func_800973C4(char *, int, int, int, int, int, int, int, int, int);
+void func_800973C4(void) {
+    int v;
+    if (&D_8013FA10_func_800973C4) {} v = func_800967CC_func_800973C4(D_8CD050, 0, D_8D1210 - D_8CD050); func_800ACBFC_func_800973C4(D_8013FA10_func_800973C4, v, 0, 0, D_80122420_func_800973C4, D_80122424_func_800973C4, 0, 0, 0x400, 0x400); func_800967CC_func_800973C4(D_8D1BD0, *D_8013FA20_func_800973C4, D_8D1E20 - D_8D1BD0);
+    D_8013FA24_func_800973C4 = 1;
+}
 
 typedef struct { float unk0; float unk4; unsigned char unk8; unsigned char unk9; unsigned char unkA; } S_func_8009746C;
 extern double D_801347D8_func_8009746C;
