@@ -75,7 +75,94 @@ s32 func_8036DA50(s32 arg0) {
     return var_s0;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/ov0_F65E0/func_8036DD14.s")
+       
+typedef struct Dest_func_8036DD14 { u16 f0; u16 f2; u16 f4[6]; u16 f10; } Dest_func_8036DD14;
+typedef struct B_func_8036DD14 { u16 f[7]; } B_func_8036DD14;
+typedef struct S_func_8036DD14 { u8 pad0[0x424E]; Dest_func_8036DD14 dest[2][100]; B_func_8036DD14 b[2][100]; u8 arr[2][11][15]; } S_func_8036DD14;
+extern S_func_8036DD14 D_8020FE80_func_8036DD14;
+extern s32 D_8020C038_func_8036DD14;
+extern Dest_func_8036DD14 D_80373BA8_func_8036DD14;
+extern B_func_8036DD14 D_80373BBC_func_8036DD14;
+extern u8 D_8016B3D0_func_8036DD14[];
+s32 func_80098E70_func_8036DD14(s32);
+void func_80098E8C_func_8036DD14(void);
+void func_800A1CF4_func_8036DD14(void *);
+s32 func_800AEC04_func_8036DD14(s32, s32, s32);
+void func_80115F10_func_8036DD14(void *, s32);
+s32 func_8036B4DC(s32);
+s32 func_8036E150(s32, u16 *, s32 *);
+s32 func_8036F70C(u16 *, s32, s32);
+s32 func_8036DD14(void) {
+    u16 buf[0x20];
+    s32 result;
+    s32 idx;
+    s32 code;
+    s32 i;
+    s32 out;
+    s32 j;
+    for (i = 0; i < 0x14; i++) buf[i] = 0xFFFC;
+    for (;;) {
+        if (func_8036F70C(buf, 0x20, 2) == 0) {
+            result = -1;
+            break;
+        }
+        result = func_8036E150(D_8020C038_func_8036DD14, buf, &out);
+        if (result != -1) break;
+        func_80098E70_func_8036DD14(2);
+        if (func_800AEC04_func_8036DD14(0x12C, 0, 0) & 0x4000) {
+            func_80098E8C_func_8036DD14();
+            break;
+        }
+        func_80098E8C_func_8036DD14();
+    }
+    if (result < -1) {
+        code = -result;
+        idx = 0;
+        if (code < 0x64) {
+            for (idx = 0; idx < 0x64; idx++) {
+                if (D_8020FE80_func_8036DD14.dest[D_8020C038_func_8036DD14][idx].f0 == 0xFF) {
+                    D_80373BA8_func_8036DD14.f0 = code;
+                    D_8020FE80_func_8036DD14.dest[D_8020C038_func_8036DD14][idx] = D_80373BA8_func_8036DD14;
+                    break;
+                }
+            }
+            if (idx >= 0x64) idx = -1;
+        } else if (code < 0xB9) {
+            for (idx = 0; idx < 0x64; idx++) {
+                if (D_8020FE80_func_8036DD14.b[D_8020C038_func_8036DD14][idx].f[0] == 0xFF) {
+                    D_80373BBC_func_8036DD14.f[0] = code;
+                    D_8020FE80_func_8036DD14.b[D_8020C038_func_8036DD14][idx] = D_80373BBC_func_8036DD14;
+                    break;
+                }
+            }
+            if (idx >= 0x64) idx = -1;
+        } else if (code < 0xC7) {
+            for (idx = 0xBD; idx != 0xC7; idx++) {
+                for (j = 0; j < 0xF; j++) {
+                    if (D_8020FE80_func_8036DD14.arr[D_8020C038_func_8036DD14][out][j] == idx) break;
+                    if (D_8020FE80_func_8036DD14.arr[D_8020C038_func_8036DD14][out][j] == 0xFF) { D_8020FE80_func_8036DD14.arr[D_8020C038_func_8036DD14][out][j] = idx; break; }
+                }
+            }
+        } else {
+            for (idx = 0; idx < 0xF; idx++) {
+                if (D_8020FE80_func_8036DD14.arr[D_8020C038_func_8036DD14][out][idx] == code) break;
+                if (D_8020FE80_func_8036DD14.arr[D_8020C038_func_8036DD14][out][idx] == 0xFF) { D_8020FE80_func_8036DD14.arr[D_8020C038_func_8036DD14][out][idx] = code; break; }
+            }
+        }
+        func_800A1CF4_func_8036DD14(&D_8020FE80_func_8036DD14);
+        if (idx < 0) {
+            func_80098E70_func_8036DD14(2);
+            func_800AEC04_func_8036DD14(0x12D, 0, 0);
+            func_80098E8C_func_8036DD14();
+            func_80115F10_func_8036DD14(D_8016B3D0_func_8036DD14, 1);
+        }
+        func_80098E70_func_8036DD14(2);
+        func_800AEC04_func_8036DD14(D_8020C038_func_8036DD14 == 0 ? 0x22 : 0x2A, 0, 0);
+        func_80098E8C_func_8036DD14();
+        if (func_8036B4DC(D_8020C038_func_8036DD14) == 0) func_80115F10_func_8036DD14(D_8016B3D0_func_8036DD14, 1);
+    }
+    return result;
+}
 
        
 extern void func_8036E5A0_func_8036E0F0(s32, s32, s32);
