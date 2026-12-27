@@ -519,6 +519,8 @@ segments:
       - [0xE0BCC, c, ov1_E0BCC]
       - [0xE128C, c, ov1_func_8034D48C]
       - [0xE1304, c, ov1_E1304]
+      - [0xE1370, c, ov1_func_8034D570]
+      - [0xE1518, c, ov1_E1518]
       - [0xE4708, c, ov1_E4708]
       - [0xE4710, c, ov1_E4710]
       - [0xE5360, data]
@@ -543,7 +545,8 @@ segments:
       - [0xECA0C, data]
       - [0xECA20, data, rodata_func_8034CA68]
       - [0xECA34, data, rodata_func_8034D48C]
-      - [0xECA60, data]
+      - [0xECA60, data, rodata_func_8034D570]
+      - [0xECAD0, data]
       - { type: bss, vram: 0x8035A780 }
 
   - name: overlay0

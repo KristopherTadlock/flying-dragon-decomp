@@ -143,8 +143,8 @@
  "ECA0C.data": {
   "data": 20
  },
- "ECA60.data": {
-  "data": 6944
+ "ECAD0.data": {
+  "data": 6832
  },
  "FB3F0.data": {
   "data": 6328
@@ -1325,7 +1325,10 @@
   "text": 1728
  },
  "ov1_E1304": {
-  "text": 13316
+  "text": 108
+ },
+ "ov1_E1518": {
+  "text": 12784
  },
  "ov1_E4708": {
   "text": 8
@@ -1384,6 +1387,10 @@
  "ov1_func_8034D48C": {
   "rodata": 44,
   "text": 120
+ },
+ "ov1_func_8034D570": {
+  "rodata": 112,
+  "text": 424
  },
  "ov20": {
   "text": 992
