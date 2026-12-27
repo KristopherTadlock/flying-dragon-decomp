@@ -572,6 +572,8 @@ segments:
       - [0xF0520, c, ov0_F0520]
       - [0xF64C4, c, ov0_func_8036D934]
       - [0xF65E0, c, ov0_F65E0]
+      - [0xF7E2C, c, ov0_func_8036F29C]
+      - [0xF8040, c, ov0_F8040]
       - [0xF8A88, c, ov0_func_8036FEF8]
       - [0xF8BA0, c, ov0_func_80370010]
       - [0xF8CB8, c, ov0_F8CB8]

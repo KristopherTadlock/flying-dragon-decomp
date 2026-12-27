@@ -1367,6 +1367,8 @@ SECTIONS
         build/src/ov0_F0520.o(.text);
         build/src/ov0_func_8036D934.o(.text);
         build/src/ov0_F65E0.o(.text);
+        build/src/ov0_func_8036F29C.o(.text);
+        build/src/ov0_F8040.o(.text);
         build/src/ov0_func_8036FEF8.o(.text);
         build/src/ov0_func_80370010.o(.text);
         build/src/ov0_F8CB8.o(.text);
@@ -1382,6 +1384,8 @@ SECTIONS
         build/src/ov0_F0520.o(.data);
         build/src/ov0_func_8036D934.o(.data);
         build/src/ov0_F65E0.o(.data);
+        build/src/ov0_func_8036F29C.o(.data);
+        build/src/ov0_F8040.o(.data);
         build/src/ov0_func_8036FEF8.o(.data);
         build/src/ov0_func_80370010.o(.data);
         build/src/ov0_F8CB8.o(.data);
@@ -1403,6 +1407,8 @@ SECTIONS
         build/src/ov0.o(.rodata);
         build/src/ov0_F0520.o(.rodata);
         build/src/ov0_F65E0.o(.rodata);
+        build/src/ov0_func_8036F29C.o(.rodata);
+        build/src/ov0_F8040.o(.rodata);
         build/src/ov0_F8CB8.o(.rodata);
         build/src/ov0_func_80370B40.o(.rodata);
         build/src/ov0_F9710.o(.rodata);
