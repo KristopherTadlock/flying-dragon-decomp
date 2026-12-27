@@ -185,7 +185,45 @@ void func_800CBB80(void) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f355E0/func_800CBE50.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f355E0/func_800CC0C0.s")
+
+
+
+
+typedef struct { u16 f[9]; } A_func_800CC0C0;
+typedef struct { u16 f[7]; } B_func_800CC0C0;
+typedef struct { char pad[0x11EC]; u16 unk11EC; u16 unk11EE; char pad2[0x424E - 0x11F0]; A_func_800CC0C0 a[2][100]; B_func_800CC0C0 b[2][100]; u8 c[2][11][15]; s32 d[2][7]; } S_func_800CC0C0;
+extern S_func_800CC0C0 D_8020FE80_func_800CC0C0;
+extern u16 D_8012E528_func_800CC0C0[];
+void func_800A1CF4_func_800CC0C0(void *);
+void func_800CC0C0(void) {
+    s32 i;
+    s32 j;
+    s32 k;
+    for (i = 0; i < 2; i++) {
+        for (j = 0; j < 100; j++) {
+            D_8020FE80_func_800CC0C0.a[i][j].f[0] = j;
+            D_8020FE80_func_800CC0C0.a[i][j].f[1] = 0;
+            D_8020FE80_func_800CC0C0.a[i][j].f[8] = 0;
+            for (k = 0; k < 6; k++) {
+                D_8020FE80_func_800CC0C0.a[i][j].f[k + 2] = D_8012E528_func_800CC0C0[k];
+            }
+        }
+    }
+    for (i = 0; i < 2; i++) {
+        for (j = 0; j < 85; j++) {
+            D_8020FE80_func_800CC0C0.b[i][j].f[0] = j + 100;
+            for (k = 0; k < 6; k++) {
+                D_8020FE80_func_800CC0C0.b[i][j].f[k + 1] = D_8012E528_func_800CC0C0[k];
+            }
+        }
+    }
+    for (i = 0; i < 2; i++) {
+        for (j = 0; j < 7; j++) {
+            D_8020FE80_func_800CC0C0.d[i][j] = -1;
+        }
+    }
+    func_800A1CF4_func_800CC0C0(&D_8020FE80_func_800CC0C0);
+}
 
 
 

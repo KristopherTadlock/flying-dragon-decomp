@@ -32,7 +32,48 @@ void func_800BED18(int arg0) {
     }
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f2908C/func_800BEED0.s")
+
+
+
+typedef struct { u8 f[4]; u16 unk4; } C_func_800BEED0;
+typedef struct { u16 f[9]; } A_func_800BEED0;
+typedef struct { u16 f[7]; } B_func_800BEED0;
+typedef struct { char pad[0x3F8E]; C_func_800BEED0 c[2][11]; char pad2[0x424E - 0x4012]; A_func_800BEED0 a[2][100]; B_func_800BEED0 b[2][100]; } S_func_800BEED0;
+extern S_func_800BEED0 D_8020FE80_func_800BEED0;
+extern s32 D_8020C038_func_800BEED0;
+void func_800BEED0(u8 arg0) {
+    s32 i;
+    s32 j;
+    if (arg0 < 100) {
+        for (i = 0; i < 100; i++) {
+            if (D_8020FE80_func_800BEED0.a[D_8020C038_func_800BEED0][i].f[0] == arg0) {
+                D_8020FE80_func_800BEED0.a[D_8020C038_func_800BEED0][i].f[0] = 0xFF;
+                for (j = 0; j < 11; j++) {
+                    if (D_8020FE80_func_800BEED0.c[D_8020C038_func_800BEED0][j].f[0] == i) {
+                        D_8020FE80_func_800BEED0.c[D_8020C038_func_800BEED0][j].f[0] = 0xFF;
+                    }
+                    if (D_8020FE80_func_800BEED0.c[D_8020C038_func_800BEED0][j].f[1] == i) {
+                        D_8020FE80_func_800BEED0.c[D_8020C038_func_800BEED0][j].f[1] = 0xFF;
+                    }
+                    if (D_8020FE80_func_800BEED0.c[D_8020C038_func_800BEED0][j].f[2] == i) {
+                        D_8020FE80_func_800BEED0.c[D_8020C038_func_800BEED0][j].f[2] = 0xFF;
+                    }
+                    if (D_8020FE80_func_800BEED0.c[D_8020C038_func_800BEED0][j].f[3] == i) {
+                        D_8020FE80_func_800BEED0.c[D_8020C038_func_800BEED0][j].f[3] = 0xFF;
+                    }
+                }
+                return;
+            }
+        }
+    } else {
+        for (i = 0; i < 100; i++) {
+            if (D_8020FE80_func_800BEED0.b[D_8020C038_func_800BEED0][i].f[0] == arg0) {
+                D_8020FE80_func_800BEED0.b[D_8020C038_func_800BEED0][i].f[0] = 0xFF;
+                break;
+            }
+        }
+    }
+}
 
 extern int D_80209178_func_800BF08C;
 extern int D_8020918C_func_800BF08C;

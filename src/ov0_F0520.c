@@ -159,7 +159,42 @@ void func_80367DD0(s32 a0) {
     D_8037398C_func_80367DD0 = a0;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/ov0_F0520/func_80367E4C.s")
+       
+typedef struct B_func_80367E4C { s32 *f0; s32 f4; s32 f8; s32 fC; s32 f10; u8 f14; u8 f15; u8 f16; u8 f17; } B_func_80367E4C;
+typedef struct A_func_80367E4C { s32 f0; s32 f4; s16 f8; s16 fA; s32 fC; B_func_80367E4C *f10; } A_func_80367E4C;
+extern A_func_80367E4C D_80375CF8_func_80367E4C;
+extern u8 D_80375D10_func_80367E4C[];
+extern A_func_80367E4C *D_80375D28_func_80367E4C[];
+extern A_func_80367E4C *D_80375D44_func_80367E4C;
+extern A_func_80367E4C *D_80375D48_func_80367E4C[];
+extern s32 D_80373998_func_80367E4C[][2];
+s32 func_80368574_func_80367E4C(s32, void *);
+void *func_80122324(s32);
+s32 func_800967CC(s32, s32, s32);
+void func_80367E4C(void) {
+    s32 i;
+    A_func_80367E4C *a;
+    B_func_80367E4C *b;
+    func_80368574_func_80367E4C(6, &D_80375CF8_func_80367E4C);
+    func_80368574_func_80367E4C(7, D_80375D10_func_80367E4C);
+    D_80375CF8_func_80367E4C.f10->f14 = 0x14;
+    D_80375CF8_func_80367E4C.f10->f15 = 0xF;
+    D_80375CF8_func_80367E4C.f10->f16 = 0x10;
+    D_80375CF8_func_80367E4C.f10->f17 = 0x10;
+    for (i = 0; i < 8; i++) {
+        a = func_80122324(0x14);
+        b = func_80122324(0x18);
+        *a = D_80375CF8_func_80367E4C;
+        *b = *D_80375CF8_func_80367E4C.f10;
+        a->f10 = b;
+        a->f10->f0 = func_80122324(0x258);
+        func_800967CC(D_80373998_func_80367E4C[i][0] | 0, (s32)a->f10->f0, D_80373998_func_80367E4C[i][1] - D_80373998_func_80367E4C[i][0]);
+        D_80375D28_func_80367E4C[i] = a;
+        if (i != 7) {
+            a->fA = 8;
+        }
+    }
+}
 
        
 struct E_func_80367FC4 { s16 f0; s16 f2; s16 f4; s16 f6; s16 f8; s16 fA; };
@@ -200,11 +235,11 @@ typedef struct { s32 f0; s32 f4; } S_func_80368574;
 extern S_func_80368574 D_803739F0_func_80368574[];
 extern s32 D_80122420_func_80368574;
 extern s32 D_80122424_func_80368574;
-s32 func_800967CC(s32, s32, s32);
+s32 func_800967CC_func_80368574(s32, s32, s32);
 void func_800ACBFC_func_80368574(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 s32 func_80368574(s32 a0, s32 a1) {
     s32 v;
-    v = func_800967CC(D_803739F0_func_80368574[a0].f0, 0, D_803739F0_func_80368574[a0].f4 - D_803739F0_func_80368574[a0].f0);
+    v = func_800967CC_func_80368574(D_803739F0_func_80368574[a0].f0, 0, D_803739F0_func_80368574[a0].f4 - D_803739F0_func_80368574[a0].f0);
     func_800ACBFC_func_80368574(a1, v, 0, 0, D_80122420_func_80368574, D_80122424_func_80368574, 0, 0, 0x400, 0x400);
     return v;
 }
