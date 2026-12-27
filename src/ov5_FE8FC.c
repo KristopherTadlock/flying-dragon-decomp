@@ -7,7 +7,29 @@ s32 func_803AE8EC(s32 arg0) {
     return 0;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/ov5_FE8FC/func_803AE910.s")
+
+
+
+
+
+
+
+
+typedef struct Dest_func_803AE910 {
+    s32 f0;
+    u16 f4[6];
+} Dest_func_803AE910;
+extern u8 D_803B0280_func_803AE910[][6];
+void func_803AE910(Dest_func_803AE910 *dest) {
+    s32 i;
+    s32 j;
+    for (i = 0; i < 10; i++, dest++) {
+        dest->f0 = 0x5879F;
+        for (j = 0; j < 6; j++) {
+            dest->f4[j] = D_803B0280_func_803AE910[i][j];
+        }
+    }
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/ov5_FE8FC/func_803AE988.s")
 

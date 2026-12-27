@@ -1330,6 +1330,8 @@ SECTIONS
         FILL(0x00000000);
         overlay0_TEXT_START = .;
         build/src/ov0.o(.text);
+        build/src/ov0_func_80367734.o(.text);
+        build/src/ov0_F0520.o(.text);
         build/src/ov0_func_8036D934.o(.text);
         build/src/ov0_F65E0.o(.text);
         build/src/ov0_func_8036FEF8.o(.text);
@@ -1337,11 +1339,14 @@ SECTIONS
         build/src/ov0_F8CB8.o(.text);
         build/src/ov0_func_80370B40.o(.text);
         build/src/ov0_F9710.o(.text);
+        build/src/ov0_func_8037263C.o(.text);
         . = ALIGN(., 16);
         overlay0_TEXT_END = .;
         overlay0_TEXT_SIZE = ABSOLUTE(overlay0_TEXT_END - overlay0_TEXT_START);
         overlay0_DATA_START = .;
         build/src/ov0.o(.data);
+        build/src/ov0_func_80367734.o(.data);
+        build/src/ov0_F0520.o(.data);
         build/src/ov0_func_8036D934.o(.data);
         build/src/ov0_F65E0.o(.data);
         build/src/ov0_func_8036FEF8.o(.data);
@@ -1349,7 +1354,10 @@ SECTIONS
         build/src/ov0_F8CB8.o(.data);
         build/src/ov0_func_80370B40.o(.data);
         build/src/ov0_F9710.o(.data);
+        build/src/ov0_func_8037263C.o(.data);
         build/asm/data/FB3F0.data.o(.data);
+        build/src/ov0_func_80367734.o(.rodata);
+        build/asm/data/FCCBC.data.o(.data);
         build/src/ov0_func_8036D934.o(.rodata);
         build/asm/data/FCE40.data.o(.data);
         build/src/ov0_func_8036FEF8.o(.rodata);
@@ -1360,10 +1368,12 @@ SECTIONS
         overlay0_DATA_SIZE = ABSOLUTE(overlay0_DATA_END - overlay0_DATA_START);
         overlay0_RODATA_START = .;
         build/src/ov0.o(.rodata);
+        build/src/ov0_F0520.o(.rodata);
         build/src/ov0_F65E0.o(.rodata);
         build/src/ov0_F8CB8.o(.rodata);
         build/src/ov0_func_80370B40.o(.rodata);
         build/src/ov0_F9710.o(.rodata);
+        build/src/ov0_func_8037263C.o(.rodata);
         . = ALIGN(., 16);
         overlay0_RODATA_END = .;
         overlay0_RODATA_SIZE = ABSOLUTE(overlay0_RODATA_END - overlay0_RODATA_START);
