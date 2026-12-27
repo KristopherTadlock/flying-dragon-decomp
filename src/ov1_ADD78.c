@@ -85,7 +85,60 @@ void func_8031A490(s32 arg0) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/ov1_ADD78/func_8031A564.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/ov1_ADD78/func_8031B15C.s")
+
+extern s32 D_80123134_func_8031B15C;
+extern s32 D_802082C0_func_8031B15C;
+extern s32 D_802082BC_func_8031B15C;
+extern s32 D_802082A4_func_8031B15C;
+extern s32 D_8020FED4_func_8031B15C;
+extern s32 D_80122420_func_8031B15C;
+extern s32 D_80122424_func_8031B15C;
+extern s32 D_80351570_func_8031B15C;
+extern s32 D_8035156C_func_8031B15C;
+extern s32 D_80351574_func_8031B15C;
+extern char D_8035A7E8_func_8031B15C[];
+extern char D_8035A920_func_8031B15C[];
+extern char D_8035AA10_func_8031B15C[];
+extern char D_8035AC48_func_8031B15C[];
+extern char D_8035AC60_func_8031B15C[];
+extern char D_8035AC78_func_8031B15C[];
+extern char D_8035A780_func_8031B15C[];
+extern char D_8035A798_func_8031B15C[];
+void func_800AE02C_func_8031B15C(void);
+void func_80098A80_func_8031B15C(void *, s32);
+void func_80122300_func_8031B15C(void);
+void func_800ACB18_func_8031B15C(s32, s32, s32);
+char *func_8031B484_func_8031B15C(s32, char *);
+s32 func_800ACBFC_func_8031B15C(char *, char *, s32, s32, s32, s32, s32, s32, s32, s32);
+void func_8031B744(void);
+void func_8031B15C(void) {
+    char *p;
+    func_800AE02C_func_8031B15C();
+    func_80098A80_func_8031B15C(func_8031B744, 0);
+    D_80123134_func_8031B15C = 1;
+    D_802082A4_func_8031B15C = D_802082BC_func_8031B15C = D_802082C0_func_8031B15C = 0;
+    func_80122300_func_8031B15C();
+    func_800ACB18_func_8031B15C(0x7D0, 0x32, 0);
+    if (!D_8020FED4_func_8031B15C) {
+        func_8031B484_func_8031B15C(0, D_8035A7E8_func_8031B15C);
+        p = func_8031B484_func_8031B15C(1, D_8035A920_func_8031B15C);
+        func_800ACBFC_func_8031B15C(D_8035AA10_func_8031B15C, p + 0x18, 0, 0, D_80122420_func_8031B15C, D_80122424_func_8031B15C, 0, 0, 0x400, 0x400);
+        func_8031B484_func_8031B15C(2, D_8035AC48_func_8031B15C);
+        func_8031B484_func_8031B15C(3, D_8035AC60_func_8031B15C);
+    } else {
+        p = func_8031B484_func_8031B15C(4, D_8035A7E8_func_8031B15C);
+        func_800ACBFC_func_8031B15C(D_8035A920_func_8031B15C, p + 0x18, 0, 0, D_80122420_func_8031B15C, D_80122424_func_8031B15C, 0, 0, 0x400, 0x400);
+        func_8031B484_func_8031B15C(5, D_8035AA10_func_8031B15C);
+        func_8031B484_func_8031B15C(6, D_8035AC48_func_8031B15C);
+        func_8031B484_func_8031B15C(7, D_8035AC60_func_8031B15C);
+    }
+    func_8031B484_func_8031B15C(5, D_8035AC78_func_8031B15C);
+    D_80351570_func_8031B15C = 1;
+    D_8035156C_func_8031B15C = 1;
+    func_8031B484_func_8031B15C(8, D_8035A780_func_8031B15C);
+    func_8031B484_func_8031B15C(9, D_8035A798_func_8031B15C);
+    D_80351574_func_8031B15C = 1;
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/ov1_ADD78/func_8031B340.s")
 
@@ -100,7 +153,61 @@ s32 func_8031B484(s32 arg0, s32 arg1) {
     return v;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/ov1_ADD78/func_8031B510.s")
+
+
+
+
+
+
+
+
+struct Range_func_8031B510 { s32 start; s32 end; };
+struct Inner_func_8031B510 { u8 pad[8]; u16 *unk8; };
+struct Mid_func_8031B510 { u8 pad[0x10]; struct Inner_func_8031B510 *unk10; };
+struct State_func_8031B510 { struct Mid_func_8031B510 *unk0; s32 unk4; };
+extern struct Range_func_8031B510 D_8035297C_func_8031B510[];
+s32 func_80122324(s32);
+s32 func_800967CC_func_8031B510(s32, s32, s32);
+void func_800ACBFC_func_8031B510(struct Mid_func_8031B510 *, void *, s16, s16, s16, s16, s16, s16, s16, s16);
+void func_8031B510(s32 arg0, struct Mid_func_8031B510 **arg1, s32 arg2, struct State_func_8031B510 *arg3) {
+    s32 i;
+    struct Mid_func_8031B510 *mid;
+    s32 start;
+    s32 diff;
+    struct Range_func_8031B510 *range;
+    u16 *p;
+    range = &D_8035297C_func_8031B510[arg0];
+    start = range->start;
+    diff = range->end - start;
+    if (*arg1 == 0) {
+        arg3->unk0 = (struct Mid_func_8031B510 *)func_80122324(0x10518);
+        arg3->unk4 = 0;
+    }
+    mid = &arg3->unk0[arg3->unk4];
+    i = (s32)arg3->unk0 + arg3->unk4 * 0x8278 + 0x28;
+    arg3->unk4 = (arg3->unk4 + 1) & 1;
+    func_800967CC_func_8031B510(start, i, diff);
+    func_800ACBFC_func_8031B510(mid, (void *)i, 0, 0, 0, 0, 0, 0, 0x400, 0x400);
+    if (arg0 < 9 || arg0 == 20) {
+        if (arg2 != 0) {
+            p = mid->unk10->unk8;
+            arg0 = 0;
+            while (arg0 < 255) {
+                *p++ = 0x843;
+                arg0++;
+            }
+        }
+    } else if (arg2 != 0) {
+        p = mid->unk10->unk8;
+        p++;
+        arg0 = 0;
+        while (arg0 < 255) {
+            *p++ = 0x843;
+            arg0++;
+        }
+    }
+    *arg1 = mid;
+}
 
 
 
