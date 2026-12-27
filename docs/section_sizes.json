@@ -12,7 +12,10 @@
   "data": 8
  },
  "9F6B8.data": {
-  "data": 236
+  "data": 56
+ },
+ "9F70C.data": {
+  "data": 152
  },
  "9F7B8.data": {
   "data": 2572
@@ -1163,6 +1166,10 @@
   "rodata": 32,
   "text": 364
  },
+ "fCD80_func_800A4440": {
+  "rodata": 28,
+  "text": 1156
+ },
  "fCD80_func_800A59BC": {
   "rodata": 20,
   "text": 512
@@ -1171,7 +1178,10 @@
   "text": 2080
  },
  "fE0E4": {
-  "text": 9432
+  "text": 3932
+ },
+ "fF4C4": {
+  "text": 4344
  },
  "ov1_A9DD8": {
   "text": 15944
