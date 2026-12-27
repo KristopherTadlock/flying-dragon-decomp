@@ -1,10 +1,5 @@
 # Near-misses (parked)
 
-- `func_800C09D0` (ROM 0x2B5D0, 0x40): 4 byte diffs, register allocation
-  (pointer in $v0 vs $v1, 0x80 constant in $t8 vs $t0). Struct-init
-  function; likely falls when its whole file is matched.
-- `func_8010B040` (ROM 0x75C40, 0x20): 2 byte diffs, `addu` operand order.
-  Libultra-looking.
 - Wave 1 near: `func_801021B0` 8 bytes, `func_8010CBF0` 12 bytes,
   `func_8010BAE4` 2 bytes. ASM-only (handwritten): mfc0/mtc0/cfc1
   functions incl. `func_8010C6E0`, `func_8010CC00`, `func_8010B2F0`;
@@ -21,3 +16,17 @@
 - Wave 120/121 low-diff: func_80367E4C closed (matched wave 121);
   func_8009F7AC 3, func_8037180C 5, func_8036F12C 8, func_8010AC14 8,
   func_80102750 12, func_803712F8 18, func_800F19B4 20.
+- Wave 123 (permuter ~70k variants, 0 new exact; candidates in
+  fd-candidates-archive/wave123.tar.gz): main func_800C082C 2,
+  func_800C3114 2, func_800A8DA8 3, func_8009F7AC 3, func_800A4044 4,
+  func_800A98FC 6, func_800ABC0C 6, func_800D3C30 7, func_8010AC14 8
+  (-O3), func_80102750 8, func_800D19CC 11, func_80103530 11,
+  func_800973C4 12, func_80111E7C 25, func_80113790 49.
+  Overlay func_8033EB78 2, func_8031A2E4 4, func_80318F28 5,
+  func_8031FD4C 5, func_8037180C 5, func_803418F8 6, func_8032765C 8,
+  func_8036F12C 8, func_803256BC 11, func_803513CC 11,
+  func_8033FEF8 14, func_8034D42C 16, func_803712F8 18,
+  func_8036FDF4 65, func_8036AE5C 108, func_803B1C00 114.
+  Audio TU: only func_80109D64 left, 53 diffs in TU context.
+  Libultra14: func_80114BD8 12, func_80114C90 52, func_80114FA4 148,
+  func_8011543C 434. All pure regalloc/scheduling plateaus.

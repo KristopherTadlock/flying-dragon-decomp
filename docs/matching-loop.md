@@ -165,3 +165,28 @@ integrated exact (text + jump table) and make verify stayed
 byte-identical: main 981/1,322 (208,800/523,792 bytes), combined
 1,382/1,862 functions, 357,080/843,124 bytes; remaining 480
 functions / 486,044 bytes.
+
+## Phase 2 wave 123 (2026-12-27): 0 new exact; stale near-miss list
+Permuter search (~70k variants) on 31 low-diff near misses, whole-TU
+audio + libultra14 reconstruction, struct rewrites overlay4/5/0.
+Five reported "matches" (func_800C09D0, func_800A9DE8, func_800B03E4,
+func_8010B040, func_801021B0) were already in docs/matched.json —
+near-misses.md was stale; workers must check registries first.
+All remaining low-diff near misses are pure regalloc/scheduling/
+spill-slot plateaus unmoved by mutation. Structural gains:
+- Audio TU func_80109B00..8010A44C: 11/12 slots byte-exact in TU
+  context (-O3 reverse order, statics C40/D04/D5C); only
+  func_80109D64 remains, 53 diff bytes in its 0x2D case. Integrating
+  the TU when D64 closes nets +4 functions / +1,332 bytes.
+  Candidates archived fd-candidates-archive/wave123.tar.gz (w4).
+- Libultra14 TU = n_audio mainbus; TU context does not move
+  BD8(12)/C90(52); FA4 148, 1543C 434, 13790 49, 11E7C 25.
+  SDK IDs for remaining libultra recorded in wave123 archive (w5).
+- Overlay4 func_803B1C00 structure solved (message lookup, 114
+  diffs, regalloc only); overlay0 func_8036FDF4 65, func_8036AE5C
+  108 (regalloc); overlay5 ED9C/F6C8 = save serialize/deserialize,
+  full struct layouts inferred, need loop-fusion matching (w6).
+- func_80102750 improved 12->8 via line grouping.
+Counts unchanged: combined 1,382/1,862, 357,080/843,124 bytes,
+ROM byte-identical. /tmp wiped by VM refresh mid-wave; binutils/
+ninja reinstalled; candidates archived per wave from now on.
