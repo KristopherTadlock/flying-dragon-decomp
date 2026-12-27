@@ -1,6 +1,58 @@
 #include "common.h"
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f1050/func_80096450.s")
+       
+extern s32 D_80122498_func_80096450;
+extern u32 D_8013F974_func_80096450;
+extern s8 D_8013F988_func_80096450;
+extern s8 D_8013F989_func_80096450;
+extern s8 D_8013F98A_func_80096450;
+extern s8 D_8013F98B_func_80096450;
+extern u32 D_8013F980_func_80096450;
+extern u32 D_8013F970_func_80096450;
+extern u32 D_8013F97C_func_80096450;
+extern u32 D_8013F984_func_80096450;
+extern s32 D_80122488_func_80096450;
+extern void (*D_8012247C_func_80096450)(s32 *);
+extern s32 D_80122460_func_80096450;
+extern s32 D_8013FA24_func_80096450;
+extern char D_8013F9B0_func_80096450[];
+s32 func_80102070(char *, s32 *, s32);
+s32 func_800965DC_func_80096450(s8, s8);
+s32 func_80098B28_func_80096450(void);
+void func_8009ACEC_func_80096450(void);
+void func_8009732C_func_80096450(void);
+s32 func_80096450(s32 arg0) {
+    s32 v1;
+    arg0 /= 2;
+    if (arg0 == 0) {
+        arg0 = 1;
+    }
+    do {
+        v1 = func_80102070(D_8013F9B0_func_80096450, 0, 1);
+        v1 = D_80122498_func_80096450;
+    } while (v1 < arg0);
+    D_80122498_func_80096450 = 0;
+    D_8013F974_func_80096450 &= 0xFF3FFF3F;
+    arg0 = v1 - arg0;
+    D_8013F974_func_80096450 |= func_800965DC_func_80096450(D_8013F988_func_80096450, D_8013F989_func_80096450);
+    D_8013F974_func_80096450 |= func_800965DC_func_80096450(D_8013F98A_func_80096450, D_8013F98B_func_80096450) << 0x10;
+    D_8013F980_func_80096450 = D_8013F974_func_80096450 >> 0x10;
+    D_8013F97C_func_80096450 = ~D_8013F970_func_80096450 & D_8013F974_func_80096450;
+    D_8013F970_func_80096450 = D_8013F974_func_80096450;
+    D_8013F984_func_80096450 = D_8013F97C_func_80096450 >> 0x10;
+    func_80098B28_func_80096450();
+    D_80122488_func_80096450++;
+    if (D_8012247C_func_80096450 != 0) {
+        D_8012247C_func_80096450(&D_80122488_func_80096450);
+    }
+    if (D_80122460_func_80096450 != 0) {
+        func_8009ACEC_func_80096450();
+    }
+    if (D_8013FA24_func_80096450 != 0 && D_8013FA24_func_80096450 < 0xE) {
+        func_8009732C_func_80096450();
+    }
+    return arg0;
+}
 
 float func_800AF910(float, float);
 float func_801021B0(float, float);

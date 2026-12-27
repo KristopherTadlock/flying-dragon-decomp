@@ -1,5 +1,10 @@
 [
  {
+  "name": "func_80096450",
+  "off": 4176,
+  "size": 396
+ },
+ {
   "name": "func_800965DC",
   "off": 4572,
   "size": 236
@@ -448,6 +453,11 @@
   "name": "func_800A51F8",
   "off": 65016,
   "size": 184
+ },
+ {
+  "name": "func_800A52B0",
+  "off": 65200,
+  "size": 432
  },
  {
   "name": "func_800A561C",
