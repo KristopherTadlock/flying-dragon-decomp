@@ -323,7 +323,41 @@ void func_800CF7D0(void) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f39690/func_800CF924.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f39690/func_800CFAC8.s")
+
+
+struct W_func_800CFAC8 { char pad0[0x188]; int f188; char pad18C[0x1A4 - 0x18C]; int f1A4; char pad1A8[0x1D4 - 0x1A8]; s16 f1D4; char pad1D6[2]; int f1D8; };
+struct X_func_800CFAC8 { char pad0[0x28]; u8 f28; char pad29[0x36 - 0x29]; u8 f36; char pad37[0x68 - 0x37]; int f68; };
+struct Q_func_800CFAC8 { char pad0[0x104]; int f104; };
+extern struct W_func_800CFAC8 *D_8020AD60_func_800CFAC8;
+extern struct X_func_800CFAC8 *D_8020AD64_func_800CFAC8;
+extern struct Q_func_800CFAC8 *D_8020AD6C_func_800CFAC8;
+extern void func_800CF1DC_func_800CFAC8(void);
+extern void func_800D1D1C_func_800CFAC8(void);
+extern void func_800CFD68_func_800CFAC8(int);
+extern void func_800CE624_func_800CFAC8(void);
+void func_800CFAC8(void) {
+    int saved;
+    if (D_8020AD60_func_800CFAC8->f1D8 != 0) {
+        D_8020AD64_func_800CFAC8->f68 = 0x12;
+        D_8020AD60_func_800CFAC8->f1D8--;
+        if (!(D_8020AD6C_func_800CFAC8->f104 & 0x200000) || (D_8020AD6C_func_800CFAC8->f104 & 0x4000000)) {
+            func_800CF1DC_func_800CFAC8();
+        }
+    } else if (!(D_8020AD6C_func_800CFAC8->f104 & 0x200000) || (D_8020AD6C_func_800CFAC8->f104 & 0x4000000)) {
+        func_800CF1DC_func_800CFAC8();
+    }
+    saved = D_8020AD64_func_800CFAC8->f36;
+    func_800D1D1C_func_800CFAC8();
+    if ((D_8020AD64_func_800CFAC8->f28 & 0x80) && D_8020AD64_func_800CFAC8->f36 && D_8020AD64_func_800CFAC8->f36 != 1 && saved != D_8020AD64_func_800CFAC8->f36) goto ce;
+        func_800CFD68_func_800CFAC8(D_8020AD60_func_800CFAC8->f1D4);
+    return;
+ce:
+        D_8020AD60_func_800CFAC8->f1A4 = D_8020AD64_func_800CFAC8->f36;
+        func_800CE624_func_800CFAC8();
+        if (D_8020AD60_func_800CFAC8->f188 != 9) {
+            D_8020AD60_func_800CFAC8->f188 = 1;
+        }
+}
 
 struct S_func_800CFC08{char pad[0x87];char unk87;char pad2[0x188-0x88];int unk188;char pad3[0x1d4-0x18c];short unk1d4;};
 extern struct S_func_800CFC08*D_8020AD60_func_800CFC08;
