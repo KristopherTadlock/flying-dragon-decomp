@@ -141,7 +141,10 @@
   "data": 160
  },
  "EC190.data": {
-  "data": 1416
+  "data": 872
+ },
+ "EC60C.data": {
+  "data": 268
  },
  "EC85C.data": {
   "data": 348
@@ -1317,7 +1320,10 @@
   "text": 27536
  },
  "ov1_C2828": {
-  "text": 71336
+  "text": 61484
+ },
+ "ov1_D1CA0": {
+  "text": 8752
  },
  "ov1_D40CC": {
   "text": 1476
@@ -1377,6 +1383,10 @@
  "ov1_func_8032E818": {
   "rodata": 20,
   "text": 528
+ },
+ "ov1_func_8033DA54": {
+  "rodata": 276,
+  "text": 1100
  },
  "ov1_func_803400D0": {
   "rodata": 108,
