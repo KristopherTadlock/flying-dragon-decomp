@@ -51,7 +51,9 @@ def main():
     rodata = {e["func"]: e for e in json.loads(rodata_path.read_text())} if rodata_path.exists() else {}
     # overlays: (num, text_start, data_start, rom_end, piece_prefix)
     overlays = [(1, 0xA9BE0, 0xE5360, 0xEE580, "ov1"),
-                (0, 0xEE580, 0xFB3F0, 0xFE810, "ov0")]
+                (0, 0xEE580, 0xFB3F0, 0xFE810, "ov0"),
+                (5, 0xFE810, 0x100280, 0x100330, "ov5"),
+                (4, 0x100330, 0x100440, 0x102610, "ov4")]
     ov_rodata = {}
     for num, *_ in overlays:
         rp = ROOT / f"docs/overlay{num}-rodata.json"

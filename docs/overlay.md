@@ -50,3 +50,15 @@ integrate_overlay_rodata.py generalized to overlay number
 integrate_overlay_rodata.py [num]). Added LEO_C2_BUFF = 0xA5000000
 to undefined_syms.txt (referenced by overlay0 data). Relink
 byte-identical. Other overlays (entries 4, 5, 6+) still bin.
+
+## Split: overlays 5 and 4 (2026-12-27, after wave 81)
+Overlay 5 (entry 5): ROM 0xFE810-0x100330, VRAM 0x803AE800, text to
+ROM 0x100280, data 0x100280-0x100330, no bss. 14 functions, 6,768
+text bytes. Overlay 4 (entry 4): ROM 0x100330-0x102610, VRAM
+0x803B1C00, text to ROM 0x100440 (1 function, 272 bytes), data
+0x100440-0x102610, no bss. Remaining ROM bin from 0x102610
+following overlay4. gen_src/fix_ld/rodata tools generalized;
+D_803B0320 added to undefined_syms.txt. Relink byte-identical.
+Entries 6-21 (per-character, text 0x3E0 each at VRAM
+0x803AE800/0x803B1C00, ROM 0xB93EF0-0xBC1FB0) still bin; their
+text differs per entry (not identical copies).

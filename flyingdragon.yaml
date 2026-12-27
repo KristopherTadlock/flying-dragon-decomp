@@ -543,18 +543,40 @@ segments:
       - [0xF64C4, c, ov0_func_8036D934]
       - [0xF65E0, c, ov0_F65E0]
       - [0xF8A88, c, ov0_func_8036FEF8]
-      - [0xF8BA0, c, ov0_F8BA0]
+      - [0xF8BA0, c, ov0_func_80370010]
+      - [0xF8CB8, c, ov0_F8CB8]
       - [0xF96D0, c, ov0_func_80370B40]
       - [0xF9710, c, ov0_F9710]
       - [0xFB3F0, data]
       - [0xFCE14, data, rodata_func_8036D934]
       - [0xFCE40, data]
       - [0xFE490, data, rodata_func_8036FEF8]
-      - [0xFE4D0, data]
+      - [0xFE4D0, data, rodata_func_80370010]
+      - [0xFE4E4, data]
       - { type: bss, vram: 0x80375C80 }
 
-  - type: bin
+  - name: overlay5
+    type: code
     start: 0xFE810
-    follows_vram: overlay0
+    vram: 0x803AE800
+    bss_size: 0x0
+    subsegments:
+      - [0xFE810, c, ov5]
+      - [0x100280, data]
+      - { type: bss, vram: 0x803B0320 }
+
+  - name: overlay4
+    type: code
+    start: 0x100330
+    vram: 0x803B1C00
+    bss_size: 0x0
+    subsegments:
+      - [0x100330, c, ov4]
+      - [0x100440, data]
+      - { type: bss, vram: 0x803B3EE0 }
+
+  - type: bin
+    start: 0x102610
+    follows_vram: overlay4
 
   - [0xC00000]

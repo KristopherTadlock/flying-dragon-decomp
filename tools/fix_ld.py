@@ -19,6 +19,10 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 
 def piece_name(func_off, func):
+    if func_off >= 0x100330:  # overlay4 piece
+        return f"ov4_{func}"
+    if func_off >= 0xFE810:  # overlay5 piece
+        return f"ov5_{func}"
     if func_off >= 0xEE580:  # overlay0 piece
         return f"ov0_{func}"
     if func_off >= 0xA9BE0:  # overlay1 piece
@@ -61,13 +65,18 @@ def main():
         ".overlay0 0x803659F0 : AT(overlay0_ROM_START) SUBALIGN(16)",
         ".overlay0 0x803659F0 : AT(overlay0_ROM_START) SUBALIGN(4)",
     )
+    for seg, vram in (("overlay5", "0x803AE800"), ("overlay4", "0x803B1C00")):
+        ld = ld.replace(
+            f".{seg} {vram} : AT({seg}_ROM_START) SUBALIGN(16)",
+            f".{seg} {vram} : AT({seg}_ROM_START) SUBALIGN(4)",
+        )
     funcs = {f["name"]: f for f in json.loads((ROOT / "docs" / "functions.json").read_text())}
-    for num in (1, 0):
+    for num in (1, 0, 5, 4):
         ov_funcs_path = ROOT / f"docs/overlay{num}-functions.json"
         if ov_funcs_path.exists():
             funcs.update({f["name"]: f for f in json.loads(ov_funcs_path.read_text())})
     entries = []
-    for name in ("rodata.json", "overlay1-rodata.json", "overlay0-rodata.json"):
+    for name in ("rodata.json", "overlay1-rodata.json", "overlay0-rodata.json", "overlay5-rodata.json", "overlay4-rodata.json"):
         rp = ROOT / "docs" / name
         if rp.exists():
             entries += json.loads(rp.read_text())

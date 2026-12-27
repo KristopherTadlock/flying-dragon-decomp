@@ -1314,7 +1314,8 @@ SECTIONS
         build/src/ov0_func_8036D934.o(.text);
         build/src/ov0_F65E0.o(.text);
         build/src/ov0_func_8036FEF8.o(.text);
-        build/src/ov0_F8BA0.o(.text);
+        build/src/ov0_func_80370010.o(.text);
+        build/src/ov0_F8CB8.o(.text);
         build/src/ov0_func_80370B40.o(.text);
         build/src/ov0_F9710.o(.text);
         . = ALIGN(., 16);
@@ -1325,21 +1326,23 @@ SECTIONS
         build/src/ov0_func_8036D934.o(.data);
         build/src/ov0_F65E0.o(.data);
         build/src/ov0_func_8036FEF8.o(.data);
-        build/src/ov0_F8BA0.o(.data);
+        build/src/ov0_func_80370010.o(.data);
+        build/src/ov0_F8CB8.o(.data);
         build/src/ov0_func_80370B40.o(.data);
         build/src/ov0_F9710.o(.data);
         build/asm/data/FB3F0.data.o(.data);
         build/src/ov0_func_8036D934.o(.rodata);
         build/asm/data/FCE40.data.o(.data);
         build/src/ov0_func_8036FEF8.o(.rodata);
-        build/asm/data/FE4D0.data.o(.data);
+        build/src/ov0_func_80370010.o(.rodata);
+        build/asm/data/FE4E4.data.o(.data);
         . = ALIGN(., 16);
         overlay0_DATA_END = .;
         overlay0_DATA_SIZE = ABSOLUTE(overlay0_DATA_END - overlay0_DATA_START);
         overlay0_RODATA_START = .;
         build/src/ov0.o(.rodata);
         build/src/ov0_F65E0.o(.rodata);
-        build/src/ov0_F8BA0.o(.rodata);
+        build/src/ov0_F8CB8.o(.rodata);
         build/src/ov0_func_80370B40.o(.rodata);
         build/src/ov0_F9710.o(.rodata);
         . = ALIGN(., 16);
@@ -1362,19 +1365,95 @@ SECTIONS
     overlay0_ROM_END = __romPos;
     overlay0_VRAM_END = .;
 
-    FE810_ROM_START = __romPos;
-    FE810_VRAM = ADDR(.FE810);
-    .FE810 overlay0_VRAM_END : AT(FE810_ROM_START) SUBALIGN(16)
+    overlay5_ROM_START = __romPos;
+    overlay5_VRAM = ADDR(.overlay5);
+    .overlay5 0x803AE800 : AT(overlay5_ROM_START) SUBALIGN(4)
     {
         FILL(0x00000000);
-        FE810_DATA_START = .;
-        build/assets/FE810.o(.data);
-        FE810_DATA_END = .;
-        FE810_DATA_SIZE = ABSOLUTE(FE810_DATA_END - FE810_DATA_START);
+        overlay5_TEXT_START = .;
+        build/src/ov5.o(.text);
+        . = ALIGN(., 16);
+        overlay5_TEXT_END = .;
+        overlay5_TEXT_SIZE = ABSOLUTE(overlay5_TEXT_END - overlay5_TEXT_START);
+        overlay5_DATA_START = .;
+        build/src/ov5.o(.data);
+        build/asm/data/100280.data.o(.data);
+        . = ALIGN(., 16);
+        overlay5_DATA_END = .;
+        overlay5_DATA_SIZE = ABSOLUTE(overlay5_DATA_END - overlay5_DATA_START);
+        overlay5_RODATA_START = .;
+        build/src/ov5.o(.rodata);
+        . = ALIGN(., 16);
+        overlay5_RODATA_END = .;
+        overlay5_RODATA_SIZE = ABSOLUTE(overlay5_RODATA_END - overlay5_RODATA_START);
     }
-    __romPos += SIZEOF(.FE810);
-    FE810_ROM_END = __romPos;
-    FE810_VRAM_END = .;
+    overlay5_bss_VRAM = ADDR(.overlay5_bss);
+    .overlay5_bss (NOLOAD) : SUBALIGN(16)
+    {
+        FILL(0x00000000);
+        overlay5_BSS_START = .;
+        build/asm/data/100330.bss.o(.bss);
+        . = ALIGN(., 16);
+        overlay5_BSS_END = .;
+        overlay5_BSS_SIZE = ABSOLUTE(overlay5_BSS_END - overlay5_BSS_START);
+    }
+    __romPos += SIZEOF(.overlay5);
+    __romPos = ALIGN(__romPos, 16);
+    . = ALIGN(., 16);
+    overlay5_ROM_END = __romPos;
+    overlay5_VRAM_END = .;
+
+    overlay4_ROM_START = __romPos;
+    overlay4_VRAM = ADDR(.overlay4);
+    .overlay4 0x803B1C00 : AT(overlay4_ROM_START) SUBALIGN(4)
+    {
+        FILL(0x00000000);
+        overlay4_TEXT_START = .;
+        build/src/ov4.o(.text);
+        . = ALIGN(., 16);
+        overlay4_TEXT_END = .;
+        overlay4_TEXT_SIZE = ABSOLUTE(overlay4_TEXT_END - overlay4_TEXT_START);
+        overlay4_DATA_START = .;
+        build/src/ov4.o(.data);
+        build/asm/data/100440.data.o(.data);
+        . = ALIGN(., 16);
+        overlay4_DATA_END = .;
+        overlay4_DATA_SIZE = ABSOLUTE(overlay4_DATA_END - overlay4_DATA_START);
+        overlay4_RODATA_START = .;
+        build/src/ov4.o(.rodata);
+        . = ALIGN(., 16);
+        overlay4_RODATA_END = .;
+        overlay4_RODATA_SIZE = ABSOLUTE(overlay4_RODATA_END - overlay4_RODATA_START);
+    }
+    overlay4_bss_VRAM = ADDR(.overlay4_bss);
+    .overlay4_bss (NOLOAD) : SUBALIGN(16)
+    {
+        FILL(0x00000000);
+        overlay4_BSS_START = .;
+        build/asm/data/102610.bss.o(.bss);
+        . = ALIGN(., 16);
+        overlay4_BSS_END = .;
+        overlay4_BSS_SIZE = ABSOLUTE(overlay4_BSS_END - overlay4_BSS_START);
+    }
+    __romPos += SIZEOF(.overlay4);
+    __romPos = ALIGN(__romPos, 16);
+    . = ALIGN(., 16);
+    overlay4_ROM_END = __romPos;
+    overlay4_VRAM_END = .;
+
+    _102610_ROM_START = __romPos;
+    _102610_VRAM = ADDR(._102610);
+    ._102610 overlay4_VRAM_END : AT(_102610_ROM_START) SUBALIGN(16)
+    {
+        FILL(0x00000000);
+        _102610_DATA_START = .;
+        build/assets/102610.o(.data);
+        _102610_DATA_END = .;
+        _102610_DATA_SIZE = ABSOLUTE(_102610_DATA_END - _102610_DATA_START);
+    }
+    __romPos += SIZEOF(._102610);
+    _102610_ROM_END = __romPos;
+    _102610_VRAM_END = .;
 
     /DISCARD/ :
     {

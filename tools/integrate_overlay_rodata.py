@@ -24,7 +24,9 @@ IDO = pathlib.Path.home() / "workspace/tools/ido/5.3/cc"
 # data VRAM start, data VRAM end). Usage: integrate_overlay_rodata.py [num]
 OV = sys.argv[1] if len(sys.argv) > 1 else "1"
 CFG = {"1": (0x80315DE0, 0xA9BE0, 0xE5360, 0xEE580, 0x80351560, 0x8035A780),
-       "0": (0x803659F0, 0xEE580, 0xFB3F0, 0xFE810, 0x80372860, 0x80375C80)}
+       "0": (0x803659F0, 0xEE580, 0xFB3F0, 0xFE810, 0x80372860, 0x80375C80),
+       "5": (0x803AE800, 0xFE810, 0x100280, 0x100330, 0x803B0270, 0x803B0320),
+       "4": (0x803B1C00, 0x100330, 0x100440, 0x102610, 0x803B1D10, 0x803B3EE0)}
 VRAM_BASE, ROM_BASE, DATA_ROM_LO, DATA_ROM_HI, DATA_VRAM_LO, DATA_VRAM_HI = CFG[OV]
 
 

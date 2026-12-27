@@ -1,7 +1,5 @@
 #include "common.h"
 
-#pragma GLOBAL_ASM("asm/nonmatchings/ov0_F8BA0/func_80370010.s")
-
        
 extern void func_800AC384_func_80370128(s32);
 extern void func_803701BC_func_80370128(s32);
@@ -265,7 +263,7 @@ void func_80370644(struct S_func_80370644 *p) {
     func_8037068C_func_80370644(p->buf, p->f30, p->f32, p->f24);
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/ov0_F8BA0/func_8037068C.s")
+#pragma GLOBAL_ASM("asm/nonmatchings/ov0_F8CB8/func_8037068C.s")
 
        
 typedef struct { char pad[0x2C]; s32 count; char pad2[4]; u8 data; } S_func_8037082C;
