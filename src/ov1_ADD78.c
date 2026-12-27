@@ -140,7 +140,62 @@ void func_8031B15C(void) {
     D_80351574_func_8031B15C = 1;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/ov1_ADD78/func_8031B340.s")
+
+
+
+
+
+
+
+
+
+
+typedef struct {
+    s32 unk0;
+    s32 unk4;
+} Entry_func_8031B340;
+extern void func_800AE02C_func_8031B340(void);
+extern void func_80098A80_func_8031B340(void *, s32);
+extern void func_8031B744_func_8031B340(void);
+extern s32 D_80123134_func_8031B340;
+extern void func_80122300_func_8031B340(void);
+extern s32 func_8031B484_func_8031B340(s32, char *);
+extern char D_8035A920_func_8031B340[];
+extern char D_8035AC48_func_8031B340[];
+extern s32 D_80122420_func_8031B340;
+extern s32 D_80122424_func_8031B340;
+extern char D_8035AC60_func_8031B340[];
+extern s32 func_800ACBFC_func_8031B340(char *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern s32 D_8020FED4_func_8031B340;
+extern Entry_func_8031B340 D_803528E4_func_8031B340[];
+extern s32 *D_8035AC70_func_8031B340;
+extern s32 *D_8035AC58_func_8031B340;
+extern s32 D_8020C038_func_8031B340;
+extern s32 func_800967CC_func_8031B340(s32, s32, s32);
+extern s32 D_80351570_func_8031B340;
+extern s32 D_8035156C_func_8031B340;
+extern s32 D_80351564_func_8031B340;
+void func_8031B340(void) {
+    s32 v;
+    s32 idx;
+    s32 d;
+    func_800AE02C_func_8031B340();
+    func_80098A80_func_8031B340(func_8031B744_func_8031B340, 0);
+    D_80123134_func_8031B340 = 1;
+    func_80122300_func_8031B340();
+    v = func_8031B484_func_8031B340(0xA, D_8035A920_func_8031B340);
+    v = func_8031B484_func_8031B340(0xC, D_8035AC48_func_8031B340);
+    func_800ACBFC_func_8031B340(D_8035AC60_func_8031B340, v + 0x18, 0, 0, D_80122420_func_8031B340, D_80122424_func_8031B340, 0, 0, 0x400, 0x400);
+    idx = D_8020FED4_func_8031B340 * 3;
+    d = D_803528E4_func_8031B340[idx].unk4 - D_803528E4_func_8031B340[idx].unk0;
+    func_800967CC_func_8031B340(D_803528E4_func_8031B340[idx].unk0, *D_8035AC70_func_8031B340, d);
+    idx += D_8020C038_func_8031B340 + 1;
+    d = D_803528E4_func_8031B340[idx].unk4 - D_803528E4_func_8031B340[idx].unk0;
+    func_800967CC_func_8031B340(D_803528E4_func_8031B340[idx].unk0, *D_8035AC58_func_8031B340, d);
+    D_80351570_func_8031B340 = 2;
+    D_8035156C_func_8031B340 = 2;
+    D_80351564_func_8031B340 = 1;
+}
 
        
 typedef struct { s32 unk0; s32 unk4; } Ent_func_8031B484;
@@ -235,7 +290,52 @@ void func_8031B6E4(s32 arg0, s32 arg1, s32 arg2) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/ov1_ADD78/func_8031C08C.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/ov1_ADD78/func_8031C1E0.s")
+
+
+
+
+
+
+
+
+extern s32 D_8020FE80_func_8031C1E0[];
+extern s32 D_8035F138_func_8031C1E0;
+extern s32 D_8035F208_func_8031C1E0[];
+extern s32 D_80352A34_func_8031C1E0[];
+extern s32 D_8035F2D8_func_8031C1E0[];
+extern s32 D_8035F3A8_func_8031C1E0;
+extern s32 D_8035F478_func_8031C1E0;
+extern s32 D_8035F548_func_8031C1E0;
+extern s32 D_8035F574_func_8031C1E0;
+extern s32 D_8035F8A0_func_8031C1E0[];
+extern s32 D_8035F8B0_func_8031C1E0;
+extern s32 D_8035F8B4_func_8031C1E0;
+void func_8031C1E0(void) {
+    u32 i;
+    D_8035F138_func_8031C1E0 = D_8020FE80_func_8031C1E0[0x22];
+    D_8035F208_func_8031C1E0[0] = D_8020FE80_func_8031C1E0[0x38];
+    D_8035F208_func_8031C1E0[1] = D_8020FE80_func_8031C1E0[0x39];
+    for (i = 4; i > 0; i--) {
+        if (D_80352A34_func_8031C1E0[i - 4] == D_8020FE80_func_8031C1E0[0x3A]) {
+            break;
+        }
+    }
+    D_8035F2D8_func_8031C1E0[0] = i;
+    for (i = 4; i > 0; i--) {
+        if (D_80352A34_func_8031C1E0[i - 4] == D_8020FE80_func_8031C1E0[0x3B]) {
+            break;
+        }
+    }
+    D_8035F2D8_func_8031C1E0[1] = i;
+    D_8035F3A8_func_8031C1E0 = D_8020FE80_func_8031C1E0[0x3C] - 1;
+    D_8035F478_func_8031C1E0 = D_8020FE80_func_8031C1E0[0x3D];
+    D_8035F548_func_8031C1E0 = D_8020FE80_func_8031C1E0[0x3E] - 1;
+    D_8035F574_func_8031C1E0 = D_8020FE80_func_8031C1E0[0x3F];
+    D_8035F8A0_func_8031C1E0[0] = D_8020FE80_func_8031C1E0[0x40];
+    D_8035F8A0_func_8031C1E0[1] = D_8020FE80_func_8031C1E0[0x41];
+    D_8035F8B0_func_8031C1E0 = D_8020FE80_func_8031C1E0[0x1C];
+    D_8035F8B4_func_8031C1E0 = D_8020FE80_func_8031C1E0[0x1E];
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/ov1_ADD78/func_8031C2D8.s")
 

@@ -570,6 +570,33 @@ s32 func_8034D280(s32 a0, s32 a1, struct Item_func_8034D280 *a2) {
     return a2->f8 + (a2 + 1)->f8 + (a2 + 2)->f8 + (a2 + 3)->f8;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/ov1_DF264/func_8034D3D8.s")
+
+
+
+
+
+
+
+
+s32 func_8034D3D8(s32 arg0) {
+    switch (arg0) {
+    case 0x50:
+        arg0 = 6;
+        break;
+    case 0x51:
+        arg0 = 5;
+        break;
+    case 0x52:
+        arg0 = 4;
+        break;
+    default:
+        arg0--;
+        if (arg0 >= 3) {
+            arg0 = 3;
+        }
+        break;
+    }
+    return arg0;
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/ov1_DF264/func_8034D42C.s")

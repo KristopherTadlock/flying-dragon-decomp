@@ -754,7 +754,31 @@ s32 func_80343944(void)
 
 #pragma GLOBAL_ASM("asm/nonmatchings/ov1_D4980/func_803439AC.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/ov1_D4980/func_80343BB8.s")
+
+extern s32 D_80356AAC_func_80343BB8[]; extern u16 D_80356AD4_func_80343BB8[];
+s16 *func_800ADB80_func_80343BB8(s32 *, s32, s32, u16);
+void func_80343BB8(s32 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
+    s32 i; s32 started; s32 digit; u16 val; u16 buf[10];
+    started = 0;
+    for (i = 0; i < 10; i++) {
+        digit = arg3 / D_80356AAC_func_80343BB8[i];
+        arg3 = arg3 % D_80356AAC_func_80343BB8[i];
+        if (i == 9) started = 1;
+        if (digit == 0 && started == 0 && arg5 == 1) buf[i] = 0xFFFC;
+        else { started = 1; buf[i] = D_80356AD4_func_80343BB8[digit] + arg6; }
+    }
+    for (i = 10 - arg4; i < 10; i++) {
+        val = buf[i];
+        if (val == 0xFFFC) {
+            func_800ADB80_func_80343BB8(arg0, arg1, arg2, 0xFFFC);
+            func_800ADB80_func_80343BB8(arg0, arg1, arg2 + 1, 0xFFFC);
+        } else {
+            func_800ADB80_func_80343BB8(arg0, arg1, arg2, val);
+            func_800ADB80_func_80343BB8(arg0, arg1, arg2 + 1, val + 0x40);
+        }
+        arg1++;
+    }
+}
 
  extern char D_8035A900_func_80343D70; extern char D_8035A910_func_80343D70;
 void func_80343FD8_func_80343D70(char*);
@@ -1623,7 +1647,47 @@ void func_8034897C(void) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/ov1_D4980/func_80348E94.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/ov1_D4980/func_80349224.s")
+
+
+
+
+
+
+
+
+struct Dest_func_80349224 { char pad[0x3F8E]; u8 cell[11][66]; };
+struct Src_func_80349224 { u8 data[100]; };
+struct Idx_func_80349224 { s32 v[4]; };
+extern struct Dest_func_80349224 D_8020FE80_func_80349224;
+extern struct Src_func_80349224 D_8035EC68_func_80349224[];
+extern struct Src_func_80349224 D_8035ED30_func_80349224[];
+extern struct Src_func_80349224 D_8035EE00_func_80349224[];
+extern struct Idx_func_80349224 D_8035EBD0_func_80349224[];
+extern void func_800A1CF4_func_80349224(struct Dest_func_80349224 *);
+void func_80349224(s32 arg0, s32 arg1) {
+    s32 i; u8 val;
+    for (i = 0; i < 4; i++) {
+        switch (i) {
+        case 0:
+            val = D_8035EC68_func_80349224[arg0].data[D_8035EBD0_func_80349224[arg0].v[i]];
+            D_8020FE80_func_80349224.cell[arg0][arg1 * 6] = val;
+            break;
+        case 1:
+            val = D_8035ED30_func_80349224[arg0].data[D_8035EBD0_func_80349224[arg0].v[i]];
+            D_8020FE80_func_80349224.cell[arg0][arg1 * 6 + 1] = val;
+            break;
+        case 2:
+            val = D_8035EE00_func_80349224[arg0].data[D_8035EBD0_func_80349224[arg0].v[i]];
+            D_8020FE80_func_80349224.cell[arg0][arg1 * 6 + 2] = val;
+            break;
+        case 3:
+            val = D_8035EE00_func_80349224[arg0].data[D_8035EBD0_func_80349224[arg0].v[i]];
+            D_8020FE80_func_80349224.cell[arg0][arg1 * 6 + 3] = val;
+            break;
+        }
+    }
+    func_800A1CF4_func_80349224(&D_8020FE80_func_80349224);
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/ov1_D4980/func_80349410.s")
 
