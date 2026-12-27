@@ -158,3 +158,10 @@ register-allocation/scheduling plateaus, TU-context libultra, and
 44 asm-only handwritten functions. Next coordinator: whole-TU/file
 context matching and large-scale permuter search are the untried
 levers; smallest-first fresh waves are exhausted.
+Correction/follow-up: wave 122 did produce one rodata-modulo match,
+func_8009CB00, initially missed because integrate_rodata.py did not
+define six-digit segmented D_ symbols. After fixing that, it
+integrated exact (text + jump table) and make verify stayed
+byte-identical: main 981/1,322 (208,800/523,792 bytes), combined
+1,382/1,862 functions, 357,080/843,124 bytes; remaining 480
+functions / 486,044 bytes.
