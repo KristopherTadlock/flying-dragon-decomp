@@ -62,6 +62,12 @@ def main():
     o1 = set(json.loads(o1_path.read_text())) if o1_path.exists() else set()
     o3_path = ROOT / "docs" / "o3.json"
     o3 = set(json.loads(o3_path.read_text())) if o3_path.exists() else set()
+    # Functions whose inventory size includes trailing padding the
+    # compiler does not emit inside a multi-function piece (e.g.
+    # func_80370B40: 0x3C code + nop pad = 0x40): own split piece so
+    # trim_sections.py zero-pads the object .text to the exact size.
+    pad_path = ROOT / "docs" / "pad.json"
+    pad = set(json.loads(pad_path.read_text())) if pad_path.exists() else set()
     # Multi-function TU groups (docs/tu_groups.json): functions that
     # only match compiled together (IDO -O3 interprocedural register
     # allocation with static callees: $t6-$t9 temps, $a2/$a3 preserved
@@ -104,7 +110,7 @@ def main():
         file_funcs = [f for f in all_funcs if start <= f["off"] < end]
         file_groups = [g for g in tu_groups if start <= g["start"] < end]
         ro_funcs = [f for f in file_funcs
-                    if (f["name"] in rodata or f["name"] in o1 or f["name"] in o3)
+                    if (f["name"] in rodata or f["name"] in o1 or f["name"] in o3 or f["name"] in pad)
                     and not any(g["start"] <= f["off"] < g["end"] for g in file_groups)]
         for g in file_groups:
             assert g["end"] <= end, f"TU group {g['name']} crosses file boundary"
