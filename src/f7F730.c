@@ -16,7 +16,3 @@ float func_80114B30(S_func_80114B30 *s, int a) {
 #pragma GLOBAL_ASM("asm/nonmatchings/f7F730/func_80114BD8.s")
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f7F730/func_80114C90.s")
-
-#pragma GLOBAL_ASM("asm/nonmatchings/f7F730/func_80114E18.s")
-
-#pragma GLOBAL_ASM("asm/nonmatchings/f7F730/func_80114FA4.s")

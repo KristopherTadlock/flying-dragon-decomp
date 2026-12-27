@@ -1,0 +1,24 @@
+typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef float f32; typedef double f64;
+typedef struct { u32 w0; u32 w1; } Gfx;
+typedef struct A { char pad[0x14]; s32 unk14; s32 unk18; s32 unk1C; } A;
+u32 func_80104C50();
+Gfx *func_80114E18(A *arg0, u32 arg1, s32 arg2, s32 arg3, Gfx *arg4) {
+    Gfx *out; s32 end2; s32 len1; s32 len; s32 end;
+    out = arg4;
+    end = arg0->unk14 + arg0->unk1C * 2;
+    if (arg1 < (u32)arg0->unk14) arg1 += arg0->unk1C * 2;
+    len = arg3 * 2;
+    end2 = arg1 + len;
+    if ((u32)end < (u32)end2) {
+        len1 = ((end - (s32)arg1) >> 1) << 1;
+        { Gfx *_g = out++; _g->w0 = 0x08000000 | (arg2 & 0xFFFF); _g->w1 = len1 & 0xFFFF; }
+        { Gfx *_g = out++; _g->w0 = 0x04000000; _g->w1 = func_80104C50(arg1); }
+        { Gfx *_g = out++; _g->w0 = 0x08000000 | ((len1 + arg2) & 0xFFFF); _g->w1 = ((((s32)(end2 - end) >> 1) << 1) & 0xFFFF); }
+        { Gfx *_g = out++; _g->w0 = 0x04000000; _g->w1 = func_80104C50(arg0->unk14); }
+    } else {
+        { Gfx *_g = out++; _g->w0 = 0x08000000 | (arg2 & 0xFFFF); _g->w1 = len & 0xFFFF; }
+        { Gfx *_g = out++; _g->w0 = 0x04000000; _g->w1 = func_80104C50(arg1); }
+    }
+    { Gfx *_g = out++; _g->w0 = 0x08000000; _g->w1 = len & 0xFFFF; }
+    return out;
+}
