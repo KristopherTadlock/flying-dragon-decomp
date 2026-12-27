@@ -35,6 +35,16 @@
   "size": 480
  },
  {
+  "name": "func_803AED9C",
+  "off": 1043884,
+  "size": 2348
+ },
+ {
+  "name": "func_803AF6C8",
+  "off": 1046232,
+  "size": 2500
+ },
+ {
   "name": "func_803B008C",
   "off": 1048732,
   "size": 88
