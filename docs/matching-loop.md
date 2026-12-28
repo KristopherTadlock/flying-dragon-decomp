@@ -577,3 +577,11 @@ params, f32 locals), C5CC8 w313 frame 200/192, fresh large
 F5A8C w1440 (K&R proto f32 promotion fix); audio FEB0 22,
 10B44 143 (hi-temp first block), audiocore 2; ov0 9F48 928,
 E150 764 at -O3. Candidates wave154-w1/w3/w4/w6.tar.gz.
+
+Wave 155: 0 exact. Combined unchanged 1413/1862 (75.9%),
+378880/843124 (44.9%). Gains: F9300 228->60, C5CC8 w297
+size+frame exact, FFDC 548 frame 176 exact (buf[24] first),
+ov0 9F48 817, 70EFC 711, A464 888, E150 736 -O3; ov1 32BFC
+617; fresh BA130 w576, 97A98 w726 size-exact; scaled-pointer
+seed bugs + f32-arg proto levers found. Audiocore 2.
+Candidates wave155-w*.tar.gz.
