@@ -3,16 +3,31 @@
 extern int D_8016D550_main;
 extern int D_8016F8B0_main;
 void func_80104F60_main(void);
-void func_800AA1EC(void);
+void func_800AA1EC_main(s32);
 void func_801041D0(int *, int, void (*)(void), int, int *, int);
 void func_80104320_main(int *);
 void main(void) {
     func_80104F60_main();
-    func_801041D0(&D_8016D550_main, 1, func_800AA1EC, 0, &D_8016F8B0_main, 1);
+    func_801041D0(&D_8016D550_main, 1, func_800AA1EC_main, 0, &D_8016F8B0_main, 1);
     func_80104320_main(&D_8016D550_main);
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f14D90/func_800AA1EC.s")
+       
+extern char D_80181D78_func_800AA1EC[];
+extern char D_80181CB0_func_800AA1EC[];
+extern char D_801718B0_func_800AA1EC[];
+extern char D_8016D700_func_800AA1EC[];
+extern void func_8009B170_func_800AA1EC(void);
+extern void func_801051F0_func_800AA1EC(s32, void *, void *, s32);
+extern void func_801041D0_func_800AA1EC(void *, s32, void *, s32, void *, s32);
+extern void func_80104320_func_800AA1EC(void *);
+void func_800AA1EC(s32 arg0) {
+    func_801051F0_func_800AA1EC(0x96, D_80181D78_func_800AA1EC, D_80181CB0_func_800AA1EC, 0x32);
+    func_801041D0_func_800AA1EC(D_8016D700_func_800AA1EC, 3, func_8009B170_func_800AA1EC, arg0, D_801718B0_func_800AA1EC, 5);
+    func_80104320_func_800AA1EC(D_8016D700_func_800AA1EC);
+    while (1) {
+    }
+}
 
 
 extern char D_80181DD0_func_800AA280; extern char D_80181DE8_func_800AA280; extern char D_80181E50_func_800AA280;

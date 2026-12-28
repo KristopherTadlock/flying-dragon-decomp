@@ -679,3 +679,14 @@ byte-identical. Gains: F9EA0 95->91, C501C 319->278, 59F0
 13790 38->19 honest (8 flagged), 100C00 104->28, AA1EC
 padding-exact (TU pad integration owed). Stale pools now
 essentially fully baselined. Candidates wave162-w*.tar.gz.
+
+Wave 163 (2026-12-28): +3 exact integrated, verify byte-
+identical. func_800AA1EC (148B, TU-offset padding in f14D90
+piece; main.c decl s32), func_80100C00 (732B, angle/theta
+same slot, rodata carve), func_8009F7AC (428B pad, trailing
+if(arg2){} flagged dummy). Combined 1418/1862 (76.2%),
+384016/843124 (45.5%). Gains: C501C 278->144 (f3A u8),
+F9EA0 91->79, BA88 masked98->86 (flagged index), 59F0
+1257->1095 chained assigns, BC84 701->653, 92C0 frame-128
+form built, F5A8C emitted-exact w1415, 13790 honest 8,
+993A8 maskedW2. Candidates wave163-w*.tar.gz.

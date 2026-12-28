@@ -4,7 +4,50 @@
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f8270/func_8009D6C4.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f8270/func_8009F7AC.s")
+
+typedef struct { f32 x; f32 y; f32 z; } Vec_func_8009F7AC;
+typedef struct { int m[4][4]; } Mtx_func_8009F7AC;
+typedef struct { Vec_func_8009F7AC unk0; f32 unkC; f32 unk10; f32 unk14; Vec_func_8009F7AC unk18; int unk24; Mtx_func_8009F7AC unk28; } S_func_8009F7AC;
+typedef struct { int unk0; int unk4; } Gfx_func_8009F7AC;
+extern Gfx_func_8009F7AC *D_801696C8_func_8009F7AC;
+void func_80103310_func_8009F7AC(f32 [4][4], f32, f32, f32);
+void func_801033B0_func_8009F7AC(f32 [4][4], f32, f32, f32);
+void func_80102750_func_8009F7AC(f32 [4][4], f32, f32, f32, f32);
+void func_801029E0_func_8009F7AC(f32 [4][4], f32 [4][4], f32 [4][4]);
+void func_80103720_func_8009F7AC(f32 [4][4], Mtx_func_8009F7AC *);
+int func_8009F7AC(S_func_8009F7AC *arg0, int arg1, int arg2, int arg3) {
+    f32 sp178[4][4];
+    f32 sp138[4][4];
+    f32 spF8[4][4];
+    f32 spB8[4][4];
+    f32 sp78[4][4];
+    f32 sp38[4][4];
+    int dummy;
+    Mtx_func_8009F7AC *sp28;
+    Gfx_func_8009F7AC *g;
+    func_80103310_func_8009F7AC(sp138, arg0->unk0.x, arg0->unk0.y, arg0->unk0.z);
+    func_801033B0_func_8009F7AC(sp178, arg0->unk18.x, arg0->unk18.y, arg0->unk18.z);
+    func_80102750_func_8009F7AC(spF8, arg0->unkC, 1.0f, 0.0f, 0.0f);
+    func_80102750_func_8009F7AC(spB8, arg0->unk10, 0.0f, 1.0f, 0.0f);
+    func_80102750_func_8009F7AC(sp78, arg0->unk14, 0.0f, 0.0f, 1.0f);
+    if (arg3 != 0) {
+        func_801029E0_func_8009F7AC(sp78, spB8, sp38);
+        func_801029E0_func_8009F7AC(sp38, spF8, sp38);
+    } else {
+        func_801029E0_func_8009F7AC(sp78, spF8, sp38);
+        func_801029E0_func_8009F7AC(sp38, spB8, sp38);
+    }
+    func_801029E0_func_8009F7AC(sp178, sp38, sp38);
+    func_801029E0_func_8009F7AC(sp38, sp138, sp38);
+    sp28 = &arg0->unk28;
+    func_80103720_func_8009F7AC(sp38, sp28);
+    g = D_801696C8_func_8009F7AC; D_801696C8_func_8009F7AC = g + 1; g->unk0 = 0x01020040; g->unk4 = (int)sp28;
+    if (arg2 != 0) {
+        g = D_801696C8_func_8009F7AC; D_801696C8_func_8009F7AC = g + 1; g->unk0 = 0x06000000; g->unk4 = arg2 + 0x80000000;
+    }
+    g = D_801696C8_func_8009F7AC++; g->unk0 = 0x06000000; g->unk4 = arg1 + 0x80000000;
+    if (arg2) {}
+}
 
 typedef struct {
     short x;

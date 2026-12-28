@@ -1159,9 +1159,3 @@ void func_800FF9D8(void) {
 }
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f64440/func_800FFA98.s")
-
-#pragma GLOBAL_ASM("asm/nonmatchings/f64440/func_80100C00.s")
-
-#pragma GLOBAL_ASM("asm/nonmatchings/f64440/func_80100EDC.s")
-
-#pragma GLOBAL_ASM("asm/nonmatchings/f64440/func_801017B0.s")
