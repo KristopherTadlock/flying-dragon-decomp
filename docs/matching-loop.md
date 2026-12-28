@@ -604,3 +604,21 @@ gap bytes (pure function denominator 841,708); true asm-only
 uniquely correct, no flag lever. Whole-TU libultra/audio inert
 for closers. Struct inference: 349D4 561, 33D80 643, 36554
 honest 670. Candidates wave157-w*.tar.gz.
+
+Wave 158: 0 exact (3rd zero since steering; 9th consecutive).
+STOP RULE TRIGGERED: no wave 159 dispatched; blocker report
+delivered instead. Combined unchanged 1413/1862 (75.9%),
+380880/843124 (45.2%). Audit classes all worked: audiocore
+extended TU 2740B extent at 2 diffs (D64 prev invariant to
+struct typing/TU extent/-G; untried: other compiler version,
+prev-as-2nd-arg inlined helper, snd-TU context); low-diff
+plateau 15 targets zero improvement (~7.1k variants); stale
+ov1 batch u16-web dominant (20588 338->198, 2CA94 293->203),
+phantom-drop mostly harmful (real register setup); stale main
+C21BC 20 (w10), A1F08 426->241 scaled-ptr; fresh large main
+FEA60 w242 (true-proto -141), C2360 -O3 emitted-exact w397;
+overlay closers F12C 309->11 (w145 seed; recorded "8" was
+stale), 2BA88 537->162 (u16 width seed bug), rest plateau;
+f40AD0 whole-file TU (118,576B, 203 funcs) inert for all 8
+candidates (E3FC0 136, E4380 61 symbol-slice). Candidates
+wave158-w*.tar.gz.
