@@ -644,3 +644,15 @@ confirmed. Do not re-run version sweeps. Corrections: F12C
 best 8/2 (wave123-w3), B1C00 best 101/45 (wave104-3, proto
 caveat). Candidates wave159-w*.tar.gz. Combined unchanged
 1413/1862 (75.9%), 380880/843124 (45.2%).
+
+Wave 160 (2026-12-28): 0 exact. Structural: 9D6C4 wdiff 488
+unchanged (~2050 variants, rotation inert); 4D9B0 masked 109
+honest (108 volatile-flagged), 33D80 643->640; ov0 59F0
+1996->1654 byte (plain switch), BC84 882->857, F12C 8/2
+plateau confirmed (~390 variants + TU context), 92C0 frame/
+case-order diagnosed. Unmeasured baselined: stale ov1 12
+(masked 269-480, narrowing webs main lever, true-proto harmful),
+stale main 12 (masked 212-779, CB2D8 355->212; CA5F8/9D144
+seed bugs fixed), fresh large main last 10 (masked 105-374,
+F9EA0 closest 105). Fresh pool now fully baselined. Candidates
+wave160-w*.tar.gz. Combined unchanged 1413/1862, 380880/843124.
