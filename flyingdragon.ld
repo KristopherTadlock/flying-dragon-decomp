@@ -1401,6 +1401,8 @@ SECTIONS
         build/src/ov0.o(.text);
         build/src/ov0_func_80367734.o(.text);
         build/src/ov0_F0520.o(.text);
+        build/src/ov0_func_8036AF7C.o(.text);
+        build/src/ov0_F406C.o(.text);
         build/src/ov0_func_8036D934.o(.text);
         build/src/ov0_F65E0.o(.text);
         build/src/ov0_func_8036F29C.o(.text);
@@ -1418,6 +1420,8 @@ SECTIONS
         build/src/ov0.o(.data);
         build/src/ov0_func_80367734.o(.data);
         build/src/ov0_F0520.o(.data);
+        build/src/ov0_func_8036AF7C.o(.data);
+        build/src/ov0_F406C.o(.data);
         build/src/ov0_func_8036D934.o(.data);
         build/src/ov0_F65E0.o(.data);
         build/src/ov0_func_8036F29C.o(.data);
@@ -1431,6 +1435,8 @@ SECTIONS
         build/asm/data/FB3F0.data.o(.data);
         build/src/ov0_func_80367734.o(.rodata);
         build/asm/data/FCCBC.data.o(.data);
+        build/src/ov0_func_8036AF7C.o(.rodata);
+        build/asm/data/FCDE4.data.o(.data);
         build/src/ov0_func_8036D934.o(.rodata);
         build/asm/data/FCE40.data.o(.data);
         build/src/ov0_func_8036FEF8.o(.rodata);
@@ -1442,6 +1448,7 @@ SECTIONS
         overlay0_RODATA_START = .;
         build/src/ov0.o(.rodata);
         build/src/ov0_F0520.o(.rodata);
+        build/src/ov0_F406C.o(.rodata);
         build/src/ov0_F65E0.o(.rodata);
         build/src/ov0_func_8036F29C.o(.rodata);
         build/src/ov0_F8040.o(.rodata);

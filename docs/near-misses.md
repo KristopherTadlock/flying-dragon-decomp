@@ -77,3 +77,9 @@
   func_800A9470 2, func_80366CF8 4, func_8036AF7C 22,
   func_800993A8 trunc 14, func_80099130 trunc 27.
   Candidates wave136.tar.gz.
+
+- Wave 137: func_80366CF8, func_8036AF7C matched (line grouping).
+  func_800D055C trunc 2, func_800BB9C4 trunc 8,
+  func_800993A8 trunc 14, func_80103530 5, func_80109D64 2,
+  func_8034725C 29 word diffs, func_803315A8 44 word diffs.
+  Candidates wave137.tar.gz.

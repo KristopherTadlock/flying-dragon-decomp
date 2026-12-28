@@ -354,3 +354,16 @@ ROM byte-identical. Closers: D055C trunc 5, BB9C4 trunc 8,
 Overlay0: AF7C 999->22, 66CF8 292->4. Overlay1 closers
 4725C/315A8 plateaued. Fresh main frontier ~648B+.
 Candidates archived wave136.tar.gz.
+
+## Phase 2 wave 137 (2026-12-27): +2 functions (overlay0)
+func_80366CF8 (876B) exact and func_8036AF7C (1376B) exact modulo
+rodata (48B jump table). Key lever: IDO scheduling/regalloc is
+source line-number sensitive — same-line statement grouping flips
+store order/coloring (66CF8 one joined line; AF7C three joins +
+decl perm + dummy[2] frame restore). Combined 1,406/1,862
+functions, 371,024/843,124 bytes, ROM byte-identical.
+func_800D055C trunc 2 (cond >= unk190+1; INT_MAX caveat).
+Absolute-address lever: only helps where orig keeps separate
+address temp; lattice-optimal seeds elsewhere (12 targets
+plateaued). Fresh main frontier 712B, overlay1 ~1560B+.
+Candidates archived wave137.tar.gz.

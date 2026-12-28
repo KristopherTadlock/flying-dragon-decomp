@@ -165,7 +165,10 @@
   "data": 6328
  },
  "FCCBC.data": {
-  "data": 344
+  "data": 248
+ },
+ "FCDE4.data": {
+  "data": 48
  },
  "FCE40.data": {
   "data": 5712
@@ -1286,7 +1289,10 @@
   "text": 7492
  },
  "ov0_F0520": {
-  "text": 24484
+  "text": 13804
+ },
+ "ov0_F406C": {
+  "text": 9304
  },
  "ov0_F65E0": {
   "text": 6220
@@ -1303,6 +1309,10 @@
  "ov0_func_80367734": {
   "rodata": 20,
   "text": 604
+ },
+ "ov0_func_8036AF7C": {
+  "rodata": 48,
+  "text": 1376
  },
  "ov0_func_8036D934": {
   "rodata": 44,
