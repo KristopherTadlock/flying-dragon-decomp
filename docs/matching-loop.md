@@ -303,3 +303,15 @@ relocation-into-tail refused). Combined 1,399/1,862 functions,
 func_800F3130 24, func_80366CF8 292. /tmp wiped mid-wave:
 w4/w5 candidates lost (reports only; 4725C seed gone).
 Candidates archived wave132.tar.gz (w1/w3/w6) + wave132-w2b.
+
+## Phase 2 wave 133 (2026-12-27): +1 function
+func_800F3130 exact (dummy-if flips sw/lw order). Combined
+1,400/1,862 functions, 367,644/843,124 bytes. func_800A9470 at
+2 diffs (frame 72 vs 64 only). D64/08670 dead-caller pieces:
+both still exactly 2 diffs in minimal form (08670 piece ready
+to integrate once mul order flips; audiocore extent C40+D04+
+D5C+D64 at 2 diffs total, integrates as trim TU group when D64
+closes, netting 4). Overlay0 fresh exhausted (all 28 attempted);
+overlay1 func_803315A8 44 word diffs. Parallel IDO compiles
+race on temp files: per-compile TMPDIR/cwd required.
+Candidates archived wave133.tar.gz.

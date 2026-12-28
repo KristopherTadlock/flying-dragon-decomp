@@ -54,3 +54,8 @@
 - Wave 132: func_80110DDC matched (auxddc trim piece).
   func_800F3130 24, func_800A9470 56, func_80366CF8 292;
   closers plateaued at seed diffs. Candidates wave132.tar.gz.
+
+- Wave 133: func_800F3130 matched. func_800A9470 2 (frame),
+  func_800BB9C4 66, func_800B8D90 69, func_800D6C6C 95,
+  func_803315A8 44 word diffs. D64/08670 pieces at 2 diffs.
+  Candidates wave133.tar.gz.
