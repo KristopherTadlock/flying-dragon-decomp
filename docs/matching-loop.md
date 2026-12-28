@@ -549,3 +549,12 @@ broken, honest 993); audio FEB0 25, FFDC 573 size exact (wave150
 a22 uninit lever found+fixed honestly), audiocore 6 invariant;
 TU-context inert for ADBC8/C082C/C3114/A9470 floors; 801116FC
 -O3-shaped w24. Candidates wave151-w*.tar.gz.
+
+Wave 152: 0 exact. Combined unchanged 1413/1862 (75.9%),
+378880/843124 (44.9%). Audiocore 6->2 diffs: A05C EXACT in TU
+(line-split init), only D64 prev $v1/$a1 remains. ov1 4D9B0
+171->111 (void returns, remainder-temp digit form). f40AD0
+EF31C 1781->1124 (widen narrow locals to unsigned int; narrowing
+casts = broken trap). 9D6C4 wdiff 488. ov0 BC84 939, 70EFC 783,
+E150 805, A464 980, 68E74 30. D19CC w13. 99A78 seed w251,
+F9300 seed 355. Candidates wave152-w*.tar.gz.
