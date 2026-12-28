@@ -83,3 +83,8 @@
   func_800993A8 trunc 14, func_80103530 5, func_80109D64 2,
   func_8034725C 29 word diffs, func_803315A8 44 word diffs.
   Candidates wave137.tar.gz.
+
+- Wave 138: 0 exact. func_8036B4DC 513, func_80368158 196,
+  func_8036AE5C 98, func_800BD520 127, func_800A6D28 156;
+  low-diff set unchanged (D055C trunc 2 etc.).
+  Candidates wave138.tar.gz.

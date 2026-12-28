@@ -367,3 +367,14 @@ Absolute-address lever: only helps where orig keeps separate
 address temp; lattice-optimal seeds elsewhere (12 targets
 plateaued). Fresh main frontier 712B, overlay1 ~1560B+.
 Candidates archived wave137.tar.gz.
+
+## Phase 2 wave 138 (2026-12-27): 0 new exact
+Combined unchanged 1,406/1,862, 371,024/843,124, byte-identical
+at 133aebf. Line-grouping exhaustive sweeps (~55k compiles w2,
+12k w4) plateau on low-diff set + overlay1 closers + f40AD0:
+seed partition is local optimum; grouping needs source-form
+change. Dummy-if hill-climb gains overlay0: B4DC 569->513,
+68158 282->196 (-O2 via if(0){}else), AE5C 108->98.
+Fresh main frontier 836B (BD520 127, A6D28 156 baselines);
+overlay1 frontier ~1696B+. w1 worker aborted mid-sweep
+(candidates archived, no summary). Candidates wave138.tar.gz.
