@@ -475,3 +475,18 @@ F4E8 honest 401 (seed semantically broken); 25 remain,
 inventory in wave145-w5 SUMMARY. Main mid-diff set plateau
 (CABCC 34, B06C0 40, E2930 41, FCFC4 42). Candidates
 wave145-w*.tar.gz.
+
+## Phase 2 wave 146 (2026-12-28): 0 new exact
+Combined unchanged 1,411/1,862, 375,080/843,124, byte-identical
+at ba10c2f. Overlay1 4F7D4 masked 539->2 exact-length (frame
+128 vs orig 112 only); 4D9B0 352, 33D80 691 plateau. Overlay0
+stale big rebuilt honestly: 68E74 634->235, C964 708->256,
+664C4 686->272 size-exact, C478 546->349 (several stale seeds
+semantically broken). Audio separate-block Acmd macro form:
+FEB0 211->32, FB04 788->590, 10B44 528->328, FFDC 947;
+seq 086AC 339->270 (090AC 981 trade), aux 10974 honest 311.
+Main: A6600 honest 502, 99F88 769, A3540 183 plateau;
+low-diff set plateau under chained/volatile/element levers
+except 9A498 7->4. f40AD0: EC630 1160, EFE44 1660, fresh
+D8C18 3020, DC524 3521; E5674 last fresh. Candidates
+wave146-w*.tar.gz.

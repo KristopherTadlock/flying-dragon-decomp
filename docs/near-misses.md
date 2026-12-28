@@ -136,3 +136,10 @@
 - f40AD0: EC630 1165, EAEF8 1921, EF31C clean 1790, EFE44 1660.
 - Overlay0: B978 104 frame exact, F12C 325, F4E8 honest 401; stale big: C478 546, 68E74 634, 664C4 686, C964 708.
 - Main mid-diff plateau: CABCC 34, B06C0 40, E2930 41, FCFC4 42, CCDF0 89, B223C 95, BD520 trunc 102.
+
+## Wave 146 updates
+- Overlay1 masked: 4F7D4 2 exact-len (frame only), 4D9B0 352, 33D80 691.
+- Overlay0: 68E74 235, C964 256, 664C4 272 size-exact, C478 349, B978 104.
+- Audio masked: FEB0 32, FB04 590, FFDC 947, 10B44 328, 10974 311, 086AC 270, 090AC 981.
+- Main: A3540 183, A6600 502 honest, 99F88 769; 9A498 4; low-diff set plateau.
+- f40AD0: EC630 1160, EFE44 1660, D8C18 3020, DC524 3521.
