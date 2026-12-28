@@ -275,7 +275,36 @@ void func_8033F830(void) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/ov1_D1CA0/func_8033FAF4.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/ov1_D1CA0/func_8033FEF8.s")
+
+
+extern s32 D_8035AD14_func_8033FEF8;
+extern s32 D_8035ACFC_func_8033FEF8;
+extern s32 D_8035AD40_func_8033FEF8[];
+extern s32 D_8035AD24_func_8033FEF8;
+extern s32 D_8035AD2C_func_8033FEF8;
+extern s32 D_8035AD34_func_8033FEF8;
+extern s32 D_8035AD0C_func_8033FEF8;
+extern s32 D_8035AD04_func_8033FEF8;
+extern s32 D_8035AD1C_func_8033FEF8;
+extern s32 D_8035651C_func_8033FEF8;
+void func_8033BA70_func_8033FEF8(s32 *, s32, s32);
+void func_8033C7CC_func_8033FEF8(s32);
+void func_8033FEF8(void) {
+    s32 v0;
+    s32 v1;
+    D_8035AD14_func_8033FEF8 = 0;
+    v0 = D_8035AD40_func_8033FEF8[D_8035ACFC_func_8033FEF8];
+    D_8035AD24_func_8033FEF8 = 0;
+    D_8035AD2C_func_8033FEF8 = v0;
+    D_8035AD34_func_8033FEF8 = v0 < 8 ? v0 : 8;
+    v0 = D_8035AD14_func_8033FEF8;
+    D_8035AD0C_func_8033FEF8 = 0;
+    D_8035AD04_func_8033FEF8 = D_8035AD0C_func_8033FEF8 + v0;
+    D_8035AD1C_func_8033FEF8 = v0 + D_8035AD34_func_8033FEF8;
+    func_8033BA70_func_8033FEF8(&D_8035651C_func_8033FEF8, D_8035AD0C_func_8033FEF8, 1);
+    func_8033C7CC_func_8033FEF8(D_8035AD04_func_8033FEF8);
+    func_8033BA70_func_8033FEF8(&D_8035651C_func_8033FEF8, D_8035AD0C_func_8033FEF8, 0);
+}
 
 
 

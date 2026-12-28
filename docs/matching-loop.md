@@ -706,3 +706,17 @@ A0374 52->43. Plateaus held: 993A8 maskedW2, ov0
 59F0/BC84 seeds optimal, 92C0 directed s3/s4 form worse
 (2696), D9B0 masked105 (volatile 104 flagged). Candidates
 wave164-w*.tar.gz.
+
+Wave 165 (2026-12-28): +1 exact integrated, verify byte-
+identical. Overlay1 func_8033FEF8 (212B; first call arg1
+0 -> D_8035AD0C global just stored 0, folds to zero but
+fixes t1/t2 rotation + a1 scheduling). Combined 1421/1862
+(76.3%), 386784/843124 (45.9%). Gains: A7708 w1078->879
+(A05F8-style cleanup), F5A8C w1381->1360 flagged / honest
+1408->1370 (4-struct split + proto pair), FFA98 w974->909
+(per-temp f32/f64 widths, coloring caveat), EC630
+918->901, EF31C 1103->1083, ov0 68158 155->59, B223C
+95->53, FEA60 752->623. Plateaus: C501C 44 (volatile f10
+load-bearing), F9EA0 78 honest (74 flagged dummy), E4380
+34, 9D6C4 w488 rotation invariant, ov1 513CC masked4 /
+4D42C 5 / 256BC 6. Candidates wave165-w*.tar.gz.
