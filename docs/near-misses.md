@@ -164,3 +164,8 @@ C0BB8 align 49 wdiff 131. FB04 469 frame exact. Seq 086AC 196,
 0887C 1407, 090AC 966 (masked; seq_s32 honest variant archived).
 EC630 932/946, EAEF8 1802 emitted exact. 68E74 33, B978 104,
 4D9B0 352, 33D80 691 held.
+
+Wave 150: ADBC8 wdiff 1; C082C/C3114/A9470/D055C wdiff 2 floors
+(TU-context suspects). C478 37, D4C8 105, 68158 honest 155.
+4D9B0 337. 9D6C4 wdiff 1477 homes exact. E3FC0 355, D999C 1423.
+FEB0 30, FFDC 574 frame 152/176, audiocore 6.

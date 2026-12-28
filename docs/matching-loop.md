@@ -528,3 +528,13 @@ jal landmarks delta 0, wdiff 1479, sp1C0 home rotation);
 C0BB8 align 49; audio FB04 frame 80 exact via decl perm (469);
 seq net -61 (case-order perms; seq_s32 honest variant extent-exact);
 EC630 932 (adjswaps, 946 form kept). Candidates wave149-w*.tar.gz.
+
+Wave 150: 0 exact. Combined unchanged 1413/1862 (75.9%),
+378880/843124 (44.9%). Gains: ov1 4D9B0 masked 352->337 (dummy-if
+hill-climb); ov0 C478 40->37, D4C8 106->105, 68158 seed broken
+(honest 155); main ADBC8 wdiff 1 floor, D055C honest form wdiff 2
+(levers removed, no score change); 9D6C4 all sp homes exact,
+wdiff 1477, pure cyclic coloring rotation remains; f40AD0
+E3FC0 396->355, D999C 1764->1423, EC630 946 form kept over 932;
+audio env 1131->1087 (FEB0 32->30 param order, FFDC 616->574),
+audiocore 6 diffs invariant. Candidates wave150-w*.tar.gz.
