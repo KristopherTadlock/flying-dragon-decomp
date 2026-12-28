@@ -356,6 +356,8 @@ segments:
       - [0x7B080, c, f7B080_func_80110480]
       - [0x7B16C, c, f7B16C]
       - [0x7B380, c, f7B380]
+      - [0x7B9DC, c, f7B380_tu_auxddc]
+      - [0x7BA8C, c, f7BA8C]
       - [0x7BFE0, c, f7BFE0]
       - [0x7C010, c, f7BFE0_func_80111410]
       - [0x7C0E8, c, f7C0E8]

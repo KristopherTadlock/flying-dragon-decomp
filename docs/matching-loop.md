@@ -291,3 +291,15 @@ Near: func_800F1BDC 13, func_800CABCC 34, func_800B06C0 40,
 func_800E2930 53, func_800DA7B4/DA9F4 68, func_800B8D90 74,
 func_8034725C 66 word diffs. Fresh frontier main 412B,
 overlay1 848B. Candidates archived wave131.tar.gz.
+
+## Phase 2 wave 132 (2026-12-27): +1 function (DDC piece)
+func_80110DDC integrated as auxddc TU piece: static DDC + dead
+synthetic caller (E8C call sites in if(0) + 81 dead if/else);
+-O3 emits DDC exact 176B at .text+0 + 8B jr/nop stub, trimmed
+via new tu_groups "trim" flag (gen_src/trim_sections support,
+relocation-into-tail refused). Combined 1,399/1,862 functions,
+367,180/843,124 bytes. Closers all plateaued (F1BDC 13, CABCC
+34, B06C0 40, E2930 53, DA pair 68, 712F8 18, FDF4 45);
+func_800F3130 24, func_80366CF8 292. /tmp wiped mid-wave:
+w4/w5 candidates lost (reports only; 4725C seed gone).
+Candidates archived wave132.tar.gz (w1/w3/w6) + wave132-w2b.

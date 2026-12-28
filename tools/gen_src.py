@@ -168,6 +168,10 @@ def main():
                 piece_flags[pname] = "-O2 -mips1"
             if grp:
                 piece_flags[pname] = grp.get("opt", "-O3")
+                if grp.get("trim"):
+                    # piece emits a disposable stub after the exact
+                    # extent (auxddc); trim_sections truncates it
+                    section_sizes[pname]["trim"] = True
                 for name in grp.get("static", []):
                     # static helper stubs may not be inventory entries
                     # (e.g. func_80109838 inside func_80109830's extent)

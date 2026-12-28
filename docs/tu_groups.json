@@ -46,5 +46,16 @@
    "func_80109840",
    "func_8010992C"
   ]
+ },
+ {
+  "name": "auxddc",
+  "opt": "-O3",
+  "funcs": [
+   "func_80110DDC"
+  ],
+  "static": [
+   "func_80110DDC"
+  ],
+  "trim": true
  }
 ]

@@ -50,3 +50,7 @@
   func_800F1BDC 13, func_800CABCC 34, func_800B06C0 40,
   func_800E2930 53, func_800DA7B4 68, func_800DA9F4 68,
   func_800B8D90 74. Candidates wave131.tar.gz.
+
+- Wave 132: func_80110DDC matched (auxddc trim piece).
+  func_800F3130 24, func_800A9470 56, func_80366CF8 292;
+  closers plateaued at seed diffs. Candidates wave132.tar.gz.

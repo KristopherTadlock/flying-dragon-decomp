@@ -59,8 +59,21 @@ def main():
         want = expected[key]
         if f[5] > want:
             excess = data[f[4] + want:f[4] + f[5]]
-            if any(excess):
+            if any(excess) and not expected.get("trim"):
                 sys.exit(f"{obj}: {name} excess {len(excess)} bytes are not padding")
+            if expected.get("trim"):
+                # disposable stub tail (auxddc piece): refuse if any
+                # relocation targets the trimmed region
+                text_idx = headers.index([name, f])
+                for rname, rf in headers:
+                    if rf[1] in (4, 9) and rf[7] == text_idx:  # RELA/REL
+                        entsize = rf[9] or 8
+                        for roff in range(rf[4], rf[4] + rf[5], entsize):
+                            r_offset = struct.unpack(
+                                ">I", data[roff:roff + 4])[0]
+                            if r_offset >= want:
+                                sys.exit(f"{obj}: relocation into trimmed "
+                                         f"{name} tail at {r_offset:#x}")
             f[5] = want
         elif f[5] < want:
             # trailing original padding after the last function is not

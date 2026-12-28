@@ -25,7 +25,3 @@ int func_80110894(S_func_80110894*s,int type,void*arg){O_func_80110894*o;switch(
 #pragma GLOBAL_ASM("asm/nonmatchings/f7B380/func_80110974.s")
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f7B380/func_80110B44.s")
-
-#pragma GLOBAL_ASM("asm/nonmatchings/f7B380/func_80110DDC.s")
-
-#pragma GLOBAL_ASM("asm/nonmatchings/f7B380/func_80110E8C.s")
