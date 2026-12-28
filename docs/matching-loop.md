@@ -594,3 +594,13 @@ waves 157-158 also zero). Combined unchanged 1413/1862 (75.9%),
 B51BC 418, F747C w640, FC52C w532, ov0 BC84 895/59F0 2001,
 ov1 36554 610/1A564 654, FFDC 547, 10974 179 frame exact,
 audiocore 2. Candidates wave156-w*.tar.gz.
+
+Wave 157: 0 exact (pivot wave; 2nd zero since steering).
+Audit: remaining 449 funcs/460,828 function-bytes; docs numerator
+corrected 378,880->380,880 (45.2%); denominator includes 1,416
+gap bytes (pure function denominator 841,708); true asm-only
+39/5,916B; stale pre-140 pool 103/101,524B; fresh large main
+20/32,644B. Flag sweeps: -O2/-mips2 game, -O3/-mips2 audio
+uniquely correct, no flag lever. Whole-TU libultra/audio inert
+for closers. Struct inference: 349D4 561, 33D80 643, 36554
+honest 670. Candidates wave157-w*.tar.gz.
