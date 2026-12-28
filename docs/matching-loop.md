@@ -503,3 +503,18 @@ carve ready), A6600 489, fresh C0BB8 751/F9300 1181/C5CC8 1164;
 exact (g=g self-assign lever flagged). f40AD0: E5674 fresh
 3405 (last fresh), EC630 1160, D8C18 2972, DC524 3517.
 Candidates wave147-w*.tar.gz.
+
+## Phase 2 wave 148 (2026-12-28): +1 function
+func_8009A498 (320B) exact at -O2: reuse y as scratch inside
+if to kill copy-propagation into neg.s/add.s. Combined
+1,412/1,862 functions, 375,400/843,124 bytes, ROM
+byte-identical. Overlay1 4F7D4 masked 2 frame120 / pack112
+masked 11; closers 315A8/4725C plateau. Overlay0 68E74
+35->33 both-pointers-walk, 664C4 31 plateau. Audio: FFDC
+949->616, FB04 545->469, 10974 278->183 size-exact, 10B44
+328->173, 086AC 270->205; FEB0 32. Main C0BB8 align 76
+size/frame exact, A6600 align 79 honest (char form broken),
+9D6C4 wdiff 1676 (3 semantic seed bugs fixed: ptr scaling,
+switch fallthrough, case-7 init), CABCC wdiff 12. f40AD0
+EC630 1160->946 (tail duplication), EAEF8 1920. Candidates
+wave148-w*.tar.gz. /tmp pruned of archived wave dirs.
