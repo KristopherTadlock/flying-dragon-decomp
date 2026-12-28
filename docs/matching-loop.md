@@ -720,3 +720,18 @@ fixes t1/t2 rotation + a1 scheduling). Combined 1421/1862
 load-bearing), F9EA0 78 honest (74 flagged dummy), E4380
 34, 9D6C4 w488 rotation invariant, ov1 513CC masked4 /
 4D42C 5 / 256BC 6. Candidates wave165-w*.tar.gz.
+
+Wave 166 (2026-12-28): 0 exact (first zero wave since
+161; combined unchanged 1421/1862, 386784/843124, 45.9%).
+Gains: A7708 w879->776 (C038/C288 u32 index -> sll/subu
+expansion), E5674 w1029->979, DC524 w1012->993 (AEA8 is
+struct value), F5A8C w1360->1356 flagged / honest
+1370->1367, FFA98 w909->908 (exact-size w912), A0374
+43->37, BD520 102->80 (arg=global-just-stored lever
+again), F70C 244->221, 68158 59->58. Plateaus: ov0
+low-diff six (F12C masked2, 712F8, 68E74, 664C4, C478,
+FDF4), B223C 53 (cast width pure coloring, semantics
+verified), D5DBC 137, F3054 164, 315A8 40, E2930 41.
+9D6C4 w488 parked: macro-helper and TU-decl hypotheses
+both failed; orig has one extra t-web at FB40 setup.
+Candidates wave166-w*.tar.gz.
