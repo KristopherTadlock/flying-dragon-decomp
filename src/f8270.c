@@ -289,7 +289,98 @@ int func_800A056C(int a0, int a1) {
     return v;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f8270/func_800A05F8.s")
+  
+typedef struct { s32 unk0; s32 unk4; } Gfx_func_800A05F8;
+typedef struct { char pad[0x58]; } Small_func_800A05F8;
+typedef struct { char pad[0x4000]; } Big_func_800A05F8;
+typedef struct { char pad[8]; s16 unk8; } M328_func_800A05F8;
+extern Small_func_800A05F8 D_80148E08_func_800A05F8[]; extern Big_func_800A05F8 D_801490C8_func_800A05F8[];
+extern Gfx_func_800A05F8 *D_801696C8_func_800A05F8; extern s32 D_801696CC_func_800A05F8;
+extern char D_8016B0B0_func_800A05F8[]; extern char D_8016B0F0_func_800A05F8[]; extern char D_8016B130_func_800A05F8[];
+extern char D_16B130[];
+extern char D_8016B310_func_800A05F8[]; extern M328_func_800A05F8 D_8016B328_func_800A05F8;
+extern Gfx_func_800A05F8 *D_8016B370_func_800A05F8; extern Gfx_func_800A05F8 *D_8016B374_func_800A05F8;
+extern int D_80122450_func_800A05F8; extern s32 D_80123134_func_800A05F8;
+extern char D_8013F5A0_func_800A05F8[]; extern char D_8013F5A8_func_800A05F8[];
+extern char D_80208290_func_800A05F8[]; extern s32 D_802082A4_func_800A05F8;
+extern char D_802082A8_func_800A05F8[]; extern s32 D_802082BC_func_800A05F8;
+void func_8009C1A8_func_800A05F8(void *, void *, s32, s32, s32);
+void func_8009C314_func_800A05F8(s32);
+void func_8009CB00_func_800A05F8(s32);
+void func_8009D438_func_800A05F8(int *, s32);
+Gfx_func_800A05F8 *func_800ACC84_func_800A05F8(Gfx_func_800A05F8 *, void *);
+Gfx_func_800A05F8 *func_800AE19C_func_800A05F8(Gfx_func_800A05F8 *, s32);
+Gfx_func_800A05F8 *func_800AE274_func_800A05F8(Gfx_func_800A05F8 *, void *);
+void func_800C7E20_func_800A05F8(Gfx_func_800A05F8 **);
+void func_80103298_func_800A05F8(void *, f32, f32, f32, f32, f32, f32, f32, f32, f32);
+void func_80103450_func_800A05F8(s32, s32);
+void func_801036B4_func_800A05F8(void *, f32, f32, f32, f32, f32, f32, f32);
+void func_801038A8_func_800A05F8(void *);
+void func_801045C0_func_800A05F8(void);
+#define GFXW(a,b) { Gfx_func_800A05F8 *_g = D_801696C8_func_800A05F8++; _g->unk0 = (a); _g->unk4 = (b); }
+void func_800A05F8(void) {
+    void *p;
+    Gfx_func_800A05F8 *q;
+    func_80103450_func_800A05F8(0, 0xA);
+    D_801696C8_func_800A05F8 = D_8016B374_func_800A05F8;
+    p = &D_80148E08_func_800A05F8[D_801696CC_func_800A05F8];
+    func_8009CB00_func_800A05F8(3);
+    D_8016B328_func_800A05F8.unk8 += 2;
+    D_801696C8_func_800A05F8 = func_800ACC84_func_800A05F8(D_801696C8_func_800A05F8, &D_8016B328_func_800A05F8);
+    GFXW(0xE9000000, 0)
+    GFXW(0xB8000000, 0)
+    func_801045C0_func_800A05F8();
+    func_8009C1A8_func_800A05F8(p, D_8016B374_func_800A05F8, (((int)D_801696C8_func_800A05F8 - (int)D_8016B374_func_800A05F8) >> 3) << 3, 6, 0);
+    D_801696C8_func_800A05F8 = D_8016B370_func_800A05F8;
+    p = &D_80148E08_func_800A05F8[D_801696CC_func_800A05F8];
+    func_8009CB00_func_800A05F8(3);
+    GFXW(0xFA000000, 0xD8)
+    D_801696C8_func_800A05F8 = func_800ACC84_func_800A05F8(D_801696C8_func_800A05F8, &D_8016B310_func_800A05F8);
+    GFXW(0xE9000000, 0)
+    GFXW(0xB8000000, 0)
+    func_801045C0_func_800A05F8();
+    func_8009C1A8_func_800A05F8(p, D_8016B370_func_800A05F8, (((int)D_801696C8_func_800A05F8 - (int)D_8016B370_func_800A05F8) >> 3) << 3, 6, 0);
+    D_801696C8_func_800A05F8 = (Gfx_func_800A05F8 *)&D_801490C8_func_800A05F8[D_801696CC_func_800A05F8];
+    p = &D_80148E08_func_800A05F8[D_801696CC_func_800A05F8];
+    func_8009C314_func_800A05F8(1);
+    GFXW(0xBC000002, 0x80000040)
+    GFXW(0x03860010, (int)&D_8013F5A8_func_800A05F8)
+    GFXW(0x03880010, (int)&D_8013F5A0_func_800A05F8)
+    func_801036B4_func_800A05F8(&D_8016B0B0_func_800A05F8, 0.0f, 320.0f, 0.0f, 240.0f, -1.0f, 10.0f, 1.0f);
+    func_80103298_func_800A05F8(&D_8016B0F0_func_800A05F8, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f);
+    GFXW(0x01030040, (int)&D_8016B0B0_func_800A05F8)
+    GFXW(0x01010040, (int)&D_8016B0F0_func_800A05F8)
+    func_801038A8_func_800A05F8(&D_8016B130_func_800A05F8);
+    GFXW(0x01020040, (int)&D_16B130)
+    func_800C7E20_func_800A05F8(&D_801696C8_func_800A05F8);
+    { Gfx_func_800A05F8 *_g = D_801696C8_func_800A05F8++; _g->unk4 = 0; _g->unk0 = 0xE9000000; }
+    GFXW(0xB8000000, 0)
+    func_801045C0_func_800A05F8();
+    q = (Gfx_func_800A05F8 *)&D_801490C8_func_800A05F8[D_801696CC_func_800A05F8];
+    func_8009C1A8_func_800A05F8(p, q, (((int)D_801696C8_func_800A05F8 - (int)q) >> 3) << 3, 2, 0);
+    D_801696C8_func_800A05F8 = (Gfx_func_800A05F8 *)&D_801490C8_func_800A05F8[D_801696CC_func_800A05F8];
+    p = &D_80148E08_func_800A05F8[D_801696CC_func_800A05F8];
+    func_8009CB00_func_800A05F8(3);
+    if (D_802082BC_func_800A05F8 != 0) D_801696C8_func_800A05F8 = func_800AE274_func_800A05F8(D_801696C8_func_800A05F8, &D_802082A8_func_800A05F8);
+    if (D_802082A4_func_800A05F8 != 0) D_801696C8_func_800A05F8 = func_800AE274_func_800A05F8(D_801696C8_func_800A05F8, &D_80208290_func_800A05F8);
+    { Gfx_func_800A05F8 *_g = D_801696C8_func_800A05F8++; _g->unk4 = 0; _g->unk0 = 0xE9000000; }
+    GFXW(0xB8000000, 0)
+    func_801045C0_func_800A05F8();
+    q = (Gfx_func_800A05F8 *)&D_801490C8_func_800A05F8[D_801696CC_func_800A05F8];
+    func_8009C1A8_func_800A05F8(p, q, (((int)D_801696C8_func_800A05F8 - (int)q) >> 3) << 3, 6, 0);
+    D_801696C8_func_800A05F8 = (Gfx_func_800A05F8 *)&D_801490C8_func_800A05F8[D_801696CC_func_800A05F8];
+    p = &D_80148E08_func_800A05F8[D_801696CC_func_800A05F8];
+    func_8009CB00_func_800A05F8(4);
+    GFXW(0xFA000000, 0x7F)
+    D_801696C8_func_800A05F8 = func_800AE19C_func_800A05F8(D_801696C8_func_800A05F8, 0);
+    GFXW(0xE9000000, 0)
+    GFXW(0xB8000000, 0)
+    func_801045C0_func_800A05F8();
+    q = (Gfx_func_800A05F8 *)&D_801490C8_func_800A05F8[D_801696CC_func_800A05F8];
+    func_8009C1A8_func_800A05F8(p, q, (((int)D_801696C8_func_800A05F8 - (int)q) >> 3) << 3, 6, 0);
+    func_8009D438_func_800A05F8(&D_80122450_func_800A05F8, 0x40);
+    if (D_80123134_func_800A05F8 != 0) func_80103450_func_800A05F8(0, 0x37);
+}
 
 extern char D_0091EE20_func_800A0BC8[];
 extern char D_00925C40_func_800A0BC8[];

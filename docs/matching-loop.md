@@ -669,3 +669,13 @@ Stale ov1 tail+closers baselined (513CC masked4, 4D42C 5,
 stale libultra/audio 12 (13790 49->38, A6CC 790->738).
 Candidates wave161-w*.tar.gz. Combined unchanged 1413/1862,
 380880/843124 (45.2%).
+
+Wave 162 (2026-12-28): +2 exact. func_800A05F8 (1488B, gDP
+macro block-scope local + write order) and overlay1
+func_8031C08C (340B, chained zeroing + if(!v)) integrated;
+combined 1415/1862 (76.0%), 382708/843124 (45.4%), verify
+byte-identical. Gains: F9EA0 95->91, C501C 319->278, 59F0
+1408->1257, BC84 753->701, BA88 masked131->98, E4380 59->39,
+13790 38->19 honest (8 flagged), 100C00 104->28, AA1EC
+padding-exact (TU pad integration owed). Stale pools now
+essentially fully baselined. Candidates wave162-w*.tar.gz.
