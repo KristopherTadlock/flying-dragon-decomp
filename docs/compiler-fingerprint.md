@@ -36,3 +36,11 @@ Game code: **IDO 5.3, `-O2 -mips2 -G0`** (base flags used:
 libultra objects may use different flags (commonly `-O1`) and will be
 checked per file as functions are matched. These test candidates are not
 yet integrated into `src/`; integration starts after the first repo push.
+
+## Update 2026-12-28 (wave 159): per-TU version variation ruled out
+Best candidates for ~32 plateau functions compiled under IDO
+6.2/7.1 never beat 5.3 (identical or strictly worse; audiocore
+TU 2 diffs at 5.3 vs 74/62). 144 matched items re-fingerprinted:
+115 exact under 6.2, 116 under 7.1, control func_800A4400
+11 diffs under both. IDO 5.3 is the compiler for all segments
+tested; plateaus are source-form, not version, artifacts.

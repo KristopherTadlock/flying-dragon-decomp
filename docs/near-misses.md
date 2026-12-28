@@ -208,3 +208,8 @@ AD32C w433. Overlay: F12C 11, 2BA88 162, 712F8 18, 68E74 30,
 315A8 40, 4725C 38. f40AD0 TU inert: E3FC0 136, E4380 61,
 EC630 929, EF31C 1112, D999C 1361, EFE44 1644, EAEF8 1798,
 E339C 1676.
+
+Wave 159: IDO 6.2/7.1 version test on ~32 plateaus: 0 exact,
+never better than 5.3 (see matching-loop.md). Corrections:
+func_8036F12C best 8 byte/2 masked (wave123-w3 candidate),
+func_803B1C00 best 101/45 (wave104-3, 3-arg proto caveat).

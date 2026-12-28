@@ -622,3 +622,25 @@ stale), 2BA88 537->162 (u16 width seed bug), rest plateau;
 f40AD0 whole-file TU (118,576B, 203 funcs) inert for all 8
 candidates (E3FC0 136, E4380 61 symbol-slice). Candidates
 wave158-w*.tar.gz.
+
+Wave 159 (2026-12-28, phase 3): IDO VERSION TEST, 0 exact.
+Michael chose IDO 6.2/7.1 test + structural/unmeasured waves.
+Six workers compiled best candidates for ~32 plateau/mid-diff
+functions (main low-diff, audiocore TU + audio/libultra,
+overlay1, overlay0/4, mid-diff) with IDO 5.3/6.2/7.1 across
+flag variants, plus re-fingerprinted 144 matched items/157
+functions. VERDICT: 6.2/7.1 never beat 5.3 anywhere; identical
+output on most, strictly worse where different (C082C wd2->27,
+C3114 2->22, D055C 2->38, CABCC 12->50, 3EB78 masked2->22,
+4725C 27->85, F12C 8->146, B1C00 101->173, audiocore bd2->74
+6.2 / 62 7.1, D64 prev still $v1 under all versions).
+6.2 vs 7.1 nearly indistinguishable (differ on 1/144 matched
+items). Re-fingerprint: 115/144 exact under 6.2, 116/144 7.1;
+control func_800A4400 11 diffs both, as documented. Only
+formally-live TU was C082C/f2B320 (16/16 neighbors exact
+under 6.2/7.1) but its candidate is far worse there, closing
+the lead. Compiler version is NOT the plateau lever; IDO 5.3
+confirmed. Do not re-run version sweeps. Corrections: F12C
+best 8/2 (wave123-w3), B1C00 best 101/45 (wave104-3, proto
+caveat). Candidates wave159-w*.tar.gz. Combined unchanged
+1413/1862 (75.9%), 380880/843124 (45.2%).
