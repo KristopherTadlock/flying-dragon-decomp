@@ -169,3 +169,8 @@ Wave 150: ADBC8 wdiff 1; C082C/C3114/A9470/D055C wdiff 2 floors
 (TU-context suspects). C478 37, D4C8 105, 68158 honest 155.
 4D9B0 337. 9D6C4 wdiff 1477 homes exact. E3FC0 355, D999C 1423.
 FEB0 30, FFDC 574 frame 152/176, audiocore 6.
+
+Wave 151: 4D9B0 171, 33D80 structural 740 len-4 (688 seed kept).
+9D6C4 wdiff 505. E3FC0 287, EC630 933, EF31C 1781. BC84 1001,
+70EFC 832, E150 864, A464 1029 jal exact, A958 honest 993.
+FEB0 25, FFDC 573. 801116FC w24 at -O3.

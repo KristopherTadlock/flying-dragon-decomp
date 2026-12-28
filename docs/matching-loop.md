@@ -538,3 +538,14 @@ wdiff 1477, pure cyclic coloring rotation remains; f40AD0
 E3FC0 396->355, D999C 1764->1423, EC630 946 form kept over 932;
 audio env 1131->1087 (FEB0 32->30 param order, FFDC 616->574),
 audiocore 6 diffs invariant. Candidates wave150-w*.tar.gz.
+
+Wave 151: 0 exact. Combined unchanged 1413/1862 (75.9%),
+378880/843124 (44.9%). Big gains: ov1 4D9B0 masked 337->171
+(pointer-form digit index + volatile-global CSE break, caveat);
+9D6C4 wdiff 1477->505 (void callee returns + u16 cast web-priority
+lever, caveat); f40AD0 E3FC0 355->287 emitted exact, EC630 933,
+EF31C 1781; ov0 BC84 1493->1001, stale-big audited (A958 seed
+broken, honest 993); audio FEB0 25, FFDC 573 size exact (wave150
+a22 uninit lever found+fixed honestly), audiocore 6 invariant;
+TU-context inert for ADBC8/C082C/C3114/A9470 floors; 801116FC
+-O3-shaped w24. Candidates wave151-w*.tar.gz.
