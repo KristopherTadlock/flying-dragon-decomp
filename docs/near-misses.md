@@ -118,3 +118,12 @@
 - f40AD0: EF31C 1398, EFE44 1742, D999C 1764, E339C 1709; E4380 69 dropped.
 - Overlay0: B978 179, F70C 244, 7068C 173, 72398 190, D178 335, F4E8 396, 712F8 18 plateau.
 - Trim pieces plateau: 03530 5, 02B50 12, 14BD8 12.
+
+## Wave 144 updates
+- func_800FB548 MATCHED (1104B, -O2).
+- Main: B5A34 12 byte diffs size-exact ($v0/$v1 swap).
+- Audio: D64 2 + A05C 4 in full TU (6/1692B); A6CC masked 780; 1211C 1781, 1293C 1143.
+- Overlay1 masked: 4D9B0 747 (track B structural), 33D80 693, 4F7D4 855.
+- f40AD0: EF31C 1395, EFE44 1741, ED978 1907, E6EC4 2138.
+- Overlay0: B978 146, F70C 244, 7068C 173, B1C00 (ov4) 106 plateau.
+- Seq masked: 086AC 339, 0887C 1451, 090AC 967; aux 10974 343, 10B44 528, 10E8C 1032.

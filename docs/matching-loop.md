@@ -442,3 +442,19 @@ E339C 1709. Overlay0 batch gains B978 515->179, F70C 371->244
 (u8 params), 712F8 plateau 18. Trim pieces 03530 5 / 02B50 12
 / BD8 12 plateau; skeleton inert with address-taken caller.
 Candidates wave143-w*.tar.gz.
+
+## Phase 2 wave 144 (2026-12-28): +1 function
+func_800FB548 (1104B) exact at -O2: element-pointer local at
+first two index sites only + sequential FP assignment for
+add.s operand order. Combined 1,410/1,862 functions,
+373,944/843,124 bytes, ROM byte-identical. B5A34 align 21 ->
+12 byte diffs size-exact (u16 fields break const-1 CSE;
+$v0/$v1 early swap remains). Audio: A05C reconstructed 4
+diffs, full C40..A2DC TU 6 diffs/1692B, D64 prev still 2 in
+full context; A6CC 780; cseq conversions complete. Overlay1
+masked: 4D9B0 747 (chained Fade assigns; track B structural
+likely true form), 33D80 693, 4F7D4 855. f40AD0: EF31C 1395,
+EFE44 1741 artifact-free form 1742, fresh ED978 1907,
+E6EC4 2138. Overlay0: B978 146, F70C/7068C/B1C00 plateau.
+Seq 08670 exact in TU; aux 10E8C 1032. Candidates
+wave144-w*.tar.gz. /tmp wiped mid-wave; restored from archive.
