@@ -656,3 +656,16 @@ stale main 12 (masked 212-779, CB2D8 355->212; CA5F8/9D144
 seed bugs fixed), fresh large main last 10 (masked 105-374,
 F9EA0 closest 105). Fresh pool now fully baselined. Candidates
 wave160-w*.tar.gz. Combined unchanged 1413/1862, 380880/843124.
+
+Wave 161 (2026-12-28): 0 exact. Structural gains: F9EA0 masked
+105->38 exact len (2-arg callee), 59F0 1654->1408 byte exact
+len/frame, BC84 857->753 frame exact (buf[6] locals), E4380
+61->59, E3FC0 136->131, EC630 929->918, EF31C 1112->1103,
+shared f40AD0 structs merged. Audiocore snd/mega-TU context:
+D64 still 2 in every extent/order/static mix — TU lever closed.
+Stale ov1 tail+closers baselined (513CC masked4, 4D42C 5,
+256BC 6, 3FEF8 8 plateaus; big five ~410-477), stale main 12
+(A05F8 202, C501C 211 size-exact; adjswap uninit trap rejected),
+stale libultra/audio 12 (13790 49->38, A6CC 790->738).
+Candidates wave161-w*.tar.gz. Combined unchanged 1413/1862,
+380880/843124 (45.2%).
