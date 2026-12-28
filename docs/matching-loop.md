@@ -690,3 +690,19 @@ F9EA0 91->79, BA88 masked98->86 (flagged index), 59F0
 1257->1095 chained assigns, BC84 701->653, 92C0 frame-128
 form built, F5A8C emitted-exact w1415, 13790 honest 8,
 993A8 maskedW2. Candidates wave163-w*.tar.gz.
+
+Wave 164 (2026-12-28): +2 exact integrated, verify byte-
+identical. func_800C21BC (180B, same-slot buf/r merge),
+overlay1 func_8031B744 (2376B, A05F8-style cleanup: typed
+Gfx* direct assigns, GFXW macro, BEGIN block expanded in
+situ on separate lines). Combined 1420/1862 (76.3%),
+386572/843124 (45.8%). Gains: C501C 144->44 (volatile f10
+field forces lui/addiu bases; volatility unverified, flag
+removed), F9EA0 79->78, E4380 39->34 honest, 13790 8->5
+flagged dummy (honest 8 kept), F5A8C w1415->1381 emitted-
+exact (s8 truncation flagged; honest w1408), FFA98
+w982->974 (ft4 f64), 33D80 masked 641->640, B3F88 76->71,
+A0374 52->43. Plateaus held: 993A8 maskedW2, ov0
+59F0/BC84 seeds optimal, 92C0 directed s3/s4 form worse
+(2696), D9B0 masked105 (volatile 104 flagged). Candidates
+wave164-w*.tar.gz.

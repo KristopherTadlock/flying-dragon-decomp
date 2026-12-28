@@ -62,14 +62,30 @@ void func_800C1F70(s32 a0, s32 a1, s32 a2, s32 a3, s32 arg4, s32 arg5, s32 *arg6
     }
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f2CB70/func_800C21BC.s")
+typedef struct { int a; int b; } S_func_800C21BC;
+extern S_func_800C21BC D_8012D0E4_func_800C21BC[];
+int func_80122324(int); void func_80096730_func_800C21BC(int, int, int); void func_801223E8_func_800C21BC(int); int func_800967CC(int, int, int);
+int func_800C21BC(int a0, int a1) {
+    int buf; S_func_800C21BC *e; int start; int size;
+    e = &D_8012D0E4_func_800C21BC[a0]; start = e->a; size = e->b - start; buf = 0;
+    if (size != 0) {
+        buf = func_80122324(size);
+        func_80096730_func_800C21BC(start, buf, size);
+        start = ((S_func_800C21BC *)(buf + a1 * 8))->a + e->a;
+        size = ((S_func_800C21BC *)(buf + a1 * 8))->b;
+        func_801223E8_func_800C21BC(buf);
+        
+        if (size != 0) buf = func_800967CC(start, 0, size);
+    }
+    return buf;
+}
 
 
 extern int D_8012D144_func_800C2270[];extern int D_802092B0_func_800C2270;extern int D_802092B4_func_800C2270;extern int D_802092B8_func_800C2270;extern int D_802092E0_func_800C2270;extern int D_802092E4_func_800C2270;extern int D_802092E8_func_800C2270;extern int D_802092EC_func_800C2270;
-int func_800C21BC();void func_800C2F50_func_800C2270();
+int func_800C21BC_func_800C2270();void func_800C2F50_func_800C2270();
 void func_800C2270(int a,int b,int c,int d,int e){
 int v;
-v=func_800C21BC(D_8012D144_func_800C2270[e],d&0x3FFF);
+v=func_800C21BC_func_800C2270(D_8012D144_func_800C2270[e],d&0x3FFF);
 D_802092B0_func_800C2270=D_802092B4_func_800C2270=v;
 D_802092E0_func_800C2270=b;
 D_802092E4_func_800C2270=c;
