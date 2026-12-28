@@ -109,3 +109,12 @@
 - Fresh main size-exact: C86D0 66, FB548 123, B5A34 align 124.
 - Overlay0: D4C8 106, F12C 337 baselines; 712F8 18, FDF4 39, AE5C 98, 68158 153, B4DC 502 plateau; overlay4 B1C00 106.
 - Audio TU: A6CC 1034, 1293C 1092, 10E8C 1085, FB04 791 frame exact.
+
+## Wave 143 updates
+- func_800C86D0 MATCHED (1136B, -O2; dummy[2] unused frame slot).
+- Main: FB548 37 size-exact, B5A34 align 21 size-exact (const-1 CSE), 116FC 69 harness/-O3, 038D8 79.
+- Audio: D64 2 invariant; A6CC masked 782 frame 0x100/0x108; 1293C (u8)fval fcsr fix, frame trim owed; FB04 788, FEB0 211.
+- Overlay1 masked: 4D9B0 846 (dummy exhausted), 33D80 720, 4F7D4 856 exact-len, 2BA88 238 plateau.
+- f40AD0: EF31C 1398, EFE44 1742, D999C 1764, E339C 1709; E4380 69 dropped.
+- Overlay0: B978 179, F70C 244, 7068C 173, 72398 190, D178 335, F4E8 396, 712F8 18 plateau.
+- Trim pieces plateau: 03530 5, 02B50 12, 14BD8 12.

@@ -424,3 +424,21 @@ f40AD0: E4380/E3FC0 plateau 69/396, EF31C 1790->1408,
 EFE44 fresh 1835. Fresh main: C86D0 66, FB548 123 size-exact.
 Overlay0 baselines D4C8 106, F12C 337; 25 remain.
 Candidates wave142-w*.tar.gz.
+
+## Phase 2 wave 143 (2026-12-28): +1 function
+func_800C86D0 (1136B) exact at -O2: sole SS1* local for
+arg0->unk70, FP subtract as statement before call, dummy[2]
+frame slot. Combined 1,409/1,862 functions, 372,840/843,124
+bytes, ROM byte-identical. FB548 123->37 (struct pad fix +
+p70 two-site local), B5A34 align 124->21 (constant-1 CSE
+blocker). Audio: D64 still 2 (prev $v1 invariant; only full
+TU incl. func_8010A05C untested), A6CC 1034->782 (f64 delta,
+player->nextEvent.*, extern double), 1293C float->unsigned
+(u8) fcsr fix. Overlay1: 4D9B0 dummy stacking exhausted 846,
+33D80 rewrite 776->720, 4F7D4 fresh 856 exact-len, 2BA88
+plateau 238. f40AD0: EF31C 1398, EFE44 rewrite 1742,
+E4380 struct forms fail, dropped at 69; fresh D999C 1764,
+E339C 1709. Overlay0 batch gains B978 515->179, F70C 371->244
+(u8 params), 712F8 plateau 18. Trim pieces 03530 5 / 02B50 12
+/ BD8 12 plateau; skeleton inert with address-taken caller.
+Candidates wave143-w*.tar.gz.
