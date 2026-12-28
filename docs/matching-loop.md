@@ -409,3 +409,18 @@ byte-identical. B4DC wave140 454 form semantically wrong;
 corrected 502. E4380 106->69 (temp merges). 4D9B0 align
 651->619 (s16 input mask). Main closers structural plateau;
 TU-context suggested. Candidates wave141-w*.tar.gz.
+
+## Phase 2 wave 142 (2026-12-28): +1 function
+func_8037180C (540B, overlay0) exact at -O2: dummy-if on
+`t = local.sum.u.p.lo` plus direct tail store (no temp).
+Combined 1,408/1,862 functions, 371,704/843,124 bytes, ROM
+byte-identical. Main closers TU-context inert for D055C/BB9C4/
+993A8/99130/E940/CCDF0 - do not re-run. Audio: A6CC 1106->1034,
+1293C 1205->1092, FB04 frame exact, SDK layouts confirmed.
+Overlay1: 4D9B0 masked 962->846 (dummy-if stacking), 2BA88
+242->238, closers 315A8/4725C TU-context tie; fresh 1A564/
+174D8/36554/33D80 baselined, only 4F7D4 (3480B) fresh left.
+f40AD0: E4380/E3FC0 plateau 69/396, EF31C 1790->1408,
+EFE44 fresh 1835. Fresh main: C86D0 66, FB548 123 size-exact.
+Overlay0 baselines D4C8 106, F12C 337; 25 remain.
+Candidates wave142-w*.tar.gz.

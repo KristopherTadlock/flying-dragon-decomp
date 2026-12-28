@@ -100,3 +100,12 @@
 - Wave 141: func_8010A640 matched (snd640 piece).
   func_800E4380 69, func_8036B4DC 502 corrected.
   Candidates wave141-w*.tar.gz.
+
+## Wave 142 updates
+- func_8037180C MATCHED (overlay0, -O2, dummy-if + direct tail store).
+- Overlay1 masked: 4D9B0 846, 2BA88 238, 315A8 33, 4725C 29 (TU-context tie).
+- Overlay1 fresh masked: 1A564 725 (len exact), 174D8 735, 36554 637, 33D80 776; only 4F7D4 (3480B) fresh remains.
+- f40AD0: E4380 69, E3FC0 396 (both plateau), EF31C 1408, EFE44 1835 (fresh).
+- Fresh main size-exact: C86D0 66, FB548 123, B5A34 align 124.
+- Overlay0: D4C8 106, F12C 337 baselines; 712F8 18, FDF4 39, AE5C 98, 68158 153, B4DC 502 plateau; overlay4 B1C00 106.
+- Audio TU: A6CC 1034, 1293C 1092, 10E8C 1085, FB04 791 frame exact.

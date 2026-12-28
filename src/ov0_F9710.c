@@ -190,7 +190,55 @@ void func_8037175C(s32 *arg0, s32 *arg1, s32 arg2, s32 arg3) {
     }
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/ov0_F9710/func_8037180C.s")
+       
+struct Elem_func_8037180C { s32 pad0; u8 pad[0x9C]; u16 fA0; s16 fA2; s16 fA4; s16 fA6; s16 fA8; s16 fAA; s16 fAC; s16 fAE; s16 padB0[2]; s16 fB4; s16 fB6; s16 fB8; u8 padBA[0xA]; };
+struct Big_func_8037180C { struct Elem_func_8037180C e; u8 pad[0x3C]; };
+struct G_func_8037180C { s32 pad[0x19]; s32 idx; s32 pad2[0x3D]; s32 f15C; s32 pad3[2]; s32 f168; };
+struct F_func_8037180C { union { s32 w; struct { s16 hi; s16 lo; } p_func_8037180C; } u_func_8037180C; };
+struct F0_func_8037180C { union { s32 w; struct { s16 hi; u16 lo; } p_func_8037180C; } u_func_8037180C; };
+struct Local_func_8037180C { struct F0_func_8037180C f0; struct F_func_8037180C sum; struct F_func_8037180C a; struct F_func_8037180C b; struct F_func_8037180C c; struct F_func_8037180C d; struct F_func_8037180C e; struct F_func_8037180C f; struct F_func_8037180C g; struct F_func_8037180C h; };
+extern s32 D_8020C038_func_8037180C;
+extern struct G_func_8037180C D_8020FE80_func_8037180C;
+extern s32 D_8020FFE8_func_8037180C;
+extern struct Big_func_8037180C D_80215BC0_func_8037180C[];
+s32 func_80372210_func_8037180C(struct Elem_func_8037180C *, s32, s32 *, s32);
+void func_80371C6C_func_8037180C(struct Local_func_8037180C *);
+void func_8037175C_func_8037180C(s32, s32, s32, s32);
+void func_800A1CF4_func_8037180C(struct G_func_8037180C *);
+void func_803712F8_func_8037180C(void);
+s32 func_8037180C(void) {
+struct Elem_func_8037180C *s0; struct Elem_func_8037180C *s1; struct Local_func_8037180C local; s32 old; s32 v; s32 t;
+    if (D_8020C038_func_8037180C == 0) v = D_8020FE80_func_8037180C.f15C; else v = D_8020FFE8_func_8037180C;
+    if (v >= 20) v = 8;
+    s0 = (struct Elem_func_8037180C *)((u8 *)&D_8020FE80_func_8037180C + D_8020C038_func_8037180C * 0xDC8 + D_8020FE80_func_8037180C.idx * 0x6E4 + v * 0xC4 + 0x11F0);
+    old = s0->fA0;
+    s1 = &D_80215BC0_func_8037180C[D_8020C038_func_8037180C].e;
+    *s1 = *s0;
+    local.a.u_func_8037180C.w = s0->fA4;
+    local.b.u_func_8037180C.w = s0->fA6;
+    local.c.u_func_8037180C.w = s0->fA8;
+    local.e.u_func_8037180C.w = s0->fAE;
+    local.f.u_func_8037180C.w = s0->fB4;
+    local.g.u_func_8037180C.w = s0->fB6;
+    local.h.u_func_8037180C.w = s0->fB8;
+    local.d.u_func_8037180C.w = func_80372210_func_8037180C(s1, D_8020C038_func_8037180C, &D_8020C038_func_8037180C, v);
+    func_80371C6C_func_8037180C(&local);
+    if (1) t = local.f0.u_func_8037180C.p_func_8037180C.lo; s0->fA0 = t; s1->fA0 = t;
+    if (1) t = local.sum.u_func_8037180C.p_func_8037180C.lo; s0->fA2 = t; s1->fA2 = t;
+    t = local.a.u_func_8037180C.p_func_8037180C.lo; s0->fA4 = t; s1->fA4 = t;
+    t = local.b.u_func_8037180C.p_func_8037180C.lo; s0->fA6 = t; s1->fA6 = t;
+    t = local.c.u_func_8037180C.p_func_8037180C.lo; s0->fA8 = t; s1->fA8 = t;
+    t = local.d.u_func_8037180C.p_func_8037180C.lo; s0->fAC = t; s1->fAC = t;
+    t = local.e.u_func_8037180C.p_func_8037180C.lo; s0->fAE = t; s1->fAE = t;
+    t = local.f.u_func_8037180C.p_func_8037180C.lo; s0->fB4 = t; s1->fB4 = t;
+    t = local.g.u_func_8037180C.p_func_8037180C.lo; s0->fB6 = t; s1->fB6 = t;
+    t = local.h.u_func_8037180C.p_func_8037180C.lo; s0->fB8 = t; s1->fB8 = t;
+    func_8037175C_func_8037180C(0, 0, D_8020C038_func_8037180C, v);
+    s1->fA0 = s0->fA0;
+    func_800A1CF4_func_8037180C(&D_8020FE80_func_8037180C);
+    func_803712F8_func_8037180C();
+    return old - s0->fA0;
+}
 
        
 
