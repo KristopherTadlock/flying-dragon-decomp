@@ -585,3 +585,12 @@ ov0 9F48 817, 70EFC 711, A464 888, E150 736 -O3; ov1 32BFC
 617; fresh BA130 w576, 97A98 w726 size-exact; scaled-pointer
 seed bugs + f32-arg proto levers found. Audiocore 2.
 Candidates wave155-w*.tar.gz.
+
+Wave 156: 0 exact (7th consecutive zero; steering pivot adopted:
+audit remaining, whole-TU libultra/audio + overlay large struct
+inference, systematic flag variants; stop+blocker report if
+waves 157-158 also zero). Combined unchanged 1413/1862 (75.9%),
+378880/843124 (44.9%). Gains: F9300 51 size-exact, A6600 143,
+B51BC 418, F747C w640, FC52C w532, ov0 BC84 895/59F0 2001,
+ov1 36554 610/1A564 654, FFDC 547, 10974 179 frame exact,
+audiocore 2. Candidates wave156-w*.tar.gz.
