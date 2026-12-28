@@ -278,3 +278,16 @@ IPA-driven). Overlay low-diff closers (2-8 diffs) plateaued again
 under ~20k new-lever compiles. Near: func_800B9E84 33,
 func_800CABCC 34, func_80110DDC 40, func_800F1BDC 83,
 func_8031CC5C 17 word diffs. Candidates archived wave130.tar.gz.
+
+## Phase 2 wave 131 (2026-12-27): +2 functions, DDC TU-exact
+func_800B9E84 exact (chained for-init flag=j=0), func_800BB768
+exact (true u8[2][11][15] array). Combined 1,398/1,862,
+367,004/843,124 bytes. func_80110DDC byte-exact in auxbus TU
+context only (prototype (f32,s32,s16,u16), mutate n in place,
+-O3 reverse, statics) — integration blocked: TU-group piece
+needs whole extent exact (0974/B44/E8C plateaus) and
+GLOBAL_ASM+-O3 unsupported; try minimal synthetic-caller piece.
+Near: func_800F1BDC 13, func_800CABCC 34, func_800B06C0 40,
+func_800E2930 53, func_800DA7B4/DA9F4 68, func_800B8D90 74,
+func_8034725C 66 word diffs. Fresh frontier main 412B,
+overlay1 848B. Candidates archived wave131.tar.gz.

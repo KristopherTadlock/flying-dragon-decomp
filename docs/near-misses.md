@@ -44,3 +44,9 @@
   func_8031CC5C 17 word diffs. Overlay 2-8 diff closers
   (8033EB78 etc.) plateau confirmed ~20k compiles.
   Candidates in fd-candidates-archive/wave130.tar.gz.
+
+- Wave 131: func_800B9E84, func_800BB768 matched;
+  func_80110DDC TU-exact (auxbus, integration blocked).
+  func_800F1BDC 13, func_800CABCC 34, func_800B06C0 40,
+  func_800E2930 53, func_800DA7B4 68, func_800DA9F4 68,
+  func_800B8D90 74. Candidates wave131.tar.gz.
