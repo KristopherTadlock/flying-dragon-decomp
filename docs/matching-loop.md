@@ -264,3 +264,17 @@ only 4 archive-fresh left (801090AC, 8011293C, 8011211C,
 8010887C, all >1.5KB TU-bound). Candidates archived wave129.tar.gz.
 Note: two workers initially blocked on execution-risk approval;
 replacements with explicit authorization wording completed.
+
+## Phase 2 wave 130 (2026-12-27): +2 functions (TU padding)
+func_8009B75C + func_8009B8E0 integrated manually: standalone
+instruction-identical, epilogue nop padding depends on TU offset
+mod 32 (9B8E0 at f5F90 TU offset 0x550, %32==16 exact); verify
+green. Combined 1,396/1,862 functions, 366,252/843,124 bytes.
+New lever: in-call mask assignment f(x &= 0x3F, x, ...) collapses
+DA-family plateau (DA9F4 459->105, DA53C 447->114; apply DA7B4).
+Seqplayer TU: Voice.f36 is u8 (090AC 1209->980), 0887C no status
+local + 24B params (1739->1436), 08670 still 2 (mul.s order,
+IPA-driven). Overlay low-diff closers (2-8 diffs) plateaued again
+under ~20k new-lever compiles. Near: func_800B9E84 33,
+func_800CABCC 34, func_80110DDC 40, func_800F1BDC 83,
+func_8031CC5C 17 word diffs. Candidates archived wave130.tar.gz.

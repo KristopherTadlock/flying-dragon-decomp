@@ -37,3 +37,10 @@
   func_801116FC 74 (-O3), func_801038D8 79, func_800F1BDC 99,
   func_800ABDE0 102 (-O3), func_800BA004 42 plateau.
   Candidates in fd-candidates-archive/wave129.tar.gz.
+
+- Wave 130: func_8009B75C, func_8009B8E0 matched (TU padding).
+  func_800B9E84 33, func_800CABCC 34, func_80110DDC 40,
+  func_800F1BDC 83, func_800DA9F4 105, func_800DA53C 114,
+  func_8031CC5C 17 word diffs. Overlay 2-8 diff closers
+  (8033EB78 etc.) plateau confirmed ~20k compiles.
+  Candidates in fd-candidates-archive/wave130.tar.gz.
