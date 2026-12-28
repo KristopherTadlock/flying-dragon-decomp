@@ -79,5 +79,16 @@
    "func_80111E7C"
   ],
   "trim": true
+ },
+ {
+  "name": "ac14",
+  "opt": "-O3",
+  "funcs": [
+   "func_8010AC14"
+  ],
+  "static": [
+   "func_8010AC14"
+  ],
+  "trim": true
  }
 ]

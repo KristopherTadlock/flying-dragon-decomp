@@ -341,3 +341,16 @@ plateaued incl. TU-context tries. Fresh main frontier 588B
 315A8 44; overlay0 siblings improved (B4DC 576, A958 971,
 AF7C 999, 692C0 2467; single-byte copy loops unroll 4/iter).
 Candidates archived wave135.tar.gz.
+
+## Phase 2 wave 136 (2026-12-27): +2 functions
+func_800F580C (640B) exact modulo rodata (8 double constants,
+integrate_rodata); func_8010AC14 (308B) exact as ac14 trim piece
+via absolute-address global access (*(void**)0x801342F0 stops
+address/value temp coalescing; identity lever inert for extern
+targets). Combined 1,404/1,862 functions, 368,772/843,124 bytes,
+ROM byte-identical. Closers: D055C trunc 5, BB9C4 trunc 8,
+993A8 trunc 14, 99130 trunc 27, CCDF0 trunc 89, E940 trunc 51;
+03530 5 (absolute store), BD8/02B50 12, D64 still 2.
+Overlay0: AF7C 999->22, 66CF8 292->4. Overlay1 closers
+4725C/315A8 plateaued. Fresh main frontier ~648B+.
+Candidates archived wave136.tar.gz.

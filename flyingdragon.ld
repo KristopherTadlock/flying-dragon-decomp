@@ -178,7 +178,8 @@ SECTIONS
         build/src/f60080.o(.text);
         build/src/f5DA00_func_800F5500.o(.text);
         build/src/f5DA00_func_800F558C.o(.text);
-        build/src/f6040C.o(.text);
+        build/src/f5DA00_func_800F580C.o(.text);
+        build/src/f6068C.o(.text);
         build/src/f5DA00_func_800F8218.o(.text);
         build/src/f62F30.o(.text);
         build/src/f63590.o(.text);
@@ -308,6 +309,9 @@ SECTIONS
         build/src/f751C0.o(.text);
         build/src/f75200.o(.text);
         build/src/f75240.o(.text);
+        build/src/f75240_tu_ac14.o(.text);
+        build/src/f75948.o(.text);
+        . = . + 8;
         build/src/f75950.o(.text);
         build/src/f759F0.o(.text);
         build/src/f75A60_func_8010AE60.o(.text);
@@ -574,7 +578,8 @@ SECTIONS
         build/src/f60080.o(.data);
         build/src/f5DA00_func_800F5500.o(.data);
         build/src/f5DA00_func_800F558C.o(.data);
-        build/src/f6040C.o(.data);
+        build/src/f5DA00_func_800F580C.o(.data);
+        build/src/f6068C.o(.data);
         build/src/f5DA00_func_800F8218.o(.data);
         build/src/f62F30.o(.data);
         build/src/f63590.o(.data);
@@ -683,6 +688,8 @@ SECTIONS
         build/src/f751C0.o(.data);
         build/src/f75200.o(.data);
         build/src/f75240.o(.data);
+        build/src/f75240_tu_ac14.o(.data);
+        build/src/f75948.o(.data);
         build/src/f75950.o(.data);
         build/src/f759F0.o(.data);
         build/src/f75A60_func_8010AE60.o(.data);
@@ -891,6 +898,8 @@ SECTIONS
         build/asm/data/A1664.data.o(.data);
         build/src/f5DA00_func_800F558C.o(.rodata);
         build/asm/data/A16A4.data.o(.data);
+        build/src/f5DA00_func_800F580C.o(.rodata);
+        build/asm/data/A16E4.data.o(.data);
         build/src/f5DA00_func_800F8218.o(.rodata);
         build/asm/data/A1758.data.o(.data);
         build/src/f63590_func_800F90A4.o(.rodata);
@@ -972,7 +981,7 @@ SECTIONS
         build/src/f57220.o(.rodata);
         build/src/f5DA00.o(.rodata);
         build/src/f60080.o(.rodata);
-        build/src/f6040C.o(.rodata);
+        build/src/f6068C.o(.rodata);
         build/src/f62F30.o(.rodata);
         build/src/f63590.o(.rodata);
         build/src/f63F00.o(.rodata);
@@ -1079,6 +1088,8 @@ SECTIONS
         build/src/f751C0.o(.rodata);
         build/src/f75200.o(.rodata);
         build/src/f75240.o(.rodata);
+        build/src/f75240_tu_ac14.o(.rodata);
+        build/src/f75948.o(.rodata);
         build/src/f75950.o(.rodata);
         build/src/f759F0.o(.rodata);
         build/src/f75A60_func_8010AE60.o(.rodata);

@@ -70,3 +70,10 @@
   trunc 22, func_800D055C trunc 51, func_8010E940 65,
   func_80099130 60, func_800CCDF0 146, func_8034725C 29 word
   diffs, func_803315A8 44 word diffs. Candidates wave135.tar.gz.
+
+- Wave 136: func_800F580C, func_8010AC14 matched (rodata /
+  absolute-address access). func_800D055C trunc 5,
+  func_800BB9C4 trunc 8, func_80103530 5, func_80109D64 2,
+  func_800A9470 2, func_80366CF8 4, func_8036AF7C 22,
+  func_800993A8 trunc 14, func_80099130 trunc 27.
+  Candidates wave136.tar.gz.
