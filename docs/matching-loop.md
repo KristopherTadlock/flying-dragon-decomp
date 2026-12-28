@@ -490,3 +490,16 @@ low-diff set plateau under chained/volatile/element levers
 except 9A498 7->4. f40AD0: EC630 1160, EFE44 1660, fresh
 D8C18 3020, DC524 3521; E5674 last fresh. Candidates
 wave146-w*.tar.gz.
+
+## Phase 2 wave 147 (2026-12-28): 0 new exact
+Combined unchanged 1,411/1,862, 375,080/843,124, byte-identical.
+Overlay1 4F7D4 masked 2, frame 128->120 (union112 form masked
+20); 4D9B0 352, 33D80 691 plateau. Overlay0: 664C4 272->31
+size-exact, 68E74 235->35, C964 251, C478 338. Audio: FEB0 32
+IPA-context bound, FB04 545, FFDC 949, 10974 278 table home
+exact, 10B44 328. Main: A3540 183 plateau (rodata modulo-exact,
+carve ready), A6600 489, fresh C0BB8 751/F9300 1181/C5CC8 1164;
+9A498 wdiff 2, CABCC wdiff 12, 9D6C4 align 2094->1835 frame
+exact (g=g self-assign lever flagged). f40AD0: E5674 fresh
+3405 (last fresh), EC630 1160, D8C18 2972, DC524 3517.
+Candidates wave147-w*.tar.gz.
