@@ -249,3 +249,18 @@ func_80108670 2 (mul.s operand canonicalization), func_8010AC14 8.
 f40AD0 is largest remaining file (67 unmatched, 82,596B), -O2 fwd.
 Combined unchanged 1,391/1,862, 364,460/843,124, byte-identical.
 Candidates archived wave128.tar.gz.
+
+## Phase 2 wave 129 (2026-12-27): +3 functions
+func_800F13E8 exact (store-then-reload q->c form), func_800F286C
+exact (init order p,head,i), func_800E04EC exact (nested != guards
++ chained 0.0f stores). Combined 1,394/1,862 functions,
+365,524/843,124 bytes. Near: func_8009A498 7 (sp34 $f0 vs $f16),
+func_8009B8E0 padding-only (TU candidate), func_80110DDC 41,
+func_800AE038 50, func_800FCFC4 54, func_8010DBE4 68,
+func_801116FC 74 (-O3, alEvtqPostEvent), func_800F1BDC 99.
+Overlay0 fresh all >=876B now (smaller all matched/attempted);
+overlay1 fresh smallest now 588B+. Libultra fresh exhausted:
+only 4 archive-fresh left (801090AC, 8011293C, 8011211C,
+8010887C, all >1.5KB TU-bound). Candidates archived wave129.tar.gz.
+Note: two workers initially blocked on execution-risk approval;
+replacements with explicit authorization wording completed.

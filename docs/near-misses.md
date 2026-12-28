@@ -30,3 +30,10 @@
   Audio TU: only func_80109D64 left, 53 diffs in TU context.
   Libultra14: func_80114BD8 12, func_80114C90 52, func_80114FA4 148,
   func_8011543C 434. All pure regalloc/scheduling plateaus.
+
+- Wave 129: func_800F13E8, func_800F286C, func_800E04EC matched.
+  func_8009A498 7, func_8009B8E0 padding-only, func_80110DDC 41,
+  func_800AE038 50, func_800FCFC4 54, func_8010DBE4 68,
+  func_801116FC 74 (-O3), func_801038D8 79, func_800F1BDC 99,
+  func_800ABDE0 102 (-O3), func_800BA004 42 plateau.
+  Candidates in fd-candidates-archive/wave129.tar.gz.
