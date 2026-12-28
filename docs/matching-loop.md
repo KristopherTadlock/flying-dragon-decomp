@@ -399,3 +399,13 @@ asm before trusting). Low-diff set + overlay1 closers plateau
 under swap/dummy/join (~19k compiles). f8270 TU context worse
 for 9D6C4. Fresh frontiers main 1024B, overlay1 2248B.
 Candidates wave140-w*.tar.gz.
+
+## Phase 2 wave 141 (2026-12-28): +1 function
+func_8010A640 (140B) exact as snd640 trim piece (static C, not
+asm-only; dead caller = real A6CC live-range skeleton in if(0)
+forces IPA params $s2/$s3; empty stubs called before each site).
+Combined 1,407/1,862 functions, 371,164/843,124 bytes, ROM
+byte-identical. B4DC wave140 454 form semantically wrong;
+corrected 502. E4380 106->69 (temp merges). 4D9B0 align
+651->619 (s16 input mask). Main closers structural plateau;
+TU-context suggested. Candidates wave141-w*.tar.gz.

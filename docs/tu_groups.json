@@ -90,5 +90,16 @@
    "func_8010AC14"
   ],
   "trim": true
+ },
+ {
+  "name": "snd640",
+  "opt": "-O3",
+  "funcs": [
+   "func_8010A640"
+  ],
+  "static": [
+   "func_8010A640"
+  ],
+  "trim": true
  }
 ]

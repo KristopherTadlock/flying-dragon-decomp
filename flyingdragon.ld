@@ -308,7 +308,8 @@ SECTIONS
         . = . + 12;
         build/src/f751C0.o(.text);
         build/src/f75200.o(.text);
-        build/src/f75240.o(.text);
+        build/src/f75240_tu_snd640.o(.text);
+        build/src/f752CC.o(.text);
         build/src/f75240_tu_ac14.o(.text);
         build/src/f75948.o(.text);
         . = . + 8;
@@ -687,7 +688,8 @@ SECTIONS
         build/src/f751B4.o(.data);
         build/src/f751C0.o(.data);
         build/src/f75200.o(.data);
-        build/src/f75240.o(.data);
+        build/src/f75240_tu_snd640.o(.data);
+        build/src/f752CC.o(.data);
         build/src/f75240_tu_ac14.o(.data);
         build/src/f75948.o(.data);
         build/src/f75950.o(.data);
@@ -1087,7 +1089,8 @@ SECTIONS
         build/src/f751B4.o(.rodata);
         build/src/f751C0.o(.rodata);
         build/src/f75200.o(.rodata);
-        build/src/f75240.o(.rodata);
+        build/src/f75240_tu_snd640.o(.rodata);
+        build/src/f752CC.o(.rodata);
         build/src/f75240_tu_ac14.o(.rodata);
         build/src/f75948.o(.rodata);
         build/src/f75950.o(.rodata);

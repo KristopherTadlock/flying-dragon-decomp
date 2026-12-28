@@ -96,3 +96,7 @@
 - Wave 140: 0 exact. func_800E4380 106, func_800BD520 trunc
   102, func_800B223C 95, func_80368158 153, func_8036B4DC 454
   (unverified structure). Candidates wave140-w*.tar.gz.
+
+- Wave 141: func_8010A640 matched (snd640 piece).
+  func_800E4380 69, func_8036B4DC 502 corrected.
+  Candidates wave141-w*.tar.gz.
