@@ -518,3 +518,13 @@ size/frame exact, A6600 align 79 honest (char form broken),
 switch fallthrough, case-7 init), CABCC wdiff 12. f40AD0
 EC630 1160->946 (tail duplication), EAEF8 1920. Candidates
 wave148-w*.tar.gz. /tmp pruned of archived wave dirs.
+
+Wave 149: +1 exact (overlay1 func_8034F7D4, 3480B, scratch-reuse
+temp_v0 as &D_8DB060 scratch eliminating a54 home). Combined
+1413/1862 (75.9%), 378880/843124 (44.9%), verify byte-identical.
+Near: ov0 C478 338->40 (pos-0x14==0 kills constant CSE);
+9D6C4 structurally exact (emitted 8424 exact, frame exact, 65/65
+jal landmarks delta 0, wdiff 1479, sp1C0 home rotation);
+C0BB8 align 49; audio FB04 frame 80 exact via decl perm (469);
+seq net -61 (case-order perms; seq_s32 honest variant extent-exact);
+EC630 932 (adjswaps, 946 form kept). Candidates wave149-w*.tar.gz.

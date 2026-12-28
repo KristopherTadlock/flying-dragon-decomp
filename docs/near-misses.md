@@ -158,3 +158,9 @@
 - Audio masked: FFDC 616, FB04 469, FEB0 32, 10974 183, 10B44 173, 086AC 205, 090AC 974, A6CC 780.
 - Main: C0BB8 align 76, A6600 align 79, CABCC wdiff 12, 9D6C4 wdiff 1676.
 - f40AD0: EC630 946, EAEF8 1920, EF31C 1790, EFE44 1660, E5674 3405.
+
+Wave 149: 4F7D4 EXACT. C478 40. 9D6C4 wdiff 1479 structurally exact.
+C0BB8 align 49 wdiff 131. FB04 469 frame exact. Seq 086AC 196,
+0887C 1407, 090AC 966 (masked; seq_s32 honest variant archived).
+EC630 932/946, EAEF8 1802 emitted exact. 68E74 33, B978 104,
+4D9B0 352, 33D80 691 held.
