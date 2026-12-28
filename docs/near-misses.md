@@ -92,3 +92,7 @@
 - Wave 139: 0 exact. func_803315A8 33 masked, func_80368158
   164, func_8036FDF4 39, func_800E4380 250, func_8032EFC8 211
   masked. Candidates wave139-w*.tar.gz.
+
+- Wave 140: 0 exact. func_800E4380 106, func_800BD520 trunc
+  102, func_800B223C 95, func_80368158 153, func_8036B4DC 454
+  (unverified structure). Candidates wave140-w*.tar.gz.

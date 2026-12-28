@@ -389,3 +389,13 @@ Gfx macro form), both regalloc/frame bound. Fresh frontiers:
 main 896B, overlay1 1908B, f40AD0 fresh 1124B (E4380 250).
 E52AC seed semantic-break flagged (uninitialized temp_v1).
 Candidates archived wave139-w*.tar.gz.
+
+## Phase 2 wave 140 (2026-12-28): 0 new exact
+Combined unchanged 1,406/1,862, 371,024/843,124, byte-identical
+at 05e6a13. Swap permuter gains store-heavy: BD520 trunc
+119->102, B223C 101->95, E4380 250->106 (clause form),
+68158 164->153, B4DC 510->454 (structure-changing, verify vs
+asm before trusting). Low-diff set + overlay1 closers plateau
+under swap/dummy/join (~19k compiles). f8270 TU context worse
+for 9D6C4. Fresh frontiers main 1024B, overlay1 2248B.
+Candidates wave140-w*.tar.gz.
