@@ -88,3 +88,7 @@
   func_8036AE5C 98, func_800BD520 127, func_800A6D28 156;
   low-diff set unchanged (D055C trunc 2 etc.).
   Candidates wave138.tar.gz.
+
+- Wave 139: 0 exact. func_803315A8 33 masked, func_80368158
+  164, func_8036FDF4 39, func_800E4380 250, func_8032EFC8 211
+  masked. Candidates wave139-w*.tar.gz.

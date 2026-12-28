@@ -378,3 +378,14 @@ change. Dummy-if hill-climb gains overlay0: B4DC 569->513,
 Fresh main frontier 836B (BD520 127, A6D28 156 baselines);
 overlay1 frontier ~1696B+. w1 worker aborted mid-sweep
 (candidates archived, no summary). Candidates wave138.tar.gz.
+
+## Phase 2 wave 139 (2026-12-27): 0 new exact
+Combined unchanged 1,406/1,862, 371,024/843,124, byte-identical
+at f0ab33e. Adjacent-statement swap lever (overlay0: 68158
+196->164, FDF4 45->39, B4DC 513->510); dummy-if pair breaks
+overlay1 315A8 44->33 masked. Big functions: 4D9B0 align
+887->651 (glyph arrays), 9D6C4 align 2635->2094 (block-scoped
+Gfx macro form), both regalloc/frame bound. Fresh frontiers:
+main 896B, overlay1 1908B, f40AD0 fresh 1124B (E4380 250).
+E52AC seed semantic-break flagged (uninitialized temp_v1).
+Candidates archived wave139-w*.tar.gz.
