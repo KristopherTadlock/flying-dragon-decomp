@@ -59,3 +59,7 @@
   func_800BB9C4 66, func_800B8D90 69, func_800D6C6C 95,
   func_803315A8 44 word diffs. D64/08670 pieces at 2 diffs.
   Candidates wave133.tar.gz.
+
+- Wave 134: 0 exact. func_80111E7C 2 (piece), func_800A89E4
+  trunc 3, func_800BB9C4 28, func_800993A8 46, func_800D055C
+  56, func_8034725C 29 word diffs. Candidates wave134.tar.gz.

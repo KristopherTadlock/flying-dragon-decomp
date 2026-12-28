@@ -315,3 +315,14 @@ closes, netting 4). Overlay0 fresh exhausted (all 28 attempted);
 overlay1 func_803315A8 44 word diffs. Parallel IDO compiles
 race on temp files: per-compile TMPDIR/cwd required.
 Candidates archived wave133.tar.gz.
+
+## Phase 2 wave 134 (2026-12-27): 0 new exact, closers advance
+Combined unchanged 1,400/1,862, 367,644/843,124, byte-identical
+at 353a1eb. func_80111E7C 22->2 (byte-order v=(p[8]<<8)|p[9]|
+(p[7]<<16); mul.s canonicalization, piece-ready trim form).
+func_800A89E4 trunc 3 (arg0!=0 compares), func_800A9470 2
+(frame), func_800BB9C4 28, func_800993A8 46, func_800D055C 56,
+func_8034725C 29 word diffs (asymmetric x indexing).
+Address-taken dead caller preserves ABI for extern libultra
+pieces (AC14 8, BD8 12, 02B50 12, 03530 11, all trim-ready).
+Candidates archived wave134.tar.gz.
