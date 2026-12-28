@@ -558,3 +558,13 @@ EF31C 1781->1124 (widen narrow locals to unsigned int; narrowing
 casts = broken trap). 9D6C4 wdiff 488. ov0 BC84 939, 70EFC 783,
 E150 805, A464 980, 68E74 30. D19CC w13. 99A78 seed w251,
 F9300 seed 355. Candidates wave152-w*.tar.gz.
+
+Wave 153: 0 exact. Combined unchanged 1413/1862 (75.9%),
+378880/843124 (44.9%). Gains: f40AD0 E3FC0 287->136 (inline
+temp, orig reloads), D999C 1359, EF31C 1119; ov1 4D9B0 109,
+33D80 structural 681, 1A564 671 (seed width-broken), 32BFC 649;
+ov0 9F48 931, 70EFC 768, E150 795, A464 971, BC84 937; audio
+FFDC 555, audiocore 2 invariant (~3300 compiles, extent inert);
+9D6C4 488 TU-context inert; C5CC8 seed w319, F9300 329; main
+fresh batch baselined (F5A8C 6132B largest). Candidates
+wave153-w*.tar.gz.
