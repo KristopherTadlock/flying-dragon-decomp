@@ -568,3 +568,12 @@ FFDC 555, audiocore 2 invariant (~3300 compiles, extent inert);
 9D6C4 488 TU-context inert; C5CC8 seed w319, F9300 329; main
 fresh batch baselined (F5A8C 6132B largest). Candidates
 wave153-w*.tar.gz.
+
+Wave 154: 0 exact (w2 overlay1 + w5 f40AD0 lost to restart drain,
+redo wave 155). Combined unchanged 1413/1862 (75.9%),
+378880/843124 (44.9%). Gains: F9300 329->228 size-exact (void
+params, f32 locals), C5CC8 w313 frame 200/192, fresh large
+97A98 w740, BA130 w645, FFA98 w1030 emitted exact, FD0E8 w821,
+F5A8C w1440 (K&R proto f32 promotion fix); audio FEB0 22,
+10B44 143 (hi-temp first block), audiocore 2; ov0 9F48 928,
+E150 764 at -O3. Candidates wave154-w1/w3/w4/w6.tar.gz.
