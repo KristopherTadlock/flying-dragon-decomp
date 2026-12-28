@@ -326,3 +326,18 @@ func_8034725C 29 word diffs (asymmetric x indexing).
 Address-taken dead caller preserves ABI for extern libultra
 pieces (AC14 8, BD8 12, 02B50 12, 03530 11, all trim-ready).
 Candidates archived wave134.tar.gz.
+
+## Phase 2 wave 135 (2026-12-27): +2 functions
+func_80108670 (60B) and func_80111E7C (120B) exact as dead-caller
+trim pieces (tu_groups seq670/cseq11e7c). Mul.s canonicalization
+flip: identity op on one operand ((tempo * 1.0f) * factor) plus
+typed struct-field load for the factor; either alone stays 2 diffs.
+Combined 1,402/1,862 functions, 367,824/843,124 bytes, ROM
+byte-identical. func_80109D64 still 2 diffs (audiocore extent
+unchanged). Closers: BB9C4 trunc 8, 993A8 trunc 22, D055C trunc 51,
+E940 158->65 (u16 proto + buf array local); A9470 2 / A89E4 trunc 3
+plateaued incl. TU-context tries. Fresh main frontier 588B
+(99130 baseline 60, CCDF0 146); overlay1 4725C 29 word diffs,
+315A8 44; overlay0 siblings improved (B4DC 576, A958 971,
+AF7C 999, 692C0 2467; single-byte copy loops unroll 4/iter).
+Candidates archived wave135.tar.gz.

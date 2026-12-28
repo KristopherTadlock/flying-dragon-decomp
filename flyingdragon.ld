@@ -295,6 +295,8 @@ SECTIONS
         build/src/f731C4.o(.text);
         . = . + 12;
         build/src/f731D0.o(.text);
+        build/src/f731D0_tu_seq670.o(.text);
+        build/src/f732AC.o(.text);
         build/src/f74430_tu_bank.o(.text);
         build/src/f74638.o(.text);
         build/src/f74680.o(.text);
@@ -410,6 +412,8 @@ SECTIONS
         build/src/f7C1E0.o(.text);
         build/src/f7C0F0_func_80111C88.o(.text);
         build/src/f7C930.o(.text);
+        build/src/f7C0F0_tu_cseq11e7c.o(.text);
+        build/src/f7CAF4.o(.text);
         build/src/f7C0F0_func_80112020.o(.text);
         build/src/f7CD1C.o(.text);
         build/src/f7DE60.o(.text);
@@ -667,6 +671,8 @@ SECTIONS
         build/src/f73120_func_80108520.o(.data);
         build/src/f731C4.o(.data);
         build/src/f731D0.o(.data);
+        build/src/f731D0_tu_seq670.o(.data);
+        build/src/f732AC.o(.data);
         build/src/f74430_tu_bank.o(.data);
         build/src/f74638.o(.data);
         build/src/f74680.o(.data);
@@ -766,6 +772,8 @@ SECTIONS
         build/src/f7C1E0.o(.data);
         build/src/f7C0F0_func_80111C88.o(.data);
         build/src/f7C930.o(.data);
+        build/src/f7C0F0_tu_cseq11e7c.o(.data);
+        build/src/f7CAF4.o(.data);
         build/src/f7C0F0_func_80112020.o(.data);
         build/src/f7CD1C.o(.data);
         build/src/f7DE60.o(.data);
@@ -1059,6 +1067,8 @@ SECTIONS
         build/src/f73120_func_80108520.o(.rodata);
         build/src/f731C4.o(.rodata);
         build/src/f731D0.o(.rodata);
+        build/src/f731D0_tu_seq670.o(.rodata);
+        build/src/f732AC.o(.rodata);
         build/src/f74430_tu_bank.o(.rodata);
         build/src/f74638.o(.rodata);
         build/src/f74680.o(.rodata);
@@ -1155,6 +1165,8 @@ SECTIONS
         build/src/f7C1E0.o(.rodata);
         build/src/f7C0F0_func_80111C88.o(.rodata);
         build/src/f7C930.o(.rodata);
+        build/src/f7C0F0_tu_cseq11e7c.o(.rodata);
+        build/src/f7CAF4.o(.rodata);
         build/src/f7C0F0_func_80112020.o(.rodata);
         build/src/f7CD1C.o(.rodata);
         build/src/f7DE60.o(.rodata);

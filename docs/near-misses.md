@@ -63,3 +63,10 @@
 - Wave 134: 0 exact. func_80111E7C 2 (piece), func_800A89E4
   trunc 3, func_800BB9C4 28, func_800993A8 46, func_800D055C
   56, func_8034725C 29 word diffs. Candidates wave134.tar.gz.
+
+- Wave 135: func_80108670, func_80111E7C matched (mul.s identity
+  flip + typed field). func_80109D64 2, func_800A9470 2,
+  func_800A89E4 trunc 3, func_800BB9C4 trunc 8, func_800993A8
+  trunc 22, func_800D055C trunc 51, func_8010E940 65,
+  func_80099130 60, func_800CCDF0 146, func_8034725C 29 word
+  diffs, func_803315A8 44 word diffs. Candidates wave135.tar.gz.

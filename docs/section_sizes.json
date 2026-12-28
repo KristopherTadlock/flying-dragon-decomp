@@ -775,7 +775,14 @@
   "text": 12
  },
  "f731D0": {
-  "text": 4704
+  "text": 160
+ },
+ "f731D0_tu_seq670": {
+  "text": 60,
+  "trim": true
+ },
+ "f732AC": {
+  "text": 4484
  },
  "f74430_tu_bank": {
   "text": 520
@@ -1078,11 +1085,18 @@
  "f7C0F0_func_80112020": {
   "text": 252
  },
+ "f7C0F0_tu_cseq11e7c": {
+  "text": 120,
+  "trim": true
+ },
  "f7C1E0": {
   "text": 1704
  },
  "f7C930": {
-  "text": 752
+  "text": 332
+ },
+ "f7CAF4": {
+  "text": 300
  },
  "f7CD1C": {
   "text": 4420

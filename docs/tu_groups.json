@@ -57,5 +57,27 @@
    "func_80110DDC"
   ],
   "trim": true
+ },
+ {
+  "name": "seq670",
+  "opt": "-O3",
+  "funcs": [
+   "func_80108670"
+  ],
+  "static": [
+   "func_80108670"
+  ],
+  "trim": true
+ },
+ {
+  "name": "cseq11e7c",
+  "opt": "-O3",
+  "funcs": [
+   "func_80111E7C"
+  ],
+  "static": [
+   "func_80111E7C"
+  ],
+  "trim": true
  }
 ]
