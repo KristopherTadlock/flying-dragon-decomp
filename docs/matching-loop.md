@@ -458,3 +458,20 @@ EFE44 1741 artifact-free form 1742, fresh ED978 1907,
 E6EC4 2138. Overlay0: B978 146, F70C/7068C/B1C00 plateau.
 Seq 08670 exact in TU; aux 10E8C 1032. Candidates
 wave144-w*.tar.gz. /tmp wiped mid-wave; restored from archive.
+
+## Phase 2 wave 145 (2026-12-28): +1 function
+func_800B5A34 (1136B) exact at -O2: chained assignment
+sp5C = buttons = D_80122488 flips early $v0/$v1 coloring.
+Combined 1,411/1,862 functions, 375,080/843,124 bytes, ROM
+byte-identical. Fresh main: A3540 183, A6600 562, 99F88 787
+size-exact, 99A78 1164. Audio TU still 6 diffs (D64 2 +
+A05C 4; all new shapes fail); A6CC 780, FB04 788, FEB0 211.
+Overlay1 masked: 4D9B0 747->352 exact-len (volatile u8 head
++ goto dispatch), 4F7D4 855->539 (sp50 extern-char diff),
+33D80 691. f40AD0: EC630 fresh 1165, EAEF8 fresh 1921,
+EF31C clean 1790, EFE44 clean 1660. Overlay0: B978 146->104
+(default break + element forms, frame exact), F12C 325,
+F4E8 honest 401 (seed semantically broken); 25 remain,
+inventory in wave145-w5 SUMMARY. Main mid-diff set plateau
+(CABCC 34, B06C0 40, E2930 41, FCFC4 42). Candidates
+wave145-w*.tar.gz.
