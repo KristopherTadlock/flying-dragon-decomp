@@ -1,24 +1,9 @@
-typedef signed char s8;
-typedef unsigned char u8;
-typedef short s16;
-typedef unsigned short u16;
-typedef int s32;
-typedef unsigned int u32;
-typedef float f32;
-typedef double f64;
-typedef struct { char pad[0x58]; int f58; char pad2[0x15C-0x5C]; int f15C; char pad3[8]; int f168; } S;
-extern int D_8012A084;
-extern int D_8020A72C;
-extern int D_8013FCF4;
-extern int D_8020C038;
-extern S D_8020FE80;
-extern unsigned short *D_8012D9C8[];
-extern int D_8020917C;
-extern int D_80208290;
-extern int D_8020A710;
-extern int D_8020A714;
-extern int D_8020A718;
-extern unsigned char D_8012DA4C[][4];
+/* Converted wave172 w1 tranche 2: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
 extern void func_800AE8FC(void);
 extern void func_800ADA54(void *);
 extern void func_800C3C50(int, int);
@@ -39,16 +24,16 @@ void func_800C3988(int arg0) {
     func_800ADA54(&D_80208290);
     D_8013FCF4 = 1;
     if (D_8020C038 == 0) {
-        a3 = D_8020FE80.f15C;
-        s0 = D_8020FE80.f168;
+        a3 = D_8020FE80.unk15C;
+        s0 = D_8020FE80.unk168;
     } else {
-        a3 = D_8020FE80.f168;
-        s0 = D_8020FE80.f15C;
+        a3 = D_8020FE80.unk168;
+        s0 = D_8020FE80.unk15C;
     }
     a3 -= 9;
     s0 -= 9;
     v1 = D_8012D9C8[a3] + s0 * 9;
-    if (D_8020FE80.f58 == 2 && D_8020917C == 0x50) {
+    if (D_8020FE80.unk58 == 2 && D_8020917C == 0x50) {
         v1 += 4;
     }
     if (arg0 == 0) {

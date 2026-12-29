@@ -1,7 +1,10 @@
-typedef struct { char pad0[0x26]; unsigned short unk26; unsigned short unk28; } S;
-extern S D_8012AAE4;
-extern int D_80208290;
-void func_800AEA3C(int *, int, int, S *);
+/* Converted wave172 w1 tranche 2: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
+void func_800AEA3C(int *, int, int, Struct_D_8012AAE4 *);
 void func_800B60D8(int a) {
     int q;
     D_8012AAE4.unk26 = 0xFFF9;

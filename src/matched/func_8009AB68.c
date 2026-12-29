@@ -1,19 +1,9 @@
-typedef struct {
-    short unk0;
-    short unk2;
-    short unk4;
-    short unk6;
-    short unk8;
-    short unkA;
-    unsigned char unkC;
-    unsigned char unkD;
-    unsigned char unkE;
-    unsigned char unkF;
-} Entry;
+/* Converted wave172 w1 tranche 2: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
 
-extern int D_8012249C;
-extern int D_80122460;
-extern Entry D_80122450;
 void func_800AF820(void);
 
 void func_8009AB68(int arg0)

@@ -1,16 +1,9 @@
-typedef struct {
-    char pad0[0x54];
-    int unk54;
-    char pad58[0x15C - 0x58];
-    int unk15C;
-    int unk160;
-    int unk164;
-    int unk168;
-    int unk16C;
-    int unk170;
-} S;
-extern S D_8020FE80;
-extern int D_8020C288;
+/* Converted wave172 w1 tranche 2: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
 void func_800AC30C(int, unsigned char);
 void func_800AC92C(void) {
     if (D_8020FE80.unk54 == 0) {

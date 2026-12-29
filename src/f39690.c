@@ -1,4 +1,6 @@
-#include "common.h"
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
 
      
 struct S_func_800CEA90 { char pad[0x87]; unsigned char f87; char pad2[0x100]; int f188; char pad3[0x48]; union { short s; struct { unsigned char lo; unsigned char hi; } b_func_800CEA90; } f1d4_func_800CEA90; };
@@ -144,71 +146,61 @@ void func_800CEE30(void) {
     }
 }
 
-       
-typedef struct { char pad[0x188]; s32 unk188; char pad2[0x18]; s32 unk1A4; char pad3[0x2C]; s16 unk1D4; char pad4[2]; s32 unk1D8; } A_func_800CEF48;
-typedef struct { char pad[0x28]; u8 unk28; char pad2[0xD]; u8 unk36; } B_func_800CEF48;
-typedef struct { char pad[0x104]; s32 unk104; char pad2[0x1E]; u16 unk126; } C_func_800CEF48;
-typedef struct { char pad[0x79]; u8 unk79; } D_func_800CEF48;
-extern A_func_800CEF48 *D_8020AD60_func_800CEF48;
-extern B_func_800CEF48 *D_8020AD64_func_800CEF48;
-extern C_func_800CEF48 *D_8020AD6C_func_800CEF48;
-extern D_func_800CEF48 *D_8020AD70_func_800CEF48;
-extern s32 D_8020C080_func_800CEF48;
-extern s32 D_8020C0C0_func_800CEF48;
-extern s32 D_8020C104_func_800CEF48;
-extern s32 D_8020FED8_func_800CEF48;
+/* Converted wave172 w1 tranche 2: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+
 void func_800CE624_func_800CEF48(void);
-void func_800CF1DC_func_800CEF48(C_func_800CEF48 *);
+void func_800CF1DC_func_800CEF48(Struct_801224C0 *);
 void func_800CFD68_func_800CEF48(s16, s32);
-void func_800D2A08_func_800CEF48(C_func_800CEF48 *);
-void func_800D3438_func_800CEF48(C_func_800CEF48 *);
+void func_800D2A08_func_800CEF48(Struct_801224C0 *);
+void func_800D3438_func_800CEF48(Struct_801224C0 *);
 void func_800D35CC_func_800CEF48(void);
 void func_800D36D4_func_800CEF48(void);
 void func_800CEF48(void) {
-    s32 x = D_8020FED8_func_800CEF48;
-    if (x == 1 && D_8020C104_func_800CEF48 == 0 && D_8020C080_func_800CEF48 < 2 && D_8020C0C0_func_800CEF48 == 2) {
-        func_800CFD68_func_800CEF48(D_8020AD60_func_800CEF48->unk1D4, x);
+    s32 x = D_8020FED8;
+    if (x == 1 && D_8020C104 == 0 && D_8020C080 < 2 && D_8020C0C0 == 2) {
+        func_800CFD68_func_800CEF48(D_8020AD60->unk1D4, x);
         return;
     }
-    if (D_8020AD60_func_800CEF48->unk1D8 != 0) {
-        D_8020AD60_func_800CEF48->unk1D8--;
-        func_800CFD68_func_800CEF48(D_8020AD60_func_800CEF48->unk1D4, x);
-        if ((D_8020AD6C_func_800CEF48->unk126 != 0 && (!(D_8020AD6C_func_800CEF48->unk104 & 0x200000) || (D_8020AD6C_func_800CEF48->unk104 & 0x4000000))) || D_8020AD70_func_800CEF48->unk79 != 0) {
-            func_800D2A08_func_800CEF48(D_8020AD6C_func_800CEF48);
-            if ((D_8020AD64_func_800CEF48->unk28 & 0xC0) == 0xC0) {
-                D_8020AD60_func_800CEF48->unk1A4 = D_8020AD64_func_800CEF48->unk36;
+    if (D_8020AD60->unk1D8 != 0) {
+        D_8020AD60->unk1D8--;
+        func_800CFD68_func_800CEF48(D_8020AD60->unk1D4, x);
+        if ((D_8020AD6C->unk126 != 0 && (!(D_8020AD6C->unk104 & 0x200000) || (D_8020AD6C->unk104 & 0x4000000))) || D_8020AD70->unk79 != 0) {
+            func_800D2A08_func_800CEF48(D_8020AD6C);
+            if ((D_8020AD64->unk28 & 0xC0) == 0xC0) {
+                D_8020AD60->unk1A4 = D_8020AD64->unk36;
                 func_800CE624_func_800CEF48();
-                if (D_8020AD60_func_800CEF48->unk188 != 9) {
-                    D_8020AD60_func_800CEF48->unk188 = 1;
+                if (D_8020AD60->unk188 != 9) {
+                    D_8020AD60->unk188 = 1;
                 }
             }
         }
     } else {
-        if (!(D_8020AD6C_func_800CEF48->unk104 & 0x200000) || (D_8020AD6C_func_800CEF48->unk104 & 0x4000000) || D_8020AD70_func_800CEF48->unk79 != 0) {
-            func_800CFD68_func_800CEF48(D_8020AD60_func_800CEF48->unk1D4, x);
-        } else if (x == 1 && D_8020C104_func_800CEF48 == 0 && D_8020C080_func_800CEF48 < 2) {
-            if (D_8020AD60_func_800CEF48->unk188 < 9) {
-                D_8020AD60_func_800CEF48->unk188++;
+        if (!(D_8020AD6C->unk104 & 0x200000) || (D_8020AD6C->unk104 & 0x4000000) || D_8020AD70->unk79 != 0) {
+            func_800CFD68_func_800CEF48(D_8020AD60->unk1D4, x);
+        } else if (x == 1 && D_8020C104 == 0 && D_8020C080 < 2) {
+            if (D_8020AD60->unk188 < 9) {
+                D_8020AD60->unk188++;
             }
             return;
         }
-        if (D_8020AD6C_func_800CEF48->unk126 == 0 || ((D_8020AD6C_func_800CEF48->unk104 & 0x200000) && !(D_8020AD6C_func_800CEF48->unk104 & 0x4000000))) {
-            func_800CF1DC_func_800CEF48(D_8020AD6C_func_800CEF48);
-            if (D_8020AD60_func_800CEF48->unk188 < 9) {
-                D_8020AD60_func_800CEF48->unk188++;
+        if (D_8020AD6C->unk126 == 0 || ((D_8020AD6C->unk104 & 0x200000) && !(D_8020AD6C->unk104 & 0x4000000))) {
+            func_800CF1DC_func_800CEF48(D_8020AD6C);
+            if (D_8020AD60->unk188 < 9) {
+                D_8020AD60->unk188++;
             }
         } else {
-            func_800D3438_func_800CEF48(D_8020AD6C_func_800CEF48);
-            if ((D_8020AD64_func_800CEF48->unk28 & 0x80) == 0) {
+            func_800D3438_func_800CEF48(D_8020AD6C);
+            if ((D_8020AD64->unk28 & 0x80) == 0) {
                 func_800D35CC_func_800CEF48();
-                if ((D_8020AD64_func_800CEF48->unk28 & 0x80) == 0) {
+                if ((D_8020AD64->unk28 & 0x80) == 0) {
                     func_800D36D4_func_800CEF48();
                 }
             }
-            if ((D_8020AD64_func_800CEF48->unk28 & 0x80) != 0) {
-                D_8020AD60_func_800CEF48->unk1A4 = D_8020AD64_func_800CEF48->unk36;
+            if ((D_8020AD64->unk28 & 0x80) != 0) {
+                D_8020AD60->unk1A4 = D_8020AD64->unk36;
                 func_800CE624_func_800CEF48();
-                D_8020AD60_func_800CEF48->unk188 = 1;
+                D_8020AD60->unk188 = 1;
             }
         }
     }
@@ -255,29 +247,28 @@ void func_800CF1EC(s8 arg0) {
     }
 }
 
+/* Converted wave172 w1 tranche 2: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
 
-typedef struct{char pad[0x188];int unk188;char pad2[0x1A4-0x18C];int unk1A4;char pad3[2];s16 unk1AA;char pad4[0x1D4-0x1AC];s16 unk1D4;char pad5[2];int unk1D8;}A_func_800CF308;
-typedef struct{char pad[0x28];u8 unk28;char pad2[0x36-0x29];u8 unk36;}B_func_800CF308;
-extern A_func_800CF308 *D_8020AD60_func_800CF308;extern B_func_800CF308 *D_8020AD64_func_800CF308;extern int D_8020FED4_func_800CF308;
 void func_800D1D1C_func_800CF308(void);void func_800CFD68_func_800CF308(int);void func_800CE624_func_800CF308(void);
 void func_800CF308(void){
-D_8020AD60_func_800CF308->unk1D8--;
-if(D_8020AD60_func_800CF308->unk1D8<=0){
-D_8020AD60_func_800CF308->unk1AA=0;
-if(D_8020AD60_func_800CF308->unk188<9)D_8020AD60_func_800CF308->unk188++;
+D_8020AD60->unk1D8--;
+if(D_8020AD60->unk1D8<=0){
+D_8020AD60->unk1AA=0;
+if(D_8020AD60->unk188<9)D_8020AD60->unk188++;
 }else{
 func_800D1D1C_func_800CF308();
-if(!(D_8020AD64_func_800CF308->unk28&0x80)){
-func_800CFD68_func_800CF308(D_8020AD60_func_800CF308->unk1D4);
+if(!(D_8020AD64->unk28&0x80)){
+func_800CFD68_func_800CF308(D_8020AD60->unk1D4);
 return;
 }
-if(D_8020FED4_func_800CF308&&D_8020AD60_func_800CF308->unk1A4==0x38){
-func_800CFD68_func_800CF308(D_8020AD60_func_800CF308->unk1D4);
+if(D_8020FED4&&D_8020AD60->unk1A4==0x38){
+func_800CFD68_func_800CF308(D_8020AD60->unk1D4);
 return;
 }
-D_8020AD60_func_800CF308->unk1A4=D_8020AD64_func_800CF308->unk36;
+D_8020AD60->unk1A4=D_8020AD64->unk36;
 func_800CE624_func_800CF308();
-if(D_8020AD60_func_800CF308->unk188!=9)D_8020AD60_func_800CF308->unk188=1;
+if(D_8020AD60->unk188!=9)D_8020AD60->unk188=1;
 }
 }
 

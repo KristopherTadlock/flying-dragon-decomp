@@ -1,4 +1,6 @@
-#include "common.h"
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
 
 typedef struct { int unk0; int unk4; } Ent_func_800C0720;
 extern Ent_func_800C0720 D_8012CF48_func_800C0720[]; extern int D_8013FA0C_func_800C0720; extern char D_8016B500_func_800C0720; extern void *D_802092A0_func_800C0720; extern int D_80209290_func_800C0720[];
@@ -74,19 +76,19 @@ void func_800C0974(struct S_func_800C0974 *arg0, struct S_func_800C0974 *arg1) {
     arg1->f12 = arg0->f12;
 }
 
-      
-typedef struct { s16 unk0; s16 unk2; s16 unk4; s16 unk6; s16 unk8; s16 unkA; u8 unkC; u8 unkD; u8 unkE; u8 unkF; } S_func_800C09D0;
-extern S_func_800C09D0 D_80122450_func_800C09D0;
-S_func_800C09D0 *func_800C09D0(s32 arg0) {
-    D_80122450_func_800C09D0.unk0 = arg0;
-    D_80122450_func_800C09D0.unk2 = 0;
-    D_80122450_func_800C09D0.unk4 = 0;
-    D_80122450_func_800C09D0.unk6 = 0;
-    D_80122450_func_800C09D0.unk8 = 0x140;
-    D_80122450_func_800C09D0.unkA = 0xF0;
-    D_80122450_func_800C09D0.unkC = D_80122450_func_800C09D0.unkD = D_80122450_func_800C09D0.unkE = 0;
-    D_80122450_func_800C09D0.unkF = 0x80;
-    return &D_80122450_func_800C09D0;
+/* Converted wave172 w1 tranche 2: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+
+Struct_D_80122450 *func_800C09D0(s32 arg0) {
+    D_80122450.unk0 = arg0;
+    D_80122450.unk2 = 0;
+    D_80122450.unk4 = 0;
+    D_80122450.unk6 = 0;
+    D_80122450.unk8 = 0x140;
+    D_80122450.unkA = 0xF0;
+    D_80122450.unkC = D_80122450.unkD = D_80122450.unkE = 0;
+    D_80122450.unkF = 0x80;
+    return &D_80122450;
 }
 
       

@@ -1,4 +1,6 @@
-#include "common.h"
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
 
       
 
@@ -58,17 +60,13 @@ void func_800C3EEC(int arg0) {
     }
 }
 
-      
+/* Converted wave172 w1 tranche 2: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
 
-extern s32 D_8020C038_func_800C3F60;
-extern u8 D_802104C5_func_800C3F60[];
-extern s32 D_8020A71C_func_800C3F60;
-extern s32 D_8020A710_func_800C3F60;
-extern s32 D_8020A714_func_800C3F60;
 void func_800C3F60(s32 a) {
-    if (a == 0 && (D_802104C5_func_800C3F60[D_8020C038_func_800C3F60 * 0x78C + a] >= 0x14 || D_8020A71C_func_800C3F60 != 0)) {
-        D_8020A710_func_800C3F60 = 0xC0FE;
-        D_8020A714_func_800C3F60 = 0xC0FF;
+    if (a == 0 && (D_802104C5[D_8020C038 * 0x78C + a] >= 0x14 || D_8020A71C != 0)) {
+        D_8020A710 = 0xC0FE;
+        D_8020A714 = 0xC0FF;
     }
 }
 
@@ -94,20 +92,17 @@ void func_800C3FD0(s32 arg0) {
     }
 }
 
-extern int D_8020C038_func_800C40B4;
-extern unsigned char D_80210521_func_800C40B4[];
-extern int D_8020A71C_func_800C40B4;
-extern int D_8020A720_func_800C40B4;
-extern int D_8020A710_func_800C40B4;
-extern int D_8020A714_func_800C40B4;
+/* Converted wave172 w1 tranche 2: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+
 void func_800C40B4(int arg0) {
-    if ((arg0 == 0) && ((D_80210521_func_800C40B4[D_8020C038_func_800C40B4 * 0x78C + arg0] >= 10) || (D_8020A71C_func_800C40B4 != 0))) {
-        D_8020A710_func_800C40B4 = 0xC0F8;
-        D_8020A714_func_800C40B4 = 0xC0F9;
+    if ((arg0 == 0) && ((D_80210521[D_8020C038 * 0x78C + arg0] >= 10) || (D_8020A71C != 0))) {
+        D_8020A710 = 0xC0F8;
+        D_8020A714 = 0xC0F9;
     }
-    if ((arg0 == 1) && ((D_80210521_func_800C40B4[D_8020C038_func_800C40B4 * 0x78C + arg0] >= 15) || (D_8020A720_func_800C40B4 != 0))) {
-        D_8020A710_func_800C40B4 = 0xC0FA;
-        D_8020A714_func_800C40B4 = 0xC0FB;
+    if ((arg0 == 1) && ((D_80210521[D_8020C038 * 0x78C + arg0] >= 15) || (D_8020A720 != 0))) {
+        D_8020A710 = 0xC0FA;
+        D_8020A714 = 0xC0FB;
     }
 }
 

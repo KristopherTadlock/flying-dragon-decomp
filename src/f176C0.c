@@ -283,18 +283,15 @@ void func_800AE8FC(void) {
     D_802082C0_func_800AE8FC = 1;
 }
 
-typedef struct{char pad[16];int unk10;}S_func_800AE9E4;
-extern int D_802082A0_func_800AE9E4;
-extern int D_802082A4_func_800AE9E4;
-extern S_func_800AE9E4 D_802082A8_func_800AE9E4;
-extern int D_802082BC_func_800AE9E4;
-extern int D_802082C0_func_800AE9E4;
+/* Converted wave172 w1 tranche 2: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+
 void func_801223E8(int);
 void func_800AE9E4(void){
-D_802082A4_func_800AE9E4=D_802082BC_func_800AE9E4=0;
-if(D_802082A0_func_800AE9E4)func_801223E8(D_802082A0_func_800AE9E4);
-D_802082A0_func_800AE9E4=D_802082A8_func_800AE9E4.unk10=0;
-D_802082C0_func_800AE9E4=0;
+D_802082A4=D_802082BC=0;
+if(D_802082A0)func_801223E8(D_802082A0);
+D_802082A0=D_802082A8.unk10=0;
+D_802082C0=0;
 }
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f176C0/func_800AEA3C.s")

@@ -1,16 +1,9 @@
-typedef unsigned char u8;
-extern int D_80209170;
-extern int D_8020917C;
-extern int D_8020918C;
-extern int D_8020919C;
-extern int D_802091B0;
-extern int D_802091B8;
-extern int D_802091BC;
-extern int D_802091C0;
-extern int D_802091C8;
-extern int D_802091CC;
-extern int D_802091D0;
-extern int D_8020C060;
+/* Converted wave172 w1 tranche 2: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
 int func_800B95F0(int, int);
 u8 func_800BD088(void) {
     int t;

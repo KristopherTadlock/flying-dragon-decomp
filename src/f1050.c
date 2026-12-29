@@ -122,10 +122,11 @@ int func_80096730(int a0, int a1, int a2) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f1050/func_80097248.s")
 
-extern int D_8013FA24_func_800972F4;
-extern int D_8013FA20_func_800972F4;
+/* Converted wave172 w1 tranche 2: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+
 void func_801223E8_func_800972F4();
-void func_800972F4(void) { if (D_8013FA24_func_800972F4 != 0) { D_8013FA24_func_800972F4 = 0; func_801223E8_func_800972F4(D_8013FA20_func_800972F4); } }
+void func_800972F4(void) { if (D_8013FA24 != 0) { D_8013FA24 = 0; func_801223E8_func_800972F4(D_8013FA20); } }
 
 typedef struct { char pad[8]; unsigned short *unk8; } S_func_8009732C;
 extern S_func_8009732C *D_8013FA20_func_8009732C;
@@ -349,22 +350,14 @@ int func_80098BAC(int arg0) {
     return 0;
 }
 
+/* Converted wave172 w1 tranche 2: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
 
-
-
-
-
-
-
-
-extern s32 D_8013F96C_func_80098BE4;
-extern u16 D_8013F976_func_80098BE4;
-extern u16 D_8013F982_func_80098BE4;
 void func_80098BE4(s16 *a0, s16 *a1, s16 *a2, s16 *a3) {
     u16 in;
     u16 v;
-    if (D_8013F96C_func_80098BE4 != 0) {
-        in = D_8013F976_func_80098BE4;
+    if (D_8013F96C != 0) {
+        in = D_8013F976;
         v = 0;
         if (in & 0x800) v |= 0x1000;
         if (in & 0x400) v |= 0x2000;
@@ -384,7 +377,7 @@ void func_80098BE4(s16 *a0, s16 *a1, s16 *a2, s16 *a3) {
         if (in & 0x80) v |= 0x2;
         *a1 = ~*a0 & v;
         *a0 = v;
-        in = D_8013F982_func_80098BE4;
+        in = D_8013F982;
         v = 0;
         if (in & 0x800) v |= 0x1000;
         if (in & 0x400) v |= 0x2000;

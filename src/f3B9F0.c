@@ -315,12 +315,11 @@ void func_800D20A0(void) {
     }
 }
 
+/* Converted wave172 w1 tranche 2: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
 
-
-typedef struct{char pad[0x28];unsigned char f28;char pad2[0xD];unsigned char f36;}A_func_800D20D8;
-typedef struct{char pad[2];unsigned char f2;char pad2[0x6D];unsigned char f70;unsigned char f71;}B_func_800D20D8;
-extern A_func_800D20D8*D_8020AD64_func_800D20D8;extern B_func_800D20D8*D_8020AD60_func_800D20D8;extern int D_8020FED4_func_800D20D8;void func_800D1ACC_func_800D20D8();
-void func_800D20D8(int a){D_8020AD64_func_800D20D8->f36=a;D_8020AD64_func_800D20D8->f28|=0x88;D_8020AD60_func_800D20D8->f2=8;if(D_8020FED4_func_800D20D8==0)D_8020AD60_func_800D20D8->f2=0x10;D_8020AD60_func_800D20D8->f70=0;D_8020AD60_func_800D20D8->f71=0;func_800D1ACC_func_800D20D8();}
+void func_800D1ACC_func_800D20D8();
+void func_800D20D8(int a){D_8020AD64->unk36=a;D_8020AD64->unk28|=0x88;D_8020AD60->unk2=8;if(D_8020FED4==0)D_8020AD60->unk2=0x10;D_8020AD60->unk70=0;D_8020AD60->unk71=0;func_800D1ACC_func_800D20D8();}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f3B9F0/func_800D2154.s")
 
@@ -365,33 +364,23 @@ void func_800D25C8(void) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f3B9F0/func_800D3438.s")
 
-       
-typedef struct { char pad0[0x16C]; s32 unk16C; } A_func_800D35CC;
-typedef struct { char pad0[0x28]; u8 unk28; char pad29[0xD]; u8 unk36; char pad37[0x2B9]; s32 unk2F0; } B_func_800D35CC;
-typedef struct { char pad0[0x124]; u16 unk124; u16 unk126; } C_func_800D35CC;
-typedef struct { char pad0[0x174]; s32 unk174; } D_func_800D35CC;
-typedef struct { char pad0[2]; u8 unk2; } E_func_800D35CC;
-extern A_func_800D35CC *D_8020AD5C_func_800D35CC;
-extern B_func_800D35CC *D_8020AD64_func_800D35CC;
-extern C_func_800D35CC *D_8020AD6C_func_800D35CC;
-extern D_func_800D35CC *D_8020AD74_func_800D35CC;
-extern E_func_800D35CC *D_8020AD60_func_800D35CC;
-extern u8 D_80130540_func_800D35CC[];
-extern s32 D_8020FED4_func_800D35CC;
+/* Converted wave172 w1 tranche 2: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+
 s32 func_800CE1A0(u8);
 void func_800D4868_func_800D35CC(u8);
 void func_800D1ACC_func_800D35CC(void);
 void func_800D35CC(void) {
-    if ((u32)D_8020AD5C_func_800D35CC->unk16C >= 0x5A) return;
-    if (D_8020AD64_func_800D35CC->unk2F0 & 0x20) return;
-    if (D_8020AD6C_func_800D35CC->unk126) return;
-    if (D_8020AD6C_func_800D35CC->unk124 && D_8020AD6C_func_800D35CC->unk124 != 1 && D_8020AD6C_func_800D35CC->unk124 != 5) return;
-    if (func_800CE1A0(D_80130540_func_800D35CC[D_8020AD74_func_800D35CC->unk174]) == 0) return;
-    D_8020AD64_func_800D35CC->unk36 = 10;
-    func_800D4868_func_800D35CC(D_8020AD64_func_800D35CC->unk36);
-    D_8020AD64_func_800D35CC->unk28 |= 0xC0;
-    D_8020AD60_func_800D35CC->unk2 = 8;
-    if (D_8020FED4_func_800D35CC == 0) D_8020AD60_func_800D35CC->unk2 = 0x10;
+    if ((u32)D_8020AD5C->unk16C >= 0x5A) return;
+    if (D_8020AD64->unk2F0 & 0x20) return;
+    if (D_8020AD6C->unk126) return;
+    if (D_8020AD6C->unk124 && D_8020AD6C->unk124 != 1 && D_8020AD6C->unk124 != 5) return;
+    if (func_800CE1A0(D_80130540[D_8020AD74->unk174]) == 0) return;
+    D_8020AD64->unk36 = 10;
+    func_800D4868_func_800D35CC(D_8020AD64->unk36);
+    D_8020AD64->unk28 |= 0xC0;
+    D_8020AD60->unk2 = 8;
+    if (D_8020FED4 == 0) D_8020AD60->unk2 = 0x10;
     func_800D1ACC_func_800D35CC();
 }
 

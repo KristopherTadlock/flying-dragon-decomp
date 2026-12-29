@@ -1,11 +1,11 @@
+/* Converted wave172 w1 tranche 2: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
 float func_800F5500(float, float);
-extern double D_80136530;
-typedef struct { char pad[0x28]; float unk28; char pad2[0x170-0x2C]; float unk170; char pad3[0x188-0x174]; short unk188; } A;
-typedef struct { char pad[0x44]; unsigned char unk44; } B;
-typedef struct { char pad[4]; short unk4; char pad2[0x26-6]; unsigned char unk26; } C;
-extern A *D_8020AD5C;
-extern B *D_8020AD60;
-extern C *D_8020AD64;
+
 void func_800E4D90(void) {
     float fv0;
     int v;

@@ -111,12 +111,12 @@ typedef struct Struct_801224C0 {
     u8 pad_154[0x4];
     s32 unk158;                       /* +0x158 */ /* 1 obs */
     u8 pad_15C[0x10];
-    s32 unk16C;                       /* +0x16C */ /* 13 obs, alt: u32 */
+    u32 unk16C;                       /* +0x16C */ /* 13 obs, alt: s32; orig sltiu (wave171/172) */
     f32 unk170;                       /* +0x170 */ /* 22 obs */
     s16 unk174;                       /* +0x174 */ /* 3 obs */
     s16 unk176;                       /* +0x176 */ /* 1 obs */
     s32 unk178;                       /* +0x178 */ /* 1 obs */
-    u8 pad_17C[0x4];
+    s32 unk17C;                       /* +0x17C */ /* wave172: accessed s32/int in func_800B0E40/800B1004 */
     s32 unk180;                       /* +0x180 */ /* 2 obs */
     u8 pad_184[0x4];
     s16 unk188;                       /* +0x188 */ /* 7 obs */

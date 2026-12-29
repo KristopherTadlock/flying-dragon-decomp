@@ -1,4 +1,6 @@
-#include "common.h"
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
 
 
 struct S_func_800EC620 { char pad[4]; s16 f; };
@@ -322,16 +324,17 @@ int func_800EEC44(void) {
     return 0;
 }
 
+/* Converted wave172 w1 tranche 2: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+
 int func_800EEC44_func_800EED7C();
-typedef struct { char pad[0x15E]; short unk15E; char pad2[0x2F0-0x160]; int unk2F0; } S_func_800EED7C;
-extern S_func_800EED7C *D_8020AD64_func_800EED7C;
-extern int D_8020FED4_func_800EED7C;
+
 int func_800EED7C(unsigned short *arg0) {
-    if (D_8020FED4_func_800EED7C != 0 && (D_8020AD64_func_800EED7C->unk2F0 & 0x40000000) && func_800EEC44_func_800EED7C() == 1) {
+    if (D_8020FED4 != 0 && (D_8020AD64->unk2F0 & 0x40000000) && func_800EEC44_func_800EED7C() == 1) {
         return 1;
     }
     for (; *arg0 != 0xFF; arg0++) {
-        if (D_8020AD64_func_800EED7C->unk15E == *arg0 && func_800EEC44_func_800EED7C() == 1) {
+        if (D_8020AD64->unk15E == *arg0 && func_800EEC44_func_800EED7C() == 1) {
             return 1;
         }
     }
@@ -947,8 +950,8 @@ int func_800F2C78(int a0,int a1){
 }
 
 
-extern int D_8020AE9C_func_800F2D08; extern unsigned char D_8020C262,D_8020C264_func_800F2D08;
-void func_800F2D08(void){if(D_8020AE9C_func_800F2D08){if(D_8020C264_func_800F2D08<100)D_8020C264_func_800F2D08++;}else{if(D_8020C262<100)D_8020C262++;}}
+extern int D_8020AE9C_func_800F2D08; extern unsigned char D_8020C262_func_800F2D08,D_8020C264_func_800F2D08;
+void func_800F2D08(void){if(D_8020AE9C_func_800F2D08){if(D_8020C264_func_800F2D08<100)D_8020C264_func_800F2D08++;}else{if(D_8020C262_func_800F2D08<100)D_8020C262_func_800F2D08++;}}
 
 extern int D_8020AE9C_func_800F2D5C;
 extern unsigned char D_8020C263_func_800F2D5C;

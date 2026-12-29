@@ -438,12 +438,14 @@ int func_800DB4FC(int a, int b) {
     return 1;
 }
 
-extern int D_8020C094_func_800DB5B0; extern int D_8020C084_func_800DB5B0;
+/* Converted wave172 w1 tranche 2: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+
 int func_800DB5B0(int a0){
- if(D_8020C094_func_800DB5B0==0){
-  if(D_8020C084_func_800DB5B0>=0x1E) D_8020C094_func_800DB5B0=0; else D_8020C094_func_800DB5B0=4;
+ if(D_8020C094==0){
+  if(D_8020C084>=0x1E) D_8020C094=0; else D_8020C094=4;
  } else {
-  D_8020C094_func_800DB5B0--;
+  D_8020C094--;
   return a0;
  }
  if(a0>=2) a0--;
@@ -660,9 +662,9 @@ void func_800DC16C(unsigned short *a, unsigned short b, unsigned short c, unsign
     a[8] = e;
 }
 
-       
-typedef struct { char pad0[0x268]; u8 unk268; char pad269[0x3F]; u8 unk2A8; char pad2A9[0x46]; u8 unk2EF; } S_func_800DC1D0;
-extern S_func_800DC1D0 *D_8020AD64_func_800DC1D0;
+/* Converted wave172 w1 tranche 2: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+
 s32 func_800DBC28(s32, s32 *, u8 *);
 void func_800EAD8C_func_800DC1D0(void);
 void func_800DC480_func_800DC1D0(void);
@@ -670,48 +672,48 @@ void func_800DC1D0(void) {
     s32 x;
     u8 flag;
     s32 saved;
-    if (D_8020AD64_func_800DC1D0->unk2EF == 1) {
+    if (D_8020AD64->unk2EF == 1) {
         if (func_800DBC28(2, &x, &flag) == 1) {
-            D_8020AD64_func_800DC1D0->unk268 = 0;
+            D_8020AD64->unk268 = 0;
             func_800EAD8C_func_800DC1D0();
             if (x >= 2) {
                 func_800DC480_func_800DC1D0();
-                saved = D_8020AD64_func_800DC1D0->unk2EF;
+                saved = D_8020AD64->unk2EF;
                 if (x == 2) {
-                    D_8020AD64_func_800DC1D0->unk268 = 0;
-                    D_8020AD64_func_800DC1D0->unk2EF = 1;
+                    D_8020AD64->unk268 = 0;
+                    D_8020AD64->unk2EF = 1;
                 } else {
-                    D_8020AD64_func_800DC1D0->unk2A8 = 0;
-                    D_8020AD64_func_800DC1D0->unk2EF = 0;
+                    D_8020AD64->unk2A8 = 0;
+                    D_8020AD64->unk2EF = 0;
                 }
                 func_800EAD8C_func_800DC1D0();
-                D_8020AD64_func_800DC1D0->unk2EF = saved;
+                D_8020AD64->unk2EF = saved;
                 func_800DC480_func_800DC1D0();
             }
         } else {
-            D_8020AD64_func_800DC1D0->unk268 = 0;
+            D_8020AD64->unk268 = 0;
             func_800EAD8C_func_800DC1D0();
         }
     } else {
         if (func_800DBC28(3, &x, &flag) == 1) {
-            D_8020AD64_func_800DC1D0->unk2A8 = 0;
+            D_8020AD64->unk2A8 = 0;
             func_800EAD8C_func_800DC1D0();
             if (x >= 2) {
                 func_800DC480_func_800DC1D0();
-                saved = D_8020AD64_func_800DC1D0->unk2EF;
+                saved = D_8020AD64->unk2EF;
                 if (x == 2) {
-                    D_8020AD64_func_800DC1D0->unk268 = 0;
-                    D_8020AD64_func_800DC1D0->unk2EF = 1;
+                    D_8020AD64->unk268 = 0;
+                    D_8020AD64->unk2EF = 1;
                 } else {
-                    D_8020AD64_func_800DC1D0->unk2A8 = 0;
-                    D_8020AD64_func_800DC1D0->unk2EF = 0;
+                    D_8020AD64->unk2A8 = 0;
+                    D_8020AD64->unk2EF = 0;
                 }
                 func_800EAD8C_func_800DC1D0();
-                D_8020AD64_func_800DC1D0->unk2EF = saved;
+                D_8020AD64->unk2EF = saved;
                 func_800DC480_func_800DC1D0();
             }
         } else {
-            D_8020AD64_func_800DC1D0->unk2A8 = 0;
+            D_8020AD64->unk2A8 = 0;
             func_800EAD8C_func_800DC1D0();
         }
     }

@@ -1,10 +1,9 @@
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef float f32; typedef double f64;
-struct S { u8 pad[0xC]; u8 unkC; u8 unkD; u8 unkE; u8 unkF; };
-extern struct S D_80122450;
-extern u8 D_80122910[];
-extern s32 D_8013F590;
-extern s32 D_8013F594;
-extern s32 D_8013F598;
+/* Converted wave172 w1 tranche 2: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
 void func_8009A708(void) {
     u8 a1;
     u8 a0;

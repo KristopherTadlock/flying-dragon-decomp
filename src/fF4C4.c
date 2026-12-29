@@ -1,4 +1,6 @@
-#include "common.h"
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
 
 #pragma GLOBAL_ASM("asm/nonmatchings/fF4C4/func_800A48C4.s")
 
@@ -170,29 +172,22 @@ void func_800A50C8(int arg0) {
     func_800A516C_func_800A50C8(arg0);
 }
 
-extern short D_80208330_func_800A516C;
-extern short D_80208332_func_800A516C;
-extern short D_80208334_func_800A516C;
-extern short D_80208336_func_800A516C;
-extern short D_80208338_func_800A516C;
-extern short D_8020833A_func_800A516C;
-extern short D_8020833C_func_800A516C;
-extern short D_8020833E_func_800A516C;
-extern short D_80208340_func_800A516C;
-extern short D_80208342_func_800A516C;
+/* Converted wave172 w1 tranche 2: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+
 void func_800A4EC8_func_800A516C();
 void func_800A516C(int arg0) {
-    D_80208330_func_800A516C = 0x20;
-    D_80208332_func_800A516C = 0x10;
-    D_80208334_func_800A516C = 0x80;
-    D_80208336_func_800A516C = 0x80;
-    D_80208338_func_800A516C = 0;
-    D_8020833A_func_800A516C = 0;
-    D_8020833E_func_800A516C = 0;
-    D_8020833C_func_800A516C = D_8020833E_func_800A516C;
-    D_80208342_func_800A516C = 0x400;
-    D_80208340_func_800A516C = D_80208342_func_800A516C;
-    func_800A4EC8_func_800A516C(arg0, &D_80208342_func_800A516C);
+    D_80208330 = 0x20;
+    D_80208332 = 0x10;
+    D_80208334 = 0x80;
+    D_80208336 = 0x80;
+    D_80208338 = 0;
+    D_8020833A = 0;
+    D_8020833E = 0;
+    D_8020833C = D_8020833E;
+    D_80208342 = 0x400;
+    D_80208340 = D_80208342;
+    func_800A4EC8_func_800A516C(arg0, &D_80208342);
 }
 
        

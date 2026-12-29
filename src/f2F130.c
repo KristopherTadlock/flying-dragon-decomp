@@ -1,4 +1,6 @@
-#include "common.h"
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
 
 
 
@@ -141,23 +143,22 @@ void func_800C4904(int arg0) {
     }
 }
 
-extern int D_8020C298_func_800C4990;
-extern int D_8020A728_func_800C4990;
-extern int D_8020A710_func_800C4990;
-extern int D_8020A714_func_800C4990;
+/* Converted wave172 w1 tranche 2: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+
 void func_800C4990(int a0) {
-    switch (D_8020C298_func_800C4990 | D_8020A728_func_800C4990) {
+    switch (D_8020C298 | D_8020A728) {
     case 0:
-        D_8020A710_func_800C4990 = 0xC0D2;
-        D_8020A714_func_800C4990 = 0xC0BA;
+        D_8020A710 = 0xC0D2;
+        D_8020A714 = 0xC0BA;
         break;
     case 1:
-        D_8020A710_func_800C4990 = 0xC1B3;
-        D_8020A714_func_800C4990 = 0xC0BB;
+        D_8020A710 = 0xC1B3;
+        D_8020A714 = 0xC0BB;
         break;
     case 2:
-        D_8020A710_func_800C4990 = 0xC1B3;
-        D_8020A714_func_800C4990 = 0xC0B4;
+        D_8020A710 = 0xC1B3;
+        D_8020A714 = 0xC0B4;
         break;
     }
 }
@@ -187,12 +188,12 @@ void func_800C4A1C(int arg0) {
 
 void func_800C2270_func_800C4AA8();
 extern char D_80208290_func_800C4AA8[];
-extern s32 D_8020A730,D_8020A734,D_8020A738,D_8020A73C,D_8020A740,D_8020A744,D_8020A72C_func_800C4AA8;
+extern s32 D_8020A730_func_800C4AA8,D_8020A734_func_800C4AA8,D_8020A738_func_800C4AA8,D_8020A73C_func_800C4AA8,D_8020A740_func_800C4AA8,D_8020A744_func_800C4AA8,D_8020A72C_func_800C4AA8;
 extern s32 D_8020C038_func_800C4AA8; extern s32 D_8013F974_func_800C4AA8; extern s32 D_8013F980_func_800C4AA8;
 void func_800C4AA8(s32 arg0, s32 arg1) {
     func_800C2270_func_800C4AA8(D_80208290_func_800C4AA8, 4, 0x14, arg0, 0);
-    D_8020A730 = 4; D_8020A734 = 0x14; D_8020A738 = 2; D_8020A73C = 0;
-    D_8020A740 = 0; D_8020A744 = arg1;
+    D_8020A730_func_800C4AA8 = 4; D_8020A734_func_800C4AA8 = 0x14; D_8020A738_func_800C4AA8 = 2; D_8020A73C_func_800C4AA8 = 0;
+    D_8020A740_func_800C4AA8 = 0; D_8020A744_func_800C4AA8 = arg1;
     if ((D_8020C038_func_800C4AA8 == 0 ? D_8013F974_func_800C4AA8 : D_8013F980_func_800C4AA8) & 0x1000) D_8020A72C_func_800C4AA8 = 1;
 }
 
@@ -258,7 +259,7 @@ extern int *D_8016B474_func_800C4D24;
 extern F6_func_800C4D24 *D_8016B47C_func_800C4D24;
 extern F6_func_800C4D24 D_8013F790_func_800C4D24;
 extern int D_8020A72C_func_800C4D24;
-extern struct { char pad[4]; float unk4; } D_8013F880;
+extern struct { char pad[4]; float unk4; } D_8013F880_func_800C4D24;
 extern int D_8020C038_func_800C4D24;
 extern int D_8013F974_func_800C4D24;
 extern int D_8013F980_func_800C4D24;
@@ -290,7 +291,7 @@ void func_800C4D24(int arg0, int arg1) {
         D_8013F790_func_800C4D24.unkC = D_8016B47C_func_800C4D24->unkC;
         D_8013F790_func_800C4D24.unk10 = D_8016B47C_func_800C4D24->unk10;
         D_8013F790_func_800C4D24.unk14 = D_8016B47C_func_800C4D24->unk14;
-        D_8013F880.unk4 = D_8013F790_func_800C4D24.unk10;
+        D_8013F880_func_800C4D24.unk4 = D_8013F790_func_800C4D24.unk10;
         func_800A48C4_func_800C4D24();
         func_80097A98_func_800C4D24();
         v = D_8020C038_func_800C4D24 == 0 ? D_8013F974_func_800C4D24 : D_8013F980_func_800C4D24;

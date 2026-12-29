@@ -836,3 +836,33 @@ A9470/D055C w2, F1BDC w4, B3578 honest 12 (u8 proto
 flagged/rejected), CBE50 16 FLAG. Header gaps noted:
 Struct_801224C0 lacks unk17C, unk16C signedness.
 Candidates wave171-w*.tar.gz.
+
+Wave 172 (2026-12-28): 0 new exact (1st zero after
+wave171); combined unchanged 1424/1862 C-matched
+(76.5%), 388496/843124 (46.1%) + 39 asm-documented.
+Header tranche 2 integrated: 36 more matched files
+converted to shared types/structs/globals (60 total,
+29 pieces), strict pre-check now 46/46, remaining
+strict pool 152. Header gaps landed in structs.h:
+Struct_801224C0 unk17C s32 added, unk16C s32->u32
+(orig sltiu); validated exact on all 60 converted
+standalone + full ROM byte-identical. Canonical
+headers as matching context tied everywhere, helped
+nowhere (w6 A/B): remaining diffs are regalloc/
+scheduling plateaus, not type-context errors; gaps
+recorded (B4A0 unk6C, missing globals D_801364A0/
+1306C0/20A858/208370). Libultra PFS round 4 gains:
+E6F0 (__osPfsWriteRam) masked 205->21 (mirror of
+exact E940), 06790 87->38 (unspecified-proto E6F0()
+at call site load-bearing), E194 117->60 (seed Id
+struct size bug fixed), DBE4 68 parked. Rotation:
+main A6220 bd 299->52, CF924 271->117, C6ABC
+279->119; ov1 FAF4 full 579->175, 6E7C 710->191,
+2D28 801->277. Overlay closers found untouched at
+masked 2-5 (wave123 seeds): 2765C 4->1, EB78 2,
+418F8 2, A2E4/FD4C 4, 8F28 5, all parked (dummy-ifs
+load-bearing in three). Medium: C7E20 full 27->25,
+975C8 86->84, C65D0 volatile dummy removed (plain
+dummy ties, still flagged). Candidates
+wave172-w1..w7.tar.gz. binutils-mips-linux-gnu
+reinstalled after VM refresh wiped it.

@@ -1,4 +1,6 @@
-#include "common.h"
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f2908C/func_800BE48C.s")
 
@@ -256,13 +258,9 @@ void func_800BF3E8(void) {
     D_802091C0_func_800BF3E8 = 0;
 }
 
-       
-extern s32 D_8020C038_func_800BF550;
-extern s32 D_8020FFDC_func_800BF550;
-extern s32 D_8020FFE8_func_800BF550;
-extern u8 D_8012CCA8_func_800BF550[];
-extern s32 D_80209170_func_800BF550;
-extern s32 D_80209174_func_800BF550;
+/* Converted wave172 w1 tranche 2: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+
 s32 func_800BF63C_func_800BF550();
 s32 func_800BE210();
 void func_800BE2F8_func_800BF550();
@@ -270,23 +268,23 @@ void func_8009B2A4_func_800BF550();
 s32 func_800BF550(void) {
     s32 x;
     s32 y;
-    if (D_8020C038_func_800BF550 != 0) {
-        x = D_8020FFE8_func_800BF550 - 9;
+    if (D_8020C038 != 0) {
+        x = D_8020FFE8 - 9;
     } else {
-        x = D_8020FFDC_func_800BF550 - 9;
+        x = D_8020FFDC - 9;
     }
-    y = func_800BF63C_func_800BF550(D_8020C038_func_800BF550, x);
+    y = func_800BF63C_func_800BF550(D_8020C038, x);
     if (y <= 0) return 0;
-    if (func_800BE210(D_8012CCA8_func_800BF550[y], x) != 0) return 0;
-    D_80209170_func_800BF550 = D_8012CCA8_func_800BF550[y];
-    D_80209174_func_800BF550 = 0;
-    func_800BE2F8_func_800BF550(D_80209170_func_800BF550, x);
-    if (D_8020C038_func_800BF550 == 0) {
+    if (func_800BE210(D_8012CCA8[y], x) != 0) return 0;
+    D_80209170 = D_8012CCA8[y];
+    D_80209174 = 0;
+    func_800BE2F8_func_800BF550(D_80209170, x);
+    if (D_8020C038 == 0) {
         func_8009B2A4_func_800BF550(1, 0x4C);
     } else {
         func_8009B2A4_func_800BF550(1, 0x4D);
     }
-    D_80209170_func_800BF550 = 0xFF;
+    D_80209170 = 0xFF;
     return 1;
 }
 

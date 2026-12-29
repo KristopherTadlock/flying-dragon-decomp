@@ -1,10 +1,9 @@
-typedef struct { char pad[4]; short unk4; char pad2[0x30 - 6]; short unk30; char pad3[3]; unsigned char unk35; } S;
-extern S *D_8020AD64;
-extern int D_8020C2CC;
-extern int D_8020C2D0;
-extern int D_8020C2D4;
-extern int D_8020C2D8;
-extern int D_8020FED4;
+/* Converted wave172 w1 tranche 2: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
 void func_800DC350(int, int, int *);
 void func_800ED978(int);
 void func_800972F4(void);

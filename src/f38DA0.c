@@ -1,26 +1,26 @@
-#include "common.h"
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
 
 int func_80098BAC(int);
 int func_800CE1A0(int a) { if (a == 0) return 0; if (func_80098BAC(a) == 0) return 1; return 0; }
 
+/* Converted wave172 w1 tranche 2: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
 
-typedef struct { char pad[0x14]; s16 unk14; } A_func_800CE1E0;
-typedef struct { char pad[0x28]; float unk28; char pad2[0x170-0x2C]; float unk170; } B_func_800CE1E0;
-extern A_func_800CE1E0 *D_8020AD64_func_800CE1E0;
-extern B_func_800CE1E0 *D_8020AD5C_func_800CE1E0;
 void func_800F5500_func_800CE1E0(float, float);
 void func_800CE1E0(float arg0, float arg1) {
     float f;
     s16 x;
-    x = D_8020AD64_func_800CE1E0->unk14;
-    f = D_8020AD5C_func_800CE1E0->unk28;
+    x = D_8020AD64->unk14;
+    f = D_8020AD5C->unk28;
     if (x == 2 || x == 0x1B || x == 9 || x == 0x31 || x == 0x23) {
         f += 180.0f;
         if (f >= 360.0f) {
             f -= 360.0f;
         }
     }
-    func_800F5500_func_800CE1E0(f, D_8020AD5C_func_800CE1E0->unk170);
+    func_800F5500_func_800CE1E0(f, D_8020AD5C->unk170);
 }
 
 struct S_func_800CE274_func_800CE274 { char pad[0x180]; int unk180; char pad2[4]; int unk188; char pad3[0x14]; int unk1A0; char pad4[4]; short unk1A8; short unk1AA; char pad5[8]; int unk1B4; int unk1B8; int unk1BC; int unk1C0; char pad6[0x12]; short unk1D6; int unk1D8; int unk1DC; int unk1E0; int unk1E4; int unk1E8; int unk1EC; int unk1F0; };

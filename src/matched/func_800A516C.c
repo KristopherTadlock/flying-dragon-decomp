@@ -1,13 +1,9 @@
-extern short D_80208330;
-extern short D_80208332;
-extern short D_80208334;
-extern short D_80208336;
-extern short D_80208338;
-extern short D_8020833A;
-extern short D_8020833C;
-extern short D_8020833E;
-extern short D_80208340;
-extern short D_80208342;
+/* Converted wave172 w1 tranche 2: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
 void func_800A4EC8();
 void func_800A516C(int arg0) {
     D_80208330 = 0x20;

@@ -1,4 +1,6 @@
-#include "common.h"
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
 
 
 
@@ -326,43 +328,39 @@ void func_800F344C(void) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f5DA00/func_800F3A18.s")
 
-typedef struct { char pad[4]; short unk4; char pad2[0x30 - 6]; short unk30; char pad3[3]; unsigned char unk35; } S_func_800F40A0;
-extern S_func_800F40A0 *D_8020AD64_func_800F40A0;
-extern int D_8020C2CC_func_800F40A0;
-extern int D_8020C2D0_func_800F40A0;
-extern int D_8020C2D4_func_800F40A0;
-extern int D_8020C2D8_func_800F40A0;
-extern int D_8020FED4_func_800F40A0;
+/* Converted wave172 w1 tranche 2: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+
 void func_800DC350_func_800F40A0(int, int, int *);
 void func_800ED978_func_800F40A0(int);
 void func_800972F4_func_800F40A0(void);
 void func_8009A904_func_800F40A0(int, int);
 void func_800F40A0(void) {
-    if (D_8020C2CC_func_800F40A0 != 0) {
-        if (D_8020C2CC_func_800F40A0 == 1) {
-            if (D_8020C2D0_func_800F40A0 == 0) {
-                func_800DC350_func_800F40A0(D_8020C2D4_func_800F40A0, D_8020C2D4_func_800F40A0 ^ 1, &D_8020C2D0_func_800F40A0);
-                if (!(D_8020AD64_func_800F40A0->unk35 & 0xC) && D_8020AD64_func_800F40A0->unk4 == 0) {
-                    D_8020C2CC_func_800F40A0 = 2;
-                    if (D_8020AD64_func_800F40A0->unk30 != 0) {
+    if (D_8020C2CC != 0) {
+        if (D_8020C2CC == 1) {
+            if (D_8020C2D0 == 0) {
+                func_800DC350_func_800F40A0(D_8020C2D4, D_8020C2D4 ^ 1, &D_8020C2D0);
+                if (!(D_8020AD64->unk35 & 0xC) && D_8020AD64->unk4 == 0) {
+                    D_8020C2CC = 2;
+                    if (D_8020AD64->unk30 != 0) {
                         func_800ED978_func_800F40A0(0);
                     }
-                    if (D_8020FED4_func_800F40A0 != 0) {
+                    if (D_8020FED4 != 0) {
                         func_800972F4_func_800F40A0();
-                        D_8020C2D0_func_800F40A0 = 1;
+                        D_8020C2D0 = 1;
                     } else {
-                        func_8009A904_func_800F40A0(0x1E, D_8020C2D8_func_800F40A0);
-                        D_8020C2D0_func_800F40A0 = 0x1E;
+                        func_8009A904_func_800F40A0(0x1E, D_8020C2D8);
+                        D_8020C2D0 = 0x1E;
                     }
                 }
             } else {
-                D_8020C2D0_func_800F40A0--;
+                D_8020C2D0--;
             }
         } else {
-            if (D_8020C2D0_func_800F40A0 == 0) {
-                D_8020C2CC_func_800F40A0 = 3;
+            if (D_8020C2D0 == 0) {
+                D_8020C2CC = 3;
             } else {
-                D_8020C2D0_func_800F40A0--;
+                D_8020C2D0--;
             }
         }
     }
