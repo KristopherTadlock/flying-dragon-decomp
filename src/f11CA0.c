@@ -4,23 +4,24 @@
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f11CA0/func_800A70A0.s")
 
+/* Converted wave174 w1 tranche 4: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
 
-
-extern int D_8020C288_func_800A72D8;
 void func_8009B2A4_func_800A72D8(int, int);
 void func_800A72D8(void) {
-    if (D_8020C288_func_800A72D8 == 0xFF) {
+    if (D_8020C288 == 0xFF) {
         return;
     }
-    if (D_8020C288_func_800A72D8 == 0) {
+    if (D_8020C288 == 0) {
         func_8009B2A4_func_800A72D8(1, 0x5C);
     } else {
         func_8009B2A4_func_800A72D8(1, 0x5B);
     }
 }
 
-extern int D_8020C104_func_800A7324;
-extern int D_8020FED8_func_800A7324;
+/* Converted wave174 w1 tranche 4: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+
 void func_8009B2A4_func_800A7324(int, int);
 void func_800A739C_func_800A7324(void);
 void func_800C0258_func_800A7324(void);
@@ -28,7 +29,7 @@ void func_800C027C_func_800A7324(void);
 void func_800F9E58_func_800A7324(void);
 void func_800A7324(void) {
     func_800F9E58_func_800A7324();
-    if (D_8020FED8_func_800A7324 == 1 && D_8020C104_func_800A7324 == 0) {
+    if (D_8020FED8 == 1 && D_8020C104 == 0) {
         func_8009B2A4_func_800A7324(1, 3);
     } else {
         func_8009B2A4_func_800A7324(1, 0);

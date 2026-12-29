@@ -1,8 +1,12 @@
-struct S { char pad[0x4C]; unsigned char f4C; char pad2[1]; short f4E; short f50; unsigned char f52; char pad3[9]; unsigned char f5C; };
-extern struct S *D_8020AD60;
+/* Converted wave174 w1 tranche 4: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
 void func_800DE630();
 void func_800DE5E0(void) {
-    D_8020AD60->f5C = 0;
-    D_8020AD60->f4C = D_8020AD60->f4E = D_8020AD60->f50 = D_8020AD60->f52 = D_8020AD60->f5C;
+    D_8020AD60->unk5C = 0;
+    D_8020AD60->unk4C = D_8020AD60->unk4E = D_8020AD60->unk50 = D_8020AD60->unk52 = D_8020AD60->unk5C;
     func_800DE630();
 }

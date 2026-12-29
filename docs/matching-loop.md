@@ -891,3 +891,26 @@ Rotation: main C3E0 bd 369->229; ov1 57FC full
 A6220 bd 52->24, 42D28 236->176, FAF4 honest cast
 form 160->152 (slt x9 as orig). Candidates
 wave173-w1..w6.tar.gz.
+
+Wave 174 (2026-12-28): 0 new exact (1st zero);
+combined unchanged 1425/1862 C-matched (76.5%),
+389004/843124 (46.1%) + 39 asm-documented. Header
+tranche 4 integrated: 41 exact + 3 proposal files +
+AA1EC (TU-padding, byte-identical in piece) = 145
+converted total, 47 pieces. Struct proposals landed:
+Struct_8020B780 +0x74 union (s32 unk74 / s_unk76 alt
+view; B780 unk76 obs were multi-anchor artifacts),
+Struct_D_8020A7DC size 0x20->0x78 stride. Recipe
+fixes: per-receiver field check, local==canonical
+size when indexed; strict pool corrected to 129
+(bare struct* bug), 87 unattempted remain. Libultra:
+06790 masked 15->8 (unsigned bank + (s32) compares;
+remaining andi-vs-or at E414 calls), E6F0 11 / DCE0
+262 parked invariant, new __alSeqGetByte 140 /
+__alSeqGetVarLen 75 (static/IPA TU needed). A6220
+bd 24->10 (range-check form folds to orig slti).
+Rotation bands thinning: main bd473-516 mostly
+small gains (E78B4 476->389, B7EE4 515->442), ov1
+untouched pool down to 26 (EBC0 full 1045->503).
+De-m2c: ACC84 full 1368->1260, 22220 1142->804,
+1696C unroll 947->653. Candidates wave174-w1..w6.

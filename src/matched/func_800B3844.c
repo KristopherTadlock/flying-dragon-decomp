@@ -1,15 +1,16 @@
-typedef struct { char pad0[8]; int unk8; char padC[0x1BC]; unsigned short *unk1C8; char pad1CC[0xEC]; unsigned char unk2B8; unsigned char unk2B9; char pad2BA[9]; unsigned char unk2C3; char pad2C4[0x14]; } S;
-extern S *D_801224C0;
-extern int D_80209048;
-extern int D_8020AD40;
-extern int D_801224A4;
+/* Converted wave174 w1 tranche 4: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
 void func_800B03E4();
 void func_800B1184();
 void func_800B035C();
 void func_800B1004();
 void func_800B0E40();
 void func_800B3844(int arg0) {
-    S *p;
+    Struct_801224C0 *p;
     int i;
     for (i = 0, p = D_801224C0; i < 2; i++) {
         if (p->unk2B8 != 0 || p->unk2B9 != 0) {

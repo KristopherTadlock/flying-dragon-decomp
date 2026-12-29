@@ -798,23 +798,23 @@ int func_800DD56C(int arg0) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f436B0/func_800DE474.s")
 
-struct S_func_800DE5E0 { char pad[0x4C]; unsigned char f4C; char pad2[1]; short f4E; short f50; unsigned char f52; char pad3[9]; unsigned char f5C; };
-extern struct S_func_800DE5E0 *D_8020AD60_func_800DE5E0;
+/* Converted wave174 w1 tranche 4: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+
 void func_800DE630_func_800DE5E0();
 void func_800DE5E0(void) {
-    D_8020AD60_func_800DE5E0->f5C = 0;
-    D_8020AD60_func_800DE5E0->f4C = D_8020AD60_func_800DE5E0->f4E = D_8020AD60_func_800DE5E0->f50 = D_8020AD60_func_800DE5E0->f52 = D_8020AD60_func_800DE5E0->f5C;
+    D_8020AD60->unk5C = 0;
+    D_8020AD60->unk4C = D_8020AD60->unk4E = D_8020AD60->unk50 = D_8020AD60->unk52 = D_8020AD60->unk5C;
     func_800DE630_func_800DE5E0();
 }
 
+/* Converted wave174 w1 tranche 4: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
 
-
-typedef struct { char pad[0x29C]; u8 unk29C[32]; } S_func_800DE630;
-extern S_func_800DE630 *D_8020AD60_func_800DE630;
 void func_800DE630(void) {
     int i;
     for (i = 0; i < 32; i++) {
-        D_8020AD60_func_800DE630->unk29C[i] = 0xFF;
+        D_8020AD60->unk29C[i] = 0xFF;
     }
 }
 
@@ -1130,21 +1130,18 @@ int func_800E0354(void) {
     return 1;
 }
 
-typedef struct { char pad0[0x44]; unsigned char unk44; } A_func_800E043C;
-typedef struct { char pad0[0x26]; unsigned char unk26; char pad27[0x458-0x27]; unsigned char unk458; } B_func_800E043C;
-typedef struct { char pad0[0x100]; float unk100; } C_func_800E043C;
-extern A_func_800E043C *D_8020AD60_func_800E043C;
-extern B_func_800E043C *D_8020AD64_func_800E043C;
-extern C_func_800E043C *D_8020AD5C_func_800E043C;
+/* Converted wave174 w1 tranche 4: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+
 void func_800ED978_func_800E043C();
 int func_800E043C(void) {
     int x;
     int a;
-    x = D_8020AD60_func_800E043C->unk44;
+    x = D_8020AD60->unk44;
     if (!(x & 0x10)) {
         return 0;
     }
-    if (!(D_8020AD64_func_800E043C->unk26 & 0x80)) {
+    if (!(D_8020AD64->unk26 & 0x80)) {
         if (x & 0xC0) {
             if (!(x & 0x80)) {
                 goto L11;
@@ -1170,8 +1167,8 @@ L10:
 L11:
     a = 0xB;
 Lend:
-    D_8020AD64_func_800E043C->unk458 = 0;
-    D_8020AD5C_func_800E043C->unk100 = 0.0f;
+    D_8020AD64->unk458 = 0;
+    D_8020AD5C->unk100 = 0.0f;
     func_800ED978_func_800E043C(a);
     return 1;
 }

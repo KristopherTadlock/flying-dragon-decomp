@@ -76,13 +76,14 @@ void func_800B8B6C(void) {
     func_800B8A2C_func_800B8B6C();
 }
 
-typedef struct { char pad[0xA]; short unkA; } S_func_800B8BA8;
-extern S_func_800B8BA8 D_802082A8_func_800B8BA8;
+/* Converted wave174 w1 tranche 4: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+
 extern void func_800B44D0_func_800B8BA8(int);
 extern void func_800AC384_func_800B8BA8(int);
 void func_800B8BA8(void) {
     func_800B44D0_func_800B8BA8(0);
-    D_802082A8_func_800B8BA8.unkA += 0x10;
+    D_802082A8.unkA += 0x10;
     func_800AC384_func_800B8BA8(0x1F);
 }
 

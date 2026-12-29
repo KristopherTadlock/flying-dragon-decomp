@@ -134,9 +134,10 @@ void func_8009A708(void) {
     }
 }
 
+/* Converted wave174 w1 tranche 4: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
 
-extern int D_8012249C_func_8009A904,D_80122460_func_8009A904,D_8013F594_func_8009A904,D_8013F598_func_8009A904;
-void func_8009A904(int a,int b){if(!D_8012249C_func_8009A904){D_80122460_func_8009A904=2;D_8013F594_func_8009A904=a;D_8013F598_func_8009A904=(b>0x14?0x14:b)*3;}}
+void func_8009A904(int a,int b){if(!D_8012249C){D_80122460=2;D_8013F594=a;D_8013F598=(b>0x14?0x14:b)*3;}}
 
 /* Converted wave173 w1 tranche 3: local typedefs/externs replaced by
    shared headers; local prototypes kept (prototypes.h not adopted). */

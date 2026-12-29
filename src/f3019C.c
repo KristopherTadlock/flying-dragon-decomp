@@ -1,4 +1,6 @@
-#include "common.h"
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f3019C/func_800C559C.s")
 
@@ -38,16 +40,13 @@ r=(buf[0]<4 && buf[0x15]<16) ? buf[0x15]+buf[0]*15 : 0x3d;
 return r;
 }
 
-struct S_func_800C6290 { short unk0; short unk2; };
-extern struct S_func_800C6290 D_8020A7C4_func_800C6290;
-extern unsigned char D_8020C265_func_800C6290;
-extern unsigned char D_8020C264_func_800C6290;
-extern unsigned char D_8020C263_func_800C6290;
-extern unsigned char D_8020C262_func_800C6290;
+/* Converted wave174 w1 tranche 4: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+
 void func_800C6290(void) {
-    D_8020A7C4_func_800C6290.unk2 = 0;
-    D_8020A7C4_func_800C6290.unk0 = D_8020A7C4_func_800C6290.unk2;
-    D_8020C262_func_800C6290 = D_8020C263_func_800C6290 = D_8020C264_func_800C6290 = D_8020C265_func_800C6290 = 0;
+    D_8020A7C4.unk2 = 0;
+    D_8020A7C4.unk0 = D_8020A7C4.unk2;
+    D_8020C262 = D_8020C263 = D_8020C264 = D_8020C265 = 0;
 }
 
 extern short D_8020A7C4_func_800C62D4[];

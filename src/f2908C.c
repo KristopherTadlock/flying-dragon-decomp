@@ -445,18 +445,17 @@ void func_800C027C(void) { func_800C02A0_func_800C027C(1, 1); }
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f2908C/func_800C02A0.s")
 
+/* Converted wave174 w1 tranche 4: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
 
-extern u8 D_8020AE88_func_800C0490;
-extern u8 D_8020AE8C_func_800C0490;
-extern int D_8020C278_func_800C0490;
 int func_800C0490(int arg0) {
     u8 var;
     if (arg0 == 0) {
-        var = D_8020AE88_func_800C0490;
+        var = D_8020AE88;
     } else {
-        var = D_8020AE8C_func_800C0490;
+        var = D_8020AE8C;
     }
-    if ((var & 8) && (D_8020C278_func_800C0490 == 1)) {
+    if ((var & 8) && (D_8020C278 == 1)) {
         return 1;
     }
     return 0;

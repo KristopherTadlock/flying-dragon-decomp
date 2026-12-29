@@ -1,10 +1,9 @@
-typedef struct { char pad[0x54]; int unk54; int unk58; } SFE;
-typedef struct { char pad[0x74]; int unk74; char pad2[0x184-0x78]; int unk184; char pad3[0x1A4-0x188]; unsigned char unk1A4; unsigned char unk1A5; } S64;
-typedef struct { char pad[0xC]; short unkC; short unkE; char pad2[0xF0-0x10]; int unkF0; } S60;
-extern SFE D_8020FE80;
-extern int D_8020C104;
-extern S64 *D_8020AD64;
-extern S60 *D_8020AD60;
+/* Converted wave174 w1 under header proposal (see SUMMARY.md); requires the proposed structs.h change: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
 void func_800D5F2C(int arg0) {
     short v;
     int a;

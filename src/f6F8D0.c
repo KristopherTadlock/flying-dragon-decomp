@@ -1,7 +1,10 @@
-#include "common.h"
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
 
+/* Converted wave174 w1 tranche 4: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
 
-extern double D_80136ED0_func_80104CD0;
 void func_80103820_func_80104CD0(float mf[4][4]);
 float func_80102420(float);
 float func_80102590(float);
@@ -9,7 +12,7 @@ void func_80104CD0(float mf[4][4], u16 *perspNorm, float fovy, float aspect, flo
     float cot;
     int i, j;
     func_80103820_func_80104CD0(mf);
-    fovy = fovy * D_80136ED0_func_80104CD0;
+    fovy = fovy * D_80136ED0;
     cot = func_80102420(fovy / 2) / func_80102590(fovy / 2);
     mf[0][0] = cot / aspect;
     mf[1][1] = cot;

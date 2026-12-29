@@ -1,4 +1,9 @@
-extern short D_80208330; extern short D_8020833E; extern short D_80208344; extern short D_80208352;
+/* Converted wave174 w1 tranche 4: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
 int func_800AF790(int arg0, int arg1) {
     short *var_v0; short *var_v1; int ret;
     if (arg1 == 0) {

@@ -325,15 +325,17 @@ void func_800AF3EC(void) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f176C0/func_800AF450.s")
 
-extern short D_80208330_func_800AF790; extern short D_8020833E_func_800AF790; extern short D_80208344_func_800AF790; extern short D_80208352_func_800AF790;
+/* Converted wave174 w1 tranche 4: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+
 int func_800AF790(int arg0, int arg1) {
     short *var_v0; short *var_v1; int ret;
     if (arg1 == 0) {
-        var_v0 = &D_8020833E_func_800AF790;
-        var_v1 = &D_80208330_func_800AF790;
+        var_v0 = &D_8020833E;
+        var_v1 = &D_80208330;
     } else {
-        var_v0 = &D_80208352_func_800AF790;
-        var_v1 = &D_80208344_func_800AF790;
+        var_v0 = &D_80208352;
+        var_v1 = &D_80208344;
     }
     ret = 0;
     if (*var_v0 == 0) {

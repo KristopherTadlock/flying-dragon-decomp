@@ -204,16 +204,16 @@ void func_800C7D1C(void)
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f313E0/func_800C7E20.s")
 
+/* Converted wave174 w1 under header proposal (see SUMMARY.md); requires the proposed structs.h change: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
 
-struct S_func_800C7F5C { u16 f0; char pad[0x78-2]; };
-extern struct S_func_800C7F5C *D_8020A7DC_func_800C7F5C;
 void func_800C86D0_func_800C7F5C();
 void func_800C7F5C(void) {
-    struct S_func_800C7F5C *p;
+    Struct_D_8020A7DC *p;
     int i;
-    p = D_8020A7DC_func_800C7F5C;
+    p = D_8020A7DC;
     for (i = 0; i < 0x22; i++) {
-        if (p->f0 & 0x8000) {
+        if (p->unk0 & 0x8000) {
             func_800C86D0_func_800C7F5C(p);
         }
         p++;

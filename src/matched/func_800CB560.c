@@ -1,12 +1,9 @@
-typedef int s32;
-extern s32 D_8020AADC;
-extern s32 D_8020AAE0;
-extern s32 D_8020AAA8;
-extern s32 D_8020AAA4;
-extern s32 D_8020AAE8[][5];
-extern s32 D_8020AB50[][5];
-struct S { s32 unk0; s32 unk4; };
-extern struct S D_8020C068;
+/* Converted wave174 w1 tranche 4: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
 s32 func_800CB560(s32 arg0) {
     s32 temp;
     temp = 0;

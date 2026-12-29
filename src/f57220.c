@@ -354,16 +354,16 @@ int func_800EEE4C(unsigned short *p) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f57220/func_800EF31C.s")
 
-      
+/* Converted wave174 w1 tranche 4: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
 
 s32 func_800ED978_func_800EFB64();
-struct S_func_800EFB64 { char pad[0x49]; u8 unk49; };
-extern struct S_func_800EFB64 *D_8020AD64_func_800EFB64;
+
 s32 func_800EFB64(s32 a, u16 b, s32 c1, s32 d) {
     if (func_800ED978_func_800EFB64(b) == 0) {
         return 0;
     }
-    D_8020AD64_func_800EFB64->unk49 |= 0x20;
+    D_8020AD64->unk49 |= 0x20;
     return 1;
 }
 
@@ -1005,9 +1005,10 @@ int func_800F2C78(int a0,int a1){
  zero: return 0;
 }
 
+/* Converted wave174 w1 tranche 4: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
 
-extern int D_8020AE9C_func_800F2D08; extern unsigned char D_8020C262_func_800F2D08,D_8020C264_func_800F2D08;
-void func_800F2D08(void){if(D_8020AE9C_func_800F2D08){if(D_8020C264_func_800F2D08<100)D_8020C264_func_800F2D08++;}else{if(D_8020C262_func_800F2D08<100)D_8020C262_func_800F2D08++;}}
+void func_800F2D08(void){if(D_8020AE9C){if(D_8020C264<100)D_8020C264++;}else{if(D_8020C262<100)D_8020C262++;}}
 
 extern int D_8020AE9C_func_800F2D5C;
 extern unsigned char D_8020C263_func_800F2D5C;

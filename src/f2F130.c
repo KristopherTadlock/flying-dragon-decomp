@@ -2,10 +2,10 @@
 #include "structs.h"
 #include "globals.h"
 
+/* Converted wave174 w1 tranche 4: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
 
-
-extern int D_8020A710_func_800C4530;extern int D_8020A714_func_800C4530;extern int D_8020A728_func_800C4530;extern int D_8020C298_func_800C4530;
-void func_800C4530(unsigned char a){switch(D_8020C298_func_800C4530|D_8020A728_func_800C4530){case 0:D_8020A710_func_800C4530=0xC0C1;D_8020A714_func_800C4530=0xC0B1;return;case 1:D_8020A710_func_800C4530=0xC1B3;D_8020A714_func_800C4530=0xC0B3;return;case 2:D_8020A710_func_800C4530=0xC1B3;D_8020A714_func_800C4530=0xC0B4;return;}}
+void func_800C4530(unsigned char a){switch(D_8020C298|D_8020A728){case 0:D_8020A710=0xC0C1;D_8020A714=0xC0B1;return;case 1:D_8020A710=0xC1B3;D_8020A714=0xC0B3;return;case 2:D_8020A710=0xC1B3;D_8020A714=0xC0B4;return;}}
 
 /* Converted wave173 w1 tranche 3: local typedefs/externs replaced by
    shared headers; local prototypes kept (prototypes.h not adopted). */
@@ -114,10 +114,10 @@ void func_800C47EC(s32 arg0) {
     }
 }
 
+/* Converted wave174 w1 tranche 4: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
 
-
-extern int D_8020A710_func_800C4878;extern int D_8020A714_func_800C4878;extern int D_8020A728_func_800C4878;extern int D_8020C298_func_800C4878;
-void func_800C4878(unsigned char a){switch(D_8020C298_func_800C4878|D_8020A728_func_800C4878){case 0:D_8020A710_func_800C4878=0xC0D5;D_8020A714_func_800C4878=0xC0B5;return;case 1:D_8020A710_func_800C4878=0xC1B3;D_8020A714_func_800C4878=0xC0BC;return;case 2:D_8020A710_func_800C4878=0xC1B3;D_8020A714_func_800C4878=0xC0BD;return;}}
+void func_800C4878(unsigned char a){switch(D_8020C298|D_8020A728){case 0:D_8020A710=0xC0D5;D_8020A714=0xC0B5;return;case 1:D_8020A710=0xC1B3;D_8020A714=0xC0BC;return;case 2:D_8020A710=0xC1B3;D_8020A714=0xC0BD;return;}}
 
 extern int D_8020A710_func_800C4904;
 extern int D_8020A714_func_800C4904;

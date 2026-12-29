@@ -1,4 +1,6 @@
-#include "common.h"
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
 
 extern int D_8012312C_func_8009BCD0;
 extern short D_80146E04_func_8009BCD0;
@@ -23,12 +25,14 @@ void func_8009C120(int arg0) {
     func_80104320_func_8009C120(&D_80146C50_func_8009C120);
 }
 
-extern int D_80146C10_func_8009C174;
+/* Converted wave174 w1 tranche 4: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+
 void func_80102070_func_8009C174();
 short func_8009C174(void) {
     short *p;
     p = 0;
-    func_80102070_func_8009C174(&D_80146C10_func_8009C174, &p, 1);
+    func_80102070_func_8009C174(&D_80146C10, &p, 1);
     return *p;
 }
 

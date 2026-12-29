@@ -1,4 +1,6 @@
-#include "common.h"
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
 
       
 typedef struct { s32 unk0; s32 unk4; s32 unk8; s32 unkC; void *unk10; void *unk14; s32 unk18; u8 unk1C; char pad1D[3]; s32 unk20; } S_func_800AAE30;
@@ -127,16 +129,16 @@ void func_800AB284(void) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f15A30/func_800AB350.s")
 
-struct S_func_800AB6E4_func_800AB6E4 { char pad[2]; short unk2; };
-extern struct S_func_800AB6E4_func_800AB6E4 *D_801295B8_func_800AB6E4;
-extern int D_801841F0_func_800AB6E4[];
-struct S_func_800AB6E4_func_800AB6E4 *func_80107BB0_func_800AB6E4(int, int, int *, int, int);
-void func_80096730(int, struct S_func_800AB6E4_func_800AB6E4 *, int);
+/* Converted wave174 w1 tranche 4: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+
+Struct_D_801295B8 *func_80107BB0_func_800AB6E4(int, int, int *, int, int);
+void func_80096730(int, Struct_D_801295B8 *, int);
 void func_800AB6E4(int arg0) {
     int size;
-    func_80096730(arg0, D_801295B8_func_800AB6E4 = func_80107BB0_func_800AB6E4(0, 0, D_801841F0_func_800AB6E4, 1, 4), 4);
-    size = D_801295B8_func_800AB6E4->unk2 * 8 + 4;
-    func_80096730(arg0, D_801295B8_func_800AB6E4 = func_80107BB0_func_800AB6E4(0, 0, D_801841F0_func_800AB6E4, 1, size), size);
+    func_80096730(arg0, D_801295B8 = func_80107BB0_func_800AB6E4(0, 0, D_801841F0, 1, 4), 4);
+    size = D_801295B8->unk2 * 8 + 4;
+    func_80096730(arg0, D_801295B8 = func_80107BB0_func_800AB6E4(0, 0, D_801841F0, 1, size), size);
 }
 
 extern char D_801FE688_func_800AB78C[];

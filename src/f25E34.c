@@ -86,26 +86,25 @@ s32 func_800BB768(void) {
     return count;
 }
 
-extern unsigned char D_80209268_func_800BB8D8[];
-extern int D_80209278_func_800BB8D8;
-extern unsigned char D_8012C3AC_func_800BB8D8[];
-extern unsigned char D_8012C3B8_func_800BB8D8[];
+/* Converted wave174 w1 tranche 4: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+
 int func_800BAEC4_func_800BB8D8(int);
 void func_800BB8D8(void) {
     int i;
     for (i = 0; i < 0x10; i++) {
-        D_80209268_func_800BB8D8[i] = 0xFF;
+        D_80209268[i] = 0xFF;
     }
     if (func_800BAEC4_func_800BB8D8(0x6E) == 0) {
         for (i = 0; i < 12; i++) {
-            D_80209268_func_800BB8D8[i] = D_8012C3AC_func_800BB8D8[i];
+            D_80209268[i] = D_8012C3AC[i];
         }
-        D_80209278_func_800BB8D8 = 8;
+        D_80209278 = 8;
     } else {
         for (i = 0; i < 12; i++) {
-            D_80209268_func_800BB8D8[i] = D_8012C3B8_func_800BB8D8[i];
+            D_80209268[i] = D_8012C3B8[i];
         }
-        D_80209278_func_800BB8D8 = 9;
+        D_80209278 = 9;
     }
 }
 
@@ -486,17 +485,18 @@ extern int *D_80209210_func_800BD878; extern int D_8020C038_func_800BD878; exter
 void func_800C0130_func_800BD878(int); void func_800A1CF4_func_800BD878(char*);
 void func_800BD878(void){ *D_80209210_func_800BD878=0xF; func_800C0130_func_800BD878(D_8020C038_func_800BD878==0?0:2); D_80209168_func_800BD878=*D_80209204_func_800BD878; D_80209220_func_800BD878->f1A4=1; D_8020921C_func_800BD878->f1A4=D_80209220_func_800BD878->f1A4; func_800A1CF4_func_800BD878(&D_8020FE80_func_800BD878); }
 
-extern int D_802091A0_func_800BD90C;
-extern int D_80209198_func_800BD90C;
+/* Converted wave174 w1 tranche 4: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+
 int func_800BB768_func_800BD90C();
 int func_800BD90C(void) {
-    if (func_800BB768_func_800BD90C() >= 5 && D_802091A0_func_800BD90C > 0) {
-        D_80209198_func_800BD90C = 0;
-        D_802091A0_func_800BD90C = 0;
+    if (func_800BB768_func_800BD90C() >= 5 && D_802091A0 > 0) {
+        D_80209198 = 0;
+        D_802091A0 = 0;
         return 2;
     }
-    if (D_80209198_func_800BD90C > 0) {
-        D_80209198_func_800BD90C = 0;
+    if (D_80209198 > 0) {
+        D_80209198 = 0;
         return 1;
     }
     return 0;

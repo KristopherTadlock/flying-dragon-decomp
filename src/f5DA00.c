@@ -2,81 +2,53 @@
 #include "structs.h"
 #include "globals.h"
 
+/* Converted wave174 w1 tranche 4: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
 
-
-
-
-
-
-
-
-typedef struct {
-    u8 pad0[0x1A4];
-    u8 f1A4;
-    u8 f1A5;
-    u8 pad1A6[0x27A];
-    s32 f420;
-    u8 pad424[0x10];
-    u8 f434[0xF];
-    u8 f443[10];
-    u8 pad44D[0xF];
-} A_func_800F2E00;
-typedef struct {
-    u8 pad0[0xA3];
-    u8 fA3;
-    u8 padA4[0x258];
-} B_func_800F2E00;
-extern A_func_800F2E00 D_8020B780_func_800F2E00[];
-extern B_func_800F2E00 D_8020AEA8_func_800F2E00[];
-extern u8 D_80130230_func_800F2E00[];
-extern s32 D_80209190_func_800F2E00;
-extern s32 D_8020FFE4_func_800F2E00;
-extern s32 D_8020FFF0_func_800F2E00;
-extern s32 D_8020C294_func_800F2E00;
 void func_800F2E00(s32 idx) {
-    A_func_800F2E00 *a;
-    B_func_800F2E00 *b;
+    Struct_8020B780 *a;
+    Struct_8020AEA8 *b;
     s32 i;
     s32 j;
-    a = &D_8020B780_func_800F2E00[idx];
+    a = &D_8020B780[idx];
     for (i = 0; i < 10; i++) {
-        a->f443[i] = 0;
+        a->unk443[i] = 0;
     }
-    b = &D_8020AEA8_func_800F2E00[idx];
-    if ((b->fA3 & 0xC0) == 0x40) {
-        a->f443[7] = 1;
-        a->f443[6] = 1;
-        a->f443[5] = 1;
-        a->f443[3] = 1;
-        if (D_80209190_func_800F2E00 < 6) {
-            if ((idx != 0 ? D_8020FFF0_func_800F2E00 : D_8020FFE4_func_800F2E00) == 0 &&
-                D_8020C294_func_800F2E00 == 0) {
+    b = &D_8020AEA8[idx];
+    if ((b->unkA3 & 0xC0) == 0x40) {
+        a->unk443[7] = 1;
+        a->unk443[6] = 1;
+        a->unk443[5] = 1;
+        a->unk443[3] = 1;
+        if (D_80209190 < 6) {
+            if ((idx != 0 ? D_8020FFF0 : D_8020FFE4) == 0 &&
+                D_8020C294 == 0) {
                 goto tail;
             }
         }
-        a->f443[0] = 1;
+        a->unk443[0] = 1;
         for (i = 1; i < 10; i++) {
-            a->f443[i] = 1;
+            a->unk443[i] = 1;
         }
-        a->f420 = 0x1E;
+        a->unk420 = 0x1E;
     } else {
         for (i = 0; i < 10; i++) {
             for (j = 0; j < 15; j++) {
-                if (a->f434[j] == D_80130230_func_800F2E00[i]) {
-                    a->f443[i] = 1;
+                if (a->unk434[j] == D_80130230[i]) {
+                    a->unk443[i] = 1;
                 }
             }
         }
-        if (a->f443[3] != 0) {
-            a->f420 = 0x1E;
+        if (a->unk443[3] != 0) {
+            a->unk420 = 0x1E;
         }
     }
 tail:
-    if (a->f443[4] != 0 && a->f1A4 < a->f1A5) {
-        a->f1A4++;
+    if (a->unk443[4] != 0 && a->unk1A4 < a->unk1A5) {
+        a->unk1A4++;
     }
-    if (a->f443[8] != 0 && a->f1A4 < a->f1A5) {
-        a->f1A4++;
+    if (a->unk443[8] != 0 && a->unk1A4 < a->unk1A5) {
+        a->unk1A4++;
     }
 }
 
@@ -155,12 +127,12 @@ void func_800F33E0(void) {
     }
 }
 
-extern int D_8020C038_func_800F3414;
-extern int D_8020AE9C_func_800F3414;
-extern int D_80209234_func_800F3414;
+/* Converted wave174 w1 tranche 4: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+
 void func_800F3414(void) {
-    if (D_8020AE9C_func_800F3414 == D_8020C038_func_800F3414) {
-        D_80209234_func_800F3414 &= ~0x20;
+    if (D_8020AE9C == D_8020C038) {
+        D_80209234 &= ~0x20;
     }
 }
 

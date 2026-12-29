@@ -74,10 +74,12 @@ extern struct S_func_800CE6F4 *D_8020AD60_func_800CE6F4;
 int func_800CE6C8_func_800CE6F4(void);
 void func_800CE6F4(void) { D_8020AD60_func_800CE6F4->unk1d5 = func_800CE6C8_func_800CE6F4(); D_8020AD60_func_800CE6F4->unk1d4 = func_800CE6C8_func_800CE6F4(); }
 
+/* Converted wave174 w1 tranche 4: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+
 void func_800CE6F4_func_800CE730(void); int func_800CE6C8_func_800CE730(void);
-struct S_func_800CE730{char pad[0x1d8];int unk1d8;};
-extern struct S_func_800CE730*D_8020AD60_func_800CE730;
-void func_800CE730(void){func_800CE6F4_func_800CE730(); D_8020AD60_func_800CE730->unk1d8=func_800CE6C8_func_800CE730();}
+
+void func_800CE730(void){func_800CE6F4_func_800CE730(); D_8020AD60->unk1D8=func_800CE6C8_func_800CE730();}
 
 /* Converted wave173 w1 tranche 3: local typedefs/externs replaced by
    shared headers; local prototypes kept (prototypes.h not adopted). */

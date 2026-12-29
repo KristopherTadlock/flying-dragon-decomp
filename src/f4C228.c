@@ -401,20 +401,18 @@ int func_800E68D4(void) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f4C228/func_800E696C.s")
 
+/* Converted wave174 w1 tranche 4: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
 
-typedef struct { char pad[4]; int f4; } A_func_800E6CDC;
-typedef struct { char pad[0x43]; unsigned char f43; } B_func_800E6CDC;
-extern A_func_800E6CDC *D_8020AD5C_func_800E6CDC;
-extern B_func_800E6CDC *D_8020AD60_func_800E6CDC;
 int func_800D6020(void);
 int func_800F286C_func_800E6CDC(int);
 void func_800ED978_func_800E6CDC(int);
 int func_800E6CDC(void) {
     if (func_800D6020() == 0) {
-        if (D_8020AD5C_func_800E6CDC->f4 == 255 || D_8020AD5C_func_800E6CDC->f4 == 8) {
-            if (D_8020AD60_func_800E6CDC->f43 & 0x80) {
+        if (D_8020AD5C->unk4 == 255 || D_8020AD5C->unk4 == 8) {
+            if (D_8020AD60->s_unk43.unk43 & 0x80) {
                 if (func_800F286C_func_800E6CDC(0x1A) != 1) {
-                    if (D_8020AD5C_func_800E6CDC->f4 == 255) {
+                    if (D_8020AD5C->unk4 == 255) {
                         func_800ED978_func_800E6CDC(0x8F);
                     } else {
                         func_800ED978_func_800E6CDC(0x8D);
@@ -427,13 +425,11 @@ int func_800E6CDC(void) {
     return 0;
 }
 
+/* Converted wave174 w1 tranche 4: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
 
-
-typedef struct{char pad[0x30];short f30;}A_func_800E6D84;
-typedef struct{char pad[7];unsigned char f7;}B_func_800E6D84;
-typedef struct{char pad[0x126];unsigned short f126;}C_func_800E6D84;
-extern A_func_800E6D84*D_8020AD64_func_800E6D84;extern B_func_800E6D84*D_8020AD60_func_800E6D84;extern C_func_800E6D84*D_8020AD5C_func_800E6D84;void func_800D673C();void func_800FCFC4_func_800E6D84();
-void func_800E6D84(void){if(D_8020AD64_func_800E6D84->f30>=D_8020AD60_func_800E6D84->f7){D_8020AD64_func_800E6D84->f30-=D_8020AD60_func_800E6D84->f7;}else{D_8020AD64_func_800E6D84->f30=0;func_800D673C(D_8020AD64_func_800E6D84,D_8020AD5C_func_800E6D84);}D_8020AD60_func_800E6D84->f7=0;if(D_8020AD5C_func_800E6D84->f126!=0)func_800FCFC4_func_800E6D84();}
+void func_800D673C();void func_800FCFC4_func_800E6D84();
+void func_800E6D84(void){if(D_8020AD64->unk30>=D_8020AD60->unk7){D_8020AD64->unk30-=D_8020AD60->unk7;}else{D_8020AD64->unk30=0;func_800D673C(D_8020AD64,D_8020AD5C);}D_8020AD60->unk7=0;if(D_8020AD5C->unk126!=0)func_800FCFC4_func_800E6D84();}
 
 struct S_func_800E6E08 { char pad[0x104]; unsigned int f104; };
 extern struct S_func_800E6E08 *D_8020AD5C_func_800E6E08;

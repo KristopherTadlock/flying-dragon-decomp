@@ -1,9 +1,9 @@
-extern int D_8020C038;
-extern unsigned char D_8021040D[];
-extern int D_8020A71C;
-extern int D_8020A720;
-extern int D_8020A710;
-extern int D_8020A714;
+/* Converted wave174 w1 tranche 4: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
 void func_800C3E08(int arg0) {
     if (arg0 == 3) {
         if ((D_8021040D[D_8020C038 * 0x78C + arg0] >= 10) || (D_8020A71C != 0)) {

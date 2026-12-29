@@ -1,7 +1,9 @@
-extern unsigned char D_80209268[];
-extern int D_80209278;
-extern unsigned char D_8012C3AC[];
-extern unsigned char D_8012C3B8[];
+/* Converted wave174 w1 tranche 4: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
 int func_800BAEC4(int);
 void func_800BB8D8(void) {
     int i;

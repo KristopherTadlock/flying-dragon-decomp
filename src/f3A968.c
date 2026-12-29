@@ -1,4 +1,6 @@
-#include "common.h"
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
 
 
 typedef struct { char pad[0x28]; float f28; char pad2[0x144]; float f170; } A_func_800CFD68;
@@ -132,13 +134,13 @@ int func_800D04C8(int arg0) {
 int func_800D0508_func_800D04E8();
 int func_800D04E8(int a) { return func_800D0508_func_800D04E8(a); }
 
-struct S_func_800D0508 { char pad[0x35]; unsigned char f35; };
-extern struct S_func_800D0508 *D_8020AD64_func_800D0508;
-extern int D_8020C050_func_800D0508;
+/* Converted wave174 w1 tranche 4: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+
 void func_800D055C_func_800D0508(void);
 void func_800D07A0_func_800D0508(void);
 void func_800D0508(void) {
-    if ((D_8020C050_func_800D0508 == 0) && !(D_8020AD64_func_800D0508->f35 & 0xC)) {
+    if ((D_8020C050 == 0) && !(D_8020AD64->unk35 & 0xC)) {
         func_800D055C_func_800D0508();
         return;
     }

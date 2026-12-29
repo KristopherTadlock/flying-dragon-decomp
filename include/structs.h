@@ -508,9 +508,9 @@ typedef struct Struct_8020B780 {
     s32 unk68;                        /* +0x68 */ /* 2 obs */
     s32 unk6C;                        /* +0x6C */ /* 2 obs, alt: u8 */
     s32 unk70;                        /* +0x70 */ /* 1 obs */
-    u8 pad_74[0x2];
-    u8 unk76;                         /* +0x76 */ /* 4 obs */
-    u8 pad_77[0x1];
+    union { s32 unk74;
+            struct { u8 pad_74[2]; u8 unk76; u8 pad_77[1]; } s_unk76; /* alt view +0x76, 4 obs */
+    }; /* +0x74 */ /* func_800D5F2C stores s32 0 / 0x12C */
     u8 unk78;                         /* +0x78 */ /* 8 obs */
     u8 unk79;                         /* +0x79 */ /* 8 obs */
     u8 unk7A;                         /* +0x7A */ /* 6 obs */
@@ -1690,7 +1690,8 @@ typedef struct Struct_D_8020A7DC {
     s32 unk14;                        /* +0x14 */ /* 2 obs, alt: Inner */
     void *unk18;                      /* +0x18 */ /* 1 obs */
     u8 unk1C[0x4];                    /* +0x1C */ /* Inner *, 1 obs */
-} Struct_D_8020A7DC; /* emitted size 0x20, lower bound only */
+    u8 pad_20[0x58];
+} Struct_D_8020A7DC; /* emitted size 0x78, stride 0x78 */
 
 /* D_8020A7E0: 31 field obs, 3 offset conflicts */
 typedef struct Struct_D_8020A7E0 {

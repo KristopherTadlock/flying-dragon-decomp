@@ -1,5 +1,9 @@
-typedef unsigned short u16;
-extern double D_80136ED0;
+/* Converted wave174 w1 tranche 4: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
 void func_80103820(float mf[4][4]);
 float func_80102420(float);
 float func_80102590(float);
