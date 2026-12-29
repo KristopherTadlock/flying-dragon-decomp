@@ -5,6 +5,7 @@
 #ifndef FD_PROTOTYPES_H
 #define FD_PROTOTYPES_H
 #include "types.h"
+#include "structs.h" /* Gfx */
 s32 func_80096450(s32);                                         /* definition, 66 protos (12 unspecified); conflicts: return-type,arg-types; */
 s32 func_800965DC(s8, s8);                                      /* definition, 1 protos (0 unspecified); */
 void func_800966C8(void);                                       /* definition, 3 protos (1 unspecified); conflicts: arg-count; */

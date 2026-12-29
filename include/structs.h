@@ -16,7 +16,7 @@ typedef struct Gfx { s32 w0; s32 w1; } Gfx;
    anchors ['D_801224C0', 'D_8020AD5C', 'D_8020AD6C'], 565 field obs (375 accessed), 25 folded from 2nd element, 97 fields kept, 8 demoted overlaps, 22 offset conflicts */
 typedef struct Struct_801224C0 {
     union { s32 unk0;
-            struct { u8 pad_2[2]; u8 unk2; }; /* alt view +0x2, 1 obs */
+            struct { u8 pad_2[2]; u8 unk2; } s_unk2; /* alt view +0x2, 1 obs */
     }; /* +0x0 */ /* 11 obs, alt: char, char */
     s32 unk4;                         /* +0x4 */ /* 43 obs, alt: u32, s16 */
     s32 unk8;                         /* +0x8 */ /* 15 obs, alt: u8 */
@@ -32,7 +32,7 @@ typedef struct Struct_801224C0 {
     u8 unk26;                         /* +0x26 */ /* 3 obs */
     u8 pad_27[0x1];
     union { f32 unk28;
-            struct { u8 pad_29[1]; u8 unk29; }; /* alt view +0x29, 1 obs */
+            struct { u8 pad_29[1]; u8 unk29; } s_unk29; /* alt view +0x29, 1 obs */
     }; /* +0x28 */ /* 33 obs, alt: s32, u8 */
     f32 unk2C;                        /* +0x2C */ /* 7 obs, alt: s32, char */
     s16 unk30;                        /* +0x30 */ /* 6 obs, alt: s32, f32 */
@@ -206,7 +206,7 @@ typedef struct Struct_8020AEA8 {
     u8 unk40;                         /* +0x40 */ /* 2 obs */
     u8 pad_41[0x1];
     union { s16 unk42;
-            struct { u8 pad_43[1]; u8 unk43; }; /* alt view +0x43, 2 obs */
+            struct { u8 pad_43[1]; u8 unk43; } s_unk43; /* alt view +0x43, 2 obs */
     }; /* +0x42 */ /* 16 obs, alt: union {...}, struct {...}, u8 */
     u8 unk44;                         /* +0x44 */ /* 9 obs, alt: s16 */
     u8 unk45;                         /* +0x45 */ /* 6 obs */
@@ -298,10 +298,10 @@ typedef struct Struct_8020AEA8 {
     s32 unk1A0;                       /* +0x1A0 */ /* 1 obs */
     s32 unk1A4;                       /* +0x1A4 */ /* 10 obs */
     union { s16 unk1A8;
-            struct { u8 pad_1A9[1]; u8 unk1A9; }; /* alt view +0x1A9, 1 obs */
+            struct { u8 pad_1A9[1]; u8 unk1A9; } s_unk1A9; /* alt view +0x1A9, 1 obs */
     }; /* +0x1A8 */ /* 4 obs, alt: u8 */
     union { s16 unk1AA;
-            struct { u8 pad_1AB[1]; u8 unk1AB; }; /* alt view +0x1AB, 1 obs */
+            struct { u8 pad_1AB[1]; u8 unk1AB; } s_unk1AB; /* alt view +0x1AB, 1 obs */
     }; /* +0x1AA */ /* 7 obs, alt: u8 */
     u8 pad_1AC[0x8];
     s32 unk1B4;                       /* +0x1B4 */ /* 2 obs */
@@ -313,10 +313,10 @@ typedef struct Struct_8020AEA8 {
     s32 unk1CC;                       /* +0x1CC */ /* 1 obs */
     u32 unk1D0;                       /* +0x1D0 */ /* 2 obs, alt: s32 */
     union { s16 unk1D4;
-            struct { u8 pad_1D5[1]; u8 unk1D5; }; /* alt view +0x1D5, 3 obs */
+            struct { u8 pad_1D5[1]; u8 unk1D5; } s_unk1D5; /* alt view +0x1D5, 3 obs */
     }; /* +0x1D4 */ /* 13 obs, alt: u8, union {...}, struct {...} */
     union { s16 unk1D6;
-            struct { u8 pad_1D7[1]; u8 unk1D7; }; /* alt view +0x1D7, 1 obs */
+            struct { u8 pad_1D7[1]; u8 unk1D7; } s_unk1D7; /* alt view +0x1D7, 1 obs */
     }; /* +0x1D6 */ /* 4 obs, alt: u8 */
     s32 unk1D8;                       /* +0x1D8 */ /* 7 obs */
     s32 unk1DC;                       /* +0x1DC */ /* 2 obs */
@@ -383,7 +383,7 @@ typedef struct Struct_8020B4A0 {
     u8 pad_40[0x34];
     u8 unk74[0x4];                    /* +0x74 */ /* E *, 2 obs */
     union { u8 unk78[0x4];
-            struct { u8 pad_7A[2]; u8 unk7A; }; /* alt view +0x7A, 1 obs */
+            struct { u8 pad_7A[2]; u8 unk7A; } s_unk7A; /* alt view +0x7A, 1 obs */
     }; /* +0x78 */ /* struct Entry *, 3 obs */
     s32 unk7C;                        /* +0x7C */ /* 2 obs */
     s32 unk80;                        /* +0x80 */ /* 2 obs */
@@ -395,7 +395,7 @@ typedef struct Struct_8020B4A0 {
     u8 pad_98[0x4];
     u8 *unk9C;                        /* +0x9C */ /* 1 obs */
     union { u8 *unkA0;
-            struct { u8 pad_A3[3]; u8 unkA3; }; /* alt view +0xA3, 1 obs */
+            struct { u8 pad_A3[3]; u8 unkA3; } s_unkA3; /* alt view +0xA3, 1 obs */
     }; /* +0xA0 */ /* 1 obs */
     u8 *unkA4;                        /* +0xA4 */ /* 1 obs */
     u8 *unkA8;                        /* +0xA8 */ /* 1 obs */
@@ -772,7 +772,7 @@ typedef struct Struct_8020FE80 {
     u8 pad_17C[0x1058];
     u16 unk11D4[2][6];                /* +0x11D4 */ /* 8 obs */
     union { u16 unk11EC[2];
-            struct { u8 pad_11EE[2]; u16 unk11EE; }; /* alt view +0x11EE, 2 obs */
+            struct { u8 pad_11EE[2]; u16 unk11EE; } s_unk11EE; /* alt view +0x11EE, 2 obs */
     }; /* +0x11EC */ /* 5 obs */
     u8 unk11F0[0x1B90];               /* +0x11F0 */ /* struct Elem[2, 2, 9], 2 obs */
     u8 pad_2D80[0xDE];
@@ -1695,7 +1695,7 @@ typedef struct Struct_D_8020A7DC {
 /* D_8020A7E0: 31 field obs, 3 offset conflicts */
 typedef struct Struct_D_8020A7E0 {
     union { s32 unk0;
-            struct { u8 pad_2[2]; s16 unk2; }; /* alt view +0x2, 1 obs */
+            struct { u8 pad_2[2]; s16 unk2; } s_unk2; /* alt view +0x2, 1 obs */
     }; /* +0x0 */ /* 5 obs, alt: B_func_800C9C88, void, Obj */
     s32 unk4;                         /* +0x4 */ /* 2 obs */
     f32 unk8;                         /* +0x8 */ /* 2 obs, alt: s32 */
@@ -1719,7 +1719,7 @@ typedef struct Struct_D_8020A7E0 {
 /* D_8020A7E4: 31 field obs, 3 offset conflicts */
 typedef struct Struct_D_8020A7E4 {
     union { u8 unk0[0x4];
-            struct { u8 pad_2[2]; s16 unk2; }; /* alt view +0x2, 1 obs */
+            struct { u8 pad_2[2]; s16 unk2; } s_unk2; /* alt view +0x2, 1 obs */
     }; /* +0x0 */ /* Obj *, 5 obs */
     s32 unk4;                         /* +0x4 */ /* 2 obs */
     s32 unk8;                         /* +0x8 */ /* 2 obs, alt: f32 */
@@ -2424,5 +2424,13 @@ typedef struct Struct_D_80375E08 {
     s32 unk18;                        /* +0x18 */ /* 1 obs */
     s32 unk1C;                        /* +0x1C */ /* 1 obs */
 } Struct_D_80375E08; /* emitted size 0x20, lower bound only */
+
+/* Stride checks for the four per-player families (IDO-compatible asserts). */
+FD_STATIC_ASSERT(fd_chk_801224C0, sizeof(Struct_801224C0) == 0x2D8);
+FD_STATIC_ASSERT(fd_chk_8020AEA8, sizeof(Struct_8020AEA8) == 0x2FC);
+FD_STATIC_ASSERT(fd_chk_8020B4A0, sizeof(Struct_8020B4A0) == 0x170);
+FD_STATIC_ASSERT(fd_chk_8020B780, sizeof(Struct_8020B780) == 0x45C);
+FD_STATIC_ASSERT(fd_chk_gfx, sizeof(Gfx) == 8);
+FD_STATIC_ASSERT(fd_chk_s64, sizeof(s64) == 8);
 
 #endif

@@ -14,6 +14,9 @@ typedef signed long long s64;
 typedef unsigned long long u64;
 typedef float f32;
 typedef double f64;
+/* IDO 5.3 has no _Static_assert; negative-array-size idiom instead.
+   long long verified OK under IDO 5.3 -mips2 (sizeof(s64)==8). */
+#define FD_STATIC_ASSERT(name, cond) typedef char name[(cond) ? 1 : -1]
 #ifndef NULL
 #define NULL ((void *)0)
 #endif

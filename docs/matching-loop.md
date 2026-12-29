@@ -787,3 +787,21 @@ docs/header-reconstruction.md. Gains: A0374 37->13
 1056C 152->143, 07F78 honest 322->297, AAFF0 215->173,
 E194 121->109. B8D90 seed mapping semantically wrong
 (flagged, honest 61). Candidates wave169-w*.tar.gz.
+
+Wave 170 (2026-12-28): 0 exact (2nd consecutive zero;
+combined unchanged 1422/1862 C-matched, 387388/843124,
+46.0% + 39 asm-documented). Libultra round 2: no
+asm-documented function moves to C (BAE4 2 diffs, BA9C
+27, both regalloc plateaus; bzero 137->114, bcmp
+238->226). Headers IDO-validated: prototypes.h include
+fix + named alt structs applied to include/; sample
+37 baseline-exact -> 25 exact with types+structs+
+globals, 17 with all four (prototypes main blocker).
+Rotation gains: ov1 1C2D8 full 229->29 (explicit
+unroll), 26550 275->80, 36140 272->209, CBE50 40->16,
+B3B04 120->94, C80A8 132->116, 975C8 152->125.
+Closers all parked at seed (A0374 13, C501C 20, BA004
+24, twins 25, 315A8 38, B8D90 honest 61). Audiocore
+D64 masked2 invariant to ~190 fresh variants + TU
+extension; FEB0/FFDC auxbus TU boundary confirmed.
+Candidates wave170-w*.tar.gz.
