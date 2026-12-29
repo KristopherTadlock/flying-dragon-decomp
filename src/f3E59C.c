@@ -145,15 +145,17 @@ void func_800D4948(char *arg0, char *arg1, char *arg2, s32 arg3) {
     (*((s32*)((char*)(arg1)+0x104))) &= 0xFFFDFFFF;
 }
 
-typedef struct { char pad0[0x54]; int unk54; unsigned char unk58; char pad1[3]; int unk5C; char pad2[0xE5]; unsigned char unk145; } A_func_800D4A5C;
-typedef struct { char pad[0x138]; int unk138; int unk13C; } B_func_800D4A5C;
-void func_800D4A5C(A_func_800D4A5C *arg0, B_func_800D4A5C *arg1) {
-    arg0->unk54 = 0;
-    arg1->unk13C = 0;
-    arg0->unk58 = 0;
-    arg1->unk138 = 0;
-    arg0->unk5C = 0;
-    arg0->unk145 = 0;
+/* Converted wave180 w1 tranche 10: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+
+void func_800D4A5C(char *arg0, char *arg1) {
+    (*((s32*)((char*)(arg0)+0x54))) = 0;
+    (*((s32*)((char*)(arg1)+0x13C))) = 0;
+    (*((u8*)((char*)(arg0)+0x58))) = 0;
+    (*((s32*)((char*)(arg1)+0x138))) = 0;
+    (*((s32*)((char*)(arg0)+0x5C))) = 0;
+    (*((u8*)((char*)(arg0)+0x145))) = 0;
 }
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f3E59C/func_800D4A78.s")

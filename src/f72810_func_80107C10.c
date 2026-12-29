@@ -1,11 +1,15 @@
-#include "common.h"
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
 
-extern int D_80134298_func_80107C10;
+/* Converted wave180 w1 tranche 10: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+
 int func_80107C10(unsigned int freq) {
     register unsigned int dacRate;
     register unsigned char bitRate;
     register float f;
-    f = (float)D_80134298_func_80107C10 / (float)freq + 0.5f;
+    f = (float)D_80134298 / (float)freq + 0.5f;
     dacRate = (unsigned int)f;
     if (dacRate < 0x84) return -1;
     bitRate = dacRate / 66;
@@ -13,5 +17,5 @@ int func_80107C10(unsigned int freq) {
     *(volatile int *)0xA4500010 = dacRate - 1;
     *(volatile int *)0xA4500014 = bitRate - 1;
     *(volatile int *)0xA4500008 = 1;
-    return D_80134298_func_80107C10 / (int)dacRate;
+    return D_80134298 / (int)dacRate;
 }

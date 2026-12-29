@@ -1,4 +1,8 @@
-typedef short s16;
-struct S { char pad[4]; s16 f; };
-extern struct S *D_8020AD64;
-void func_800EC620(int a) { D_8020AD64->f = a; }
+/* Converted wave180 w1 tranche 10: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
+void func_800EC620(int a) { (D_8020AD64->unk4) = a; }

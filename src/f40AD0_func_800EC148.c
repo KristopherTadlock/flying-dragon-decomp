@@ -1,15 +1,10 @@
-#include "common.h"
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
 
+/* Converted wave180 w1 tranche 10: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
 
-
-struct S64_func_800EC148 { char pad[0x14]; u16 unk14; };
-struct S60_func_800EC148 { char pad[0x18]; float unk18; char pad1C[0x26-0x1C]; u8 unk26; char pad27[0x2C-0x27]; float unk2C; short unk30; char pad32[0x88-0x32]; u8 unk88; };
-struct S5C_func_800EC148 { char pad[0x2C0]; u8 unk2C0; };
-extern struct S64_func_800EC148 *D_8020AD64_func_800EC148;
-extern struct S60_func_800EC148 *D_8020AD60_func_800EC148;
-extern struct S5C_func_800EC148 *D_8020AD5C_func_800EC148;
-extern int D_801224A4_func_800EC148;
-extern int D_8020FED4_func_800EC148;
 void func_800DF4B0_func_800EC148(void);
 void func_800E0E28_func_800EC148(void);
 void func_800E14C4_func_800EC148(void);
@@ -74,7 +69,7 @@ void func_800EBDF4_func_800EC148(void);
 void func_800EBE64_func_800EC148(void);
 void func_800EC148(void) {
     short v1;
-    switch (D_8020AD64_func_800EC148->unk14) {
+    switch (D_8020AD64->unk14) {
     case 0:
         func_800DF4B0_func_800EC148();
         break;
@@ -262,22 +257,22 @@ void func_800EC148(void) {
         func_800EBE64_func_800EC148();
         break;
     }
-    if (!(D_801224A4_func_800EC148 & 0x40000000)) {
-        if (D_8020AD60_func_800EC148->unk26 == 0) {
-            if (D_8020FED4_func_800EC148 != 0) {
-                D_8020AD60_func_800EC148->unk18 += D_8020AD60_func_800EC148->unk2C;
+    if (!(D_801224A4 & 0x40000000)) {
+        if (D_8020AD60->unk26 == 0) {
+            if (D_8020FED4 != 0) {
+                D_8020AD60->unk18 += D_8020AD60->unk2C;
             } else {
-                D_8020AD60_func_800EC148->unk18 = (float)((double)D_8020AD60_func_800EC148->unk18 + (double)D_8020AD60_func_800EC148->unk2C * 0.5);
+                D_8020AD60->unk18 = (float)((double)D_8020AD60->unk18 + (double)D_8020AD60->unk2C * 0.5);
             }
-            D_8020AD60_func_800EC148->unk2C = 0.0f;
+            D_8020AD60->unk2C = 0.0f;
         } else {
-            D_8020AD60_func_800EC148->unk26 -= 1;
+            D_8020AD60->unk26 -= 1;
         }
-        v1 = D_8020AD60_func_800EC148->unk30;
+        v1 = D_8020AD60->unk30;
         if (v1 != 0) {
-            D_8020AD5C_func_800EC148->unk2C0 = v1;
-            D_8020AD60_func_800EC148->unk88 = v1;
-            D_8020AD60_func_800EC148->unk30 = 0;
+            D_8020AD5C->unk2C0 = v1;
+            D_8020AD60->unk88 = v1;
+            D_8020AD60->unk30 = 0;
         }
     }
 }

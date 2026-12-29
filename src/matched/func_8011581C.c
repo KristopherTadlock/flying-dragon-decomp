@@ -1,7 +1,12 @@
-typedef struct { char pad[8]; int unk8; int unkC; char pad2[0xA]; short unk1A; } A;
-typedef struct { int unk0; int unk4; char pad[4]; short unkC; } B;
-void func_8011581C(A *arg0, B *arg1) {
-    arg0->unk8 = arg1->unk0;
-    arg0->unk1A = arg1->unkC;
-    arg0->unkC = arg1->unk4;
+/* Converted wave180 w1 tranche 10: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
+void func_8011581C(char *arg0, char *arg1) {
+    (*((s32*)((char*)(arg0)+0x8))) = (*((s32*)((char*)(arg1))));
+    (*((s16*)((char*)(arg0)+0x1A))) = (*((s16*)((char*)(arg1)+0xC)));
+    (*((s32*)((char*)(arg0)+0xC))) = (*((s32*)((char*)(arg1)+0x4)));
 }

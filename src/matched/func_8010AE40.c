@@ -1,4 +1,10 @@
-typedef struct S { char pad[0x3C]; int unk3C; } S;
-void func_8010AE40(S *arg0, short arg1) {
-    arg0->unk3C = arg1;
+/* Converted wave180 w1 tranche 10: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
+void func_8010AE40(char *arg0, short arg1) {
+    (*((s32*)((char*)(arg0)+0x3C))) = arg1;
 }

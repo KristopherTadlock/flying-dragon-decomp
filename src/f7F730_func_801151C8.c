@@ -1,60 +1,42 @@
-#include "common.h"
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
 
+/* Converted wave180 w1 tranche 10: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
 
-
-struct Elem_func_801151C8 {
-    u32 f0;
-    u32 f4;
-    s16 f8;
-    s16 fa;
-    s16 fc;
-    char pad[2];
-    float f10;
-    char pad2[8];
-    float f1c;
-    s16 *f20;
-    char pad3[4];
-};
-struct A_func_801151C8 {
-    char pad[0x20];
-    struct Elem_func_801151C8 *arr;
-};
-struct G_func_801151C8 {
-    char pad[0x44];
-    int f44;
-};
-extern struct G_func_801151C8 *D_801342F0_func_801151C8;
 extern int func_8010F260_func_801151C8(s16 *);
-int func_801151C8(struct A_func_801151C8 *a0, int a1, int *a2)
+int func_801151C8(Struct_D_8013FA28 *a0, int a1, int *a2)
 {
     int v = *a2;
-    struct A_func_801151C8 *aa = a0;
+    Struct_D_8013FA28 *aa = a0;
     switch ((a1 - 2) % 8) {
     case 0:
-        aa->arr[(a1 - 2) / 8].f0 = v & ~7;
+        (*((u32*)((char*)(((char*)((*((Struct_D_80122990**)((char*)(aa)+0x20))))+((a1 - 2) / 8)*40))))) = v & ~7;
         break;
     case 1:
-        aa->arr[(a1 - 2) / 8].f4 = v & ~7;
+        (*((u32*)((char*)(((char*)((*((Struct_D_80122990**)((char*)(aa)+0x20))))+((a1 - 2) / 8)*40))+0x4))) = v & ~7;
         break;
     case 3:
-        aa->arr[(a1 - 2) / 8].f8 = v;
+        (*((s16*)((char*)(((char*)((*((Struct_D_80122990**)((char*)(aa)+0x20))))+((a1 - 2) / 8)*40))+0x8))) = v;
         break;
     case 2:
-        aa->arr[(a1 - 2) / 8].fa = v;
+        (*((s16*)((char*)(((char*)((*((Struct_D_80122990**)((char*)(aa)+0x20))))+((a1 - 2) / 8)*40))+0xA))) = v;
         break;
     case 4:
-        aa->arr[(a1 - 2) / 8].fc = v;
+        (*((s16*)((char*)(((char*)((*((Struct_D_80122990**)((char*)(aa)+0x20))))+((a1 - 2) / 8)*40))+0xC))) = v;
         break;
     case 5:
-        aa->arr[(a1 - 2) / 8].f10 = 2.0 * ((float)v / 1000.0f) / D_801342F0_func_801151C8->f44;
+        (*((f32*)((char*)(((char*)((*((Struct_D_80122990**)((char*)(aa)+0x20))))+((a1 - 2) / 8)*40))+0x10))) = 2.0 * ((float)v / 1000.0f) / (D_801342F0->unk44);
         break;
     case 6:
-        aa->arr[(a1 - 2) / 8].f1c = (aa->arr[(a1 - 2) / 8].f4 - aa->arr[(a1 - 2) / 8].f0) * ((float)v / 173123.404906676);
+        (*((f32*)((char*)(((char*)((*((Struct_D_80122990**)((char*)(aa)+0x20))))+((a1 - 2) / 8)*40))+0x1C))) = ((*((u32*)((char*)(((char*)((*((Struct_D_80122990**)((char*)(aa)+0x20))))+((a1 - 2) / 8)*40))+0x4))) - (*((u32*)((char*)(((char*)((*((Struct_D_80122990**)((char*)(aa)+0x20))))+((a1 - 2) / 8)*40)))))) * ((float)v / 173123.404906676);
         break;
     case 7:
-        if (aa->arr[(a1 - 2) / 8].f20 != 0) {
-            *aa->arr[(a1 - 2) / 8].f20 = v;
-            func_8010F260_func_801151C8(aa->arr[(a1 - 2) / 8].f20);
+        if ((*((s16**)((char*)(((char*)((*((Struct_D_80122990**)((char*)(aa)+0x20))))+((a1 - 2) / 8)*40))+0x20))) != 0) {
+            *(*((s16**)((char*)(((char*)((*((Struct_D_80122990**)((char*)(aa)+0x20))))+((a1 - 2) / 8)*40))+0x20))) = v;
+            func_8010F260_func_801151C8((*((s16**)((char*)(((char*)((*((Struct_D_80122990**)((char*)(aa)+0x20))))+((a1 - 2) / 8)*40))+0x20))));
         }
         break;
     }

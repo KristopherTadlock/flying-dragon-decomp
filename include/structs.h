@@ -2436,5 +2436,16 @@ FD_STATIC_ASSERT(fd_chk_8020B4A0, sizeof(Struct_8020B4A0) == 0x170);
 FD_STATIC_ASSERT(fd_chk_8020B780, sizeof(Struct_8020B780) == 0x45C);
 FD_STATIC_ASSERT(fd_chk_gfx, sizeof(Gfx) == 8);
 FD_STATIC_ASSERT(fd_chk_s64, sizeof(s64) == 8);
-
+/* wave180 w1 tranche 10 proposals: generic size/align copy carriers
+   (struct assignment / by-value ABI / stride preservation) and MIDI TU
+   recurring layouts. */
+typedef struct { u16 unk0; } Struct_Copy2_2;
+typedef struct { s32 unk0; } Struct_Copy4_4;
+typedef struct { u8 unk0[39]; } Struct_Copy39_1;
+typedef struct { s32 unk0; u8 pad[100]; } Struct_Copy104_4;
+typedef struct { s32 unk0; u8 pad[192]; } Struct_Copy196_4;
+typedef struct { s32 unk0; u8 pad[2044]; } Struct_Copy2048_4;
+typedef struct { s32 unk0; s32 unk4; u8 *unk8; s32 unkC; s32 unk10; f32 unk14; s16 unk18; s16 unk1A; } Struct_MidiState;
+typedef struct { s16 unk0; u8 pad_2[2]; s32 unk4; u8 unk8[6]; u8 pad_E[2]; } Struct_MidiOut;
+typedef struct { s32 unk0; s32 unk4; s32 unk8; s16 unkC; u8 pad_E[2]; } Struct_MidiDst;
 #endif

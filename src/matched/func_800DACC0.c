@@ -1,39 +1,40 @@
-typedef struct {
-    char pad[0x84]; short unk84; char pad2[0x2B9-0x86]; unsigned char unk2B9;
-    char pad3[0x2F0-0x2BA]; int unk2F0; int unk2F4; char pad4[4]; int unk2FC;
-    char pad5[0x37C-0x300]; int unk37C;
-} S;
-extern S *D_8020AD6C;
+/* Converted wave180 w1 tranche 10: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
 void func_800AB9B4();
-void func_800DACC0(S *a0, S *a1) {
+void func_800DACC0(char *a0, char *a1) {
     int i;
     int mask;
-    int v = a0->unk2F0;
+    int v = (*((s32*)((char*)(a0)+0x2F0)));
     mask = 1;
     i = 0;
     do {
         if (v & mask) {
-            ((S *)((char *)a0 + i * 4))->unk37C -= a1->unk84;
-            v = a0->unk2F0;
+            (*((s32*)((char*)(((char *)((char *)a0 + i * 4)))+0x37C))) -= (*((s16*)((char*)(a1)+0x84)));
+            v = (*((s32*)((char*)(a0)+0x2F0)));
         }
         i++;
         mask *= 2;
     } while (i < 0x20);
     i = 0;
     if (v & 1) {
-        a1->unk84 = 0;
+        (*((s16*)((char*)(a1)+0x84))) = 0;
     }
     mask = 1; do {
-        S *p = (S *)((char *)a0 + i * 4);
-        if ((a0->unk2F0 & mask) && p->unk37C < 0) {
-            p->unk37C = 0;
+        char *p = (char *)((char *)a0 + i * 4);
+        if (((*((s32*)((char*)(a0)+0x2F0))) & mask) && (*((s32*)((char*)(p)+0x37C))) < 0) {
+            (*((s32*)((char*)(p)+0x37C))) = 0;
             if (mask == 0x80) {
                 func_800AB9B4();
-                D_8020AD6C->unk2B9 = 0;
+                (*((u8*)((char*)(D_8020AD6C)+0x2B9))) = 0;
             }
-            if (!(a0->unk2F4 & mask)) {
-                a0->unk2F0 &= mask ^ -1;
-                p->unk2FC = 0;
+            if (!((*((s32*)((char*)(a0)+0x2F4))) & mask)) {
+                (*((s32*)((char*)(a0)+0x2F0))) &= mask ^ -1;
+                (*((s32*)((char*)(p)+0x2FC))) = 0;
             }
         }
         i++;

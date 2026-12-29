@@ -1,20 +1,21 @@
-#include "common.h"
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
 
- 
-extern u8 D_8020E921_func_80114A40;
-extern u8 D_8020FDB0_func_80114A40[];
-typedef struct { u16 f0; u8 f2; u8 f3; } O_func_80114A40;
-typedef struct { u8 b0; u8 b1; u8 b2; u8 b3; u8 b4; u8 b5; u8 b6; u8 b7; } E_func_80114A40;
-void func_80114A40(u8 *a0, O_func_80114A40 *a1) {
-    u8 *p; E_func_80114A40 e; int i; u8 mask;
+/* Converted wave180 w1 tranche 10: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+
+void func_80114A40(u8 *a0, Struct_D_801295B8 *a1) {
+    u8 *p; Struct_D_8020FDB0 e; int i; u8 mask;
     mask = 0;
-    p = D_8020FDB0_func_80114A40;
-    for (i = 0; i < D_8020E921_func_80114A40; i++, p += 8, a1++) {
-        e = *(E_func_80114A40 *)p;
-        a1->f3 = (e.b2 & 0xC0) >> 4;
-        if (a1->f3 == 0) {
-            a1->f0 = (e.b5 << 8) | e.b4;
-            a1->f2 = e.b6;
+    p = ((u8*)&D_8020FDB0);
+    for (i = 0; i < D_8020E921; i++, p += 8, a1++) {
+        e = *(Struct_D_8020FDB0 *)p;
+        (*((u8*)((char*)(a1)+0x3))) = ((e.unk2) & 0xC0) >> 4;
+        if ((*((u8*)((char*)(a1)+0x3))) == 0) {
+            (*((u16*)((char*)(a1)))) = ((e.unk5) << 8) | (e.unk4);
+            (*((u8*)((char*)(a1)+0x2))) = (e.unk6);
             mask |= 1 << i;
         }
     }

@@ -1,4 +1,9 @@
-#include "common.h"
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
+/* Converted wave180 w1 tranche 10: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
 
 void func_800D8680(char *arg0, int arg1) {
     switch (arg1) {

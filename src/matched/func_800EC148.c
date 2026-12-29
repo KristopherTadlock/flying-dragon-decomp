@@ -1,13 +1,9 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-struct S64 { char pad[0x14]; u16 unk14; };
-struct S60 { char pad[0x18]; float unk18; char pad1C[0x26-0x1C]; u8 unk26; char pad27[0x2C-0x27]; float unk2C; short unk30; char pad32[0x88-0x32]; u8 unk88; };
-struct S5C { char pad[0x2C0]; u8 unk2C0; };
-extern struct S64 *D_8020AD64;
-extern struct S60 *D_8020AD60;
-extern struct S5C *D_8020AD5C;
-extern int D_801224A4;
-extern int D_8020FED4;
+/* Converted wave180 w1 tranche 10: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
 void func_800DF4B0(void);
 void func_800E0E28(void);
 void func_800E14C4(void);

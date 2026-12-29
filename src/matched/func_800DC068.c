@@ -1,29 +1,34 @@
-typedef struct { unsigned short f0; char pad[8]; unsigned short fA; char pad2[8]; unsigned short f14; char pad3[8]; unsigned short f1E; } S;
-typedef struct { int idx; unsigned char val; char pad[3]; } E;
+/* Converted wave180 w1 tranche 10: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
 int func_80098B28(void);
-int func_800DC068(S *arg0, E *arg1) {
-    E arr[4];
+int func_800DC068(Struct_D_801343C0 *arg0, Gfx *arg1) {
+    Gfx arr[4];
     int r;
     unsigned int n;
     n = 0;
-    if (arg0->f0 != 0xFF) {
-        arr[n].idx = 0;
-        arr[n].val = arg0->f0;
+    if ((*((u16*)((char*)(arg0)))) != 0xFF) {
+        (*((s32*)((char*)(((char*)(arr)+(n)*8))))) = 0;
+        (*((u8*)((char*)(((char*)(arr)+(n)*8))+0x4))) = (*((u16*)((char*)(arg0))));
         n++;
     }
-    if (arg0->fA != 0xFF) {
-        arr[n].idx = 1;
-        arr[n].val = arg0->fA;
+    if ((*((u16*)((char*)(arg0)+0xA))) != 0xFF) {
+        (*((s32*)((char*)(((char*)(arr)+(n)*8))))) = 1;
+        (*((u8*)((char*)(((char*)(arr)+(n)*8))+0x4))) = (*((u16*)((char*)(arg0)+0xA)));
         n++;
     }
-    if (arg0->f14 != 0xFF) {
-        arr[n].idx = 2;
-        arr[n].val = arg0->f14;
+    if ((*((u16*)((char*)(arg0)+0x14))) != 0xFF) {
+        (*((s32*)((char*)(((char*)(arr)+(n)*8))))) = 2;
+        (*((u8*)((char*)(((char*)(arr)+(n)*8))+0x4))) = (*((u16*)((char*)(arg0)+0x14)));
         n++;
     }
-    if (arg0->f1E != 0xFF) {
-        arr[n].idx = 3;
-        arr[n].val = arg0->f1E;
+    if ((*((u16*)((char*)(arg0)+0x1E))) != 0xFF) {
+        (*((s32*)((char*)(((char*)(arr)+(n)*8))))) = 3;
+        (*((u8*)((char*)(((char*)(arr)+(n)*8))+0x4))) = (*((u16*)((char*)(arg0)+0x1E)));
         n++;
     }
     if (n == 0) return 0;

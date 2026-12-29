@@ -134,6 +134,6 @@ void func_800CCD38(void){ int v; if(D_8020C288==0) v=D_8020FFDC-9; else v=D_8020
    shared headers; local prototypes kept (prototypes.h not adopted). */
 
 void func_800C2300_func_800CCDAC();
-void func_800CCDAC(void) {
+s32 func_800CCDAC(void) {
     func_800C2300_func_800CCDAC(&D_80208290, 4, 0x14, 2, 1, 0);
 }

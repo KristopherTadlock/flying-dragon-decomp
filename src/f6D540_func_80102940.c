@@ -1,4 +1,9 @@
-#include "common.h"
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
+/* Converted wave180 w1 tranche 10: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
 
 void func_80102940(float mf[4][4], float x, float y, float z, float *ox, float *oy, float *oz) {
     *ox = mf[0][0]*x + mf[1][0]*y + mf[2][0]*z + mf[3][0];

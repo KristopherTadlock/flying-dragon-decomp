@@ -1,13 +1,16 @@
-typedef int s32; typedef float f32; typedef double f64;
-typedef struct { char pad[0x28]; f32 f28; char pad2[0x144]; f32 f170; } P;
-extern P *D_8020AD5C; extern P *D_8020AD64;
+/* Converted wave180 w1 tranche 10: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
 void func_800F53E0(void *, void *);
 void func_800F558C(void) {
     f32 a;
     f32 b;
     f32 diff;
-    a = D_8020AD5C->f28;
-    b = 180.0 - D_8020AD5C->f170;
+    a = D_8020AD5C->unk28;
+    b = 180.0 - D_8020AD5C->unk170;
     if (a < 0.0) {
         a += 360.0;
     }
@@ -20,24 +23,24 @@ void func_800F558C(void) {
     }
     if (diff < 90.0) {
         if (diff > 6.0) {
-            D_8020AD5C->f28 -= 6.0;
+            D_8020AD5C->unk28 -= 6.0;
         }
     } else if (diff < 180.0) {
         if (180.0 - diff > 6.0) {
-            D_8020AD5C->f28 += 6.0;
+            D_8020AD5C->unk28 += 6.0;
         }
     } else if (diff < 270.0) {
         if (diff - 180.0 > 6.0) {
-            D_8020AD5C->f28 -= 6.0;
+            D_8020AD5C->unk28 -= 6.0;
         }
     } else if (360.0 - diff > 6.0) {
-        D_8020AD5C->f28 += 6.0;
+        D_8020AD5C->unk28 += 6.0;
     }
-    if (D_8020AD5C->f28 < 0.0) {
-        D_8020AD5C->f28 += 360.0;
+    if (D_8020AD5C->unk28 < 0.0) {
+        D_8020AD5C->unk28 += 360.0;
     }
-    if (D_8020AD5C->f28 >= 360.0) {
-        D_8020AD5C->f28 -= 360.0;
+    if (D_8020AD5C->unk28 >= 360.0) {
+        D_8020AD5C->unk28 -= 360.0;
     }
     func_800F53E0(D_8020AD5C, D_8020AD64);
 }

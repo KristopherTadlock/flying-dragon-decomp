@@ -1,3 +1,9 @@
+/* Converted wave180 w1 tranche 10: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
 #define SP_MEM_ADDR_REG (*(volatile int *)0xA4040000)
 #define SP_DRAM_ADDR_REG (*(volatile int *)0xA4040004)
 #define SP_RD_LEN_REG (*(volatile int *)0xA4040008)

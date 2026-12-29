@@ -1,7 +1,12 @@
-typedef struct Elem { char pad[0x28]; int unk28; char pad2[4]; } Elem;
-typedef struct S { char pad[0x3C]; int unk3C; Elem *unk40; } S;
-int func_8010B040(S *arg0) {
-    Elem *base;
-    base = arg0->unk40;
-    return (arg0->unk3C + base)->unk28;
+/* Converted wave180 w1 tranche 10: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
+int func_8010B040(Struct_D_80208FB4 *arg0) {
+    Struct_D_80208FA4 *base;
+    base = (*((Struct_D_80208FA4**)((char*)(arg0)+0x40)));
+    return (*((s32*)((char*)(((char*)(base)+((*((s32*)((char*)(arg0)+0x3C))))*48))+0x28)));
 }

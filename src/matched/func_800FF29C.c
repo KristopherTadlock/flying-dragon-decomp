@@ -1,14 +1,17 @@
-typedef short s16;
-struct A0 { char pad[8]; int unk8; };
-struct A1 { char pad[0x2F0]; int unk2F0; };
-struct A2 { char pad[0x130]; s16 *unk130; };
-int func_800FF29C(struct A0 *arg0, struct A1 *arg1, struct A2 *arg2) {
+/* Converted wave180 w1 tranche 10: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
+int func_800FF29C(Struct_D_8012C3C4 *arg0, char *arg1, char *arg2) {
     s16 *p;
-    if ((arg1->unk2F0 << 2) < 0) {
+    if (((*((s32*)((char*)(arg1)+0x2F0))) << 2) < 0) {
         return 0;
     }
-    for (p = arg2->unk130; *p != 0xFFF; p++) {
-        if (*p == arg0->unk8) {
+    for (p = (*((s16**)((char*)(arg2)+0x130))); *p != 0xFFF; p++) {
+        if (*p == (arg0->unk8)) {
             return 0;
         }
     }

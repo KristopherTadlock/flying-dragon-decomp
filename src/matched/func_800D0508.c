@@ -6,7 +6,7 @@
 
 void func_800D055C(void);
 void func_800D07A0(void);
-void func_800D0508(void) {
+s32 func_800D0508(void) {
     if ((D_8020C050 == 0) && !(D_8020AD64->unk35 & 0xC)) {
         func_800D055C();
         return;

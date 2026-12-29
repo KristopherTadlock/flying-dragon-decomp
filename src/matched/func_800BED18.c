@@ -1,29 +1,30 @@
-extern int *D_80209204;
-extern int D_8020C038;
-struct A { unsigned char b[6]; };
-struct B { unsigned short s[9]; };
-struct S { char pad[0x3F58]; struct A a[2][11]; char pad2[0x272]; struct B b[2][100]; };
-extern struct S D_8020FE80;
+/* Converted wave180 w1 tranche 10: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
 void func_800BED18(int arg0) {
     int x;
-    x = D_8020FE80.a[D_8020C038][*D_80209204].b[0];
+    x = ((u8*)((char*)(&(((char (*)[11][6])(((char*)(&D_8020FE80)+0x3F58)))[D_8020C038][*D_80209204]))))[0];
     if (x != 0xFF) {
-        D_8020FE80.b[D_8020C038][x].s[0] = 0xFF;
-        D_8020FE80.a[D_8020C038][*D_80209204].b[0] = 0xFF;
+        ((u16*)((char*)(&(((char (*)[100][18])(((char*)(&D_8020FE80)+0x424E)))[D_8020C038][x]))))[0] = 0xFF;
+        ((u8*)((char*)(&(((char (*)[11][6])(((char*)(&D_8020FE80)+0x3F58)))[D_8020C038][*D_80209204]))))[0] = 0xFF;
     }
-    x = D_8020FE80.a[D_8020C038][*D_80209204].b[1];
+    x = ((u8*)((char*)(&(((char (*)[11][6])(((char*)(&D_8020FE80)+0x3F58)))[D_8020C038][*D_80209204]))))[1];
     if (x != 0xFF) {
-        D_8020FE80.b[D_8020C038][x].s[0] = 0xFF;
-        D_8020FE80.a[D_8020C038][*D_80209204].b[1] = 0xFF;
+        ((u16*)((char*)(&(((char (*)[100][18])(((char*)(&D_8020FE80)+0x424E)))[D_8020C038][x]))))[0] = 0xFF;
+        ((u8*)((char*)(&(((char (*)[11][6])(((char*)(&D_8020FE80)+0x3F58)))[D_8020C038][*D_80209204]))))[1] = 0xFF;
     }
-    x = D_8020FE80.a[D_8020C038][*D_80209204].b[2];
+    x = ((u8*)((char*)(&(((char (*)[11][6])(((char*)(&D_8020FE80)+0x3F58)))[D_8020C038][*D_80209204]))))[2];
     if (x != 0xFF) {
-        D_8020FE80.b[D_8020C038][x].s[0] = 0xFF;
-        D_8020FE80.a[D_8020C038][*D_80209204].b[2] = 0xFF;
+        ((u16*)((char*)(&(((char (*)[100][18])(((char*)(&D_8020FE80)+0x424E)))[D_8020C038][x]))))[0] = 0xFF;
+        ((u8*)((char*)(&(((char (*)[11][6])(((char*)(&D_8020FE80)+0x3F58)))[D_8020C038][*D_80209204]))))[2] = 0xFF;
     }
-    x = D_8020FE80.a[D_8020C038][*D_80209204].b[3];
+    x = ((u8*)((char*)(&(((char (*)[11][6])(((char*)(&D_8020FE80)+0x3F58)))[D_8020C038][*D_80209204]))))[3];
     if (x != 0xFF) {
-        D_8020FE80.b[D_8020C038][x].s[0] = 0xFF;
-        D_8020FE80.a[D_8020C038][*D_80209204].b[3] = 0xFF;
+        ((u16*)((char*)(&(((char (*)[100][18])(((char*)(&D_8020FE80)+0x424E)))[D_8020C038][x]))))[0] = 0xFF;
+        ((u8*)((char*)(&(((char (*)[11][6])(((char*)(&D_8020FE80)+0x3F58)))[D_8020C038][*D_80209204]))))[3] = 0xFF;
     }
 }

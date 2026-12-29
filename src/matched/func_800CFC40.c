@@ -1,5 +1,10 @@
-typedef struct { char pad[0x188]; int i188; char pad2[0x34]; int i1C0; } B;
-extern B *D_8020AD60;
+/* Converted wave180 w1 tranche 10: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
 extern void func_800CEA90();
 extern void func_800CEB18();
 extern void func_800CED3C();
@@ -13,7 +18,7 @@ extern void func_800CF924();
 extern void func_800CFAC8();
 extern void func_800CFC08();
 void func_800CFC40(void) {
-    switch (D_8020AD60->i1C0) {
+    switch ((D_8020AD60->unk1C0)) {
     case 0: func_800CEA90(); break;
     case 1: func_800CEB18(); break;
     case 2: func_800CED3C(); break;
@@ -28,8 +33,8 @@ void func_800CFC40(void) {
     case 11: func_800CFAC8(); break;
     case 12: func_800CFC08(); break;
     default:
-        if (D_8020AD60->i188 < 9) {
-            D_8020AD60->i188++;
+        if ((D_8020AD60->unk188) < 9) {
+            (D_8020AD60->unk188)++;
         }
         break;
     }

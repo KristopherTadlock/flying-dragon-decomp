@@ -1,5 +1,9 @@
-typedef unsigned char u8;
-typedef signed int s32;
+/* Converted wave180 w1 tranche 10: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
 u8 func_800D8A0C(s32 arg0, u8 *arg1) {
     u8 var;
     switch (arg0) {

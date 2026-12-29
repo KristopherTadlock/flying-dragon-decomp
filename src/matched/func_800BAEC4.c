@@ -1,20 +1,21 @@
-extern int D_8020C038;
-typedef struct { char pad[6]; unsigned short unk6; char pad2[6]; } E1;
-typedef struct { char pad[0x5058]; E1 arr[2][100]; } S1;
-typedef struct { char pad[6]; unsigned short unk6; char pad2[0xA]; } E2;
-typedef struct { char pad[0x4248]; E2 arr[2][100]; } S2;
-extern S1 D_8020FE80;
+/* Converted wave180 w1 tranche 10: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
 int func_800BAEC4(unsigned char arg0) {
     int i;
     if (arg0 >= 0x64) {
         for (i = 0; i < 100; i++) {
-            if (D_8020FE80.arr[D_8020C038][i].unk6 == arg0) {
+            if ((*((u16*)((char*)(((char*)(((char*)(&D_8020FE80)+0x5058))+(D_8020C038)*1400+(i)*14))+0x6))) == arg0) {
                 return 1;
             }
         }
     } else {
         for (i = 0; i < 100; i++) {
-            if (((S2 *)&D_8020FE80)->arr[D_8020C038][i].unk6 == arg0) {
+            if ((*((u16*)((char*)(((char*)(((char*)(((char *)&D_8020FE80))+0x4248))+(D_8020C038)*1800+(i)*18))+0x6))) == arg0) {
                 return 1;
             }
         }

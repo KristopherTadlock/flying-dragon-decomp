@@ -1,9 +1,13 @@
-typedef int s32;
-struct S { s32 unk0; s32 unk4; };
-extern s32 D_8012DFD0[];
-void func_800C90C8(struct S **arg0, s32 arg1) {
-    struct S *temp;
+/* Converted wave180 w1 tranche 10: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
+void func_800C90C8(Gfx **arg0, s32 arg1) {
+    Gfx *temp;
     temp = (*arg0)++;
-    temp->unk0 = 0x06000000;
-    temp->unk4 = D_8012DFD0[arg1] + 0x80000000;
+    (*((s32*)((char*)(temp)))) = 0x06000000;
+    (*((s32*)((char*)(temp)+0x4))) = D_8012DFD0[arg1] + 0x80000000;
 }

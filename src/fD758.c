@@ -15,24 +15,24 @@ void func_800A30D0(void) {
     (D_8016B468[i].unk0) = (D_8016B468[i].unk10);
 }
 
-typedef struct { int unk0; char pad[0x2D4]; } S_func_800A3138;
-extern unsigned short *D_8016B434_func_800A3138;
-extern int D_8016B438_func_800A3138;
-extern S_func_800A3138 *D_801224C0_func_800A3138;
-void func_800AFCA0_func_800A3138(S_func_800A3138 *, int, int);
-void func_800B06C0_func_800A3138(S_func_800A3138 *, int, int);
-void func_800B085C_func_800A3138(S_func_800A3138 *);
-void func_800B103C_func_800A3138(S_func_800A3138 *);
+/* Converted wave180 w1 tranche 10: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+
+void func_800AFCA0(Struct_801224C0 *, int, int);
+void func_800B06C0(Struct_801224C0 *, int, int);
+void func_800B085C_func_800A3138(Struct_801224C0 *);
+void func_800B103C_func_800A3138(Struct_801224C0 *);
 void func_800A3138(void) {
-    S_func_800A3138 *s;
-    struct { int a; int b; int c; } temp_func_800A3138;
+    Struct_801224C0 *s;
+    Struct_D_8012C3C4 temp;
     int idx;
-    idx = D_8016B438_func_800A3138 >> 6;
-    s = &D_801224C0_func_800A3138[idx];
-    temp_func_800A3138.b = *D_8016B434_func_800A3138++;
-    if (s->unk0 != -1) {
-        func_800AFCA0_func_800A3138(s, temp_func_800A3138.b, 0);
-        func_800B06C0_func_800A3138(s, temp_func_800A3138.b, 0);
+    idx = D_8016B438 >> 6;
+    s = &D_801224C0[idx];
+    (temp.unk4) = *D_8016B434++;
+    if ((s->unk0) != -1) {
+        func_800AFCA0(s, (temp.unk4), 0);
+        func_800B06C0(s, (temp.unk4), 0);
         func_800B085C_func_800A3138(s);
         func_800B103C_func_800A3138(s);
     }

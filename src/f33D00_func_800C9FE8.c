@@ -1,20 +1,23 @@
-#include "common.h"
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
 
- 
-struct B_func_800C9FE8 { char pad[8]; f32 unk8; f32 unkC; f32 unk10; };
-struct A_func_800C9FE8 { char pad[0x14]; s32 unk14; char pad2[0x34-0x18]; f32 unk34; f32 unk38; f32 unk3C; s32 unk40; char pad3[0x70-0x44]; s32 unk70; struct B_func_800C9FE8 *unk74; };
+/* Converted wave180 w1 tranche 10: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+
 f32 func_80102420(f32, f32);
 f32 func_80102590(f32);
-void func_800C9010_func_800C9FE8(s32, s32, s32, s32, s32, s32, struct B_func_800C9FE8 *, f32, s32, s32);
-s32 func_800C9FE8(struct A_func_800C9FE8 *arg0) {
+void func_800C9010(s32, s32, s32, s32, s32, s32, char *, f32, s32, s32);
+s32 func_800C9FE8(char *arg0) {
     f32 *p;
     s32 ret;
-    p = &arg0->unk74->unk8;
+    p = &(*((f32*)((char*)((*((char**)((char*)(arg0)+0x74))))+0x8)));
     if (p[0] == 0.0f) {
         return 1;
     }
-    arg0->unk34 -= p[0] * func_80102420(p[2] * 3.141592653589793 / 180.0, 0.0f);
-    arg0->unk3C += p[0] * func_80102590(p[2] * 3.141592653589793 / 180.0);
+    (*((f32*)((char*)(arg0)+0x34))) -= p[0] * func_80102420(p[2] * 3.141592653589793 / 180.0, 0.0f);
+    (*((f32*)((char*)(arg0)+0x3C))) += p[0] * func_80102590(p[2] * 3.141592653589793 / 180.0);
     if (p[0] > 0.0f) {
         p[1] -= p[0];
     } else {
@@ -23,11 +26,11 @@ s32 func_800C9FE8(struct A_func_800C9FE8 *arg0) {
     if (p[1] < 0.0f) {
         p[1] = 0.0f;
     }
-    if (arg0->unk38 < 0.0f) {
-        arg0->unk38 = 0.0f;
+    if ((*((f32*)((char*)(arg0)+0x38))) < 0.0f) {
+        (*((f32*)((char*)(arg0)+0x38))) = 0.0f;
         p[1] = 0.0f;
-        if ((arg0->unk40 & 0x3FF) != 0) {
-            func_800C9010_func_800C9FE8(0, arg0->unk40 & 0x3FF & 0xFFFF, 1, 0, 0, arg0->unk70, arg0->unk74, p[2], 0, arg0->unk14);
+        if (((*((s32*)((char*)(arg0)+0x40))) & 0x3FF) != 0) {
+            func_800C9010(0, (*((s32*)((char*)(arg0)+0x40))) & 0x3FF & 0xFFFF, 1, 0, 0, (*((s32*)((char*)(arg0)+0x70))), (*((char**)((char*)(arg0)+0x74))), p[2], 0, (*((s32*)((char*)(arg0)+0x14))));
         }
     }
     ret = p[1] != 0.0f ? 1 : 0;

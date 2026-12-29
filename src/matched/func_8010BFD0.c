@@ -1,25 +1,22 @@
-typedef int s32;
-typedef long long s64;
-typedef struct Node {
-    struct Node *next;
-    struct Node *prev;
-    s64 interval;
-    s64 remaining;
-    void *mq;
-    void *msg;
-} Node;
+/* Converted wave180 w1 tranche 10: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept.
+   Tentative definition kept: -O1 codegen for the s64 store differs
+   for an extern declaration; gen_src renames it to the alias. */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
 s64 D_8020EAA0;
-extern s32 D_8020EAA8;
-extern s32 D_8020EAAC;
-extern Node *D_801343C0;
+
 void func_8010BFD0(void) {
     D_8020EAA0 = 0;
     D_8020EAA8 = 0;
     D_8020EAAC = 0;
-    D_801343C0->prev = D_801343C0;
-    D_801343C0->next = D_801343C0->prev;
-    D_801343C0->remaining = 0;
-    D_801343C0->interval = D_801343C0->remaining;
-    D_801343C0->mq = 0;
-    D_801343C0->msg = 0;
+    (*((Struct_D_801343C0**)((char*)(D_801343C0)+0x4))) = D_801343C0;
+    (*((Struct_D_801343C0**)((char*)(D_801343C0)))) = (*((Struct_D_801343C0**)((char*)(D_801343C0)+0x4)));
+    (*((s64*)((char*)(D_801343C0)+0x10))) = 0;
+    (*((s64*)((char*)(D_801343C0)+0x8))) = (*((s64*)((char*)(D_801343C0)+0x10)));
+    (D_801343C0->unk18) = 0;
+    (D_801343C0->unk1C) = 0;
 }

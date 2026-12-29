@@ -1,6 +1,12 @@
-typedef struct { char pad[4]; int unk4; } S;
+/* Converted wave180 w1 tranche 10: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
 int func_8010C700(void);
-int func_80104610(S *arg0) {
+int func_80104610(char *arg0) {
     int v;
     int r;
     v = func_8010C700();
@@ -10,8 +16,8 @@ int func_80104610(S *arg0) {
         r = 0;
     }
     if (v & 0x80) {
-        arg0->unk4 |= r;
-        arg0->unk4 &= ~2;
+        (*((s32*)((char*)(arg0)+0x4))) |= r;
+        (*((s32*)((char*)(arg0)+0x4))) &= ~2;
     }
     return r;
 }

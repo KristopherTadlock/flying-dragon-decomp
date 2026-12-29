@@ -1,24 +1,23 @@
-typedef struct Node Node;
-typedef struct Inner Inner;
-typedef struct Outer Outer;
-struct Node { int unk0; int unk4; short unk8; short unkA; float unkC; };
-struct Inner { char pad[0xC]; void *unkC; char pad2[0xC8]; int unkD8; };
-struct Outer { char pad[8]; Inner *unk8; char pad2[0xE]; short unk1A; char pad3[2]; };
-typedef struct { char pad[8]; void (*unk8)(void *, int, Node *, Outer *); } Obj;
-typedef struct { char pad[0x1C]; int unk1C; } Arg0;
-Node *func_80107F40(void);
-void func_80113480(Arg0 *arg0, Outer *arg1, float arg2) {
-    Node *v;
-    Obj *o;
-    if (arg1->unk8 != 0) {
+/* Converted wave180 w1 tranche 10: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
+Struct_D_801224CC *func_80107F40(void);
+void func_80113480(Struct_D_801343C0 *arg0, Struct_D_801343C0 *arg1, float arg2) {
+    Struct_D_801224CC *v;
+    Struct_D_8012C3C4 *o;
+    if ((*((char**)((char*)(arg1)+0x8))) != 0) {
         v = func_80107F40();
         if (v != 0) {
-            v->unk4 = arg0->unk1C + arg1->unk8->unkD8;
-            v->unk8 = 7;
-            v->unkC = arg2;
-            v->unk0 = 0;
-            o = arg1->unk8->unkC;
-            o->unk8(o, 3, v, arg1);
+            (*((s32*)((char*)(v)+0x4))) = (*((s32*)((char*)((*((char**)((char*)(arg1)+0x8))))+0xD8)))+ (*((s32*)((char*)(arg0)+0x1C))) ;
+            (*((s16*)((char*)(v)+0x8))) = 7;
+            (*((f32*)((char*)(v)+0xC))) = arg2;
+            (*((s32*)((char*)(v)))) = 0;
+            o = (*((void**)((char*)((*((char**)((char*)(arg1)+0x8))))+0xC)));
+            (*((void (**)(void *, int, Struct_D_801224CC *, Struct_D_801343C0 *))((char*)(o)+0x8)))(o, 3, v, arg1);
         }
     }
 }

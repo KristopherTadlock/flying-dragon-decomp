@@ -1,6 +1,10 @@
-#include "common.h"
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
 
-extern int D_801343B0_func_8010C3D0;
+/* Converted wave180 w1 tranche 10: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+
 int func_8010C3D0(void) {
-    return D_801343B0_func_8010C3D0;
+    return (D_801343B0);
 }

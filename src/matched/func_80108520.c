@@ -1,6 +1,9 @@
+/* Converted wave180 w1 tranche 10: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
 
-typedef unsigned char u8;
-extern u8 D_80134300;
 int func_801115B0(void);
 int func_80104C50(void *);
 int func_80108520(void *a0, int a1) {

@@ -1035,3 +1035,24 @@ Overlay0 12 revisits plateau (F12C 8/2 stands).
 Largest six fresh-lever: A7708 bd1923->1619 exact
 len, F5A8C honest 3554->3529, others seed.
 Candidates wave179-w1..w6.tar.gz.
+
+Wave 180 (2026-12-28): 0 exact (3rd consecutive
+zero). Combined unchanged 1429/1862 (76.7%),
+391388/843124 (46.4%) + 39 asm-documented. Header
+tranche 10: 194 exact + 6 TU conversions = 965
+cumulative converted; remaining pool 59+2.
+Structs/globals additions applied. Prototypes.h
+v7 (731/759 standalone exact) + 9 definition edits
+applied; pilot adoption deferred: prototypes.h in
+a piece conflicts with neighbours' local protos
+(piece compile fail) — adoption must be piece-aware.
+Permuter built (61k compiles): closers invariant
+at 5-9k variants/function, 14C90 bd29->27 only;
+audiocore masked6 invariant under permuter too.
+TU: seqp frame-locals can't close layout; envmixer
+10974 bd197/10E8C 1020 gain; FFDC 463 flagged.
+Overlay1 largest plateau (36554 seed type bug fix
+612->600). Data inventory docs/data-inventory.md:
+11.74MB data, bin pool 97%, no compression magic,
+asset directory 52.2% decoded, extraction order
+recorded. Candidates wave180-w1..w6.tar.gz.

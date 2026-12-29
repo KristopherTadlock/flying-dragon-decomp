@@ -102,23 +102,10 @@ void func_800CB8C0(void) { D_8020ACC0 = 1; }
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f355E0/func_800CB8D0.s")
 
+/* Converted wave180 w1 tranche 10: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
 
-
-
-
-
-
-
-
-typedef struct { u16 f[9]; } A_func_800CBB80;
-typedef struct { u16 f[7]; } B_func_800CBB80;
-typedef struct { char pad[0x424E]; A_func_800CBB80 a[2][100]; B_func_800CBB80 b[2][100]; u8 c[2][11][15]; } S_func_800CBB80;
-extern S_func_800CBB80 D_8020FE80_func_800CBB80;
-extern s32 D_8035EAE4_func_800CBB80;
-extern u16 D_8012E534_func_800CBB80[];
-extern u16 D_8012E540_func_800CBB80[];
-extern u16 D_8012E5E4_func_800CBB80[];
-extern u16 D_8012E65A_func_800CBB80;
 void func_8009B2A4_func_800CBB80(s32, s32);
 void func_800BE0F4_func_800CBB80(s32);
 void func_800A1CF4_func_800CBB80(void *);
@@ -128,68 +115,63 @@ void func_800CBB80(void) {
     s32 k;
     u16 *src;
     u16 val;
-    D_8035EAE4_func_800CBB80 = 0;
+    D_8035EAE4 = 0;
     func_8009B2A4_func_800CBB80(1, 0x63);
     for (i = 0; i < 2; i++) {
-    if (&D_8012E534_func_800CBB80) {}
+    if (&D_8012E534) {}
         for (j = 0; j < 100; j++) {
-            D_8020FE80_func_800CBB80.a[i][j].f[0] = 0xFF;
-            D_8020FE80_func_800CBB80.a[i][j].f[1] = 0;
-            D_8020FE80_func_800CBB80.a[i][j].f[8] = 0;
+            ((u16*)((char*)(&(((char (*)[100][18])(((char*)(&D_8020FE80)+0x424E)))[i][j]))))[0] = 0xFF;
+            ((u16*)((char*)(&(((char (*)[100][18])(((char*)(&D_8020FE80)+0x424E)))[i][j]))))[1] = 0;
+            ((u16*)((char*)(&(((char (*)[100][18])(((char*)(&D_8020FE80)+0x424E)))[i][j]))))[8] = 0;
         }
         j = 0;
         do {
-            val = D_8012E540_func_800CBB80[j];
-            D_8020FE80_func_800CBB80.a[i][j].f[0] = val;
-            D_8035EAE4_func_800CBB80 = val;
+            val = D_8012E540[j];
+            ((u16*)((char*)(&(((char (*)[100][18])(((char*)(&D_8020FE80)+0x424E)))[i][j]))))[0] = val;
+            D_8035EAE4 = val;
             func_800BE0F4_func_800CBB80(val);
             for (k = 0; k < 6; k++) {
-                D_8020FE80_func_800CBB80.a[i][j].f[k + 2] = D_8012E534_func_800CBB80[k];
+                ((u16*)((char*)(&(((char (*)[100][18])(((char*)(&D_8020FE80)+0x424E)))[i][j]))))[k + 2] = D_8012E534[k];
             }
             j++;
-        } while (D_8012E5E4_func_800CBB80 != &D_8012E540_func_800CBB80[j]);
+        } while (D_8012E5E4 != &D_8012E540[j]);
     }
     for (i = 0; i < 2; i++) {
         for (j = 0; j < 100; j++) {
-            D_8020FE80_func_800CBB80.b[i][j].f[0] = 0xFF;
+            ((u16*)((char*)(&(((char (*)[100][14])(((char*)(&D_8020FE80)+0x505E)))[i][j]))))[0] = 0xFF;
         }
         j = 0;
         do {
-            val = D_8012E5E4_func_800CBB80[j];
-            D_8020FE80_func_800CBB80.b[i][j].f[0] = val;
-            D_8035EAE4_func_800CBB80 = val;
+            val = D_8012E5E4[j];
+            ((u16*)((char*)(&(((char (*)[100][14])(((char*)(&D_8020FE80)+0x505E)))[i][j]))))[0] = val;
+            D_8035EAE4 = val;
             func_800BE0F4_func_800CBB80(val);
             for (k = 0; k < 6; k++) {
-                D_8020FE80_func_800CBB80.b[i][j].f[k + 1] = D_8012E534_func_800CBB80[k];
+                ((u16*)((char*)(&(((char (*)[100][14])(((char*)(&D_8020FE80)+0x505E)))[i][j]))))[k + 1] = D_8012E534[k];
             }
             j++;
-        } while (&D_8012E65A_func_800CBB80 != &D_8012E5E4_func_800CBB80[j]);
+        } while (&D_8012E65A != &D_8012E5E4[j]);
     }
     for (i = 0; i < 2; i++) {
         for (j = 0; j < 11; j++) {
             for (k = 0; k < 15; k++) {
-                D_8020FE80_func_800CBB80.c[i][j][k] = 0xFF;
+                ((u8 (*)[11][15])((char*)(&D_8020FE80)+0x5B4E))[i][j][k] = 0xFF;
             }
         }
         for (j = 0; j < 11; j++) {
-            D_8020FE80_func_800CBB80.c[i][j][0] = 0xC1;
+            ((u8 (*)[11][15])((char*)(&D_8020FE80)+0x5B4E))[i][j][0] = 0xC1;
         }
     }
     func_800BE0F4_func_800CBB80(0xC1);
-    func_800A1CF4_func_800CBB80(&D_8020FE80_func_800CBB80);
+    func_800A1CF4_func_800CBB80(((char*)&D_8020FE80));
 }
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f355E0/func_800CBE50.s")
 
+/* Converted wave180 w1 tranche 10: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
 
-
-
-
-typedef struct { u16 f[9]; } A_func_800CC0C0;
-typedef struct { u16 f[7]; } B_func_800CC0C0;
-typedef struct { char pad[0x11EC]; u16 unk11EC; u16 unk11EE; char pad2[0x424E - 0x11F0]; A_func_800CC0C0 a[2][100]; B_func_800CC0C0 b[2][100]; u8 c[2][11][15]; s32 d[2][7]; } S_func_800CC0C0;
-extern S_func_800CC0C0 D_8020FE80_func_800CC0C0;
-extern u16 D_8012E528_func_800CC0C0[];
 void func_800A1CF4_func_800CC0C0(void *);
 void func_800CC0C0(void) {
     s32 i;
@@ -197,43 +179,34 @@ void func_800CC0C0(void) {
     s32 k;
     for (i = 0; i < 2; i++) {
         for (j = 0; j < 100; j++) {
-            D_8020FE80_func_800CC0C0.a[i][j].f[0] = j;
-            D_8020FE80_func_800CC0C0.a[i][j].f[1] = 0;
-            D_8020FE80_func_800CC0C0.a[i][j].f[8] = 0;
+            ((u16*)((char*)(&(((char (*)[100][18])(((char*)(&D_8020FE80)+0x424E)))[i][j]))))[0] = j;
+            ((u16*)((char*)(&(((char (*)[100][18])(((char*)(&D_8020FE80)+0x424E)))[i][j]))))[1] = 0;
+            ((u16*)((char*)(&(((char (*)[100][18])(((char*)(&D_8020FE80)+0x424E)))[i][j]))))[8] = 0;
             for (k = 0; k < 6; k++) {
-                D_8020FE80_func_800CC0C0.a[i][j].f[k + 2] = D_8012E528_func_800CC0C0[k];
+                ((u16*)((char*)(&(((char (*)[100][18])(((char*)(&D_8020FE80)+0x424E)))[i][j]))))[k + 2] = D_8012E528[k];
             }
         }
     }
     for (i = 0; i < 2; i++) {
         for (j = 0; j < 85; j++) {
-            D_8020FE80_func_800CC0C0.b[i][j].f[0] = j + 100;
+            ((u16*)((char*)(&(((char (*)[100][14])(((char*)(&D_8020FE80)+0x505E)))[i][j]))))[0] = j + 100;
             for (k = 0; k < 6; k++) {
-                D_8020FE80_func_800CC0C0.b[i][j].f[k + 1] = D_8012E528_func_800CC0C0[k];
+                ((u16*)((char*)(&(((char (*)[100][14])(((char*)(&D_8020FE80)+0x505E)))[i][j]))))[k + 1] = D_8012E528[k];
             }
         }
     }
     for (i = 0; i < 2; i++) {
         for (j = 0; j < 7; j++) {
-            D_8020FE80_func_800CC0C0.d[i][j] = -1;
+            ((s32 (*)[7])((char*)(&D_8020FE80)+0x5C98))[i][j] = -1;
         }
     }
-    func_800A1CF4_func_800CC0C0(&D_8020FE80_func_800CC0C0);
+    func_800A1CF4_func_800CC0C0(&D_8020FE80);
 }
 
+/* Converted wave180 w1 tranche 10: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
 
-
-
-
-
-
-
-
-typedef struct { u16 f[9]; } A_func_800CC26C;
-typedef struct { u16 f[7]; } B_func_800CC26C;
-typedef struct { char pad[0x11EC]; u16 unk11EC; u16 unk11EE; char pad2[0x424E - 0x11F0]; A_func_800CC26C a[2][100]; B_func_800CC26C b[2][100]; u8 c[2][11][15]; s32 d[2][7]; } S_func_800CC26C;
-extern S_func_800CC26C D_8020FE80_func_800CC26C;
-extern u16 D_8012E528_func_800CC26C[];
 void func_800A1CF4_func_800CC26C(void *);
 void func_800CC26C(void) {
     s32 i;
@@ -241,35 +214,35 @@ void func_800CC26C(void) {
     s32 k;
     for (i = 0; i < 2; i++) {
         for (j = 0; j < 100; j++) {
-            D_8020FE80_func_800CC26C.a[i][j].f[0] = j;
-            D_8020FE80_func_800CC26C.a[i][j].f[1] = 0;
-            D_8020FE80_func_800CC26C.a[i][j].f[8] = 0;
+            ((u16 (*)[100][9])((char*)(&D_8020FE80)+0x424E))[i][j][0] = j;
+            ((u16 (*)[100][9])((char*)(&D_8020FE80)+0x424E))[i][j][1] = 0;
+            ((u16 (*)[100][9])((char*)(&D_8020FE80)+0x424E))[i][j][8] = 0;
             for (k = 0; k < 6; k++) {
-                D_8020FE80_func_800CC26C.a[i][j].f[k + 2] = D_8012E528_func_800CC26C[k];
+                ((u16 (*)[100][9])((char*)(&D_8020FE80)+0x424E))[i][j][k + 2] = D_8012E528[k];
             }
         }
     }
     for (i = 0; i < 2; i++) {
         for (j = 0; j < 85; j++) {
-            D_8020FE80_func_800CC26C.b[i][j].f[0] = j + 100;
+            ((u16 (*)[100][7])((char*)(&D_8020FE80)+0x505E))[i][j][0] = j + 100;
             for (k = 0; k < 6; k++) {
-                D_8020FE80_func_800CC26C.b[i][j].f[k + 1] = D_8012E528_func_800CC26C[k];
+                ((u16 (*)[100][7])((char*)(&D_8020FE80)+0x505E))[i][j][k + 1] = D_8012E528[k];
             }
         }
     }
     for (i = 0; i < 2; i++) {
         for (j = 0; j < 11; j++) {
             for (k = 0; k < 15; k++) {
-                D_8020FE80_func_800CC26C.c[i][j][k] = 0xB9 + k;
+                ((u8 (*)[11][15])((char*)(&D_8020FE80)+0x5B4E))[i][j][k] = 0xB9 + k;
             }
         }
     }
     for (i = 0; i < 2; i++) {
         for (j = 0; j < 7; j++) {
-            D_8020FE80_func_800CC26C.d[i][j] = -1;
+            ((s32 (*)[7])((char*)(&D_8020FE80)+0x5C98))[i][j] = -1;
         }
     }
-    D_8020FE80_func_800CC26C.unk11EC = D_8020FE80_func_800CC26C.unk11EE = 0x270F;
-    func_800A1CF4_func_800CC26C(&D_8020FE80_func_800CC26C);
+    (*((u16*)((char*)(&D_8020FE80)+0x11EC))) = (*((u16*)((char*)(&D_8020FE80)+0x11EE))) = 0x270F;
+    func_800A1CF4_func_800CC26C(&D_8020FE80);
 }
 void func_800CC26C_stub(void) {}

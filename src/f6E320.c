@@ -6,7 +6,7 @@
    by shared headers; unanchored/named fields via canonical unkXX or
    byte-offset exception views. Local prototypes kept. */
 
-void func_80103720(float mf[4][4], char *m) {
+s32 func_80103720(float mf[4][4], char *m) {
     int *ip;
     int *fp;
     int i;
@@ -28,7 +28,7 @@ void func_80103720(float mf[4][4], char *m) {
 /* Converted wave179 w1 tranche 9: local typedefs/externs replaced by
    shared headers; local prototypes kept (prototypes.h not adopted). */
 
-void func_80103820(float m[4][4]) {
+s32 func_80103820(float m[4][4]) {
     int i;
     int j;
     for (i = 0; i < 4; i++) {

@@ -1,15 +1,9 @@
-typedef unsigned char u8;
-extern u8 D_80123138;
-extern int D_80129298;
-extern int D_8012929C;
-extern int D_8013FA24;
-extern u8 D_8016B4B8[];
-extern int D_8016B4CC;
-extern int D_8016B4D0;
-extern int D_8016B4DC;
-extern int D_802082A4;
-extern int D_802082BC;
-extern int D_802082C0;
+/* Converted wave180 w1 tranche 10: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
 void func_80096450(int);
 void func_80098A80(int, int);
 void func_80098E8C(void);

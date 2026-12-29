@@ -1,13 +1,19 @@
-typedef struct N { struct N *next; } N;
-void func_8010B330(N *h, N *n) {
-    register N *p = h;
-    register N *q = p->next;
+/* Converted wave180 w1 tranche 10: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
+void func_8010B330(char *h, char *n) {
+    register char *p = h;
+    register char *q = (*((char**)((char*)(p))));
     while (q != 0) {
         if (q == n) {
-            p->next = n->next;
+            (*((char**)((char*)(p)))) = (*((char**)((char*)(n))));
             return;
         }
         p = q;
-        q = p->next;
+        q = (*((char**)((char*)(p))));
     }
 }

@@ -1,28 +1,24 @@
-typedef unsigned int u32; typedef signed int s32; typedef unsigned long long u64;
-typedef struct Node {
-    struct Node *next;
-    struct Node *prev;
-    u64 unk8;
-    u64 unk10;
-    void *unk18;
-    s32 unk1C;
-} Node;
-extern Node *D_801343C0;
-extern u32 D_8020EAB0;
+/* Converted wave180 w1 tranche 10: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
 void func_80114240(s32);
 u32 func_8010C6E0(void);
 void func_8010C1D4(u64);
 void func_80104470(void *, s32, s32);
-void func_8010C248(Node *);
+void func_8010C248(Struct_D_801343C0 *);
 void func_8010C05C(void) {
-    Node *node;
+    Struct_D_801343C0 *node;
     u32 now;
     u32 elapsed;
-    if (D_801343C0->next == D_801343C0) {
+    if ((*((Struct_D_801343C0**)((char*)(D_801343C0)))) == D_801343C0) {
         return;
     }
     while (1) {
-        node = D_801343C0->next;
+        node = (*((Struct_D_801343C0**)((char*)(D_801343C0))));
         if (node == D_801343C0) {
             func_80114240(0);
             D_8020EAB0 = 0;
@@ -31,20 +27,20 @@ void func_8010C05C(void) {
         now = func_8010C6E0();
         elapsed = now - D_8020EAB0;
         D_8020EAB0 = now;
-        if (elapsed < node->unk10) {
-            node->unk10 -= elapsed;
-            func_8010C1D4(node->unk10);
+        if (elapsed < (node->unk10)) {
+            (node->unk10) -= elapsed;
+            func_8010C1D4((node->unk10));
             return;
         }
-        node->prev->next = node->next;
-        node->next->prev = node->prev;
-        node->next = 0;
-        node->prev = 0;
-        if (node->unk18 != 0) {
-            func_80104470(node->unk18, node->unk1C, 0);
+        (*((Struct_D_801343C0**)((char*)((*((Struct_D_801343C0**)((char*)(node)+0x4))))))) = (*((Struct_D_801343C0**)((char*)(node))));
+        (*((Struct_D_801343C0**)((char*)((*((Struct_D_801343C0**)((char*)(node)))))+0x4))) = (*((Struct_D_801343C0**)((char*)(node)+0x4)));
+        (*((Struct_D_801343C0**)((char*)(node)))) = 0;
+        (*((Struct_D_801343C0**)((char*)(node)+0x4))) = 0;
+        if ((node->unk18) != 0) {
+            func_80104470((node->unk18), (*((s32*)((char*)(node)+0x1C))), 0);
         }
-        if (node->unk8 != 0) {
-            node->unk10 = node->unk8;
+        if ((node->unk8) != 0) {
+            (node->unk10) = (node->unk8);
             func_8010C248(node);
         }
     }

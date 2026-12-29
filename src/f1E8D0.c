@@ -6,74 +6,63 @@
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f1E8D0/func_800B3F88.s")
 
-typedef struct { short unk0; short unk2; } S_func_800B4048;
-extern S_func_800B4048 D_8012A788_func_800B4048[];
+/* Converted wave180 w1 tranche 10: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+
 int func_800B4048(int arg0) {
-    return D_8012A788_func_800B4048[arg0].unk0;
+    return (*((s16*)((char*)(((char*)&D_8012A788+(arg0)*4)))));
 }
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f1E8D0/func_800B405C.s")
 
-typedef struct {
-    char pad[3];
-    unsigned char unk3;
-    char pad2[1];
-    unsigned char unk5;
-    char pad3[2];
-    int unk8;
-    char pad4[4];
-} E_func_800B40E4;
-typedef struct {
-    char pad[0x1A4];
-    unsigned char unk1A4;
-    char pad2[0x67];
-    E_func_800B40E4 unk20C[13];
-    char pad3[0x180];
-} S_func_800B40E4;
-extern S_func_800B40E4 D_8020B780_func_800B40E4[];
+/* Converted wave180 w1 tranche 10: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+
 unsigned char func_800B40E4(int arg0, unsigned char *arg1, unsigned char *arg2, unsigned char *arg3) {
-    S_func_800B40E4 *p;
-    p = &D_8020B780_func_800B40E4[arg0];
-    arg1[0] = p->unk20C[0].unk5;
-    arg2[0] = p->unk20C[0].unk3;
-    arg3[0] = p->unk20C[0].unk8;
-    arg1[1] = p->unk20C[1].unk5;
-    arg2[1] = p->unk20C[1].unk3;
-    arg3[1] = p->unk20C[1].unk8;
-    arg1[2] = p->unk20C[2].unk5;
-    arg2[2] = p->unk20C[2].unk3;
-    arg3[2] = p->unk20C[2].unk8;
-    arg1[3] = p->unk20C[3].unk5;
-    arg2[3] = p->unk20C[3].unk3;
-    arg3[3] = p->unk20C[3].unk8;
-    arg1[4] = p->unk20C[4].unk5;
-    arg2[4] = p->unk20C[4].unk3;
-    arg3[4] = p->unk20C[4].unk8;
-    arg1[5] = p->unk20C[5].unk5;
-    arg2[5] = p->unk20C[5].unk3;
-    arg3[5] = p->unk20C[5].unk8;
-    arg1[6] = p->unk20C[6].unk5;
-    arg2[6] = p->unk20C[6].unk3;
-    arg3[6] = p->unk20C[6].unk8;
-    arg1[7] = p->unk20C[7].unk5;
-    arg2[7] = p->unk20C[7].unk3;
-    arg3[7] = p->unk20C[7].unk8;
-    arg1[8] = p->unk20C[8].unk5;
-    arg2[8] = p->unk20C[8].unk3;
-    arg3[8] = p->unk20C[8].unk8;
-    arg1[9] = p->unk20C[9].unk5;
-    arg2[9] = p->unk20C[9].unk3;
-    arg3[9] = p->unk20C[9].unk8;
-    arg1[10] = p->unk20C[10].unk5;
-    arg2[10] = p->unk20C[10].unk3;
-    arg3[10] = p->unk20C[10].unk8;
-    arg1[11] = p->unk20C[11].unk5;
-    arg2[11] = p->unk20C[11].unk3;
-    arg3[11] = p->unk20C[11].unk8;
-    arg1[12] = p->unk20C[12].unk5;
-    arg2[12] = p->unk20C[12].unk3;
-    arg3[12] = p->unk20C[12].unk8;
-    return p->unk1A4;
+    Struct_8020B780 *p;
+    p = &D_8020B780[arg0];
+    arg1[0] = (*((u8*)((char*)(((char*)(((char*)(p)+0x20C))+(0)*16))+0x5)));
+    arg2[0] = (*((u8*)((char*)(((char*)(((char*)(p)+0x20C))+(0)*16))+0x3)));
+    arg3[0] = (*((s32*)((char*)(((char*)(((char*)(p)+0x20C))+(0)*16))+0x8)));
+    arg1[1] = (*((u8*)((char*)(((char*)(((char*)(p)+0x20C))+(1)*16))+0x5)));
+    arg2[1] = (*((u8*)((char*)(((char*)(((char*)(p)+0x20C))+(1)*16))+0x3)));
+    arg3[1] = (*((s32*)((char*)(((char*)(((char*)(p)+0x20C))+(1)*16))+0x8)));
+    arg1[2] = (*((u8*)((char*)(((char*)(((char*)(p)+0x20C))+(2)*16))+0x5)));
+    arg2[2] = (*((u8*)((char*)(((char*)(((char*)(p)+0x20C))+(2)*16))+0x3)));
+    arg3[2] = (*((s32*)((char*)(((char*)(((char*)(p)+0x20C))+(2)*16))+0x8)));
+    arg1[3] = (*((u8*)((char*)(((char*)(((char*)(p)+0x20C))+(3)*16))+0x5)));
+    arg2[3] = (*((u8*)((char*)(((char*)(((char*)(p)+0x20C))+(3)*16))+0x3)));
+    arg3[3] = (*((s32*)((char*)(((char*)(((char*)(p)+0x20C))+(3)*16))+0x8)));
+    arg1[4] = (*((u8*)((char*)(((char*)(((char*)(p)+0x20C))+(4)*16))+0x5)));
+    arg2[4] = (*((u8*)((char*)(((char*)(((char*)(p)+0x20C))+(4)*16))+0x3)));
+    arg3[4] = (*((s32*)((char*)(((char*)(((char*)(p)+0x20C))+(4)*16))+0x8)));
+    arg1[5] = (*((u8*)((char*)(((char*)(((char*)(p)+0x20C))+(5)*16))+0x5)));
+    arg2[5] = (*((u8*)((char*)(((char*)(((char*)(p)+0x20C))+(5)*16))+0x3)));
+    arg3[5] = (*((s32*)((char*)(((char*)(((char*)(p)+0x20C))+(5)*16))+0x8)));
+    arg1[6] = (*((u8*)((char*)(((char*)(((char*)(p)+0x20C))+(6)*16))+0x5)));
+    arg2[6] = (*((u8*)((char*)(((char*)(((char*)(p)+0x20C))+(6)*16))+0x3)));
+    arg3[6] = (*((s32*)((char*)(((char*)(((char*)(p)+0x20C))+(6)*16))+0x8)));
+    arg1[7] = (*((u8*)((char*)(((char*)(((char*)(p)+0x20C))+(7)*16))+0x5)));
+    arg2[7] = (*((u8*)((char*)(((char*)(((char*)(p)+0x20C))+(7)*16))+0x3)));
+    arg3[7] = (*((s32*)((char*)(((char*)(((char*)(p)+0x20C))+(7)*16))+0x8)));
+    arg1[8] = (*((u8*)((char*)(((char*)(((char*)(p)+0x20C))+(8)*16))+0x5)));
+    arg2[8] = (*((u8*)((char*)(((char*)(((char*)(p)+0x20C))+(8)*16))+0x3)));
+    arg3[8] = (*((s32*)((char*)(((char*)(((char*)(p)+0x20C))+(8)*16))+0x8)));
+    arg1[9] = (*((u8*)((char*)(((char*)(((char*)(p)+0x20C))+(9)*16))+0x5)));
+    arg2[9] = (*((u8*)((char*)(((char*)(((char*)(p)+0x20C))+(9)*16))+0x3)));
+    arg3[9] = (*((s32*)((char*)(((char*)(((char*)(p)+0x20C))+(9)*16))+0x8)));
+    arg1[10] = (*((u8*)((char*)(((char*)(((char*)(p)+0x20C))+(10)*16))+0x5)));
+    arg2[10] = (*((u8*)((char*)(((char*)(((char*)(p)+0x20C))+(10)*16))+0x3)));
+    arg3[10] = (*((s32*)((char*)(((char*)(((char*)(p)+0x20C))+(10)*16))+0x8)));
+    arg1[11] = (*((u8*)((char*)(((char*)(((char*)(p)+0x20C))+(11)*16))+0x5)));
+    arg2[11] = (*((u8*)((char*)(((char*)(((char*)(p)+0x20C))+(11)*16))+0x3)));
+    arg3[11] = (*((s32*)((char*)(((char*)(((char*)(p)+0x20C))+(11)*16))+0x8)));
+    arg1[12] = (*((u8*)((char*)(((char*)(((char*)(p)+0x20C))+(12)*16))+0x5)));
+    arg2[12] = (*((u8*)((char*)(((char*)(((char*)(p)+0x20C))+(12)*16))+0x3)));
+    arg3[12] = (*((s32*)((char*)(((char*)(((char*)(p)+0x20C))+(12)*16))+0x8)));
+    return (p->unk1A4);
 }
 
 /* Converted wave179 w1 tranche 9: local struct/extern views replaced

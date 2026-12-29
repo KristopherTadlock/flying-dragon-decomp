@@ -2,23 +2,24 @@
 #include "structs.h"
 #include "globals.h"
 
-extern unsigned char D_8012FCE0_func_800D8AB0[];
+/* Converted wave180 w1 tranche 10: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
 
 unsigned char func_800D8AB0(unsigned char a, unsigned char c)
 {
     unsigned char i;
 
     i = 0;
-    if (D_8012FCE0_func_800D8AB0[i] != 0xFF) {
+    if (D_8012FCE0[i] != 0xFF) {
         do {
-            if (a == D_8012FCE0_func_800D8AB0[i] && c == D_8012FCE0_func_800D8AB0[i + 1]) {
+            if (a == D_8012FCE0[i] && c == D_8012FCE0[i + 1]) {
                 goto done;
             }
             i += 3;
-        } while (D_8012FCE0_func_800D8AB0[i] != 0xFF);
+        } while (D_8012FCE0[i] != 0xFF);
     }
 done:
-    return D_8012FCE0_func_800D8AB0[i + 2];
+    return (D_8012FCE0[i + 2]);
 }
 
 /* Converted wave179 w1 tranche 9: local struct/extern views replaced
@@ -43,16 +44,18 @@ u8 func_800D8B28(void *arg0, u8 arg1, u8 arg2) {
     return 0;
 }
 
-extern int D_8012FD4C_func_800D8BB4[];
+/* Converted wave180 w1 tranche 10: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+
 int func_800D8BB4(int arg0, int arg1) {
     int i;
     i = 0;
-    while (D_8012FD4C_func_800D8BB4[i] != 0xFF) {
-        if (D_8012FD4C_func_800D8BB4[i] == arg0 && D_8012FD4C_func_800D8BB4[i + 1] == arg1) goto done;
+    while (D_8012FD4C[i] != 0xFF) {
+        if (D_8012FD4C[i] == arg0 && D_8012FD4C[i + 1] == arg1) goto done;
         i += 3;
     }
 done:
-    return D_8012FD4C_func_800D8BB4[i + 2];
+    return (D_8012FD4C[i + 2]);
 }
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f436B0/func_800D8C18.s")
@@ -206,42 +209,40 @@ void func_800DAC34(char *arg0, char *arg1, char *arg2, char *arg3, char *arg4, c
     }
 }
 
-typedef struct {
-    char pad[0x84]; short unk84; char pad2[0x2B9-0x86]; unsigned char unk2B9;
-    char pad3[0x2F0-0x2BA]; int unk2F0; int unk2F4; char pad4[4]; int unk2FC;
-    char pad5[0x37C-0x300]; int unk37C;
-} S_func_800DACC0;
-extern S_func_800DACC0 *D_8020AD6C_func_800DACC0;
+/* Converted wave180 w1 tranche 10: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+
 void func_800AB9B4_func_800DACC0();
-void func_800DACC0(S_func_800DACC0 *a0, S_func_800DACC0 *a1) {
+void func_800DACC0(char *a0, char *a1) {
     int i;
     int mask;
-    int v = a0->unk2F0;
+    int v = (*((s32*)((char*)(a0)+0x2F0)));
     mask = 1;
     i = 0;
     do {
         if (v & mask) {
-            ((S_func_800DACC0 *)((char *)a0 + i * 4))->unk37C -= a1->unk84;
-            v = a0->unk2F0;
+            (*((s32*)((char*)(((char *)((char *)a0 + i * 4)))+0x37C))) -= (*((s16*)((char*)(a1)+0x84)));
+            v = (*((s32*)((char*)(a0)+0x2F0)));
         }
         i++;
         mask *= 2;
     } while (i < 0x20);
     i = 0;
     if (v & 1) {
-        a1->unk84 = 0;
+        (*((s16*)((char*)(a1)+0x84))) = 0;
     }
     mask = 1; do {
-        S_func_800DACC0 *p = (S_func_800DACC0 *)((char *)a0 + i * 4);
-        if ((a0->unk2F0 & mask) && p->unk37C < 0) {
-            p->unk37C = 0;
+        char *p = (char *)((char *)a0 + i * 4);
+        if (((*((s32*)((char*)(a0)+0x2F0))) & mask) && (*((s32*)((char*)(p)+0x37C))) < 0) {
+            (*((s32*)((char*)(p)+0x37C))) = 0;
             if (mask == 0x80) {
                 func_800AB9B4_func_800DACC0();
-                D_8020AD6C_func_800DACC0->unk2B9 = 0;
+                (*((u8*)((char*)(D_8020AD6C)+0x2B9))) = 0;
             }
-            if (!(a0->unk2F4 & mask)) {
-                a0->unk2F0 &= mask ^ -1;
-                p->unk2FC = 0;
+            if (!((*((s32*)((char*)(a0)+0x2F4))) & mask)) {
+                (*((s32*)((char*)(a0)+0x2F0))) &= mask ^ -1;
+                (*((s32*)((char*)(p)+0x2FC))) = 0;
             }
         }
         i++;
@@ -263,29 +264,29 @@ void func_800DADF4(char *arg0, char *arg1) {
     }
 }
 
-typedef struct { char pad[0x2F0]; int unk2F0; int unk2F4; char pad3[0x2FC-0x2F8]; int unk2FC; char pad2[0x37C-0x300]; int unk37C; } A_func_800DAEC4;
-typedef struct { char pad[0x84]; short unk84; } B_func_800DAEC4;
-typedef struct { char pad[0x2B9]; unsigned char unk2B9; } C_func_800DAEC4;
-extern C_func_800DAEC4 *D_8020AD6C_func_800DAEC4;
+/* Converted wave180 w1 tranche 10: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+
 void func_800AB9B4_func_800DAEC4();
-void func_800DAEC4(A_func_800DAEC4 *arg0, B_func_800DAEC4 *arg1) {
-    A_func_800DAEC4 *p;
+void func_800DAEC4(char *arg0, char *arg1) {
+    char *p;
     int i;
     int mask;
-    if (arg0->unk2F0 & 1) {
-        arg1->unk84 = 0;
+    if ((*((s32*)((char*)(arg0)+0x2F0))) & 1) {
+        (*((s16*)((char*)(arg1)+0x84))) = 0;
     }
     for (i = 0, mask = 1; i < 0x20; i++, mask *= 2) {
-        p = (A_func_800DAEC4 *)((char *)arg0 + i * 4);
-        if ((arg0->unk2F0 & mask) && p->unk37C < 0) {
-            p->unk37C = 0;
+        p = (char *)((char *)arg0 + i * 4);
+        if (((*((s32*)((char*)(arg0)+0x2F0))) & mask) && (*((s32*)((char*)(p)+0x37C))) < 0) {
+            (*((s32*)((char*)(p)+0x37C))) = 0;
             if (mask == 0x80) {
                 func_800AB9B4_func_800DAEC4();
-                D_8020AD6C_func_800DAEC4->unk2B9 = 0;
+                (*((u8*)((char*)(D_8020AD6C)+0x2B9))) = 0;
             }
-            if (!(arg0->unk2F4 & mask)) {
-                arg0->unk2F0 &= mask ^ -1;
-                p->unk2FC = 0;
+            if (!((*((s32*)((char*)(arg0)+0x2F4))) & mask)) {
+                (*((s32*)((char*)(arg0)+0x2F0))) &= mask ^ -1;
+                (*((s32*)((char*)(p)+0x2FC))) = 0;
             }
         }
     }
@@ -409,9 +410,11 @@ dec30:
     }
 }
 
-typedef struct { char pad0[0x1A4]; unsigned char unk1A4; char pad1[0x45B]; unsigned char unk600; } S_func_800DB4E4;
-extern S_func_800DB4E4 D_8020B780_func_800DB4E4;
-void func_800DB4E4(void) { D_8020B780_func_800DB4E4.unk1A4 = D_8020B780_func_800DB4E4.unk600 = 1; }
+/* Converted wave180 w1 tranche 10: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+
+void func_800DB4E4(void) { (*((u8*)((char*)(&D_8020B780)+0x1A4))) = (*((u8*)((char*)(&D_8020B780)+0x600))) = 1; }
 
 /* Converted wave179 w1 tranche 9: local struct/extern views replaced
    by shared headers; unanchored/named fields via canonical unkXX or
@@ -588,32 +591,34 @@ s32 func_800DBFE4(u8 *arg0, s32 arg1) {
     return x;
 }
 
-typedef struct { unsigned short f0; char pad[8]; unsigned short fA; char pad2[8]; unsigned short f14; char pad3[8]; unsigned short f1E; } S_func_800DC068;
-typedef struct { int idx; unsigned char val; char pad[3]; } E_func_800DC068;
+/* Converted wave180 w1 tranche 10: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+
 int func_80098B28(void);
-int func_800DC068(S_func_800DC068 *arg0, E_func_800DC068 *arg1) {
-    E_func_800DC068 arr[4];
+int func_800DC068(Struct_D_801343C0 *arg0, Gfx *arg1) {
+    Gfx arr[4];
     int r;
     unsigned int n;
     n = 0;
-    if (arg0->f0 != 0xFF) {
-        arr[n].idx = 0;
-        arr[n].val = arg0->f0;
+    if ((*((u16*)((char*)(arg0)))) != 0xFF) {
+        (*((s32*)((char*)(((char*)(arr)+(n)*8))))) = 0;
+        (*((u8*)((char*)(((char*)(arr)+(n)*8))+0x4))) = (*((u16*)((char*)(arg0))));
         n++;
     }
-    if (arg0->fA != 0xFF) {
-        arr[n].idx = 1;
-        arr[n].val = arg0->fA;
+    if ((*((u16*)((char*)(arg0)+0xA))) != 0xFF) {
+        (*((s32*)((char*)(((char*)(arr)+(n)*8))))) = 1;
+        (*((u8*)((char*)(((char*)(arr)+(n)*8))+0x4))) = (*((u16*)((char*)(arg0)+0xA)));
         n++;
     }
-    if (arg0->f14 != 0xFF) {
-        arr[n].idx = 2;
-        arr[n].val = arg0->f14;
+    if ((*((u16*)((char*)(arg0)+0x14))) != 0xFF) {
+        (*((s32*)((char*)(((char*)(arr)+(n)*8))))) = 2;
+        (*((u8*)((char*)(((char*)(arr)+(n)*8))+0x4))) = (*((u16*)((char*)(arg0)+0x14)));
         n++;
     }
-    if (arg0->f1E != 0xFF) {
-        arr[n].idx = 3;
-        arr[n].val = arg0->f1E;
+    if ((*((u16*)((char*)(arg0)+0x1E))) != 0xFF) {
+        (*((s32*)((char*)(((char*)(arr)+(n)*8))))) = 3;
+        (*((u8*)((char*)(((char*)(arr)+(n)*8))+0x4))) = (*((u16*)((char*)(arg0)+0x1E)));
         n++;
     }
     if (n == 0) return 0;

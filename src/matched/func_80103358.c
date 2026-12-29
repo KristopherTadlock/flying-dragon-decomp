@@ -1,14 +1,18 @@
-typedef float f32;
-typedef struct { f32 x; f32 y; f32 z; } Vec;
-typedef struct { char pad[0x30]; f32 unk30; f32 unk34; f32 unk38; char pad2[4]; } S;
-void func_80103820(S *);
+/* Converted wave180 w1 tranche 10: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
+void func_80103820(Struct_D_8016B468 *);
 int func_80103720();
-int func_80103358(int a0, Vec v) {
-    S buf;
+int func_80103358(int a0, Struct_D_8012C3C4 v) {
+    Struct_D_8016B468 buf;
     char pad[16];
     func_80103820(&buf);
-    buf.unk30 = v.x;
-    buf.unk34 = v.y;
-    buf.unk38 = v.z;
+    (*((f32*)((char*)(&(buf))+0x30))) = (*((f32*)((char*)(&(v)))));
+    (buf.unk34) = (*((f32*)((char*)(&(v))+0x4)));
+    (buf.unk38) = (*((f32*)((char*)(&(v))+0x8)));
     return func_80103720(&buf, a0);
 }

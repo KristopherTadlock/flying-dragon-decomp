@@ -1,29 +1,10 @@
-#include "common.h"
-typedef struct { char pad2[2]; u8 unk2; char pad30[0x30 - 4]; s16 unk30; } SB7;
-typedef struct { char pad10[0x10]; s32 unk10; } S500;
-typedef struct { s16 unk0; char pad8[6]; s16 unk8; } SAB8;
-typedef struct { u16 unk0; char padA[8]; u16 unkA; } SACC;
-extern char D_8020B780[];
-extern S500 D_8016B500;
-extern SAB8 D_8012AAB8;
-extern SACC D_8012AACC;
-extern char D_8016B3D0;
-extern s32 D_80122488;
-extern s32 D_80122490;
-extern s32 D_8013F97C;
-extern s32 D_8013F984;
-extern s32 D_8013FA0C;
-extern s32 D_8016B514;
-extern s32 D_8016B528;
-extern s32 D_8020C038;
-extern s32 D_8020C03C;
-extern s32 D_8020C040;
-extern s32 D_8020C05C;
-extern s32 D_8020C060;
-extern s32 D_8020C070;
-extern s32 D_8020C104;
-extern s32 D_8020FED4;
-extern s32 D_8020FED8;
+/* Converted wave180 w1 tranche 10: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
 void func_800B51BC(s32, s32 *);
 void func_800B713C(void);
 void func_800B3F88(s32, s32, s32);
@@ -50,19 +31,19 @@ void func_800B5A34(s32 arg0) {
     s32 sp54;
     s32 buttons;
     s32 sp4C;
-    SB7 *temp_v0;
+    char *temp_v0;
     if (arg0 != 0) {
-        sp60 = D_8013F984;
+        sp60 = (*((s32*)&D_8013F984));
     } else {
-        sp60 = D_8013F97C;
+        sp60 = (*((s32*)&D_8013F97C));
     }
     if (D_8020C070 == 0) {
-        temp_v0 = (SB7 *)(D_8020B780 + arg0 * 0x45C);
-        if ((temp_v0->unk2 != 0) && (temp_v0->unk30 != 0)) {
+        temp_v0 = (char *)(((char*)&D_8020B780) + arg0 * 0x45C);
+        if (((*((u8*)((char*)(temp_v0)+0x2))) != 0) && ((*((s16*)((char*)(temp_v0)+0x30))) != 0)) {
             func_800B51BC(arg0, &sp60);
             if (sp60 & 0x1000) {
                 sp4C = D_8016B514;
-                if ((D_8016B500.unk10 != 0) && ((D_8020FED8 != 1) || (D_8020C104 != 0))) {
+                if (((*((s32*)((char*)(&D_8016B500)+0x10))) != 0) && ((D_8020FED8 != 1) || (D_8020C104 != 0))) {
                     D_8016B514 = 1;
                 }
                 D_8020C038 = arg0;
@@ -102,9 +83,9 @@ void func_800B5A34(s32 arg0) {
                         }
                         func_800B44D0(0);
                         if (arg0 != 0) {
-                            sp60 = D_8013F984;
+                            sp60 = (*((s32*)&D_8013F984));
                         } else {
-                            sp60 = D_8013F97C;
+                            sp60 = (*((s32*)&D_8013F97C));
                         }
                         if (sp60 & 0x4000) {
                                         break;
@@ -115,28 +96,28 @@ void func_800B5A34(s32 arg0) {
                         if (sp60 & 0x300) {
                             var_s3 = (var_s3 + 1) & 1;
                         }
-                        D_8012AACC.unkA = 0;
-                        D_8012AACC.unk0 = 0;
-                        D_8012AAB8.unk8 = 0;
-                        D_8012AAB8.unk0 = 0;
+                        (D_8012AACC.unkA) = 0;
+                        (D_8012AACC.unk0) = 0;
+                        (D_8012AAB8.unk8) = 0;
+                        (D_8012AAB8.unk0) = 0;
                         if (var_s3 == 0) {
-                            D_8012AAB8.unk0 = 0xC;
-                            D_8012AACC.unk0 = 1;
+                            (D_8012AAB8.unk0) = 0xC;
+                            (D_8012AACC.unk0) = 1;
                         } else {
-                            D_8012AAB8.unk8 = 0xC;
-                            D_8012AACC.unkA = 1;
+                            (D_8012AAB8.unk8) = 0xC;
+                            (D_8012AACC.unkA) = 1;
                         }
                         if (D_8013FA0C == 0) {
-                            func_800ADBC8(&D_8016B500, 6, 6, &D_8012AAB8);
+                            func_800ADBC8(((char*)&D_8016B500), 6, 6, &D_8012AAB8);
                         } else {
-                            func_800ADBC8(&D_8016B500, 5, 5, &D_8012AACC);
+                            func_800ADBC8(((char*)&D_8016B500), 5, 5, &D_8012AACC);
                         }
                     } while (1);
                     loop_out0:
                     var_s3 = 0;
                     goto loop_out;
                     loop_out:
-                    func_800ADAC4(&D_8016B500, 4, 5, 0xC, 5, 0xFFFF);
+                    func_800ADAC4(((char*)&D_8016B500), 4, 5, 0xC, 5, 0xFFFF);
                 }
                 if (var_s3 != 0) {
                     func_80098AF0(0);
@@ -151,7 +132,7 @@ void func_800B5A34(s32 arg0) {
                         func_8009BB2C(0, 0, 1.0f, 1.0f);
                     }
                     func_800AE02C();
-                    func_80115F10(&D_8016B3D0, -1);
+                    func_80115F10(((char*)&D_8016B3D0), -1);
                 }
                 D_8016B514 = sp4C;
                 D_80122488 = sp5C;

@@ -1,44 +1,31 @@
-typedef struct Node {
-    struct Node *next;
-    char pad4[4];
-    int f8;
-    short fC;
-    char padE[2];
-    void *f10;
-    void *f14;
-} Node;
-typedef struct {
-    char pad[0x37];
-    unsigned char f37;
-} Obj;
-typedef struct {
-    char pad[0x48];
-    char f48[8];
-    Node *f50;
-    char pad54[0x24];
-    void (*f78)(void *);
-} Main;
-void func_80107D70(Node *);
-void func_80107DA0(Node *, void *);
-void func_80112F60(Main *a0, Obj *a1)
+/* Converted wave180 w1 tranche 10: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
+void func_80107D70(Struct_D_80129F40 *);
+void func_80107DA0(Struct_D_80129F40 *, void *);
+void func_80112F60(char *a0, char *a1)
 {
-    Node *n;
-    Node *next;
+    Struct_D_80129F40 *n;
+    Struct_D_80129F40 *next;
     short type;
-    for (n = a0->f50; n != 0; n = next) {
-        type = n->fC;
-        next = n->next;
-        if ((type == 0x16 || type == 0x17) && a1 == n->f10) {
-            a0->f78(n->f14);
+    for (n = (*((Struct_D_80129F40**)((char*)(a0)+0x50))); n != 0; n = next) {
+        type = (n->unkC);
+        next = (*((Struct_D_80129F40**)((char*)(n))));
+        if ((type == 0x16 || type == 0x17) && a1 == (*((void**)((char*)(n)+0x10)))) {
+            (*((void (**)(void *))((char*)(a0)+0x78)))((*((void**)((char*)(n)+0x14))));
             func_80107D70(n);
             if (next != 0)
-                next->f8 += n->f8;
-            func_80107DA0(n, &a0->f48);
+                (*((s32*)((char*)(next)+0x8))) += (*((s32*)((char*)(n)+0x8)));
+            func_80107DA0(n, &(((char*)((char*)(a0)+0x48))[0]));
             if (type == 0x16)
-                a1->f37 &= 0xFE;
+                (*((u8*)((char*)(a1)+0x37))) &= 0xFE;
             else
-                a1->f37 &= 0xFD;
-            if (a1->f37 == 0)
+                (*((u8*)((char*)(a1)+0x37))) &= 0xFD;
+            if ((*((u8*)((char*)(a1)+0x37))) == 0)
                 return;
         }
     }

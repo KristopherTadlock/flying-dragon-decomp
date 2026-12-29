@@ -1,15 +1,18 @@
-#include "common.h"
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
 
-typedef struct { char pad[0x1C]; void *f1C; char pad2[8]; int f28; char pad3[4]; } E_func_8010AF20;
-typedef struct { char pad[0x14]; char f14[0x28]; int f3C; E_func_8010AF20 *entries; } S_func_8010AF20;
-typedef struct { short f0; char pad[2]; E_func_8010AF20 *f4; char f8; char pad2[7]; } L_func_8010AF20;
-void func_801116FC_func_8010AF20();
-void func_8010AF20(S_func_8010AF20 *s, unsigned char a) {
-    L_func_8010AF20 l;
+/* Converted wave180 w1 tranche 10: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+
+void func_801116FC();
+void func_8010AF20(Struct_D_80208FB4 *s, unsigned char a) {
+    Struct_D_801224CC l;
     int pad;
-    E_func_8010AF20 *en = s->entries;
-    l.f0 = 2;
-    l.f8 = a;
-    l.f4 = &en[s->f3C];
-    func_801116FC_func_8010AF20(&s->f14, &l, 0);
+    Struct_D_80208FA4 *en = (*((Struct_D_80208FA4**)((char*)(s)+0x40)));
+    (*((s16*)((char*)(&(l))))) = 2;
+    (*((char*)((char*)(&(l))+0x8))) = a;
+    (*((Struct_D_80208FA4**)((char*)(&(l))+0x4))) = &en[(*((s32*)((char*)(s)+0x3C)))];
+    func_801116FC(&(((char*)((char*)(s)+0x14))[0]), &l, 0);
 }

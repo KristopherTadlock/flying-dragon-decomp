@@ -1,15 +1,17 @@
-typedef struct { unsigned char unk0; char pad; unsigned char unk2; } S;
-typedef struct { int unk0; } T;
-extern S D_802091EC;
-extern int D_8020C294;
-extern T *D_80209204;
+/* Converted wave180 w1 tranche 10: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
 int func_800BE210(int, int);
 void func_800BE2F8(int, int);
 int func_800BE384(void) {
     int a0;
     a0 = 0xFF;
-    if (D_802091EC.unk2 != 0 || D_802091EC.unk0 == 0x11) {
-        switch (D_802091EC.unk0) {
+    if ((D_802091EC.unk2) != 0 || (D_802091EC.unk0) == 0x11) {
+        switch ((D_802091EC.unk0)) {
         case 9: a0 = 0xBE; break;
         case 10: a0 = 0xBF; break;
         case 11: a0 = 0xC0; break;
@@ -26,8 +28,8 @@ int func_800BE384(void) {
         case 19: a0 = 0xC6; break;
         }
         if (a0 != 0xFF) {
-            if (func_800BE210(a0, D_80209204->unk0 - 9) == 0) {
-                func_800BE2F8(a0, D_80209204->unk0 - 9);
+            if (func_800BE210(a0, (*((s32*)((char*)(D_80209204)))) - 9) == 0) {
+                func_800BE2F8(a0, (*((s32*)((char*)(D_80209204)))) - 9);
             }
         }
     }

@@ -4,7 +4,7 @@
 #include "structs.h"
 #include "globals.h"
 
-void func_80103820(float m[4][4]) {
+s32 func_80103820(float m[4][4]) {
     int i;
     int j;
     for (i = 0; i < 4; i++) {

@@ -1,18 +1,21 @@
-typedef unsigned char u8;
-typedef struct { char pad[2]; u8 f2; u8 f3; } Ent;
-extern u8 D_8020E921;
-extern char D_8020FDB0;
+/* Converted wave180 w1 tranche 10: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
 void func_8010DB00(void);
 void func_80114970(int);
 int func_8010DA00(int, void *);
 void func_80102070(void *, void *, int);
-void func_80114A40(u8 *, Ent *);
+void func_80114A40(u8 *, char *);
 void func_8010DB44(void);
 int func_801147D0(void *a0, u8 *out) {
     int result;
     int local38;
     u8 var37;
-    Ent buf[4];
+    char buf[16];
     int i;
     u8 mask;
     int retries;
@@ -22,13 +25,13 @@ int func_801147D0(void *a0, u8 *out) {
     func_8010DB00();
     do {
         func_80114970(0);
-        result = func_8010DA00(1, &D_8020FDB0);
+        result = func_8010DA00(1, ((char*)&D_8020FDB0));
         func_80102070(a0, &local38, 1);
-        result = func_8010DA00(0, &D_8020FDB0);
+        result = func_8010DA00(0, ((char*)&D_8020FDB0));
         func_80102070(a0, &local38, 1);
         func_80114A40(&var37, buf);
         for (i = 0; i < D_8020E921; i++) {
-            if (!(buf[i].f2 & 4)) {
+            if (!((*((u8*)((char*)(((char*)(buf)+(i)*4))+0x2))) & 4)) {
                 retries--;
                 break;
             }
@@ -38,7 +41,7 @@ int func_801147D0(void *a0, u8 *out) {
         }
     } while (retries > 0);
     for (i = 0; i < D_8020E921; i++) {
-        if (buf[i].f3 == 0 && (buf[i].f2 & 1)) {
+        if ((*((u8*)((char*)(((char*)(buf)+(i)*4))+0x3))) == 0 && ((*((u8*)((char*)(((char*)(buf)+(i)*4))+0x2))) & 1)) {
             mask |= 1 << i;
         }
     }

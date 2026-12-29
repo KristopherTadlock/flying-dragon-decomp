@@ -1,16 +1,20 @@
-#include "common.h"
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
 
-typedef struct { char pad[0x14]; char q[0x28]; int f3C; char *f40; } S_func_8010AE60;
-typedef struct { short type; char pad[2]; char *ptr; short f8; char pad2[2]; } Msg_func_8010AE60;
-extern void func_801116FC_func_8010AE60(char *, Msg_func_8010AE60 *, int);
-void func_8010AE60(S_func_8010AE60 *a0, short a1) {
+/* Converted wave180 w1 tranche 10: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+
+extern void func_801116FC_func_8010AE60(char *, Struct_D_8012C3C4 *, int);
+void func_8010AE60(Struct_D_80208FB4 *a0, short a1) {
     char *q;
-    Msg_func_8010AE60 msg;
+    Struct_D_8012C3C4 msg;
     char *base;
-    base = a0->f40;
+    base = (*((char**)((char*)(a0)+0x40)));
     q = (char *)a0 + 0x14;
-    msg.type = 3;
-    msg.ptr = base + a0->f3C * 0x30;
-    msg.f8 = a1;
+    (*((s16*)((char*)(&(msg))))) = 3;
+    (*((char**)((char*)(&(msg))+0x4))) = base + (*((s32*)((char*)(a0)+0x3C))) * 0x30;
+    (*((s16*)((char*)(&(msg))+0x8))) = a1;
     func_801116FC_func_8010AE60(q, &msg, 0);
 }

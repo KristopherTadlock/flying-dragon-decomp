@@ -2,8 +2,11 @@
 #include "structs.h"
 #include "globals.h"
 
-typedef struct { char pad[0x16]; short unk16; } S_func_80115E20;
-void func_80115E20(int arg0, S_func_80115E20 *arg1, short arg2) { arg1->unk16 = arg2; }
+/* Converted wave180 w1 tranche 10: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+
+void func_80115E20(int arg0, char *arg1, short arg2) { (*((s16*)((char*)(arg1)+0x16))) = arg2; }
 
 /* Converted wave177 w1 tranche 7: local typedefs/externs replaced by
    shared headers; local prototypes kept (prototypes.h not adopted). */

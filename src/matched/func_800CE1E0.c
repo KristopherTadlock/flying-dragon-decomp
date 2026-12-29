@@ -5,7 +5,7 @@
 #include "globals.h"
 
 void func_800F5500(float, float);
-void func_800CE1E0(float arg0, float arg1) {
+f32 func_800CE1E0(float arg0, float arg1) {
     float f;
     s16 x;
     x = D_8020AD64->unk14;

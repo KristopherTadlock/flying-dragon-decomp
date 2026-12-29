@@ -1,12 +1,17 @@
+/* Converted wave180 w1 tranche 10: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
 int func_8010B2F0(void);
 void func_8010B310(int);
-struct Inner { char pad[4]; int f4; };
-struct S { unsigned short f0; char pad[6]; struct Inner *f8; int fC; };
-extern struct S *D_801343B4;
-void func_80104010(struct Inner *a0) {
+
+void func_80104010(char *a0) {
     register int s = func_8010B2F0();
-    D_801343B4->f8 = a0;
-    D_801343B4->f0 = 1;
-    D_801343B4->fC = D_801343B4->f8->f4;
+    (*((char**)((char*)(D_801343B4)+0x8))) = a0;
+    (D_801343B4->unk0) = 1;
+    (D_801343B4->unkC) = (*((s32*)((char*)((*((char**)((char*)(D_801343B4)+0x8))))+0x4)));
     func_8010B310(s);
 }

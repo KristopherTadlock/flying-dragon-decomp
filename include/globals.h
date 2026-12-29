@@ -2541,5 +2541,8 @@ extern s32 D_803B4E34;                              /* 1 decls; */
 extern s32 D_803B4E44;                              /* 1 decls; */
 extern s32 D_803B4EA0;                              /* 1 decls; */
 extern char D_8020D4E0B[];                          /* 1 decls; */
-
+/* wave180 w1 tranche 10 proposals: missing externs used by converted files. */
+extern s32 D_80134400;
+extern s32 D_8020ACD8;
+extern f32 D_80137178;
 #endif

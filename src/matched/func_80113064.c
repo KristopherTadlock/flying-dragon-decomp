@@ -1,11 +1,15 @@
-typedef unsigned char u8;
-struct Elem { int unk0; char pad[0xC]; };
-struct A0 { char pad[0x34]; u8 unk34; char pad2[0x2B]; struct Elem *unk60; };
-extern void func_80111974(struct A0 *, int);
-void func_80113064(struct A0 *arg0) {
+/* Converted wave180 w1 tranche 10: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
+extern void func_80111974(char *, int);
+void func_80113064(char *arg0) {
     int i;
-    for (i = 0; i < arg0->unk34; i++) {
-        arg0->unk60[i].unk0 = 0;
+    for (i = 0; i < (*((u8*)((char*)(arg0)+0x34))); i++) {
+        (*((s32*)((char*)(((char*)((*((Struct_D_801224CC**)((char*)(arg0)+0x60))))+(i)*16))))) = 0;
         func_80111974(arg0, i);
     }
 }

@@ -1,6 +1,9 @@
-typedef struct V{int f0;int f4;short f8;}V;
-typedef struct C{char pad[8];void(*fn)();}C;
-typedef struct B{char pad[8];struct{char p[0xc];C*c;char p2[0xc8];int d8;}*f8;}B;
-typedef struct A{char pad[0x1c];int f1c;}A;
-V* func_80107F40(void);
-void func_801132B0(A*a0,B*a1){V*v;if(a1->f8){v=func_80107F40();if(v){v->f4=a0->f1c+a1->f8->d8;v->f0=0;v->f8=15;a1->f8->c->fn(a1->f8->c,3,v);}}}
+/* Converted wave180 w1 tranche 10: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
+Struct_D_8012C3C4* func_80107F40(void);
+void func_801132B0(Struct_D_801343C0*a0,Struct_D_8012C3C4*a1){Struct_D_8012C3C4*v;if((*((char**)((char*)(a1)+0x8)))){v=func_80107F40();if(v){(v->unk4)=(*((s32*)((char*)((*((char**)((char*)(a1)+0x8))))+0xD8)))+(*((s32*)((char*)(a0)+0x1C)));(v->unk0)=0;(*((s16*)((char*)(v)+0x8)))=15;(*((void (**)())((char*)((*((Struct_D_8012C3C4**)((char*)((*((char**)((char*)(a1)+0x8))))+0xC))))+0x8)))((*((Struct_D_8012C3C4**)((char*)((*((char**)((char*)(a1)+0x8))))+0xC))),3,v);}}}

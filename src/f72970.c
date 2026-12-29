@@ -51,11 +51,13 @@ void func_80107DFC(s32 *arg0, s32 *arg1) {
 }
 void func_80107E30(void) {}
 
-struct A0_func_80107E38 { char pad[0x44]; int unk44; };
-extern double D_80136EE0_func_80107E38;
-int func_80107E38(struct A0_func_80107E38 *arg0, int arg1) {
+/* Converted wave180 w1 tranche 10: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+
+int func_80107E38(Struct_D_801342F0 *arg0, int arg1) {
     float f;
-    f = ((float) arg1 * (float) arg0->unk44) / D_80136EE0_func_80107E38 + 0.5;
+    f = ((float) arg1 * (float) (arg0->unk44)) / D_80136EE0 + 0.5;
     return (int) f & ~0xF;
 }
 
@@ -84,13 +86,14 @@ void func_80107EC8(char *a0) {
     }
 }
 
-struct Node_func_80107F28 { struct Node_func_80107F28 *next; };
-struct Head_func_80107F28 { char pad[0x2C]; struct Node_func_80107F28 *next; };
-extern struct Head_func_80107F28 *D_801342F0_func_80107F28;
-void func_80107F28(struct Node_func_80107F28 *a0) {
-    struct Head_func_80107F28 *head = D_801342F0_func_80107F28;
-    a0->next = head->next;
-    head->next = a0;
+/* Converted wave180 w1 tranche 10: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+
+void func_80107F28(char *a0) {
+    Struct_D_801342F0 *head = D_801342F0;
+    (*((char**)((char*)(a0)))) = (*((char**)((char*)(head)+0x2C)));
+    (*((char**)((char*)(head)+0x2C))) = a0;
 }
 
 /* Converted wave179 w1 tranche 9: local struct/extern views replaced
@@ -118,6 +121,8 @@ void func_80107F70(void) {}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f72970/func_80108210.s")
 
+/* Converted wave180 w1 tranche 10: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
 
 int func_80108510(void) {
     return *(volatile u32 *)0xA4500004;

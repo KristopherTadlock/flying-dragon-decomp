@@ -80,16 +80,17 @@ void func_8009B578(char *a0) {
     }
 }
 
-typedef struct B_func_8009B634 B_func_8009B634;
-typedef struct { char pad[0x668]; B_func_8009B634 *unk668; } A_func_8009B634;
-struct B_func_8009B634 { int unk0; int unk4; };
+/* Converted wave180 w1 tranche 10: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+
 extern int func_801021C0_func_8009B634(int);
-int func_8009B634(A_func_8009B634 *a0, B_func_8009B634 *a1, int a2) {
+int func_8009B634(char *a0, Gfx *a1, int a2) {
     int x;
     x = func_801021C0_func_8009B634(1);
-    a1->unk4 = a2;
-    a1->unk0 = (int)a0->unk668;
-    a0->unk668 = a1;
+    (*((s32*)((char*)(a1)+0x4))) = a2;
+    (*((s32*)((char*)(a1)))) = (int)(*((Gfx**)((char*)(a0)+0x668)));
+    (*((Gfx**)((char*)(a0)+0x668))) = a1;
     return func_801021C0_func_8009B634(x);
 }
 
@@ -134,95 +135,84 @@ void func_8009B70C(char *a0, int a1) {
     }
 }
 
+/* Converted wave180 w1 tranche 10: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
 
-
-typedef struct Node_func_8009B75C {
-    u8 pad0[0x50];
-    void *unk50;
-    void *unk54;
-} Node_func_8009B75C;
-typedef struct {
-    u8 pad0[4];
-    u8 unk4[0xA8];
-    u8 unkAC[0xC0];
-    u8 unk16C[0x500];
-    Node_func_8009B75C *unk66C;
-    Node_func_8009B75C *unk670;
-    s32 unk674;
-} Obj_func_8009B75C;
-void func_80102070_func_8009B75C(void *, Node_func_8009B75C **, u8);
+void func_80102070_func_8009B75C(void *, char **, u8);
 void func_80104470_func_8009B75C(void *, void *, u8);
 void func_801045C0_func_8009B75C(void);
 void func_801045F0_func_8009B75C(void);
 s32 func_80104610(void *);
 void func_801047AC(void *);
 void func_8010493C(void *);
-void func_8009B75C(Obj_func_8009B75C *obj) {
-    Node_func_8009B75C *sp54;
-    Node_func_8009B75C *sp50;
+void func_8009B75C(char *obj) {
+    char *sp54;
+    char *sp50;
     s32 state;
-    Node_func_8009B75C *unk;
+    char *unk;
     sp54 = 0;
     sp50 = 0;
     state = 0;
     while (1) {
-        func_80102070_func_8009B75C(obj->unk4, &sp50, 1);
+        func_80102070_func_8009B75C(((u8*)((char*)(obj)+0x4)), &sp50, 1);
         func_801045C0_func_8009B75C();
-        unk = obj->unk66C;
+        unk = (*((char**)((char*)(obj)+0x66C)));
         if (unk != 0) {
             func_801045F0_func_8009B75C();
-            func_80102070_func_8009B75C(obj->unkAC, &sp54, 1);
+            func_80102070_func_8009B75C(((u8*)((char*)(obj)+0xAC)), &sp54, 1);
             if (func_80104610((u8 *)unk + 0x10) != 0) {
                 state = 1;
             } else {
                 state = 2;
             }
         }
-        obj->unk670 = sp50;
+        (*((char**)((char*)(obj)+0x670))) = sp50;
         func_801047AC((u8 *)sp50 + 0x10);
         func_8010493C((u8 *)sp50 + 0x10);
-        func_80102070_func_8009B75C(obj->unkAC, &sp54, 1);
-        obj->unk670 = 0;
-        if (obj->unk674 != 0) {
+        func_80102070_func_8009B75C(((u8*)((char*)(obj)+0xAC)), &sp54, 1);
+        (*((char**)((char*)(obj)+0x670))) = 0;
+        if ((*((s32*)((char*)(obj)+0x674))) != 0) {
             func_80104470_func_8009B75C((u8 *)obj + 0x11C, &sp54, 1);
         }
         if (state == 1) {
             func_801047AC((u8 *)unk + 0x10);
             func_8010493C((u8 *)unk + 0x10);
         } else if (state == 2) {
-            func_80104470_func_8009B75C(obj->unkAC, &sp54, 1);
+            func_80104470_func_8009B75C(((u8*)((char*)(obj)+0xAC)), &sp54, 1);
         }
-        func_80104470_func_8009B75C(sp50->unk50, sp50->unk54, 1);
+        func_80104470_func_8009B75C((*((void**)((char*)(sp50)+0x50))), (*((void**)((char*)(sp50)+0x54))), 1);
         state = 0;
     }
 }
 
+/* Converted wave180 w1 tranche 10: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
 
-typedef struct { char pad[8]; s32 unk8; s32 unkC; char pad2[0x40]; s32 unk50; s32 unk54; } Msg_func_8009B8E0;
-typedef struct { char pad[0x3C]; char unk3C[0x70]; char unkAC[0x38]; char unkE4[0x38]; char unk11C[0x550]; s32 unk66C; s32 unk670; Msg_func_8009B8E0 *unk674; s32 unk678; } S_func_8009B8E0;
-void func_80102070_func_8009B8E0(void *, Msg_func_8009B8E0 **, s32); void func_8009BA34_func_8009B8E0(S_func_8009B8E0 *, Msg_func_8009B8E0 *);
+void func_80102070_func_8009B8E0(void *, char **, s32); void func_8009BA34_func_8009B8E0(char *, char *);
 void func_801047AC_func_8009B8E0(void *); void func_8010493C_func_8009B8E0(void *); void func_80104080_func_8009B8E0(s32);
 void func_80104980(s32); void func_80104470_func_8009B8E0(s32, s32, s32);
-void func_8009B8E0(S_func_8009B8E0 *arg0) {
-    void *sp44; Msg_func_8009B8E0 *sp40;
+void func_8009B8E0(char *arg0) {
+    void *sp44; char *sp40;
     sp44 = 0; sp40 = 0;
     while (1) {
-        func_80102070_func_8009B8E0(arg0->unk3C, &sp40, 1);
+        func_80102070_func_8009B8E0(((char*)((char*)(arg0)+0x3C)), &sp40, 1);
         func_8009BA34_func_8009B8E0(arg0, sp40);
-        if (arg0->unk670 != 0) {
-            arg0->unk674 = sp40;
-            func_80102070_func_8009B8E0(arg0->unk11C, (Msg_func_8009B8E0 **)&sp44, 1);
-            arg0->unk674 = 0;
+        if ((*((s32*)((char*)(arg0)+0x670))) != 0) {
+            (*((char**)((char*)(arg0)+0x674))) = sp40;
+            func_80102070_func_8009B8E0(((char*)((char*)(arg0)+0x11C)), (char **)&sp44, 1);
+            (*((char**)((char*)(arg0)+0x674))) = 0;
         }
-        arg0->unk66C = (s32)sp40;
+        (*((s32*)((char*)(arg0)+0x66C))) = (s32)sp40;
         func_801047AC_func_8009B8E0((char *)sp40 + 0x10);
         func_8010493C_func_8009B8E0((char *)sp40 + 0x10);
-        func_80102070_func_8009B8E0(arg0->unkAC, (Msg_func_8009B8E0 **)&sp44, 1);
-        arg0->unk66C = 0;
-        func_80102070_func_8009B8E0(arg0->unkE4, (Msg_func_8009B8E0 **)&sp44, 1);
-        if (arg0->unk678 != 0) { func_80104080_func_8009B8E0(0); arg0->unk678 = 0; }
-        if (sp40->unk8 & 0x40) func_80104980(sp40->unkC);
-        func_80104470_func_8009B8E0(sp40->unk50, sp40->unk54, 1);
+        func_80102070_func_8009B8E0(((char*)((char*)(arg0)+0xAC)), (char **)&sp44, 1);
+        (*((s32*)((char*)(arg0)+0x66C))) = 0;
+        func_80102070_func_8009B8E0(((char*)((char*)(arg0)+0xE4)), (char **)&sp44, 1);
+        if ((*((s32*)((char*)(arg0)+0x678))) != 0) { func_80104080_func_8009B8E0(0); (*((s32*)((char*)(arg0)+0x678))) = 0; }
+        if ((*((s32*)((char*)(sp40)+0x8))) & 0x40) func_80104980((*((s32*)((char*)(sp40)+0xC))));
+        func_80104470_func_8009B8E0((*((s32*)((char*)(sp40)+0x50))), (*((s32*)((char*)(sp40)+0x54))), 1);
     }
 }
 

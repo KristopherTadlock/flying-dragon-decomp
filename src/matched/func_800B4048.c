@@ -1,5 +1,10 @@
-typedef struct { short unk0; short unk2; } S;
-extern S D_8012A788[];
+/* Converted wave180 w1 tranche 10: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
 int func_800B4048(int arg0) {
-    return D_8012A788[arg0].unk0;
+    return (*((s16*)((char*)(((char*)&D_8012A788+(arg0)*4)))));
 }

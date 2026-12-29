@@ -1,8 +1,12 @@
-typedef short s16;
-struct Src { char pad0[8]; int f8; int fC; char pad1[0xA]; s16 f1A; };
-struct Dst { int f0; int f4; char pad[4]; s16 fC; };
-void func_80115800(struct Src *src, struct Dst *dst) {
-    dst->f0 = src->f8;
-    dst->fC = src->f1A;
-    dst->f4 = src->fC;
+/* Converted wave180 w1 tranche 10: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
+void func_80115800(char *src, char *dst) {
+    (*((s32*)((char*)(dst)))) = (*((s32*)((char*)(src)+0x8)));
+    (*((s16*)((char*)(dst)+0xC))) = (*((s16*)((char*)(src)+0x1A)));
+    (*((s32*)((char*)(dst)+0x4))) = (*((s32*)((char*)(src)+0xC)));
 }

@@ -1,9 +1,13 @@
-typedef struct { int pad; int f4; int f8; int fC; char pad2[0xA]; short f1A; } S;
-typedef struct { int f0; int f4; int f8; short fC; } D;
-typedef struct { short type; char pad[14]; } E;
-extern void func_80115894(S *, E *);
-void func_80115A18(S *s, D *dst, unsigned int limit) {
-    E ev;
+/* Converted wave180 w1 tranche 10: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
+extern void func_80115894(Struct_D_801330F0 *, Struct_D_80122450 *);
+void func_80115A18(Struct_D_801330F0 *s, Struct_D_801224CC *dst, unsigned int limit) {
+    Struct_D_80122450 ev;
     int save8;
     int cur8;
     int saveC;
@@ -11,35 +15,35 @@ void func_80115A18(S *s, D *dst, unsigned int limit) {
     short save1A;
     short cur1A;
     if (limit == 0) {
-        dst->f0 = s->f4;
-        dst->fC = 0;
-        dst->f4 = 0;
-        dst->f8 = 0;
+        (*((s32*)((char*)(dst)))) = (*((s32*)((char*)(s)+0x4)));
+        (*((s16*)((char*)(dst)+0xC))) = 0;
+        (*((s32*)((char*)(dst)+0x4))) = 0;
+        (*((s32*)((char*)(dst)+0x8))) = 0;
         return;
     }
-    save8 = s->f8;
-    save1A = s->f1A;
-    saveC = s->fC;
-    s->f1A = 0;
-    s->fC = 0;
-    s->f8 = s->f4;
+    save8 = (*((s32*)((char*)(s)+0x8)));
+    save1A = (*((s16*)((char*)(s)+0x1A)));
+    saveC = (*((s32*)((char*)(s)+0xC)));
+    (*((s16*)((char*)(s)+0x1A))) = 0;
+    (*((s32*)((char*)(s)+0xC))) = 0;
+    (*((s32*)((char*)(s)+0x8))) = (*((s32*)((char*)(s)+0x4)));
     do {
-        cur8 = s->f8;
-        cur1A = s->f1A;
-        curC = s->fC;
+        cur8 = (*((s32*)((char*)(s)+0x8)));
+        cur1A = (*((s16*)((char*)(s)+0x1A)));
+        curC = (*((s32*)((char*)(s)+0xC)));
         func_80115894(s, &ev);
-        if (ev.type == 4) {
-            cur8 = s->f8;
-            cur1A = s->f1A;
-            curC = s->fC;
+        if ((ev.unk0) == 4) {
+            cur8 = (*((s32*)((char*)(s)+0x8)));
+            cur1A = (*((s16*)((char*)(s)+0x1A)));
+            curC = (*((s32*)((char*)(s)+0xC)));
             break;
         }
-    } while ((unsigned int)s->fC < limit);
-    dst->f0 = cur8;
-    dst->fC = cur1A;
-    dst->f4 = curC;
-    dst->f8 = s->fC;
-    s->f8 = save8;
-    s->f1A = save1A;
-    s->fC = saveC;
+    } while ((unsigned int)(*((s32*)((char*)(s)+0xC))) < limit);
+    (*((s32*)((char*)(dst)))) = cur8;
+    (*((s16*)((char*)(dst)+0xC))) = cur1A;
+    (*((s32*)((char*)(dst)+0x4))) = curC;
+    (*((s32*)((char*)(dst)+0x8))) = (*((s32*)((char*)(s)+0xC)));
+    (*((s32*)((char*)(s)+0x8))) = save8;
+    (*((s16*)((char*)(s)+0x1A))) = save1A;
+    (*((s32*)((char*)(s)+0xC))) = saveC;
 }

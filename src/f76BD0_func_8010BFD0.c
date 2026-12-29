@@ -1,27 +1,23 @@
-#include "common.h"
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
 
+/* Converted wave180 w1 tranche 10: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept.
+   Tentative definition kept: -O1 codegen for the s64 store differs
+   for an extern declaration; gen_src renames it to the alias. */
 
-typedef long long s64_func_8010BFD0;
-typedef struct Node_func_8010BFD0 {
-    struct Node_func_8010BFD0 *next;
-    struct Node_func_8010BFD0 *prev;
-    s64_func_8010BFD0 interval;
-    s64_func_8010BFD0 remaining;
-    void *mq;
-    void *msg;
-} Node_func_8010BFD0;
-s64_func_8010BFD0 D_8020EAA0_func_8010BFD0;
-extern s32 D_8020EAA8_func_8010BFD0;
-extern s32 D_8020EAAC_func_8010BFD0;
-extern Node_func_8010BFD0 *D_801343C0_func_8010BFD0;
+s64 D_8020EAA0_func_8010BFD0;
+
 void func_8010BFD0(void) {
     D_8020EAA0_func_8010BFD0 = 0;
-    D_8020EAA8_func_8010BFD0 = 0;
-    D_8020EAAC_func_8010BFD0 = 0;
-    D_801343C0_func_8010BFD0->prev = D_801343C0_func_8010BFD0;
-    D_801343C0_func_8010BFD0->next = D_801343C0_func_8010BFD0->prev;
-    D_801343C0_func_8010BFD0->remaining = 0;
-    D_801343C0_func_8010BFD0->interval = D_801343C0_func_8010BFD0->remaining;
-    D_801343C0_func_8010BFD0->mq = 0;
-    D_801343C0_func_8010BFD0->msg = 0;
+    D_8020EAA8 = 0;
+    D_8020EAAC = 0;
+    (*((Struct_D_801343C0**)((char*)(D_801343C0)+0x4))) = D_801343C0;
+    (*((Struct_D_801343C0**)((char*)(D_801343C0)))) = (*((Struct_D_801343C0**)((char*)(D_801343C0)+0x4)));
+    (*((s64*)((char*)(D_801343C0)+0x10))) = 0;
+    (*((s64*)((char*)(D_801343C0)+0x8))) = (*((s64*)((char*)(D_801343C0)+0x10)));
+    (D_801343C0->unk18) = 0;
+    (D_801343C0->unk1C) = 0;
 }

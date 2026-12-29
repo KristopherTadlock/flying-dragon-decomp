@@ -1,23 +1,30 @@
-typedef struct Node{struct Node*next;int pad;int size;short type;short pad2;void*ptr;}Node;typedef struct{char pad[0x48];char q[8];Node*list;}S;void func_80107D70(Node*);void func_80107DA0(Node*,char*);
-unsigned char func_80111C88(S*a,void*p,int sz){
-Node*n;
-S*s;
+/* Converted wave180 w1 tranche 10: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
+void func_80107D70(char*);void func_80107DA0(char*,char*);
+unsigned char func_80111C88(char*a,void*p,int sz){
+char*n;
+char*s;
 int total;
-Node*next;
+char*next;
 unsigned char ret;
 s=a;
-n=s->list;
+n=(*((char**)((char*)(s)+0x50)));
 total=0;
 ret=1;
 while(n!=0){
-next=n->next;
-total+=n->size;
-if(n->type==5&&p==n->ptr){
+next=(*((char**)((char*)(n))));
+total+=(*((s32*)((char*)(n)+0x8)));
+if((*((s16*)((char*)(n)+0xC)))==5&&p==(*((void**)((char*)(n)+0x10)))){
 if(sz<total){
 if(next!=0)
-next->size+=n->size;
+(*((s32*)((char*)(next)+0x8)))+=(*((s32*)((char*)(n)+0x8)));
 func_80107D70(n);
-func_80107DA0(n,s->q);
+func_80107DA0(n,((char*)((char*)(s)+0x48)));
 }else{
 ret=0;
 }

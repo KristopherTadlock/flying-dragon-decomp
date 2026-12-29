@@ -1,9 +1,10 @@
-extern int D_801342E0;
-extern unsigned char D_8020E920;
-extern unsigned char D_8020E921;
-extern char D_8020E8E0[];
-extern char D_8020E948[];
-extern char D_8020E960[];
+/* Converted wave180 w1 tranche 10: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
 unsigned long long func_8010D890(void);
 void func_80103990(void *, void *, int);
 void func_8010D920(void *, unsigned long long, unsigned long long, void *, void *);
@@ -29,9 +30,9 @@ int func_801053E0(void *a0, int a1, int a2) {
     }
     D_8020E921 = 4;
     func_80105620(0);
-    result = func_8010DA00(1, D_8020E8E0);
+    result = func_8010DA00(1, ((char*)&D_8020E8E0));
     func_80102070(a0, &x, 1);
-    result = func_8010DA00(0, D_8020E8E0);
+    result = func_8010DA00(0, ((char*)&D_8020E8E0));
     func_80102070(a0, &x, 1);
     func_80105550(a1, a2);
     D_8020E920 = 0;

@@ -1,4 +1,8 @@
-extern unsigned char D_8012FCE0[];
+/* Converted wave180 w1 tranche 10: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
 
 unsigned char func_800D8AB0(unsigned char a, unsigned char c)
 {
@@ -14,5 +18,5 @@ unsigned char func_800D8AB0(unsigned char a, unsigned char c)
         } while (D_8012FCE0[i] != 0xFF);
     }
 done:
-    return D_8012FCE0[i + 2];
+    return (D_8012FCE0[i + 2]);
 }

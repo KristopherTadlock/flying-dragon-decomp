@@ -1,15 +1,20 @@
-#include "common.h"
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
+/* Converted wave180 w1 tranche 10: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
 
 int func_8010B2F0(void);
 void func_8010B310_func_80104160(int);
-struct E_func_80104160 { int a; int b; };
-extern struct E_func_80104160 D_8020D550_func_80104160[];
+
 void func_80104160(int i, int x, int y) {
     register int s;
-    struct E_func_80104160 *e;
+    Struct_D_8020D550 *e;
     s = func_8010B2F0();
-    e = &D_8020D550_func_80104160[i];
-    e->a = x;
-    e->b = y;
+    e = &(((Struct_D_8020D550*)&D_8020D550)[i]);
+    (e->unk0) = x;
+    (e->unk4) = y;
     func_8010B310_func_80104160(s);
 }

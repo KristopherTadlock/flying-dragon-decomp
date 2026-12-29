@@ -6,39 +6,39 @@
 #define FD_PROTOTYPES_H
 #include "types.h"
 #include "structs.h" /* Gfx */
-s32 func_80096450(s32);                                         /* definition, 66 protos (12 unspecified); conflicts: return-type,arg-types; */
+s32 func_80096450(); /* wave180w3 v6: unspecified - caller arg-count variation in converted set */
 s32 func_800965DC(s8, s8);                                      /* definition, 1 protos (0 unspecified); */
-void func_800966C8(void);                                       /* definition, 3 protos (1 unspecified); conflicts: arg-count; */
+void func_800966C8(); /* wave180w3 v5: unspecified - dead-arg caller(s) x3 in converted set; was void func_800966C8(void); */
 s32 func_80096730(s32, s32, s32);                               /* definition, 4 protos (2 unspecified); conflicts: return-type,arg-types; */
 s32 func_800967CC(s32, s32, s32);                               /* modal-prototype, 24 protos (3 unspecified); conflicts: return-type,arg-types; */
-void func_80096B24(void*, s32, void*);                          /* modal-prototype, 1 protos (0 unspecified); */
-void func_80097248(void);                                       /* modal-prototype, 3 protos (1 unspecified); */
+void func_80096B24(Struct_D_801288C4*,s32,Struct_8020FE80*);  /* wave180w3 v2: modal-literal(converted decls x1); was void(void*,s32,void*) */
+void func_80097248(); /* wave180w3 v5: unspecified - dead-arg caller(s) x1 in converted set; was void func_80097248(void); */
 void func_800972F4(void);                                       /* definition, 1 protos (0 unspecified); */
 void func_8009732C(void);                                       /* definition, 1 protos (0 unspecified); */
 void func_800973C4(void);                                       /* definition, 1 protos (0 unspecified); */
-void func_8009746C(void*, s8*, u8*);                            /* definition, 2 protos (1 unspecified); conflicts: arg-types; */
+void func_8009746C(char*,s8*,u8*);  /* wave180w3 v2: definition-literal(converted); was void(void*,s8*,u8*) */
 void func_80097880(void);                                       /* modal-prototype, 3 protos (1 unspecified); conflicts: arg-count; */
-void func_80097A98(void*, void**);                              /* modal-prototype, 6 protos (5 unspecified); */
+void func_80097A98(); /* wave180w3 v6: unspecified - caller arg-count variation in converted set */
 f32 func_80098708(f32, f32, f32, s32);                          /* definition, 0 protos (0 unspecified); */
 f32 func_80098794(f32, f32, f32);                               /* definition, 0 protos (0 unspecified); */
 f32 func_800987F8(f32, f32, f32);                               /* definition, 0 protos (0 unspecified); */
 f32 func_80098888(f32, f32, f32);                               /* definition, 0 protos (0 unspecified); */
-void func_80098A80(s32, s32);                                   /* definition, 25 protos (7 unspecified); conflicts: arg-types; */
+void func_80098A80(); /* wave180w3 v5: unspecified - dead-arg caller(s) x1 in converted set; was void func_80098A80(s32, s32); */
 s32 func_80098AF0(s32);                                         /* definition, 1 protos (0 unspecified); conflicts: return-type,arg-types; */
 s32 func_80098B28(void);                                        /* definition, 22 protos (5 unspecified); conflicts: return-type,arg-count; */
 s32 func_80098B58(s32);                                         /* definition, 4 protos (3 unspecified); */
 s32 func_80098BAC(s32);                                         /* definition, 2 protos (0 unspecified); conflicts: arg-types; */
 void func_80098BE4(s16*, s16*, s16*, s16*);                     /* definition, 1 protos (0 unspecified); conflicts: arg-types; */
-void func_80098E40(void*, s32, s32);                            /* definition, 0 protos (0 unspecified); */
+void func_80098E40(char*,s32,s32); /* wave180w3 v7: definition-literal (brace/semicolon layout missed by v2 parser) */
 s32 func_80098E70(s32);                                         /* definition, 12 protos (4 unspecified); conflicts: return-type,arg-types; */
-void func_80098E8C(void);                                       /* definition, 17 protos (7 unspecified); */
+void func_80098E8C(); /* wave180w3 v6: unspecified - caller arg-count variation in converted set */
 void func_80098EDC(void);                                       /* definition, 0 protos (0 unspecified); */
 void func_800995AC(s32, s32);                                   /* definition, 16 protos (1 unspecified); */
 void func_80099650(s32);                                        /* definition, 19 protos (2 unspecified); */
 void func_80099728(s32);                                        /* definition, 1 protos (0 unspecified); */
-void func_80099F88(void*, void*);                               /* modal-prototype, 2 protos (1 unspecified); */
+void func_80099F88(Struct_801224C0*,Struct_801224C0*);  /* wave180w3 v2: modal-literal(converted decls x1); was void(void*,void*) */
 f32 func_8009A498(void*);                                       /* definition, 0 protos (0 unspecified); */
-s32 func_8009A5D8(void*, void*);                                /* definition, 0 protos (0 unspecified); */
+s32 func_8009A5D8(char*,char*);  /* wave180w3 v2: definition-literal(converted); was s32(void*,void*) */
 void func_8009A674(s32, s32, s32);                              /* definition, 2 protos (0 unspecified); conflicts: arg-types; */
 void func_8009A708(void);                                       /* definition, 1 protos (0 unspecified); */
 void func_8009A904(s32, s32);                                   /* definition, 2 protos (0 unspecified); conflicts: arg-types; */
@@ -53,17 +53,17 @@ s32 func_8009ACB8(void);                                        /* definition, 1
 void func_8009ACEC(void);                                       /* definition, 1 protos (0 unspecified); */
 void func_8009AD84(s16, s16, s32, u8, u8, u8, u8);              /* modal-prototype, 1 protos (0 unspecified); */
 void func_8009B170(s32);                                        /* definition, 1 protos (0 unspecified); conflicts: arg-count; */
-s32 func_8009B2A4(s32, s32);                                    /* definition, 22 protos (8 unspecified); conflicts: return-type,arg-types; */
-void func_8009B390(void*, u8, u8);                              /* definition, 1 protos (0 unspecified); conflicts: arg-types; */
+s32 func_8009B2A4(); /* wave180w3 v5: unspecified - dead-arg caller(s) x2 in converted set; was s32 func_8009B2A4(s32, s32); */
+void func_8009B390(char*,u8,u8);  /* wave180w3 v2: definition-literal(converted); was void(void*,u8,u8) */
 s32 func_8009B568(s32);                                         /* definition, 0 protos (0 unspecified); */
 void* func_8009B570(void*);                                     /* definition, 0 protos (0 unspecified); */
 void func_8009B578(char*);                                      /* definition, 1 protos (1 unspecified); */
 s32 func_8009B634(void*, void*, s32);                           /* definition, 1 protos (0 unspecified); conflicts: return-type,arg-types; */
-void func_8009B684(void*, void*);                               /* definition, 1 protos (0 unspecified); conflicts: arg-types; */
-void func_8009B70C(void*, s32);                                 /* definition, 1 protos (1 unspecified); */
+void func_8009B684(char*,char*);  /* wave180w3 v2: definition-literal(converted); was void(void*,void*) */
+void func_8009B70C(char*,s32);  /* wave180w3 v2: definition-literal(converted); was void(void*,s32) */
 void func_8009B75C(void*);                                      /* definition, 1 protos (1 unspecified); */
 void func_8009B8E0(void*);                                      /* definition, 1 protos (1 unspecified); */
-void func_8009BA34(char*, void*);                               /* definition, 0 protos (0 unspecified); */
+void func_8009BA34(char*,char*);  /* wave180w3 v2: definition-literal(converted); was void(char*,void*) */
 void func_8009BAEC(s32);                                        /* definition, 1 protos (1 unspecified); */
 void func_8009BB2C(s32, s32, f32, f32);                         /* definition, 5 protos (0 unspecified); */
 void func_8009BCD0(void);                                       /* definition, 1 protos (0 unspecified); */
@@ -75,8 +75,8 @@ void func_8009C314(s32);                                        /* modal-prototy
 void func_8009CB00(s32);                                        /* definition, 5 protos (1 unspecified); */
 void func_8009CFE4(s32);                                        /* definition, 0 protos (0 unspecified); */
 void func_8009D438(void*, s32);                                 /* definition, 5 protos (1 unspecified); conflicts: arg-types; */
-s32 func_8009F7AC(void*, s32, s32, s32);                        /* definition, 0 protos (0 unspecified); */
-void func_8009F958(void*, s16, s16, s16, u8, u8, u8, u8);       /* definition, 0 protos (0 unspecified); */
+s32 func_8009F7AC(char*,s32,s32,s32);  /* wave180w3 v2: definition-literal(converted); was s32(void*,s32,s32,s32) */
+void func_8009F958(char*,s16,s16,s16,u8,u8,u8,u8);  /* wave180w3 v2: definition-literal(converted); was void(void*,s16,s16,s16,u8,u8,u8,u8) */
 void func_8009F9A0(void);                                       /* definition, 0 protos (0 unspecified); */
 void func_8009F9A8(s32);                                        /* definition, 1 protos (0 unspecified); */
 s32 func_8009FAA4(s32, s32);                                    /* definition, 1 protos (0 unspecified); conflicts: return-type,arg-types; */
@@ -91,7 +91,7 @@ void func_800A10B0(char*);                                      /* modal-prototy
 void func_800A1760(s32);                                        /* definition, 0 protos (0 unspecified); */
 void func_800A1870(void);                                       /* definition, 1 protos (0 unspecified); */
 void func_800A1C10(s32);                                        /* definition, 0 protos (0 unspecified); */
-void func_800A1CF4(u8*);                                        /* definition, 37 protos (6 unspecified); conflicts: arg-types; */
+void func_800A1CF4(); /* wave180w3 v5: unspecified - dead-arg caller(s) x1 in converted set; was void func_800A1CF4(u8*); */
 void func_800A1EE4(void);                                       /* definition, 0 protos (0 unspecified); */
 void func_800A2180(s32, s32, s32, s32);                         /* modal-prototype, 5 protos (3 unspecified); */
 void func_800A278C(s32);                                        /* definition, 0 protos (0 unspecified); */
@@ -108,14 +108,14 @@ void func_800A3E44(void);                                       /* definition, 0
 s32 func_800A3F24(s32, s32);                                    /* definition, 0 protos (0 unspecified); */
 void func_800A3F98(void);                                       /* definition, 1 protos (0 unspecified); */
 void func_800A4044(s32);                                        /* modal-prototype, 2 protos (1 unspecified); */
-void func_800A4178(void*, s32);                                 /* definition, 1 protos (0 unspecified); */
-void func_800A4258(void*, s32);                                 /* definition, 1 protos (0 unspecified); */
-void func_800A4338(void*, s32);                                 /* definition, 1 protos (0 unspecified); */
+void func_800A4178(char*,s32);  /* wave180w3 v2: definition-literal(converted); was void(void*,s32) */
+void func_800A4258(char*,s32);  /* wave180w3 v2: definition-literal(converted); was void(void*,s32) */
+void func_800A4338(char*,s32);  /* wave180w3 v2: definition-literal(converted); was void(void*,s32) */
 s32 func_800A4400(u8, s32);                                     /* definition, 1 protos (0 unspecified); conflicts: return-type,arg-types; */
 void func_800A4440(void);                                       /* definition, 1 protos (0 unspecified); */
 void func_800A48C4(void);                                       /* modal-prototype, 2 protos (1 unspecified); */
 void func_800A4CD4(void);                                       /* definition, 0 protos (0 unspecified); */
-void func_800A4EC8(s32);                                        /* definition, 1 protos (1 unspecified); */
+void func_800A4EC8(); /* wave180w3: unspecified - dead-arg caller func_800A516C passes 2 args, definition takes 1 */
 void func_800A4F5C(void);                                       /* definition, 1 protos (0 unspecified); */
 void func_800A50C8(s32);                                        /* definition, 1 protos (1 unspecified); */
 void func_800A516C(s32);                                        /* definition, 1 protos (1 unspecified); */
@@ -129,7 +129,7 @@ s32 func_800A5BBC(s32, s32, s32, s32, s32);                     /* definition, 1
 void func_800A5CA4(void);                                       /* definition, 1 protos (0 unspecified); */
 void func_800A5D14(void);                                       /* definition, 2 protos (0 unspecified); */
 s32 func_800A5EDC();                                            /* unspecified-only, 2 protos (2 unspecified); */
-s32 func_800A6424(s32, s32, s32, s32, void*, void*, void*, void*);/* definition, 0 protos (0 unspecified); */
+s32 func_800A6424(s32,s32,s32,s32,void (*)(),s32 (*)(),void (*)(),s32 (*)()); /* wave180w3 v5: literal array/fnptr arg from definition func_800A6424.c */
 s32 func_800A70A0();                                            /* unspecified-only, 1 protos (1 unspecified); */
 void func_800A72D8(void);                                       /* definition, 0 protos (0 unspecified); */
 void func_800A7324(void);                                       /* definition, 0 protos (0 unspecified); */
@@ -161,10 +161,10 @@ void func_800AABF0(void*);                                      /* definition, 1
 void func_800AAC44(void);                                       /* definition, 0 protos (0 unspecified); */
 void func_800AAD48(s32, u16, u16);                              /* definition, 2 protos (0 unspecified); conflicts: arg-types; */
 void func_800AADA8(void);                                       /* definition, 2 protos (1 unspecified); */
-s32 func_800AADE4(s32, void*);                                  /* definition, 3 protos (1 unspecified); conflicts: return-type,arg-types; */
+s32 func_800AADE4(s32,char*);  /* wave180w3 v2: definition-literal(converted); was s32(s32,void*) */
 void func_800AAE30(void);                                       /* definition, 1 protos (0 unspecified); */
 void func_800AAFF0(void);                                       /* modal-prototype, 1 protos (0 unspecified); */
-void* func_800AB18C(void**);                                    /* definition, 1 protos (1 unspecified); */
+void* func_800AB18C(Struct_D_80200AD8**);  /* wave180w3 v2: definition-literal(converted); was void*(void**) */
 void func_800AB284(void);                                       /* definition, 0 protos (0 unspecified); */
 void func_800AB350(void);                                       /* modal-prototype, 1 protos (0 unspecified); */
 void func_800AB6E4(s32);                                        /* definition, 1 protos (1 unspecified); */
@@ -181,16 +181,16 @@ void func_800ABD30(u8);                                         /* definition, 1
 void func_800ABF20(u8, s32);                                    /* definition, 2 protos (1 unspecified); */
 void func_800ABF74(u8);                                         /* definition, 1 protos (0 unspecified); */
 void func_800AC05C(void);                                       /* definition, 1 protos (0 unspecified); */
-void func_800AC160(u8, s32);                                    /* definition, 4 protos (1 unspecified); conflicts: return-type,arg-types; */
+s32 func_800AC160(u8,s32); /* wave180w3 v6: return value used by caller(s); definition return edit exact */
 s32 func_800AC1B4(u8);                                          /* definition, 0 protos (0 unspecified); */
 void func_800AC290(s32);                                        /* definition, 1 protos (0 unspecified); */
 void func_800AC30C(u8, u8);                                     /* definition, 9 protos (1 unspecified); conflicts: arg-types; */
-s32 func_800AC384(u32);                                         /* definition, 80 protos (9 unspecified); conflicts: return-type,arg-count; */
+s32 func_800AC384(); /* wave180w3 v5: unspecified - dead-arg caller(s) x3 in converted set; was s32 func_800AC384(u32); */
 void func_800AC66C(void);                                       /* definition, 0 protos (0 unspecified); */
 void func_800AC674(void);                                       /* definition, 0 protos (0 unspecified); */
 void func_800AC718(void);                                       /* definition, 0 protos (0 unspecified); */
 void func_800AC7BC(void);                                       /* definition, 0 protos (0 unspecified); */
-void func_800AC91C(void);                                       /* definition, 1 protos (0 unspecified); conflicts: arg-count; */
+void func_800AC91C(); /* wave180w3 v5: unspecified - dead-arg caller(s) x1 in converted set; was void func_800AC91C(void); */
 void func_800AC924(void);                                       /* definition, 0 protos (0 unspecified); */
 void func_800AC92C(void);                                       /* definition, 1 protos (0 unspecified); */
 void func_800AC92C_stub(void);                                  /* definition, 0 protos (0 unspecified); */
@@ -198,19 +198,19 @@ void func_800ACA94(void);                                       /* definition, 7
 void func_800ACAC0(void);                                       /* definition, 1 protos (1 unspecified); */
 void func_800ACB18(s32, s32, s32);                              /* definition, 4 protos (1 unspecified); */
 void func_800ACBC8(s32*);                                       /* definition, 1 protos (1 unspecified); */
-void func_800ACBFC(void*, void*, s16, s16, s16, s16, s16, s16, s16, s16);/* definition, 14 protos (3 unspecified); conflicts: return-type,arg-types; */
+void func_800ACBFC(char*,void*,s16,s16,s16,s16,s16,s16,s16,s16);  /* wave180w3 v2: definition-literal(converted); was void(void*,void*,s16,s16,s16,s16,s16,s16,s16,s16) */
 void func_800ACC78(void);                                       /* definition, 0 protos (0 unspecified); */
 Gfx* func_800ACC84(Gfx*, void*);                                /* modal-prototype, 5 protos (1 unspecified); conflicts: return-type,arg-types; */
 void* func_800AD32C(void*, void*);                              /* modal-prototype, 1 protos (0 unspecified); */
-void func_800ADA54(void*);                                      /* definition, 15 protos (1 unspecified); conflicts: arg-types; */
-void func_800ADAC4(void*, s32, s32, s32, s32, u16);             /* definition, 65 protos (11 unspecified); conflicts: arg-types; */
+void func_800ADA54(char*);  /* wave180w3 v2: definition-literal(converted); was void(void*) */
+void func_800ADAC4(char*,s32,s32,s32,s32,u16);  /* wave180w3 v2: definition-literal(converted); was void(void*,s32,s32,s32,s32,u16) */
 s16* func_800ADB80(void*, s32, s32, u16);                       /* definition, 6 protos (3 unspecified); conflicts: return-type,arg-types; */
 void func_800ADBC8(void*, s32, s32, void*);                     /* modal-prototype, 5 protos (2 unspecified); conflicts: arg-types; */
-void func_800ADC70(void*, s32, s32, s32, s32, s32, u16*);       /* definition, 0 protos (0 unspecified); */
+void func_800ADC70(char*,s32,s32,s32,s32,s32,u16*);  /* wave180w3 v2: definition-literal(converted); was void(void*,s32,s32,s32,s32,s32,u16*) */
 Gfx* func_800ADEA8(Gfx*, void*, s16, s16, s32, s32, s32, s32, s32, s32, s32, s32);/* modal-prototype, 3 protos (2 unspecified); */
-void func_800AE02C(void);                                       /* definition, 45 protos (10 unspecified); */
-void func_800AE038(void*, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16);/* definition, 18 protos (3 unspecified); conflicts: arg-types; */
-s32 func_800AE19C(s32, s32, s32);                               /* definition, 5 protos (1 unspecified); conflicts: return-type,arg-count; */
+void func_800AE02C(); /* wave180w3 v5: unspecified - dead-arg caller(s) x1 in converted set; was void func_800AE02C(void); */
+void func_800AE038(char*,s16,s16,s16,s16,s16,s16,s16,s16,s16,s16);  /* wave180w3 v2: definition-literal(converted); was void(void*,s16,s16,s16,s16,s16,s16,s16,s16,s16,s16) */
+Gfx* func_800AE19C(Gfx*,s32); /* wave180w3 v6: caller signature is real (docs/header-reconstruction); definition edit exact */
 Gfx* func_800AE274(Gfx*, void*);                                /* modal-prototype, 5 protos (1 unspecified); conflicts: return-type,arg-types; */
 void func_800AE8FC(void);                                       /* definition, 9 protos (4 unspecified); */
 void func_800AE9E4(void);                                       /* definition, 12 protos (3 unspecified); */
@@ -220,58 +220,58 @@ s32 func_800AF1B4(u8);                                          /* definition, 0
 void func_800AF3EC(void);                                       /* definition, 0 protos (0 unspecified); */
 void func_800AF450(s32, s32, s32);                              /* modal-prototype, 2 protos (0 unspecified); conflicts: arg-types; */
 s32 func_800AF790(s32, s32);                                    /* definition, 0 protos (0 unspecified); */
-void func_800AF820(void);                                       /* modal-prototype, 3 protos (0 unspecified); conflicts: arg-count; */
+void func_800AF820(); /* wave180w3 v5: unspecified - dead-arg caller(s) x1 in converted set; was void func_800AF820(void); */
 void func_800AF8FC(void);                                       /* definition, 0 protos (0 unspecified); */
 f32 func_800AF910(f32, f32);                                    /* definition, 4 protos (0 unspecified); */
-s32 func_800AFB10(void*);                                       /* definition, 2 protos (1 unspecified); conflicts: return-type,arg-count; */
-void func_800AFCA0(void*, s32, s32);                            /* modal-prototype, 1 protos (0 unspecified); */
-s32 func_800B035C(void*);                                       /* definition, 2 protos (1 unspecified); conflicts: return-type,arg-types; */
-void func_800B03E4(void*);                                      /* definition, 2 protos (1 unspecified); */
+s32 func_800AFB10(); /* wave180w3 v5: unspecified - dead-arg caller(s) x1 in converted set; was s32 func_800AFB10(void*); */
+void func_800AFCA0(); /* wave180w3 v5: unspecified - dead-arg caller(s) x1 in converted set; was void func_800AFCA0(void*, s32, s32); */
+s32 func_800B035C(char*);  /* wave180w3 v2: definition-literal(converted); was s32(void*) */
+void func_800B03E4(Struct_801224C0*);  /* wave180w3 v2: modal-literal(converted decls x1); was void(void*) */
 void func_800B0614(void);                                       /* definition, 0 protos (0 unspecified); */
 void func_800B06C0(void*, s32, s32);                            /* modal-prototype, 1 protos (0 unspecified); */
-void func_800B085C(void*);                                      /* modal-prototype, 3 protos (1 unspecified); */
-void func_800B0E40(void*);                                      /* definition, 2 protos (1 unspecified); */
-void func_800B1004(void*);                                      /* definition, 2 protos (1 unspecified); */
-void func_800B103C(void*);                                      /* definition, 2 protos (1 unspecified); */
-void func_800B1184(void*);                                      /* modal-prototype, 3 protos (2 unspecified); */
-void func_800B2120(void*);                                      /* definition, 1 protos (0 unspecified); */
-void func_800B21DC(void*, s32, s32, s32, s32, s32, s32, s32);   /* definition, 1 protos (0 unspecified); */
-void func_800B223C(void*);                                      /* modal-prototype, 1 protos (0 unspecified); */
+void func_800B085C(char*);  /* wave180w3 v2: modal-literal(converted decls x1); was void(void*) */
+void func_800B0E40(char*);  /* wave180w3 v2: definition-literal(converted); was void(void*) */
+void func_800B1004(char*);  /* wave180w3 v2: definition-literal(converted); was void(void*) */
+void func_800B103C(Struct_D_8020836C*);  /* wave180w3 v2: definition-literal(converted); was void(void*) */
+void func_800B1184(Struct_801224C0*);  /* wave180w3 v2: modal-literal(converted decls x1); was void(void*) */
+void func_800B2120(Struct_801224C0*);  /* wave180w3 v2: modal-literal(converted decls x1); was void(void*) */
+void func_800B21DC(char*,s32,s32,s32,s32,s32,s32,s32);  /* wave180w3 v2: definition-literal(converted); was void(void*,s32,s32,s32,s32,s32,s32,s32) */
+void func_800B223C(Struct_801224C0*);  /* wave180w3 v2: modal-literal(converted decls x1); was void(void*) */
 void func_800B25BC(void*, s32, s32, s32);                       /* definition, 0 protos (0 unspecified); */
-void func_800B28A0(void*, s32);                                 /* definition, 1 protos (0 unspecified); */
+void func_800B28A0(char*,s32);  /* wave180w3 v2: definition-literal(converted); was void(void*,s32) */
 void func_800B2960(void);                                       /* definition, 0 protos (0 unspecified); */
 void func_800B2998(void);                                       /* definition, 0 protos (0 unspecified); */
-void func_800B29E0(void*, s32, s32);                            /* definition, 0 protos (0 unspecified); */
+void func_800B29E0(Struct_801224C0*,s32,s32);  /* wave180w3 v2: definition-literal(converted); was void(void*,s32,s32) */
 void func_800B2A68(void);                                       /* definition, 1 protos (1 unspecified); */
-void func_800B2B80(void*);                                      /* definition, 0 protos (0 unspecified); */
-void func_800B2BD0(void*);                                      /* definition, 0 protos (0 unspecified); */
+void func_800B2B80(Struct_801224C0*);  /* wave180w3 v2: definition-literal(converted); was void(void*) */
+void func_800B2BD0(Struct_801224C0*);  /* wave180w3 v2: definition-literal(converted); was void(void*) */
 void func_800B2C3C(void);                                       /* definition, 0 protos (0 unspecified); */
 void func_800B2C98(void);                                       /* definition, 0 protos (0 unspecified); */
-void func_800B2EA8(void*, char, char);                          /* definition, 5 protos (3 unspecified); conflicts: arg-types; */
-void func_800B2ED4(void*, u8*, u8*);                            /* definition, 4 protos (3 unspecified); */
-char* func_800B2F00(s32);                                       /* definition, 5 protos (3 unspecified); conflicts: return-type,arg-types; */
-u8 func_800B2FC8(void*, s32);                                   /* definition, 1 protos (1 unspecified); */
+void func_800B2EA8(char*,char,char);  /* wave180w3 v2: definition-literal(converted); was void(void*,char,char) */
+void func_800B2ED4(char*,u8*,u8*);  /* wave180w3 v2: definition-literal(converted); was void(void*,u8*,u8*) */
+char* func_800B2F00(); /* wave180w3 v5: unspecified - dead-arg caller(s) x1 in converted set; was char* func_800B2F00(s32); */
+u8 func_800B2FC8(Struct_D_80208FA4*,s32);  /* wave180w3 v2: definition-literal(converted); was u8(void*,s32) */
 void func_800B31B4(void);                                       /* definition, 0 protos (0 unspecified); */
 s32 func_800B322C(void);                                        /* definition, 1 protos (1 unspecified); */
 void func_800B32EC(void);                                       /* definition, 1 protos (1 unspecified); */
 void func_800B33E0(void);                                       /* definition, 1 protos (1 unspecified); */
 void func_800B3508(void);                                       /* definition, 1 protos (1 unspecified); */
 s32 func_800B3578();                                            /* unspecified-only, 2 protos (2 unspecified); */
-s32 func_800B35FC(s32);                                         /* definition, 1 protos (1 unspecified); */
+s32 func_800B35FC(); /* wave180w3 v5: unspecified - dead-arg caller(s) x1 in converted set; was s32 func_800B35FC(s32); */
 void func_800B37E4(void);                                       /* definition, 1 protos (1 unspecified); */
 void func_800B3844(s32);                                        /* definition, 2 protos (2 unspecified); */
 void func_800B3A0C(s32);                                        /* definition, 4 protos (3 unspecified); conflicts: arg-types; */
-void func_800B3A40(u16, u16, u16, void*, s32, s32, s32, f32, s32, s32);/* definition, 4 protos (0 unspecified); conflicts: return-type,arg-types; */
+void func_800B3A40(u16,u16,u16,char*,s32,s32,s32,f32,s32,s32);  /* wave180w3 v2: definition-literal(converted); was void(u16,u16,u16,void*,s32,s32,s32,f32,s32,s32) */
 s32 func_800B3B04();                                            /* unspecified-only, 1 protos (1 unspecified); */
 void func_800B3CD0(s32, s32, s32, s32, s32);                    /* modal-prototype, 4 protos (2 unspecified); */
 void func_800B3F88(s32, s32, s32);                              /* modal-prototype, 4 protos (1 unspecified); */
 s32 func_800B4048(s32);                                         /* definition, 1 protos (0 unspecified); conflicts: arg-types; */
 void func_800B405C(s32, s32, s32);                              /* modal-prototype, 2 protos (0 unspecified); */
 u8 func_800B40E4(s32, u8*, u8*, u8*);                           /* definition, 2 protos (1 unspecified); conflicts: return-type,arg-types; */
-void func_800B424C(s32, s32, s32, void*, u16);                  /* definition, 2 protos (1 unspecified); conflicts: arg-types; */
+void func_800B424C(s32,s32,s32,char*,u16);  /* wave180w3 v2: definition-literal(converted); was void(s32,s32,s32,void*,u16) */
 void func_800B4304(s32, u16);                                   /* definition, 1 protos (0 unspecified); conflicts: arg-types; */
 void func_800B43D8(s32, u16);                                   /* definition, 0 protos (0 unspecified); */
-void func_800B44D0(void);                                       /* definition, 8 protos (5 unspecified); conflicts: arg-count; */
+void func_800B44D0(); /* wave180w3 v5: unspecified - dead-arg caller(s) x7 in converted set; was void func_800B44D0(void); */
 void func_800B4528(void);                                       /* definition, 0 protos (0 unspecified); */
 void func_800B4750(void);                                       /* definition, 0 protos (0 unspecified); */
 void func_800B4810(void);                                       /* definition, 2 protos (1 unspecified); */
@@ -322,7 +322,7 @@ void func_800B8BE4(void);                                       /* definition, 0
 s32 func_800B95F0(s32, s32);                                    /* definition, 2 protos (0 unspecified); */
 s32 func_800B98A0(void*);                                       /* definition, 1 protos (0 unspecified); conflicts: arg-types; */
 s32 func_800B9998(s32);                                         /* definition, 1 protos (0 unspecified); */
-void func_800B9C8C(void*, u8, s32);                             /* definition, 1 protos (0 unspecified); conflicts: arg-types; */
+void func_800B9C8C(char*,u8,s32);  /* wave180w3 v2: definition-literal(converted); was void(void*,u8,s32) */
 void func_800B9D90(void);                                       /* definition, 1 protos (0 unspecified); */
 s32 func_800B9E84(void);                                        /* definition, 0 protos (0 unspecified); */
 s32 func_800BAEC4(u8);                                          /* definition, 7 protos (1 unspecified); conflicts: arg-types; */
@@ -330,13 +330,13 @@ s32 func_800BB008(void);                                        /* definition, 1
 s32 func_800BB234(void);                                        /* definition, 0 protos (0 unspecified); */
 s32 func_800BB5EC(s32);                                         /* definition, 0 protos (0 unspecified); */
 void func_800BB65C(s32, u8*);                                   /* definition, 0 protos (0 unspecified); */
-s32 func_800BB768(void);                                        /* definition, 5 protos (2 unspecified); conflicts: arg-count; */
+s32 func_800BB768(); /* wave180w3 v5: unspecified - dead-arg caller(s) x1 in converted set; was s32 func_800BB768(void); */
 void func_800BB8D8(void);                                       /* definition, 0 protos (0 unspecified); */
 s32 func_800BB9C4();                                            /* unspecified-only, 1 protos (1 unspecified); */
 s32 func_800BBB78();                                            /* unspecified-only, 1 protos (1 unspecified); */
 s32 func_800BBFD8();                                            /* unspecified-only, 1 protos (1 unspecified); */
 void func_800BC174(void);                                       /* definition, 0 protos (0 unspecified); */
-void func_800BC21C(s32, void*);                                 /* definition, 1 protos (0 unspecified); */
+void func_800BC21C(s32,char*);  /* wave180w3 v2: definition-literal(converted); was void(s32,void*) */
 void func_800BC344(void);                                       /* definition, 0 protos (0 unspecified); */
 void func_800BC3C4(void);                                       /* definition, 0 protos (0 unspecified); */
 void func_800BC400(void);                                       /* definition, 0 protos (0 unspecified); */
@@ -375,7 +375,7 @@ s32 func_800BF100(void);                                        /* definition, 0
 void func_800BF1A4(void);                                       /* definition, 0 protos (0 unspecified); */
 void func_800BF3E8(void);                                       /* definition, 1 protos (1 unspecified); */
 s32 func_800BF550(void);                                        /* definition, 1 protos (1 unspecified); */
-s32 func_800BF63C(s32, s32, u16*);                              /* definition, 4 protos (1 unspecified); conflicts: arg-count; */
+s32 func_800BF63C(); /* wave180w3 v6: unspecified - caller arg-count variation in converted set */
 s32 func_800BF6D4(void);                                        /* definition, 2 protos (0 unspecified); conflicts: return-type,arg-types; */
 void func_800BF7A8(void);                                       /* definition, 0 protos (0 unspecified); */
 s32 func_800BF84C(void);                                        /* definition, 0 protos (0 unspecified); */
@@ -389,20 +389,20 @@ void func_800C0720(s32);                                        /* definition, 7
 void func_800C07EC(s32);                                        /* definition, 7 protos (7 unspecified); */
 void func_800C082C(s32);                                        /* modal-prototype, 4 protos (1 unspecified); */
 s32* func_800C08AC(void);                                       /* definition, 6 protos (6 unspecified); */
-void func_800C08E4(void*, s32, s32, void*);                     /* definition, 2 protos (2 unspecified); */
-void func_800C0974(void*, void*);                               /* definition, 1 protos (0 unspecified); */
-void* func_800C09D0(s32);                                       /* definition, 1 protos (0 unspecified); conflicts: return-type,arg-types; */
-void func_800C0A10(void*, s32, s32, s32, s32);                  /* definition, 3 protos (1 unspecified); conflicts: arg-types; */
-void* func_800C0A68(s32);                                       /* definition, 3 protos (2 unspecified); conflicts: return-type,arg-types; */
-void* func_800C0B00(void*, s32, s32, s32, s32);                 /* definition, 3 protos (1 unspecified); conflicts: return-type,arg-types; */
-void func_800C0B5C(void*, void*);                               /* definition, 0 protos (0 unspecified); */
-s32 func_800C10D8(void*);                                       /* definition, 1 protos (1 unspecified); */
-s32 func_800C131C(void*);                                       /* definition, 1 protos (1 unspecified); */
+void func_800C08E4(char*,s32,s32,char*);  /* wave180w3 v2: definition-literal(converted); was void(void*,s32,s32,void*) */
+void func_800C0974(char*,char*);  /* wave180w3 v2: definition-literal(converted); was void(void*,void*) */
+Struct_D_80122450* func_800C09D0(s32);  /* wave180w3 v2: definition-literal(converted); was void*(s32) */
+void func_800C0A10(char*,s32,s32,s32,s32);  /* wave180w3 v2: definition-literal(converted); was void(void*,s32,s32,s32,s32) */
+char* func_800C0A68(s32); /* wave180w3 v7: definition-literal */
+void* func_800C0B00(char*,s32,s32,s32,s32);  /* wave180w3 v2: definition-literal(converted); was void*(void*,s32,s32,s32,s32) */
+void func_800C0B5C(char*,char*);  /* wave180w3 v2: definition-literal(converted); was void(void*,void*) */
+s32 func_800C10D8(char*);  /* wave180w3 v2: definition-literal(converted); was s32(void*) */
+s32 func_800C131C(char*);  /* wave180w3 v2: definition-literal(converted); was s32(void*) */
 s32 func_800C1470();                                            /* unspecified-only, 1 protos (1 unspecified); */
-s32 func_800C1870(void*, s32);                                  /* definition, 1 protos (1 unspecified); */
-void func_800C1A64(void*);                                      /* definition, 1 protos (1 unspecified); */
-s32 func_800C1AF0(void*);                                       /* definition, 1 protos (1 unspecified); */
-void func_800C1BE4(void*);                                      /* definition, 2 protos (1 unspecified); conflicts: arg-types; */
+s32 func_800C1870(char*,s32);  /* wave180w3 v2: definition-literal(converted); was s32(void*,s32) */
+void func_800C1A64(char*);  /* wave180w3 v2: definition-literal(converted); was void(void*) */
+s32 func_800C1AF0(char*);  /* wave180w3 v2: definition-literal(converted); was s32(void*) */
+void func_800C1BE4(Struct_8020FE80*);  /* wave180w3 v2: definition-literal(converted); was void(void*) */
 void func_800C1F70(s32, s32, s32, s32, s32, s32, s32*);         /* definition, 95 protos (6 unspecified); conflicts: arg-types; */
 s32 func_800C21BC(s32, s32);                                    /* definition, 3 protos (1 unspecified); conflicts: return-type,arg-count; */
 void func_800C2270(s32, s32, s32, s32, s32);                    /* definition, 19 protos (8 unspecified); conflicts: arg-types; */
@@ -416,7 +416,7 @@ s32 func_800C3080(s32, u16, s32);                               /* definition, 0
 s32 func_800C3114();                                            /* unspecified-only, 1 protos (1 unspecified); */
 s32 func_800C34F8();                                            /* unspecified-only, 1 protos (1 unspecified); */
 void func_800C3940(s32);                                        /* definition, 0 protos (0 unspecified); */
-void func_800C3988(s32);                                        /* definition, 1 protos (1 unspecified); */
+void func_800C3988(); /* wave180w3 v5: unspecified - dead-arg caller(s) x1 in converted set; was void func_800C3988(s32); */
 void func_800C3C50(s32, s32);                                   /* definition, 1 protos (0 unspecified); */
 void func_800C3D20(s32);                                        /* definition, 1 protos (1 unspecified); */
 void func_800C3D94(s32);                                        /* definition, 1 protos (1 unspecified); */
@@ -455,62 +455,62 @@ void func_800C67E0(void);                                       /* definition, 0
 void func_800C683C(void*);                                      /* definition, 0 protos (0 unspecified); */
 s32 func_800C6ABC();                                            /* unspecified-only, 1 protos (1 unspecified); */
 s32 func_800C6C9C();                                            /* unspecified-only, 1 protos (1 unspecified); */
-void func_800C6E98(void*);                                      /* definition, 1 protos (1 unspecified); */
+void func_800C6E98(Struct_801224C0*);  /* wave180w3 v2: definition-literal(converted); was void(void*) */
 s32 func_800C7280(s32, s32, u16, void*, s32, s32, void*, f32, s32, s32);/* modal-prototype, 3 protos (0 unspecified); conflicts: return-type,arg-types; */
 s32 func_800C76C8();                                            /* unspecified-only, 1 protos (1 unspecified); */
-u16* func_800C79DC(s32, s32, s32, void*, void*, f32, s32, s32, s32, s32, s32, s32);/* modal-prototype, 1 protos (0 unspecified); */
+u16* func_800C79DC(s32,s32,s32,Struct_801224C0*,char*,f32,s32,s32,s32,s32,s32,s32);  /* wave180w3 v2: modal-literal(converted decls x1); was u16*(s32,s32,s32,void*,void*,f32,s32,s32,s32,s32,s32,s32) */
 s32 func_800C7B80();                                            /* unspecified-only, 1 protos (1 unspecified); */
 void func_800C7D1C(void);                                       /* definition, 4 protos (2 unspecified); */
 void func_800C7E20(Gfx**);                                      /* modal-prototype, 1 protos (0 unspecified); */
 void func_800C7F5C(void);                                       /* definition, 0 protos (0 unspecified); */
-void func_800C7FBC(void*);                                      /* definition, 1 protos (1 unspecified); */
-s32 func_800C80A8(void*);                                       /* modal-prototype, 1 protos (0 unspecified); */
-s32 func_800C8270(void*);                                       /* definition, 1 protos (0 unspecified); */
-void func_800C86D0(void*);                                      /* definition, 2 protos (1 unspecified); */
-void func_800C8B40(void*);                                      /* definition, 1 protos (0 unspecified); */
+void func_800C7FBC(char*);  /* wave180w3 v2: definition-literal(converted); was void(void*) */
+s32 func_800C80A8(char*);  /* wave180w3 v2: modal-literal(converted decls x1); was s32(void*) */
+s32 func_800C8270(char*);  /* wave180w3 v2: modal-literal(converted decls x1); was s32(void*) */
+void func_800C86D0(char*);  /* wave180w3 v2: modal-literal(converted decls x1); was void(void*) */
+void func_800C8B40(char*);  /* wave180w3 v2: modal-literal(converted decls x1); was void(void*) */
 void func_800C8BE8(void);                                       /* definition, 3 protos (2 unspecified); */
 void func_800C8CD8(void*, s32, u16, s16, s16, s16, void*);      /* definition, 2 protos (0 unspecified); conflicts: arg-types; */
-void func_800C8EB0(void*, void*, f32);                          /* definition, 2 protos (0 unspecified); conflicts: arg-count; */
+void func_800C8EB0(char*,char*,f32);  /* wave180w3 v2: definition-literal(converted); was void(void*,void*,f32) */
 void func_800C8FB0(void);                                       /* definition, 1 protos (1 unspecified); */
 void func_800C9010(u16, u16, u16, s32, s32, s32, s32, f32, s32, s32);/* definition, 5 protos (0 unspecified); conflicts: arg-types; */
 void func_800C90C8(void**, s32);                                /* definition, 0 protos (0 unspecified); */
-s32 func_800C9100(void*);                                       /* definition, 2 protos (1 unspecified); conflicts: arg-types; */
+s32 func_800C9100(); /* wave180w3 v6: unspecified - caller arg-count variation in converted set */
 s32 func_800C9124(void);                                        /* definition, 0 protos (0 unspecified); */
 s32 func_800C9148(s32);                                         /* definition, 0 protos (0 unspecified); */
 s32 func_800C9180(s32);                                         /* definition, 0 protos (0 unspecified); */
-s32 func_800C918C(void*);                                       /* definition, 0 protos (0 unspecified); */
-s32 func_800C91E4(void*);                                       /* definition, 0 protos (0 unspecified); */
-s32 func_800C93D0(void*);                                       /* definition, 0 protos (0 unspecified); */
-s32 func_800C9434(void*);                                       /* definition, 0 protos (0 unspecified); */
+s32 func_800C918C(char*);  /* wave180w3 v2: definition-literal(converted); was s32(void*) */
+s32 func_800C91E4(char*);  /* wave180w3 v2: definition-literal(converted); was s32(void*) */
+s32 func_800C93D0(char*);  /* wave180w3 v2: definition-literal(converted); was s32(void*) */
+s32 func_800C9434(char*);  /* wave180w3 v2: definition-literal(converted); was s32(void*) */
 s32 func_800C947C(u16*);                                        /* definition, 0 protos (0 unspecified); */
-s32 func_800C9490(void*, s32, s32, s32, s32);                   /* definition, 6 protos (3 unspecified); conflicts: return-type,arg-types; */
-s32 func_800C9654(void*);                                       /* definition, 5 protos (2 unspecified); conflicts: return-type,arg-count; */
-s32 func_800C9700(void*);                                       /* definition, 1 protos (0 unspecified); conflicts: return-type,arg-types; */
-s32 func_800C9730(void*, s32);                                  /* definition, 10 protos (0 unspecified); conflicts: return-type,arg-types; */
+s32 func_800C9490(char*,s32,s32,s32,s32);  /* wave180w3 v2: definition-literal(converted); was s32(void*,s32,s32,s32,s32) */
+s32 func_800C9654(); /* wave180w3 v6: unspecified - caller arg-count variation in converted set */
+s32 func_800C9700(char*);  /* wave180w3 v2: definition-literal(converted); was s32(void*) */
+s32 func_800C9730(char*,s32);  /* wave180w3 v2: definition-literal(converted); was s32(void*,s32) */
 s32 func_800C97D8(void*);                                       /* definition, 0 protos (0 unspecified); */
 s32 func_800C97F8(s32);                                         /* definition, 0 protos (0 unspecified); */
 s32 func_800C9818(s32);                                         /* definition, 0 protos (0 unspecified); */
 void func_800C9838(void*);                                      /* definition, 0 protos (0 unspecified); */
-void func_800C9858(void*);                                      /* definition, 0 protos (0 unspecified); */
+void func_800C9858(char*);  /* wave180w3 v2: definition-literal(converted); was void(void*) */
 void func_800C98B8(s32);                                        /* definition, 0 protos (0 unspecified); */
 s32 func_800C98D8(s32);                                         /* definition, 0 protos (0 unspecified); */
 s32 func_800C98F8(void*);                                       /* definition, 0 protos (0 unspecified); */
-void func_800C9918(void*);                                      /* definition, 0 protos (0 unspecified); */
+void func_800C9918(char*);  /* wave180w3 v2: definition-literal(converted); was void(void*) */
 void func_800C9A08(s32);                                        /* definition, 0 protos (0 unspecified); */
 s32 func_800C9A38(s32);                                         /* definition, 0 protos (0 unspecified); */
 s32 func_800C9A68(s32);                                         /* definition, 0 protos (0 unspecified); */
 void func_800C9A88(s32);                                        /* definition, 0 protos (0 unspecified); */
 s32 func_800C9AB8(s32);                                         /* definition, 0 protos (0 unspecified); */
-s32 func_800C9AE8(void*);                                       /* definition, 0 protos (0 unspecified); */
+s32 func_800C9AE8(char*);  /* wave180w3 v2: definition-literal(converted); was s32(void*) */
 s32 func_800C9C28(s32);                                         /* definition, 0 protos (0 unspecified); */
 void func_800C9C48(void*);                                      /* definition, 0 protos (0 unspecified); */
 void func_800C9C68(void);                                       /* definition, 0 protos (0 unspecified); */
-s32 func_800C9D5C(void*);                                       /* definition, 0 protos (0 unspecified); */
+s32 func_800C9D5C(char*);  /* wave180w3 v2: definition-literal(converted); was s32(void*) */
 s32 func_800C9DE4(s32);                                         /* definition, 0 protos (0 unspecified); */
 void func_800C9E04(s32);                                        /* definition, 0 protos (0 unspecified); */
-void func_800C9E34(void*);                                      /* definition, 0 protos (0 unspecified); */
-s32 func_800C9E98(void*);                                       /* definition, 0 protos (0 unspecified); */
-s32 func_800C9FE8(void*);                                       /* definition, 2 protos (2 unspecified); */
+void func_800C9E34(char*);  /* wave180w3 v2: definition-literal(converted); was void(void*) */
+s32 func_800C9E98(char*);  /* wave180w3 v2: definition-literal(converted); was s32(void*) */
+s32 func_800C9FE8(); /* wave180w3 v5: unspecified - dead-arg caller(s) x1 in converted set; was s32 func_800C9FE8(void*); */
 void func_800CA190(void*, s32, void*, f32);                     /* definition, 2 protos (1 unspecified); conflicts: arg-types; */
 void func_800CA220(void*, s32, void*);                          /* definition, 0 protos (0 unspecified); */
 s32 func_800CA4A0(void*);                                       /* definition, 0 protos (0 unspecified); */
@@ -542,14 +542,14 @@ void func_800CCB5C(void);                                       /* definition, 0
 void func_800CCBC0(void);                                       /* definition, 0 protos (0 unspecified); */
 void func_800CCBFC(void);                                       /* definition, 1 protos (0 unspecified); */
 void func_800CCD38(void);                                       /* definition, 1 protos (0 unspecified); */
-void func_800CCDAC(void);                                       /* definition, 1 protos (0 unspecified); conflicts: return-type,arg-types; */
+s32 func_800CCDAC(void); /* wave180w3 v6: return value used by caller(s); definition return edit exact */
 void func_800CCDF0(s32, s32);                                   /* modal-prototype, 1 protos (0 unspecified); */
 void func_800CD058(s32);                                        /* definition, 0 protos (0 unspecified); */
 void func_800CD0A4(s32, s32);                                   /* definition, 1 protos (0 unspecified); */
 void func_800CD198(s32, s32);                                   /* definition, 0 protos (0 unspecified); */
 void func_800CD208(s32, s32, s32);                              /* definition, 0 protos (0 unspecified); */
 void func_800CD2A8(s32);                                        /* definition, 0 protos (0 unspecified); */
-void func_800CD30C(s32);                                        /* definition, 2 protos (1 unspecified); */
+void func_800CD30C(); /* wave180w3 v5: unspecified - dead-arg caller(s) x1 in converted set; was void func_800CD30C(s32); */
 void func_800CD370(s32);                                        /* definition, 0 protos (0 unspecified); */
 void func_800CD3D4(s32);                                        /* definition, 1 protos (1 unspecified); */
 void func_800CD438(s32);                                        /* definition, 0 protos (0 unspecified); */
@@ -561,13 +561,13 @@ void func_800CDCD0(u16*);                                       /* definition, 0
 s32 func_800CDD70(s32, s32);                                    /* definition, 1 protos (1 unspecified); */
 s32 func_800CDDB4(s32, s32, s32);                               /* definition, 0 protos (0 unspecified); */
 s32 func_800CE1A0(s32);                                         /* definition, 5 protos (1 unspecified); conflicts: arg-types; */
-void func_800CE1E0(f32, f32);                                   /* definition, 8 protos (0 unspecified); conflicts: return-type,arg-types; */
+f32 func_800CE1E0(f32,f32); /* wave180w3 v6: return value used by caller(s); definition return edit exact */
 void func_800CE274(s32, s32);                                   /* definition, 0 protos (0 unspecified); */
 s16 func_800CE32C(void);                                        /* definition, 0 protos (0 unspecified); */
-void func_800CE428(void);                                       /* definition, 1 protos (0 unspecified); conflicts: arg-count; */
+void func_800CE428(); /* wave180w3 v5: unspecified - dead-arg caller(s) x1 in converted set; was void func_800CE428(void); */
 void func_800CE4EC(void);                                       /* definition, 1 protos (0 unspecified); */
 void func_800CE5B4(void);                                       /* definition, 1 protos (1 unspecified); */
-void func_800CE624(void);                                       /* definition, 9 protos (4 unspecified); */
+void func_800CE624(); /* wave180w3 v5: unspecified - dead-arg caller(s) x2 in converted set; was void func_800CE624(void); */
 void func_800CE650(void);                                       /* definition, 2 protos (2 unspecified); */
 u8 func_800CE6C8(void);                                         /* definition, 6 protos (3 unspecified); conflicts: return-type,arg-types; */
 void func_800CE6F4(void);                                       /* definition, 2 protos (1 unspecified); */
@@ -581,7 +581,7 @@ void func_800CEB18(void);                                       /* definition, 1
 void func_800CED3C(void);                                       /* definition, 1 protos (1 unspecified); */
 void func_800CEE30(void);                                       /* definition, 1 protos (1 unspecified); */
 void func_800CEF48(void);                                       /* definition, 1 protos (1 unspecified); */
-void func_800CF1DC(void);                                       /* definition, 2 protos (0 unspecified); conflicts: arg-count; */
+void func_800CF1DC(); /* wave180w3 v5: unspecified - dead-arg caller(s) x1 in converted set; was void func_800CF1DC(void); */
 void func_800CF1EC(s8);                                         /* definition, 1 protos (1 unspecified); */
 void func_800CF308(void);                                       /* definition, 1 protos (1 unspecified); */
 s32 func_800CF40C();                                            /* unspecified-only, 1 protos (1 unspecified); */
@@ -590,17 +590,17 @@ s32 func_800CF924();                                            /* unspecified-o
 void func_800CFAC8(void);                                       /* definition, 1 protos (1 unspecified); */
 void func_800CFC08(void);                                       /* definition, 1 protos (1 unspecified); */
 void func_800CFC40(void);                                       /* definition, 2 protos (2 unspecified); */
-void func_800CFD68(s32);                                        /* definition, 6 protos (3 unspecified); conflicts: arg-count; */
+void func_800CFD68(); /* wave180w3 v5: unspecified - dead-arg caller(s) x2 in converted set; was void func_800CFD68(s32); */
 void func_800CFE04(s32);                                        /* definition, 1 protos (1 unspecified); */
 void func_800D0018(void);                                       /* definition, 0 protos (0 unspecified); */
 s32 func_800D0130();                                            /* unspecified-only, 1 protos (1 unspecified); */
-void func_800D04A8(void);                                       /* definition, 1 protos (1 unspecified); */
+s32 func_800D04A8(void); /* wave180w3 v6: return value used by caller(s); definition return edit exact */
 s32 func_800D04C8(s32);                                         /* definition, 0 protos (0 unspecified); */
 s32 func_800D04E8(s32);                                         /* definition, 0 protos (0 unspecified); */
-void func_800D0508(void);                                       /* definition, 3 protos (2 unspecified); conflicts: return-type,arg-count; */
+s32 func_800D0508(); /* wave180w3 v6: return value used by caller(s); definition return edit exact */
 void func_800D055C(void);                                       /* modal-prototype, 1 protos (0 unspecified); */
-s32 func_800D07A0(void);                                        /* definition, 12 protos (6 unspecified); conflicts: return-type,arg-count; */
-s32 func_800D07B4(s32);                                         /* definition, 1 protos (0 unspecified); conflicts: return-type,arg-count; */
+s32 func_800D07A0(); /* wave180w3 v5: unspecified - dead-arg caller(s) x5 in converted set; was s32 func_800D07A0(void); */
+s32 func_800D07B4(); /* wave180w3 v6: unspecified - caller arg-count variation in converted set */
 s32 func_800D0860(s32);                                         /* definition, 0 protos (0 unspecified); */
 s32 func_800D08E4(s32);                                         /* definition, 0 protos (0 unspecified); */
 s32 func_800D0970(void);                                        /* definition, 0 protos (0 unspecified); */
@@ -608,14 +608,14 @@ s32 func_800D09DC(s32);                                         /* definition, 0
 s32 func_800D0B10(void);                                        /* definition, 0 protos (0 unspecified); */
 s32 func_800D0BD0(void);                                        /* definition, 0 protos (0 unspecified); */
 s32 func_800D0DF0(void*, s32);                                  /* definition, 0 protos (0 unspecified); */
-s32 func_800D15E0(void*);                                       /* definition, 0 protos (0 unspecified); */
+s32 func_800D15E0(Struct_801224C0*);  /* wave180w3 v2: definition-literal(converted); was s32(void*) */
 s32 func_800D1730(s32, s32);                                    /* definition, 0 protos (0 unspecified); */
 s32 func_800D1890(s32);                                         /* definition, 0 protos (0 unspecified); */
 s32 func_800D19CC();                                            /* unspecified-only, 1 protos (1 unspecified); */
 void func_800D1A1C(void);                                       /* definition, 0 protos (0 unspecified); */
-void func_800D1ACC(void);                                       /* definition, 6 protos (1 unspecified); conflicts: arg-count; */
-void func_800D1CFC(void);                                       /* definition, 3 protos (2 unspecified); */
-void func_800D1D1C(void);                                       /* modal-prototype, 6 protos (3 unspecified); */
+void func_800D1ACC(); /* wave180w3 v5: unspecified - dead-arg caller(s) x1 in converted set; was void func_800D1ACC(void); */
+void func_800D1CFC(); /* wave180w3 v5: unspecified - dead-arg caller(s) x1 in converted set; was void func_800D1CFC(void); */
+void func_800D1D1C(); /* wave180w3 v5: unspecified - dead-arg caller(s) x1 in converted set; was void func_800D1D1C(void); */
 void func_800D1F74(void);                                       /* definition, 0 protos (0 unspecified); */
 void func_800D2064(void);                                       /* definition, 0 protos (0 unspecified); */
 void func_800D20A0(void);                                       /* definition, 0 protos (0 unspecified); */
@@ -623,8 +623,8 @@ void func_800D20D8(s32);                                        /* definition, 0
 void func_800D2574(void);                                       /* definition, 3 protos (2 unspecified); */
 void func_800D25C8(void);                                       /* definition, 0 protos (0 unspecified); */
 s32 func_800D26BC();                                            /* unspecified-only, 1 protos (1 unspecified); */
-void func_800D2A08(void*);                                      /* modal-prototype, 1 protos (0 unspecified); */
-void func_800D3438(void*);                                      /* modal-prototype, 1 protos (0 unspecified); */
+void func_800D2A08(Struct_801224C0*);  /* wave180w3 v2: modal-literal(converted decls x1); was void(void*) */
+void func_800D3438(Struct_801224C0*);  /* wave180w3 v2: modal-literal(converted decls x1); was void(void*) */
 void func_800D35CC(void);                                       /* definition, 1 protos (0 unspecified); */
 void func_800D36D4(void);                                       /* definition, 1 protos (0 unspecified); */
 s32 func_800D37C0(u8*);                                         /* definition, 0 protos (0 unspecified); */
@@ -632,18 +632,18 @@ void func_800D399C(void);                                       /* definition, 0
 void func_800D3B24(void);                                       /* definition, 0 protos (0 unspecified); */
 void func_800D3BC0(s32);                                        /* definition, 0 protos (0 unspecified); */
 void func_800D4868(s32);                                        /* definition, 2 protos (0 unspecified); conflicts: arg-types; */
-void func_800D4948(void*, void*, void*, s32);                   /* definition, 1 protos (1 unspecified); */
+void func_800D4948(char*,char*,char*,s32);  /* wave180w3 v2: definition-literal(converted); was void(void*,void*,void*,s32) */
 void func_800D4A5C(void*, void*);                               /* definition, 0 protos (0 unspecified); */
 void func_800D5224(void);                                       /* definition, 0 protos (0 unspecified); */
 void func_800D5378(void);                                       /* definition, 0 protos (0 unspecified); */
 void func_800D54D0(void);                                       /* definition, 0 protos (0 unspecified); */
 void func_800D5628(void);                                       /* definition, 0 protos (0 unspecified); */
 void func_800D57C4(void);                                       /* definition, 0 protos (0 unspecified); */
-void func_800D59E8(u8);                                         /* definition, 5 protos (0 unspecified); conflicts: arg-count; */
+void func_800D59E8(u8); /* wave180w3 v6: specified restored - u8 param promotion; dead-arg caller stays per-TU */
 void func_800D5ED0(void);                                       /* definition, 2 protos (2 unspecified); */
 void func_800D5F2C(s32);                                        /* definition, 3 protos (3 unspecified); */
 s32 func_800D6020(void);                                        /* definition, 5 protos (0 unspecified); */
-s32 func_800D60E8(s32);                                         /* definition, 1 protos (0 unspecified); conflicts: arg-count; */
+s32 func_800D60E8(); /* wave180w3 v5: unspecified - dead-arg caller(s) x1 in converted set; was s32 func_800D60E8(s32); */
 void func_800D6210(s16*, s8, s8, s32);                          /* modal-prototype, 1 protos (0 unspecified); */
 void func_800D673C(void*, void*);                               /* definition, 1 protos (1 unspecified); */
 s32 func_800D69C0();                                            /* unspecified-only, 1 protos (1 unspecified); */
@@ -654,14 +654,14 @@ void func_800D7AC0(void);                                       /* definition, 0
 void func_800D7B60(s32);                                        /* modal-prototype, 2 protos (1 unspecified); */
 void func_800D7D20(void);                                       /* definition, 0 protos (0 unspecified); */
 void func_800D7E44(void);                                       /* definition, 0 protos (0 unspecified); */
-void func_800D7EBC(void*);                                      /* definition, 2 protos (0 unspecified); */
+void func_800D7EBC(char*);  /* wave180w3 v2: definition-literal(converted); was void(void*) */
 void func_800D7FD8(s32, s32, s32);                              /* definition, 0 protos (0 unspecified); */
-void func_800D80A8(void*, s32);                                 /* definition, 1 protos (0 unspecified); conflicts: arg-count; */
+void func_800D80A8(); /* wave180w3 v6: unspecified - caller arg-count variation in converted set */
 void func_800D80E8(void*, s8*, u32);                            /* definition, 0 protos (0 unspecified); */
 void func_800D8680(char*, s32);                                 /* definition, 0 protos (0 unspecified); */
-void func_800D86FC(void*);                                      /* definition, 0 protos (0 unspecified); */
-void func_800D894C(void*);                                      /* definition, 0 protos (0 unspecified); */
-void func_800D899C(void*, s32, s32, s32, s32);                  /* definition, 0 protos (0 unspecified); */
+void func_800D86FC(char*);  /* wave180w3 v2: definition-literal(converted); was void(void*) */
+void func_800D894C(char*);  /* wave180w3 v2: definition-literal(converted); was void(void*) */
+void func_800D899C(char*,s32,s32,s32,s32);  /* wave180w3 v2: definition-literal(converted); was void(void*,s32,s32,s32,s32) */
 u8 func_800D8A0C(s32, u8*);                                     /* definition, 0 protos (0 unspecified); */
 u8 func_800D8AB0(u8, u8);                                       /* definition, 1 protos (1 unspecified); */
 u8 func_800D8B28(void*, u8, u8);                                /* definition, 0 protos (0 unspecified); */
@@ -673,36 +673,36 @@ void func_800DA290(s32);                                        /* definition, 1
 void func_800DA304(s32*);                                       /* definition, 1 protos (1 unspecified); */
 void func_800DA328(void);                                       /* definition, 0 protos (0 unspecified); */
 void func_800DA798(s32, s32);                                   /* definition, 0 protos (0 unspecified); */
-void func_800DAC34(void*, void*, void*, void*, void*, void*);   /* definition, 1 protos (1 unspecified); */
+void func_800DAC34(char*,char*,char*,char*,char*,char*);  /* wave180w3 v2: definition-literal(converted); was void(void*,void*,void*,void*,void*,void*) */
 void func_800DACC0(void*, void*);                               /* definition, 0 protos (0 unspecified); */
-void func_800DADF4(void*, void*);                               /* definition, 0 protos (0 unspecified); */
+void func_800DADF4(char*,char*);  /* wave180w3 v2: definition-literal(converted); was void(void*,void*) */
 void func_800DAEC4(void*, void*);                               /* definition, 0 protos (0 unspecified); */
 void func_800DAFB8(s32);                                        /* definition, 1 protos (0 unspecified); */
 void func_800DB2D8(void);                                       /* definition, 0 protos (0 unspecified); */
-void func_800DB350(void*, s32, void*, void*);                   /* definition, 1 protos (1 unspecified); */
+void func_800DB350(char*,s32,char*,char*);  /* wave180w3 v2: definition-literal(converted); was void(void*,s32,void*,void*) */
 void func_800DB4E4(void);                                       /* definition, 0 protos (0 unspecified); */
 s32 func_800DB4FC(s32, s32);                                    /* definition, 0 protos (0 unspecified); */
-s32 func_800DB5B0(s32);                                         /* definition, 4 protos (1 unspecified); conflicts: arg-count; */
+s32 func_800DB5B0(); /* wave180w3 v5: unspecified - dead-arg caller(s) x1 in converted set; was s32 func_800DB5B0(s32); */
 void func_800DB614(s32);                                        /* definition, 1 protos (0 unspecified); */
 void func_800DB698(s32);                                        /* definition, 1 protos (0 unspecified); */
-void func_800DB80C(void*, void*, s32);                          /* definition, 0 protos (0 unspecified); */
+void func_800DB80C(Struct_801224C0*,Struct_801224C0*,s32);  /* wave180w3 v2: definition-literal(converted); was void(void*,void*,s32) */
 s32 func_800DBC28(s32, s32*, u8*);                              /* modal-prototype, 1 protos (0 unspecified); */
 s32 func_800DBFE4(u8*, s32);                                    /* definition, 0 protos (0 unspecified); */
 s32 func_800DC068(void*, void*);                                /* definition, 0 protos (0 unspecified); */
 void func_800DC16C(u16*, u16, u16, u16*, u16);                  /* definition, 0 protos (0 unspecified); */
 void func_800DC1D0(void);                                       /* definition, 0 protos (0 unspecified); */
-void func_800DC350(s32, s32);                                   /* definition, 9 protos (3 unspecified); conflicts: arg-count; */
+void func_800DC350(); /* wave180w3 v5: unspecified - dead-arg caller(s) x1 in converted set; was void func_800DC350(s32, s32); */
 void func_800DC480(void);                                       /* definition, 11 protos (5 unspecified); */
 void func_800DC524(s32);                                        /* modal-prototype, 1 protos (0 unspecified); */
 s32 func_800DD56C(s32);                                         /* definition, 0 protos (0 unspecified); */
 void func_800DE5E0(void);                                       /* definition, 7 protos (4 unspecified); */
 void func_800DE630(void);                                       /* definition, 1 protos (1 unspecified); */
-void func_800DED20(void*, s32, void*);                          /* definition, 8 protos (5 unspecified); conflicts: arg-count; */
-void func_800DED84(void);                                       /* definition, 1 protos (1 unspecified); */
+void func_800DED20(); /* wave180w3 v6: unspecified - caller arg-count variation in converted set */
+void func_800DED84(); /* wave180w3: unspecified - dead-arg caller func_800DED20 passes 3, definition void */
 void func_800DEDE8(void);                                       /* definition, 1 protos (0 unspecified); */
 void func_800DEFF4(void);                                       /* definition, 0 protos (0 unspecified); */
 void func_800DF26C(s32, s32);                                   /* definition, 0 protos (0 unspecified); */
-void func_800DF2C0(s32, f32);                                   /* definition, 3 protos (0 unspecified); conflicts: arg-count; */
+void func_800DF2C0(s32,f32); /* wave180w3 v6: specified restored - f32 param register class */
 void func_800DF4B0(void);                                       /* modal-prototype, 1 protos (0 unspecified); */
 s32 func_800DF81C(void);                                        /* definition, 2 protos (0 unspecified); */
 s32 func_800DFB4C(s32);                                         /* definition, 0 protos (0 unspecified); */
@@ -710,7 +710,7 @@ s32 func_800DFBE8(void);                                        /* modal-prototy
 s32 func_800E0354(void);                                        /* definition, 2 protos (0 unspecified); */
 s32 func_800E043C(void);                                        /* definition, 2 protos (0 unspecified); */
 s32 func_800E04EC(void);                                        /* definition, 2 protos (0 unspecified); */
-void func_800E0E28(void);                                       /* modal-prototype, 10 protos (4 unspecified); */
+void func_800E0E28(); /* wave180w3 v5: unspecified - dead-arg caller(s) x1 in converted set; was void func_800E0E28(void); */
 s32 func_800E11A4(void);                                        /* modal-prototype, 1 protos (0 unspecified); */
 void func_800E14C4(void);                                       /* definition, 1 protos (0 unspecified); */
 void func_800E1628(void);                                       /* definition, 1 protos (0 unspecified); */
@@ -753,7 +753,7 @@ void func_800E8080(void);                                       /* definition, 2
 void func_800E8248(void);                                       /* definition, 1 protos (0 unspecified); */
 void func_800E838C(void);                                       /* definition, 1 protos (0 unspecified); */
 void func_800E83AC(void);                                       /* definition, 1 protos (0 unspecified); */
-void func_800E83B4(void);                                       /* definition, 1 protos (1 unspecified); */
+void func_800E83B4(); /* wave180w3: unspecified - dead-arg caller func_800FC374 passes 1, definition void */
 void func_800E85CC(void);                                       /* definition, 1 protos (0 unspecified); */
 void func_800E86EC(void);                                       /* definition, 1 protos (0 unspecified); */
 void func_800E8744(void);                                       /* definition, 3 protos (2 unspecified); */
@@ -788,7 +788,7 @@ void func_800EC148(void);                                       /* definition, 0
 void func_800EC620(s32);                                        /* definition, 0 protos (0 unspecified); */
 s32 func_800ED7B4(s32);                                         /* definition, 0 protos (0 unspecified); */
 s32 func_800ED7BC(s32);                                         /* definition, 0 protos (0 unspecified); */
-void func_800ED978(s32);                                        /* modal-prototype, 40 protos (17 unspecified); conflicts: return-type,arg-count; */
+s32 func_800ED978(); /* wave180w3 v6: return value used by caller(s); definition return edit exact */
 s32 func_800EE5F4(void);                                        /* definition, 4 protos (3 unspecified); */
 s32 func_800EEC44(void);                                        /* definition, 1 protos (1 unspecified); */
 s32 func_800EED7C(u16*);                                        /* definition, 0 protos (0 unspecified); */
@@ -809,12 +809,12 @@ s32 func_800F1520(void);                                        /* definition, 0
 s32 func_800F15E4();                                            /* unspecified-only, 1 protos (1 unspecified); */
 s32 func_800F1868(void);                                        /* definition, 0 protos (0 unspecified); */
 void func_800F1B94(s32, s32);                                   /* definition, 4 protos (0 unspecified); conflicts: arg-types; */
-s32 func_800F1BDC();                                            /* unspecified-only, 1 protos (1 unspecified); */
+s32 func_800F1BDC(void);  /* wave180w3 v2: definition-literal(converted); was s32() */
 s32 func_800F1DD8(void);                                        /* definition, 1 protos (1 unspecified); */
 s32 func_800F1F90(void);                                        /* definition, 3 protos (1 unspecified); */
 s32 func_800F27F4(s32, s32*);                                   /* definition, 0 protos (0 unspecified); */
-s32 func_800F286C(s32);                                         /* definition, 8 protos (4 unspecified); conflicts: arg-count; */
-s32 func_800F2990(void);                                        /* definition, 3 protos (2 unspecified); */
+s32 func_800F286C(); /* wave180w3 v5: unspecified - dead-arg caller(s) x4 in converted set; was s32 func_800F286C(s32); */
+s32 func_800F2990(); /* wave180w3 v5: unspecified - dead-arg caller(s) x1 in converted set; was s32 func_800F2990(void); */
 s32 func_800F2C78(s32, s32);                                    /* definition, 0 protos (0 unspecified); */
 void func_800F2D08(void);                                       /* definition, 1 protos (1 unspecified); */
 void func_800F2D5C(void);                                       /* definition, 1 protos (1 unspecified); */
@@ -840,7 +840,7 @@ void func_800F4CD0(void);                                       /* definition, 1
 void func_800F4D50(void);                                       /* definition, 0 protos (0 unspecified); */
 void func_800F4F24(void);                                       /* definition, 0 protos (0 unspecified); */
 void func_800F53D8(void);                                       /* definition, 0 protos (0 unspecified); */
-void func_800F53E0(void*, void*);                               /* definition, 4 protos (1 unspecified); conflicts: arg-count; */
+void func_800F53E0(); /* wave180w3 v5: unspecified - dead-arg caller(s) x1 in converted set; was void func_800F53E0(void*, void*); */
 void func_800F5480(s32);                                        /* definition, 1 protos (0 unspecified); */
 void func_800F54F8(void);                                       /* definition, 2 protos (1 unspecified); */
 f32 func_800F5500(f32, f32);                                    /* definition, 11 protos (0 unspecified); conflicts: return-type,arg-types; */
@@ -858,27 +858,27 @@ s32 func_800F8840(void);                                        /* definition, 3
 void func_800F8908(void);                                       /* definition, 1 protos (0 unspecified); */
 s32 func_800F8990();                                            /* unspecified-only, 1 protos (1 unspecified); */
 void func_800F90A4(f32, f32, f32);                              /* definition, 0 protos (0 unspecified); */
-void func_800F9300(void);                                       /* modal-prototype, 2 protos (1 unspecified); */
-void func_800F9840(void*, s32);                                 /* definition, 1 protos (1 unspecified); */
+void func_800F9300(); /* wave180w3 v5: unspecified - dead-arg caller(s) x1 in converted set; was void func_800F9300(void); */
+void func_800F9840(char*,s32);  /* wave180w3 v2: definition-literal(converted); was void(void*,s32) */
 void func_800F98D8(void);                                       /* definition, 0 protos (0 unspecified); */
-void func_800F992C(void*);                                      /* definition, 1 protos (1 unspecified); */
+void func_800F992C(char*);  /* wave180w3 v2: definition-literal(converted); was void(void*) */
 void func_800F9960(void);                                       /* definition, 0 protos (0 unspecified); */
-void func_800F99A8(void*);                                      /* definition, 1 protos (0 unspecified); */
+void func_800F99A8(char*);  /* wave180w3 v2: definition-literal(converted); was void(void*) */
 void func_800F9A60(void);                                       /* definition, 0 protos (0 unspecified); */
-void func_800F9AA8(void*);                                      /* definition, 1 protos (1 unspecified); */
+void func_800F9AA8(char*);  /* wave180w3 v2: definition-literal(converted); was void(void*) */
 void func_800F9B34(void);                                       /* definition, 0 protos (0 unspecified); */
-void func_800F9B7C(void*);                                      /* definition, 1 protos (1 unspecified); */
+void func_800F9B7C(char*);  /* wave180w3 v2: definition-literal(converted); was void(void*) */
 void func_800F9BFC(void);                                       /* definition, 0 protos (0 unspecified); */
-void func_800F9C44(void*);                                      /* definition, 1 protos (0 unspecified); conflicts: arg-types; */
+void func_800F9C44(char*);  /* wave180w3 v2: definition-literal(converted); was void(void*) */
 void func_800F9E58(void);                                       /* definition, 2 protos (0 unspecified); */
 s32 func_800FA500(void);                                        /* modal-prototype, 1 protos (0 unspecified); */
 s32 func_800FAD88(s32);                                         /* definition, 1 protos (0 unspecified); */
 s32 func_800FB21C(void);                                        /* definition, 0 protos (0 unspecified); */
 void func_800FB4A8(u8*, f32*, f32);                             /* definition, 1 protos (0 unspecified); */
-void func_800FB548(s32);                                        /* definition, 2 protos (2 unspecified); */
+void func_800FB548(); /* wave180w3: unspecified - callers pass 1 (func_800FB21C) and 3 (func_800FAD88) args */
 s32 func_800FC374(void);                                        /* definition, 0 protos (0 unspecified); */
 s32 func_800FC52C();                                            /* unspecified-only, 1 protos (1 unspecified); */
-void func_800FCFC4(void);                                       /* modal-prototype, 9 protos (2 unspecified); conflicts: arg-count; */
+void func_800FCFC4(); /* wave180w3 v5: unspecified - dead-arg caller(s) x1 in converted set; was void func_800FCFC4(void); */
 void func_800FD0E8(void*, void**);                              /* modal-prototype, 1 protos (0 unspecified); */
 void func_800FDF08(s32);                                        /* definition, 2 protos (0 unspecified); */
 void func_800FDF94(void);                                       /* definition, 1 protos (0 unspecified); */
@@ -886,11 +886,11 @@ void func_800FE04C(void*, s32);                                 /* definition, 1
 void func_800FE52C(void);                                       /* definition, 1 protos (0 unspecified); */
 void func_800FE720(void*, s32);                                 /* definition, 2 protos (0 unspecified); */
 void func_800FE840(void);                                       /* definition, 0 protos (0 unspecified); */
-s32 func_800FE9A4(void*);                                       /* definition, 1 protos (0 unspecified); conflicts: return-type,arg-count; */
-void func_800FF12C(void*, s32);                                 /* definition, 0 protos (0 unspecified); */
-s32 func_800FF29C(void*, void*, void*);                         /* definition, 1 protos (0 unspecified); */
-s32 func_800FF2F8(void*, f32);                                  /* definition, 1 protos (0 unspecified); */
-void func_800FF3E8(void*);                                      /* definition, 0 protos (0 unspecified); */
+s32 func_800FE9A4(char*);  /* wave180w3 v2: definition-literal(converted); was s32(void*) */
+void func_800FF12C(char*,s32);  /* wave180w3 v2: definition-literal(converted); was void(void*,s32) */
+s32 func_800FF29C(Struct_801224C0*,Struct_8020B4A0*,Struct_8020B4A0*);  /* wave180w3 v2: modal-literal(converted decls x1); was s32(void*,void*,void*) */
+s32 func_800FF2F8(Struct_801224C0*,f32);  /* wave180w3 v2: definition-literal(converted); was s32(void*,f32) */
+void func_800FF3E8(char*);  /* wave180w3 v2: definition-literal(converted); was void(void*) */
 void func_800FF438(void);                                       /* definition, 0 protos (0 unspecified); */
 void func_800FF440(void);                                       /* modal-prototype, 5 protos (4 unspecified); */
 void func_800FF9D8(void);                                       /* definition, 0 protos (0 unspecified); */
@@ -899,31 +899,31 @@ void func_80100C00(s32);                                        /* definition, 0
 void func_80100EDC(char*);                                      /* modal-prototype, 1 protos (0 unspecified); */
 s32 func_80102050(s32, s32);                                    /* definition, 0 protos (0 unspecified); */
 s32 func_80102060(s32, s32);                                    /* definition, 0 protos (0 unspecified); */
-s32 func_80102070(void*, s32*, s32);                            /* definition, 18 protos (6 unspecified); conflicts: return-type,arg-types; */
-f32 func_801021B0(f32);                                         /* definition, 9 protos (0 unspecified); conflicts: arg-count; */
-s32 func_801021C0(s32);                                         /* modal-prototype, 9 protos (4 unspecified); conflicts: return-type,arg-count; */
+s32 func_80102070(char*,s32*,s32);  /* wave180w3 v2: modal-literal(converted decls x1); was s32(void*,s32*,s32) */
+f32 func_801021B0(f32); /* wave180w3 v6: specified restored - f32 param/return register class */
+s32 func_801021C0(); /* wave180w3 v5: unspecified - dead-arg caller(s) x1 in converted set; was s32 func_801021C0(s32); */
 void func_80102260(s32, s32);                                   /* modal-prototype, 3 protos (1 unspecified); conflicts: arg-types; */
 s32 func_80102310(void*, s32, s32, s32, s32, s32, s32);         /* definition, 2 protos (1 unspecified); conflicts: return-type,arg-types; */
 f32 func_80102420(f32);                                         /* definition, 9 protos (0 unspecified); conflicts: arg-count; */
 f32 func_80102590(f32);                                         /* definition, 6 protos (0 unspecified); */
-void func_80102750(s32, f32, f32, f32, f32);                    /* definition, 3 protos (0 unspecified); conflicts: arg-types; */
+void func_80102750(f32 (*)[4],f32,f32,f32,f32); /* wave180w3 v5: literal array/fnptr arg from definition func_80102750.c */
 void func_801028E4(s32, f32, f32, f32, f32);                    /* definition, 0 protos (0 unspecified); */
 void func_80102940(s32, f32, f32, f32, f32*, f32*, f32*);       /* definition, 2 protos (0 unspecified); conflicts: arg-types; */
-void func_801029E0(s32, s32, s32);                              /* definition, 2 protos (0 unspecified); conflicts: arg-types; */
+void func_801029E0(f32 (*)[4],f32 (*)[4],f32 (*)[4]); /* wave180w3 v5: literal array/fnptr arg from definition func_801029E0.c */
 void func_80102B50(void*, void*, f32, f32, f32, f32, f32, f32, f32, f32, f32);/* modal-prototype, 1 protos (0 unspecified); */
 void func_80102F5C(void*, void*, f32, f32, f32, f32, f32, f32, f32, f32, f32);/* definition, 0 protos (0 unspecified); */
-void func_80102FE0(s32, f32, f32, f32, f32, f32, f32, f32, f32, f32);/* definition, 1 protos (0 unspecified); conflicts: arg-types; */
-void func_80103298(void*, f32, f32, f32, f32, f32, f32, f32, f32, f32);/* definition, 3 protos (0 unspecified); conflicts: arg-types; */
-void func_80103310(void*, s32);                                 /* definition, 1 protos (0 unspecified); conflicts: arg-count; */
+void func_80102FE0(f32 (*)[4],f32,f32,f32,f32,f32,f32,f32,f32,f32); /* wave180w3 v5: literal array/fnptr arg from definition func_80102FE0.c */
+void func_80103298(s32*,f32,f32,f32,f32,f32,f32,f32,f32,f32);  /* wave180w3 v2: modal-literal(converted decls x1); was void(void*,f32,f32,f32,f32,f32,f32,f32,f32,f32) */
+void func_80103310(); /* wave180w3 v5: unspecified - dead-arg caller(s) x1 in converted set; was void func_80103310(void*, s32); */
 s32 func_80103358(s32, s32);                                    /* definition, 0 protos (0 unspecified); */
-void func_801033B0(s32, f32, f32, f32);                         /* definition, 2 protos (0 unspecified); conflicts: arg-types; */
+void func_801033B0(f32 (*)[4],f32,f32,f32); /* wave180w3 v5: literal array/fnptr arg from definition func_801033B0.c */
 s32 func_80103404(void*, f32, f32, f32);                        /* definition, 0 protos (0 unspecified); */
 void func_80103450(void*, s32);                                 /* definition, 13 protos (6 unspecified); conflicts: arg-types; */
 s32 func_80103530(void);                                        /* modal-prototype, 1 protos (0 unspecified); */
-void func_80103560(s32, f32, f32, f32, f32, f32, f32, f32);     /* definition, 1 protos (0 unspecified); conflicts: arg-types; */
+void func_80103560(f32 (*)[4],f32,f32,f32,f32,f32,f32,f32); /* wave180w3 v5: literal array/fnptr arg from definition func_80103560.c */
 s32 func_801036B4(void*, f32, f32, f32, f32, f32, f32, f32);    /* definition, 3 protos (0 unspecified); conflicts: return-type,arg-types; */
-void func_80103720(s32, void*);                                 /* definition, 11 protos (4 unspecified); conflicts: arg-types; */
-void func_80103820(s32);                                        /* definition, 8 protos (1 unspecified); conflicts: arg-types; */
+s32 func_80103720(f32 (*)[4],char*); /* wave180w3 v6: return value used by caller(s); definition return edit exact */
+s32 func_80103820(f32 (*)[4]); /* wave180w3 v6: return value used by caller(s); definition return edit exact */
 s32 func_801038A8(s32);                                         /* definition, 3 protos (2 unspecified); conflicts: return-type,arg-types; */
 void func_80103990(void*, s32, s32);                            /* definition, 9 protos (5 unspecified); conflicts: arg-types; */
 void func_80103A20(s32);                                        /* definition, 2 protos (1 unspecified); */
@@ -941,7 +941,7 @@ s32 func_80104470(void*, void*, s32);                           /* definition, 9
 void func_801045C0(void);                                       /* modal-prototype, 7 protos (2 unspecified); */
 s32 func_801045F0(void);                                        /* definition, 1 protos (0 unspecified); conflicts: return-type,arg-types; */
 s32 func_80104610(void*);                                       /* definition, 1 protos (0 unspecified); */
-void* func_80104690(void*);                                     /* definition, 1 protos (0 unspecified); */
+Struct_D_8020D5D0* func_80104690(void*);  /* wave180w3 v2: definition-literal(converted); was void*(void*) */
 void func_801047AC(void*);                                      /* definition, 2 protos (0 unspecified); */
 void func_8010493C(s32);                                        /* definition, 1 protos (0 unspecified); conflicts: arg-types; */
 void func_80104980(s32);                                        /* definition, 1 protos (0 unspecified); */
@@ -952,7 +952,7 @@ void func_80104AA0(f32);                                        /* definition, 1
 void func_80104BD0(f32);                                        /* definition, 1 protos (0 unspecified); */
 s32 func_80104C30(void);                                        /* definition, 0 protos (0 unspecified); */
 u32 func_80104C50(u32);                                         /* definition, 7 protos (3 unspecified); conflicts: return-type,arg-types; */
-void func_80104CD0(s32, u16*, f32, f32, f32, f32, f32);         /* definition, 1 protos (0 unspecified); conflicts: arg-types; */
+void func_80104CD0(f32 (*)[4],u16*perspNorm,f32,f32,f32,f32,f32); /* wave180w3 v5: literal array/fnptr arg from definition func_80104CD0.c */
 void func_80104F00(void*, void*, f32, f32, f32, f32, f32);      /* definition, 1 protos (0 unspecified); conflicts: arg-types; */
 void func_80104F60(void);                                       /* definition, 1 protos (0 unspecified); */
 void func_801051F0(s32, void*, void*, s32);                     /* definition, 1 protos (0 unspecified); */
@@ -964,77 +964,77 @@ s32 func_80105720(u8);                                          /* definition, 1
 s32 func_80105790(s32);                                         /* definition, 0 protos (0 unspecified); */
 void func_80105814(void*);                                      /* definition, 0 protos (0 unspecified); */
 void func_801058A0(void);                                       /* definition, 1 protos (0 unspecified); */
-s32 func_80105CA4(void*, void*, s32, s32*, u8, s32*, s32*);     /* definition, 0 protos (0 unspecified); */
-s32 func_80105DF0(void*);                                       /* modal-prototype, 1 protos (0 unspecified); */
+s32 func_80105CA4(char*,char*,s32,s32*,u8,s32*,s32*);  /* wave180w3 v2: definition-literal(converted); was s32(void*,void*,s32,s32*,u8,s32*,s32*) */
+s32 func_80105DF0(char*);  /* wave180w3 v2: modal-literal(converted decls x1); was s32(void*) */
 s32 func_801065F4(void*, s32, void*);                           /* definition, 0 protos (0 unspecified); */
 s32 func_80106968(void*, void*, u8, u8, void*);                 /* definition, 0 protos (0 unspecified); */
 s32 func_80106A00(void*, s32, void*);                           /* definition, 0 protos (0 unspecified); */
 s32 func_80106BE0(void*, u16, s32, char*, char*, s32*);         /* definition, 0 protos (0 unspecified); */
-s32 func_80106D90(void*, s32*);                                 /* definition, 0 protos (0 unspecified); */
-s32 func_80106F30(void*, s32*, s32*);                           /* definition, 0 protos (0 unspecified); */
+s32 func_80106D90(char*,s32*);  /* wave180w3 v2: definition-literal(converted); was s32(void*,s32*) */
+s32 func_80106F30(char*,s32*,s32*);  /* wave180w3 v2: definition-literal(converted); was s32(void*,s32*,s32*) */
 s32 func_80107050(void*, u8*, void*, void*);                    /* definition, 0 protos (0 unspecified); */
-s32 func_801074A0(s32, void*, s32);                             /* definition, 0 protos (0 unspecified); */
-s32 func_80107690(void*);                                       /* definition, 0 protos (0 unspecified); */
+s32 func_801074A0(s32,char*,s32);  /* wave180w3 v2: definition-literal(converted); was s32(s32,void*,s32) */
+s32 func_80107690(char*);  /* wave180w3 v2: definition-literal(converted); was s32(void*) */
 s32 func_801076F0(void*);                                       /* definition, 0 protos (0 unspecified); */
 void func_80107774(s32);                                        /* definition, 0 protos (0 unspecified); */
 s32 func_801077A0(void*, s32);                                  /* definition, 0 protos (0 unspecified); */
 void func_80107908(s32, u8*);                                   /* definition, 1 protos (0 unspecified); */
-s32 func_80107A14(s32, void*, s32);                             /* definition, 0 protos (0 unspecified); */
-void func_80107B70(void*, s32, s32);                            /* definition, 1 protos (1 unspecified); */
-void* func_80107BB0(s32, s32, void*, u32, u32);                 /* definition, 8 protos (4 unspecified); conflicts: return-type,arg-types; */
+s32 func_80107A14(s32,char*,s32);  /* wave180w3 v2: definition-literal(converted); was s32(s32,void*,s32) */
+void func_80107B70(char*,s32,s32);  /* wave180w3 v2: definition-literal(converted); was void(void*,s32,s32) */
+void* func_80107BB0(s32,s32,char*,u32,u32);  /* wave180w3 v2: definition-literal(converted); was void*(s32,s32,void*,u32,u32) */
 s32 func_80107C10(u32);                                         /* definition, 1 protos (1 unspecified); */
-void func_80107D70(void*);                                      /* definition, 10 protos (1 unspecified); conflicts: arg-types; */
-void func_80107DA0(void*, void**);                              /* definition, 8 protos (0 unspecified); conflicts: arg-types; */
+void func_80107D70(char*);  /* wave180w3 v2: definition-literal(converted); was void(void*) */
+void func_80107DA0(char*,char**);  /* wave180w3 v2: definition-literal(converted); was void(void*,void**) */
 void func_80107DC4(s32);                                        /* definition, 0 protos (0 unspecified); */
 void func_80107DFC(s32*, s32*);                                 /* definition, 1 protos (1 unspecified); */
 void func_80107E30(void);                                       /* definition, 0 protos (0 unspecified); */
 s32 func_80107E38(void*, s32);                                  /* definition, 1 protos (0 unspecified); */
 void func_80107E90(s32, s32);                                   /* definition, 1 protos (1 unspecified); */
-void func_80107EC8(void*);                                      /* definition, 0 protos (0 unspecified); */
+void func_80107EC8(char*);  /* wave180w3 v2: definition-literal(converted); was void(void*) */
 void func_80107F28(void*);                                      /* definition, 0 protos (0 unspecified); */
-void* func_80107F40(void);                                      /* definition, 8 protos (2 unspecified); conflicts: return-type,arg-count; */
+char* func_80107F40(void);  /* wave180w3 v2: definition-literal(converted); was void*(void) */
 void func_80107F70(void);                                       /* definition, 0 protos (0 unspecified); */
 s32 func_80108210();                                            /* unspecified-only, 1 protos (1 unspecified); */
 s32 func_80108510(void);                                        /* definition, 0 protos (0 unspecified); */
 s32 func_80108520(void*, s32);                                  /* definition, 0 protos (0 unspecified); */
 void func_801085D0(char*);                                      /* definition, 1 protos (0 unspecified); conflicts: arg-types; */
-void func_80108600(void*);                                      /* definition, 0 protos (0 unspecified); */
+void func_80108600(char*);  /* wave180w3 v2: definition-literal(converted); was void(void*) */
 void func_801090AC(void);                                       /* modal-prototype, 1 protos (0 unspecified); */
-void func_801096C0(void*, void*);                               /* definition, 1 protos (1 unspecified); */
+void func_801096C0(char*,char*);  /* wave180w3 v2: definition-literal(converted); was void(void*,void*) */
 void func_80109830(void);                                       /* definition, 0 protos (0 unspecified); */
 void func_80109838(void);                                       /* definition, 1 protos (0 unspecified); conflicts: arg-count; */
 void func_80109840(void*, s32, s32);                            /* definition, 0 protos (0 unspecified); */
 void func_8010992C(void*, void*, s32);                          /* modal-prototype, 1 protos (0 unspecified); */
 void func_80109934(void*, s32);                                 /* definition, 1 protos (1 unspecified); */
-void func_80109A38(void*, s32);                                 /* definition, 1 protos (1 unspecified); */
-void func_80109A80(void*, s32);                                 /* definition, 1 protos (1 unspecified); */
-void func_80109AC0(void*, s16);                                 /* definition, 2 protos (2 unspecified); */
-void func_80109B00(void*, void*);                               /* definition, 0 protos (0 unspecified); */
-void func_80109BA0(void*, void*);                               /* definition, 0 protos (0 unspecified); */
+void func_80109A38(char*,s32);  /* wave180w3 v2: definition-literal(converted); was void(void*,s32) */
+void func_80109A80(char*,s32);  /* wave180w3 v2: definition-literal(converted); was void(void*,s32) */
+void func_80109AC0(char*,s16);  /* wave180w3 v2: definition-literal(converted); was void(void*,s16) */
+void func_80109B00(char*,char*);  /* wave180w3 v2: definition-literal(converted); was void(void*,void*) */
+void func_80109BA0(char*,char*);  /* wave180w3 v2: definition-literal(converted); was void(void*,void*) */
 void func_80109D64(void*, s16*);                                /* modal-prototype, 1 protos (0 unspecified); */
 void func_8010A05C(void*, void*);                               /* modal-prototype, 2 protos (1 unspecified); */
 void func_8010A170(void**, void*, u32);                         /* definition, 0 protos (0 unspecified); */
 s32 func_8010A2DC(void*);                                       /* definition, 0 protos (0 unspecified); */
 u32 func_8010A2E4(void*, f32, u32);                             /* definition, 0 protos (0 unspecified); */
-f32 func_8010A3E0(void**, s32, u32);                            /* definition, 0 protos (0 unspecified); */
+f32 func_8010A3E0(char**,s32,u32);  /* wave180w3 v2: definition-literal(converted); was f32(void**,s32,u32) */
 s32 func_8010A44C(void*, s32*);                                 /* definition, 1 protos (1 unspecified); */
 void func_8010A5C0(char*, s32);                                 /* definition, 1 protos (1 unspecified); */
-void func_8010A600(void*);                                      /* definition, 2 protos (2 unspecified); */
-s32 func_8010A630(void*);                                       /* definition, 1 protos (0 unspecified); conflicts: arg-types; */
+s32 func_8010A600(char*); /* wave180w3: return value used by func_800ABA28; definition return void->s32 exact */
+s32 func_8010A630(s32*);  /* wave180w3 v2: modal-literal(converted decls x1); was s32(void*) */
 s32 func_8010AC14();                                            /* unspecified-only, 1 protos (1 unspecified); */
-s32 func_8010AD50(void*, void*);                                /* definition, 0 protos (0 unspecified); */
+s32 func_8010AD50(char*,char*);  /* wave180w3 v2: definition-literal(converted); was s32(void*,void*) */
 void func_8010ADF0(void*, s16);                                 /* definition, 1 protos (0 unspecified); conflicts: arg-types; */
 void func_8010AE40(void*, s16);                                 /* definition, 5 protos (1 unspecified); conflicts: arg-types; */
 void func_8010AE60(void*, s16);                                 /* definition, 0 protos (0 unspecified); */
-void func_8010AEC0(void*, f32);                                 /* definition, 0 protos (0 unspecified); */
+void func_8010AEC0(char*,f32);  /* wave180w3 v2: definition-literal(converted); was void(void*,f32) */
 void func_8010AF20(void*, u8);                                  /* definition, 0 protos (0 unspecified); */
 void func_8010AF80(void*);                                      /* definition, 0 protos (0 unspecified); */
 void func_8010AFF0(void*);                                      /* definition, 3 protos (0 unspecified); conflicts: arg-types; */
 s32 func_8010B040(void*);                                       /* definition, 2 protos (1 unspecified); conflicts: arg-types; */
-void func_8010B060(void*, s32, s32, s16, s16, s16, u8, u8, s16, s16);/* definition, 0 protos (0 unspecified); */
-void func_8010B0B0(s32, f32, f32, f32);                         /* definition, 2 protos (0 unspecified); conflicts: arg-types; */
+void func_8010B060(char*,s32,s32,s16,s16,s16,u8,u8,s16,s16);  /* wave180w3 v2: definition-literal(converted); was void(void*,s32,s32,s16,s16,s16,u8,u8,s16,s16) */
+void func_8010B0B0(f32 (*)[4],f32,f32,f32); /* wave180w3 v5: literal array/fnptr arg from definition func_8010B0B0.c */
 void func_8010B1FC(void*, f32, f32, f32);                       /* definition, 0 protos (0 unspecified); */
-s32 func_8010B250(void*);                                       /* definition, 2 protos (1 unspecified); */
+s32 func_8010B250(Struct_D_80134320*);  /* wave180w3 v2: definition-literal(converted); was s32(void*) */
 void func_8010B270(void*, s32);                                 /* modal-prototype, 3 protos (0 unspecified); conflicts: arg-types; */
 s32 func_8010B2F0(void);                                        /* modal-prototype, 27 protos (5 unspecified); */
 void func_8010B310(s32);                                        /* modal-prototype, 23 protos (4 unspecified); conflicts: arg-types; */
@@ -1055,7 +1055,7 @@ u64 func_8010C248(void*);                                       /* definition, 2
 s32 func_8010C3D0(void);                                        /* definition, 0 protos (0 unspecified); */
 void func_8010C3E0(void);                                       /* modal-prototype, 1 protos (0 unspecified); */
 u32 func_8010C6E0(void);                                        /* modal-prototype, 3 protos (0 unspecified); */
-void func_8010C6F0(u32);                                        /* definition, 3 protos (1 unspecified); conflicts: return-type,arg-types; */
+s32 func_8010C6F0(u32); /* wave180w3 v6: return value used by caller(s); definition return edit exact */
 s32 func_8010C700(void);                                        /* definition, 1 protos (0 unspecified); */
 void func_8010C710(void*, void*, s32);                          /* modal-prototype, 4 protos (0 unspecified); conflicts: arg-types; */
 s32 func_8010CA20(u32);                                         /* definition, 2 protos (0 unspecified); conflicts: arg-types; */
@@ -1079,34 +1079,34 @@ s64 func_8010D890(void);                                        /* definition, 1
 s32 func_8010D920(void*, u64, u64, void*, void*);               /* definition, 1 protos (0 unspecified); conflicts: return-type,arg-types; */
 s32 func_8010DA00(s32, void*);                                  /* definition, 6 protos (0 unspecified); conflicts: return-type,arg-types; */
 void func_8010DAB0(void);                                       /* definition, 2 protos (1 unspecified); */
-void func_8010DB00(void);                                       /* definition, 6 protos (3 unspecified); */
+void func_8010DB00(); /* wave180w3 v7: unspecified - dead-arg caller func_80105790 */
 s32 func_8010DB44(void);                                        /* definition, 6 protos (2 unspecified); conflicts: return-type,arg-types; */
 u16 func_8010DB70(u8*, s32);                                    /* definition, 1 protos (0 unspecified); conflicts: return-type,arg-types; */
-void func_8010DBE4(void*, u16*, u16*);                          /* modal-prototype, 2 protos (0 unspecified); */
-s32 func_8010DCE0(void*, void*, void*);                         /* modal-prototype, 1 protos (0 unspecified); */
-s32 func_8010E030(void*, void*);                                /* definition, 1 protos (0 unspecified); */
+void func_8010DBE4(char*,u16*,u16*);  /* wave180w3 v2: modal-literal(converted decls x2); was void(void*,u16*,u16*) */
+s32 func_8010DCE0(char*,char*,char*);  /* wave180w3 v2: modal-literal(converted decls x1); was s32(void*,void*,void*) */
+s32 func_8010E030(char*,char*);  /* wave180w3 v2: definition-literal(converted); was s32(void*,void*) */
 s32 func_8010E194();                                            /* unspecified-only, 1 protos (1 unspecified); */
-s32 func_8010E340(void*);                                       /* definition, 4 protos (0 unspecified); */
-s32 func_8010E414(void*, u16*, u8, u8);                         /* definition, 4 protos (0 unspecified); conflicts: arg-types; */
-s32 func_8010E6F0(s32, s32, u16, void*, s32);                   /* modal-prototype, 3 protos (1 unspecified); conflicts: arg-types; */
+s32 func_8010E340(char*);  /* wave180w3 v2: definition-literal(converted); was s32(void*) */
+s32 func_8010E414(char*,u16*,u8,u8);  /* wave180w3 v2: definition-literal(converted); was s32(void*,u16*,u8,u8) */
+s32 func_8010E6F0(s32,s32,u16,char*,s32);  /* wave180w3 v2: modal-literal(converted decls x1); was s32(s32,s32,u16,void*,s32) */
 s32 func_8010E940(s32, s32, s32, void*);                        /* modal-prototype, 8 protos (0 unspecified); conflicts: arg-types; */
-s32 func_8010EB70(void*, u8);                                   /* definition, 6 protos (0 unspecified); conflicts: arg-types; */
+s32 func_8010EB70(char*,u8);  /* wave180w3 v2: definition-literal(converted); was s32(void*,u8) */
 s32 func_8010EBF0(void*, void*);                                /* definition, 1 protos (0 unspecified); conflicts: arg-types; */
 void func_8010ECC0(s32, u8);                                    /* definition, 1 protos (0 unspecified); conflicts: arg-types; */
 void func_8010ED84(s32, void*);                                 /* definition, 1 protos (0 unspecified); conflicts: arg-types; */
 s32 func_8010EE20(s32);                                         /* modal-prototype, 1 protos (0 unspecified); */
 s32 func_8010EEF0(u8*);                                         /* definition, 0 protos (0 unspecified); */
 void func_8010EF90(s32*);                                       /* definition, 1 protos (0 unspecified); conflicts: arg-types; */
-void func_8010EFA0(void*);                                      /* definition, 0 protos (0 unspecified); */
-void func_8010EFE4(void*, s32, s32);                            /* definition, 0 protos (0 unspecified); */
-void func_8010F038(void*, s32, s32);                            /* definition, 0 protos (0 unspecified); */
+void func_8010EFA0(char*); /* wave180w3 v7: definition-literal */
+void func_8010EFE4(char*,s32,s32);  /* wave180w3 v2: definition-literal(converted); was void(void*,s32,s32) */
+void func_8010F038(char*,s32,s32);  /* wave180w3 v2: definition-literal(converted); was void(void*,s32,s32) */
 void func_8010F08C(void*, s32);                                 /* definition, 0 protos (0 unspecified); */
 void func_8010F114(void*, void**, s32);                         /* definition, 0 protos (0 unspecified); */
 void func_8010F1BC(void*, s32);                                 /* definition, 0 protos (0 unspecified); */
 void func_8010F260(s16*);                                       /* definition, 1 protos (0 unspecified); conflicts: return-type,arg-types; */
 void func_8010F300(void*, void*, void*);                        /* modal-prototype, 1 protos (0 unspecified); */
 void* func_8010F740(void*, s16, void*, void*);                  /* definition, 0 protos (0 unspecified); */
-s32 func_8010F7E0(void*, s32, s32);                             /* definition, 2 protos (1 unspecified); conflicts: return-type,arg-types; */
+s32 func_8010F7E0(char*,s32,s32);  /* wave180w3 v2: definition-literal(converted); was s32(void*,s32,s32) */
 u32* func_8010F810(void*, s32, u32, s32, u32*);                 /* definition, 1 protos (1 unspecified); */
 void func_8010F930(void*, s32, void*);                          /* definition, 1 protos (0 unspecified); conflicts: arg-count; */
 void func_8010FB04(void);                                       /* modal-prototype, 1 protos (0 unspecified); */
@@ -1114,40 +1114,40 @@ void func_8010FFDC(void);                                       /* modal-prototy
 s32 func_80110480(void*, s32, void*);                           /* definition, 0 protos (0 unspecified); */
 f64 func_80110780(f64, s32);                                    /* definition, 0 protos (0 unspecified); */
 f64 func_801107A8(f64, s32*);                                   /* definition, 0 protos (0 unspecified); */
-s32 func_80110894(void*, s32, void*);                           /* definition, 0 protos (0 unspecified); */
+s32 func_80110894(char*,s32,void*);  /* wave180w3 v2: definition-literal(converted); was s32(void*,s32,void*) */
 void func_80110E8C(void);                                       /* modal-prototype, 1 protos (0 unspecified); */
-s32 func_801113E0(void*, s32, s32);                             /* definition, 1 protos (1 unspecified); */
+s32 func_801113E0(char*,s32,s32);  /* wave180w3 v2: definition-literal(converted); was s32(void*,s32,s32) */
 s32* func_80111410(void*, s32, s32, s32, s32*);                 /* definition, 1 protos (1 unspecified); */
-s32 func_801114F0(void*, s32, s32);                             /* definition, 1 protos (1 unspecified); */
-u32* func_80111524(void*, s32, s32, s32, s32);                  /* definition, 1 protos (1 unspecified); */
+s32 func_801114F0(char*,s32,s32);  /* wave180w3 v2: definition-literal(converted); was s32(void*,s32,s32) */
+u32* func_80111524(char*,s32,s32,s32,s32);  /* wave180w3 v2: definition-literal(converted); was u32*(void*,s32,s32,s32,s32) */
 s32 func_801115B0(void);                                        /* definition, 1 protos (0 unspecified); */
 void func_801115E0(void*, s16);                                 /* definition, 0 protos (0 unspecified); */
-void func_8011168C(void*);                                      /* definition, 0 protos (0 unspecified); */
-void func_801116FC(void*, void*, s32);                          /* modal-prototype, 12 protos (3 unspecified); conflicts: arg-types; */
-s32 func_80111820(void*, s16*);                                 /* definition, 0 protos (0 unspecified); */
-void func_801118AC(void*, void*, s32);                          /* definition, 2 protos (0 unspecified); conflicts: arg-types; */
-void func_80111920(void*, void*, s32);                          /* definition, 1 protos (0 unspecified); */
-void func_80111974(void*, s32);                                 /* definition, 2 protos (0 unspecified); */
-void func_801119F4(void*, void*);                               /* definition, 0 protos (0 unspecified); */
+void func_8011168C(char*);  /* wave180w3 v2: definition-literal(converted); was void(void*) */
+void func_801116FC(void*,s16*,s32);  /* wave180w3 v2: modal-literal(converted decls x2); was void(void*,void*,s32) */
+s32 func_80111820(char*,s16*);  /* wave180w3 v2: definition-literal(converted); was s32(void*,s16*) */
+void func_801118AC(char*,char*,s32);  /* wave180w3 v2: definition-literal(converted); was void(void*,void*,s32) */
+void func_80111920(char*,void*,s32);  /* wave180w3 v2: modal-literal(converted decls x1); was void(void*,void*,s32) */
+void func_80111974(char*,s32);  /* wave180w3 v2: modal-literal(converted decls x1); was void(void*,s32) */
+void func_801119F4(char*,char*);  /* wave180w3 v2: definition-literal(converted); was void(void*,void*) */
 void func_80111AA8(void);                                       /* definition, 0 protos (0 unspecified); */
-s32 func_80111AB0(void*, s32);                                  /* definition, 0 protos (0 unspecified); */
+s32 func_80111AB0(char*,s32);  /* wave180w3 v2: definition-literal(converted); was s32(void*,s32) */
 s32 func_80111AD4(void*, void*);                                /* definition, 0 protos (0 unspecified); */
-void func_80111B5C(void*, void*, s32);                          /* definition, 0 protos (0 unspecified); */
+void func_80111B5C(char*,char*,s32);  /* wave180w3 v2: definition-literal(converted); was void(void*,void*,s32) */
 u8 func_80111C88(void*, void*, s32);                            /* definition, 0 protos (0 unspecified); */
-void func_80111D30(void*, char*);                               /* definition, 0 protos (0 unspecified); */
+void func_80111D30(char*,char*);  /* wave180w3 v2: definition-literal(converted); was void(void*,char*) */
 void func_80111DA0(void*);                                      /* definition, 0 protos (0 unspecified); */
 u8 func_80111EF4(void*, void*);                                 /* definition, 0 protos (0 unspecified); */
-void* func_80111F3C(void*, u8, u8);                             /* definition, 0 protos (0 unspecified); */
-void* func_80111FB0(void*, u8, u8, u8);                         /* definition, 0 protos (0 unspecified); */
+char* func_80111F3C(char*,u8,u8);  /* wave180w3 v2: definition-literal(converted); was void*(void*,u8,u8) */
+char* func_80111FB0(char*,u8,u8,u8);  /* wave180w3 v2: definition-literal(converted); was void*(void*,u8,u8,u8) */
 void* func_80112020(void*, u8, u8, u8);                         /* definition, 0 protos (0 unspecified); */
 void func_8011293C(void);                                       /* modal-prototype, 1 protos (0 unspecified); */
 void func_80112F60(void*, void*);                               /* definition, 0 protos (0 unspecified); */
-void func_80113064(void*);                                      /* definition, 2 protos (0 unspecified); */
-void func_801130D4(void*, void*);                               /* definition, 0 protos (0 unspecified); */
-void func_80113260(void*, void*);                               /* definition, 2 protos (0 unspecified); conflicts: arg-types; */
+void func_80113064(char*);  /* wave180w3 v2: modal-literal(converted decls x2); was void(void*) */
+void func_801130D4(char*,char*);  /* wave180w3 v2: definition-literal(converted); was void(void*,void*) */
+void func_80113260(char*,char*);  /* wave180w3 v2: definition-literal(converted); was void(void*,void*) */
 void func_801132B0(void*, void*);                               /* definition, 0 protos (0 unspecified); */
 void func_80113330(void*, void*);                               /* definition, 0 protos (0 unspecified); */
-void func_801133E0(void*, void*, s32, s32);                     /* definition, 1 protos (0 unspecified); */
+void func_801133E0(void*,char*,s32,s32);  /* wave180w3 v2: modal-literal(converted decls x1); was void(void*,void*,s32,s32) */
 void func_80113480(void*, void*, f32);                          /* definition, 0 protos (0 unspecified); */
 s32 func_80113510(void*, void**, s16);                          /* definition, 1 protos (0 unspecified); */
 s32 func_801135F8(void*, void*, void*);                         /* definition, 0 protos (0 unspecified); */
@@ -1156,7 +1156,7 @@ void func_80113880(void*, void*, u8);                           /* definition, 0
 void func_80113910(void*, void*, char);                         /* definition, 0 protos (0 unspecified); */
 void func_801139B0(void*, void*, s32);                          /* definition, 0 protos (0 unspecified); */
 void func_80113FC0(void);                                       /* definition, 0 protos (0 unspecified); */
-void func_80114074(void);                                       /* definition, 1 protos (1 unspecified); */
+void func_80114074(); /* wave180w3: unspecified - dead-arg caller func_80113FC0 passes 2, definition void */
 void func_80114130(void*);                                      /* definition, 0 protos (0 unspecified); */
 void func_80114240(s32);                                        /* modal-prototype, 2 protos (0 unspecified); conflicts: arg-types; */
 s32 func_80114250(void);                                        /* definition, 2 protos (1 unspecified); */
@@ -1170,7 +1170,7 @@ s32 func_801147D0(void*, u8*);                                  /* definition, 0
 void func_80114970(u8);                                         /* definition, 1 protos (0 unspecified); conflicts: arg-types; */
 void func_80114A40(u8*, void*);                                 /* definition, 1 protos (0 unspecified); */
 void func_80114B10(void*, s32, s32, s32);                       /* definition, 6 protos (4 unspecified); conflicts: arg-types; */
-f32 func_80114B30(void*, s32);                                  /* definition, 0 protos (0 unspecified); */
+f32 func_80114B30(char*,s32);  /* wave180w3 v2: definition-literal(converted); was f32(void*,s32) */
 Gfx* func_80114E18(void*, u32, s32, s32, Gfx*);                 /* definition, 0 protos (0 unspecified); */
 s32 func_801151C8(void*, s32, s32*);                            /* definition, 0 protos (0 unspecified); */
 s32 func_80115424(s32*, s32, s32);                              /* definition, 0 protos (0 unspecified); */
@@ -1183,18 +1183,18 @@ s32 func_80115848(void*);                                       /* definition, 2
 void func_80115894(void*, void*);                               /* definition, 1 protos (0 unspecified); */
 void func_80115A18(void*, void*, u32);                          /* definition, 0 protos (0 unspecified); */
 u32 func_80115B38(void*, f32, s32);                             /* definition, 0 protos (0 unspecified); */
-f32 func_80115C1C(void*, s32, u32);                             /* definition, 0 protos (0 unspecified); */
+f32 func_80115C1C(char*,s32,u32);  /* wave180w3 v2: definition-literal(converted); was f32(void*,s32,u32) */
 s32 func_80115C70(void*, s32*);                                 /* definition, 1 protos (0 unspecified); */
 u32 func_80115CC8(void*);                                       /* definition, 1 protos (0 unspecified); conflicts: return-type,arg-types; */
 s16 func_80115D18(void*);                                       /* definition, 1 protos (0 unspecified); */
 void func_80115D48(void*, s32, s32);                            /* definition, 0 protos (0 unspecified); */
 void func_80115E20(s32, void*, s16);                            /* definition, 1 protos (0 unspecified); conflicts: arg-types; */
-void* func_80115E30(void);                                      /* definition, 0 protos (0 unspecified); */
+Struct_D_801342CC* func_80115E30(void);  /* wave180w3 v2: definition-literal(converted); was void*(void) */
 void func_80115F10(void*, s32);                                 /* modal-prototype, 3 protos (0 unspecified); */
 void func_80115F60(s32, s32);                                   /* definition, 1 protos (0 unspecified); */
 s32 func_8011C920();                                            /* unspecified-only, 1 protos (1 unspecified); */
 s32 func_8011C970();                                            /* unspecified-only, 1 protos (1 unspecified); */
-s32 func_8011CA88(s32, s16);                                    /* modal-prototype, 5 protos (3 unspecified); conflicts: arg-types; */
+s32 func_8011CA88(s32,s16); /* wave180w3 v6: specified restored - s16 param promotion */
 s32 func_8011CB10(s32, s32, void**, void**);                    /* modal-prototype, 2 protos (1 unspecified); */
 s32 func_8011CBAC();                                            /* unspecified-only, 1 protos (1 unspecified); */
 s32 func_8011CC2C();                                            /* unspecified-only, 1 protos (1 unspecified); */
@@ -1216,7 +1216,7 @@ void func_8011DE2C(void*, s32);                                 /* modal-prototy
 s32 func_8011DE64(s32);                                         /* modal-prototype, 1 protos (0 unspecified); */
 s32 func_8011E048();                                            /* unspecified-only, 1 protos (1 unspecified); */
 s32 func_801206A8();                                            /* unspecified-only, 1 protos (1 unspecified); */
-void* func_80120B60(s32);                                       /* modal-prototype, 1 protos (0 unspecified); */
+Struct_D_8013F790* func_80120B60(s32);  /* wave180w3 v2: modal-literal(converted decls x1); was void*(s32) */
 s32 func_80120D14();                                            /* unspecified-only, 1 protos (1 unspecified); */
 void func_80122300(void);                                       /* modal-prototype, 7 protos (3 unspecified); */
 void* func_80122324(s32);                                       /* modal-prototype, 14 protos (6 unspecified); conflicts: return-type,arg-types; */

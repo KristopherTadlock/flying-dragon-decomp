@@ -7,4 +7,4 @@
 
 void func_801116FC(void*,short*,int);
 
-void func_8010A600(char*a0){short s[8]; s[0]=15; func_801116FC(&(*((char*)((char*)(a0)+0x48))),s,0);}
+s32 func_8010A600(char*a0){short s[8]; s[0]=15; func_801116FC(&(*((char*)((char*)(a0)+0x48))),s,0);}

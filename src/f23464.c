@@ -104,28 +104,24 @@ void func_800B8BE4(void) {
     func_800AC384_func_800B8BE4(0x1F);
 }
 
+/* Converted wave180 w1 tranche 10: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
 
-struct Base_func_800B8C20 { char pad[0x15C]; u16 **unk15C; };
-extern struct Base_func_800B8C20 D_8020B610_func_800B8C20;
-extern struct Base_func_800B8C20 D_8020B4A0_func_800B8C20;
-extern int D_8020C038_func_800B8C20;
-extern char D_80208290_func_800B8C20;
-extern char D_802082A8_func_800B8C20;
 void func_800AEA3C_func_800B8C20(char *, int, int, u16 *);
 int func_800B8C20(arg0, arg1, arg2)
     u16 arg0;
     int arg1;
     int arg2;
 {
-    struct Base_func_800B8C20 *base;
+    Struct_8020B4A0 *base;
     u16 *src;
     u16 *p;
     int i;
     u16 buf[29];
-    if (D_8020C038_func_800B8C20 != 0) {
-        base = &D_8020B610_func_800B8C20;
+    if (D_8020C038 != 0) {
+        base = &D_8020B610;
     } else {
-        base = &D_8020B4A0_func_800B8C20;
+        base = &D_8020B4A0;
     }
     p = buf;
     for (i = 0; i < 28; i++) {
@@ -147,26 +143,28 @@ int func_800B8C20(arg0, arg1, arg2)
         p[-1] = x;
     } while (i != 26);
     if (arg2 != 0) {
-        func_800AEA3C_func_800B8C20(&D_80208290_func_800B8C20, 6, arg1, buf);
+        func_800AEA3C_func_800B8C20(&D_80208290, 6, arg1, buf);
     } else {
-        func_800AEA3C_func_800B8C20(&D_802082A8_func_800B8C20, 6, arg1, buf);
+        func_800AEA3C_func_800B8C20(&D_802082A8, 6, arg1, buf);
     }
     return 0;
 }
 
-extern int D_802082A8_func_800B8D08;
+/* Converted wave180 w1 tranche 10: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+
 void func_800ADAC4_func_800B8D08(int *, int, int, int, int, int);
 void func_800B8D08(arg0, arg1)
 int arg0;
 int arg1;
 {
-    func_800ADAC4_func_800B8D08(&D_802082A8_func_800B8D08, 0, arg0, 0x28, 2, 0xFFFF);
+    func_800ADAC4_func_800B8D08(&D_802082A8, 0, arg0, 0x28, 2, 0xFFFF);
     arg0 += 2;
     if (arg1 == 0) {
         if (arg0 == 0x1E) {
             arg0 = 0;
         }
-        func_800ADAC4_func_800B8D08(&D_802082A8_func_800B8D08, 0, arg0, 0x28, 2, 0xFFFF);
+        func_800ADAC4_func_800B8D08(&D_802082A8, 0, arg0, 0x28, 2, 0xFFFF);
     }
 }
 

@@ -1,11 +1,14 @@
-typedef signed char s8;typedef unsigned char u8;typedef signed short s16;typedef unsigned short u16;typedef signed int s32;typedef unsigned int u32;typedef float f32;
+/* Converted wave180 w1 tranche 10: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
 
-typedef struct { f32 x; f32 y; f32 z; } Vec;
-typedef struct { char pad[0x30]; f32 unk30; f32 unk34; f32 unk38; } S;
-void func_80103820(S*);
-void func_80103310(S *a0, Vec v) {
+void func_80103820(Struct_D_80181DF8*);
+void func_80103310(Struct_D_80181DF8 *a0, Struct_D_8012C3C4 v) {
     func_80103820(a0);
-    a0->unk30 = v.x;
-    a0->unk34 = v.y;
-    a0->unk38 = v.z;
+    (*((f32*)((char*)(a0)+0x30))) = (*((f32*)((char*)(&(v)))));
+    (*((f32*)((char*)(a0)+0x34))) = (*((f32*)((char*)(&(v))+0x4)));
+    (*((f32*)((char*)(a0)+0x38))) = (*((f32*)((char*)(&(v))+0x8)));
 }

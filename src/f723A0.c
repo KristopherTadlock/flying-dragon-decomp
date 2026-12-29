@@ -2,35 +2,34 @@
 #include "structs.h"
 #include "globals.h"
 
+/* Converted wave180 w1 tranche 10: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
 
-typedef struct { int f0; int f4; int f8; } S_func_801077A0;
-typedef struct { char pad[0x3C]; int f3C; } E_func_801077A0;
-extern E_func_801077A0 D_8020E970_func_801077A0[];
-extern unsigned char D_8020E920_func_801077A0;
 void func_8010DB00_func_801077A0();
-void func_8010DA00_func_801077A0(int, E_func_801077A0 *);
-void func_80102070_func_801077A0(int, int, int);
+void func_8010DA00(int, Struct_D_8016B468 *);
+void func_80102070(int, int, int);
 void func_8010DB44_func_801077A0();
 void *memset(void *, int, int);
-int func_801077A0(S_func_801077A0 *s, int a1) {
+int func_801077A0(Struct_D_8012C3C4 *s, int a1) {
     int dummy[2];
     unsigned char *p;
     int ret;
     int i;
-    p = (unsigned char *)&D_8020E970_func_801077A0[s->f8];
-    if (!(s->f0 & 8)) return 5;
+    p = (unsigned char *)&(*((char (*)[64])((char*)&D_8020E970 + ((s->unk8)) * 64)));
+    if (!((s->unk0) & 8)) return 5;
     func_8010DB00_func_801077A0();
-    D_8020E970_func_801077A0[s->f8].f3C = 1;
-    p += s->f8;
+    (*((s32*)((char*)(((char*)&D_8020E970+((s->unk8))*64))+0x3C))) = 1;
+    p += (s->unk8);
     for (i = 0; i < 0x20; ) {
         p[i + 6] = a1;
         i++;
     }
-    D_8020E920_func_801077A0 = 0xFE;
-    func_8010DA00_func_801077A0(1, &D_8020E970_func_801077A0[s->f8]);
-    func_80102070_func_801077A0(s->f4, 0, 1);
-    func_8010DA00_func_801077A0(0, &D_8020E970_func_801077A0[s->f8]);
-    func_80102070_func_801077A0(s->f4, 0, 1);
+    D_8020E920 = 0xFE;
+    func_8010DA00(1, ((char*)&D_8020E970 + ((s->unk8)) * 64));
+    func_80102070((s->unk4), 0, 1);
+    func_8010DA00(0, ((char*)&D_8020E970 + ((s->unk8)) * 64));
+    func_80102070((s->unk4), 0, 1);
     ret = p[2] & 0xC0;
     if (ret == 0) {
         if (a1 == 0) {
@@ -43,30 +42,26 @@ int func_801077A0(S_func_801077A0 *s, int a1) {
     return ret;
 }
 
-
-
-
-
-
-
-
+/* Converted wave180 w1 tranche 10: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
 
 int func_8010EE20(int);
-typedef struct { unsigned char b[39]; } B_func_80107908;
+
 void func_80107908(int count, unsigned char *dst) {
     register unsigned char *p = dst;
-    B_func_80107908 buf;
+    Struct_Copy39_1 buf;
     int i;
-    buf.b[0] = 0xff;
-    buf.b[1] = 0x23;
-    buf.b[2] = 1;
-    buf.b[3] = 3;
-    buf.b[4] = 0xc0;
-    buf.b[5] = func_8010EE20(1536) | 0xc000;
+    ((u8*)((char*)(&(buf))))[0] = 0xff;
+    ((u8*)((char*)(&(buf))))[1] = 0x23;
+    ((u8*)((char*)(&(buf))))[2] = 1;
+    ((u8*)((char*)(&(buf))))[3] = 3;
+    ((u8*)((char*)(&(buf))))[4] = 0xc0;
+    ((u8*)((char*)(&(buf))))[5] = func_8010EE20(1536) | 0xc000;
     if (count != 0) for (i = 0; i < count; i++) {
         *p++ = 0;
     }
-    *(B_func_80107908 *)p = buf;
+    *(Struct_Copy39_1 *)p = buf;
     p += 39;
     *p = 0xfe;
 }

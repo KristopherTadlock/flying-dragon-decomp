@@ -1,10 +1,11 @@
-#include "common.h"
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
 
+/* Converted wave180 w1 tranche 10: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
 
-typedef struct { char p4[4]; s32 f4; } S6C_func_800CDDB4;
-extern s32 D_8012F0B0[], D_8012F23C[], D_8012F268[], D_8012F4D0[], D_8012F4FC_func_800CDDB4[];
-extern s32 D_8012F528[], D_8012F554[], D_8012F580[], D_8012F604[], D_8012F630[], D_8012F65C_func_800CDDB4[];
-extern S6C_func_800CDDB4 *D_8020AD6C_func_800CDDB4;
 s32 func_800CDD70(); s32 func_80098B28();
 s32 func_800CDDB4(s32 a0, s32 a1, s32 a2){
   s32 t; s32 v1 = 0;
@@ -30,8 +31,8 @@ s32 func_800CDDB4(s32 a0, s32 a1, s32 a2){
     }
     break;
   case 2:
-    if (a2 & 8) v1 = D_8012F23C[a3];
-    else if (a2 & 0x20) v1 = D_8012F268[a3];
+    if (a2 & 8) v1 = ((s32*)&D_8012F23C)[a3];
+    else if (a2 & 0x20) v1 = ((s32*)&D_8012F268)[a3];
     break;
   case 3:
     if (a2 & 8) {
@@ -43,7 +44,7 @@ s32 func_800CDDB4(s32 a0, s32 a1, s32 a2){
     }
     break;
   case 4:
-    if (D_8020AD6C_func_800CDDB4->f4 == 0x10) goto case4a;
+    if ((*((s32*)((char*)(D_8020AD6C)+0x4))) == 0x10) goto case4a;
     v1 = D_8012F0B0[a3 + 165];
     if (a2 & 2) v1 += D_8012F0B0[a3 + 176];
     break;
@@ -63,25 +64,25 @@ s32 func_800CDDB4(s32 a0, s32 a1, s32 a2){
     }
     break;
   case 6:
-    if (a2 & 2) v1 = D_8012F4D0[a3];
-    else if (a2 & 0x20) v1 = D_8012F4FC_func_800CDDB4[a3];
+    if (a2 & 2) v1 = ((s32*)&D_8012F4D0)[a3];
+    else if (a2 & 0x20) v1 = ((s32*)&D_8012F4FC)[a3];
     break;
   case 7:
     if (a2 & 0x1000) v1 = D_8012F528[a3];
-    else if (a2 & 0x2000) v1 = D_8012F554[a3];
-    else if (a2 & 0x4000) v1 = D_8012F580[a3];
+    else if (a2 & 0x2000) v1 = ((s32*)&D_8012F554)[a3];
+    else if (a2 & 0x4000) v1 = ((s32*)&D_8012F580)[a3];
     break;
   case 8:
     if (a2 & 2) {
       v1 = D_8012F0B0[a3 + 319];
       if (a2 & 0x80) v1 += D_8012F0B0[a3 + 330];
-    } else if (a2 & 0x20) v1 = D_8012F604[a3];
+    } else if (a2 & 0x20) v1 = ((s32*)&D_8012F604)[a3];
     break;
   case 9:
-    if (a2 & 0x10000) v1 = D_8012F630[a3];
+    if (a2 & 0x10000) v1 = ((s32*)&D_8012F630)[a3];
     break;
   case 10:
-    if (a2 & 0x10000) v1 = D_8012F65C_func_800CDDB4[a3];
+    if (a2 & 0x10000) v1 = ((s32*)&D_8012F65C)[a3];
     break;
   case 11:
     break;

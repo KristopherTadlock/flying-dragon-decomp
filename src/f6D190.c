@@ -2,12 +2,9 @@
 #include "structs.h"
 #include "globals.h"
 
-extern double D_80136E70_func_80102590[];
-extern double D_80136E98_func_80102590;
-extern double D_80136EA0_func_80102590;
-extern double D_80136EA8_func_80102590;
-extern float D_80136EB0_func_80102590;
-extern float D_801371E0_func_80102590;
+/* Converted wave180 w1 tranche 10: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+
 float func_80102590(float arg0) {
     int ix; int i;
     int n;
@@ -21,32 +18,32 @@ float func_80102590(float arg0) {
         x = (double)arg0;
         if (ix >= 0xE6) {
             z = x * x;
-            w = ((D_80136E70_func_80102590[4] * z + D_80136E70_func_80102590[3]) * z + D_80136E70_func_80102590[2]) * z + D_80136E70_func_80102590[1];
+            w = ((D_80136E70[4] * z + D_80136E70[3]) * z + D_80136E70[2]) * z + D_80136E70[1];
             return (float)(x + x * z * w);
         }
         return arg0;
     }
     if (ix < 0x136) {
         x = (double)arg0;
-        y = x * D_80136E98_func_80102590;
+        y = x * D_80136E98;
         if (y >= 0.0) {
             n = (int)(y + 0.5);
         } else {
             n = (int)(y - 0.5);
         }
-        x = x - (double)n * D_80136EA0_func_80102590;
-        x = x - (double)n * D_80136EA8_func_80102590;
+        x = x - (double)n * D_80136EA0;
+        x = x - (double)n * D_80136EA8;
         z = x * x;
-        w = ((D_80136E70_func_80102590[4] * z + D_80136E70_func_80102590[3]) * z + D_80136E70_func_80102590[2]) * z + D_80136E70_func_80102590[1];
+        w = ((D_80136E70[4] * z + D_80136E70[3]) * z + D_80136E70[2]) * z + D_80136E70[1];
         if ((n & 1) == 0) {
             return (float)(x + x * z * w);
         }
         return -(float)(x + x * z * w);
     }
     if (arg0 != arg0) {
-        return D_801371E0_func_80102590;
+        return (D_801371E0);
     }
-    return D_80136EB0_func_80102590;
+    return (D_80136EB0);
 }
 
 /* Converted wave178 w1 tranche 8: local typedefs/externs replaced by

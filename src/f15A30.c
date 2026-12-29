@@ -256,16 +256,16 @@ void func_800ABAA4(void) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f15A30/func_800ABC0C.s")
 
-struct S_func_800ABD30 { char pad[0xE]; short count; };
-extern char D_80200A50_func_800ABD30;
-extern struct S_func_800ABD30 *D_80200AA8_func_800ABD30[];
-extern short *D_80200AB8_func_800ABD30[];
-void func_8010ADF0_func_800ABD30(char *, short);
+/* Converted wave180 w1 tranche 10: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+
+void func_8010ADF0(char *, short);
 void func_800ABD30(unsigned char arg0) {
     unsigned int i;
-    if (D_80200AA8_func_800ABD30[arg0] != 0) {
-        for (i = 0; i < D_80200AA8_func_800ABD30[arg0]->count; i++) {
-            func_8010ADF0_func_800ABD30(&D_80200A50_func_800ABD30, D_80200AB8_func_800ABD30[arg0][i]);
+    if (((char**)&D_80200AA8)[arg0] != 0) {
+        for (i = 0; i < (*((s16*)((char*)(((char**)&D_80200AA8)[arg0])+0xE))); i++) {
+            func_8010ADF0(((char*)&D_80200A50), D_80200AB8[arg0][i]);
         }
     }
 }
@@ -284,49 +284,46 @@ void func_800ABF20(u8 a0, int a1) {
     func_8010AFF0(((char*)&D_80200A50));
 }
 
+/* Converted wave180 w1 tranche 10: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
 
-
-
-
-typedef struct { char pad[0xE]; s16 unkE; } S_func_800ABF74;
-extern S_func_800ABF74 *D_80200AA8_func_800ABF74[];
-extern s16 *D_80200AB8_func_800ABF74[];
-extern char D_80200A50_func_800ABF74;
 void func_8010AE40_func_800ABF74(char *, s16);
 s32 func_800AC160_func_800ABF74(u8, u32);
 void func_8010AFF0_func_800ABF74(char *);
 void func_80096450_func_800ABF74(s32);
 void func_800ABF74(u8 arg0) {
     u32 i;
-    if (D_80200AA8_func_800ABF74[arg0] != 0 && D_80200AA8_func_800ABF74[arg0]->unkE != 0) {
+    if (((char**)&D_80200AA8)[arg0] != 0 && (*((s16*)((char*)(((char**)&D_80200AA8)[arg0])+0xE))) != 0) {
         i = 0; do {
-            func_8010AE40_func_800ABF74(&D_80200A50_func_800ABF74, D_80200AB8_func_800ABF74[arg0][i]);
+            func_8010AE40_func_800ABF74(((char*)&D_80200A50), D_80200AB8[arg0][i]);
             if (func_800AC160_func_800ABF74(arg0, i) == 1) {
-                func_8010AFF0_func_800ABF74(&D_80200A50_func_800ABF74);
+                func_8010AFF0_func_800ABF74(((char*)&D_80200A50));
                 func_80096450_func_800ABF74(1);
             }
             i++;
-        } while (i < (u32) D_80200AA8_func_800ABF74[arg0]->unkE);
+        } while (i < (u32) (*((s16*)((char*)(((char**)&D_80200AA8)[arg0])+0xE))));
     }
 }
+
+/* Converted wave180 w1 tranche 10: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
 
 void func_80096450_func_800AC05C(int);
 int func_800AC160_func_800AC05C(unsigned char, unsigned int);
 void func_8010AE40_func_800AC05C(void *, short);
 void func_8010AFF0_func_800AC05C(void *);
-extern int D_80200A50_func_800AC05C;
-typedef struct { char pad[0xE]; short count; } S_func_800AC05C;
-extern S_func_800AC05C *D_80200AA8_func_800AC05C[];
-extern short *D_80200AB8_func_800AC05C[];
+
 void func_800AC05C(void) {
     unsigned char i;
     unsigned int j;
     for (i = 0; i < 4; i++) {
-        if (D_80200AA8_func_800AC05C[i] != 0) {
-            for (j = 0; j < D_80200AA8_func_800AC05C[i]->count; j++) {
-                func_8010AE40_func_800AC05C(&D_80200A50_func_800AC05C, D_80200AB8_func_800AC05C[i][j]);
+        if (((char**)&D_80200AA8)[i] != 0) {
+            for (j = 0; j < (*((s16*)((char*)(((char**)&D_80200AA8)[i])+0xE))); j++) {
+                func_8010AE40_func_800AC05C(&D_80200A50, D_80200AB8[i][j]);
                 if (func_800AC160_func_800AC05C(i, j) == 1) {
-                    func_8010AFF0_func_800AC05C(&D_80200A50_func_800AC05C);
+                    func_8010AFF0_func_800AC05C(&D_80200A50);
                     func_80096450_func_800AC05C(1);
                 }
             }
@@ -341,22 +338,22 @@ void func_800AC05C(void) {
 
 void func_8010AE40_func_800AC160();
 void func_8010B040();
-void func_800AC160(unsigned char a0,int a1){
+s32 func_800AC160(unsigned char a0,int a1){
 func_8010AE40_func_800AC160(((s32*)&D_80200A50),D_80200AB8[a0][a1]);
 func_8010B040(((s32*)&D_80200A50));
 }
 
-typedef struct { char pad[0xe]; short fE; } T_func_800AC1B4;
-extern T_func_800AC1B4 *D_80200AA8_func_800AC1B4[];
-extern short *D_80200AB8_func_800AC1B4[];
-extern char D_80200A50_func_800AC1B4[];
+/* Converted wave180 w1 tranche 10: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+
 void func_8010AE40_func_800AC1B4(char *, short);
 int func_8010B040_func_800AC1B4(char *);
 int func_800AC1B4(unsigned char arg0) {
     int i;
-    for (i = 0; i < (unsigned int)D_80200AA8_func_800AC1B4[arg0]->fE; i++) {
-        func_8010AE40_func_800AC1B4(D_80200A50_func_800AC1B4, D_80200AB8_func_800AC1B4[arg0][i]);
-        if (func_8010B040_func_800AC1B4(D_80200A50_func_800AC1B4) == 1) {
+    for (i = 0; i < (unsigned int)(*((s16*)((char*)(((char**)&D_80200AA8)[arg0])+0xE))); i++) {
+        func_8010AE40_func_800AC1B4(((char*)&D_80200A50), D_80200AB8[arg0][i]);
+        if (func_8010B040_func_800AC1B4(((char*)&D_80200A50)) == 1) {
             return i;
         }
     }

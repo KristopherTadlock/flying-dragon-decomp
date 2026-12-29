@@ -24,58 +24,41 @@ int func_80105790(int a) {
     return r;
 }
 
+/* Converted wave180 w1 tranche 10: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
 
-
-
-typedef struct{char pad[2];
-u8 unk2;
-char pad2;
-unsigned short unk4;
-s8 unk6;
-s8 unk7;
-}Src_func_80105814;
-
-typedef struct{unsigned short unk0;
-s8 unk2;
-s8 unk3;
-u8 unk4;
-u8 unk5;
-}Dest_func_80105814;
-
-extern Src_func_80105814 D_8020E8E0_func_80105814;
-extern u8 D_8020E921_func_80105814;
-
-void func_80105814(Dest_func_80105814*arg0){int i;
-Src_func_80105814 temp;
-Src_func_80105814*src=&D_8020E8E0_func_80105814;
+void func_80105814(Struct_D_8012E908*arg0){int i;
+Struct_D_8012AB10 temp;
+Struct_D_8012AB10*src=((Struct_D_8012AB10*)&D_8020E8E0);
 for(i=0;
-i<D_8020E921_func_80105814;
+i<D_8020E921;
 i++,src++,arg0++){temp=*src;
-arg0->unk4=(temp.unk2&0xC0)>>4;
-if(!arg0->unk4){arg0->unk0=temp.unk4;
-arg0->unk2=temp.unk6;
-arg0->unk3=temp.unk7;
+(arg0->unk4)=((*((u8*)((char*)(&(temp))+0x2)))&0xC0)>>4;
+if(!(arg0->unk4)){(arg0->unk0)=(*((u16*)((char*)(&(temp))+0x4)));
+(*((s8*)((char*)(arg0)+0x2)))=(*((s8*)((char*)(&(temp))+0x6)));
+(*((s8*)((char*)(arg0)+0x3)))=(*((s8*)((char*)(&(temp))+0x7)));
 }}}
 
-typedef struct { unsigned char a; unsigned char b; unsigned char c; unsigned char d; unsigned short e; signed char f; signed char g; } Item_func_801058A0;
-typedef struct { Item_func_801058A0 items[7]; int pad38; int unk3c; char pad40; unsigned char count; } S_func_801058A0;
-extern S_func_801058A0 D_8020E8E0_func_801058A0;
-extern unsigned char D_8020E921_func_801058A0;
+/* Converted wave180 w1 tranche 10: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+
 void func_801058A0(void) {
-    Item_func_801058A0 *q = D_8020E8E0_func_801058A0.items;
-    Item_func_801058A0 local;
+    Struct_D_8012AB10 *q = ((Struct_D_8012AB10*)((char*)(&D_8020E8E0)));
+    Struct_D_8012AB10 local;
     int i;
     for (i = 0; i < 15; i++)
-        ((int *)&D_8020E8E0_func_801058A0)[i] = 0;
-    D_8020E8E0_func_801058A0.unk3c = 1;
-    local.a = 0xFF;
-    local.b = 1;
-    local.c = 4;
-    local.d = 1;
-    local.e = 0xFFFF;
-    local.f = -1;
-    local.g = -1;
-    for (i = 0; i < D_8020E921_func_801058A0; i++)
+        ((int *)&(*((Struct_D_80208FB4*)&D_8020E8E0)))[i] = 0;
+    (*((s32*)((char*)(&D_8020E8E0)+0x3C))) = 1;
+    (*((u8*)((char*)(&(local))))) = 0xFF;
+    (*((u8*)((char*)(&(local))+0x1))) = 1;
+    (*((u8*)((char*)(&(local))+0x2))) = 4;
+    (*((u8*)((char*)(&(local))+0x3))) = 1;
+    (*((u16*)((char*)(&(local))+0x4))) = 0xFFFF;
+    (*((s8*)((char*)(&(local))+0x6))) = -1;
+    (*((s8*)((char*)(&(local))+0x7))) = -1;
+    for (i = 0; i < D_8020E921; i++)
         *q++ = local;
-    q->a = 0xFE;
+    (*((u8*)((char*)(q)))) = 0xFE;
 }

@@ -1,15 +1,18 @@
-typedef short s16;
-struct Elem { char pad[0x28]; int unk28; char pad2[4]; };
-struct Local { s16 unk0; s16 pad; struct Elem *unk4; int unk8; int unkC; };
-struct A0 { char pad[0x14]; char unk14[0x28]; unsigned int unk3C; struct Elem *unk40; };
-extern void func_801116FC(void *, struct Local *, int);
-void func_8010AF80(struct A0 *arg0) {
-    struct Local local;
-    struct Elem *base;
-    base = arg0->unk40;
-    if ((arg0->unk3C + base)->unk28 == 0) {
-        local.unk0 = 0;
-        local.unk4 = &base[arg0->unk3C];
-        func_801116FC(&arg0->unk14, &local, 0);
+/* Converted wave180 w1 tranche 10: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
+extern void func_801116FC(void *, Struct_D_801224CC *, int);
+void func_8010AF80(Struct_D_80208FB4 *arg0) {
+    Struct_D_801224CC local;
+    Struct_D_80208FA4 *base;
+    base = (*((Struct_D_80208FA4**)((char*)(arg0)+0x40)));
+    if ((*((s32*)((char*)(((char*)(base)+((*((u32*)((char*)(arg0)+0x3C))))*48))+0x28))) == 0) {
+        (*((s16*)((char*)(&(local))))) = 0;
+        (*((Struct_D_80208FA4**)((char*)(&(local))+0x4))) = &base[(*((u32*)((char*)(arg0)+0x3C)))];
+        func_801116FC(&(((char*)((char*)(arg0)+0x14))[0]), &local, 0);
     }
 }

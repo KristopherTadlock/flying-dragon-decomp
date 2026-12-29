@@ -5,7 +5,7 @@
 #include "structs.h"
 #include "globals.h"
 
-void func_80103720(float mf[4][4], char *m) {
+s32 func_80103720(float mf[4][4], char *m) {
     int *ip;
     int *fp;
     int i;

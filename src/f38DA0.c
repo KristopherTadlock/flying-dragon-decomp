@@ -12,7 +12,7 @@ int func_800CE1A0(int a) { if (a == 0) return 0; if (func_80098BAC(a) == 0) retu
    shared headers; local prototypes kept (prototypes.h not adopted). */
 
 void func_800F5500_func_800CE1E0(float, float);
-void func_800CE1E0(float arg0, float arg1) {
+f32 func_800CE1E0(float arg0, float arg1) {
     float f;
     s16 x;
     x = D_8020AD64->unk14;

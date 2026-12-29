@@ -2,27 +2,30 @@
 #include "structs.h"
 #include "globals.h"
 
+/* Converted wave180 w1 tranche 10: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+
 int func_801021C0(int);
 void func_80107D70(void*);
 void func_80107DA0(void*,void*);
-typedef struct Node_func_801115E0{struct Node_func_801115E0*next;int pad;int f8;short type;}Node_func_801115E0;
-typedef struct{char pad[8];Node_func_801115E0*f8;}A0_func_801115E0;
-void func_801115E0(A0_func_801115E0*a0,short a1){
-Node_func_801115E0*s0;
-Node_func_801115E0*s1;
-struct{int x;int p[2];}v_func_801115E0;
-v_func_801115E0.x=func_801021C0(1);
-s0=a0->f8;
+
+void func_801115E0(Struct_D_8012C3C4*a0,short a1){
+Struct_D_801224CC*s0;
+Struct_D_801224CC*s1;
+Struct_D_8012C3C4 v;
+(v.unk0)=func_801021C0(1);
+s0=(*((Struct_D_801224CC**)((char*)(a0)+0x8)));
 while(s0!=0){
-s1=s0->next;
-if(a1==s0->type){
-if(s1!=0)s1->f8+=s0->f8;
+s1=(*((Struct_D_801224CC**)((char*)(s0))));
+if(a1==(*((s16*)((char*)(s0)+0xC)))){
+if(s1!=0)(*((s32*)((char*)(s1)+0x8)))+=(*((s32*)((char*)(s0)+0x8)));
 func_80107D70(s0);
 func_80107DA0(s0,a0);
 }
 s0=s1;
 }
-func_801021C0(v_func_801115E0.x);
+func_801021C0((v.unk0));
 }
 
 /* Converted wave179 w1 tranche 9: local struct/extern views replaced
@@ -93,30 +96,31 @@ void func_801118AC(char *arg0, char *arg1, int arg2) {
     }
 }
 
+/* Converted wave180 w1 tranche 10: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
 
-
-struct Src_func_80111920 { u8 unk0; u8 unk1; u8 unk2; char pad[9]; s16 unkC; };
-struct Dst_func_80111920 { struct Src_func_80111920 *unk0; s16 unk4; u8 unk6; u8 unk7; u8 unk8; u8 unk9; char pad[6]; };
-struct A0_func_80111920 { char pad[0x60]; struct Dst_func_80111920 *unk60; };
-void func_80111920(struct A0_func_80111920 *arg0, struct Src_func_80111920 *arg1, int arg2) {
-    arg0->unk60[arg2].unk0 = arg1;
-    arg0->unk60[arg2].unk7 = arg1->unk1;
-    arg0->unk60[arg2].unk9 = arg1->unk0;
-    arg0->unk60[arg2].unk8 = arg1->unk2;
-    arg0->unk60[arg2].unk4 = arg1->unkC;
+void func_80111920(char *arg0, Struct_D_8012ACC4 *arg1, int arg2) {
+    (*((Struct_D_8012ACC4**)((char*)(((char*)((*((Struct_D_801224CC**)((char*)(arg0)+0x60))))+(arg2)*16))))) = arg1;
+    (*((u8*)((char*)(((char*)((*((Struct_D_801224CC**)((char*)(arg0)+0x60))))+(arg2)*16))+0x7))) = (*((u8*)((char*)(arg1)+0x1)));
+    (*((u8*)((char*)(((char*)((*((Struct_D_801224CC**)((char*)(arg0)+0x60))))+(arg2)*16))+0x9))) = (*((u8*)((char*)(arg1))));
+    (*((u8*)((char*)(((char*)((*((Struct_D_801224CC**)((char*)(arg0)+0x60))))+(arg2)*16))+0x8))) = (*((u8*)((char*)(arg1)+0x2)));
+    (*((s16*)((char*)(((char*)((*((Struct_D_801224CC**)((char*)(arg0)+0x60))))+(arg2)*16))+0x4))) = (*((s16*)((char*)(arg1)+0xC)));
 }
 
-typedef struct { char pad[4]; short unk4; unsigned char unk6; unsigned char unk7; unsigned char unk8; unsigned char unk9; unsigned char unkA; unsigned char unkB; float unkC; } E_func_80111974;
-typedef struct { char pad[0x60]; E_func_80111974 *unk60; } S_func_80111974;
-void func_80111974(S_func_80111974 *a, int i) {
-    a->unk60[i].unk6 = 0;
-    a->unk60[i].unkA = 0;
-    a->unk60[i].unk7 = 0x40;
-    a->unk60[i].unk9 = 0x7f;
-    a->unk60[i].unk8 = 5;
-    a->unk60[i].unkB = 0;
-    a->unk60[i].unk4 = 0xc8;
-    a->unk60[i].unkC = 1.0f;
+/* Converted wave180 w1 tranche 10: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+
+void func_80111974(char *a, int i) {
+    (*((u8*)((char*)(((char*)((*((Struct_D_801224CC**)((char*)(a)+0x60))))+(i)*16))+0x6))) = 0;
+    (*((u8*)((char*)(((char*)((*((Struct_D_801224CC**)((char*)(a)+0x60))))+(i)*16))+0xA))) = 0;
+    (*((u8*)((char*)(((char*)((*((Struct_D_801224CC**)((char*)(a)+0x60))))+(i)*16))+0x7))) = 0x40;
+    (*((u8*)((char*)(((char*)((*((Struct_D_801224CC**)((char*)(a)+0x60))))+(i)*16))+0x9))) = 0x7f;
+    (*((u8*)((char*)(((char*)((*((Struct_D_801224CC**)((char*)(a)+0x60))))+(i)*16))+0x8))) = 5;
+    (*((u8*)((char*)(((char*)((*((Struct_D_801224CC**)((char*)(a)+0x60))))+(i)*16))+0xB))) = 0;
+    (*((s16*)((char*)(((char*)((*((Struct_D_801224CC**)((char*)(a)+0x60))))+(i)*16))+0x4))) = 0xc8;
+    (*((f32*)((char*)(((char*)((*((Struct_D_801224CC**)((char*)(a)+0x60))))+(i)*16))+0xC))) = 1.0f;
 }
 
 /* Converted wave179 w1 tranche 9: local struct/extern views replaced

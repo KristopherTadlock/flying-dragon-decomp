@@ -136,37 +136,36 @@ return i;}
 void func_800ADAC4(int,int,int,int,int,int);
 void func_800C2F50(int a,int b,int c,int d){if(d>=0){Struct_D_8012CF90*e=&(((Struct_D_8012CF90*)&D_8012CF90)[d]);int x=e->unk0;int y=e->unk4;if(x)func_800ADAC4(a,b,c,x,y,0xFFFF);}}
 
-      
-typedef struct { char pad[8]; s32 unk8; s32 unkC; } S_func_800C2FA0;
-extern s32 D_8013F974_func_800C2FA0;
-extern S_func_800C2FA0 D_8012CF90_func_800C2FA0[];
-extern s32 D_802092EC_func_800C2FA0;
-void func_800AEA3C_func_800C2FA0(s32, s32, s32, u16 *);
+/* Converted wave180 w1 tranche 10: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+
+void func_800AEA3C(s32, s32, s32, u16 *);
 s32 func_800C2FA0(s32 arg0, s32 arg1) {
     s32 a;
     s32 b;
-    struct { u16 a; u16 b; } buf_func_800C2FA0;
+    Struct_D_801295B8 buf;
     if (arg1 < 0) {
         return 1;
     }
-    a = D_8012CF90_func_800C2FA0[arg1].unk8;
-    b = D_8012CF90_func_800C2FA0[arg1].unkC;
-    if (D_8013F974_func_800C2FA0 & 0xC000C000) {
-        buf_func_800C2FA0.a = 0xFFFA;
-        buf_func_800C2FA0.b = 0xFFFC;
-        func_800AEA3C_func_800C2FA0(arg0, a, b, &buf_func_800C2FA0.a);
+    a = (*((s32*)((char*)(((char*)&D_8012CF90+(arg1)*16))+0x8)));
+    b = (*((s32*)((char*)(((char*)&D_8012CF90+(arg1)*16))+0xC)));
+    if ((*((s32*)&D_8013F974)) & 0xC000C000) {
+        (*((u16*)((char*)(&(buf))))) = 0xFFFA;
+        (*((u16*)((char*)(&(buf))+0x2))) = 0xFFFC;
+        func_800AEA3C(arg0, a, b, &(((u16*)((char*)(&(buf))))[0]));
         return 1;
     }
-    D_802092EC_func_800C2FA0++;
-    D_802092EC_func_800C2FA0 %= 20;
-    if (D_802092EC_func_800C2FA0 < 10) {
-        buf_func_800C2FA0.a = 0xCA;
-        buf_func_800C2FA0.b = 0xFFFC;
-        func_800AEA3C_func_800C2FA0(arg0, a, b, &buf_func_800C2FA0.a);
+    D_802092EC++;
+    D_802092EC %= 20;
+    if (D_802092EC < 10) {
+        (*((u16*)((char*)(&(buf))))) = 0xCA;
+        (*((u16*)((char*)(&(buf))+0x2))) = 0xFFFC;
+        func_800AEA3C(arg0, a, b, &(((u16*)((char*)(&(buf))))[0]));
     } else {
-        buf_func_800C2FA0.a = 0xFFFA;
-        buf_func_800C2FA0.b = 0xFFFC;
-        func_800AEA3C_func_800C2FA0(arg0, a, b, &buf_func_800C2FA0.a);
+        (*((u16*)((char*)(&(buf))))) = 0xFFFA;
+        (*((u16*)((char*)(&(buf))+0x2))) = 0xFFFC;
+        func_800AEA3C(arg0, a, b, &(((u16*)((char*)(&(buf))))[0]));
     }
     return 0;
 }

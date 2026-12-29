@@ -1,4 +1,10 @@
-#include "common.h"
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
 
-struct S_func_80107774{int unk0;}; void func_80105550_func_80107774(char*,int);
-void func_80107774(struct S_func_80107774 a0){char c; func_80105550_func_80107774(&c,a0.unk0);}
+/* Converted wave180 w1 tranche 10: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+
+void func_80105550(char*,int);
+void func_80107774(Struct_Copy4_4 a0){char c; func_80105550(&c,(*((s32*)((char*)(&(a0))))));}

@@ -1,28 +1,31 @@
-#include "common.h"
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
 
+/* Converted wave180 w1 tranche 10: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
 
-
-typedef struct { f32 x; f32 y; f32 z; } Vec_func_80103310;
-typedef struct { char pad[0x30]; f32 unk30; f32 unk34; f32 unk38; } S_func_80103310;
-void func_80103820_func_80103310(S_func_80103310*);
-void func_80103310(S_func_80103310 *a0, Vec_func_80103310 v) {
+void func_80103820_func_80103310(Struct_D_80181DF8*);
+void func_80103310(Struct_D_80181DF8 *a0, Struct_D_8012C3C4 v) {
     func_80103820_func_80103310(a0);
-    a0->unk30 = v.x;
-    a0->unk34 = v.y;
-    a0->unk38 = v.z;
+    (*((f32*)((char*)(a0)+0x30))) = (*((f32*)((char*)(&(v)))));
+    (*((f32*)((char*)(a0)+0x34))) = (*((f32*)((char*)(&(v))+0x4)));
+    (*((f32*)((char*)(a0)+0x38))) = (*((f32*)((char*)(&(v))+0x8)));
 }
 
+/* Converted wave180 w1 tranche 10: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
 
-typedef struct { f32 x; f32 y; f32 z; } Vec_func_80103358;
-typedef struct { char pad[0x30]; f32 unk30; f32 unk34; f32 unk38; char pad2[4]; } S_func_80103358;
-void func_80103820_func_80103358(S_func_80103358 *);
+void func_80103820_func_80103358(Struct_D_8016B468 *);
 int func_80103720_func_80103358();
-int func_80103358(int a0, Vec_func_80103358 v) {
-    S_func_80103358 buf;
+int func_80103358(int a0, Struct_D_8012C3C4 v) {
+    Struct_D_8016B468 buf;
     char pad[16];
     func_80103820_func_80103358(&buf);
-    buf.unk30 = v.x;
-    buf.unk34 = v.y;
-    buf.unk38 = v.z;
+    (*((f32*)((char*)(&(buf))+0x30))) = (*((f32*)((char*)(&(v)))));
+    (buf.unk34) = (*((f32*)((char*)(&(v))+0x4)));
+    (buf.unk38) = (*((f32*)((char*)(&(v))+0x8)));
     return func_80103720_func_80103358(&buf, a0);
 }

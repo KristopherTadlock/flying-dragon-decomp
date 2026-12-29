@@ -1,16 +1,20 @@
-#include "common.h"
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
 
-typedef struct { char pad[0x18]; float unk18; char pad2[4]; float unk20; char pad3[0xDC]; float unk100; char pad4[0xB4]; float unk1B8; char pad5[4]; float unk1C0; char pad6[0xC]; int unk1D0; } S_func_800CA190;
-typedef struct { float unk0; float unk4; float unk8; } T_func_800CA190;
-void func_800C8EB0_func_800CA190(int, T_func_800CA190 *, float, S_func_800CA190 *);
-void func_800CA190(S_func_800CA190 *arg0, int arg1, T_func_800CA190 *arg2, float arg3) {
-    if (arg0->unk1D0 & 0x10) {
-        arg2->unk0 = arg0->unk18;
-        arg2->unk8 = arg0->unk20;
+/* Converted wave180 w1 tranche 10: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+
+void func_800C8EB0_func_800CA190(int, Struct_D_8012C3C4 *, float, char *);
+void func_800CA190(char *arg0, int arg1, Struct_D_8012C3C4 *arg2, float arg3) {
+    if ((*((s32*)((char*)(arg0)+0x1D0))) & 0x10) {
+        (*((f32*)((char*)(arg2)))) = (*((f32*)((char*)(arg0)+0x18)));
+        (*((f32*)((char*)(arg2)+0x8))) = (*((f32*)((char*)(arg0)+0x20)));
     } else {
-        arg2->unk0 = arg0->unk18 + arg0->unk1B8;
-        arg2->unk8 = arg0->unk20 + arg0->unk1C0;
+        (*((f32*)((char*)(arg2)))) = (*((f32*)((char*)(arg0)+0x1B8))) + (*((f32*)((char*)(arg0)+0x18)));
+        (*((f32*)((char*)(arg2)+0x8))) = (*((f32*)((char*)(arg0)+0x1C0))) + (*((f32*)((char*)(arg0)+0x20)));
     }
-    arg2->unk4 = -arg0->unk100;
+    (*((f32*)((char*)(arg2)+0x4))) = -(*((f32*)((char*)(arg0)+0x100)));
     func_800C8EB0_func_800CA190(arg1, arg2, arg3, arg0);
 }

@@ -1,14 +1,9 @@
-typedef short s16;
-typedef int s32;
-struct P { char pad[4]; s16 unk4; char pad2[0x45C-6]; };
-extern s32 D_8012249C;
-extern s32 D_8020FF74;
-extern s32 D_801302B4[];
-extern s32 D_8020C05C;
-extern s32 D_8020C050;
-extern s32 D_8020C054;
-extern struct P D_8020B780[];
-extern s32 D_8020C070;
+/* Converted wave180 w1 tranche 10: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
 s32 func_800F8840(void);
 void func_800F4CD0(void);
 s32 func_800F41B4(void) {
@@ -34,5 +29,5 @@ s32 func_800F41B4(void) {
             }
         }
     }
-    return D_8020C070;
+    return (D_8020C070);
 }

@@ -1,4 +1,9 @@
-extern int D_802082A8;
+/* Converted wave180 w1 tranche 10: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
 void func_800ADAC4(int *, int, int, int, int, int);
 void func_800B8D08(arg0, arg1)
 int arg0;

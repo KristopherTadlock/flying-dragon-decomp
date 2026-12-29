@@ -1,8 +1,12 @@
-struct Node { struct Node *next; };
-struct Head { char pad[0x2C]; struct Node *next; };
-extern struct Head *D_801342F0;
-void func_80107F28(struct Node *a0) {
-    struct Head *head = D_801342F0;
-    a0->next = head->next;
-    head->next = a0;
+/* Converted wave180 w1 tranche 10: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
+void func_80107F28(char *a0) {
+    Struct_D_801342F0 *head = D_801342F0;
+    (*((char**)((char*)(a0)))) = (*((char**)((char*)(head)+0x2C)));
+    (*((char**)((char*)(head)+0x2C))) = a0;
 }

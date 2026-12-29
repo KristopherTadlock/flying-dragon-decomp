@@ -1,11 +1,12 @@
+/* Converted wave180 w1 tranche 10: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
 void func_800B86C0(int);
 void func_800AEA3C(void *, int, int, void *);
-extern char D_80208290;
-extern char D_8012AFE4;
-extern char D_8012B004;
-extern char D_8012B028;
-extern char D_8012AFC4;
-extern char D_8012AFD4;
+
 void func_800B8700(int arg0) {
     int v;
     int flag;

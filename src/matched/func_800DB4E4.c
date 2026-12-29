@@ -1,3 +1,8 @@
-typedef struct { char pad0[0x1A4]; unsigned char unk1A4; char pad1[0x45B]; unsigned char unk600; } S;
-extern S D_8020B780;
-void func_800DB4E4(void) { D_8020B780.unk1A4 = D_8020B780.unk600 = 1; }
+/* Converted wave180 w1 tranche 10: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
+void func_800DB4E4(void) { (*((u8*)((char*)(&D_8020B780)+0x1A4))) = (*((u8*)((char*)(&D_8020B780)+0x600))) = 1; }

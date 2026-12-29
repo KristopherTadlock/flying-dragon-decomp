@@ -1,2 +1,8 @@
-typedef struct { char pad[0x16]; short unk16; } S;
-void func_80115E20(int arg0, S *arg1, short arg2) { arg1->unk16 = arg2; }
+/* Converted wave180 w1 tranche 10: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
+void func_80115E20(int arg0, char *arg1, short arg2) { (*((s16*)((char*)(arg1)+0x16))) = arg2; }

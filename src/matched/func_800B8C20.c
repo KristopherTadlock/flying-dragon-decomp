@@ -1,17 +1,16 @@
-typedef unsigned short u16;
-struct Base { char pad[0x15C]; u16 **unk15C; };
-extern struct Base D_8020B610;
-extern struct Base D_8020B4A0;
-extern int D_8020C038;
-extern char D_80208290;
-extern char D_802082A8;
+/* Converted wave180 w1 tranche 10: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
 void func_800AEA3C(char *, int, int, u16 *);
 int func_800B8C20(arg0, arg1, arg2)
     u16 arg0;
     int arg1;
     int arg2;
 {
-    struct Base *base;
+    Struct_8020B4A0 *base;
     u16 *src;
     u16 *p;
     int i;

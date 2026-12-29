@@ -1,16 +1,14 @@
-typedef unsigned char u8;
-extern int D_8020918C;
-extern int D_80209178;
-extern int D_802091AC;
-extern int D_8020916C;
-extern int D_8020C038;
-extern u8 D_80212CDC[];
-extern int D_8012CC78[][4];
+/* Converted wave180 w1 tranche 10: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
 int func_800BF100(void) {
     int x;
     int y;
     if (D_8020918C == 2) {
-        return D_80212CDC[D_8020C038];
+        return (D_80212CDC[D_8020C038]);
     }
     y = D_80209178 - 1;
     x = D_8012CC78[D_8020918C][y];

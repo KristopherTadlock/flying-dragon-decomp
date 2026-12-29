@@ -2,33 +2,28 @@
 #include "structs.h"
 #include "globals.h"
 
-      
+/* Converted wave180 w1 tranche 10: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
 
-struct FE_func_800D0DF0 { char pad[0x54]; s32 f54; s32 f58; };
-struct S64_func_800D0DF0 { char pad[0x184]; s32 f184; char pad2[0x1A4-0x188]; u8 f1A4; char pad3[0x2DF-0x1A5]; u8 f2DF; char pad4[0x2F8-0x2E0]; s32 f2F8; };
-struct S60_func_800D0DF0 { char pad[0xC]; s16 fC; };
-extern struct FE_func_800D0DF0 D_8020FE80_func_800D0DF0[];
-extern s32 D_8020C104_func_800D0DF0;
-extern struct S64_func_800D0DF0 *D_8020AD64_func_800D0DF0;
-extern struct S60_func_800D0DF0 *D_8020AD60_func_800D0DF0;
 s32 func_800D07A0_func_800D0DF0();
 void func_800D5ED0_func_800D0DF0();
 s32 func_800D0DF0(s32 (*arg0)(), s32 arg1) {
-    if (D_8020FE80_func_800D0DF0[0].f58 == 1 && D_8020C104_func_800D0DF0 == 0) {
+    if ((*((s32*)((char*)(((char*)&D_8020FE80+(0)*92))+0x58))) == 1 && D_8020C104 == 0) {
         return arg0(arg1);
     }
-    if (D_8020AD64_func_800D0DF0->f184 != 0) {
-        if (D_8020FE80_func_800D0DF0[0].f54 != 0) {
-            if ((D_8020FE80_func_800D0DF0[0].f58 != 1 || D_8020C104_func_800D0DF0 != 0) && !(D_8020AD64_func_800D0DF0->f2F8 & 1) && D_8020AD64_func_800D0DF0->f1A4 < D_8020AD64_func_800D0DF0->f2DF) {
+    if ((D_8020AD64->unk184) != 0) {
+        if ((*((s32*)((char*)(((char*)&D_8020FE80+(0)*92))+0x54))) != 0) {
+            if (((*((s32*)((char*)(((char*)&D_8020FE80+(0)*92))+0x58))) != 1 || D_8020C104 != 0) && !((D_8020AD64->unk2F8) & 1) && (D_8020AD64->unk1A4) < (D_8020AD64->unk2DF)) {
                 return func_800D07A0_func_800D0DF0();
             }
             if (arg0(arg1) == 1) {
-                D_8020AD64_func_800D0DF0->f1A4 -= D_8020AD64_func_800D0DF0->f2DF;
+                (D_8020AD64->unk1A4) -= (D_8020AD64->unk2DF);
                 return 1;
             }
             goto shared;
         }
-        if (D_8020AD60_func_800D0DF0->fC != 0x190) {
+        if ((D_8020AD60->unkC) != 0x190) {
             return func_800D07A0_func_800D0DF0();
         }
         if (arg0(arg1) == 1) {

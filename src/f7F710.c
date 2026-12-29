@@ -1,11 +1,16 @@
-#include "common.h"
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
 
-typedef struct S_func_80114B10 { int unk0; int unk4; int unk8; short unkC; short unkE; int unk10; } S_func_80114B10;
-void func_80114B10(S_func_80114B10 *arg0, int arg1, int arg2, int arg3) {
-    arg0->unk0 = 0;
-    arg0->unk4 = arg1;
-    arg0->unk8 = arg2;
-    arg0->unkC = 0;
-    arg0->unkE = 0;
-    arg0->unk10 = arg3;
+/* Converted wave180 w1 tranche 10: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+
+void func_80114B10(char *arg0, int arg1, int arg2, int arg3) {
+    (*((s32*)((char*)(arg0)))) = 0;
+    (*((s32*)((char*)(arg0)+0x4))) = arg1;
+    (*((s32*)((char*)(arg0)+0x8))) = arg2;
+    (*((s16*)((char*)(arg0)+0xC))) = 0;
+    (*((s16*)((char*)(arg0)+0xE))) = 0;
+    (*((s32*)((char*)(arg0)+0x10))) = arg3;
 }

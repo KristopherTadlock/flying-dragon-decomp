@@ -1,4 +1,9 @@
-extern int D_8012FD4C[];
+/* Converted wave180 w1 tranche 10: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
 int func_800D8BB4(int arg0, int arg1) {
     int i;
     i = 0;
@@ -7,5 +12,5 @@ int func_800D8BB4(int arg0, int arg1) {
         i += 3;
     }
 done:
-    return D_8012FD4C[i + 2];
+    return (D_8012FD4C[i + 2]);
 }

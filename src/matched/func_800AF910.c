@@ -1,19 +1,16 @@
-typedef struct { float f[512]; } Table;
-extern Table D_80134DC0;
-extern float D_801355C0;
-extern double D_801355E0;
-extern double D_801355E8;
-extern double D_801355F0;
-extern double D_801355F8;
-extern double D_80135600;
-extern double D_80135608;
-extern double D_80135610;
+/* Converted wave180 w1 tranche 10: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
 float func_800AF910(float fa0, float fa1) {
-    Table local;
+    Struct_Copy2048_4 local;
     int v0;
     float r;
     float t;
-    local = D_80134DC0;
+    local = (*((Struct_Copy2048_4*)&D_80134DC0));
     if (fa1 == 0.0 && fa0 == 0.0) return 0;
     v0 = 0;
     if (fa1 < 0) {
@@ -31,7 +28,7 @@ float func_800AF910(float fa0, float fa1) {
         v0 |= 4;
     }
     if (fa0 == fa1) r = D_801355C0;
-    else r = local.f[(int)(fa0 / fa1 * 512.0)];
+    else r = ((f32*)((char*)(&(local))))[(int)(fa0 / fa1 * 512.0)];
     switch (v0) {
     case 1: r = D_801355E0 - r; break;
     case 2: r = D_801355E8 - r; break;

@@ -1,15 +1,19 @@
-typedef struct T{char pad[0x20];int i;}T;
-typedef struct V{unsigned short a;short b;int c;T*d;char pad[0xc];float x;int pad2;int i;}V;
-extern V*D_801343B4;
+/* Converted wave180 w1 tranche 10: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
 int func_8010B2F0(void);
 void func_8010B310(unsigned int);
 void func_80104AA0(float x){
 register unsigned int v;
 register int s;
 s=func_8010B2F0();
-D_801343B4->x=x;
-D_801343B4->a|=2;
-v=D_801343B4->d->i&0xfff;
-D_801343B4->i=(unsigned int)(D_801343B4->x*(float)v)&0xfff;
+(D_801343B4->unk18)=x;
+(D_801343B4->unk0)|=2;
+v=(*((s32*)((char*)((*((char**)((char*)(D_801343B4)+0x8))))+0x20)))&0xfff;
+(D_801343B4->unk20)=(unsigned int)((D_801343B4->unk18)*(float)v)&0xfff;
 func_8010B310(s);
 }

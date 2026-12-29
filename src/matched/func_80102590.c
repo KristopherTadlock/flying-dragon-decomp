@@ -1,9 +1,9 @@
-extern double D_80136E70[];
-extern double D_80136E98;
-extern double D_80136EA0;
-extern double D_80136EA8;
-extern float D_80136EB0;
-extern float D_801371E0;
+/* Converted wave180 w1 tranche 10: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
 float func_80102590(float arg0) {
     int ix; int i;
     int n;
@@ -40,7 +40,7 @@ float func_80102590(float arg0) {
         return -(float)(x + x * z * w);
     }
     if (arg0 != arg0) {
-        return D_801371E0;
+        return (D_801371E0);
     }
-    return D_80136EB0;
+    return (D_80136EB0);
 }
