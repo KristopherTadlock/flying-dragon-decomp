@@ -116,9 +116,186 @@ void func_800C683C(void *a0) {
     func_800C6E98_func_800C683C(a0);
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f313E0/func_800C6ABC.s")
+/* NON_MATCHING candidate (wave191 w4) -- NOT matched. Piece: src/f313E0.c.
+ * Best known diff: none recorded (not in docs/near-misses.md).
+ *
+ * Game code, no canonical name; semantics read from the asm.
+ * void func_800C6ABC(s32 idx, s32 flag, s32 clearBit,
+ * s32 kind) -- prototypes.h has it unspecified
+ * (void func_800C6ABC();), definition flagged.
+ * D_8012DBD0 is absent from include/globals.h, local extern
+ * below. D_8020A7D4 is a header struct pointer holding the
+ * list start and D_8020A7D8 a header s32 holding the list
+ * end; both are cast to char* at the use sites, and the
+ * end store casts back to s32. No global is redeclared.
+ *
+ * Loads chunk idx from the D_8012DBD0 start/end pair table:
+ * buf = func_80122324(end - start), gameRomDmaRead(start,
+ * buf, end - start). The buffer header is two u16s: data
+ * offset in u16s and a first entry code; 6-byte entries
+ * (code, a, b as u16s) follow, terminated by code 0xFFFF.
+ * Each entry's key is code & 0x7FFF, looked up by first
+ * u16 in the 0x10-byte record list [D_8020A7D4,
+ * D_8020A7D8). Entries with code & 0x6000 set are skipped
+ * unless key has the mask bit (0x4000 if flag else 0x2000)
+ * -- the mask test is on the key, as in the asm. A code
+ * with 0x8000 appends a record at the list end copying
+ * +4/+8 from the found record (the asm reads them even
+ * when not found, i.e. from the end slot itself), storing
+ * a at +0, b | 0x8000 at +2, 0 at +0xC, and advancing the
+ * end. Otherwise the found record's +8 is set to the data
+ * pointer; if not found, a new record is created at the
+ * end: key at +0, data + a*2 at +4, data at +8, 0 at
+ * +0xC, flags b | 0x8000 at +2 (0x1000 cleared when
+ * clearBit is 0; 0x8000 then cleared unless flags & 0x300
+ * equals kind << 8 or key is 9), and the end advances.
+ */
 
+extern s32 D_8012DBD0[][2];
+
+#ifdef NON_MATCHING
+void func_800C6ABC(s32 idx, s32 flag, s32 clearBit, s32 kind) {
+    s32 mask = flag != 0 ? 0x4000 : 0x2000;
+    s32 start = D_8012DBD0[idx][0];
+    s32 size = D_8012DBD0[idx][1] - start;
+    char *buf = func_80122324(size);
+    char *data;
+    u16 *entry;
+
+    gameRomDmaRead(start, (s32)buf, size);
+    data = buf + ((u16 *)buf)[0] * 2;
+    entry = (u16 *)buf + 1;
+    while (entry[0] != 0xFFFF) {
+        u16 code = entry[0];
+        s32 key = code & 0x7FFF;
+        char *cur = (char *)D_8020A7D4;
+        char *end = (char *)D_8020A7D8;
+
+        while (cur != end && *(u16 *)cur != key) {
+            cur += 0x10;
+        }
+        if ((code & 0x6000) == 0 || (key & mask) != 0) {
+            if (code & 0x8000) {
+                *(s32 *)(end + 8) = *(s32 *)(cur + 8);
+                *(u16 *)end = entry[1];
+                *(s32 *)(end + 4) = *(s32 *)(cur + 4);
+                *(s32 *)(end + 0xC) = 0;
+                *(u16 *)(end + 2) = entry[2] | 0x8000;
+                D_8020A7D8 = (s32)(end + 0x10);
+            } else {
+                *(char **)(cur + 8) = data;
+                if (cur == end) {
+                    u16 flags;
+                    *(u16 *)cur = key;
+                    *(char **)(cur + 4) = data + entry[1] * 2;
+                    *(s32 *)(cur + 0xC) = 0;
+                    flags = entry[2] | 0x8000;
+                    if (clearBit == 0) {
+                        flags &= 0xEFFF;
+                    }
+                    *(u16 *)(cur + 2) = flags;
+                    if ((flags & 0x300) != (kind << 8) && key != 9) {
+                        *(u16 *)(cur + 2) = flags & 0x7FFF;
+                    }
+                    D_8020A7D8 = (s32)(end + 0x10);
+                }
+            }
+        }
+        entry += 3;
+    }
+}
+#else
+#pragma GLOBAL_ASM("asm/nonmatchings/f313E0/func_800C6ABC.s")
+#endif
+
+/* NON_MATCHING candidate (wave191 w4) -- NOT matched. Piece: src/f313E0.c.
+ * Best known diff: none recorded (not in docs/near-misses.md).
+ *
+ * Game code, no canonical name; semantics read from the asm.
+ * void func_800C6C9C(void) -- prototypes.h has it
+ * unspecified (void func_800C6C9C();), definition flagged.
+ * func_8011FBA8/func_8011FC78/func_8011F82C are absent from
+ * prototypes.h, local unspecified externs below.
+ * D_8020A7D4/D_8020A7D8 header list start/end cast to
+ * char* as in func_800C6ABC; no global is redeclared.
+ *
+ * Walks the 0x10-byte record list [D_8020A7D4,
+ * D_8020A7D8) with a zeroed stack table of 3 x 103 s32
+ * slots. Records with *(s32 *)(rec+4) == 0 are skipped.
+ * From flags = *(u16 *)(rec+2): row = (flags & 0x3FF) >>
+ * 8, col = flags & 0xFF. If flags & 0x8000: slot =
+ * &table[row][col]; if *slot is zero and flags has the
+ * mask bit (0x800 if D_8012A084 else 0x400), creates the
+ * value with func_8011FBA8 (flags & 0x1000) or
+ * func_8011FC78, both called (code+2, col, code+2, col)
+ * where code = *(u16 *)rec, and caches it in *slot; if
+ * *slot was already set and code & 0x6000, replaces it
+ * with func_8011F82C(*slot). Then stores the value at
+ * rec+0xC, rewrites flags as (flags & 0x13FF) |
+ * (code & 0x6000), and code as code & 0x1FFF. If flags &
+ * 0x8000 is clear and *(s32 *)(rec+0xC) is nonzero, that
+ * value is cached into table[row][col] instead.
+ */
+
+extern s32 func_8011FBA8();
+extern s32 func_8011FC78();
+extern s32 func_8011F82C();
+
+#ifdef NON_MATCHING
+void func_800C6C9C(void) {
+    s32 table[3][103];
+    s32 mask = D_8012A084 != 0 ? 0x800 : 0x400;
+    char *rec;
+    s32 i;
+    s32 j;
+
+    for (i = 0; i < 3; i++) {
+        for (j = 0; j < 103; j++) {
+            table[i][j] = 0;
+        }
+    }
+    for (rec = (char *)D_8020A7D4; rec != (char *)D_8020A7D8;
+         rec += 0x10) {
+        u16 flags;
+        s32 row;
+        s32 col;
+
+        if (*(s32 *)(rec + 4) == 0) {
+            continue;
+        }
+        flags = *(u16 *)(rec + 2);
+        row = (flags & 0x3FF) >> 8;
+        col = flags & 0xFF;
+        if (flags & 0x8000) {
+            s32 *slot = &table[row][col];
+            s32 value = *slot;
+
+            if (value == 0) {
+                if (flags & mask) {
+                    s32 code = *(u16 *)rec;
+                    if (flags & 0x1000) {
+                        value = func_8011FBA8(code + 2, col, code + 2, col);
+                    } else {
+                        value = func_8011FC78(code + 2, col, code + 2, col);
+                    }
+                    *slot = value;
+                    flags = *(u16 *)(rec + 2);
+                }
+            } else if (*(u16 *)rec & 0x6000) {
+                value = func_8011F82C(value);
+                flags = *(u16 *)(rec + 2);
+            }
+            *(s32 *)(rec + 0xC) = value;
+            *(u16 *)(rec + 2) = (flags & 0x13FF) | (*(u16 *)rec & 0x6000);
+            *(u16 *)rec &= 0x1FFF;
+        } else if (*(s32 *)(rec + 0xC) != 0) {
+            table[row][col] = *(s32 *)(rec + 0xC);
+        }
+    }
+}
+#else
 #pragma GLOBAL_ASM("asm/nonmatchings/f313E0/func_800C6C9C.s")
+#endif
 
 /* Converted wave179 w1 tranche 9: local struct/extern views replaced
    by shared headers; unanchored/named fields via canonical unkXX or
@@ -431,7 +608,106 @@ void func_800C7FBC(char *arg0) {
     }
 }
 
+/* NON_MATCHING candidate (wave191 w4) -- NOT matched. Piece: src/f313E0.c.
+ * Best known diff: none recorded (not in docs/near-misses.md).
+ *
+ * Game code, no canonical name; semantics read from the asm.
+ * s32 func_800C80A8(char *p) -- matches include/prototypes.h.
+ * func_8011F80C/func_8011DB30 are absent from prototypes.h,
+ * local unspecified externs below (flagged).
+ *
+ * Script-stream stepper. If the s16 wait at p+2 is neither 0
+ * nor 0xFF it is decremented. If p[0x5F] (signed delta) is
+ * nonzero, p[0x5B] += delta clamped to [0, 0xFF] and the
+ * delta is cleared. If wait is then nonzero, returns 1.
+ * Otherwise interprets u16 codes from the stream pointer at
+ * p+8 until wait becomes nonzero (return 1) or code 0xFFFF
+ * (return 0): code without 0x8000 sets wait = code & 0xFF,
+ * advances the stream, and calls func_8011F80C(*(p+0x10),
+ * (code>>8) < *(s32 *)*(p+0x10) ? (code>>8) & 0xFFFF : 0),
+ * passing its result to func_8011DB30(*(p+0x14), result).
+ * Code with 0x8000: 0x1000 class rewinds the stream by
+ * (code & 0xFF) * 2 bytes; 0x2000 class stores code to
+ * p[0x5B], then two stream words to p[0x59]/p[0x58] (high/
+ * low byte) and p[0x5A], clearing p[0x5F]; 0x3000 class
+ * stores code to p[0x5F]; other classes do nothing.
+ */
+
+extern s32 func_8011F80C();
+extern s32 func_8011DB30();
+
+#ifdef NON_MATCHING
+s32 func_800C80A8(char *p) {
+    s16 wait = *(s16 *)(p + 2);
+
+    if (wait != 0 && wait != 0xFF) {
+        *(s16 *)(p + 2) = wait - 1;
+    }
+    if (p[0x5F] != 0) {
+        s32 val = (s16)(p[0x5B] + (s8)p[0x5F]);
+        if (val < 0) {
+            p[0x5B] = 0;
+        } else if (val < 0xFF) {
+            p[0x5B] = val;
+        } else {
+            p[0x5B] = 0xFF;
+        }
+        p[0x5F] = 0;
+    }
+    if (*(s16 *)(p + 2) != 0) {
+        return 1;
+    }
+    for (;;) {
+        u16 *stream = *(u16 **)(p + 8);
+        u16 code = *stream;
+
+        if (code == 0xFFFF) {
+            return 0;
+        }
+        if (!(code & 0x8000)) {
+            s32 idx;
+            s32 result;
+            *(u16 **)(p + 8) = stream + 1;
+            *(s16 *)(p + 2) = code & 0xFF;
+            idx = code >> 8;
+            result = func_8011F80C(*(s32 *)(p + 0x10),
+                                   idx < *(s32 *)*(char **)(p + 0x10)
+                                       ? idx & 0xFFFF : 0);
+            func_8011DB30(*(s32 *)(p + 0x14), result);
+        } else {
+            *(u16 **)(p + 8) = stream + 1;
+            switch (code & 0x7000) {
+            case 0x1000:
+                *(char **)(p + 8) -= (code & 0xFF) * 2;
+                break;
+            case 0x2000: {
+                u16 *next = *(u16 **)(p + 8);
+                u16 word = *next;
+                p[0x5B] = code;
+                *(u16 **)(p + 8) = next + 1;
+                p[0x59] = word >> 8;
+                p[0x58] = word;
+                word = next[1];
+                *(u16 **)(p + 8) = next + 2;
+                p[0x5F] = 0;
+                p[0x5A] = word;
+                break;
+            }
+            case 0x3000:
+                p[0x5F] = code;
+                break;
+            default:
+                break;
+            }
+        }
+        if (*(s16 *)(p + 2) != 0) {
+            return 1;
+        }
+    }
+}
+#else
 #pragma GLOBAL_ASM("asm/nonmatchings/f313E0/func_800C80A8.s")
+#endif
 
 /* Converted wave180 w1 tranche 10: local struct/extern views replaced
    by shared headers; unanchored/named fields via canonical unkXX or
