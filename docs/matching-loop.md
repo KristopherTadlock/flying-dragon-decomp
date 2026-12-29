@@ -1218,3 +1218,21 @@ protocol: stuck on one version, consult the
 others before parking. Commits b5a42a3, 5241a22,
 e2ba431, 4cbf9df; local only, push pending
 Michael relay approval.
+
+Wave 185: 0 exact; data/readability progress.
+Combined unchanged 1429/1862 (76.7%), 391388/
+843124 (46.4%) +39 asm +18 NON_MATCHING.
+Structural: JP/PAL twins exact-modulo for
+9D6C4/BA130/33D80/32BFC (9D6C4 JP Obj 8B smaller,
+2 words) — structure identical all versions,
+blockers regalloc/frame only. TU-closure closers
+parked (2765C masked1 lb/lbu, 4D42C 16, E6F0 11,
+F12C 8, guRandom 11); PAL 80113790 clamp variant
+PAL-exact, validates structure. Mid-band 8 seeds
+baselined (E2BE4 closest bd502). Data: ALSeq
+track bodies 181130B source-form byte-identical
+(backref compression decoded; ALSeq not ALCSeq).
+NON_MATCHING +10 (total 18). Readability +52
+renames/+3 globals, OSThread/OSPfs/Mtx fields.
+Commits 228c808, 52315f2 + readability; local,
+push pending Michael relay approval.
