@@ -1,4 +1,6 @@
-#include "common.h"
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
 
 extern int D_80209004_func_800B2960;
 extern int D_80208FA0_func_800B2960;
@@ -311,17 +313,16 @@ u8 func_800B2FC8(struct S_func_800B2FC8 *arg0, s32 len) {
     return 3;
 }
 
-typedef struct { char pad0[0x18]; float unk18; char pad1C[4]; float unk20; char pad24[0xDC]; float unk100; char pad104[0x1D4]; } S_func_800B31B4;
-typedef struct { char pad0[0xC]; float unkC; float unk10; float unk14; char pad18[0xC]; float unk24; float unk28; float unk2C; } T_func_800B31B4;
-extern S_func_800B31B4 *D_801224C0_func_800B31B4;
-extern T_func_800B31B4 D_80208FC0_func_800B31B4;
+/* Converted wave171 w6 pilot: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+
 void func_800B31B4(void) {
-    S_func_800B31B4 *q = D_801224C0_func_800B31B4;
-    S_func_800B31B4 *p = D_801224C0_func_800B31B4 + 1;
-    q->unk18 += D_80208FC0_func_800B31B4.unkC;
-    q->unk20 += D_80208FC0_func_800B31B4.unk10;
-    q->unk100 += D_80208FC0_func_800B31B4.unk14;
-    p->unk18 += D_80208FC0_func_800B31B4.unk24;
-    p->unk20 += D_80208FC0_func_800B31B4.unk28;
-    p->unk100 += D_80208FC0_func_800B31B4.unk2C;
+    Struct_801224C0 *q = D_801224C0;
+    Struct_801224C0 *p = D_801224C0 + 1;
+    q->unk18 += D_80208FC0.unkC;
+    q->unk20 += D_80208FC0.unk10;
+    q->unk100 += D_80208FC0.unk14;
+    p->unk18 += D_80208FC0.unk24;
+    p->unk20 += D_80208FC0.unk28;
+    p->unk100 += D_80208FC0.unk2C;
 }

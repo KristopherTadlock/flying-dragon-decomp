@@ -1,5 +1,9 @@
+/* Converted wave171 w6 pilot: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
 
-extern char D_80181D98;
 int func_801021C0();
 int func_80102260();
 int func_80102310();

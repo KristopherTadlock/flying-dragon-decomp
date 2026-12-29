@@ -1,4 +1,6 @@
-#include "common.h"
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
 
 extern char D_80208290_func_800B8864;
 void func_800ADAC4_func_800B8864();
@@ -33,21 +35,14 @@ void func_800B88A4(void) {
     }
 }
 
+/* Converted wave171 w6 pilot: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
 
-
-
-
-
-
-
-
-
-extern char D_80208290_func_800B8990;
 void func_800ADAC4_func_800B8990();
 void func_800B7A08_func_800B8990();
 void func_800B8990(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 n;
-    func_800ADAC4_func_800B8990(&D_80208290_func_800B8990, arg1, arg0, arg2, 2, 0xFFFF);
+    func_800ADAC4_func_800B8990(&D_80208290, arg1, arg0, arg2, 2, 0xFFFF);
     if (arg3 < 0) {
         arg3 = 0;
     }

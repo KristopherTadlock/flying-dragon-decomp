@@ -1,20 +1,16 @@
-#include "common.h"
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
 
-extern int D_8020A7E4_func_800C67E0;
-extern int D_8020A7E0_func_800C67E0;
-extern int D_8020A7D8_func_800C67E0;
-extern int D_8020A7D4_func_800C67E0;
-extern int D_8020A7D0_func_800C67E0;
-extern int D_8020A7DC_func_800C67E0;
-extern int D_8020A7F4_func_800C67E0;
-extern int D_8020A7F0_func_800C67E0;
-extern int D_8020A7EC_func_800C67E0;
+/* Converted wave171 w6 pilot: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+
 void func_800C67E0(void) {
-    D_8020A7E0_func_800C67E0 = D_8020A7E4_func_800C67E0 = 0;
-    D_8020A7D4_func_800C67E0 = D_8020A7D8_func_800C67E0 = 0;
-    D_8020A7D0_func_800C67E0 = 0;
-    D_8020A7DC_func_800C67E0 = 0;
-    D_8020A7EC_func_800C67E0 = D_8020A7F0_func_800C67E0 = D_8020A7F4_func_800C67E0 = 0;
+    D_8020A7E0 = D_8020A7E4 = 0;
+    D_8020A7D4 = D_8020A7D8 = 0;
+    D_8020A7D0 = 0;
+    D_8020A7DC = 0;
+    D_8020A7EC = D_8020A7F0 = D_8020A7F4 = 0;
 }
 
 
@@ -656,11 +652,13 @@ void func_800C8FB0(void) {
     D_8020A7E8_func_800C8FB0 = func_800AF910(D_8013F790_func_800C8FB0.a - D_8013F790_func_800C8FB0.d, D_8013F790_func_800C8FB0.c - D_8013F790_func_800C8FB0.f) * D_80135BC0_func_800C8FB0 - D_80135BC8_func_800C8FB0;
 }
 
-extern int D_80208FA0_func_800C9010;
+/* Converted wave171 w6 pilot: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+
 void func_800B3A40_func_800C9010(unsigned short, unsigned short, unsigned short, int, int, int, int, float, int, int);
 void func_800C7280_func_800C9010(unsigned short, unsigned short, unsigned short, int, int, int, int, float, int, int);
 void func_800C9010(unsigned short a, unsigned short b, unsigned short c, int d, int e, int f, int g, float h, int i, int j) {
-    if (D_80208FA0_func_800C9010 == 0) {
+    if (D_80208FA0 == 0) {
         func_800B3A40_func_800C9010(a, b, c, d, e, f, g, h, i, j);
     }
     func_800C7280_func_800C9010(a, b, c, d, e, f, g, h, i, j);

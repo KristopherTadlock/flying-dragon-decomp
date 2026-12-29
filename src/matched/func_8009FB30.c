@@ -1,17 +1,15 @@
+/* Converted wave171 w6 pilot: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
 void func_801036B4(void *, float, float, float, float, float, float, float);
 void func_80103298(void *, float, float, float, float, float, float, float, float, float);
 void func_801038A8();
-extern char D_8016B250;
-extern char D_8016B290;
-extern char D_8016B2D0;
-extern char D_16B2D0;
-extern char D_127658;
-struct G { int w0; int w1; };
-extern struct G *D_801696C8;
-extern unsigned char D_8016B218[];
-extern int D_8016B24C;
+
 void func_8009FB30(void) {
-    struct G *g;
+    Gfx *g;
     unsigned char *p;
     int i;
     func_801036B4(&D_8016B250, 0.0f, 320.0f, 0.0f, 240.0f, -1.0f, 10.0f, 1.0f);

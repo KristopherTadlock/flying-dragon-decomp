@@ -1,4 +1,6 @@
-#include "common.h"
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
 
        
 extern s32 D_80122498_func_80096450;
@@ -75,25 +77,26 @@ int func_800965DC(signed char arg0, signed char arg1) {
     return result;
 }
 
-      
+/* Converted wave171 w6 pilot: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
 
 void func_80096450_func_800966C8();
 void func_80102070_func_800966C8();
-extern s32 D_80122494_func_800966C8;
-extern char D_8013F9B0_func_800966C8[];
+
 void func_800966C8(void) {
     s32 x;
-    x = D_80122494_func_800966C8;
+    x = D_80122494;
     func_80096450_func_800966C8();
-    if (x == D_80122494_func_800966C8) {
+    if (x == D_80122494) {
         do {
-            func_80102070_func_800966C8(D_8013F9B0_func_800966C8, 0, 1);
-        } while (x == D_80122494_func_800966C8);
+            func_80102070_func_800966C8(D_8013F9B0, 0, 1);
+        } while (x == D_80122494);
     }
 }
 
+/* Converted wave171 w6 pilot: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
 
-extern char D_80181D98_func_80096730;
 int func_801021C0_func_80096730();
 int func_80102260_func_80096730();
 int func_80102310_func_80096730();
@@ -107,8 +110,8 @@ int func_80096730(int a0, int a1, int a2) {
             a2++;
         }
         func_80102260_func_80096730(a1, a2);
-        func_80102310_func_80096730(buf, 0, 0, a0, a1, a2, &D_80181D98_func_80096730);
-        func_80102070_func_80096730(&D_80181D98_func_80096730, 0, 1);
+        func_80102310_func_80096730(buf, 0, 0, a0, a1, a2, &D_80181D98);
+        func_80102070_func_80096730(&D_80181D98, 0, 1);
     }
     return func_801021C0_func_80096730(v);
 }
@@ -206,19 +209,12 @@ void func_8009746C(S_func_8009746C *arg0, signed char *arg1, unsigned char *arg2
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f1050/func_80097A98.s")
 
+/* Converted wave171 w6 pilot: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
 
-
-
-
-
-
-
-
-
-extern s32 D_8013FCF4_func_80098708;
 f32 func_80098708(f32 arg0, f32 arg1, f32 arg2, s32 arg3) {
     f32 d;
-    if (D_8013FCF4_func_80098708 != 0 && D_8013FCF4_func_80098708 < 8 && arg3 != 0) {
+    if (D_8013FCF4 != 0 && D_8013FCF4 < 8 && arg3 != 0) {
         return arg1;
     }
     d = arg1 - arg0;
@@ -275,22 +271,21 @@ f32 func_800987F8(f32 arg0, f32 arg1, f32 arg2) {
     return arg0;
 }
 
-extern double D_80134800_func_80098888;
-extern double D_80134808_func_80098888;
-extern double D_80134810_func_80098888;
-extern double D_80134818_func_80098888;
+/* Converted wave171 w6 pilot: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+
 float func_80098888(float arg0, float arg1, float arg2) {
     float d;
     float ad;
     float r;
     d = arg1 - arg0;
     if (arg1 < arg0) {
-        if ((double)d < D_80134800_func_80098888) {
-            d = (float)((double)d + D_80134808_func_80098888);
+        if ((double)d < D_80134800) {
+            d = (float)((double)d + D_80134808);
         }
     } else {
-        if ((double)d > D_80134810_func_80098888) {
-            d = (float)((double)d - D_80134818_func_80098888);
+        if ((double)d > D_80134810) {
+            d = (float)((double)d - D_80134818);
         }
     }
     ad = 0 < d ? d : -d;
@@ -441,37 +436,20 @@ void func_80098E8C(void) {
     func_800966C8_func_80098E8C(1);
 }
 
+/* Converted wave171 w6 pilot: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
 
-
-
-
-
-
-
-
-struct G_func_80098EDC { s32 w0; s32 w1; };
-extern s32 D_80122420_func_80098EDC;
-extern s32 D_80122424_func_80098EDC;
-extern u32 D_8012242C_func_80098EDC;
-extern u32 D_80122430_func_80098EDC;
-extern u32 D_80122434_func_80098EDC;
-extern u32 D_80122438_func_80098EDC;
-extern s32 D_8013F6C8_func_80098EDC;
-extern s32 D_8013F710_func_80098EDC;
-extern s32 D_8013F750_func_80098EDC;
-extern s32 D_13F750;
-extern struct G_func_80098EDC *D_801696C8_func_80098EDC;
 void func_801036B4(s32 *, f32, f32, f32, f32, f32, f32, f32);
 void func_80103298_func_80098EDC(s32 *, f32, f32, f32, f32, f32, f32, f32, f32, f32);
 void func_801038A8_func_80098EDC();
 void func_80098EDC(void) {
-    func_801036B4(&D_8013F6C8_func_80098EDC, 0.0f, (f32) D_80122420_func_80098EDC, 0.0f, (f32) D_80122424_func_80098EDC, -1.0f, 10.0f, 1.0f);
-    func_80103298_func_80098EDC(&D_8013F710_func_80098EDC, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f);
-    { struct G_func_80098EDC *_g = D_801696C8_func_80098EDC++; _g->w0 = 0x01030040; _g->w1 = (s32) &D_8013F6C8_func_80098EDC; }
-    { struct G_func_80098EDC *_g = D_801696C8_func_80098EDC++; _g->w0 = 0x01010040; _g->w1 = (s32) &D_8013F710_func_80098EDC; }
-    func_801038A8_func_80098EDC(&D_8013F750_func_80098EDC);
-    { struct G_func_80098EDC *_g = D_801696C8_func_80098EDC++; _g->w0 = 0x01020040; _g->w1 = (s32) &D_13F750; }
-    { struct G_func_80098EDC *_g = D_801696C8_func_80098EDC++; _g->w0 = 0xED000000 | (((s32) ((f32) D_8012242C_func_80098EDC * 4.0f) & 0xFFF) << 12) | ((s32) ((f32) D_80122430_func_80098EDC * 4.0f) & 0xFFF); _g->w1 = (((s32) ((f32) D_80122434_func_80098EDC * 4.0f) & 0xFFF) << 12) | ((s32) ((f32) D_80122438_func_80098EDC * 4.0f) & 0xFFF); }
+    func_801036B4(&D_8013F6C8, 0.0f, (f32) D_80122420, 0.0f, (f32) D_80122424, -1.0f, 10.0f, 1.0f);
+    func_80103298_func_80098EDC(&D_8013F710, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f);
+    { Gfx *_g = D_801696C8++; _g->w0 = 0x01030040; _g->w1 = (s32) &D_8013F6C8; }
+    { Gfx *_g = D_801696C8++; _g->w0 = 0x01010040; _g->w1 = (s32) &D_8013F710; }
+    func_801038A8_func_80098EDC(&D_8013F750);
+    { Gfx *_g = D_801696C8++; _g->w0 = 0x01020040; _g->w1 = (s32) &D_13F750; }
+    { Gfx *_g = D_801696C8++; _g->w0 = 0xED000000 | (((s32) ((f32) D_8012242C * 4.0f) & 0xFFF) << 12) | ((s32) ((f32) D_80122430 * 4.0f) & 0xFFF); _g->w1 = (((s32) ((f32) D_80122434 * 4.0f) & 0xFFF) << 12) | ((s32) ((f32) D_80122438 * 4.0f) & 0xFFF); }
 }
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f1050/func_80099130.s")
@@ -507,37 +485,33 @@ void func_800995AC(int arg0, int arg1) {
     func_80096450_func_800995AC(1);
 }
 
+/* Converted wave171 w6 pilot: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
 
-struct S_func_80099650 { short unk0; short unk2; short unk4; short unk6; short unk8; short unkA; u8 unkC; u8 unkD; u8 unkE; u8 unkF; };
-extern struct S_func_80099650 D_80122450_func_80099650;
-extern int D_8012312C_func_80099650;
-extern int D_80123134_func_80099650;
-extern int D_80122420_func_80099650;
-extern int D_80122424_func_80099650;
 void func_80096450_func_80099650(int);
 void func_800966C8_func_80099650(int);
 void func_80099650(int arg0) {
     int i;
     int saved;
-    if (D_8012312C_func_80099650 != -1) {
-        saved = D_80123134_func_80099650;
-        D_80123134_func_80099650 = 0;
-        D_80122450_func_80099650.unk2 = 0;
-        D_80122450_func_80099650.unk4 = 0;
-        D_80122450_func_80099650.unk6 = 0;
-        D_80122450_func_80099650.unk8 = D_80122420_func_80099650;
-        D_80122450_func_80099650.unkA = D_80122424_func_80099650;
-        D_80122450_func_80099650.unkC = D_80122450_func_80099650.unkD = D_80122450_func_80099650.unkE = 0;
-        D_80122450_func_80099650.unk0 = 0xFF;
+    if (D_8012312C != -1) {
+        saved = D_80123134;
+        D_80123134 = 0;
+        D_80122450.unk2 = 0;
+        D_80122450.unk4 = 0;
+        D_80122450.unk6 = 0;
+        D_80122450.unk8 = D_80122420;
+        D_80122450.unkA = D_80122424;
+        D_80122450.unkC = D_80122450.unkD = D_80122450.unkE = 0;
+        D_80122450.unk0 = 0xFF;
         i = 0;
         do {
-            D_80122450_func_80099650.unkF = i;
+            D_80122450.unkF = i;
             func_80096450_func_80099650(1);
             i += arg0;
         } while (i < 0xFF);
-        D_80122450_func_80099650.unk0 = 0;
-        D_8012312C_func_80099650 = -1;
+        D_80122450.unk0 = 0;
+        D_8012312C = -1;
         func_800966C8_func_80099650(1);
-        D_80123134_func_80099650 = saved;
+        D_80123134 = saved;
     }
 }

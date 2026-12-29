@@ -1,10 +1,9 @@
-typedef unsigned char u8;
-struct S { short unk0; short unk2; short unk4; short unk6; short unk8; short unkA; u8 unkC; u8 unkD; u8 unkE; u8 unkF; };
-extern struct S D_80122450;
-extern int D_8012312C;
-extern int D_80123134;
-extern int D_80122420;
-extern int D_80122424;
+/* Converted wave171 w6 pilot: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
 void func_80096450(int);
 void func_800966C8(int);
 void func_80099650(int arg0) {

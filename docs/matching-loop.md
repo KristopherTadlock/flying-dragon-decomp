@@ -805,3 +805,34 @@ Closers all parked at seed (A0374 13, C501C 20, BA004
 D64 masked2 invariant to ~190 fresh variants + TU
 extension; FEB0/FFDC auxbus TU boundary confirmed.
 Candidates wave170-w*.tar.gz.
+
+Wave 171 (2026-12-28): +2 exact, zero-run reset.
+Combined C-matched 1424/1862 (76.5%), 388496/843124
+(46.1%) + 39 asm-documented (5908B). Exacts: ov1
+func_8031C2D8 (560B; original-source typo preserved,
+dst[8]=src[6] not src[8]) and libultra func_8010E940
+(548B, tentative __osPfsReadRam; canonical protos:
+u16 page arg, 1-arg func_8010EE20(u16), buf[4],
+goto-out tail). Header adoption pilot integrated:
+24 matched files converted to shared types/structs/
+globals headers (local prototypes kept, prototypes.h
+not adopted), exact-only; strict pre-check (local
+extern/field types == canonical, no volatile) went
+10/10, pool 209 of 369 convertible of 1011 main.
+gen_src.py: pieces containing a converted file get
+types+structs+globals in place of common.h, and
+surviving local extern D_ declarations in unconverted
+neighbours (struct-brace/multi-declarator/fnptr forms)
+are aliased per-function against globals.h. Full ROM
+byte-identical after integration. Rotation gains:
+main C7E20 masked 120->23 (missing else-branch call),
+ADEA8 218->104, 9C1A8 192->88; ov1 21600 full
+464->199, 4B464 438->241; medium 36140 209->97,
+C65D0 204->96 FLAG, 975C8 133->86. Libultra round 3:
+06790 (osPfsDeleteFile) masked 234->87 honest via u16
+page protos + OSPfs pad fix; E6F0 dummy-free at 205;
+03530 masked5 / 13790 masked8 parked. Closers parked:
+A9470/D055C w2, F1BDC w4, B3578 honest 12 (u8 proto
+flagged/rejected), CBE50 16 FLAG. Header gaps noted:
+Struct_801224C0 lacks unk17C, unk16C signedness.
+Candidates wave171-w*.tar.gz.

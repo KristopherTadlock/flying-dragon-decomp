@@ -1,8 +1,9 @@
-typedef int s32; typedef unsigned short u16;
-extern s32 D_8012312C; extern s32 D_8012A088; extern s32 D_8013F97C;
-extern u16 D_8016B430; extern s32 D_8016B438; extern u16 D_8016B43E; extern s32 D_8016B440;
-extern s32 D_8016B450; extern s32 D_8016B454; extern s32 D_8016B458; extern s32 D_8016B45C;
-extern s32 D_8016B460; extern s32 D_8016B464;
+/* Converted wave171 w6 pilot: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
 void func_800A52B0(); void func_80096450(s32); void func_80098E8C(); void func_80103450(s32, s32);
 void func_800A278C(s32 arg0) {
     D_8016B43E = D_8016B438 & 0xFFF;

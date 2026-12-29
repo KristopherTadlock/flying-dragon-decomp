@@ -196,6 +196,23 @@ def main():
                     (ROOT / "src" / "tu" / f"{grp['name']}.c").read_text())
                 continue
             parts = ['#include "common.h"', ""]
+            # Converted matched files (wave171 header pilot) use the
+            # shared types/structs/globals headers instead of local
+            # typedefs/externs; rename_types strips their includes, so
+            # a piece containing one gets the shared headers in place
+            # of common.h (types.h is a superset; both together is an
+            # IDO typedef-redeclaration error). Unconverted neighbours
+            # survive via the aliasing below.
+            uses_shared_headers = False
+            for f in piece_funcs:
+                if f["name"] in file_matched:
+                    mp = ROOT / "src" / "matched" / f"{f['name']}.c"
+                    if ovnum is not None:
+                        alt = ROOT / "src" / "matched" / f"ov{ovnum}_{f['name']}.c"
+                        if alt.exists():
+                            mp = alt
+                    if '#include "globals.h"' in mp.read_text():
+                        uses_shared_headers = True
             declared = {f["name"] for f in piece_funcs if f["name"] in file_matched}
             for f in piece_funcs:
                 if f["name"] in file_matched:
@@ -239,12 +256,30 @@ def main():
                                 aliases[alias] = int(addr.group(1), 16)
                         elif name:
                             declared.add(name)
+                    if uses_shared_headers:
+                        # globals.h already declares every D_ global, so
+                        # any surviving local extern D_ declaration in an
+                        # unconverted neighbour (struct-brace, multi-
+                        # declarator, function-pointer, indented forms
+                        # the aliasing above misses) redeclares against
+                        # it; alias those names per-function instead.
+                        # Converted files have no extern D_ left.
+                        for stmt in re.findall(
+                                r"extern\s+(?:struct\s+\w*\s*\{[^}]*\}\s*)?[^;]*;",
+                                code):
+                            for name in re.findall(r"\b(D_[0-9A-F]{8})\b", stmt):
+                                alias = f"{name}_{f['name']}"
+                                code = re.sub(r"\b" + name + r"\b", alias, code)
+                                aliases[alias] = int(name[2:], 16)
                     parts.append(code.rstrip())
                 elif f["name"] in asm_doc:
                     parts.append((ROOT / "src" / "asm" / f"{f['name']}.c").read_text().rstrip())
                 else:
                     parts.append(f'#pragma GLOBAL_ASM("asm/nonmatchings/{pname}/{f["name"]}.s")')
                 parts.append("")
+            if uses_shared_headers:
+                parts[0:1] = ['#include "types.h"', '#include "structs.h"',
+                              '#include "globals.h"']
             # padding between last function end and piece end is handled by
             # splat/asm-processor alignment; verify catches discrepancies.
             (ROOT / "src" / f"{pname}.c").write_text("\n".join(parts))

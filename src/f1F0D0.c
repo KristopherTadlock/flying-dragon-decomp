@@ -1,4 +1,6 @@
-#include "common.h"
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
 
 extern int D_8020C03C_func_800B44D0;
 extern int D_80122488_func_800B44D0;
@@ -1063,9 +1065,11 @@ void func_800B7C80(void) {
     }
 }
 
-extern int D_80208290_func_800B7DBC;
+/* Converted wave171 w6 pilot: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+
 void func_800ADAC4_func_800B7DBC();
-void func_800B7DBC(void) { func_800ADAC4_func_800B7DBC(&D_80208290_func_800B7DBC, 10, 10, 0x16, 0xE, 0xFFFF); }
+void func_800B7DBC(void) { func_800ADAC4_func_800B7DBC(&D_80208290, 10, 10, 0x16, 0xE, 0xFFFF); }
 
 
 typedef struct { unsigned short x[3]; } Row_func_800B7DFC;

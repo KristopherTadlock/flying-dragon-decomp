@@ -1,4 +1,6 @@
-#include "common.h"
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
 
 extern int D_80129F34_func_800ACAC0;
 extern int D_80129F38_func_800ACAC0;
@@ -245,14 +247,14 @@ void func_800AE038(A_func_800AE038 *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4
     }
 }
 
+/* Converted wave171 w6 pilot: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
 
-typedef struct { int unk0; s16 unk4; s16 unk6; s16 unk8; s16 unkA; s16 unkC; s16 unkE; s16 unk10; s16 unk12; s16 unk14; s16 unk16; } S_func_800AE19C;
-extern S_func_800AE19C *D_80129F40_func_800AE19C; extern int D_80129F48_func_800AE19C;
 int func_800ADEA8();
 int func_800AE19C(int arg0, int arg1, int arg2) {
-    S_func_800AE19C *p; int i; int u;
-    p = D_80129F40_func_800AE19C;
-    for (i = 0; i < (arg2 = D_80129F48_func_800AE19C); i++, p++) {
+    Struct_D_80129F40 *p; int i; int u;
+    p = D_80129F40;
+    for (i = 0; i < (arg2 = D_80129F48); i++, p++) {
         u = (p->unk12 >> 2) & 0x3F;
         if (u == arg1) arg0 = func_800ADEA8(arg0, p->unk0, p->unk4, p->unk6, p->unk8, p->unkA, p->unkC, p->unkE, p->unk10, p->unk12, p->unk14, p->unk16);
     }

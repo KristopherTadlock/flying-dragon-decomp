@@ -1,5 +1,9 @@
-extern int D_80209170;
-extern int D_8020C038;
+/* Converted wave171 w6 pilot: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
 void func_8009B2A4(int, int);
 void func_800BD030(void) {
     if (D_80209170 < 200) {
