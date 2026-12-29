@@ -4,6 +4,7 @@
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
 void func_8009A674(int arg0, int arg1, int arg2) {
     if (D_8012249C == 0) {

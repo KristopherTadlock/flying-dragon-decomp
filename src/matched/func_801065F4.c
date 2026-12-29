@@ -1,9 +1,11 @@
-typedef unsigned char u8; typedef unsigned short u16; typedef int s32;
-typedef struct { char pad[0x60]; s32 unk60; u8 unk64; } Pfs;
-typedef union { u16 h; struct { u8 hi; u8 lo; } b; } U;
-typedef struct { U table[128]; u8 unk100; u8 banks[1]; } Bank;
-s32 func_8010E414(Pfs *, U *, s32, u8);
-s32 func_801065F4(Pfs *pfs, U page, Bank *arg2) {
+/* Converted wave182 w1 tranche 12: typed reconstruction; local
+   struct layouts moved to proposals/structs-additions.diff,
+   externs via shared headers. Local prototypes kept. */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+s32 func_8010E414(Struct_801065F4Pfs *, Struct_801065F4U *, s32, u8);
+s32 func_801065F4(Struct_801065F4Pfs *pfs, Struct_801065F4U page, Struct_801065F4Bank *arg2) {
     s32 ret; s32 start; u8 i; s32 j; s32 offset; s32 count;
     count = 0;
     offset = (page.b.lo / 4) + ((page.b.hi % 8) << 5);

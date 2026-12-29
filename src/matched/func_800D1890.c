@@ -1,12 +1,13 @@
 /* Converted wave173 w1 tranche 3: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted). */
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
-int func_800D07A0();
-void func_800ED978();
-void func_800E8744();
+
+
+
 int func_800D1890(int a0) {
     int v;
     int x;

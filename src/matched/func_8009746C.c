@@ -4,10 +4,11 @@
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
-extern float func_801021B0(float);
-extern float func_80102420(float);
-extern float func_80102590(float);
+
+
+
 void func_8009746C(char *arg0, signed char *arg1, unsigned char *arg2) {
     float a;
     float b;

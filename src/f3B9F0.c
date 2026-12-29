@@ -1,13 +1,31 @@
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"
+s32 func_800D07A0_func_800D0DF0();
+void func_800D5ED0_func_800D0DF0(void);
+s32 func_800D07A0_func_800D15E0();
+s32 func_800ED978_func_800D15E0();
+s32 func_800D07A0_func_800D1890();
+void func_800E8744_func_800D1890(void);
+s32 func_800ED978_func_800D1890();
+s32 func_800D07A0_func_800D1A1C();
+s32 func_800D07B4_func_800D1A1C();
+s32 func_80098B58_func_800D1ACC(s32);
+void func_800D1ACC_func_800D20D8();
+s32 func_800D26BC_func_800D25C8();
+void func_800D1ACC_func_800D35CC();
+s32 func_800CE1A0_func_800D35CC(s32);
+void func_800D4868_func_800D35CC(s32);
+void func_800D1ACC_func_800D36D4();
+void func_800D4868_func_800D36D4(s32);
 
 /* Converted wave180 w1 tranche 10: local struct/extern views replaced
    by shared headers; unanchored/named fields via canonical unkXX or
    byte-offset exception views. Local prototypes kept. */
 
-s32 func_800D07A0_func_800D0DF0();
-void func_800D5ED0_func_800D0DF0();
+
+
 s32 func_800D0DF0(s32 (*arg0)(), s32 arg1) {
     if ((*((s32*)((char*)(((char*)&D_8020FE80+(0)*92))+0x58))) == 1 && D_8020C104 == 0) {
         return arg0(arg1);
@@ -40,10 +58,10 @@ shared:
 #pragma GLOBAL_ASM("asm/nonmatchings/f3B9F0/func_800D0F3C.s")
 
 /* Converted wave177 w1 tranche 7: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted). */
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
-int func_800D07A0_func_800D15E0(int, Struct_801224C0 **);
-int func_800ED978(int, Struct_801224C0 **);
+
+
 int func_800D15E0(Struct_801224C0 *arg0) {
     int v;
     if (D_8020AD64->unk29 & 0x80) {
@@ -53,7 +71,7 @@ int func_800D15E0(Struct_801224C0 *arg0) {
         (D_8020AD6C->unk126 == 0 || (!(D_8020AD6C->unk104 & 0x04000000) && (D_8020AD6C->unk104 & 0x200000)))) {
         return func_800D07A0_func_800D15E0(arg0, &D_8020AD64);
     }
-    v = func_800ED978(arg0, &D_8020AD64);
+    v = func_800ED978_func_800D15E0(arg0, &D_8020AD64);
     arg0 = D_8020AD60;
     v = arg0->unk87 - 0x10;
     switch (v) {
@@ -77,7 +95,7 @@ int func_800D15E0(Struct_801224C0 *arg0) {
 
 s32 func_800D07A0_func_800D1730(s32, s32, Struct_8020B780 **);
 void func_800ED978_func_800D1730(s32);
-s32 func_800D1730(s32 arg0, s32 arg1) {
+s32 func_800D1730_func_800D1730(s32 arg0, s32 arg1) {
     u8 *p;
     if (D_8020FED4 != 0) {
         if ((D_8020AD64->unk29 & 0x80) || D_8020AD64->unk14 != 0) {
@@ -105,11 +123,11 @@ s32 func_800D1730(s32 arg0, s32 arg1) {
 }
 
 /* Converted wave173 w1 tranche 3: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted). */
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
-int func_800D07A0_func_800D1890();
-void func_800ED978_func_800D1890();
-void func_800E8744_func_800D1890();
+
+
+
 int func_800D1890(int a0) {
     int v;
     int x;
@@ -151,10 +169,10 @@ int func_800D1890(int a0) {
 #pragma GLOBAL_ASM("asm/nonmatchings/f3B9F0/func_800D19CC.s")
 
 /* Converted wave171 w6 pilot: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted). */
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
-void func_800D07B4_func_800D1A1C(void);
-void func_800D07A0_func_800D1A1C(void);
+
+
 void func_800D1A1C(void) {
     if (D_8020AD5C->unk4 == 13) {
         if (D_8020AD64->unk2F8 & 0x10) {
@@ -174,9 +192,9 @@ void func_800D1A1C(void) {
 }
 
 /* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted). */
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
-s32 func_80098B58();
+
 void func_800D1ACC(void) {
     s32 d0;
     s32 a1;
@@ -193,13 +211,13 @@ void func_800D1ACC(void) {
         a1 += D_8020AD74->unk3FC * 2 + 5;
     }
     if (D_8020AD64->unk190 == 2 || (D_8020AD64->unk190 == 4 && (D_8020AD60->unk1D0 & 0x8000))) {
-        a1 -= func_80098B58(10) * 4;
+        a1 -= func_80098B58_func_800D1ACC(10) * 4;
         if (a1 < 0) {
             a1 = 0;
         }
     }
     if (D_8020AD64->unk190 == 3 || (D_8020AD64->unk190 == 4 && (D_8020AD60->unk1D0 & 0x4000))) {
-        a1 += func_80098B58(10) * 4;
+        a1 += func_80098B58_func_800D1ACC(10) * 4;
     }
     D_8020AD60->unk4 = a1;
     if (D_8020FED4 == 0) {
@@ -223,7 +241,7 @@ void func_800D1ACC(void) {
 }
 
 /* Converted wave176 w1 tranche 6: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted). */
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
 void func_800D1CFC(void) {
     D_8020AD60->unk4 = 0;
@@ -233,7 +251,7 @@ void func_800D1CFC(void) {
 #pragma GLOBAL_ASM("asm/nonmatchings/f3B9F0/func_800D1D1C.s")
 
 /* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted). */
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
 void func_800D1F74(void) {
     s16 *arr; s32 val; u8 i;
@@ -260,7 +278,7 @@ void func_800D2064(void) {
 }
 
 /* Converted wave176 w1 tranche 6: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted). */
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
 void func_800D20A0(void) {
     s16 t;
@@ -273,15 +291,15 @@ void func_800D20A0(void) {
 }
 
 /* Converted wave172 w1 tranche 2: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted). */
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
-void func_800D1ACC_func_800D20D8();
+
 void func_800D20D8(int a){D_8020AD64->unk36=a;D_8020AD64->unk28|=0x88;D_8020AD60->unk2=8;if(D_8020FED4==0)D_8020AD60->unk2=0x10;D_8020AD60->unk70=0;D_8020AD60->unk71=0;func_800D1ACC_func_800D20D8();}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f3B9F0/func_800D2154.s")
 
 /* Converted wave171 w6 pilot: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted). */
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
 void func_800D2574(void) {
     if (D_8020AD60->unkA3 & 0x40) {
@@ -293,9 +311,9 @@ void func_800D2574(void) {
 }
 
 /* Converted wave174 w1 tranche 4: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted). */
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
-void func_800D26BC_func_800D25C8();
+
 
 void func_800D25C8(void) {
     unsigned char v0;
@@ -320,17 +338,17 @@ void func_800D25C8(void) {
 #pragma GLOBAL_ASM("asm/nonmatchings/f3B9F0/func_800D3438.s")
 
 /* Converted wave172 w1 tranche 2: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted). */
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
-s32 func_800CE1A0(u8);
-void func_800D4868_func_800D35CC(u8);
-void func_800D1ACC_func_800D35CC(void);
+
+
+
 void func_800D35CC(void) {
     if ((u32)D_8020AD5C->unk16C >= 0x5A) return;
     if (D_8020AD64->unk2F0 & 0x20) return;
     if (D_8020AD6C->unk126) return;
     if (D_8020AD6C->unk124 && D_8020AD6C->unk124 != 1 && D_8020AD6C->unk124 != 5) return;
-    if (func_800CE1A0(D_80130540[D_8020AD74->unk174]) == 0) return;
+    if (func_800CE1A0_func_800D35CC(D_80130540[D_8020AD74->unk174]) == 0) return;
     D_8020AD64->unk36 = 10;
     func_800D4868_func_800D35CC(D_8020AD64->unk36);
     D_8020AD64->unk28 |= 0xC0;
@@ -340,14 +358,14 @@ void func_800D35CC(void) {
 }
 
 /* Converted wave175 w1 tranche 5: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted). */
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
-int func_800CE1A0_func_800D36D4(unsigned char);
-void func_800D4868_func_800D36D4(unsigned char);
-void func_800D1ACC_func_800D36D4(void);
+
+
+
 void func_800D36D4(void) {
     if (D_8020AD64->unk4 == 5 && D_8020AD6C->unk124 == 0) {
-        if (D_8020AD6C->unk126 != 2 && D_8020AD6C->unk126 != 3 && D_8020AD6C->unk126 != 0xB && func_800CE1A0_func_800D36D4(D_80130540[D_8020AD74->unk174]) != 0) {
+        if (D_8020AD6C->unk126 != 2 && D_8020AD6C->unk126 != 3 && D_8020AD6C->unk126 != 0xB && func_800CE1A0(D_80130540[D_8020AD74->unk174]) != 0) {
             D_8020AD64->unk36 = 0x12;
             func_800D4868_func_800D36D4(D_8020AD64->unk36);
             D_8020AD64->unk28 |= 0xC0;

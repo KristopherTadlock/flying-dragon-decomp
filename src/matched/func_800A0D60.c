@@ -4,15 +4,16 @@
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
-extern void func_8009C1A8(int *, int *, int, int, int);
-extern void func_8009CB00(int);
-extern void func_8009D438(int *, int);
-extern int *func_800ACC84(int *, int *);
-extern int *func_800AE19C(int *, int);
-extern int *func_800AE274(int *, int *);
-extern void func_80103450(int, int);
-extern void func_801045C0(void);
+
+
+
+
+
+
+
+
 void func_800A0D60(void) {
     int *p;
     int *q;

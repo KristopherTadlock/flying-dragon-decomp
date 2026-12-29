@@ -1,14 +1,15 @@
 /* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted).
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped).
    Exception-view casts where the canonical decl differs from the
    local view this function was matched with. */
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
-float func_800CE1E0(float, float);
 
-void func_800D59E8(unsigned char);
+
+
 void func_800D5224(void) {
     if (D_8020C0F4 == 0) {
         if (*(short *)((*((char**)&D_8020AD64)) + 0x14) == 0 && *(int *)((*((char**)&D_8020AD5C)) + 0x190) >= 2) {

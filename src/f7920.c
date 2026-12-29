@@ -1,6 +1,10 @@
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"
+void func_8009C1A8_func_8009D438(void*, void*, s32, s32, s32);
+void func_8009C314_func_8009D438(s32);
+void func_801045C0_func_8009D438(void);
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f7920/func_8009CD20.s")
 
@@ -10,7 +14,7 @@
 
 void func_80103720_func_8009CFE4(s32 *, s32);
 void func_80104F00_func_8009CFE4(s32, u16 *, s32, s32, f32, f32, f32);
-void func_8009CFE4(s32 arg0) {
+void func_8009CFE4_func_8009CFE4(s32 arg0) {
     s32 pad[6];
     s32 sp2C;
     Gfx *g;
@@ -49,8 +53,8 @@ void func_8009CFE4(s32 arg0) {
    by shared headers; unanchored/named fields via canonical unkXX or
    byte-offset exception views. Local prototypes kept. */
 
-void func_8009C314_func_8009D438(s32); void func_80099130_func_8009D438(void *); void func_801045C0_func_8009D438();
-void func_8009C1A8(void *, void *, s32, s32, s32);
+ void func_80099130_func_8009D438(void *); 
+
 void func_8009D438(void *arg0, s32 arg1) {
     Gfx *g;
     s32 saved;
@@ -68,7 +72,7 @@ void func_8009D438(void *arg0, s32 arg1) {
         g = D_801696C8; D_801696C8 = g + 1; (*((u32*)((char*)(g)))) = 0xE9000000; (*((u32*)((char*)(g)+0x4))) = 0;
         g = D_801696C8; D_801696C8 = g + 1; (*((u32*)((char*)(g)))) = 0xB8000000; (*((u32*)((char*)(g)+0x4))) = 0;
         func_801045C0_func_8009D438();
-        func_8009C1A8(((char*)&D_801698D0 + (D_80123128) * 88), base, ((s32)((char *)D_801696C8 - (char *)base) >> 3) * 8, 4, arg1);
+        func_8009C1A8_func_8009D438(((char*)&D_801698D0 + (D_80123128) * 88), base, ((s32)((char *)D_801696C8 - (char *)base) >> 3) * 8, 4, arg1);
     }
     goto block_end;
 block_else:
@@ -86,7 +90,7 @@ block_else:
         g = D_801696C8; D_801696C8 = g + 1; (*((u32*)((char*)(g)))) = 0xE9000000; (*((u32*)((char*)(g)+0x4))) = 0;
         g = D_801696C8; D_801696C8 = g + 1; (*((u32*)((char*)(g)))) = 0xB8000000; (*((u32*)((char*)(g)+0x4))) = 0;
         func_801045C0_func_8009D438();
-        func_8009C1A8(((char*)&D_80169E80 + (D_80123128) * 88), base, ((s32)((char *)D_801696C8 - (char *)base) >> 3) * 8, 4, arg1);
+        func_8009C1A8_func_8009D438(((char*)&D_80169E80 + (D_80123128) * 88), base, ((s32)((char *)D_801696C8 - (char *)base) >> 3) * 8, 4, arg1);
     }
 block_end:
     D_801696CC = saved;

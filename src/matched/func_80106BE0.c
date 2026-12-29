@@ -1,38 +1,13 @@
-/* Wave181 w1: prototypes.h adopted (local prototypes dropped);
-   local typedefs/externs remain (not converted to shared
-   headers), so this file is piece-context only: gen_src
-   strips includes/duplicate typedefs and renames local types. */
-#include "prototypes.h"
-typedef signed char s8;
-typedef unsigned char u8;
-typedef short s16;
-typedef unsigned short u16;
-typedef int s32;
-typedef unsigned int u32;
-typedef float f32;
-typedef double f64;
-typedef struct Buf {
-    s32 unk0;
-    u16 unk4;
-    char pad6[6];
-    char unkC[4];
-    char unk10[16];
-} Buf;
-typedef struct A {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-    char padC[0x50 - 0xC];
-    s32 unk50;
-    char pad54[8];
-    s32 unk5C;
-} A;
-
-
-s32 func_80106BE0(A *arg0, u16 arg1, s32 arg2, char *arg3, char *arg4, s32 *arg5) {
+/* Converted wave182 w1 tranche 12: typed reconstruction; local
+   struct layouts moved to proposals/structs-additions.diff,
+   externs via shared headers. Local prototypes kept. */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+s32 func_80106BE0(Struct_80106BE0A *arg0, u16 arg1, s32 arg2, char *arg3, char *arg4, s32 *arg5) {
     s32 i;
     s32 ret;
-    Buf buf;
+    Struct_80106BE0Buf buf;
     s32 flag;
     s32 j;
     if (!(arg0->unk0 & 1)) {

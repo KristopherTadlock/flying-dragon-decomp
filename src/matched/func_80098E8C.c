@@ -4,9 +4,10 @@
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
-extern void func_800966C8(s32);
-extern void func_800AADA8(void);
+
+
 void func_80098E8C(void) {
     func_800966C8(1);
     (*((u16*)((char*)(&D_80122450)))) = (*((u16*)((char*)(&D_80122450)+0x2))) = 0;

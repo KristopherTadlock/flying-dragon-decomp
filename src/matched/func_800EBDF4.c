@@ -4,9 +4,10 @@
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
-void func_800FCFC4(void);
-void func_800F5A8C(void);
+
+
 void func_800EBDF4(void) {
     if ((D_8020AD5C->unk126) != 0) {
         func_800FCFC4();

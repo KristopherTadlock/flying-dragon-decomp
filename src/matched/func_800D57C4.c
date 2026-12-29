@@ -4,9 +4,10 @@
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
-f32 func_800CE1E0(f32, f32);
-void func_800D59E8(u8);
+
+
 void func_800D57C4(void) {
     u8 a1;
     u8 *p;

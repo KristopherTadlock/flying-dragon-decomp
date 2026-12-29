@@ -256,6 +256,24 @@ def main():
                         # declare each alias with the prototypes.h
                         # signature, unless the file keeps its own
                         # declaration for that name (renamed with it).
+                        if not file_has_prototypes and \
+                                f["name"] in proto_entries:
+                            # Exception neighbour (wave182 w1): file
+                            # keeps local prototypes (matching
+                            # devices) and does not include
+                            # prototypes.h, but the piece header
+                            # does. Rename its definition (and
+                            # self-references) to an alias so the
+                            # definition signature cannot redeclare
+                            # against prototypes.h; the real name is
+                            # defined by address assignment. Its
+                            # local prototypes are aliased below
+                            # (neighbour loop + external loop).
+                            own_alias = f"{f['name']}_{f['name']}"
+                            code = re.sub(r"\b" + f["name"] + r"\b",
+                                          own_alias, code)
+                            aliases[own_alias] = f["off"] + 0x80095400
+                            aliases[f["name"]] = f["off"] + 0x80095400
                         if file_has_prototypes and not file_has_globals:
                             # Unconverted adopter: definition signature
                             # uses local struct types (renamed per
@@ -274,12 +292,21 @@ def main():
                                 continue
                             if not re.search(r"\b" + nbname + r"\b", code):
                                 continue
-                            if re.search(r"\b" + nbname + r"\s*\([^;{}]*\)\s*\{",
-                                         code):
+                            # wave182 w1: exception files use a
+                            # stricter definition test (a call in
+                            # if (func_X(...) != 0) { is not a
+                            # definition); adopters keep the
+                            # wave181 test so adopted pieces are
+                            # unchanged.
+                            def_re = (r"\b" + nbname + r"\s*\([^;{}]*\)\s*\{"
+                                      if file_has_prototypes else
+                                      r"(?m)(?:^|[;{}])[ \t]*[\w \t\*]*?\b"
+                                      + nbname + r"[ \t]*\([^;{}]*\)[ \t]*\{")
+                            if re.search(def_re, code):
                                 continue  # defined in this file too
                             has_decl = False
                             for dm in re.finditer(
-                                    r"(?m)^[ \t]*(?:extern[ \t]+)?"
+                                    r"(?m)(?:^|;)[ \t]*(?:extern[ \t]+)?"  # wave182 w1: mid-line local prototypes
                                     r"([A-Za-z_][\w \t\*]*?)\b" + nbname +
                                     r"[ \t]*\(([^;{}()]*(?:\([^)]*\)[^;{}()]*)*)\)[ \t]*;",
                                     code):
@@ -308,12 +335,15 @@ def main():
                                 r"\b(func_[0-9A-Fa-f]{8})\b", code))):
                             if name == f["name"] or name not in proto_entries:
                                 continue
-                            if re.search(r"\b" + name + r"\s*\([^;{}]*\)\s*\{",
-                                         code):
+                            def_re = (r"\b" + name + r"\s*\([^;{}]*\)\s*\{"
+                                      if file_has_prototypes else
+                                      r"(?m)(?:^|[;{}])[ \t]*[\w \t\*]*?\b"
+                                      + name + r"[ \t]*\([^;{}]*\)[ \t]*\{")
+                            if re.search(def_re, code):
                                 continue
                             has_decl = False
                             for dm in re.finditer(
-                                    r"(?m)^[ \t]*(?:extern[ \t]+)?"
+                                    r"(?m)(?:^|;)[ \t]*(?:extern[ \t]+)?"  # wave182 w1: mid-line local prototypes
                                     r"([A-Za-z_][\w \t\*]*?)\b" + name +
                                     r"[ \t]*\(([^;{}()]*(?:\([^)]*\)[^;{}()]*)*)\)[ \t]*;",
                                     code):
@@ -324,6 +354,19 @@ def main():
                                     has_decl = True
                             if has_decl or re.search(
                                     r"extern[^;]*\b" + name + r"\s*;", code):
+                                if file_has_prototypes:
+                                    continue
+                                # Exception neighbour: alias its
+                                # local prototype (declaration and
+                                # uses) so it cannot redeclare
+                                # against prototypes.h; the renamed
+                                # local declaration is the alias
+                                # declaration, preserving the
+                                # matching-device signature.
+                                alias = f"{name}_{f['name']}"
+                                code = re.sub(r"\b" + name + r"\b",
+                                              alias, code)
+                                aliases[alias] = int(name[5:], 16)
                                 continue
                             alias = f"{name}_{f['name']}"
                             code = re.sub(r"\b" + name + r"\b", alias, code)
@@ -386,9 +429,9 @@ def main():
             if uses_shared_headers or uses_prototypes:
                 # prototypes.h adoption is whole-piece (wave181 w1):
                 # a piece gets prototypes.h only when a matched file
-                # in it includes it, and every matched file in such a
-                # piece must have dropped its local prototypes, else
-                # they redeclare against the header.
+                # in it includes it. Exception neighbours that keep
+                # local prototypes are aliased per-file above
+                # (wave182 w1), so mixed pieces are allowed.
                 headers = ['#include "types.h"', '#include "structs.h"']
                 if uses_shared_headers:
                     headers.append('#include "globals.h"')

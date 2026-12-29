@@ -1,12 +1,25 @@
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"
+void func_800ABF20_func_800AC290(u8, s32);
+s32 func_80096450_func_800AC30C();
+void func_800ABC0C_func_800AC30C(u8, u8);
+void func_800ABD30_func_800AC30C(u8);
+void func_800ABF74_func_800AC30C(u8);
+void func_800AC290_func_800AC384(s32);
+void func_800ABF20_func_800AC384(u8, s32);
+s32 func_800AC1B4_func_800AC384(u8);
+void func_800AC30C_func_800AC674(u8, u8);
+void func_800AC30C_func_800AC7BC(u8, u8);
+void func_800AC30C_func_800AC92C(u8, u8);
+void func_800AC05C_func_800ACA94(void);
 
 /* Converted wave175 w1 tranche 5: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted). */
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
-int func_800AC160();
-void func_800ABF20_func_800AC290();
+
+
 void func_800AC290(int arg0) {
     int i;
     unsigned char *p;
@@ -20,12 +33,12 @@ void func_800AC290(int arg0) {
 }
 
 /* Converted wave172 w1 tranche 2: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted). */
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
-void func_800ABF74_func_800AC30C(unsigned char);
-void func_80096450_func_800AC30C(int);
-void func_800ABD30_func_800AC30C(unsigned char);
-void func_800ABC0C_func_800AC30C(unsigned char, unsigned char);
+
+
+
+
 void func_800AC30C(unsigned char arg0, unsigned char arg1) {
     unsigned char *p[2];
     if (arg1 != D_80129B84[arg0]) {
@@ -40,10 +53,10 @@ void func_800AC30C(unsigned char arg0, unsigned char arg1) {
 }
 
 /* Converted wave177 w1 tranche 7: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted). */
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
-s32 func_800AC160_func_800AC384(u8, s32); s32 func_800AC1B4(u8); void func_800ABF20_func_800AC384(u8, s32);
-void func_800AC290_func_800AC384(s32); void func_800ABDE0_func_800AC384(u8, s32);
+  
+ void func_800ABDE0_func_800AC384(u8, s32);
 s32 func_800AC384(u32 arg0) {
     u8 v1; u8 s1; s32 temp;
     if (((arg0 == 0x63) || (arg0 == 0x64)) && (D_8020AD30 != 0)) return 0;
@@ -62,11 +75,11 @@ s32 func_800AC384(u32 arg0) {
         D_80200AC8.unk8 = D_80134D80;
     } else if (arg0 < 0x80U) {
         if (D_8020FED8 != 9) {
-            if (func_800AC160_func_800AC384((u8)(D_8020AE9C + 2), 4) == 1) return 0;
+            if (func_800AC160((u8)(D_8020AE9C + 2), 4) == 1) return 0;
         }
         if (D_8020AE9C == 0) { v1 = D_80129B86; s1 = 2; }
         else { v1 = D_80129B87; s1 = 3; }
-        temp = func_800AC1B4(s1);
+        temp = func_800AC1B4_func_800AC384(s1);
         if (temp != -1) func_800ABF20_func_800AC384(s1, temp);
         D_80200AC8.unk0 = arg0 - 0x41;
         D_80200AC8.unk4 = 0x7FFF;
@@ -79,10 +92,10 @@ s32 func_800AC384(u32 arg0) {
     }
     D_80200AC8.unkC = 0x40;
     if ((s1 == 0) && (D_80129B54[D_80200AC8.unk0] == 3)) func_800AC290_func_800AC384(1);
-    if (func_800AC160_func_800AC384(s1, D_80200AC8.unk0) != 0) {
+    if (func_800AC160(s1, D_80200AC8.unk0) != 0) {
         func_800ABF20_func_800AC384(s1, D_80200AC8.unk0);
-        if (func_800AC160_func_800AC384(s1, D_80200AC8.unk0) != 0) {
-            do { } while (func_800AC160_func_800AC384(s1, D_80200AC8.unk0) != 0);
+        if (func_800AC160(s1, D_80200AC8.unk0) != 0) {
+            do { } while (func_800AC160(s1, D_80200AC8.unk0) != 0);
         }
     }
     func_800ABDE0_func_800AC384(s1, D_80200AC8.unk0);
@@ -90,14 +103,14 @@ s32 func_800AC384(u32 arg0) {
 }
 
 /* Converted wave177 w1 tranche 7: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted). */
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
 void func_800AC66C(void) {}
 
 /* Converted wave176 w1 tranche 6: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted). */
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
-void func_800AC30C_func_800AC674(int, unsigned char);
+
 void func_800AC674(void) {
     if (D_8020FED4 == 0) {
         func_800AC30C_func_800AC674(1, 0x1E);
@@ -121,7 +134,7 @@ void func_800AC674(void) {
 
 void func_800AC30C_func_800AC718();
 
-void func_800AC718(void) {
+void func_800AC718_func_800AC718(void) {
     if (D_8020FED4 == 0) {
         func_800AC30C_func_800AC718(1, 0x1E);
     } else {
@@ -140,9 +153,9 @@ void func_800AC718(void) {
 }
 
 /* Converted wave171 w6 pilot: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted). */
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
-void func_800AC30C_func_800AC7BC(int, unsigned char);
+
 
 void func_800AC7BC(void) {
     if (D_8020FE80.unk54 == 0) {
@@ -173,20 +186,20 @@ void func_800AC7BC(void) {
 }
 
 /* Converted wave177 w1 tranche 7: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted). */
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
 void func_800AC91C(void) {}
 
 /* Converted wave177 w1 tranche 7: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted). */
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
 void func_800AC924(void) {
 }
 
 /* Converted wave172 w1 tranche 2: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted). */
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
-void func_800AC30C_func_800AC92C(int, unsigned char);
+
 void func_800AC92C(void) {
     if (D_8020FE80.unk54 == 0) {
         if (D_8020C288 == 0) {
@@ -219,9 +232,9 @@ void func_800AC92C(void) {
 void func_800AC92C_stub(void) {}
 
 /* Converted wave179 w1 tranche 9: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted). */
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
-extern void func_800AC05C_func_800ACA94(void);
+
 void func_800ACA94(void) {
     func_800AC05C_func_800ACA94();
 }

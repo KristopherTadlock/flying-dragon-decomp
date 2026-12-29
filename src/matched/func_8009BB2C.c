@@ -1,19 +1,20 @@
 /* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted).
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped).
    Exception-view casts where the canonical decl differs from the
    local view this function was matched with. */
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
 extern int osTvType;
 
-int func_80104A50();
-void func_80104010();
-void func_80103A20();
-void func_80104AA0(float);
-void func_80104BD0(float);
-void func_8009BAEC();
+
+
+
+
+
+
 void func_8009BB2C(int arg0, int arg1, float arg2, float arg3) {
     (*((s32*)&D_8012242C)) = ((s32*)&D_80122430)[0] = 0;
     if (arg0 != 0) {

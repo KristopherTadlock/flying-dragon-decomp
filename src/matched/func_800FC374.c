@@ -1,11 +1,12 @@
 /* Converted wave176 w1 proposal (needs b780-unk42-s16): local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted). */
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
-void func_800E83B4();
-void func_800FC52C();
+
+
 int func_800FC374(void) {
     int r;
     r = 0;

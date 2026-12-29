@@ -1,13 +1,10 @@
-/* Wave181 w1: prototypes.h adopted (local prototypes dropped);
-   local typedefs/externs remain (not converted to shared
-   headers), so this file is piece-context only: gen_src
-   strips includes/duplicate typedefs and renames local types. */
-#include "prototypes.h"
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef float f32; typedef double f64;
-typedef struct { u32 w0; u32 w1; } Gfx;
-typedef struct A { char pad[0x14]; s32 unk14; s32 unk18; s32 unk1C; } A;
-
-Gfx *func_80114E18(A *arg0, u32 arg1, s32 arg2, s32 arg3, Gfx *arg4) {
+/* Converted wave182 w1 tranche 12: typed reconstruction; local
+   struct layouts moved to proposals/structs-additions.diff,
+   externs via shared headers. Local prototypes kept. */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+Gfx *func_80114E18(Struct_80114E18A *arg0, u32 arg1, s32 arg2, s32 arg3, Gfx *arg4) {
     Gfx *out; s32 end2; s32 len1; s32 len; s32 end;
     out = arg4;
     end = arg0->unk14 + arg0->unk1C * 2;

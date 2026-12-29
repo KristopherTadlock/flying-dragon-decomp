@@ -3,9 +3,10 @@
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
-void func_8011DDC0();
-void func_800C8B40(Struct_D_8020A7DC *arg0) {
+
+void func_800C8B40(char *arg0) {
     s32 i;
     Struct_D_8020A7DC *p;
     if ((*((Struct_D_8012C3C4**)((char*)(arg0)+0x1C))) != 0) {
@@ -17,6 +18,6 @@ void func_800C8B40(Struct_D_8020A7DC *arg0) {
         }
         (*((s32*)((char*)((*((Struct_D_8012C3C4**)((char*)(arg0)+0x1C))))+0x8))) = 0;
     }
-    (arg0->unk0) = 0;
+    (((Struct_D_8020A7DC*)arg0)->unk0) = 0;
     func_8011DDC0((((Struct_D_801342B0*)arg0)->unk14));
 }

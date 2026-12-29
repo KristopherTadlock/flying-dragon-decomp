@@ -1,21 +1,23 @@
-typedef unsigned char u8; typedef unsigned short u16; typedef int s32;
-typedef struct { s32 unk0; s32 unk4; s32 unk8; char pad[0x50]; s32 unk5C; s32 unk60; u8 unk64; u8 unk65; } Pfs;
-typedef union { u16 h; struct { u8 hi; u8 lo; } b; } U;
-typedef struct { s32 unk0; u16 unk4; u8 unk6; u8 unk7; char unk8[0x18]; } Dir;
-s32 func_80106BE0(Pfs *, u16, s32, char *, char *, s32 *);
-s32 func_80106968(Pfs *, U *, u8, u8, U *);
-s32 func_8010E414(Pfs *, U *, u8, u8);
+/* Converted wave182 w1 tranche 12: typed reconstruction; local
+   struct layouts moved to proposals/structs-additions.diff,
+   externs via shared headers. Local prototypes kept. */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+s32 func_80106BE0(Struct_80106790Pfs *, u16, s32, char *, char *, s32 *);
+s32 func_80106968(Struct_80106790Pfs *, Struct_80106790U *, u8, u8, Struct_80106790U *);
+s32 func_8010E414(Struct_80106790Pfs *, Struct_80106790U *, u8, u8);
 s32 func_8010E940();
-s32 func_8010EB70(Pfs *, s32);
+s32 func_8010EB70(Struct_80106790Pfs *, s32);
 s32 func_8010E6F0();
 void func_80103C60(void *, s32);
-s32 func_80106790(Pfs *pfs, u16 arg1, s32 arg2, char *arg3, char *arg4) {
+s32 func_80106790(Struct_80106790Pfs *pfs, u16 arg1, s32 arg2, char *arg3, char *arg4) {
     s32 fileNo;
     s32 ret;
-    U table[128];
-    Dir dir;
+    Struct_80106790U table[128];
+    Struct_80106790Dir dir;
     u8 page;
-    U next;
+    Struct_80106790U next;
     u8 bank;
     if (arg1 == 0 || arg2 == 0) {
         return 5;

@@ -453,8 +453,8 @@ void func_800C62D4(s32, s32);                                   /* definition, 1
 void func_800C65D0(void);                                       /* modal-prototype, 1 protos (0 unspecified); */
 void func_800C67E0(void);                                       /* definition, 0 protos (0 unspecified); */
 void func_800C683C(void*);                                      /* definition, 0 protos (0 unspecified); */
-s32 func_800C6ABC();                                            /* unspecified-only, 1 protos (1 unspecified); */
-s32 func_800C6C9C();                                            /* unspecified-only, 1 protos (1 unspecified); */
+void func_800C6ABC();                                            /* unspecified-only, 1 protos (1 unspecified); */
+void func_800C6C9C();                                            /* unspecified-only, 1 protos (1 unspecified); */
 void func_800C6E98(Struct_801224C0*);  /* wave180w3 v2: definition-literal(converted); was void(void*) */
 s32 func_800C7280(s32, s32, u16, void*, s32, s32, void*, f32, s32, s32);/* modal-prototype, 3 protos (0 unspecified); conflicts: return-type,arg-types; */
 s32 func_800C76C8();                                            /* unspecified-only, 1 protos (1 unspecified); */

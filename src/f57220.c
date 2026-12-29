@@ -38,6 +38,7 @@ s32 func_800D04A8_func_800F1BDC(void);
 s32 func_800ED978_func_800F1BDC();
 s32 func_800D04A8_func_800F1DD8(void);
 s32 func_800ED978_func_800F1DD8();
+s32 func_80098BAC_func_800F2DB0(s32);
 
 /* Converted wave180 w1 tranche 10: local struct/extern views replaced
    by shared headers; unanchored/named fields via canonical unkXX or
@@ -880,45 +881,27 @@ int func_800F27F4(int a0, int *a1) {
     return v & 1;
 }
 
-/* Wave181 w1: prototypes.h adopted (local prototypes dropped);
-   local typedefs/externs remain (not converted to shared
-   headers), so this file is piece-context only: gen_src
-   strips includes/duplicate typedefs and renames local types. */
-  
-struct P_func_800F286C { char pad[0x27B]; unsigned char head; unsigned char e[32]; };
-extern struct P_func_800F286C *D_8020AD60_func_800F286C;
-extern u8 *D_80130ADC_func_800F286C[];
-extern s32 D_8020FED4_func_800F286C;
-struct S_func_800F286C {
-    u8 *p;
-    unsigned char code;
-    char idx;
-    char pad[2];
-    int i;
-    int sum;
-    int head;
-    int limit;
-    int pad2;
-    int pad3;
-};
+/* Converted wave182 w1 tranche 12: typed reconstruction; local
+   struct layouts moved to proposals/structs-additions.diff,
+   externs via shared headers. Local prototypes kept. */
 s32 func_800F286C_func_800F286C(s32 arg0) {
-    struct S_func_800F286C s;
-    struct S_func_800F286C *q;
+    Struct_800F286CS s;
+    Struct_800F286CS *q;
     q = &s;
-    if (D_8020FED4_func_800F286C != 0) {
+    if (D_8020FED4 != 0) {
         q->limit = 8;
     } else {
         q->limit = 8;
     }
-    q->p = D_80130ADC_func_800F286C[arg0];
-    q->head = D_8020AD60_func_800F286C->head;
+    q->p = D_80130ADC[arg0];
+    q->head = ((Struct_800F286CP *)D_8020AD60)->head;
     q->i = 0;
     while (1) {
         q->sum = 0;
         while (1) {
             q->idx = (q->head - q->i) & 0x1E;
-            q->code = D_8020AD60_func_800F286C->e[q->idx] & 0xF;
-            q->sum = q->sum + D_8020AD60_func_800F286C->e[q->idx + 1];
+            q->code = ((Struct_800F286CP *)D_8020AD60)->e[q->idx] & 0xF;
+            q->sum = q->sum + ((Struct_800F286CP *)D_8020AD60)->e[q->idx + 1];
             q->i += 2;
             if (q->code != *q->p) {
                 if (q->sum >= q->limit) {
@@ -941,33 +924,22 @@ s32 func_800F286C_func_800F286C(s32 arg0) {
     }
 }
 
-/* Wave181 w1: prototypes.h adopted (local prototypes dropped);
-   local typedefs/externs remain (not converted to shared
-   headers), so this file is piece-context only: gen_src
-   strips includes/duplicate typedefs and renames local types. */
-struct P_func_800F2990 { char pad[0x27b]; unsigned char head; unsigned char e[32]; };
-extern struct P_func_800F2990 *D_8020AD60_func_800F2990;
-struct S_func_800F2990 {
-    unsigned char mask;
-    unsigned char i;
-    unsigned char code;
-    char idx;
-    int sum;
-    int head;
-};
+/* Converted wave182 w1 tranche 12: typed reconstruction; local
+   struct layouts moved to proposals/structs-additions.diff,
+   externs via shared headers. Local prototypes kept. */
 int func_800F2990_func_800F2990(void) {
-    struct S_func_800F2990 s;
-    struct S_func_800F2990 *p;
+    Struct_800F2990S s;
+    Struct_800F2990S *p;
     p = &s;
     p->mask = 0;
     p->i = 0;
-    p->head = D_8020AD60_func_800F2990->head;
+    p->head = ((Struct_800F2990P *)D_8020AD60)->head;
     while (1) {
         p->sum = 0;
         while (1) {
             p->idx = (p->head - p->i) & 0x1e;
-            p->code = D_8020AD60_func_800F2990->e[p->idx];
-            p->sum += D_8020AD60_func_800F2990->e[p->idx + 1];
+            p->code = ((Struct_800F2990P *)D_8020AD60)->e[p->idx];
+            p->sum += ((Struct_800F2990P *)D_8020AD60)->e[p->idx + 1];
             p->i += 2;
             if (p->i >= 0x20) {
                 return 1;
@@ -1025,16 +997,12 @@ void func_800F2D5C(void) {
     }
 }
 
-/* Wave181 w1: prototypes.h adopted (local prototypes dropped);
-   local typedefs/externs remain (not converted to shared
-   headers), so this file is piece-context only: gen_src
-   strips includes/duplicate typedefs and renames local types. */
-struct S_func_800F2DB0 { char pad[0xE4]; int fE4; int fE8; };
-extern signed char D_801301E4_func_800F2DB0[];
-
-int func_800F2DB0_func_800F2DB0(struct S_func_800F2DB0 *arg0) {
+/* Converted wave182 w1 tranche 12: typed reconstruction; local
+   struct layouts moved to proposals/structs-additions.diff,
+   externs via shared headers. Local prototypes kept. */
+int func_800F2DB0_func_800F2DB0(Struct_800F2DB0S *arg0) {
     int var;
-    if (func_80098BAC(D_801301E4_func_800F2DB0[arg0->fE4 * 8 + (arg0->fE8 & 7)]) != 0) {
+    if (func_80098BAC_func_800F2DB0(D_801301E4[arg0->fE4 * 8 + (arg0->fE8 & 7)]) != 0) {
         var = 0;
     } else {
         var = 1;

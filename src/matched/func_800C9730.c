@@ -4,8 +4,9 @@
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
-s32 func_800C9FE8(); void func_800B3A40(s32,s32,s32,s32,s32,s32,s32,f32,s32,s32);
+ 
 
 s32 func_800C9730(char *arg0, s32 arg1) {
     (*((s32*)((char*)(arg0)+0x40))) = arg1;

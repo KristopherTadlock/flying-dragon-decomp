@@ -1074,3 +1074,20 @@ shallower closers invariant, BA004 24->17, C7E20
 asset directory 52.2%->87.2% decoded
 (docs/asset-directory.md). Overlay1 mid gains
 8/12. Candidates wave181-w1..w6.tar.gz.
+
+Wave 182 (2026-12-28): 0 exact (5th consecutive
+zero; stop rule at 6). Combined unchanged
+1429/1862 (76.7%), 391388/843124 (46.4%) + 39
+asm-documented. Prototypes stranded adopted:
+759 total adopted, 40 exceptions only. Header
+tranche 12: 26/36 exact = 1007 converted, 10
+remain. TU param-order exhaustive (~31k compiles):
+audiocore masked6 not param/decl order; auxbus
+FFDC 443->439, envmixer E8C honest 1020->1016
+(wave181 E8C gain was scrambled-call seed bug,
+corrected), seqplayer handler 913->912. Data:
+asset coverage ~90.1%, char overlay schema typed,
+main bulk 0x80e00-0x8d020 is RSP microcode text.
+Mid-band/overlay0/libultra-confident permuter
+mostly invariant, small gains. Candidates
+wave182-w1..w6.tar.gz.

@@ -4,12 +4,13 @@
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
-void func_8009B2A4(s32, s32);
-void func_800A1CF4(Struct_8020FE80 *);
-void func_800BC21C(s32, char *);
-void func_800C0258(void);
-void func_800C027C(void);
+
+
+
+
+
 void func_800BF1A4(void) {
     char sp24[3];
     if (D_802091E8 == 1) {

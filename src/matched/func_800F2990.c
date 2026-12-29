@@ -1,31 +1,22 @@
-/* Wave181 w1: prototypes.h adopted (local prototypes dropped);
-   local typedefs/externs remain (not converted to shared
-   headers), so this file is piece-context only: gen_src
-   strips includes/duplicate typedefs and renames local types. */
-#include "prototypes.h"
-struct P { char pad[0x27b]; unsigned char head; unsigned char e[32]; };
-extern struct P *D_8020AD60;
-struct S {
-    unsigned char mask;
-    unsigned char i;
-    unsigned char code;
-    char idx;
-    int sum;
-    int head;
-};
+/* Converted wave182 w1 tranche 12: typed reconstruction; local
+   struct layouts moved to proposals/structs-additions.diff,
+   externs via shared headers. Local prototypes kept. */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
 int func_800F2990(void) {
-    struct S s;
-    struct S *p;
+    Struct_800F2990S s;
+    Struct_800F2990S *p;
     p = &s;
     p->mask = 0;
     p->i = 0;
-    p->head = D_8020AD60->head;
+    p->head = ((Struct_800F2990P *)D_8020AD60)->head;
     while (1) {
         p->sum = 0;
         while (1) {
             p->idx = (p->head - p->i) & 0x1e;
-            p->code = D_8020AD60->e[p->idx];
-            p->sum += D_8020AD60->e[p->idx + 1];
+            p->code = ((Struct_800F2990P *)D_8020AD60)->e[p->idx];
+            p->sum += ((Struct_800F2990P *)D_8020AD60)->e[p->idx + 1];
             p->i += 2;
             if (p->i >= 0x20) {
                 return 1;

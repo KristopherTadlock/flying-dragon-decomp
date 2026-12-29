@@ -1,21 +1,22 @@
-#include "common.h"
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f709F0/func_80105DF0.s")
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f709F0/func_80106328.s")
 
-  
-typedef struct { char pad[0x60]; s32 unk60; u8 unk64; } Pfs_func_801065F4;
-typedef union { u16 h; struct { u8 hi; u8 lo; } b_func_801065F4; } U_func_801065F4;
-typedef struct { U_func_801065F4 table[128]; u8 unk100; u8 banks[1]; } Bank_func_801065F4;
-s32 func_8010E414(Pfs_func_801065F4 *, U_func_801065F4 *, s32, u8);
-s32 func_801065F4(Pfs_func_801065F4 *pfs, U_func_801065F4 page, Bank_func_801065F4 *arg2) {
+/* Converted wave182 w1 tranche 12: typed reconstruction; local
+   struct layouts moved to proposals/structs-additions.diff,
+   externs via shared headers. Local prototypes kept. */
+s32 func_8010E414(Struct_801065F4Pfs *, Struct_801065F4U *, s32, u8);
+s32 func_801065F4(Struct_801065F4Pfs *pfs, Struct_801065F4U page, Struct_801065F4Bank *arg2) {
     s32 ret; s32 start; u8 i; s32 j; s32 offset; s32 count;
     count = 0;
-    offset = (page.b_func_801065F4.lo / 4) + ((page.b_func_801065F4.hi % 8) << 5);
+    offset = (page.b.lo / 4) + ((page.b.hi % 8) << 5);
     for (i = 0; i < pfs->unk64; i++) {
         start = (i > 0) ? 1 : pfs->unk60;
-        if (i == page.b_func_801065F4.hi || (arg2->banks[offset] & (1 << (i % 8)))) {
+        if (i == page.b.hi || (arg2->banks[offset] & (1 << (i % 8)))) {
             if (i != arg2->unk100) {
                 ret = func_8010E414(pfs, arg2->table, 0, i);
                 if (ret != 0 && ret != 3) {
@@ -32,24 +33,23 @@ s32 func_801065F4(Pfs_func_801065F4 *pfs, U_func_801065F4 page, Bank_func_801065
     return count;
 }
 
-  
-typedef struct { s32 unk0; s32 unk4; s32 unk8; char pad[0x50]; s32 unk5C; s32 unk60; u8 unk64; u8 unk65; } Pfs_func_80106790;
-typedef union { u16 h; struct { u8 hi; u8 lo; } b_func_80106790; } U_func_80106790;
-typedef struct { s32 unk0; u16 unk4; u8 unk6; u8 unk7; char unk8[0x18]; } Dir_func_80106790;
-s32 func_80106BE0(Pfs_func_80106790 *, u16, s32, char *, char *, s32 *);
-s32 func_80106968_func_80106790(Pfs_func_80106790 *, U_func_80106790 *, u8, u8, U_func_80106790 *);
-s32 func_8010E414_func_80106790(Pfs_func_80106790 *, U_func_80106790 *, u8, u8);
+/* Converted wave182 w1 tranche 12: typed reconstruction; local
+   struct layouts moved to proposals/structs-additions.diff,
+   externs via shared headers. Local prototypes kept. */
+s32 func_80106BE0(Struct_80106790Pfs *, u16, s32, char *, char *, s32 *);
+s32 func_80106968_func_80106790(Struct_80106790Pfs *, Struct_80106790U *, u8, u8, Struct_80106790U *);
+s32 func_8010E414_func_80106790(Struct_80106790Pfs *, Struct_80106790U *, u8, u8);
 s32 func_8010E940();
-s32 func_8010EB70(Pfs_func_80106790 *, s32);
+s32 func_8010EB70(Struct_80106790Pfs *, s32);
 s32 func_8010E6F0();
 void func_80103C60_func_80106790(void *, s32);
-s32 func_80106790(Pfs_func_80106790 *pfs, u16 arg1, s32 arg2, char *arg3, char *arg4) {
+s32 func_80106790(Struct_80106790Pfs *pfs, u16 arg1, s32 arg2, char *arg3, char *arg4) {
     s32 fileNo;
     s32 ret;
-    U_func_80106790 table[128];
-    Dir_func_80106790 dir;
+    Struct_80106790U table[128];
+    Struct_80106790Dir dir;
     u8 page;
-    U_func_80106790 next;
+    Struct_80106790U next;
     u8 bank;
     if (arg1 == 0 || arg2 == 0) {
         return 5;
@@ -84,8 +84,8 @@ s32 func_80106790(Pfs_func_80106790 *pfs, u16 arg1, s32 arg2, char *arg3, char *
         if (next.h == 1) {
             break;
         }
-        bank = next.b_func_80106790.hi;
-        page = next.b_func_80106790.lo;
+        bank = next.b.hi;
+        page = next.b.lo;
     }
     if ((s32)bank >= pfs->unk64) {
         return 3;
@@ -94,10 +94,10 @@ s32 func_80106790(Pfs_func_80106790 *pfs, u16 arg1, s32 arg2, char *arg3, char *
     return func_8010E6F0(pfs->unk4, pfs->unk8, (pfs->unk5C + fileNo) & 0xFFFF, &dir, 0);
 }
 
-  
-typedef struct { char pad[0x60]; s32 unk60; } S_func_80106968;
-typedef union { u16 h; struct { u8 hi; u8 lo; } b_func_80106968; } U_func_80106968;
-s32 func_80106968(S_func_80106968 *arg0, U_func_80106968 *table, u8 arg2, u8 arg3, U_func_80106968 *out) {
- struct { U_func_80106968 prev; char pad2[2]; U_func_80106968 cur; } s_func_80106968; s_func_80106968.cur.h = (arg3 << 8) + arg2;
- do { s_func_80106968.prev = s_func_80106968.cur; s_func_80106968.cur = table[s_func_80106968.cur.b_func_80106968.lo]; table[s_func_80106968.prev.b_func_80106968.lo].h = 3; } while (s_func_80106968.cur.h >= arg0->unk60 && s_func_80106968.cur.b_func_80106968.hi == arg3);
- *out = s_func_80106968.cur; return 0; }
+/* Converted wave182 w1 tranche 12: typed reconstruction; local
+   struct layouts moved to proposals/structs-additions.diff,
+   externs via shared headers. Local prototypes kept. */
+s32 func_80106968(Struct_80106968S *arg0, Struct_80106968U *table, u8 arg2, u8 arg3, Struct_80106968U *out) {
+ Struct_80106968Local2 s; s.cur.h = (arg3 << 8) + arg2;
+ do { s.prev = s.cur; s.cur = table[s.cur.b.lo]; table[s.prev.b.lo].h = 3; } while (s.cur.h >= arg0->unk60 && s.cur.b.hi == arg3);
+ *out = s.cur; return 0; }

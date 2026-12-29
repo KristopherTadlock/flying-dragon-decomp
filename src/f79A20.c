@@ -1,11 +1,12 @@
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"
 
 /* Converted wave180 w1 tranche 10: local typedefs/externs replaced by
    shared headers; local prototypes kept (prototypes.h not adopted). */
 
-int func_8010EE20(struct{int x;} a) {
+int func_8010EE20_func_8010EE20(struct{int x;} a) {
     int v;
     unsigned int mask;
     int i;
@@ -30,7 +31,7 @@ int func_8010EE20(struct{int x;} a) {
 }
 
 /* Converted wave179 w1 tranche 9: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted). */
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
 int func_8010EEF0(unsigned char *p) {
     int crc = 0;

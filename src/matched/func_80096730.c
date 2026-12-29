@@ -1,13 +1,14 @@
 /* Converted wave171 w6 pilot: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted). */
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
-int func_801021C0();
-int func_80102260();
-int func_80102310();
-int func_80102070();
+
+
+
+
 int func_80096730(int a0, int a1, int a2) {
     char buf[0x18];
     int v;

@@ -4,8 +4,9 @@
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
-int func_800FF2F8(char *, float);
+
 void func_800FF12C(char *a0, int a1) {
     int v;
     if ((*((u16**)((char*)(a0)+0x1C8)))[a1] & 0x8000) {

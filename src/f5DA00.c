@@ -87,37 +87,25 @@ tail:
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f5DA00/func_800F3054.s")
 
-/* Wave181 w1: prototypes.h adopted (local prototypes dropped);
-   local typedefs/externs remain (not converted to shared
-   headers), so this file is piece-context only: gen_src
-   strips includes/duplicate typedefs and renames local types. */
-  
-typedef struct { s32 unk0; char pad4[0x45C - 4]; } S_BA78_func_800F3130;
-typedef struct { char pad0[0x2F8]; s32 unk2F8; char pad2FC[0x45C - 0x2FC]; } S_B780_func_800F3130;
-extern S_BA78_func_800F3130 D_8020BA78_func_800F3130[];
-extern S_B780_func_800F3130 D_8020B780_func_800F3130[];
-extern s32 D_8020C298_func_800F3130;
-extern s32 D_8020C038_func_800F3130;
-typedef struct { u16 unk0; char pad2[0xC]; } S_E_func_800F3130;
-typedef struct { S_E_func_800F3130 unk0[100]; } S_MID_func_800F3130;
-typedef struct { char pad0[0x505E]; S_MID_func_800F3130 unk505E[1]; } S_OUT_func_800F3130;
-extern S_OUT_func_800F3130 D_8020FE80_func_800F3130;
+/* Converted wave182 w1 tranche 12: typed reconstruction; local
+   struct layouts moved to proposals/structs-additions.diff,
+   externs via shared headers. Local prototypes kept. */
 void func_800F3130_func_800F3130(s32 arg0) {
-    S_B780_func_800F3130 *p;
+    Struct_800F3130S_B780 *p;
     s32 i;
-    switch (D_8020C298_func_800F3130) {
+    switch (D_8020C298) {
     case 0:
-        D_8020BA78_func_800F3130[arg0].unk0 = 6;
+        ((Struct_800F3130S_BA78*)&D_8020BA78)[arg0].unk0 = 6;
         break;
     case 1:
-        D_8020BA78_func_800F3130[arg0].unk0 = 0x140;
+        ((Struct_800F3130S_BA78*)&D_8020BA78)[arg0].unk0 = 0x140;
         break;
     case 2:
-        p = &D_8020B780_func_800F3130[arg0];
+        p = &((Struct_800F3130S_B780*)((Struct_800F3130S_B780*)&D_8020B780))[arg0];
         if (arg0) {}
         p->unk2F8 = 0x200;
         for (i = 0; i < 100; i++) {
-            if (D_8020FE80_func_800F3130.unk505E[D_8020C038_func_800F3130].unk0[i].unk0 == 0xB8) {
+            if ((*((Struct_800F3130S_OUT*)&D_8020FE80)).unk505E[D_8020C038].unk0[i].unk0 == 0xB8) {
                 p->unk2F8 = 0;
             }
         }

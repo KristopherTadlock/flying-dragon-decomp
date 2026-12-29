@@ -1,25 +1,15 @@
-/* Wave181 w1: prototypes.h adopted (local prototypes dropped);
-   local typedefs/externs remain (not converted to shared
-   headers), so this file is piece-context only: gen_src
-   strips includes/duplicate typedefs and renames local types. */
-#include "prototypes.h"
-typedef unsigned int u32; typedef signed int s32;
-typedef struct Elem {
-    char pad0[4];
-    u32 *(*unk4)(struct Elem *, s32, s32, s32, u32 *);
-} Elem;
-typedef struct A {
-    char pad0[0x14];
-    s32 unk14;
-    char pad18[4];
-    Elem **unk1C;
-} A;
-u32 *func_8010F810(A *arg0, s32 arg1, u32 arg2, s32 arg3, u32 *arg4) {
+/* Converted wave182 w1 tranche 12: typed reconstruction; local
+   struct layouts moved to proposals/structs-additions.diff,
+   externs via shared headers. Local prototypes kept. */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+u32 *func_8010F810(Struct_8010F810A *arg0, s32 arg1, u32 arg2, s32 arg3, u32 *arg4) {
     s32 i;
     u32 *ptr;
     u32 *ret;
-    Elem **list = arg0->unk1C;
-    A *c0 = arg0;
+    Struct_8010F810Elem **list = arg0->unk1C;
+    Struct_8010F810A *c0 = arg0;
     arg4[0] = 0x02000440;
     arg4[1] = arg2 << 1;
     arg4[2] = 0x02000580;

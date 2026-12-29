@@ -4,6 +4,7 @@
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
 #define I(p, o) (*(s32 *)((char *)(p) + (o)))
 #define S(p, o) (*(s16 *)((char *)(p) + (o)))
@@ -12,17 +13,17 @@
 #define F(p, o) (*(f32 *)((char *)(p) + (o)))
 #define P(p, o) (*(char **)((char *)(p) + (o)))
 
-extern void func_800DC350(s32, s32);
-extern void func_800DC480(void);
-extern void func_800DE5E0(void);
-extern void func_800DED20(void);
-extern void func_800ED978(s32);
-extern s32 func_800FAD88(s32);
-extern void func_800FD0E8(char *, char **);
-extern void func_800FDF08(s32);
-extern void func_800FE720(char *, s32);
-extern f32 func_801021B0(f32);
-extern s32 func_8011CB10(s32, s32, char **, char **);
+
+
+
+
+
+
+
+
+
+
+
 void func_800FE04C(char *arg0, s32 arg1) {
     char *sp1C;
     s32 sp18;

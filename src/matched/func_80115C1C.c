@@ -4,5 +4,6 @@
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
 float func_80115C1C(char *s, int b, unsigned int c) { return (float)b * (float)c / ((float)(*((s16*)((char*)(s)+0x18))) * D_80137558); }

@@ -1,23 +1,24 @@
 /* Converted wave177 w1 tranche 7: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted). */
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
-void func_80103450(s32, s32);
-Struct_D_8013F790 *func_80120B60(s32);
-void func_80097A98(Struct_D_8013F790 *, Struct_D_8013F790 **);
-void func_800A4178(Struct_801224C0 *, s32);
-void func_800A4258(Struct_801224C0 *, s32);
-void func_800A4338(Struct_801224C0 *, s32);
-void func_800B1184(Struct_801224C0 *);
-void func_800B1004(Struct_801224C0 *);
-void func_800B0E40(Struct_801224C0 *);
-void func_800B035C(Struct_801224C0 *);
-void func_800B03E4(Struct_801224C0 *);
-void func_800C7D1C(void);
-void func_800A4440(void);
-void func_800A48C4(void);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 void func_800A52B0(void) {
     Struct_801224C0 *p;
     s32 i;

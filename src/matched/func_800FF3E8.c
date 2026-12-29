@@ -4,6 +4,7 @@
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
 void func_800FF3E8(char *arg0) {
     if ((((*((s32*)((char*)(arg0)+0x8))) == 1) || ((*((s32*)((char*)(arg0)+0x8))) == 2)) && ((*((s32*)((char*)(arg0)+0x190))) == 0)) {

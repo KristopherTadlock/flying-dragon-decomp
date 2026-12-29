@@ -4,8 +4,9 @@
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
-void func_800EACC0();
+
 void func_800EBB54(void) {
     if ((D_8020AD5C->unk190) + 1 == (D_8020AD5C->unk18C)) {
         func_800EACC0((*((s32*)&D_8020AD64)), 0x40000000, 0x1E, 0xD2);

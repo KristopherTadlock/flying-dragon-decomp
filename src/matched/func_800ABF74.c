@@ -4,11 +4,12 @@
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
-void func_8010AE40(char *, s16);
-s32 func_800AC160(u8, u32);
-void func_8010AFF0(char *);
-void func_80096450(s32);
+
+
+
+
 void func_800ABF74(u8 arg0) {
     u32 i;
     if (((char**)&D_80200AA8)[arg0] != 0 && (*((s16*)((char*)(((char**)&D_80200AA8)[arg0])+0xE))) != 0) {

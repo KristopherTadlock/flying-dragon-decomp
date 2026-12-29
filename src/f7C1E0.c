@@ -178,15 +178,10 @@ void func_80111AA8(void) {}
 
 int func_80111AB0(char*a0,int a1){int t=(*((s32*)((char*)(a0)+0x24)))-a1; if(t>=0) return t; return 1000;}
 
-/* Wave181 w1: prototypes.h adopted (local prototypes dropped);
-   local typedefs/externs remain (not converted to shared
-   headers), so this file is piece-context only: gen_src
-   strips includes/duplicate typedefs and renames local types. */
-
-
-typedef struct { char pad[0x20]; u8 *f20; char pad2[0xC]; u8 f30; u8 f31; char pad3[1]; u8 f33; char pad4[2]; u8 f36; } A0_func_80111AD4;
-typedef struct { char pad[0x32]; s16 f32; char pad2[0x2C]; u8 *f60; } A1_func_80111AD4;
-int func_80111AD4_func_80111AD4(A0_func_80111AD4 *a0, A1_func_80111AD4 *a1) {
+/* Converted wave182 w1 tranche 12: typed reconstruction; local
+   struct layouts moved to proposals/structs-additions.diff,
+   externs via shared headers. Local prototypes kept. */
+int func_80111AD4_func_80111AD4(Struct_80111AD4A0 *a0, Struct_80111AD4A1 *a1) {
     int x;
     int y;
     x = (a0->f36 * a0->f33 * a0->f30) >> 6;

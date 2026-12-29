@@ -4,6 +4,7 @@
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
 #define IO_READ(a) (*(volatile u32 *)(a))
 void func_8010536C(void) {

@@ -4,5 +4,6 @@
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
 int func_800C9100(char *a) { return (*((u8*)((char*)((*((char**)((char*)(a)+0x70))))+0x2C1))) ? 0 : 1; }

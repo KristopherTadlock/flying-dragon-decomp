@@ -4,8 +4,9 @@
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
-extern void func_80115894(Struct_D_801330F0 *, Struct_D_80122450 *);
+
 void func_80115A18(Struct_D_801330F0 *s, Struct_D_801224CC *dst, unsigned int limit) {
     Struct_D_80122450 ev;
     int save8;
