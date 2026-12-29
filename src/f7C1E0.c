@@ -1,4 +1,6 @@
-#include "common.h"
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
 
 int func_801021C0(int);
 void func_80107D70(void*);
@@ -131,6 +133,9 @@ void func_801119F4(S_func_801119F4 *s, T_func_801119F4 *t) {
         func_80111920_func_801119F4(s, t->unk8, 9);
     }
 }
+
+/* Converted wave177 w1 tranche 7: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
 
 void func_80111AA8(void) {}
 

@@ -966,3 +966,29 @@ recurred twice during integration (structs/globals/
 gen_src/match_test reverted to pre-171 snapshots);
 restored from HEAD, edits reapplied, verify
 byte-identical. Candidates wave176-w1..w6.tar.gz.
+
+Wave 177 (2026-12-28): +1 exact. Combined C-matched
+1429/1862 (76.7%), 391388/843124 (46.4%) + 39
+asm-documented. Exact: func_80114BD8 __alFxSend
+tentative (184B, -O3; Acmd macro form, unspecified-
+proto callee, masked-in reuse). Libultra tentative
+12 smallest attempted: 14C90 __alFxProcess bd29,
+116FC __alAddEvent 67, DBE4 68; static/IPA four
+(FEB0/086AC/10974/10B44) confident IDs, TU
+candidates FEB0+FFDC, 10B44+10E8C+10974; -O1 never
+competitive in set. Header tranche 7: 92/92 exact
+(27 multi-anchor + 43 size-gated + 22 bonus gated)
+= 327 converted total, no header change; piece-
+context proof 59/62 exact, 3 byte-identical to
+baseline. Rotation high band 28 attempted (bd
+784-1232): 0 exact, structural band wd252-445,
+small gains (96B24 zero-chain, B1184/EA61C/BC8B0
+pp locals, 5DF0 guarded unroll); remaining
+untouched 20 (bd1239-2113). Closers: D26BC clean
+366->252 direct-field, FAE5C 435->424, EBC0
+423->418; 315A8/4725C/2BA88 parked. Structural:
+22220 733->680 chained init; 1696C/ACC84/AE274
+parked frame/home blockers. Bogus pool seed found
+(B8F38 proto file defines B713C). Candidates
+wave177-w1..w6.tar.gz (w4 original errored in
+restart drain, replacement delivered exact).

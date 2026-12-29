@@ -89,6 +89,9 @@ void func_800F3130(s32 arg0) {
     }
 }
 
+/* Converted wave177 w1 tranche 7: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+
 void func_800F3300(int a0, int a1) { int *p = &a0; }
 
 /* Converted wave176 w1 tranche 6: local typedefs/externs replaced by
@@ -108,8 +111,10 @@ void func_800F330C(int arg0) {
 
 void func_800F335C(int arg0) { if (arg0 == D_8020C038) { D_80209234 &= ~2; } }
 
-extern int D_80209234_func_800F338C;
-void func_800F338C(void) { D_80209234_func_800F338C &= ~4; }
+/* Converted wave177 w1 tranche 7: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+
+void func_800F338C(void) { D_80209234 &= ~4; }
 
 /* Converted wave173 w1 tranche 3: local typedefs/externs replaced by
    shared headers; local prototypes kept (prototypes.h not adopted). */

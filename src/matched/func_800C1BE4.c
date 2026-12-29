@@ -1,12 +1,17 @@
-typedef struct { char pad[0x60]; } Obj;
+/* Converted wave177 w1 tranche 7: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
 #define I(p,o) (*(int*)((char*)(p)+(o)))
 #define S(p,o) (*(short*)((char*)(p)+(o)))
-#define P(p,o) (*(Obj**)((char*)(p)+(o)))
-extern Obj D_8020FE80;
+#define P(p,o) (*(Struct_8020FE80**)((char*)(p)+(o)))
+
 extern void func_800AE038(int,short,short,short,short,short,short,short,short,short,short);
-void func_800C1BE4(Obj *arg0) {
-    Obj *p;
-    Obj *q;
+void func_800C1BE4(Struct_8020FE80 *arg0) {
+    Struct_8020FE80 *p;
+    Struct_8020FE80 *q;
     p = arg0;
     if (arg0 != 0) {
         do {

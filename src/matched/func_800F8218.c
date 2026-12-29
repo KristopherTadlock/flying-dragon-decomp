@@ -1,16 +1,11 @@
-typedef struct {
-    char pad0[0x126];
-    unsigned short unk126;
-} S5C;
-typedef struct {
-    char pad0[0x4D];
-    unsigned char unk4D;
-} S74;
-typedef signed int s32;
+/* Converted wave177 w1 tranche 7: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
 void func_800F8330(s32);
-extern S5C *D_8020AD5C;
-extern S74 *D_8020AD74;
-extern s32 D_8020AE80;
+
 void func_800F8218(void) {
     if (D_8020AE80 == 4) {
         return;

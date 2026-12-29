@@ -1,4 +1,9 @@
-extern float D_8020EA70;
+/* Converted wave177 w1 tranche 7: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
 extern float func_80102590(float);
 extern float func_80102420(float);
 extern void func_80103820(float (*)[4]);

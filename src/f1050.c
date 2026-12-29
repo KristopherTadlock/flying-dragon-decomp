@@ -56,24 +56,24 @@ s32 func_80096450(s32 arg0) {
     return arg0;
 }
 
+/* Converted wave177 w1 tranche 7: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+
 float func_800AF910(float, float);
 float func_801021B0(float, float);
-extern double D_801347D0_func_800965DC;
-typedef struct { float unk0; float unk4; float unk8; int unkC; } S_func_800965DC;
-extern S_func_800965DC D_801224CC_func_800965DC[];
-extern S_func_800965DC D_8012263C_func_800965DC;
+
 int func_800965DC(signed char arg0, signed char arg1) {
     float z;
     float x;
     float y;
     float w;
-    S_func_800965DC *p;
+    Struct_D_801224CC *p;
     int result;
     x = arg0;
     y = arg1;
-    z = (float)((double)func_800AF910(y, x) * D_801347D0_func_800965DC);
+    z = (float)((double)func_800AF910(y, x) * D_801347D0);
     w = func_801021B0(x * x + y * y, x);
-    p = D_801224CC_func_800965DC; result = 0; while (1) { if (p->unk0 < w && w < p->unk4 && p->unk8 <= z) { result = p->unkC; break; } p++; if (p == &D_8012263C_func_800965DC) break; }
+    p = &D_801224CC; result = 0; while (1) { if (p->unk0 < w && w < p->unk4 && p->unk8 <= z) { result = p->unkC; break; } p++; if (p == (Struct_D_801224CC *)&D_8012263C) break; }
     return result;
 }
 
@@ -404,14 +404,14 @@ void func_80098BE4(s16 *a0, s16 *a1, s16 *a2, s16 *a3) {
 
 struct S_func_80098E40{char pad[0xc];int x;};int func_8011CA88();void func_8011D370();void func_80098E40(struct S_func_80098E40 *a,int b,int c){func_8011D370(func_8011CA88(a->x,b,c),c);}
 
+/* Converted wave177 w1 tranche 7: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
 
-extern u8 D_80123138_func_80098E70;
-extern int D_8012312C_func_80098E70;
 int func_80098E70(int a) {
     int old;
-    D_80123138_func_80098E70 = 0;
-    old = D_8012312C_func_80098E70;
-    D_8012312C_func_80098E70 = a;
+    D_80123138 = 0;
+    old = D_8012312C;
+    D_8012312C = a;
     return old;
 }
 

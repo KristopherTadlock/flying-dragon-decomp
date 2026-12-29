@@ -76,6 +76,9 @@ void func_8009F958(S_func_8009F958 *s, short x, short y, short z, unsigned char 
     s->g = g;
 }
 
+/* Converted wave177 w1 tranche 7: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+
 void func_8009F9A0(void) {
 }
 

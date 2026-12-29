@@ -20,6 +20,9 @@ void func_800CAD3C(void) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f355E0/func_800CAD78.s")
 
+/* Converted wave177 w1 tranche 7: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+
 void func_800CB1D8(void) {}
 
 typedef struct { char pad[0xF8]; int unkF8; } S_func_800CB1E0;
@@ -97,8 +100,10 @@ s32 func_800CB560(s32 arg0) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f355E0/func_800CB6A0.s")
 
-extern int D_8020ACC0_func_800CB8C0;
-void func_800CB8C0(void) { D_8020ACC0_func_800CB8C0 = 1; }
+/* Converted wave177 w1 tranche 7: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+
+void func_800CB8C0(void) { D_8020ACC0 = 1; }
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f355E0/func_800CB8D0.s")
 

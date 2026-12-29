@@ -1,9 +1,9 @@
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef float f32;
-typedef struct { char pad0[0xF0]; s32 unkF0; char padF4[4]; s32 unkF8; } S;
-extern S D_8020FE80;
-extern s32 D_802091DC;
-extern s32 D_802091E4;
-extern s32 D_80209234;
+/* Converted wave177 w1 tranche 7: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
 s32 func_800BAEC4();
 #define CASE(n, v) case n: if (func_800BAEC4(v) == 0 && (D_80209234 & 2)) { var = v; } break;
 s32 func_800BB008(void) {

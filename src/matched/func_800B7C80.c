@@ -1,19 +1,16 @@
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef float f32;
+/* Converted wave177 w1 tranche 7: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
 
-struct T { char pad[0x168]; s32 f168; };
-extern s32 D_8020C038;
-extern struct T D_8020BBDC;
-extern struct T D_8020B780;
-extern u16 D_8012AF9C[];
-extern u16 D_8012AEC4[];
-extern char D_80208290[];
 void func_800AEA3C();
 void func_800B7C80(void) {
     s32 i;
     u16 *p;
     u16 *q;
     u16 buf[0x14];
-    struct T *t;
+    Struct_8020B780 *t;
     if (D_8020C038 != 0) {
         t = &D_8020BBDC;
     } else {
@@ -39,8 +36,8 @@ void func_800B7C80(void) {
     for (i = 0; i < 0x13; i++) {
         buf[i] |= 0x8000;
     }
-    func_800AEA3C(D_80208290, 0xC, 0xA, D_8012AEC4);
-    if (t->f168 == 0) {
-        func_800AEA3C(D_80208290, 0xC, 0x12, buf);
+    func_800AEA3C(((char *)&D_80208290), 0xC, 0xA, D_8012AEC4);
+    if (t->unk168 == 0) {
+        func_800AEA3C(((char *)&D_80208290), 0xC, 0x12, buf);
     }
 }

@@ -44,15 +44,15 @@ void func_800F992C(struct S_func_800F992C *arg0) {
     arg0->unkC = 0;
 }
 
-struct S_func_800F9960 { char pad[0x2FC]; };
-extern struct S_func_800F9960 D_8020AEA8_func_800F9960;
-extern struct S_func_800F9960 D_8020B4A0_func_800F9960;
+/* Converted wave177 w1 tranche 7: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+
 void func_800F992C_func_800F9960();
-void func_800F9960(void) { struct S_func_800F9960 *p;
-p = &D_8020AEA8_func_800F9960; do {
+void func_800F9960(void) { Struct_8020AEA8 *p;
+p = &D_8020AEA8[0]; do {
 func_800F992C_func_800F9960(p);
 p++;
-} while (p != &D_8020B4A0_func_800F9960); }
+} while (p != (Struct_8020AEA8 *)&D_8020B4A0[0]); }
 
 typedef struct {
     char pad0[16];
@@ -154,12 +154,12 @@ void func_800F99A8(S_func_800F99A8 *arg0) {
     arg0->unk2C = 0.0f;
 }
 
-struct S_func_800F9A60 { char pad[0x2FC]; };
-extern struct S_func_800F9A60 D_8020AEA8_func_800F9A60;
-extern struct S_func_800F9A60 D_8020B4A0_func_800F9A60;
-void func_800F99A8_func_800F9A60(struct S_func_800F9A60 *arg0);
+/* Converted wave177 w1 tranche 7: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+
+void func_800F99A8_func_800F9A60(Struct_8020AEA8 *arg0);
 void func_800F9A60(void) {
-    struct S_func_800F9A60 *p = &D_8020AEA8_func_800F9A60, *end = &D_8020B4A0_func_800F9A60;
+    Struct_8020AEA8 *p = &D_8020AEA8, *end = &D_8020B4A0;
     do {
         func_800F99A8_func_800F9A60(p);
         p++;
@@ -179,13 +179,13 @@ void func_800F9AA8(struct S_func_800F9AA8 *a0) {
     a0->f2F0 = 0; a0->f2F4 = 0; a0->f2F8 = 0;
 }
 
-struct S_func_800F9B34 { char pad[0x2FC]; };
-extern struct S_func_800F9B34 D_8020AEA8_func_800F9B34[];
-extern struct S_func_800F9B34 D_8020B4A0_func_800F9B34;
+/* Converted wave177 w1 tranche 7: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+
 void func_800F9AA8_func_800F9B34();
 void func_800F9B34(void) {
     char *p; char *end;
-    p = (char *)D_8020AEA8_func_800F9B34; end = (char *)&D_8020B4A0_func_800F9B34;
+    p = (char *)D_8020AEA8; end = (char *)&D_8020B4A0;
     do { func_800F9AA8_func_800F9B34(p); p += 0x2FC; } while (p != end);
 }
 
@@ -1074,45 +1074,33 @@ int func_800FF29C(struct A0_func_800FF29C *arg0, struct A1_func_800FF29C *arg1, 
     return 1;
 }
 
+/* Converted wave177 w1 tranche 7: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
 
-
-
-
-
-
-
-
-typedef struct { char pad[0x18C]; int f18C; } A_func_800FF2F8;
-typedef struct { char pad[0x35]; unsigned char f35; } T_func_800FF2F8;
-extern A_func_800FF2F8 *D_801224C0_func_800FF2F8;
-extern T_func_800FF2F8 D_8020BBDC_func_800FF2F8;
-extern T_func_800FF2F8 D_8020B780_func_800FF2F8;
-extern T_func_800FF2F8 D_8020B610_func_800FF2F8;
-extern T_func_800FF2F8 D_8020B4A0_func_800FF2F8;
-int func_800FF29C_func_800FF2F8(A_func_800FF2F8 *, T_func_800FF2F8 *, T_func_800FF2F8 *);
-int func_800FF2F8(A_func_800FF2F8 *arg0, float arg1) {
+int func_800FF29C_func_800FF2F8(Struct_801224C0 *, Struct_8020B4A0 *, Struct_8020B4A0 *);
+int func_800FF2F8(Struct_801224C0 *arg0, float arg1) {
     int result;
-    T_func_800FF2F8 *a1;
-    T_func_800FF2F8 *a2;
-    if (arg0 == D_801224C0_func_800FF2F8) {
-        a1 = &D_8020BBDC_func_800FF2F8;
+    Struct_8020B4A0 *a1;
+    Struct_8020B4A0 *a2;
+    if (arg0 == D_801224C0) {
+        a1 = &D_8020BBDC;
     } else {
-        a1 = &D_8020B780_func_800FF2F8;
+        a1 = &D_8020B780;
     }
-    if (arg0 == D_801224C0_func_800FF2F8) {
-        a2 = &D_8020B610_func_800FF2F8;
+    if (arg0 == D_801224C0) {
+        a2 = &D_8020B610;
     } else {
-        a2 = &D_8020B4A0_func_800FF2F8;
+        a2 = &D_8020B4A0;
     }
     if (func_800FF29C_func_800FF2F8(arg0, a1, a2) != 0) {
         return 0;
     }
-    if (a1->f35 & 0xC) {
+    if (a1->unk35 & 0xC) {
         return 0;
     }
-    result = (int)((float)arg0->f18C / arg1);
-    result = arg0->f18C - result;
-    result = arg0->f18C / result;
+    result = (int)((float)arg0->unk18C / arg1);
+    result = arg0->unk18C - result;
+    result = arg0->unk18C / result;
     return result;
 }
 

@@ -1,13 +1,13 @@
-typedef unsigned char u8;
-typedef struct { void *unk0; u8 unk4; u8 unk5; u8 unk6; u8 unk7; u8 unk8; u8 unk9; char pad[2]; int unkC; int unk10; } S;
-extern S D_8020FDF0;
-extern char D_8020FE04;
-extern S *D_801342CC;
-extern S *D_8020FE64;
+/* Converted wave177 w1 tranche 7: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
 void func_80103C60(char *, int);
 int func_8010B2F0(void);
 void func_8010B310(int);
-S *func_80115E30(void) {
+Struct_D_801342CC *func_80115E30(void) {
     int v;
     D_8020FDF0.unk4 = 2;
     D_8020FDF0.unkC = 0xA5000000;

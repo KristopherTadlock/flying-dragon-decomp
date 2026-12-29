@@ -1,4 +1,6 @@
-#include "common.h"
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
 
 #pragma GLOBAL_ASM("asm/nonmatchings/fD758/func_800A2B58.s")
 
@@ -74,6 +76,9 @@ void func_800A32C0(void)
     D_8016B468_func_800A32C0[i].unk18 = *D_8016B434_func_800A32C0++;
     D_8016B468_func_800A32C0[i].unk1C = *D_8016B434_func_800A32C0++;
 }
+
+/* Converted wave177 w1 tranche 7: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
 
 void func_800A3370(void) {
 }

@@ -12,7 +12,3 @@ float func_80114B30(S_func_80114B30 *s, int a) {
     y = (float)((double)y - 1.0);
     return s->f1C * y;
 }
-
-#pragma GLOBAL_ASM("asm/nonmatchings/f7F730/func_80114BD8.s")
-
-#pragma GLOBAL_ASM("asm/nonmatchings/f7F730/func_80114C90.s")

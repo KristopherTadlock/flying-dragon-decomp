@@ -196,8 +196,14 @@ D_80122450.unkF=0xFF;
 extern int D_8013F594_func_8009AB24; extern short D_80122450_func_8009AB24; extern int D_80122460_func_8009AB24;
 void func_8009AB24(void){if(--D_8013F594_func_8009AB24==0){D_80122450_func_8009AB24=0; D_80122460_func_8009AB24=0;}}
 
+/* Converted wave177 w1 tranche 7: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+
 void func_8009AB54(int arg0, int arg1) {
 }
+
+/* Converted wave177 w1 tranche 7: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
 
 void func_8009AB60(void) {}
 

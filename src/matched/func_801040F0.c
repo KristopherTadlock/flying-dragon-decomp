@@ -1,11 +1,15 @@
-typedef struct { char pad[2]; short f2; char pad2[0xC]; int f10; int f14; } S;
-extern S *D_801343B4;
+/* Converted wave177 w1 tranche 7: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
 int func_8010B2F0();
 void func_8010B310();
 void func_801040F0(int a0, int a1, int a2) {
     register int mask = func_8010B2F0();
-    D_801343B4->f10 = a0;
-    D_801343B4->f14 = a1;
-    D_801343B4->f2 = a2;
+    D_801343B4->unk10 = a0;
+    D_801343B4->unk14 = a1;
+    D_801343B4->unk2 = a2;
     func_8010B310(mask);
 }

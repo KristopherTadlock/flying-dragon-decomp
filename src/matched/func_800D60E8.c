@@ -1,10 +1,9 @@
+/* Converted wave177 w1 tranche 7: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
 
-typedef int s32; typedef short s16; typedef unsigned char u8;
-typedef struct { char pad[0x49]; u8 unk49; } A;
-typedef struct { char pad[0xA3]; u8 unkA3; } B;
-typedef struct { char pad[0x12C]; s16 unk12C; } C;
-extern s32 D_8020FF70; extern B *D_8020AD70; extern B *D_8020AD60;
-extern C *D_8020AD5C; extern A *D_8020AD74;
 s32 func_800D60E8(s32 arg0) {
     if (arg0 == 0) return arg0;
     switch (D_8020FF70) {

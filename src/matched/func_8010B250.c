@@ -1,6 +1,10 @@
-typedef struct { char pad[0x4]; int unk4; } S;
-extern S *D_80134320;
-int func_8010B250(S *arg0) {
+/* Converted wave177 w1 tranche 7: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
+int func_8010B250(Struct_D_80134320 *arg0) {
     if (arg0 == 0) {
         arg0 = D_80134320;
     }

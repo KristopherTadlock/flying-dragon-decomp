@@ -47,9 +47,15 @@ void func_8009B390(S_func_8009B390 *a, unsigned char arg1, unsigned char arg2) {
     func_80104320_func_8009B390(a->unk4B8);
 }
 
+/* Converted wave177 w1 tranche 7: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+
 int func_8009B568(int arg0) {
     return arg0 + 4;
 }
+
+/* Converted wave177 w1 tranche 7: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
 
 void *func_8009B570(void *a0) { return (char *)a0 + 0x3C; }
 

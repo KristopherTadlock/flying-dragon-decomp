@@ -187,10 +187,11 @@ void func_800CEF48(void) {
     }
 }
 
-typedef struct S_func_800CF1DC { char pad[0x1AA]; short unk1AA; } S_func_800CF1DC;
-extern S_func_800CF1DC *D_8020AD60_func_800CF1DC;
+/* Converted wave177 w1 tranche 7: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+
 void func_800CF1DC(void) {
-    D_8020AD60_func_800CF1DC->unk1AA = 0;
+    D_8020AD60->unk1AA = 0;
 }
 
 /* Converted wave174 w1 tranche 4: local typedefs/externs replaced by

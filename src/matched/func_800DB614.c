@@ -1,14 +1,14 @@
-typedef struct { char pad[0x145]; char unk145; } S;
-extern int func_800AC384(int, S *);
-extern int func_800DB5B0(int, S *);
-extern int D_8020AE9C;
-extern S D_8020B780;
-extern S D_8020BBDC;
-extern int D_8020C038;
-extern int D_8020C084;
-extern int D_8020C088;
+/* Converted wave177 w1 tranche 7: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
+extern int func_800AC384(int, Struct_8020B780 *);
+extern int func_800DB5B0(int, Struct_8020B780 *);
+
 void func_800DB614(int arg0) {
-    S *var;
+    Struct_8020B780 *var;
     int x;
     if (D_8020AE9C == (D_8020C038 ^ arg0)) {
         var = &D_8020B780;

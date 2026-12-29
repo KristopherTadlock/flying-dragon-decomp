@@ -1,14 +1,18 @@
-#include "common.h"
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
 
-typedef struct { char pad[0x60]; } Obj_func_800C1BE4;
+/* Converted wave177 w1 tranche 7: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+
 #define I(p,o) (*(int*)((char*)(p)+(o)))
 #define S(p,o) (*(short*)((char*)(p)+(o)))
-#define P(p,o) (*(Obj_func_800C1BE4**)((char*)(p)+(o)))
-extern Obj_func_800C1BE4 D_8020FE80_func_800C1BE4;
+#define P(p,o) (*(Struct_8020FE80**)((char*)(p)+(o)))
+
 extern void func_800AE038_func_800C1BE4(int,short,short,short,short,short,short,short,short,short,short);
-void func_800C1BE4(Obj_func_800C1BE4 *arg0) {
-    Obj_func_800C1BE4 *p;
-    Obj_func_800C1BE4 *q;
+void func_800C1BE4(Struct_8020FE80 *arg0) {
+    Struct_8020FE80 *p;
+    Struct_8020FE80 *q;
     p = arg0;
     if (arg0 != 0) {
         do {
@@ -44,7 +48,7 @@ void func_800C1BE4(Obj_func_800C1BE4 *arg0) {
             case 11:
                 switch (I(p,4)) {
                 case 0:
-                    if (I(&D_8020FE80_func_800C1BE4,0x54) != 0) I(p,8) = 3;
+                    if (I(&D_8020FE80,0x54) != 0) I(p,8) = 3;
                     else I(p,8) = 6;
                     I(p,4)++;
                     break;
@@ -72,7 +76,7 @@ void func_800C1BE4(Obj_func_800C1BE4 *arg0) {
                 case 2:
                     break;
                 case 0:
-                    if (I(&D_8020FE80_func_800C1BE4,0x54) != 0) I(p,8) = 0xA;
+                    if (I(&D_8020FE80,0x54) != 0) I(p,8) = 0xA;
                     else I(p,8) = 0x14;
                     I(p,4)++;
                     break;
@@ -88,7 +92,7 @@ void func_800C1BE4(Obj_func_800C1BE4 *arg0) {
                     break;
                 case 0:
                     if (I(p,0xC) != 0) {
-                        if (I(&D_8020FE80_func_800C1BE4,0x54) != 0) S(q,4) -= 0x24;
+                        if (I(&D_8020FE80,0x54) != 0) S(q,4) -= 0x24;
                         else S(q,4) -= 0x12;
                     } else {
                         I(p,4)++;
@@ -108,7 +112,7 @@ void func_800C1BE4(Obj_func_800C1BE4 *arg0) {
                     if (S(q,0x16) < 0x401) {
                         S(q,0x16) = 0x400;
                         I(p,4)++;
-                        if (I(&D_8020FE80_func_800C1BE4,0x54) != 0) I(p,0xC) = 0xD;
+                        if (I(&D_8020FE80,0x54) != 0) I(p,0xC) = 0xD;
                         else I(p,0xC) = 0x1A;
                     }
                     break;

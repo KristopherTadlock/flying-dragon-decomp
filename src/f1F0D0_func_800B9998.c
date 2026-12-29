@@ -1,17 +1,14 @@
-#include "common.h"
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
 
-
-
-
-
-
-
-
+/* Converted wave177 w1 tranche 7: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
 
 extern s32 func_800BAEC4_func_800B9998(u8);
 extern s32 func_800BB768_func_800B9998(void);
 extern s32 func_800BE188_func_800B9998(s32);
-extern s32 *D_80209204_func_800B9998;
+
 s32 func_800B9998(s32 arg0) {
     s32 i;
     switch (arg0) {
@@ -57,7 +54,7 @@ s32 func_800B9998(s32 arg0) {
         if (func_800BAEC4_func_800B9998(arg0) != 0) {
             return 0xFF;
         }
-        if (*D_80209204_func_800B9998 != 0x11) {
+        if (*D_80209204 != 0x11) {
             return 0xFF;
         }
         break;
@@ -81,7 +78,7 @@ s32 func_800B9998(s32 arg0) {
         if (func_800BAEC4_func_800B9998(arg0) != 0) {
             return 0xFF;
         }
-        if (*D_80209204_func_800B9998 != 9) {
+        if (*D_80209204 != 9) {
             return 0xFF;
         }
         break;
@@ -89,7 +86,7 @@ s32 func_800B9998(s32 arg0) {
         if (func_800BAEC4_func_800B9998(arg0) != 0) {
             return 0xFF;
         }
-        if (*D_80209204_func_800B9998 != 0xB) {
+        if (*D_80209204 != 0xB) {
             return 0xFF;
         }
         break;
@@ -97,7 +94,7 @@ s32 func_800B9998(s32 arg0) {
         if (func_800BAEC4_func_800B9998(arg0) != 0) {
             return 0xFF;
         }
-        if (*D_80209204_func_800B9998 != 0xD) {
+        if (*D_80209204 != 0xD) {
             return 0xFF;
         }
         break;
@@ -105,7 +102,7 @@ s32 func_800B9998(s32 arg0) {
         if (func_800BAEC4_func_800B9998(arg0) != 0) {
             return 0xFF;
         }
-        if (*D_80209204_func_800B9998 != 0x10) {
+        if (*D_80209204 != 0x10) {
             return 0xFF;
         }
         break;

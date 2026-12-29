@@ -11,6 +11,9 @@ void func_800EC620(int a) { D_8020AD64_func_800EC620->f = a; }
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f57220/func_800ED06C.s")
 
+/* Converted wave177 w1 tranche 7: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+
 int func_800ED7B4(int a) { return a; }
 
 extern char *D_8020AD64_func_800ED7BC;
@@ -287,40 +290,36 @@ block_93:
     return func_800F0DF0_func_800EE5F4();
 }
 
+/* Converted wave177 w1 tranche 7: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
 
-struct P_func_800EEC44 { char pad[0x7C]; int f7C; int f80; char pad2[0xA3-0x84]; u8 fA3; char pad3[0x15C-0xA4]; u8 f15C; };
-struct Q_func_800EEC44 { char pad[0x54]; int f54; char pad2[0x74-0x58]; int f74; };
-extern struct P_func_800EEC44 *D_8020AD60_func_800EEC44[];
-extern struct P_func_800EEC44 *D_8020AD64_func_800EEC44[];
-extern struct P_func_800EEC44 *D_8020AD68_func_800EEC44[];
-extern struct Q_func_800EEC44 D_8020FE80_func_800EEC44;
 int func_800EE5F4_func_800EEC44();
 int func_800EEE94_func_800EEC44();
 void func_800DE5E0_func_800EEC44();
 void func_800DED20_func_800EEC44();
 int func_800EEC44(void) {
-    D_8020AD64_func_800EEC44[0]->f15C |= 0x40;
+    D_8020AD64->unk15C |= 0x40;
     if (func_800EE5F4_func_800EEC44() == 1) {
-        D_8020AD64_func_800EEC44[0]->f15C &= 0xFFBF;
+        D_8020AD64->unk15C &= 0xFFBF;
         func_800DE5E0_func_800EEC44();
         func_800DED20_func_800EEC44();
         return 1;
     }
-    if (D_8020FE80_func_800EEC44.f54 == 0 && D_8020FE80_func_800EEC44.f74 != 0 && !(D_8020AD60_func_800EEC44[0]->fA3 & 0x40)) {
-        if (func_800EEE94_func_800EEC44(D_8020AD68_func_800EEC44[0]->f7C) == 1) {
-            D_8020AD64_func_800EEC44[0]->f15C &= 0xFFBF;
+    if (D_8020FE80.unk54 == 0 && D_8020FE80.unk74 != 0 && !(D_8020AD60->unkA3 & 0x40)) {
+        if (func_800EEE94_func_800EEC44(D_8020AD68->unk7C) == 1) {
+            D_8020AD64->unk15C &= 0xFFBF;
             func_800DE5E0_func_800EEC44();
             func_800DED20_func_800EEC44();
             return 1;
         }
-        if (func_800EEE94_func_800EEC44(D_8020AD68_func_800EEC44[0]->f80) == 1) {
-            D_8020AD64_func_800EEC44[0]->f15C &= 0xFFBF;
+        if (func_800EEE94_func_800EEC44(D_8020AD68->unk80) == 1) {
+            D_8020AD64->unk15C &= 0xFFBF;
             func_800DE5E0_func_800EEC44();
             func_800DED20_func_800EEC44();
             return 1;
         }
     }
-    D_8020AD64_func_800EEC44[0]->f15C &= 0xFFBF;
+    D_8020AD64->unk15C &= 0xFFBF;
     return 0;
 }
 

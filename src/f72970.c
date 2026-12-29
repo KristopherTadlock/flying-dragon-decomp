@@ -1,4 +1,6 @@
-#include "common.h"
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
 
 typedef struct Node_func_80107D70 { struct Node_func_80107D70 *unk0; struct Node_func_80107D70 *unk4; } Node_func_80107D70;
 void func_80107D70(Node_func_80107D70 *arg0) {
@@ -92,6 +94,9 @@ struct Node_func_80107F40 *func_80107F40(void) {
     }
     return ret;
 }
+
+/* Converted wave177 w1 tranche 7: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
 
 void func_80107F70(void) {}
 

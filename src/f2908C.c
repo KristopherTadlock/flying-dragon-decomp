@@ -391,10 +391,9 @@ int func_800BF84C(void) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f2908C/func_800BF908.s")
 
-extern int D_8020C07C_func_800C0130;
-extern int D_8020FFDC_func_800C0130;
-extern int D_8020FFE8_func_800C0130;
-extern int D_8020FFEC_func_800C0130;
+/* Converted wave177 w1 tranche 7: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+
 void func_800F9E58_func_800C0130(void);
 void func_8009B2A4_func_800C0130(int, int);
 void func_800C0258_func_800C0130(void);
@@ -408,9 +407,9 @@ void func_800C0130(arg0) int arg0; {
     switch (arg0) {
     case 0:
         func_800C0258_func_800C0130();
-        if (D_8020C07C_func_800C0130 == 0) {
-            D_8020FFE8_func_800C0130 = 0;
-            D_8020FFEC_func_800C0130 = 1;
+        if (D_8020C07C == 0) {
+            D_8020FFE8 = 0;
+            D_8020FFEC = 1;
         }
         func_800C027C_func_800C0130();
         break;
@@ -423,8 +422,8 @@ void func_800C0130(arg0) int arg0; {
         func_800C0258_func_800C0130();
         break;
     }
-    func_800CCDF0_func_800C0130(0, D_8020FFDC_func_800C0130);
-    func_800CCDF0_func_800C0130(1, D_8020FFE8_func_800C0130);
+    func_800CCDF0_func_800C0130(0, D_8020FFDC);
+    func_800CCDF0_func_800C0130(1, D_8020FFE8);
 }
 
 extern int D_80209168_func_800C0220;

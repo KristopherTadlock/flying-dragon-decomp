@@ -137,8 +137,10 @@ void func_800A75F4(void) {
     else D_8020C060_func_800A75F4 += 2;
 }
 
-extern int D_8020ADC4_func_800A76F0;
-void func_800A76F0(void) { D_8020ADC4_func_800A76F0++; }
+/* Converted wave177 w1 tranche 7: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+
+void func_800A76F0(void) { D_8020ADC4++; }
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f11CA0/func_800A7708.s")
 

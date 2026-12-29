@@ -1,31 +1,25 @@
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef float f32; typedef double f64;
-typedef struct { s32 unk0; char pad[0x2D4]; } S;
-typedef struct { f32 unk0; f32 unk4; f32 unk8; f32 unkC; f32 unk10; f32 unk14; } F;
-extern s32 D_8016B464;
-extern s32 D_8012A088;
-extern s32 D_8012A08C;
-extern s32 D_8016B474;
-extern F *D_8016B47C;
-extern F D_8013F790;
-extern S *D_801224C0;
-extern s32 D_801224C4;
-extern void (*D_8012905C)(void);
+/* Converted wave177 w1 tranche 7: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
 void func_80103450(s32, s32);
-F *func_80120B60(s32);
-void func_80097A98(F *, F **);
-void func_800A4178(S *, s32);
-void func_800A4258(S *, s32);
-void func_800A4338(S *, s32);
-void func_800B1184(S *);
-void func_800B1004(S *);
-void func_800B0E40(S *);
-void func_800B035C(S *);
-void func_800B03E4(S *);
+Struct_D_8013F790 *func_80120B60(s32);
+void func_80097A98(Struct_D_8013F790 *, Struct_D_8013F790 **);
+void func_800A4178(Struct_801224C0 *, s32);
+void func_800A4258(Struct_801224C0 *, s32);
+void func_800A4338(Struct_801224C0 *, s32);
+void func_800B1184(Struct_801224C0 *);
+void func_800B1004(Struct_801224C0 *);
+void func_800B0E40(Struct_801224C0 *);
+void func_800B035C(Struct_801224C0 *);
+void func_800B03E4(Struct_801224C0 *);
 void func_800C7D1C(void);
 void func_800A4440(void);
 void func_800A48C4(void);
 void func_800A52B0(void) {
-    S *p;
+    Struct_801224C0 *p;
     s32 i;
     if (D_8016B464 == 0) {
         func_80103450(0, 0xF);

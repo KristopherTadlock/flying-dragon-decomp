@@ -481,10 +481,11 @@ void func_800BD388(void) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f25E34/func_800BD520.s")
 
-struct A_func_800BD878{char pad[0x1A4]; unsigned char f1A4;};
-extern int *D_80209210_func_800BD878; extern int D_8020C038_func_800BD878; extern int *D_80209204_func_800BD878; extern int D_80209168_func_800BD878; extern struct A_func_800BD878 *D_80209220_func_800BD878; extern struct A_func_800BD878 *D_8020921C_func_800BD878; extern char D_8020FE80_func_800BD878;
+/* Converted wave177 w1 tranche 7: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+
 void func_800C0130_func_800BD878(int); void func_800A1CF4_func_800BD878(char*);
-void func_800BD878(void){ *D_80209210_func_800BD878=0xF; func_800C0130_func_800BD878(D_8020C038_func_800BD878==0?0:2); D_80209168_func_800BD878=*D_80209204_func_800BD878; D_80209220_func_800BD878->f1A4=1; D_8020921C_func_800BD878->f1A4=D_80209220_func_800BD878->f1A4; func_800A1CF4_func_800BD878(&D_8020FE80_func_800BD878); }
+void func_800BD878(void){ *D_80209210=0xF; func_800C0130_func_800BD878(D_8020C038==0?0:2); D_80209168=*D_80209204; D_80209220->unk1A4=1; D_8020921C->unk1A4=D_80209220->unk1A4; func_800A1CF4_func_800BD878(&D_8020FE80); }
 
 /* Converted wave174 w1 tranche 4: local typedefs/externs replaced by
    shared headers; local prototypes kept (prototypes.h not adopted). */

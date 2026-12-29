@@ -1,16 +1,9 @@
-extern int D_8020A718;
-extern int D_8020C294;
-extern int D_8020C298;
-extern unsigned short D_8012DA78[][2];
-extern unsigned short D_8012DA88[][2];
-extern unsigned short D_8012DA98[][2];
-extern unsigned short D_8012DAA8[][2];
-extern unsigned short D_8012DAB8[][2];
-extern unsigned short D_8012DAC8[][2];
-extern unsigned short D_8012DAD8[][2];
-extern unsigned short D_8012DAE8[][2];
-extern unsigned short D_8012DAF8[][2];
-extern unsigned short D_8012DB08[][2];
+/* Converted wave177 w1 tranche 7: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
 int func_800C53BC(int a0, int a1, int a2) {
     int r;
     D_8020A718 = 0;

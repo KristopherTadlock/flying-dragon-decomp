@@ -274,20 +274,10 @@ char *func_800B2F00(int a) {
     return p;
 }
 
-       
-struct S_func_800B2FC8 { u8 unk0; u8 unk1; char pad[6]; f32 unk8; f32 unkC; f32 unk10; f32 unk14; char pad2[8]; f32 unk20; f32 unk24; f32 unk28; f32 unk2C; };
-extern struct S_func_800B2FC8 D_80208FC0_func_800B2FC8;
-extern struct S_func_800B2FC8 *D_80208FA4_func_800B2FC8;
-extern s32 D_80208FA0_func_800B2FC8;
-extern f32 D_80208FC8_func_800B2FC8;
-extern f32 D_80208FCC_func_800B2FC8;
-extern f32 D_80208FD0_func_800B2FC8;
-extern f32 D_80208FD4_func_800B2FC8;
-extern f32 D_80208FE0_func_800B2FC8;
-extern f32 D_80208FE4_func_800B2FC8;
-extern f32 D_80208FE8_func_800B2FC8;
-extern f32 D_80208FEC_func_800B2FC8;
-u8 func_800B2FC8(struct S_func_800B2FC8 *arg0, s32 len) {
+/* Converted wave177 w1 tranche 7: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+
+u8 func_800B2FC8(Struct_D_80208FA4 *arg0, s32 len) {
     s32 masked;
     u8 type;
     for (len = arg0->unk1; ; len = arg0->unk1) {
@@ -295,20 +285,20 @@ u8 func_800B2FC8(struct S_func_800B2FC8 *arg0, s32 len) {
         masked = (u8) len;
         if (type == 0x63) return 0x63;
         if (type == 3) break;
-        arg0 = (struct S_func_800B2FC8 *) ((u8 *) arg0 + masked);
+        arg0 = (Struct_D_80208FA4 *) ((u8 *) arg0 + masked);
         len = arg0->unk1;
         if (len == 0) {
-            arg0 = D_80208FA4_func_800B2FC8;
+            arg0 = D_80208FA4;
         }
     }
-    D_80208FC8_func_800B2FC8 = (arg0->unk8 - D_80208FC0_func_800B2FC8.unk8) / (D_80208FA0_func_800B2FC8 ? 2 : 1);
-    D_80208FCC_func_800B2FC8 = (arg0->unkC - D_80208FC0_func_800B2FC8.unkC) / (D_80208FA0_func_800B2FC8 ? 2 : 1);
-    D_80208FD0_func_800B2FC8 = (arg0->unk10 - D_80208FC0_func_800B2FC8.unk10) / (D_80208FA0_func_800B2FC8 ? 2 : 1);
-    D_80208FD4_func_800B2FC8 = (arg0->unk14 - D_80208FC0_func_800B2FC8.unk14) / (D_80208FA0_func_800B2FC8 ? 2 : 1);
-    D_80208FE0_func_800B2FC8 = (arg0->unk20 - D_80208FC0_func_800B2FC8.unk20) / (D_80208FA0_func_800B2FC8 ? 2 : 1);
-    D_80208FE4_func_800B2FC8 = (arg0->unk24 - D_80208FC0_func_800B2FC8.unk24) / (D_80208FA0_func_800B2FC8 ? 2 : 1);
-    D_80208FE8_func_800B2FC8 = (arg0->unk28 - D_80208FC0_func_800B2FC8.unk28) / (D_80208FA0_func_800B2FC8 ? 2 : 1);
-    D_80208FEC_func_800B2FC8 = (arg0->unk2C - D_80208FC0_func_800B2FC8.unk2C) / (D_80208FA0_func_800B2FC8 ? 2 : 1);
+    D_80208FC8 = (arg0->unk8 - D_80208FC0.unk8) / (D_80208FA0 ? 2 : 1);
+    D_80208FCC = (arg0->unkC - D_80208FC0.unkC) / (D_80208FA0 ? 2 : 1);
+    D_80208FD0 = (arg0->unk10 - D_80208FC0.unk10) / (D_80208FA0 ? 2 : 1);
+    D_80208FD4 = (arg0->unk14 - D_80208FC0.unk14) / (D_80208FA0 ? 2 : 1);
+    D_80208FE0 = (arg0->unk20 - D_80208FC0.unk20) / (D_80208FA0 ? 2 : 1);
+    D_80208FE4 = (arg0->unk24 - D_80208FC0.unk24) / (D_80208FA0 ? 2 : 1);
+    D_80208FE8 = (arg0->unk28 - D_80208FC0.unk28) / (D_80208FA0 ? 2 : 1);
+    D_80208FEC = (arg0->unk2C - D_80208FC0.unk2C) / (D_80208FA0 ? 2 : 1);
     return 3;
 }
 

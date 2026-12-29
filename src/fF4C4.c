@@ -214,56 +214,47 @@ void func_800A51F8(void) {
     }
 }
 
-       
-typedef struct { s32 unk0; char pad[0x2D4]; } S_func_800A52B0;
-typedef struct { f32 unk0; f32 unk4; f32 unk8; f32 unkC; f32 unk10; f32 unk14; } F_func_800A52B0;
-extern s32 D_8016B464_func_800A52B0;
-extern s32 D_8012A088_func_800A52B0;
-extern s32 D_8012A08C_func_800A52B0;
-extern s32 D_8016B474_func_800A52B0;
-extern F_func_800A52B0 *D_8016B47C_func_800A52B0;
-extern F_func_800A52B0 D_8013F790_func_800A52B0;
-extern S_func_800A52B0 *D_801224C0_func_800A52B0;
-extern s32 D_801224C4_func_800A52B0;
-extern void (*D_8012905C_func_800A52B0)(void);
+/* Converted wave177 w1 tranche 7: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+
 void func_80103450_func_800A52B0(s32, s32);
-F_func_800A52B0 *func_80120B60(s32);
-void func_80097A98_func_800A52B0(F_func_800A52B0 *, F_func_800A52B0 **);
-void func_800A4178_func_800A52B0(S_func_800A52B0 *, s32);
-void func_800A4258_func_800A52B0(S_func_800A52B0 *, s32);
-void func_800A4338_func_800A52B0(S_func_800A52B0 *, s32);
-void func_800B1184_func_800A52B0(S_func_800A52B0 *);
-void func_800B1004_func_800A52B0(S_func_800A52B0 *);
-void func_800B0E40_func_800A52B0(S_func_800A52B0 *);
-void func_800B035C_func_800A52B0(S_func_800A52B0 *);
-void func_800B03E4_func_800A52B0(S_func_800A52B0 *);
+Struct_D_8013F790 *func_80120B60(s32);
+void func_80097A98_func_800A52B0(Struct_D_8013F790 *, Struct_D_8013F790 **);
+void func_800A4178_func_800A52B0(Struct_801224C0 *, s32);
+void func_800A4258_func_800A52B0(Struct_801224C0 *, s32);
+void func_800A4338_func_800A52B0(Struct_801224C0 *, s32);
+void func_800B1184_func_800A52B0(Struct_801224C0 *);
+void func_800B1004_func_800A52B0(Struct_801224C0 *);
+void func_800B0E40_func_800A52B0(Struct_801224C0 *);
+void func_800B035C_func_800A52B0(Struct_801224C0 *);
+void func_800B03E4_func_800A52B0(Struct_801224C0 *);
 void func_800C7D1C_func_800A52B0(void);
 void func_800A4440_func_800A52B0(void);
 void func_800A48C4_func_800A52B0(void);
 void func_800A52B0(void) {
-    S_func_800A52B0 *p;
+    Struct_801224C0 *p;
     s32 i;
-    if (D_8016B464_func_800A52B0 == 0) {
+    if (D_8016B464 == 0) {
         func_80103450_func_800A52B0(0, 0xF);
     }
-    if (D_8012A088_func_800A52B0 != 0) {
-        D_8012A08C_func_800A52B0 += 1;
-        if (D_8012A08C_func_800A52B0 >= 2) {
-            D_8012A08C_func_800A52B0 = 0;
+    if (D_8012A088 != 0) {
+        D_8012A08C += 1;
+        if (D_8012A08C >= 2) {
+            D_8012A08C = 0;
         }
     }
-    if (D_8012A08C_func_800A52B0 == 0) {
-        D_8016B47C_func_800A52B0 = func_80120B60(D_8016B474_func_800A52B0);
-        D_8013F790_func_800A52B0.unk0 = D_8016B47C_func_800A52B0->unk0;
-        D_8013F790_func_800A52B0.unk4 = D_8016B47C_func_800A52B0->unk4;
-        D_8013F790_func_800A52B0.unk8 = D_8016B47C_func_800A52B0->unk8;
-        D_8013F790_func_800A52B0.unkC = D_8016B47C_func_800A52B0->unkC;
-        D_8013F790_func_800A52B0.unk10 = D_8016B47C_func_800A52B0->unk10;
-        D_8013F790_func_800A52B0.unk14 = D_8016B47C_func_800A52B0->unk14;
-        func_80097A98_func_800A52B0(&D_8013F790_func_800A52B0, &D_8016B47C_func_800A52B0);
+    if (D_8012A08C == 0) {
+        D_8016B47C = func_80120B60(D_8016B474);
+        D_8013F790.unk0 = D_8016B47C->unk0;
+        D_8013F790.unk4 = D_8016B47C->unk4;
+        D_8013F790.unk8 = D_8016B47C->unk8;
+        D_8013F790.unkC = D_8016B47C->unkC;
+        D_8013F790.unk10 = D_8016B47C->unk10;
+        D_8013F790.unk14 = D_8016B47C->unk14;
+        func_80097A98_func_800A52B0(&D_8013F790, &D_8016B47C);
     }
-    p = D_801224C0_func_800A52B0;
-    for (i = 0; i < D_801224C4_func_800A52B0; i++) {
+    p = D_801224C0;
+    for (i = 0; i < D_801224C4; i++) {
         if (p->unk0 != -1) {
             func_800A4178_func_800A52B0(p, i);
             func_800A4258_func_800A52B0(p, i);
@@ -279,10 +270,10 @@ void func_800A52B0(void) {
     func_800C7D1C_func_800A52B0();
     func_800A4440_func_800A52B0();
     func_800A48C4_func_800A52B0();
-    if (D_8012905C_func_800A52B0 != 0) {
-        D_8012905C_func_800A52B0();
+    if (D_8012905C != 0) {
+        D_8012905C();
     }
-    if (D_8016B464_func_800A52B0 == 0) {
+    if (D_8016B464 == 0) {
         func_80103450_func_800A52B0(0, 5);
     }
 }

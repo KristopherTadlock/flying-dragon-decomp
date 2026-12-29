@@ -1,13 +1,10 @@
-#include "common.h"
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
 
+/* Converted wave177 w1 tranche 7: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
 
-
-
-typedef struct S_func_800A3378 { s16 unk0; s16 unk2; s16 unk4; s16 unk6; s16 unk8; s16 unkA; u8 unkC; u8 unkD; u8 unkE; u8 unkF; } S_func_800A3378;
-extern int D_8016B438_func_800A3378;
-extern u16 *D_8016B434_func_800A3378;
-extern int D_8016B450_func_800A3378;
-extern S_func_800A3378 D_80122450_func_800A3378;
 void func_80098E8C_func_800A3378(void);
 void func_80098E70_func_800A3378(int);
 void func_800995AC_func_800A3378(int, int);
@@ -18,14 +15,14 @@ void func_800A5D14_func_800A3378(void);
 void func_800A3378(void) {
     int v;
     int a1;
-    v = D_8016B438_func_800A3378;
+    v = D_8016B438;
     a1 = 0;
     if (v & 0x100) {
-        a1 = *D_8016B434_func_800A3378++;
+        a1 = *D_8016B434++;
     }
-    D_8016B450_func_800A3378 = v >> 9;
-    if (D_8016B450_func_800A3378 == 0) {
-        D_8016B450_func_800A3378 = 2;
+    D_8016B450 = v >> 9;
+    if (D_8016B450 == 0) {
+        D_8016B450 = 2;
     }
     switch (v & 0xFF) {
     case 0:
@@ -56,14 +53,14 @@ void func_800A3378(void) {
         func_800A4044_func_800A3378(a1);
         break;
     case 6:
-        D_80122450_func_800A3378.unk2 = 0x4000;
-        D_80122450_func_800A3378.unk4 = 0;
-        D_80122450_func_800A3378.unk6 = 0;
-        D_80122450_func_800A3378.unk8 = 0x140;
-        D_80122450_func_800A3378.unkA = 0xF0;
-        D_80122450_func_800A3378.unkC = D_80122450_func_800A3378.unkD = D_80122450_func_800A3378.unkE = 0;
-        D_80122450_func_800A3378.unkF = 0xB2;
-        D_80122450_func_800A3378.unk0 = 1;
+        D_80122450.unk2 = 0x4000;
+        D_80122450.unk4 = 0;
+        D_80122450.unk6 = 0;
+        D_80122450.unk8 = 0x140;
+        D_80122450.unkA = 0xF0;
+        D_80122450.unkC = D_80122450.unkD = D_80122450.unkE = 0;
+        D_80122450.unkF = 0xB2;
+        D_80122450.unk0 = 1;
         func_80098E70_func_800A3378(1);
         break;
     case 7:

@@ -19,6 +19,9 @@ int func_800CA96C(char a0) {
     return func_8009B2A4_func_800CA96C(1, 0x2E);
 }
 
+/* Converted wave177 w1 tranche 7: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+
 int func_800CA994(void) {
     return 0;
 }
@@ -35,5 +38,8 @@ int func_800CA99C(int arg0) {
     return r;
 }
 void func_800CA9C4(void) {}
+
+/* Converted wave177 w1 tranche 7: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
 
 void func_800CA9CC(int a) {}

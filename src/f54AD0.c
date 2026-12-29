@@ -104,37 +104,35 @@ void func_800EA34C(void) {
     }
 }
 
-      
-typedef struct { char pad[4]; s16 unk4; char pad6[0x73]; u8 unk79; char pad7A[0x29]; u8 unkA3; char padA4[0xEC]; s32 unk190; } S_func_800EA444;
-extern S_func_800EA444 *D_8020AD5C_func_800EA444;
-extern S_func_800EA444 *D_8020AD60_func_800EA444;
-extern S_func_800EA444 *D_8020AD64_func_800EA444;
+/* Converted wave177 w1 tranche 7: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+
 void func_800E0E28_func_800EA444();
 void func_800ED978_func_800EA444();
 s32 func_800F2990();
 void func_800EA444(s32 arg0, s32 arg1) {
     s32 var_v1;
     func_800E0E28_func_800EA444(arg0, arg1);
-    if (D_8020AD64_func_800EA444->unk4 == 0xA5) {
+    if (D_8020AD64->unk4 == 0xA5) {
         var_v1 = 0x2D;
         arg0 = 0xA6;
     } else {
         var_v1 = 0x27;
         arg0 = 0xA7;
     }
-    arg1 = D_8020AD64_func_800EA444->unk79;
+    arg1 = D_8020AD64->unk79;
     if (arg1 & 2) {
-        if (D_8020AD5C_func_800EA444->unk190 >= var_v1) {
-            D_8020AD64_func_800EA444->unk79 = arg1 & 0xFD;
+        if (D_8020AD5C->unk190 >= var_v1) {
+            D_8020AD64->unk79 = arg1 & 0xFD;
             func_800ED978_func_800EA444(arg0, arg1);
         }
-    } else if (var_v1 >= D_8020AD5C_func_800EA444->unk190) {
-        if (D_8020AD60_func_800EA444->unkA3 & 0x40) {
-            D_8020AD64_func_800EA444->unk79 = arg1 | 2;
+    } else if (var_v1 >= D_8020AD5C->unk190) {
+        if (D_8020AD60->unkA3 & 0x40) {
+            D_8020AD64->unk79 = arg1 | 2;
             return;
         }
         if (func_800F2990(arg0, arg1) != 1) {
-            D_8020AD64_func_800EA444->unk79 |= 2;
+            D_8020AD64->unk79 |= 2;
         }
     }
 }
@@ -163,6 +161,9 @@ void func_800EA528(void) {
     }
 }
 
+/* Converted wave177 w1 tranche 7: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+
 void func_800EA614(void) {
 }
 
@@ -175,6 +176,9 @@ void func_800EABD4(void) {
     D_8020AD64->unk29 &= 0x7F;
     D_8020AD5C->unk188 = D_8020AD64->unk4 | 0x8000;
 }
+
+/* Converted wave177 w1 tranche 7: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
 
 void func_800EAC08(void) {
 }

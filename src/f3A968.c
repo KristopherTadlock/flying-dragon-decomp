@@ -127,11 +127,11 @@ void func_800D0508(void) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f3A968/func_800D055C.s")
 
+/* Converted wave177 w1 tranche 7: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
 
-typedef struct { char pad[0x87]; u8 unk87; } S_func_800D07A0;
-extern S_func_800D07A0 *D_8020AD60_func_800D07A0;
 int func_800D07A0(void) {
-    D_8020AD60_func_800D07A0->unk87 = 0;
+    D_8020AD60->unk87 = 0;
     return 0;
 }
 

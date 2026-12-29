@@ -24,6 +24,9 @@ s32 func_800C9148(s32 arg0) {
     return func_800C9100_func_800C9148(arg0);
 }
 
+/* Converted wave177 w1 tranche 7: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+
 int func_800C9180(int arg0) {
     return 1;
 }
@@ -91,6 +94,9 @@ int func_800C9434(A_func_800C9434 *a) {
     a->unk6c = 0;
     return q->unk4 == 13 ? 1 : 0;
 }
+
+/* Converted wave177 w1 tranche 7: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
 
 int func_800C947C(unsigned short *a0) { *a0 &= ~2; return 1; }
 
