@@ -271,7 +271,63 @@ void func_800ADC70(char *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5,
     }
 }
 
+/* NON_MATCHING candidate (wave189 w4) -- NOT matched. Piece: src/f176C0.c.
+ * Best known diff: none recorded (not in docs/near-misses.md).
+ *
+ * Game code, no canonical name; semantics read from the asm.
+ * Gfx *func_800ADEA8(Gfx *gfx, void *a1, s16 a2, s16 a3,
+ *                    s32 a4, s32 a5, s32 a6, s32 a7, s32 a8,
+ *                    s32 a9, s32 a10, s32 a11)
+ * (matches include/prototypes.h; stack args a4..a11 are read
+ * as s16 by the asm. D_80129F44/D_80129F3C/D_80208370 are s32
+ * in include/globals.h; callee func_8010B060 prototype is in
+ * include/prototypes.h.)
+ *
+ * If the pointer at a1+0x10 is null, returns gfx untouched.
+ * Else D_80208370 = D_80129F3C + D_80129F44 * 24 and
+ * D_80129F44++. If ((s16)a9 >> 8) & 0xFF is nonzero, emits
+ * {0xFA000000, that byte} and advances gfx. Calls
+ * func_8010B060(D_80208370, word at obj+0xC,
+ * word at obj+8 + 2 * (s16)a8, s16 at obj+0x10, (s16)a4,
+ * (s16)a5, 2, (s16 at obj+0x12) & 3, (s16)a6, (s16)a7) where
+ * obj is the pointer at a1+0x10. Then emits three commands:
+ * {0x09000018, D_80208370 | 0x80000000},
+ * {0xBE000000 | (((s16)a9 & 1) << 8) | (((s16)a9 & 2) >> 1),
+ *  ((s16)a10 << 16) | (u16)a11}, and
+ * {0xBD000000, (a2 << 16) | (u16)a3}. Returns gfx past them.
+ */
+
+#ifdef NON_MATCHING
+Gfx *func_800ADEA8(Gfx *gfx, void *a1, s16 a2, s16 a3, s32 a4,
+                   s32 a5, s32 a6, s32 a7, s32 a8, s32 a9,
+                   s32 a10, s32 a11) {
+    char *obj = *(char **)((char *)a1 + 0x10);
+    if (obj == 0) {
+        return gfx;
+    }
+    D_80208370 = D_80129F3C + D_80129F44 * 24;
+    D_80129F44++;
+    if ((((s16)a9 >> 8) & 0xFF) != 0) {
+        gfx[0].w0 = 0xFA000000;
+        gfx[0].w1 = ((s16)a9 >> 8) & 0xFF;
+        gfx++;
+    }
+    func_8010B060((char *)D_80208370, *(s32 *)(obj + 0xC),
+                  *(s32 *)(obj + 8) + 2 * (s16)a8,
+                  *(s16 *)(obj + 0x10), (s16)a4, (s16)a5, 2,
+                  *(s16 *)(obj + 0x12) & 3, (s16)a6, (s16)a7);
+    gfx[0].w0 = 0x09000018;
+    gfx[0].w1 = D_80208370 | 0x80000000;
+    gfx[1].w0 = 0xBE000000 | (((s16)a9 & 1) << 8) |
+                (((s16)a9 & 2) >> 1);
+    gfx[1].w1 = ((s16)a10 << 16) | (u16)a11;
+    gfx[2].w0 = 0xBD000000;
+    gfx[2].w1 = (a2 << 16) | (u16)a3;
+    return gfx + 3;
+}
+#else
 #pragma GLOBAL_ASM("asm/nonmatchings/f176C0/func_800ADEA8.s")
+#endif
 
 /* Converted wave177 w1 tranche 7: local typedefs/externs replaced by
    shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
@@ -362,7 +418,64 @@ default:return 0;
 }
 }
 
+/* NON_MATCHING candidate (wave189 w4) -- NOT matched. Piece: src/f176C0.c.
+ * Best known diff: none recorded (not in docs/near-misses.md).
+ *
+ * Game code, no canonical name; semantics read from the asm.
+ * s32 func_800AF248(char *rec, s32 *count, s32 arg2)
+ * (no prototype in include/prototypes.h. D_802082C8 is not in
+ * include/globals.h, local extern below; its address is the
+ * first arg of func_800AEA3C, whose prototype is in
+ * include/prototypes.h, as are func_800AF1B4's and
+ * func_800AC384's.)
+ *
+ * limit is 2 if bit 0x40 of the s8 at rec+9 is set, else 1.
+ * input = func_800AF1B4(rec[8]); if input & 0x8000, returns
+ * 0. If rec[8] == 4 and arg2 != 0, input = 0. If input &
+ * 0x800 and *count != 0: (*count)-- and func_800AC384(0x1F).
+ * If input & 0x400 and *count < limit: (*count)++ and
+ * func_800AC384(0x1F). Then draws a 6-glyph buffer via
+ * func_800AEA3C(&D_802082C8, u16 at rec+0 + 2, u16 at rec+2 +
+ * (rec[9] & 0x3F), buf) where buf is {*count ? 0xFFFA : 0xF3,
+ * 0xFFFD, *count == 1 ? 0xF3 : 0xFFFA, 0xFFFD,
+ * *count == 2 ? 0xF3 : 0xFFFA, 0xFFFC}. Returns 1.
+ */
+
+extern s32 D_802082C8;
+
+#ifdef NON_MATCHING
+s32 func_800AF248(char *rec, s32 *count, s32 arg2) {
+    s32 limit = (*(s8 *)(rec + 9) & 0x40) != 0 ? 2 : 1;
+    s32 input = func_800AF1B4(*(u8 *)(rec + 8));
+    s16 buf[6];
+    if ((input & 0x8000) != 0) {
+        return 0;
+    }
+    if (*(u8 *)(rec + 8) == 4 && arg2 != 0) {
+        input = 0;
+    }
+    if ((input & 0x800) != 0 && *count != 0) {
+        (*count)--;
+        func_800AC384(0x1F);
+    }
+    if ((input & 0x400) != 0 && *count < limit) {
+        (*count)++;
+        func_800AC384(0x1F);
+    }
+    buf[0] = *count != 0 ? (s16)0xFFFA : 0xF3;
+    buf[1] = (s16)0xFFFD;
+    buf[2] = *count == 1 ? 0xF3 : (s16)0xFFFA;
+    buf[3] = (s16)0xFFFD;
+    buf[4] = *count == 2 ? 0xF3 : (s16)0xFFFA;
+    buf[5] = (s16)0xFFFC;
+    func_800AEA3C(&D_802082C8, *(u16 *)rec + 2,
+                  *(u16 *)(rec + 2) + (*(s8 *)(rec + 9) & 0x3F),
+                  (u16 *)buf);
+    return 1;
+}
+#else
 #pragma GLOBAL_ASM("asm/nonmatchings/f176C0/func_800AF248.s")
+#endif
 
 /* Converted wave176 w1 tranche 6: local typedefs/externs replaced by
    shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */

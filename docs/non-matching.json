@@ -633,5 +633,145 @@
    "D_8020AD64/5C/68/60 struct pointers in header, cast to char* at use site (no local externs)",
    "dead store after the return-1 branch in asm omitted"
   ]
+ },
+ {
+  "name": "func_800DF0FC",
+  "canonical": null,
+  "confidence": "game code, semantics from asm",
+  "piece": "src/f436B0.c",
+  "size": 368,
+  "best_diff": null,
+  "validation": "IDO 5.3 -O2: compiled 384B, raw diff 91/92 words; no calls in either",
+  "caveats": [
+   "no prototype in include/prototypes.h",
+   "D_8013013C/D_80130140/D_80130160 not in include/globals.h, local externs",
+   "D_8020AEA8 struct array in header, cast to char* at use site",
+   "asm copy/mask loops unrolled 2x/4x; clean C is rolled"
+  ]
+ },
+ {
+  "name": "func_800D69C0",
+  "canonical": null,
+  "confidence": "game code, semantics from asm",
+  "piece": "src/f40E10.c",
+  "size": 384,
+  "best_diff": null,
+  "validation": "IDO 5.3 -O2: compiled 368B, raw diff 91/92 words; no calls in either",
+  "caveats": [
+   "definition s32(char*,s32,s32,char*,char*,char*,char*,char*,char*) for unspecified prototype; a1 unused in asm, x truncated to s8, last five args are stack args",
+   "out-of-range kind byte reads uninitialized stack slot in asm; clean C uses 0 (caller presumably guarantees 1..8)",
+   "unreachable dead word store at a5+4 on the else path omitted",
+   "jump-table case order read from ROM jtbl_80136104"
+  ]
+ },
+ {
+  "name": "func_800ADEA8",
+  "canonical": null,
+  "confidence": "game code, semantics from asm",
+  "piece": "src/f176C0.c",
+  "size": 388,
+  "best_diff": null,
+  "validation": "IDO 5.3 -O2: compiled 368B, raw diff 88/92 words; jal sequence identical (func_8010B060)",
+  "caveats": [
+   "definition matches include/prototypes.h; stack args read as s16 in asm",
+   "Gfx command constants 0xFA000000/0x09000018/0xBE000000/0xBD000000 present in compiled output"
+  ]
+ },
+ {
+  "name": "func_800D3438",
+  "canonical": null,
+  "confidence": "game code, semantics from asm",
+  "piece": "src/f3B9F0.c",
+  "size": 404,
+  "best_diff": null,
+  "validation": "IDO 5.3 -O2: compiled 400B, raw diff 89/100 words; jal sequence identical (func_800CE1A0, func_800CE1A0, func_800D4868, func_800D1ACC)",
+  "caveats": [
+   "definition matches include/prototypes.h; argument unused in asm",
+   "D_80130560/D_80130598 not in include/globals.h, local externs",
+   "D_8020AD78/74/64/60 struct pointers in header, cast to char* at use site",
+   "func_800D4868 called with the byte stored at D_8020AD64+0x36, per asm a0"
+  ]
+ },
+ {
+  "name": "func_800B06C0",
+  "canonical": null,
+  "confidence": "game code, semantics from asm",
+  "piece": "src/f1A710.c",
+  "size": 412,
+  "best_diff": "40 (docs/near-misses.md)",
+  "validation": "IDO 5.3 -O2: compiled 384B, raw diff 93/96 words; no calls in either",
+  "caveats": [
+   "definition matches include/prototypes.h",
+   "index stored at obj+0x17C even when negative, as in asm"
+  ]
+ },
+ {
+  "name": "func_800BBFD8",
+  "canonical": null,
+  "confidence": "game code, semantics from asm",
+  "piece": "src/f25E34.c",
+  "size": 412,
+  "best_diff": null,
+  "validation": "IDO 5.3 -O2: compiled 432B, raw diff 86/103 words; jal sequence identical (func_800BB768, func_800BB8D8, func_800BB65C, gameRandBelow)",
+  "caveats": [
+   "definition s32(void) for unspecified prototype; asm return is leftover state, clean C returns 0",
+   "D_80209200/D_80209270 not in include/globals.h, local externs",
+   "gameRandBelow count decrements past zero exactly as asm"
+  ]
+ },
+ {
+  "name": "func_800C7B80",
+  "canonical": null,
+  "confidence": "game code, semantics from asm",
+  "piece": "src/f313E0.c",
+  "size": 412,
+  "best_diff": null,
+  "validation": "IDO 5.3 -O2: compiled 384B, raw diff 94/96 words; no calls in either",
+  "caveats": [
+   "definition s32(s32,char*,char*) for unspecified prototype; asm return is leftover state, clean C returns 0",
+   "D_8012DE89/D_8012DCF0 not in include/globals.h, local externs",
+   "D_801224C0/D_8020A7F4 struct pointers in header, cast to char* at use site"
+  ]
+ },
+ {
+  "name": "func_800D5084",
+  "canonical": null,
+  "confidence": "game code, semantics from asm",
+  "piece": "src/f3E59C.c",
+  "size": 416,
+  "best_diff": null,
+  "validation": "IDO 5.3 -O2: compiled 368B, raw diff 82/92 words; jal sequence identical (func_800CE1E0, func_800D1ACC, func_800D59E8)",
+  "caveats": [
+   "no prototype in include/prototypes.h",
+   "D_8020AD64/5C struct pointers in header, cast to char* at use site",
+   "D_80136078 not in header; ROM double 90.0 written as literal, present in compiled output",
+   "asm D_8020C080==4 distinction stores 0x3C either way; clean C folds it"
+  ]
+ },
+ {
+  "name": "func_800EA084",
+  "canonical": null,
+  "confidence": "game code, semantics from asm",
+  "piece": "src/f54AD0.c",
+  "size": 416,
+  "best_diff": null,
+  "validation": "IDO 5.3 -O2: compiled 384B, raw diff 82/96 words; jal sequence identical (func_800E0E28, func_800D5ED0, func_800ED978, func_800F286C)",
+  "caveats": [
+   "definition matches include/prototypes.h",
+   "D_8020AD64/5C/60 struct pointers in header, cast to char* at use site"
+  ]
+ },
+ {
+  "name": "func_800AF248",
+  "canonical": null,
+  "confidence": "game code, semantics from asm",
+  "piece": "src/f176C0.c",
+  "size": 420,
+  "best_diff": null,
+  "validation": "IDO 5.3 -O2: compiled 416B, raw diff 99/104 words; jal sequence identical (func_800AF1B4, func_800AC384, func_800AC384, func_800AEA3C)",
+  "caveats": [
+   "no prototype in include/prototypes.h",
+   "D_802082C8 not in include/globals.h, local extern"
+  ]
  }
 ]
