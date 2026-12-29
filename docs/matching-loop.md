@@ -748,3 +748,20 @@ FD0E8 w799 emitted-exact, FFA98 w908->907, BD520 80->79,
 315A8 40->38, AF820 109->99, 442F0 94->88. F5A8C frame
 120 both; delta is extra s1 pool. Candidates
 wave167-w*.tar.gz.
+
+Wave 168 (2026-12-28): +2 exact integrated, verify byte-
+identical. func_800B33E0 (296B, decl order q,r,x,y,p +
+r-block reorder) and func_800AE038 (356B, (s16)(f32)
+casts + stmt reorder). Combined 1423/1862 (76.4%),
+387436/843124 (46.0%). Gains: C501C 44->20 (zero-chain
+split; volatile f10 still flagged), BA004 38->24, B8D90
+58->32, ov1 36554 masked 620->612, 174D8 679->669,
+1A564 653->639, D9B0 105->103, BA130 w573->523, D8C18
+w813->779 emitted-exact, 97A98 w726->652 (emitted +32),
+A7708 w709->707, DC524 w954->948, E5674 w977->972.
+Steering 2026-12-28 17:07-17:19 PT: libultra-region
+identification, common-library-first / hardest-deferred
+/ attempt-budget rotation, global struct/header
+reconstruction, asm-only documented as GLOBAL_ASM with
+canonical names/comments (C vs asm counts distinct).
+Candidates wave168-w*.tar.gz.

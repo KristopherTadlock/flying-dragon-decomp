@@ -37,7 +37,55 @@ void func_800B32EC(void) {
     func_800B3A0C_func_800B32EC(sp2A);
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f1DEEC/func_800B33E0.s")
+   
+struct Src_func_800B33E0 { char pad[8]; f32 f8; f32 fC; f32 f10; f32 f14; char pad2[2]; s16 f1A; u8 f1C; char pad3[3]; f32 f20; f32 f24; f32 f28; f32 f2C; char pad4[2]; s16 f32; u8 f34; char pad5[3]; f32 f38; f32 f3C; f32 f40; };
+struct Dst_func_800B33E0 { char pad[0x10]; s32 f10; char pad2[4]; f32 f18; char pad3[4]; f32 f20; f32 f24; f32 f28; f32 f2C; char pad4[0x100-0x30]; f32 f100; char pad5[0x2B9-0x104]; u8 f2B9; char pad6[0x2D8-0x2BA]; };
+struct Mid_func_800B33E0 { char pad[8]; f32 f8; f32 fC; f32 f10; f32 f14; char pad2[8]; f32 f20; f32 f24; f32 f28; f32 f2C; };
+extern struct Src_func_800B33E0 *D_80208FB4_func_800B33E0;
+extern struct Dst_func_800B33E0 *D_801224C0_func_800B33E0;
+extern struct Mid_func_800B33E0 D_80208FC0_func_800B33E0;
+extern f32 D_8020C2AC_func_800B33E0; extern f32 D_8020C2B0_func_800B33E0; extern f32 D_8020C2B4_func_800B33E0;
+void func_800B2ED4_func_800B33E0(struct Src_func_800B33E0 *, u8 *, u8 *);
+void func_800B3A0C_func_800B33E0(u8);
+void func_800B33E0(void) {
+    struct Dst_func_800B33E0 *q;
+    struct Dst_func_800B33E0 *r;
+    u8 x;
+    u8 y;
+    struct Src_func_800B33E0 *p;
+    p = D_80208FB4_func_800B33E0;
+    func_800B2ED4_func_800B33E0(p, &x, &y);
+    r = D_801224C0_func_800B33E0 + 1;
+    q = D_801224C0_func_800B33E0;
+    q->f24 = 0.0f;
+    q->f28 = p->f8;
+    q->f2C = 0.0f;
+    q->f18 = p->fC;
+    q->f20 = p->f10;
+    q->f100 = p->f14;
+    q->f10 = p->f1A;
+    q->f2B9 = p->f1C;
+    r->f24 = 0.0f;
+    r->f28 = p->f20;
+    r->f2C = 0.0f;
+    r->f18 = p->f24;
+    r->f20 = p->f28;
+    r->f100 = p->f2C;
+    r->f10 = p->f32;
+    r->f2B9 = p->f34;
+    D_8020C2B4_func_800B33E0 = p->f38;
+    D_8020C2AC_func_800B33E0 = p->f3C;
+    D_8020C2B0_func_800B33E0 = p->f40;
+    D_80208FC0_func_800B33E0.f8 = p->f8;
+    D_80208FC0_func_800B33E0.fC = p->fC;
+    D_80208FC0_func_800B33E0.f10 = p->f10;
+    D_80208FC0_func_800B33E0.f14 = p->f14;
+    D_80208FC0_func_800B33E0.f20 = p->f20;
+    D_80208FC0_func_800B33E0.f24 = p->f24;
+    D_80208FC0_func_800B33E0.f28 = p->f28;
+    D_80208FC0_func_800B33E0.f2C = p->f2C;
+    func_800B3A0C_func_800B33E0(y);
+}
 
 
 struct A_func_800B3508 { char pad[8]; u8 f8; };
