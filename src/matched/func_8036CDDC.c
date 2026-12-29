@@ -4,14 +4,14 @@ extern s32 D_80376020;
 extern s32 D_80376024;
 extern s32 D_8013F97C;
 extern void func_8036CF58(void);
-extern void func_80096450(s32);
+extern void gameWaitFrames(s32);
 extern void func_8036D36C(void);
 extern void func_800AC384(s32);
 extern void func_8036D178(void);
 s32 func_8036CDDC(void) {
     func_8036CF58();
     while (1) {
-        func_80096450(1);
+        gameWaitFrames(1);
         func_8036D36C();
         if (D_8013F97C & 0x8000) {
             func_800AC384(0x1F);

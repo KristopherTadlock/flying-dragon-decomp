@@ -16,7 +16,7 @@ extern void func_80099650(s32);
 extern void func_800AE02C(void);
 extern void func_80098A80(s32, s32);
 extern void func_8033B734(s32);
-extern void func_80096450(s32);
+extern void gameWaitFrames(s32);
 extern void func_800A0BC8(void);
 extern void func_803405D8(void);
 extern void func_80344220(char *, s32, s32, s32, s32, char *);
@@ -31,7 +31,7 @@ void func_80340654(void) {
     }
     D_8035A900[0] = 0;
     D_8035A900[4] = 0;
-    func_80096450(1);
+    gameWaitFrames(1);
     func_800A0BC8();
     func_803405D8();
     func_80344220(D_8016B170, 0xD, 9, 6, 4, D_8035A7B8);

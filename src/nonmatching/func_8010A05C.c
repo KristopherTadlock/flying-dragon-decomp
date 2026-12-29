@@ -1,7 +1,7 @@
 /* NON_MATCHING candidate (wave184 w5) -- NOT matched. Piece: src/f74700.c.
  *
  * alSeqNew [confident identification, docs/libultra-identification.md]
- * void func_8010A05C(ALSeqView *seq, void *midi)
+ * void alSeqNew(ALSeqView *seq, void *midi)
  * (prototype: include/prototypes.h:1015, as void(void*, void*).)
  *
  * Initialises a sequence from its data block: stores the base
@@ -21,15 +21,15 @@
  * the same normal prototype. Flagged in docs/non-matching.json.
  */
 
-/* Local view: see func_80109C40 candidate; move to structs.h. */
-/* ALSeqView defined in func_80109C40.c (same piece) */
+/* Local view: see __alSeqGetByte candidate; move to structs.h. */
+/* ALSeqView defined in __alSeqGetByte.c (same piece) */
 
 /* __alSeqGetVarLen (tentative); normal prototype for readability,
  * original ABI is $t2/$t3 -- see caveat above. */
 s32 func_80109D04(ALSeqView *seq, s32 track);
 
 #ifdef NON_MATCHING
-void func_8010A05C(void *seqArg, void *midi) {
+void alSeqNew(void *seqArg, void *midi) {
     /* void* to match include/prototypes.h; typed view inside. */
     ALSeqView *seq = (ALSeqView *)seqArg;
     s32 i;
@@ -55,5 +55,5 @@ void func_8010A05C(void *seqArg, void *midi) {
     seq->invDivision = (f32)(1.0 / (f64)(u32)((s32 *)midi)[0x10]);
 }
 #else
-#pragma GLOBAL_ASM("asm/nonmatchings/f74700/func_8010A05C.s")
+#pragma GLOBAL_ASM("asm/nonmatchings/f74700/alSeqNew.s")
 #endif

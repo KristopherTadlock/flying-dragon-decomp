@@ -14,7 +14,7 @@ void func_801115E0(Struct_D_8012C3C4*a0,short a1){
 Struct_D_801224CC*s0;
 Struct_D_801224CC*s1;
 Struct_D_8012C3C4 v;
-(v.unk0)=func_801021C0(1);
+(v.unk0)=osSetIntMask(1);
 s0=(*((Struct_D_801224CC**)((char*)(a0)+0x8)));
 while(s0!=0){
 s1=(*((Struct_D_801224CC**)((char*)(s0))));
@@ -25,5 +25,5 @@ func_80107DA0(s0,a0);
 }
 s0=s1;
 }
-func_801021C0((v.unk0));
+osSetIntMask((v.unk0));
 }

@@ -15,16 +15,16 @@ void osDestroyThread(Struct_D_80134320 *a0) {
     register int s;
     register Struct_D_80134320 *cur;
     register Struct_D_80134320 *next;
-    s = func_8010B2F0();
+    s = __osDisableInt();
     if (!a0) {
         a0 = __osRunningThread;
     } else if (a0->unk10 != 1) {
         func_8010B330(a0->unk8, a0);
     }
-    if ((Struct_D_80134320*)D_8013431C == a0) {
-        D_8013431C = *(void**)&((Struct_D_80134320*)D_8013431C)->unkC;
+    if ((Struct_D_80134320*)__osThreadList == a0) {
+        __osThreadList = *(void**)&((Struct_D_80134320*)__osThreadList)->unkC;
     } else {
-        cur = (Struct_D_80134320*)D_8013431C;
+        cur = (Struct_D_80134320*)__osThreadList;
         if (cur->unk4 != -1) {
             do {
                 next = *(Struct_D_80134320**)&cur->unkC;
@@ -37,7 +37,7 @@ void osDestroyThread(Struct_D_80134320 *a0) {
         }
     }
     if (a0 == __osRunningThread) {
-        func_8010BAF4();
+        __osDispatchThread();
     }
-    func_8010B310(s);
+    __osRestoreInt(s);
 }

@@ -4,8 +4,8 @@
 #include "structs.h"
 #include "globals.h"
 
-float func_800AF910(float, float);
-float func_801021B0(float, float);
+float gameAtan2f(float, float);
+float sqrtf(float, float);
 
 int func_800965DC(signed char arg0, signed char arg1) {
     float z;
@@ -16,8 +16,8 @@ int func_800965DC(signed char arg0, signed char arg1) {
     int result;
     x = arg0;
     y = arg1;
-    z = (float)((double)func_800AF910(y, x) * D_801347D0);
-    w = func_801021B0(x * x + y * y, x);
+    z = (float)((double)gameAtan2f(y, x) * D_801347D0);
+    w = sqrtf(x * x + y * y, x);
     p = &D_801224CC; result = 0; while (1) { if (p->unk0 < w && w < p->unk4 && p->unk8 <= z) { result = p->unkC; break; } p++; if (p == (Struct_D_801224CC *)&D_8012263C) break; }
     return result;
 }

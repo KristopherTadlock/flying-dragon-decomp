@@ -8,7 +8,7 @@ void func_80099650_func_8033DEA0(s32);
 void func_800AE9E4_func_8033DEA0(void);
 void func_800AE02C_func_8033DEA0(void);
 void func_80098A80_func_8033DEA0(s32, s32);
-void func_80096450_func_8033DEA0(s32);
+void gameWaitFrames_func_8033DEA0(s32);
 void func_800A0374_func_8033DEA0(s32);
 void func_8033DFCC_func_8033DEA0(s32, s32, s32);
 void func_8033D21C_func_8033DEA0(s32, s32, s32, s32, s32);
@@ -28,7 +28,7 @@ void func_8033DEA0(s32 arg0, s32 arg1) {
     func_800AE9E4_func_8033DEA0();
     func_800AE02C_func_8033DEA0();
     func_80098A80_func_8033DEA0(0, 0);
-    func_80096450_func_8033DEA0(1);
+    gameWaitFrames_func_8033DEA0(1);
     func_800A0374_func_8033DEA0(7);
     func_8033DFCC_func_8033DEA0(arg0, 3, 2);
     func_8033D21C_func_8033DEA0(arg0, 0x18, 0x28, 0x3F, 1);

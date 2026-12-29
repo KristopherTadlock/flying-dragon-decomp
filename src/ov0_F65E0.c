@@ -17,7 +17,7 @@ extern void func_800C1F70_func_8036DA50(s32 *, s32, s32, s32, s32, s32, s32);
 extern void func_800AEA3C_func_8036DA50(s32 *, s32, s32, u16 *);
 extern void func_800995AC_func_8036DA50(s32, s32);
 extern void func_800AC384_func_8036DA50(s32);
-extern void func_80096450_func_8036DA50(s32);
+extern void gameWaitFrames_func_8036DA50(s32);
 extern void func_80099650_func_8036DA50(s32);
 extern void func_80098A80_func_8036DA50(s32, s32);
 s32 func_8036DA50(s32 arg0) {
@@ -66,7 +66,7 @@ s32 func_8036DA50(s32 arg0) {
         buf[3] = var_s0 == 0 ? 0xF3 : 0xFFFA;
         buf[4] = 0xFFFC;
         func_800AEA3C_func_8036DA50(&D_80208290_func_8036DA50, 10, 14, buf);
-        func_80096450_func_8036DA50(1);
+        gameWaitFrames_func_8036DA50(1);
     }
     func_800AC384_func_8036DA50(0x1F);
     func_80099650_func_8036DA50(12);
@@ -88,7 +88,7 @@ s32 func_80098E70_func_8036DD14(s32);
 void func_80098E8C_func_8036DD14(void);
 void func_800A1CF4_func_8036DD14(void *);
 s32 func_800AEC04_func_8036DD14(s32, s32, s32);
-void func_80115F10_func_8036DD14(void *, s32);
+void longjmp_func_8036DD14(void *, s32);
 s32 func_8036B4DC(s32);
 s32 func_8036E150(s32, u16 *, s32 *);
 s32 func_8036F70C(u16 *, s32, s32);
@@ -154,12 +154,12 @@ s32 func_8036DD14(void) {
             func_80098E70_func_8036DD14(2);
             func_800AEC04_func_8036DD14(0x12D, 0, 0);
             func_80098E8C_func_8036DD14();
-            func_80115F10_func_8036DD14(D_8016B3D0_func_8036DD14, 1);
+            longjmp_func_8036DD14(D_8016B3D0_func_8036DD14, 1);
         }
         func_80098E70_func_8036DD14(2);
         func_800AEC04_func_8036DD14(D_8020C038_func_8036DD14 == 0 ? 0x22 : 0x2A, 0, 0);
         func_80098E8C_func_8036DD14();
-        if (func_8036B4DC(D_8020C038_func_8036DD14) == 0) func_80115F10_func_8036DD14(D_8016B3D0_func_8036DD14, 1);
+        if (func_8036B4DC(D_8020C038_func_8036DD14) == 0) longjmp_func_8036DD14(D_8016B3D0_func_8036DD14, 1);
     }
     return result;
 }

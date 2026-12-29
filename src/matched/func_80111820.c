@@ -13,7 +13,7 @@
 
 int func_80111820(char *a0, short *a1) {
     char *s0; int ret; int v;
-    v = func_801021C0(1);
+    v = osSetIntMask(1);
     s0 = (char *)(*((void**)((char*)(a0)+0x8)));
     if (s0 != 0) {
         func_80107D70(s0);
@@ -24,6 +24,6 @@ int func_80111820(char *a0, short *a1) {
         *a1 = -1;
         ret = 0;
     }
-    func_801021C0(v);
+    osSetIntMask(v);
     return ret;
 }

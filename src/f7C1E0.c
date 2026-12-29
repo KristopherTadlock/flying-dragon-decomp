@@ -2,13 +2,13 @@
 #include "structs.h"
 #include "globals.h"
 #include "prototypes.h"
-s32 func_801021C0_func_801115E0();
+s32 osSetIntMask_func_801115E0();
 void func_80107D70_func_801115E0(char*);
 void func_80107DA0_func_801115E0(char*,char**);
-s32 func_801021C0_func_8011168C();
+s32 osSetIntMask_func_8011168C();
 void func_80107D70_func_8011168C(char*);
 void func_80107DA0_func_8011168C(char*,char**);
-s32 func_801021C0_func_80111820();
+s32 osSetIntMask_func_80111820();
 void func_80107D70_func_80111820(char*);
 void func_80107DA0_func_80111820(char*,char**);
 void func_80115780_func_80111820(u8*, u8*, s32);
@@ -17,7 +17,7 @@ void func_80111920_func_801119F4(char*,Struct_D_8012ACC4*,s32);
 void func_80111974_func_801119F4(char*,s32);
 void func_80107D70_func_80111B5C(char*);
 void func_80107DA0_func_80111B5C(char*,char**);
-void func_801116FC_func_80111B5C(void*,s16*,s32);
+void __alAddEvent_func_80111B5C(void*,s16*,s32);
 void func_801133E0_func_80111B5C(void*,char*,s32,s32);
 void func_80115E20_func_80111B5C(s32,char*,s16);
 
@@ -33,7 +33,7 @@ void func_801115E0(Struct_D_8012C3C4*a0,short a1){
 Struct_D_801224CC*s0;
 Struct_D_801224CC*s1;
 Struct_D_8012C3C4 v;
-(v.unk0)=func_801021C0_func_801115E0(1);
+(v.unk0)=osSetIntMask_func_801115E0(1);
 s0=(*((Struct_D_801224CC**)((char*)(a0)+0x8)));
 while(s0!=0){
 s1=(*((Struct_D_801224CC**)((char*)(s0))));
@@ -44,7 +44,7 @@ func_80107DA0_func_801115E0(s0,a0);
 }
 s0=s1;
 }
-func_801021C0_func_801115E0((v.unk0));
+osSetIntMask_func_801115E0((v.unk0));
 }
 
 /* Converted wave179 w1 tranche 9: local struct/extern views replaced
@@ -59,7 +59,7 @@ void func_8011168C(char *a0) {
     char *node;
     char *next;
     int saved;
-    saved = func_801021C0_func_8011168C(1);
+    saved = osSetIntMask_func_8011168C(1);
     node = (*((char**)((char*)(a0)+0x8)));
     while (node != 0) {
         next = (*((char**)((char*)(node))));
@@ -67,7 +67,7 @@ void func_8011168C(char *a0) {
         func_80107DA0_func_8011168C(node, a0);
         node = next;
     }
-    func_801021C0_func_8011168C(saved);
+    osSetIntMask_func_8011168C(saved);
 }
 
 /* NON_MATCHING candidate (wave184 w5) -- NOT matched. Piece: src/f7C1E0.c.
@@ -75,12 +75,12 @@ void func_8011168C(char *a0) {
  *
  * __alAddEvent [tentative identification,
  * docs/libultra-identification.md]
- * void func_801116FC(void *queue, s16 *evt, s32 delta)
+ * void __alAddEvent(void *queue, s16 *evt, s32 delta)
  * (prototype: include/prototypes.h:1126; evt is really a 16-byte
  * event record, s16* is the modal converted-decl type.)
  *
  * Inserts a timed event into a delta-time queue (74 call sites
- * across the audio code). Under interrupt mask (func_801021C0(1),
+ * across the audio code). Under interrupt mask (osSetIntMask(1),
  * restored on every exit): takes a node from the queue's free list
  * (silently drops the event if none), unlinks it
  * (func_80107D70), copies the 16-byte event into node+0xC
@@ -109,16 +109,16 @@ typedef struct {
 } ALEventQueue;
 
 #ifdef NON_MATCHING
-void func_801116FC(void *queueArg, s16 *evt, s32 delta) {
+void __alAddEvent(void *queueArg, s16 *evt, s32 delta) {
     ALEventQueue *queue = (ALEventQueue *)queueArg;
     ALEventNode *node;
     ALEventNode **prevSlot;
-    s32 oldMask = func_801021C0(1);
+    s32 oldMask = osSetIntMask(1);
     s32 immediate = (delta == 0x7FFFFFFF);
 
     node = queue->freeList;
     if (node == NULL) {
-        func_801021C0(oldMask);
+        osSetIntMask(oldMask);
         return;
     }
     func_80107D70((char *)node);
@@ -141,10 +141,10 @@ void func_801116FC(void *queueArg, s16 *evt, s32 delta) {
         delta -= cur->delta;
         prevSlot = &cur->next;
     }
-    func_801021C0(oldMask);
+    osSetIntMask(oldMask);
 }
 #else
-#pragma GLOBAL_ASM("asm/nonmatchings/f7C1E0/func_801116FC.s")
+#pragma GLOBAL_ASM("asm/nonmatchings/f7C1E0/__alAddEvent.s")
 #endif
 
 /* Converted wave179 w1 tranche 9: local struct/extern views replaced
@@ -158,7 +158,7 @@ void func_801116FC(void *queueArg, s16 *evt, s32 delta) {
 
 int func_80111820(char *a0, short *a1) {
     char *s0; int ret; int v;
-    v = func_801021C0_func_80111820(1);
+    v = osSetIntMask_func_80111820(1);
     s0 = (char *)(*((void**)((char*)(a0)+0x8)));
     if (s0 != 0) {
         func_80107D70_func_80111820(s0);
@@ -169,7 +169,7 @@ int func_80111820(char *a0, short *a1) {
         *a1 = -1;
         ret = 0;
     }
-    func_801021C0_func_80111820(v);
+    osSetIntMask_func_80111820(v);
     return ret;
 }
 
@@ -301,5 +301,5 @@ void func_80111B5C(char *arg0, char *arg1, int a2) {
     func_801133E0_func_80111B5C((*((void**)((char*)(arg0)+0x14))), arg1, 0, a2);
     (*((s16*)((char*)(&(local))))) = 5;
     (*((char**)((char*)(&(local))+0x4))) = arg1;
-    func_801116FC_func_80111B5C(((char*)((char*)(arg0)+0x48)), &local, a2);
+    __alAddEvent_func_80111B5C(((char*)((char*)(arg0)+0x48)), &local, a2);
 }

@@ -17,7 +17,7 @@ extern u8 D_803577B4_func_8034D570[];
 extern u8 D_803577F0_func_8034D570[];
 extern void func_800CB6A0_func_8034D570(s32, u8 *);
 extern s32 func_8034D48C_func_8034D570(u8 *, s32);
-extern s32 func_80098B28_func_8034D570(void);
+extern s32 gameRand_func_8034D570(void);
 void func_8034D570(s32 arg0, s32 arg1, Arg_func_8034D570 *arg2, Out_func_8034D570 *arg3, s32 arg4) {
     s32 count;
     s32 i;
@@ -60,7 +60,7 @@ void func_8034D570(s32 arg0, s32 arg1, Arg_func_8034D570 *arg2, Out_func_8034D57
         break;
     }
     if (count != 0) {
-        s32 idx = func_80098B28_func_8034D570() % count;
+        s32 idx = gameRand_func_8034D570() % count;
         arg3->unk0 = entries[idx].unk4;
         arg3->unk4 = entries[idx].unk8;
     }

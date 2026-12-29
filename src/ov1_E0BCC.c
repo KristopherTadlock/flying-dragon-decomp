@@ -8,7 +8,7 @@ extern s32 D_8013F97C_func_8034CDCC;
 extern s32 D_8013F980_func_8034CDCC;
 extern s32 D_8013F974_func_8034CDCC;
 void func_800A56BC_func_8034CDCC(s32);
-void func_80096450_func_8034CDCC(s32);
+void gameWaitFrames_func_8034CDCC(s32);
 void func_8033B754_func_8034CDCC(s32);
 void func_8034CDCC(void) {
     s32 i;
@@ -18,7 +18,7 @@ void func_8034CDCC(void) {
     func_800A56BC_func_8034CDCC(0x10);
     i = 0;
 loop:
-    func_80096450_func_8034CDCC(0);
+    gameWaitFrames_func_8034CDCC(0);
     if (D_8020C038_func_8034CDCC == 0) { v0 = D_8013F97C_func_8034CDCC; } else { v0 = D_8013F984_func_8034CDCC; }
     if (D_8020C038_func_8034CDCC == 0) { v1 = D_8013F974_func_8034CDCC & 0xFFFF; } else { v1 = D_8013F980_func_8034CDCC & 0xFFFF; }
     v0 |= v1;
@@ -31,15 +31,15 @@ loop:
        
 extern s32 D_802082BC_func_8034CEDC; extern s32 D_802082C0_func_8034CEDC; extern s32 D_802082A4_func_8034CEDC;
 extern void func_80098E8C_func_8034CEDC(void); extern void func_800AE02C_func_8034CEDC(void);
-extern void func_80098A80_func_8034CEDC(s32, s32); extern void func_80096450_func_8034CEDC(s32);
+extern void func_80098A80_func_8034CEDC(s32, s32); extern void gameWaitFrames_func_8034CEDC(s32);
 extern void func_8034CF94_func_8034CEDC(void); extern void func_8034D094_func_8034CEDC(void);
 extern void func_800A59BC_func_8034CEDC(s32, s32, s32, s32, s32, void (*)(void), void (*)(void), s32, s32);
 void func_8034CEDC(void) {
     func_80098E8C_func_8034CEDC(); D_802082A4_func_8034CEDC = D_802082BC_func_8034CEDC = 0; func_800AE02C_func_8034CEDC();
-    func_80098A80_func_8034CEDC(0, 0); func_80096450_func_8034CEDC(0);
+    func_80098A80_func_8034CEDC(0, 0); gameWaitFrames_func_8034CEDC(0);
     func_800A59BC_func_8034CEDC(4, 0, 0, 0, 0, func_8034CF94_func_8034CEDC, func_8034D094_func_8034CEDC, 0, 0);
     func_80098E8C_func_8034CEDC(); D_802082A4_func_8034CEDC = D_802082C0_func_8034CEDC = 0; func_800AE02C_func_8034CEDC();
-    func_80098A80_func_8034CEDC(0, 0); func_80096450_func_8034CEDC(0);
+    func_80098A80_func_8034CEDC(0, 0); gameWaitFrames_func_8034CEDC(0);
 }
 
 

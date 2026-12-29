@@ -18,7 +18,7 @@ s32 func_8010E414(char *arg0, u16 *arg1, u8 arg2, u8 arg3) {
     s32 unk48;
     u16 *ptr;
     if (arg2 == 0 && arg3 == D_801343F4 && (*((s32*)((char*)(arg0)+0x8))) == D_801343F0) {
-        func_8010C710(&D_8020EB00, arg1, 0x100);
+        bcopy(&D_8020EB00, arg1, 0x100);
         return 0;
     }
     if ((*((u8*)((char*)(arg0)+0x65))) != 0) {
@@ -33,10 +33,10 @@ s32 func_8010E414(char *arg0, u16 *arg1, u8 arg2, u8 arg3) {
     }
     for (i = 0, ptr = arg1; i < 8; i++) {
         if (arg2 == 1) {
-            func_8010E6F0((*((s32*)((char*)(arg0)+0x4))), (*((s32*)((char*)(arg0)+0x8))), (u16)((*((s32*)((char*)(arg0)+0x54))) + (arg3 << 3) + i), ptr, 0);
-            ret = func_8010E6F0((*((s32*)((char*)(arg0)+0x4))), (*((s32*)((char*)(arg0)+0x8))), (u16)((*((s32*)((char*)(arg0)+0x58))) + (arg3 << 3) + i), ptr, 0);
+            __osPfsWriteRam((*((s32*)((char*)(arg0)+0x4))), (*((s32*)((char*)(arg0)+0x8))), (u16)((*((s32*)((char*)(arg0)+0x54))) + (arg3 << 3) + i), ptr, 0);
+            ret = __osPfsWriteRam((*((s32*)((char*)(arg0)+0x4))), (*((s32*)((char*)(arg0)+0x8))), (u16)((*((s32*)((char*)(arg0)+0x58))) + (arg3 << 3) + i), ptr, 0);
         } else {
-            ret = func_8010E940((*((s32*)((char*)(arg0)+0x4))), (*((s32*)((char*)(arg0)+0x8))), (u16)((*((s32*)((char*)(arg0)+0x54))) + (arg3 << 3) + i), ptr);
+            ret = __osPfsReadRam((*((s32*)((char*)(arg0)+0x4))), (*((s32*)((char*)(arg0)+0x8))), (u16)((*((s32*)((char*)(arg0)+0x54))) + (arg3 << 3) + i), ptr);
         }
         if (ret != 0) {
             return ret;
@@ -49,7 +49,7 @@ s32 func_8010E414(char *arg0, u16 *arg1, u8 arg2, u8 arg3) {
         ret = func_8010DB70(ptr, len);
         if ((u8)ret != ((u8 *)arg1)[1]) {
             for (i = 0, ptr = arg1; i < 8; i++) {
-                func_8010E940((*((s32*)((char*)(arg0)+0x4))), (*((s32*)((char*)(arg0)+0x8))), (u16)((*((s32*)((char*)(arg0)+0x58))) + (arg3 << 3) + i), ptr);
+                __osPfsReadRam((*((s32*)((char*)(arg0)+0x4))), (*((s32*)((char*)(arg0)+0x8))), (u16)((*((s32*)((char*)(arg0)+0x58))) + (arg3 << 3) + i), ptr);
                 ptr += 16;
             }
             ret = func_8010DB70((u16 *)((u8 *)arg1 + (unk48 << 1)), len);
@@ -57,13 +57,13 @@ s32 func_8010E414(char *arg0, u16 *arg1, u8 arg2, u8 arg3) {
                 return 3;
             }
             for (i = 0, ptr = arg1; i < 8; i++) {
-                func_8010E6F0((*((s32*)((char*)(arg0)+0x4))), (*((s32*)((char*)(arg0)+0x8))), (u16)((*((s32*)((char*)(arg0)+0x54))) + (arg3 << 3) + i), ptr, 0);
+                __osPfsWriteRam((*((s32*)((char*)(arg0)+0x4))), (*((s32*)((char*)(arg0)+0x8))), (u16)((*((s32*)((char*)(arg0)+0x54))) + (arg3 << 3) + i), ptr, 0);
                 ptr += 16;
             }
         }
     }
     D_801343F4 = arg3;
-    func_8010C710(arg1, &D_8020EB00, 0x100);
+    bcopy(arg1, &D_8020EB00, 0x100);
     D_801343F0 = (*((s32*)((char*)(arg0)+0x8)));
     return 0;
 }

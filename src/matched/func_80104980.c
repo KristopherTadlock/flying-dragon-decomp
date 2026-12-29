@@ -8,4 +8,4 @@
 
  
 /* osViSwapBuffer (func_80104980): Queue a framebuffer for display at the next retrace. */
-void osViSwapBuffer(int a) { int s = func_8010B2F0(); (D_801343B4->unk4) = a; (D_801343B4->unk0) |= 0x10; func_8010B310(s); }
+void osViSwapBuffer(int a) { int s = __osDisableInt(); (D_801343B4->unk4) = a; (D_801343B4->unk0) |= 0x10; __osRestoreInt(s); }

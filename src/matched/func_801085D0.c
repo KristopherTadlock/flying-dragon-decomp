@@ -9,5 +9,5 @@
 void func_801085D0(char *arg0) {
     s16 sp18[8];
     sp18[0] = 0x11;
-    func_801116FC(arg0 + 0x48, sp18, 0);
+    __alAddEvent(arg0 + 0x48, sp18, 0);
 }

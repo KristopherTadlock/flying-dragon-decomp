@@ -7,4 +7,4 @@
 
 
 /* guNormalize (func_8010BE00): Normalise a 3-vector in place. */
-void guNormalize(float *x, float *y, float *z) { float len = 1.0f / func_801021B0(*x * *x + *y * *y + *z * *z); *x *= len; *y *= len; *z *= len; }
+void guNormalize(float *x, float *y, float *z) { float len = 1.0f / sqrtf(*x * *x + *y * *y + *z * *z); *x *= len; *y *= len; *z *= len; }

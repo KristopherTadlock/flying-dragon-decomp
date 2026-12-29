@@ -16,7 +16,7 @@ extern s32 D_802082A8;
 extern s32 D_802082BC;
 extern s32 D_8020AAA4;
 extern s32 D_8035E77C;
-extern void func_80096450(s32);
+extern void gameWaitFrames(s32);
 extern void func_800995AC(s32, s32);
 extern void func_80099650(s32);
 extern void func_8009F9A8(s32);
@@ -57,7 +57,7 @@ s32 func_80321920(void) {
     timer = 0;
     state = 0;
     while (1) {
-        func_80096450(0);
+        gameWaitFrames(0);
         switch (state) {
         default:
             break;

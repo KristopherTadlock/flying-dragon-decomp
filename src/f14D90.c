@@ -2,11 +2,11 @@
 #include "structs.h"
 #include "globals.h"
 #include "prototypes.h"
-void func_800AA1EC_main(s32);
+void mainThreadEntry_main(s32);
 void osCreateThread_main(Struct_D_8013431C*,s32,s32,s32,s32,s32);
 void osStartThread_main(Struct_D_80134320*);
 void osInitialize_main(void);
-void func_8009B170_func_800AA1EC(s32);
+void gameThreadEntry_func_800AA1EC(s32);
 void osCreateThread_func_800AA1EC(Struct_D_8013431C*,s32,s32,s32,s32,s32);
 void osStartThread_func_800AA1EC(Struct_D_80134320*);
 void osCreatePiManager_func_800AA1EC(s32, void*, void*, s32);
@@ -26,7 +26,7 @@ void osStartThread_func_800AABF0(Struct_D_80134320*);
 
 void main(void) {
     osInitialize_main();
-    osCreateThread_main(&D_8016D550, 1, func_800AA1EC_main, 0, &D_8016F8B0, 1);
+    osCreateThread_main(&D_8016D550, 1, mainThreadEntry_main, 0, &D_8016F8B0, 1);
     osStartThread_main(&D_8016D550);
 }
 
@@ -37,9 +37,9 @@ void main(void) {
 
 
 
-void func_800AA1EC(s32 arg0) {
+void mainThreadEntry(s32 arg0) {
     osCreatePiManager_func_800AA1EC(0x96, D_80181D78, D_80181CB0, 0x32);
-    osCreateThread_func_800AA1EC(D_8016D700, 3, func_8009B170_func_800AA1EC, arg0, D_801718B0, 5);
+    osCreateThread_func_800AA1EC(D_8016D700, 3, gameThreadEntry_func_800AA1EC, arg0, D_801718B0, 5);
     osStartThread_func_800AA1EC(D_8016D700);
     while (1) {
     }

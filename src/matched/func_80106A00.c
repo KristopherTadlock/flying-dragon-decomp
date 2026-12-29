@@ -23,7 +23,7 @@ s32 func_80106A00(Struct_80106A00Pfs *pfs, s32 fileNo, Struct_80106A00State *sta
             return ret;
         }
     }
-    ret = func_8010E940(pfs->unk4, pfs->unk8, (pfs->unk5C + fileNo) & 0xFFFF, &dir);
+    ret = __osPfsReadRam(pfs->unk4, pfs->unk8, (pfs->unk5C + fileNo) & 0xFFFF, &dir);
     if (ret != 0) {
         return ret;
     }
@@ -51,7 +51,7 @@ s32 func_80106A00(Struct_80106A00Pfs *pfs, s32 fileNo, Struct_80106A00State *sta
     state->unk0 = count << 8;
     state->unk8 = dir.unk4;
     state->unk4 = dir.unk0;
-    func_8010C710(dir.unk10, state->unkE, 0x10);
-    func_8010C710(dir.unkC, state->unkA, 4);
+    bcopy(dir.unk10, state->unkE, 0x10);
+    bcopy(dir.unkC, state->unkA, 4);
     return 0;
 }

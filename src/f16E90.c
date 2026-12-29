@@ -3,7 +3,7 @@
 #include "globals.h"
 #include "prototypes.h"
 void func_800ABF20_func_800AC290(u8, s32);
-s32 func_80096450_func_800AC30C();
+s32 gameWaitFrames_func_800AC30C();
 void func_800ABC0C_func_800AC30C(u8, u8);
 void func_800ABD30_func_800AC30C(u8);
 void func_800ABF74_func_800AC30C(u8);
@@ -44,9 +44,9 @@ void func_800AC30C(unsigned char arg0, unsigned char arg1) {
     if (arg1 != D_80129B84[arg0]) {
         p[1] = &D_80129B84[arg0];
         func_800ABF74_func_800AC30C(arg0);
-        func_80096450_func_800AC30C(1);
+        gameWaitFrames_func_800AC30C(1);
         func_800ABD30_func_800AC30C(arg0);
-        func_80096450_func_800AC30C(1);
+        gameWaitFrames_func_800AC30C(1);
         *p[1] = arg1;
         func_800ABC0C_func_800AC30C(arg0, arg1);
     }

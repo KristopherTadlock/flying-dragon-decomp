@@ -8,5 +8,5 @@
 
 
 void func_800C8FB0(void) {
-    D_8020A7E8 = func_800AF910((D_8013F790.unk0) - (D_8013F790.unkC), (D_8013F790.unk8) - (D_8013F790.unk14)) * D_80135BC0 - D_80135BC8;
+    D_8020A7E8 = gameAtan2f((D_8013F790.unk0) - (D_8013F790.unkC), (D_8013F790.unk8) - (D_8013F790.unk14)) * D_80135BC0 - D_80135BC8;
 }

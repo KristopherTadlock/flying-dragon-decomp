@@ -123,7 +123,7 @@ void func_8034F0C4(s32 arg0) {
 
        
 typedef struct { char pad[0x4000]; } W_func_8034F7D4;
-s32 func_80096450_func_8034F7D4();
+s32 gameWaitFrames_func_8034F7D4();
 s32 func_800967CC_func_8034F7D4();
 s32 func_80098E70_func_8034F7D4();
 s32 func_80098E8C_func_8034F7D4();
@@ -246,7 +246,7 @@ loop_1:
         func_80098E70_func_8034F7D4(0);
     }
 loop_11:
-    func_80096450_func_8034F7D4(0);
+    gameWaitFrames_func_8034F7D4(0);
     if (D_8020C038_func_8034F7D4 == 0) {
         loc_func_8034F7D4.temp_v0 = D_8013F97C_func_8034F7D4;
     } else {

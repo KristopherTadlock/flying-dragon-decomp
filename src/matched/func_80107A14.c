@@ -20,14 +20,14 @@ int osPfsInit(int a0, char *s, int a2) {
     v = func_8010EB70(s, 0xFE);
     if (v == 2) v = func_8010EB70(s, 0x80);
     if (v != 0) return v;
-    v = func_8010E940(a0, a2, 0x400, buf);
+    v = __osPfsReadRam(a0, a2, 0x400, buf);
     if (v == 2) v = 4;
     if (v != 0) return v;
     if (buf[0x1F] == 0xFE) return 0xB;
     v = func_8010EB70(s, 0x80);
     if (v == 2) v = 4;
     if (v != 0) return v;
-    v = func_8010E940(a0, a2, 0x400, buf);
+    v = __osPfsReadRam(a0, a2, 0x400, buf);
     if (v == 2) v = 4;
     if (v != 0) return v;
     if (buf[0x1F] != 0x80) return 0xB;

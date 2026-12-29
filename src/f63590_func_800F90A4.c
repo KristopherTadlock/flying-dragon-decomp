@@ -2,8 +2,8 @@
 #include "structs.h"
 #include "globals.h"
 #include "prototypes.h"
-f32 func_800AF910_func_800F90A4(f32, f32);
-f32 func_801021B0_func_800F90A4(f32);
+f32 gameAtan2f_func_800F90A4(f32, f32);
+f32 sqrtf_func_800F90A4(f32);
 f32 cosf_func_800F90A4(f32);
 f32 sinf_func_800F90A4(f32);
 
@@ -14,8 +14,8 @@ f32 sinf_func_800F90A4(f32);
 void func_800F90A4(f32 arg0, f32 arg1, f32 arg2) {
     f32 dist;
     f32 ang;
-    dist = func_801021B0_func_800F90A4(arg0 * arg0 + arg2 * arg2);
-    ang = func_800AF910_func_800F90A4(arg2, arg0) * 180.0 / 3.141592653589793;
+    dist = sqrtf_func_800F90A4(arg0 * arg0 + arg2 * arg2);
+    ang = gameAtan2f_func_800F90A4(arg2, arg0) * 180.0 / 3.141592653589793;
     ang = 180.0 - D_8020AD5C->unk28 + ang;
     if (ang < 0.0) {
         ang += 360.0;

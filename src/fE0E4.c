@@ -5,7 +5,7 @@
 s32 func_800AC384_func_800A34E4();
 s32 func_80096730_func_800A3F24(s32, s32, s32);
 void* func_80122324_func_800A3F24(s32);
-s32 func_80096450_func_800A3F98();
+s32 gameWaitFrames_func_800A3F98();
 s32 func_8011C920_func_800A4338();
 
 /* Converted wave173 w1 tranche 3: local typedefs/externs replaced by
@@ -83,13 +83,13 @@ void func_800A3F98(void) {
     i = 0;
     do {
         D_80122450.unkC = D_80122450.unkD = D_80122450.unkE = D_80122450.unkF = i;
-        func_80096450_func_800A3F98(0);
+        gameWaitFrames_func_800A3F98(0);
         i += 0x40;
         if (i < 0xC0) continue;
         break;
     } while (1);
     D_80122450.unkC = D_80122450.unkD = D_80122450.unkE = D_80122450.unkF = 0xFF;
-    func_80096450_func_800A3F98(0);
+    gameWaitFrames_func_800A3F98(0);
     D_80122450.unk0 = 0;
 }
 
@@ -102,7 +102,7 @@ void func_800A3F98(void) {
  * Fade/reset sequence. Sets the rectangle at D_80122450 to
  * {0xFF, 0, 0, 0, 0x140, 0xF0} (s16s) with colour bytes +0xC..+0xF
  * zero, then ramps the colour bytes 0, step, 2*step, ... while
- * below 0x100-step, calling func_80096450(0) (frame wait) per step.
+ * below 0x100-step, calling gameWaitFrames(0) (frame wait) per step.
  * Then sets the colour bytes to 0xFF, waits a frame, zeroes
  * D_8013FB10/D_8013FB40/D_8013FA00/D_8013FCD4, writes -1 to the
  * first word of each of the D_801224C4 fighter records (stride
@@ -135,7 +135,7 @@ void func_800A4044(s32 step) {
             D_80122450.unkE = (u8)v;
             D_80122450.unkD = (u8)v;
             D_80122450.unkC = (u8)v;
-            func_80096450(0);
+            gameWaitFrames(0);
         }
         v = 0;
     }
@@ -143,7 +143,7 @@ void func_800A4044(s32 step) {
     D_80122450.unkE = 0xFF;
     D_80122450.unkD = 0xFF;
     D_80122450.unkC = 0xFF;
-    func_80096450(0);
+    gameWaitFrames(0);
     D_8013FB10 = 0;
     D_8013FB40 = 0;
     D_8013FA00 = 0;
@@ -151,7 +151,7 @@ void func_800A4044(s32 step) {
     for (i = v; i < D_801224C4; i++) {
         *(s32 *)((char *)D_801224C0 + i * 0x2D8) = -1;
     }
-    func_80096450(0);
+    gameWaitFrames(0);
 }
 #else
 #pragma GLOBAL_ASM("asm/nonmatchings/fE0E4/func_800A4044.s")

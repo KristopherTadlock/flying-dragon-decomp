@@ -2,10 +2,10 @@
 #include "structs.h"
 #include "globals.h"
 #include "prototypes.h"
-void func_8010C710_func_80106A00(void*, void*, s32);
+void bcopy_func_80106A00(void*, void*, s32);
 s32 func_8010E340_func_80106A00(char*);
 s32 func_8010E414_func_80106A00(char*,u16*,u8,u8);
-s32 func_8010E940_func_80106A00(s32, s32, s32, void*);
+s32 __osPfsReadRam_func_80106A00(s32, s32, s32, void*);
 s32 func_8010EB70_func_80106A00(char*,u8);
 
 /* Converted wave182 w1 tranche 12: typed reconstruction; local
@@ -29,7 +29,7 @@ s32 func_80106A00(Struct_80106A00Pfs *pfs, s32 fileNo, Struct_80106A00State *sta
             return ret;
         }
     }
-    ret = func_8010E940_func_80106A00(pfs->unk4, pfs->unk8, (pfs->unk5C + fileNo) & 0xFFFF, &dir);
+    ret = __osPfsReadRam_func_80106A00(pfs->unk4, pfs->unk8, (pfs->unk5C + fileNo) & 0xFFFF, &dir);
     if (ret != 0) {
         return ret;
     }
@@ -57,7 +57,7 @@ s32 func_80106A00(Struct_80106A00Pfs *pfs, s32 fileNo, Struct_80106A00State *sta
     state->unk0 = count << 8;
     state->unk8 = dir.unk4;
     state->unk4 = dir.unk0;
-    func_8010C710_func_80106A00(dir.unk10, state->unkE, 0x10);
-    func_8010C710_func_80106A00(dir.unkC, state->unkA, 4);
+    bcopy_func_80106A00(dir.unk10, state->unkE, 0x10);
+    bcopy_func_80106A00(dir.unkC, state->unkA, 4);
     return 0;
 }

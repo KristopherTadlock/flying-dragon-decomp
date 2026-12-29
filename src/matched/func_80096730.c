@@ -12,14 +12,14 @@
 int func_80096730(int a0, int a1, int a2) {
     char buf[0x18];
     int v;
-    v = func_801021C0(1);
+    v = osSetIntMask(1);
     if (a2 != 0) {
         if (a2 & 1) {
             a2++;
         }
-        func_80102260(a1, a2);
+        osInvalDCache(a1, a2);
         func_80102310(buf, 0, 0, a0, a1, a2, &D_80181D98);
         osRecvMesg(&D_80181D98, 0, 1);
     }
-    return func_801021C0(v);
+    return osSetIntMask(v);
 }

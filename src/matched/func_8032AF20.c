@@ -5,7 +5,7 @@ extern s32 D_8020C038;
 extern s32 D_80355034;
 extern s32 D_8035EB60;
 extern s32 D_8035EB68[];
-void func_80096450(s32);
+void gameWaitFrames(s32);
 void func_800AC384(s32);
 void func_8031F450(void);
 void func_80326EA8(s32 *, s32, s32);
@@ -14,7 +14,7 @@ s32 func_8032AF20(void) {
     s32 s0;
     s32 ret;
     while (1) {
-        func_80096450(0);
+        gameWaitFrames(0);
         func_8034A2A8();
         if (D_8020C038 == 0) {
             s0 = D_8013F97C;

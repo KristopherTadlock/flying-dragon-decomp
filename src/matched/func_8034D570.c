@@ -15,7 +15,7 @@ extern u8 D_803577B4[];
 extern u8 D_803577F0[];
 extern void func_800CB6A0(s32, u8 *);
 extern s32 func_8034D48C(u8 *, s32);
-extern s32 func_80098B28(void);
+extern s32 gameRand(void);
 void func_8034D570(s32 arg0, s32 arg1, Arg *arg2, Out *arg3, s32 arg4) {
     s32 count;
     s32 i;
@@ -58,7 +58,7 @@ void func_8034D570(s32 arg0, s32 arg1, Arg *arg2, Out *arg3, s32 arg4) {
         break;
     }
     if (count != 0) {
-        s32 idx = func_80098B28() % count;
+        s32 idx = gameRand() % count;
         arg3->unk0 = entries[idx].unk4;
         arg3->unk4 = entries[idx].unk8;
     }

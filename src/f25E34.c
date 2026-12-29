@@ -3,37 +3,37 @@
 #include "globals.h"
 #include "prototypes.h"
 s32 func_800BAEC4_func_800BB234(u8);
-s32 func_80098B28_func_800BB5EC(void);
+s32 gameRand_func_800BB5EC(void);
 s32 func_800BB9C4_func_800BC174();
 s32 func_800BBB78_func_800BC174();
 s32 func_800BBFD8_func_800BC174();
-s32 func_80096450_func_800BC344();
+s32 gameWaitFrames_func_800BC344();
 s32 func_800AB910_func_800BC344(s32);
 s32 func_800AB9B4_func_800BC344(void);
 void func_800C2270_func_800BC344(s32, s32, s32, s32, s32);
 s32 func_800C2300_func_800BC3C4(s32, s32, s32, s32, s32, s32);
 s32 func_800BB768_func_800BC400();
-s32 func_80096450_func_800BC400();
+s32 gameWaitFrames_func_800BC400();
 s32 func_800AB910_func_800BC400(s32);
 s32 func_800AB9B4_func_800BC400(void);
 void func_800C2270_func_800BC400(s32, s32, s32, s32, s32);
 s32 func_800C2300_func_800BC4B0(s32, s32, s32, s32, s32, s32);
-s32 func_80096450_func_800BC4EC();
+s32 gameWaitFrames_func_800BC4EC();
 s32 func_800AB910_func_800BC4EC(s32);
 s32 func_800AB9B4_func_800BC4EC(void);
 void func_800C2270_func_800BC4EC(s32, s32, s32, s32, s32);
 s32 func_800C2300_func_800BC53C(s32, s32, s32, s32, s32, s32);
-s32 func_80096450_func_800BC578();
+s32 gameWaitFrames_func_800BC578();
 s32 func_800AB910_func_800BC578(s32);
 s32 func_800AB9B4_func_800BC578(void);
 void func_800C2270_func_800BC578(s32, s32, s32, s32, s32);
 s32 func_800C2300_func_800BC630(s32, s32, s32, s32, s32, s32);
-s32 func_80096450_func_800BC66C();
+s32 gameWaitFrames_func_800BC66C();
 s32 func_800AB910_func_800BC66C(s32);
 s32 func_800AB9B4_func_800BC66C(void);
 void func_800C2270_func_800BC66C(s32, s32, s32, s32, s32);
 s32 func_800C2300_func_800BC740(s32, s32, s32, s32, s32, s32);
-s32 func_80096450_func_800BC77C();
+s32 gameWaitFrames_func_800BC77C();
 s32 func_800AB910_func_800BC77C(s32);
 s32 func_800AB9B4_func_800BC77C(void);
 void func_800C2270_func_800BC77C(s32, s32, s32, s32, s32);
@@ -90,8 +90,8 @@ int func_800BB234(void) {
 
 
 int func_800BB5EC(int a0) {
-    int x = func_80098B28_func_800BB5EC();
-    int y = func_80098B28_func_800BB5EC();
+    int x = gameRand_func_800BB5EC();
+    int y = gameRand_func_800BB5EC();
     x = (x + y) >> 8;
     if (a0 == 0) return 0;
     return x % a0;
@@ -244,7 +244,7 @@ void func_800BC21C(s32 arg0, char *arg1) {
 
 void func_800BC344(void) {
     func_800AB910_func_800BC344(D_8012C498[(*((u8*)&D_802091EC))]);
-    func_80096450_func_800BC344(1);
+    gameWaitFrames_func_800BC344(1);
     func_800AB9B4_func_800BC344();
     {
         int v;
@@ -279,7 +279,7 @@ void func_800BC400(void) {
     int y;
     x = func_800BB768_func_800BC400();
     func_800AB910_func_800BC400(D_8012C4F0[(*((s32*)((char*)(((char*)&D_8012C3C4+(x)*12)))))]);
-    func_80096450_func_800BC400(1);
+    gameWaitFrames_func_800BC400(1);
     func_800AB9B4_func_800BC400();
     y = D_8012C4C4[(*((s32*)((char*)(((char*)&D_8012C3C4+(x)*12)))))];
     func_800C2270_func_800BC400(((char*)&D_80208290), 4, 0x14, y + 0xC000, 0xC);
@@ -302,7 +302,7 @@ void func_800BC4B0(void) {
 
 void func_800BC4EC(void) {
     func_800AB910_func_800BC4EC(0x11);
-    func_80096450_func_800BC4EC(1);
+    gameWaitFrames_func_800BC4EC(1);
     func_800AB9B4_func_800BC4EC();
     func_800C2270_func_800BC4EC(&D_80208290, 4, 0x14, 0xC013, 0xC);
 }
@@ -326,7 +326,7 @@ void func_800BC578(void) {
     int v;
     int x;
     func_800AB910_func_800BC578(D_8012C574[*D_80209204]);
-    func_80096450_func_800BC578(1);
+    gameWaitFrames_func_800BC578(1);
     func_800AB9B4_func_800BC578();
     if (D_8020C294 == 0) {
         v = 0;
@@ -359,7 +359,7 @@ void func_800BC66C(void) {
     int v;
     int temp;
     func_800AB910_func_800BC66C(D_8012C968[*D_80209218]);
-    func_80096450_func_800BC66C(1);
+    gameWaitFrames_func_800BC66C(1);
     func_800AB9B4_func_800BC66C();
     if (*D_80209218 == 0) {
         v = 0;
@@ -388,7 +388,7 @@ void func_800BC77C(void) {
     int x;
     int v;
     func_800AB910_func_800BC77C(D_8012CB78[*D_80209218]);
-    func_80096450_func_800BC77C(1);
+    gameWaitFrames_func_800BC77C(1);
     func_800AB9B4_func_800BC77C();
     x = *D_80209210 - 9;
     v = D_8012C994[x][*D_80209204];

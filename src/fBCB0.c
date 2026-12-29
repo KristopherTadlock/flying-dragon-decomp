@@ -2,7 +2,7 @@
 #include "structs.h"
 #include "globals.h"
 #include "prototypes.h"
-s32 func_80096450_func_800A1760();
+s32 gameWaitFrames_func_800A1760();
 void func_80098BE4_func_800A1760(s16*, s16*, s16*, s16*);
 void func_80096B24_func_800A1870(Struct_D_801288C4*,s32,Struct_8020FE80*);
 void func_800B28A0_func_800A1C10(char*,s32);
@@ -24,7 +24,7 @@ void func_800A1760(int arg0) {
     int a;
     int b;
     int c;
-    func_80096450_func_800A1760(arg0);
+    gameWaitFrames_func_800A1760(arg0);
     if (D_8020FED8 == 1 && D_8020C104 == 0 && ((*((s32*)&D_8013F974)) & 0x10001000)) {
         a = (*((s32*)&D_8013F970));
         b = (*((s32*)&D_8013F974));

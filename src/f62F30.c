@@ -6,7 +6,7 @@ void func_800DC480_func_800F8330(void);
 s32 func_800ED978_func_800F8330();
 s32 func_800D60E8_func_800F83C4();
 void func_800D6210_func_800F83C4(s16*, s8, s8, s32);
-f32 func_801021B0_func_800F83C4(f32);
+f32 sqrtf_func_800F83C4(f32);
 
 /* Converted wave173 w1 tranche 3: local typedefs/externs replaced by
    shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
@@ -46,7 +46,7 @@ void func_800F83C4(s32 arg0) {
     D_8020AD70->unk84 = v0;
     D_8020AD74->unk47 += v0 + 0xF;
     D_8020AD74->unk47 = v0 >> 1;
-    v0 = (s32)func_801021B0_func_800F83C4((f32)(v0 * 0x2D));
+    v0 = (s32)sqrtf_func_800F83C4((f32)(v0 * 0x2D));
     if (D_8020AD74->unk47 >= v0) D_8020AD74->unk47 = v0;
     if (D_8020FE80.unk54 == 0) {
         a0b = D_8020AD74->unk47;

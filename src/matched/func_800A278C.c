@@ -14,7 +14,7 @@ void func_800A278C(s32 arg0) {
     while (D_8016B430 < D_8016B43E) {
         func_800A52B0();
         if (D_8012312C != -1) {
-            func_80096450(D_8016B450);
+            gameWaitFrames(D_8016B450);
             if (!(D_8016B458 & 1) && (D_8013F97C & 0x10001000)) {
                 if (arg0 != 0xB) {
                     func_80098E8C();
@@ -33,7 +33,7 @@ void func_800A278C(s32 arg0) {
                             D_8016B430++;
                         }
                         osSetThreadPri(0, 5);
-                        func_80096450(0x24);
+                        gameWaitFrames(0x24);
                         D_8016B464 = 0;
                         D_8016B45C = 1;
                     }

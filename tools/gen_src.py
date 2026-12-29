@@ -13,7 +13,7 @@ import re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
-# Readability renames (wave184, docs/renames.json): matched sources and
+# Readability renames (wave184/185, docs/renames.json): matched sources and
 # shared headers use canonical libultra names; the inventory, registries
 # and split asm still use func_/D_ address names. Generation translates
 # canonical -> address name before the aliasing logic below (which is
@@ -233,7 +233,7 @@ def main():
             if grp:
                 # TU group piece: hand-maintained source verbatim
                 (ROOT / "src" / f"{pname}.c").write_text(
-                    (ROOT / "src" / "tu" / f"{grp['name']}.c").read_text())
+                    to_new_names((ROOT / "src" / "tu" / f"{grp['name']}.c").read_text()))
                 continue
             parts = ['#include "common.h"', ""]
             # Converted matched files (wave171 header pilot) use the
@@ -467,9 +467,11 @@ def main():
                 elif (ROOT / "src" / "nonmatching" / f"{f['name']}.c").exists():
                     # NON_MATCHING registry (docs/non-matching.json): clean
                     # C under #ifdef, GLOBAL_ASM in the matching build.
-                    parts.append((ROOT / "src" / "nonmatching" / f"{f['name']}.c").read_text().rstrip())
+                    parts.append(to_new_names((ROOT / "src" / "nonmatching" / f"{f['name']}.c").read_text()).rstrip())
                 else:
-                    parts.append(f'#pragma GLOBAL_ASM("asm/nonmatchings/{pname}/{f["name"]}.s")')
+                    # wave185: splat emits the canonical name (symbol_addrs.txt)
+                    asm_name = RENAMES.get(f["name"], f["name"])
+                    parts.append(f'#pragma GLOBAL_ASM("asm/nonmatchings/{pname}/{asm_name}.s")')
                 parts.append("")
             if uses_shared_headers or uses_prototypes:
                 # prototypes.h adoption is whole-piece (wave181 w1):
@@ -557,7 +559,7 @@ def main():
         json.dumps(section_sizes, indent=1, sort_keys=True) + "\n"
     )
     (ROOT / "flyingdragon.yaml").write_text(yaml)
-    # wave184 renames: per-caller aliases take the canonical prefix;
+    # wave184/185 renames: per-caller aliases take the canonical prefix;
     # every renamed function also gets its address name defined at the
     # same address for asm jal sites, and a canonical definition that
     # was aliased away (exception neighbour) gets the canonical name

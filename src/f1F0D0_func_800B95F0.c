@@ -2,7 +2,7 @@
 #include "structs.h"
 #include "globals.h"
 #include "prototypes.h"
-s32 func_80098B28_func_800B95F0(void);
+s32 gameRand_func_800B95F0(void);
 s32 func_800B98A0_func_800B95F0(char*);
 void func_800B9C8C_func_800B95F0(char*,u8,s32);
 
@@ -28,7 +28,7 @@ int func_800B95F0(int arg0, int arg1) {
     case 0:
         switch (arg1) {
         case 0:
-            t = func_80098B28_func_800B95F0() % 100 < 20 ? 1 : 0;
+            t = gameRand_func_800B95F0() % 100 < 20 ? 1 : 0;
             if (t) {
                 func_800B9C8C_func_800B95F0(((u8*)((char*)(&(s)))), 1, 0);
                 ret = func_800B98A0_func_800B95F0(((u8*)((char*)(&(s))))) & 0xFF;
@@ -52,7 +52,7 @@ int func_800B95F0(int arg0, int arg1) {
     case 1:
         switch (arg1) {
         case 0:
-            t = func_80098B28_func_800B95F0() % 100 < 20 ? 1 : 0;
+            t = gameRand_func_800B95F0() % 100 < 20 ? 1 : 0;
             if (t) {
                 func_800B9C8C_func_800B95F0(((u8*)((char*)(&(s)))), 0, 0);
                 ret = func_800B98A0_func_800B95F0(((u8*)((char*)(&(s))))) & 0xFF;

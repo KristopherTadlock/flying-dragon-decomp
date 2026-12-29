@@ -11,7 +11,7 @@ s32 func_80098E70(s32);
 void func_80098E8C(void);
 void func_800A1CF4(void *);
 s32 func_800AEC04(s32, s32, s32);
-void func_80115F10(void *, s32);
+void longjmp(void *, s32);
 s32 func_8036B4DC(s32);
 s32 func_8036E150(s32, u16 *, s32 *);
 s32 func_8036F70C(u16 *, s32, s32);
@@ -77,12 +77,12 @@ s32 func_8036DD14(void) {
             func_80098E70(2);
             func_800AEC04(0x12D, 0, 0);
             func_80098E8C();
-            func_80115F10(D_8016B3D0, 1);
+            longjmp(D_8016B3D0, 1);
         }
         func_80098E70(2);
         func_800AEC04(D_8020C038 == 0 ? 0x22 : 0x2A, 0, 0);
         func_80098E8C();
-        if (func_8036B4DC(D_8020C038) == 0) func_80115F10(D_8016B3D0, 1);
+        if (func_8036B4DC(D_8020C038) == 0) longjmp(D_8016B3D0, 1);
     }
     return result;
 }

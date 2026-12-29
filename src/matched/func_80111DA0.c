@@ -21,7 +21,7 @@ void func_80111DA0(char *a3) {
                 if ((*((s32*)((char*)(a3)+0x84))) != -1) (*((s32*)((char*)(a3)+0x84))) = (*((s32*)((char*)(a3)+0x84))) - 1;
             }
             (msg.unk0) = 0;
-            func_801116FC((char *)a3 + 0x48, &msg, (*((s32*)((char*)(a3)+0x24))) * sp24);
+            __alAddEvent((char *)a3 + 0x48, &msg, (*((s32*)((char*)(a3)+0x24))) * sp24);
         }
     }
 }

@@ -22,7 +22,7 @@ void func_800AEA3C(s32 *, s32, s32, u16 *);
 void func_80350FC4(s32, s32, s16);
 void func_803513CC(s32, s32, s32);
 void func_80351188(s32);
-void func_80096450(s32);
+void gameWaitFrames(s32);
 void func_800AC384(s32);
 s32 func_80350C9C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     struct S *p;
@@ -62,7 +62,7 @@ loop_3:
     func_803513CC(8, 7, acc);
     func_80351188(0);
 loop_12:
-    func_80096450(1);
+    gameWaitFrames(1);
     v = arg0 == 0 ? D_8013F97C : D_8013F984;
     if (!(v & 0x4004)) {
         if ((v & 0x300) && arg3 != 0) {

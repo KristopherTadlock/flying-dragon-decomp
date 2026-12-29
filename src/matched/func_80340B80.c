@@ -6,7 +6,7 @@ extern s32 D_8035FB40;
 extern s32 D_8035FB44;
 extern s32 D_8036599C;
 extern s32 D_803659B8;
-u32 func_80098B28(void);
+u32 gameRand(void);
 s32 func_803431A8(s32);
 s32 func_8034358C(void);
 struct Big { char x[0x578]; };
@@ -19,28 +19,28 @@ s32 func_80340B80(void) {
         return 0;
     }
     if (func_803431A8(0x34) == 0) {
-        s32 v2 = func_80098B28() % 100 < 10 ? 1 : 0;
+        s32 v2 = gameRand() % 100 < 10 ? 1 : 0;
         if (v2 != 0 && D_803659B8 >= 3 && D_8035FB40 < 0x63) {
             D_8036599C = 1;
             return 0;
         }
     }
     if (func_803431A8(0x7B) == 0) {
-        s32 v2 = func_80098B28() % 100 < 10 ? 1 : 0;
+        s32 v2 = gameRand() % 100 < 10 ? 1 : 0;
         if (v2 != 0 && D_803659B8 >= 3 && D_8035FB44 < 0x63) {
             D_8036599C = 2;
             return 0;
         }
     }
     if (func_803431A8(0x24) == 0) {
-        s32 v2 = func_80098B28() % 100 < 5 ? 1 : 0;
+        s32 v2 = gameRand() % 100 < 5 ? 1 : 0;
         if (v2 != 0 && D_803659B8 >= 4 && D_8035FB40 < 0x63) {
             D_8036599C = 3;
             return 0;
         }
     }
     if (func_803431A8(0x8B) == 0) {
-        s32 v2 = func_80098B28() % 100 < 5 ? 1 : 0;
+        s32 v2 = gameRand() % 100 < 5 ? 1 : 0;
         if (v2 != 0 && D_803659B8 >= 4 && D_8035FB44 < 0x63) {
             D_8036599C = 4;
             return 0;
@@ -48,7 +48,7 @@ s32 func_80340B80(void) {
     }
     v = func_8034358C();
     if (v != 0) {
-        s32 v2 = func_80098B28() % 100 < v * 10 ? 1 : 0;
+        s32 v2 = gameRand() % 100 < v * 10 ? 1 : 0;
         if (v2 != 0) {
             i = 0;
             if (D_803659B8 >= 2) {

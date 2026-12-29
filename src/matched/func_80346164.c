@@ -6,7 +6,7 @@ extern s32 D_8035E764;
 extern s32 D_80208290;
 extern s32 D_803574AC[];
 extern u16 D_80353834[];
-s32 func_80098B28(void);
+s32 gameRand(void);
 void func_800ADAC4(void *, s32, s32, s32, s32, s32);
 void func_800C1F70(void *, s32, s32, s32, s32, s32, s32);
 void func_8031F22C(s32, s32, s32, s32);
@@ -18,7 +18,7 @@ void func_80346164(s32 arg0) {
         val = D_8035E134;
     }
     if (val == 8) {
-        D_8035E764 = func_80098B28() % 7;
+        D_8035E764 = gameRand() % 7;
         if (arg0 == 0) {
             func_800ADAC4(&D_80208290, 6, 0x10, 0x10, 2, 0xFFFF);
             func_800C1F70(&D_80208290, 6, 0x10, D_80353834[D_803574AC[D_8035E764]], 0, 0, 0);

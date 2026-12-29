@@ -20,7 +20,7 @@ extern s32 D_802082A4;
 void func_80099650(s32);
 void func_800AE02C(void);
 void func_80098A80(s32, s32);
-void func_80096450(s32);
+void gameWaitFrames(s32);
 void func_800A0374(s32);
 void func_800ADA54(char *);
 void func_800967CC(char *, s32, s32);
@@ -36,7 +36,7 @@ void func_803287F4(s32 arg0) {
             func_80099650(0x60);
             func_800AE02C();
             func_80098A80(0, 0);
-            func_80096450(0);
+            gameWaitFrames(0);
             func_800A0374(D_80355118[D_8035EB58]);
         } else {
             func_800AE02C();
@@ -49,7 +49,7 @@ void func_803287F4(s32 arg0) {
         func_80098E8C();
         func_800AE02C();
         func_80098A80(0, 0);
-        func_80096450(0);
+        gameWaitFrames(0);
         func_800A0374(D_80355118[D_8035EB58]);
     }
     if (arg0 != 2) {

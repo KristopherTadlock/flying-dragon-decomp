@@ -14,7 +14,7 @@ void func_800BC66C(void) {
     int v;
     int temp;
     func_800AB910(D_8012C968[*D_80209218]);
-    func_80096450(1);
+    gameWaitFrames(1);
     func_800AB9B4();
     if (*D_80209218 == 0) {
         v = 0;

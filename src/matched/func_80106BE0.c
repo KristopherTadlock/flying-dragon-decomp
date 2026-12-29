@@ -19,7 +19,7 @@ s32 func_80106BE0(Struct_80106BE0A *arg0, u16 arg1, s32 arg2, char *arg3, char *
         return ret;
     }
     for (i = 0; i < arg0->unk50; i++) {
-        ret = func_8010E940(arg0->unk4, arg0->unk8, (u16)(arg0->unk5C + i), &buf);
+        ret = __osPfsReadRam(arg0->unk4, arg0->unk8, (u16)(arg0->unk5C + i), &buf);
         if (ret != 0) {
             return ret;
         }

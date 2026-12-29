@@ -31,7 +31,7 @@ float func_80113740(int n) {
  *
  * __alSynStartVoice [tentative identification,
  * docs/libultra-identification.md]
- * void func_80113790(void *synth, SoundView *sound, s32 arg2,
+ * void __alSynStartVoice(void *synth, SoundView *sound, s32 arg2,
  *                    f32 arg3, s16 arg4, u8 arg5, u8 arg6, s32 arg7)
  * (no prototype in include/prototypes.h; 6 call sites in the seq
  * event processors. Argument types from the asm loads: arg4 lh,
@@ -88,7 +88,7 @@ typedef struct {
 } ALVoiceStartEvent;          /* size 0x1C */
 
 #ifdef NON_MATCHING
-void func_80113790(void *synth, SoundView *sound, s32 arg2, f32 arg3,
+void __alSynStartVoice(void *synth, SoundView *sound, s32 arg2, f32 arg3,
                    s16 arg4, u8 arg5, u8 arg6, s32 arg7) {
     ALVoiceStartEvent *evt;
     void *handlerObj;
@@ -117,5 +117,5 @@ void func_80113790(void *synth, SoundView *sound, s32 arg2, f32 arg3,
     handler(handlerObj, 3, evt, sound);
 }
 #else
-#pragma GLOBAL_ASM("asm/nonmatchings/f7E340/func_80113790.s")
+#pragma GLOBAL_ASM("asm/nonmatchings/f7E340/__alSynStartVoice.s")
 #endif

@@ -24,7 +24,7 @@ void func_8009D438(void *arg0, s32 arg1) {
         func_8009C314(0);
         g = D_801696C8; D_801696C8 = g + 1; (*((u32*)((char*)(g)))) = 0xE9000000; (*((u32*)((char*)(g)+0x4))) = 0;
         g = D_801696C8; D_801696C8 = g + 1; (*((u32*)((char*)(g)))) = 0xB8000000; (*((u32*)((char*)(g)+0x4))) = 0;
-        func_801045C0();
+        osWritebackDCacheAll();
         func_8009C1A8(((char*)&D_801698D0 + (D_80123128) * 88), base, ((s32)((char *)D_801696C8 - (char *)base) >> 3) * 8, 4, arg1);
     }
     goto block_end;
@@ -42,7 +42,7 @@ block_else:
         }
         g = D_801696C8; D_801696C8 = g + 1; (*((u32*)((char*)(g)))) = 0xE9000000; (*((u32*)((char*)(g)+0x4))) = 0;
         g = D_801696C8; D_801696C8 = g + 1; (*((u32*)((char*)(g)))) = 0xB8000000; (*((u32*)((char*)(g)+0x4))) = 0;
-        func_801045C0();
+        osWritebackDCacheAll();
         func_8009C1A8(((char*)&D_80169E80 + (D_80123128) * 88), base, ((s32)((char *)D_801696C8 - (char *)base) >> 3) * 8, 4, arg1);
     }
 block_end:

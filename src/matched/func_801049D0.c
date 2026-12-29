@@ -11,8 +11,8 @@
 int osViGetCurrentFramebuffer(void) {
     register int s0;
     int unk4;
-    s0 = func_8010B2F0();
+    s0 = __osDisableInt();
     unk4 = D_801343B0->unk4;
-    func_8010B310(s0);
+    __osRestoreInt(s0);
     return unk4;
 }

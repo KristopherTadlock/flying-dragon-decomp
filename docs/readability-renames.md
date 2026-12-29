@@ -97,3 +97,66 @@ objects, `make split` clean, and the full ROM byte-identical
 - `D_8000031C` -> `osAppNMIBuffer`
 - `D_80134298` -> `osClockRate`
 - `D_80134320` -> `__osRunningThread`
+
+## Wave185 tranche 2
+
+52 more functions and 3 globals, same mechanism as wave184
+(`docs/renames.json` is the map; inventory/registries/piece filenames
+keep address names). Selection: asm-documented high-confidence
+libultra/libc names, tentative libultra identifications whose matched
+or NON_MATCHING bodies now prove the semantics, and game functions
+with proven semantics (descriptive `game*` names, not claimed
+original). `tools/gen_src.py` now also translates NON_MATCHING and TU
+sources and emits canonical GLOBAL_ASM filenames for plain unmatched
+functions, so a fresh `make split` (symbol_addrs.txt carries the new
+names) links unchanged.
+
+Game (descriptive, semantics from matched bodies/callers):
+`func_80096450` waits on the retrace message queue and advances the
+frame counter -> `gameWaitFrames`; `func_80098B28` is
+abs(guRandom()) -> `gameRand`; `func_80098B58` is
+gameRand() % (n+1) -> `gameRandBelow`; `func_8009B170` is the
+priority-5 thread entry created by the bootstrap thread ->
+`gameThreadEntry`; `func_800AA1EC` is the thread entry main creates
+(PI manager, game thread, idle loop) -> `mainThreadEntry`;
+`func_800AF910` is the table atan2(y, x) -> `gameAtan2f`.
+
+Libultra/libc promoted from tentative: `guRandom` (seed recurrence,
+sole caller gameRand), `__alSeqGetByte`, `__osPfsCheckSum`,
+`__osPfsReadRam`/`__osPfsWriteRam` (matched read body, mirror write,
+23/12 callers), `__alAddEvent`, `__alSynStartVoice`, `__alFxSend`
+(matched body), `bcopy` (src,dst order proven by callers),
+`osSetIntMask` (semantics certain; public name chosen over the
+internal alias noted in src/asm), and the IDO runtime helpers
+`__ull_rshift`, `__ull_div`, `__ll_lshift`, `__ll_div`, `__ll_mod`,
+`__ll_rshift` (operation uniquely determined by the asm; the
+ambiguous rem/mod and mul pairs were left alone). Confident
+identifications now renamed whether matched, NON_MATCHING or
+asm-only: `sqrtf`, `osInvalDCache`, `osInvalICache`,
+`osWritebackDCache(All)`, `bzero`, `bcmp`, `setjmp`, `longjmp`,
+`guLookAtHiliteF`, `guMtxL2F`, `osPfsAllocateFile`, `osPfsChecker`,
+`osPfsDeleteFile`, `osPfsReadWriteFile`, `alAudioFrame`, `alSeqNew`,
+`__osDisableInt`, `__osRestoreInt`, `__osException`,
+`__osEnqueueAndYield`, `__osEnqueueThread`, `__osPopThread`,
+`__osDispatchThread`, `__osViSwapContext`, `osGetCount`,
+`__osSetSR`, `__osGetSR`, `__osSetFpcCsr`, `__osSetCompare`.
+
+Globals: `D_801342A0` -> `__osGlobalIntMask` (merged/rewritten by
+osSetIntMask), `D_80134318` -> `__osRunQueue` (run-queue head),
+`D_8013431C` -> `__osThreadList` (all-threads list head linked by
+osCreateThread).
+
+Struct fields: `OSThread` (next/priority/queue/tlnext/state/flags/
+id/a0/sp/ra/fpcsr/pc/cause/sr), `OSPfs` (status/queue/channel/
+dirPage/inodePage/banks) and `Mtx` (intPart/fracPart) added to
+`include/structs.h` with proven offsets; osCreateThread,
+osStartThread and osPfsDeleteFile use the named fields (inline casts,
+no locals, to keep IDO codegen byte-identical).
+
+Verification (wave185): gen_src regenerated; all 428 generated C
+pieces recompiled with IDO 5.3 at established flags, every piece
+`.text` byte-identical to the pre-rename object; `make verify`
+byte-identical ROM (SHA-1 5472fe1dcaaacaecba8d1bed8eab4a2146e58665).
+Asm-only renames were verified against locally renamed split-asm
+files (the form `make split` will emit from symbol_addrs.txt);
+split itself was not re-run in the scratch copy.

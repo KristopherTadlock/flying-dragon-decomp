@@ -4,7 +4,7 @@
 #include "structs.h"
 #include "globals.h"
 
-void func_80096450(int);
+void gameWaitFrames(int);
 void func_800AE9E4(void);
 int func_800C2300(int *, int, int, int, int, int);
 void func_800C4D24(int, int);
@@ -19,7 +19,7 @@ void func_800C4B54(int arg0, int arg1, int arg2) {
             if (arg2 != 0) {
                 func_800FF440();
             } else {
-                func_80096450(1);
+                gameWaitFrames(1);
             }
             if (func_800C2300(&D_80208290, D_8020A730, D_8020A734, D_8020A738, D_8020A73C, D_8020A740) != 0) {
                 break;
@@ -39,7 +39,7 @@ void func_800C4B54(int arg0, int arg1, int arg2) {
         if (arg2 != 0) {
             func_800FF440();
         } else {
-            func_80096450(1);
+            gameWaitFrames(1);
         }
     }
     if (arg1 >= 0) {

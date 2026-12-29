@@ -31,11 +31,11 @@ int func_801074A0(int arg0, char *arg1, int arg2) {
     if (result != 0) {
         return result;
     }
-    result = func_8010E940((*((s32*)((char*)(arg1)+0x4))), (*((s32*)((char*)(arg1)+0x8))), 1, &sp48);
+    result = __osPfsReadRam((*((s32*)((char*)(arg1)+0x4))), (*((s32*)((char*)(arg1)+0x8))), 1, &sp48);
     if (result != 0) {
         return result;
     }
-    func_8010DBE4(&sp48, &sp6A, &sp68);
+    __osPfsCheckSum(&sp48, &sp6A, &sp68);
     sp44 = &sp48;
     if ((*((u16*)((char*)(&(sp48))+0x1C))) != sp6A || (*((u16*)((char*)(&(sp48))+0x1E))) != sp68) {
         result = func_8010E030(arg1, &sp48);
@@ -57,7 +57,7 @@ int func_801074A0(int arg0, char *arg1, int arg2) {
             return 0xB;
         }
     }
-    func_8010C710(sp44, ((char*)((char*)(arg1)+0xC)), 0x20);
+    bcopy(sp44, ((char*)((char*)(arg1)+0xC)), 0x20);
     (*((s32*)((char*)(arg1)+0x4C))) = ((u8 *)sp44)[0x1B];
     (*((u8*)((char*)(arg1)+0x64))) = ((u8 *)sp44)[0x1A]; temp = (*((u8*)((char*)(arg1)+0x64)));
     (*((s32*)((char*)(arg1)+0x60))) = temp * 2 + 3;
@@ -65,11 +65,11 @@ int func_801074A0(int arg0, char *arg1, int arg2) {
     (*((s32*)((char*)(arg1)+0x54))) = 8;
     (*((s32*)((char*)(arg1)+0x58))) = temp * 8 + 8;
     (*((s32*)((char*)(arg1)+0x5C))) = (*((s32*)((char*)(arg1)+0x58))) + temp * 8;
-    result = func_8010E940((*((s32*)((char*)(arg1)+0x4))), (*((s32*)((char*)(arg1)+0x8))), 7, (char *)((char*)((char*)(arg1)+0x2C)));
+    result = __osPfsReadRam((*((s32*)((char*)(arg1)+0x4))), (*((s32*)((char*)(arg1)+0x8))), 7, (char *)((char*)((char*)(arg1)+0x2C)));
     if (result != 0) {
         return result;
     }
-    result = func_80105DF0(arg1);
+    result = osPfsChecker(arg1);
     (*((s32*)((char*)(arg1)))) |= 1;
     return result;
 }

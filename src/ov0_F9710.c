@@ -14,7 +14,7 @@ extern struct S_func_80370B80 D_8020FE80_func_80370B80;
 extern u8 D_80375960_func_80370B80[];
 extern u8 D_80375984_func_80370B80[];
 extern u8 D_803759B0_func_80370B80[];
-extern void func_80096450_func_80370B80(s32);
+extern void gameWaitFrames_func_80370B80(s32);
 extern void func_80098A80_func_80370B80(s32, s32);
 extern s32 func_80098E70_func_80370B80(s32);
 extern void func_80099650_func_80370B80(s32);
@@ -45,7 +45,7 @@ s32 func_80370B80(void) {
     if (D_80182000_func_80370B80[D_8020C038_func_80370B80].f4 == 1 && D_80182000_func_80370B80[D_8020C038_func_80370B80].f6 == 1) {
         sel = 1;
     }
-    func_80096450_func_80370B80(1);
+    gameWaitFrames_func_80370B80(1);
 loop:
     while (1) {
         if (D_8020C038_func_80370B80 == 0) {
@@ -71,7 +71,7 @@ loop:
             func_800AE038_func_80370B80(D_80208290_func_80370B80, x, y, 8, 0x10, 0x370, 0, 0x76, -0x8000, 0x400, 0x400);
         }
         func_800AE038_func_80370B80(D_80208290_func_80370B80, x, y, 8, 0x10, 0x378, 0, 0x76, -0x8000, 0x400, 0x400);
-        func_80096450_func_80370B80(1);
+        gameWaitFrames_func_80370B80(1);
     }
     if (D_8020C038_func_80370B80 == 0) {
         val = D_8020FE80_func_80370B80.f15C;

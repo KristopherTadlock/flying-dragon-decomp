@@ -28,11 +28,11 @@ s32 func_8010E030(char *arg0, char *arg1) {
     vals[2] = 4;
     vals[3] = 6;
     for (i = 1; i < 4; i++) {
-        ret = func_8010E940((*((s32*)((char*)(arg0)+0x4))), (*((s32*)((char*)(arg0)+0x8))), vals[i], arg1);
+        ret = __osPfsReadRam((*((s32*)((char*)(arg0)+0x4))), (*((s32*)((char*)(arg0)+0x8))), vals[i], arg1);
         if (ret != 0) {
             return ret;
         }
-        func_8010DBE4(arg1, &sp52, &sp50);
+        __osPfsCheckSum(arg1, &sp52, &sp50);
         if ((*((u16*)((char*)(arg1)+0x1C))) == sp52 && (*((u16*)((char*)(arg1)+0x1E))) == sp50) {
             break;
         }
@@ -42,7 +42,7 @@ s32 func_8010E030(char *arg0, char *arg1) {
     }
     for (j = 0; j < 4; j++) {
         if (j != i) {
-            ret = func_8010E6F0((*((s32*)((char*)(arg0)+0x4))), (*((s32*)((char*)(arg0)+0x8))), vals[j], arg1, 1);
+            ret = __osPfsWriteRam((*((s32*)((char*)(arg0)+0x4))), (*((s32*)((char*)(arg0)+0x8))), vals[j], arg1, 1);
             if (ret != 0) {
                 return ret;
             }

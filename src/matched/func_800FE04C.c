@@ -37,7 +37,7 @@ void func_800FE04C(char *arg0, s32 arg1) {
     B((*((char**)&D_8020AD60)), 0x79) = 1;
     dx = F(P(sp1C, 0), 0x34) - F((*((char**)&D_8020AD6C)), 0x18);
     dz = F(P(sp1C, 0), 0x3C) - F((*((char**)&D_8020AD6C)), 0x20);
-    I((*((char**)&D_8020AD70)), 0x80) = (u32)func_801021B0(dx * dx + dz * dz);
+    I((*((char**)&D_8020AD70)), 0x80) = (u32)sqrtf(dx * dx + dz * dz);
     if ((I((*((char**)&D_8020AD6C)), 0x104) & 0x08800000) == 0x08800000 &&
         (I((*((char**)&D_8020AD6C)), 0x104) |= 0x400000, I((*((char**)&D_8020AD74)), 0x148) == 0) &&
         !(B((*((char**)&D_8020AD74)), 0x78) & 4) &&

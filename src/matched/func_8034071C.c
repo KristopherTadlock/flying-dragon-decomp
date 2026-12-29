@@ -14,7 +14,7 @@ extern s32 D_8035A900[];
 extern u16 *D_802092B0;
 void func_800C2270(char *, s32, s32, s32, s32);
 void func_800C2F50(char *, s32, s32, s32);
-void func_80096450(s32);
+void gameWaitFrames(s32);
 void func_80343D70(s32);
 s32 func_800C2300(char *, s32, s32, s32, s32, s32);
 void func_80340890(u16);
@@ -49,7 +49,7 @@ void func_8034071C(Arg arg) {
     func_800C2F50(D_80208290, 4, 0x14, 5);
     D_8035A900[5] = 1;
     while (1) {
-        func_80096450(1);
+        gameWaitFrames(1);
         func_80343D70(0);
         if (func_800C2300(D_80208290, 4, 0x14, 0, 4, 0) != 0) {
             break;

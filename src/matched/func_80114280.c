@@ -10,7 +10,7 @@
 
 void func_80114280(unsigned int mask) {
     register int s;
-    s = func_8010B2F0();
-    D_801342A0 &= ~(mask & ~0x401);
-    func_8010B310(s);
+    s = __osDisableInt();
+    __osGlobalIntMask &= ~(mask & ~0x401);
+    __osRestoreInt(s);
 }

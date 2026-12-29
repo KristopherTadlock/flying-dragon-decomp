@@ -18,5 +18,5 @@ void func_80113FC0(void) {
     *(volatile u32 *)0xA5000510 = temp_a0->unk10;
     func_80114074(temp_a0, (volatile u32 *)0xA5000510);
     *(volatile u32 *)0xA4600010 = 2;
-    D_801342A0 |= 0x100401;
+    __osGlobalIntMask |= 0x100401;
 }

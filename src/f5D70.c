@@ -19,7 +19,7 @@ void osViSetSpecialFeatures_func_8009B170(s32);
 void func_800AA280_func_8009B170(void);
 void func_800AABF0_func_8009B170(char *);
 void func_800A10B0_func_8009B170(char *);
-void func_8009B170(s32 arg0) {
+void gameThreadEntry(s32 arg0) {
     osCreateMesgQueue_func_8009B170(&D_80181D98, &D_80181D90, 1);
     func_800AAE30_func_8009B170();
     func_800AB7E0_func_8009B170(0);
@@ -49,20 +49,20 @@ void func_8009B170(s32 arg0) {
    Exception-view casts where the canonical decl differs from the
    local view this function was matched with. */
 
-void func_80103BE0_func_8009B2A4(int, int);
-void func_80102260_func_8009B2A4(int, int);
+void osInvalICache_func_8009B2A4(int, int);
+void osInvalDCache_func_8009B2A4(int, int);
 void func_80102310(char *, int, int, int, int, int, char *);
-void func_80103C60_func_8009B2A4(int, int);
+void bzero_func_8009B2A4(int, int);
 void osRecvMesg(char *, int, int);
 int func_8009B2A4(int arg0, int arg1) {
     Struct_D_80122990 *s;
     s = &(((Struct_D_80122990*)&D_80122990)[arg0]);
     if (s->unk0 != 0) {
-    func_80103BE0_func_8009B2A4(s->unk4, s->unk8 - s->unk4);
-    func_80102260_func_8009B2A4(s->unkC, s->unk10 - s->unkC);
+    osInvalICache_func_8009B2A4(s->unk4, s->unk8 - s->unk4);
+    osInvalDCache_func_8009B2A4(s->unkC, s->unk10 - s->unkC);
     func_80102310(D_80181DB0, 0, 0, s->unk1C, s->unk0, s->unk20 - s->unk1C, ((char*)&D_80181D98));
     if (s->unk14 != 0) {
-        func_80103C60_func_8009B2A4(s->unk14, s->unk18 - s->unk14);
+        bzero_func_8009B2A4(s->unk14, s->unk18 - s->unk14);
     }
     osRecvMesg(((char*)&D_80181D98), 0, 1);
         return (*(s32 (**)(s32))&s->unk24)(arg1);

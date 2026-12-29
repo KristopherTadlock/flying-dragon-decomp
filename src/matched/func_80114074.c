@@ -14,8 +14,8 @@ void func_80114074(void) {
         s->unk14[idx] = D_8020D594;
         s->unk8++;
         if (*s->unk0 != 0) {
-            int r = func_8010BAE4(s);
-            func_8010BA9C(&D_80134318, r);
+            int r = __osPopThread(s);
+            __osEnqueueThread(&__osRunQueue, r);
         }
     }
 }

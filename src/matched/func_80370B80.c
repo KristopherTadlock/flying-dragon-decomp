@@ -12,7 +12,7 @@ extern struct S D_8020FE80;
 extern u8 D_80375960[];
 extern u8 D_80375984[];
 extern u8 D_803759B0[];
-extern void func_80096450(s32);
+extern void gameWaitFrames(s32);
 extern void func_80098A80(s32, s32);
 extern s32 func_80098E70(s32);
 extern void func_80099650(s32);
@@ -43,7 +43,7 @@ s32 func_80370B80(void) {
     if (D_80182000[D_8020C038].f4 == 1 && D_80182000[D_8020C038].f6 == 1) {
         sel = 1;
     }
-    func_80096450(1);
+    gameWaitFrames(1);
 loop:
     while (1) {
         if (D_8020C038 == 0) {
@@ -69,7 +69,7 @@ loop:
             func_800AE038(D_80208290, x, y, 8, 0x10, 0x370, 0, 0x76, -0x8000, 0x400, 0x400);
         }
         func_800AE038(D_80208290, x, y, 8, 0x10, 0x378, 0, 0x76, -0x8000, 0x400, 0x400);
-        func_80096450(1);
+        gameWaitFrames(1);
     }
     if (D_8020C038 == 0) {
         val = D_8020FE80.f15C;

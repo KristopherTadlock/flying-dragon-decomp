@@ -21,11 +21,11 @@ void func_8010C05C(void) {
     while (1) {
         node = (*((Struct_D_801343C0**)((char*)(D_801343C0))));
         if (node == D_801343C0) {
-            func_80114240(0);
+            __osSetCompare(0);
             D_8020EAB0 = 0;
             return;
         }
-        now = func_8010C6E0();
+        now = osGetCount();
         elapsed = now - D_8020EAB0;
         D_8020EAB0 = now;
         if (elapsed < (node->unk10)) {

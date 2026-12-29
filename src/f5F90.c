@@ -15,8 +15,8 @@ void osCreateThread_func_8009B390(Struct_D_8013431C*,s32,s32,s32,s32,s32);
 void osStartThread_func_8009B390(Struct_D_80134320*);
 void func_8009B70C_func_8009B578(char*,s32);
 s32 osRecvMesg_func_8009B578(Struct_D_80129F40*,s32*,s32);
-s32 func_801021C0_func_8009B634();
-s32 func_801021C0_func_8009B684();
+s32 osSetIntMask_func_8009B634();
+s32 osSetIntMask_func_8009B684();
 s32 osSendMesg_func_8009B70C(char*,void*,s32);
 void func_8009BA34_func_8009B8E0(char*,char*);
 s32 osRecvMesg_func_8009B8E0(Struct_D_80129F40*,s32*,s32);
@@ -120,11 +120,11 @@ void func_8009B578(char *a0) {
 
 int func_8009B634(char *a0, Gfx *a1, int a2) {
     int x;
-    x = func_801021C0_func_8009B634(1);
+    x = osSetIntMask_func_8009B634(1);
     (*((s32*)((char*)(a1)+0x4))) = a2;
     (*((s32*)((char*)(a1)))) = (int)(*((Gfx**)((char*)(a0)+0x668)));
     (*((Gfx**)((char*)(a0)+0x668))) = a1;
-    return func_801021C0_func_8009B634(x);
+    return osSetIntMask_func_8009B634(x);
 }
 
 /* Converted wave179 w1 tranche 9: local struct/extern views replaced
@@ -138,7 +138,7 @@ void func_8009B684(char *arg0, char *arg1) {
     int v;
     cur = (*((char**)((char*)(arg0)+0x668)));
     prev = 0;
-    v = func_801021C0_func_8009B684(1);
+    v = osSetIntMask_func_8009B684(1);
     while (cur != 0) {
         if (cur == arg1) {
             if (prev != 0) {
@@ -151,7 +151,7 @@ void func_8009B684(char *arg0, char *arg1) {
         prev = cur;
         cur = (*((char**)((char*)(cur))));
     }
-    func_801021C0_func_8009B684(v);
+    osSetIntMask_func_8009B684(v);
 }
 
 /* Converted wave179 w1 tranche 9: local struct/extern views replaced
@@ -174,7 +174,7 @@ void func_8009B70C(char *a0, int a1) {
 
 void osRecvMesg_func_8009B75C(void *, char **, u8);
 void osSendMesg_func_8009B75C(void *, void *, u8);
-void func_801045C0_func_8009B75C(void);
+void osWritebackDCacheAll_func_8009B75C(void);
 void func_801045F0_func_8009B75C(void);
 s32 func_80104610_func_8009B75C(void *);
 void func_801047AC_func_8009B75C(void *);
@@ -189,7 +189,7 @@ void func_8009B75C_func_8009B75C(char *obj) {
     state = 0;
     while (1) {
         osRecvMesg_func_8009B75C(((u8*)((char*)(obj)+0x4)), &sp50, 1);
-        func_801045C0_func_8009B75C();
+        osWritebackDCacheAll_func_8009B75C();
         unk = (*((char**)((char*)(obj)+0x66C)));
         if (unk != 0) {
             func_801045F0_func_8009B75C();

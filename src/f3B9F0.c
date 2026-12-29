@@ -11,7 +11,7 @@ void func_800E8744_func_800D1890(void);
 s32 func_800ED978_func_800D1890();
 s32 func_800D07A0_func_800D1A1C();
 s32 func_800D07B4_func_800D1A1C();
-s32 func_80098B58_func_800D1ACC(s32);
+s32 gameRandBelow_func_800D1ACC(s32);
 void func_800D1ACC_func_800D20D8();
 s32 func_800D26BC_func_800D25C8();
 void func_800D1ACC_func_800D35CC();
@@ -211,13 +211,13 @@ void func_800D1ACC(void) {
         a1 += D_8020AD74->unk3FC * 2 + 5;
     }
     if (D_8020AD64->unk190 == 2 || (D_8020AD64->unk190 == 4 && (D_8020AD60->unk1D0 & 0x8000))) {
-        a1 -= func_80098B58_func_800D1ACC(10) * 4;
+        a1 -= gameRandBelow_func_800D1ACC(10) * 4;
         if (a1 < 0) {
             a1 = 0;
         }
     }
     if (D_8020AD64->unk190 == 3 || (D_8020AD64->unk190 == 4 && (D_8020AD60->unk1D0 & 0x4000))) {
-        a1 += func_80098B58_func_800D1ACC(10) * 4;
+        a1 += gameRandBelow_func_800D1ACC(10) * 4;
     }
     D_8020AD60->unk4 = a1;
     if (D_8020FED4 == 0) {

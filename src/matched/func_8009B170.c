@@ -18,7 +18,7 @@ void osViSetSpecialFeatures(s32);
 void func_800AA280(void);
 void func_800AABF0(char *);
 void func_800A10B0(char *);
-void func_8009B170(s32 arg0) {
+void gameThreadEntry(s32 arg0) {
     osCreateMesgQueue(&D_80181D98, &D_80181D90, 1);
     func_800AAE30();
     func_800AB7E0(0);

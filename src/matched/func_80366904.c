@@ -5,7 +5,7 @@ extern u8 D_80375C80; extern u8 D_8012246C; extern u8 D_80122470; extern u8 D_80
 extern s32 D_80123134; extern u32 D_80372860;
 void func_80098A80(); void func_80098AF0(s32); void func_800AE02C(void); void func_80122300(void);
 void func_80368574(s32, void *); void func_80368600(void);
-void func_800995AC(s32, s32); void func_80096450(s32); void func_80099650(s32);
+void func_800995AC(s32, s32); void gameWaitFrames(s32); void func_80099650(s32);
 void func_80366904(void) {
     D_802082A4 = D_802082BC = D_802082C0 = D_80372874 = D_8037286C = D_80372864 = D_80372868 = D_8013FA24 = D_80122460 = 0;
     D_8016B338 = 0;
@@ -21,7 +21,7 @@ void func_80366904(void) {
     D_80123134 = 1;
     D_80372860 = 1;
     func_800995AC(0, 9);
-    func_80096450(0xF);
+    gameWaitFrames(0xF);
     func_80099650(9);
     D_80372860 = 0;
     func_80098A80(0, 0);

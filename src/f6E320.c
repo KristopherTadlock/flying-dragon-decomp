@@ -58,9 +58,9 @@ int guMtxIdent(int a) {
 /* NON_MATCHING candidate (wave184 w5) -- NOT matched. Piece: src/f6E320.c.
  *
  * guMtxL2F [confident identification, docs/libultra-identification.md]
- * void func_801038D8(f32 mf[4][4], Mtx *m)
+ * void guMtxL2F(f32 mf[4][4], Mtx *m)
  * (no prototype in include/prototypes.h -- no jal caller found in ROM;
- * address-taken or dead. Inverse of matched func_80103720 guMtxF2L.)
+ * address-taken or dead. Inverse of matched guMtxF2L guMtxF2L.)
  *
  * Converts a fixed-point Mtx (s16 integer parts, then u16 fraction
  * parts, 0x20 bytes each) to a float 4x4: each element is the s32
@@ -78,7 +78,7 @@ typedef struct {
 } MtxView;
 
 #ifdef NON_MATCHING
-void func_801038D8(f32 mf[4][4], MtxView *m) {
+void guMtxL2F(f32 mf[4][4], MtxView *m) {
     s32 r, c;
     for (r = 0; r < 4; r++) {
         for (c = 0; c < 4; c++) {
@@ -88,5 +88,5 @@ void func_801038D8(f32 mf[4][4], MtxView *m) {
     }
 }
 #else
-#pragma GLOBAL_ASM("asm/nonmatchings/f6E320/func_801038D8.s")
+#pragma GLOBAL_ASM("asm/nonmatchings/f6E320/guMtxL2F.s")
 #endif

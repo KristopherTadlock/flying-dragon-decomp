@@ -15,7 +15,7 @@
 
 void func_800A8BB8(void) {
     s32 v;
-    func_80099728(func_80098B28() % 5);
+    func_80099728(gameRand() % 5);
     func_800FF440();
     func_800FFA98();
     D_80122460 = -1;
@@ -39,7 +39,7 @@ void func_800A8BB8(void) {
             D_80122450.unkF = v;
         }
         if (v >= 0xC4) {
-            func_80096450(1);
+            gameWaitFrames(1);
             continue;
         }
         func_800FF440();

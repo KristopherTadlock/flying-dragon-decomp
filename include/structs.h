@@ -22,6 +22,57 @@ typedef struct OSMesgQueue {
     void **msg;                       /* +0x14 message buffer */
 } OSMesgQueue;
 
+/* libultra thread (wave185): offsets proven by osCreateThread (id,
+   priority, entry pc, arg, stack, state), __osEnqueueThread (next,
+   priority, queue), osStartThread (state, queue) and the asm-documented
+   __osEnqueueAndYield/__osDispatchThread context save/restore. The
+   context register block between +0x18 and +0x118 is left as pads
+   except the slots osCreateThread initialises. */
+typedef struct OSThread {
+    struct OSThread *next;            /* +0x0 queue link */
+    s32 priority;                     /* +0x4 */
+    struct OSThread **queue;          /* +0x8 queue this thread waits on */
+    struct OSThread *tlnext;          /* +0xC all-threads list link */
+    u16 state;                        /* +0x10 1=created 2=runnable 8=waiting */
+    u16 flags;                        /* +0x12 */
+    s32 id;                           /* +0x14 */
+    s32 unk18;                        /* +0x18 zeroed by osCreateThread */
+    u8 pad_1C[0x1C];
+    s64 a0;                           /* +0x38 context $a0 (thread arg) */
+    u8 pad_40[0xB0];
+    s64 sp;                           /* +0xF0 context $sp */
+    u8 pad_F8[0x8];
+    s64 ra;                           /* +0x100 context $ra */
+    u8 pad_108[0x10];
+    s32 fpcsr;                        /* +0x118 context FCR31 */
+    s32 pc;                           /* +0x11C context EPC / entry */
+    u8 pad_120[0x8];
+    s32 cause;                        /* +0x128 context Cause */
+    s32 sr;                           /* +0x12C context Status */
+} OSThread;
+
+/* libultra Controller Pak handle (wave185): offsets proven by
+   osPfsInit (status/queue/channel), osPfsDeleteFile and the
+   __osPfsReadRam/__osPfsWriteRam callers (queue, channel, directory
+   page base, bank count). */
+typedef struct OSPfs {
+    s32 status;                       /* +0x0 */
+    void *queue;                      /* +0x4 message queue */
+    s32 channel;                      /* +0x8 controller channel */
+    u8 pad_C[0x50];
+    s32 dirPage;                      /* +0x5C directory entry page base */
+    s32 inodePage;                    /* +0x60 first inode-table page */
+    u8 banks;                         /* +0x64 */
+    u8 unk65;                         /* +0x65 */
+} OSPfs;
+
+/* libultra fixed-point matrix (wave185): s16 integer parts then u16
+   fraction parts, proven by guMtxF2L/guMtxL2F. */
+typedef struct Mtx {
+    s16 intPart[4][4];                /* +0x00 */
+    u16 fracPart[4][4];               /* +0x20 */
+} Mtx;
+
 /* ==== Struct_801224C0: D_801224C0 (pointer variable, heap) ====
    D_801224C0 is a pointer to 2 heap elements (func_800DC350: AD5C=base+arg0, AD6C=base+arg1; stride 0x2D8 from /0x2D8 index math and +0x2D8 second-element access)
    anchors ['D_801224C0', 'D_8020AD5C', 'D_8020AD6C'], 565 field obs (375 accessed), 25 folded from 2nd element, 97 fields kept, 8 demoted overlaps, 22 offset conflicts */
@@ -1115,7 +1166,7 @@ typedef struct Struct_D_801342F0 {
     s32 unk44;                        /* +0x44 */ /* 1 obs */
 } Struct_D_801342F0; /* emitted size 0x48, lower bound only */
 
-/* D_80134318: 8 field obs, 1 offset conflicts */
+/* __osRunQueue: 8 field obs, 1 offset conflicts */
 typedef struct Struct_D_80134318 {
     u8 unk0[0x4];                     /* +0x0 */ /* struct Node *, 2 obs */
     s32 unk4;                         /* +0x4 */ /* 2 obs */
@@ -1124,7 +1175,7 @@ typedef struct Struct_D_80134318 {
     u16 unk10;                        /* +0x10 */ /* 2 obs */
 } Struct_D_80134318; /* emitted size 0x12, lower bound only */
 
-/* D_8013431C: 19 field obs, 3 offset conflicts */
+/* __osThreadList: 19 field obs, 3 offset conflicts */
 typedef struct Struct_D_8013431C {
     s32 unk0;                         /* +0x0 */ /* 1 obs */
     s32 unk4;                         /* +0x4 */ /* 2 obs */

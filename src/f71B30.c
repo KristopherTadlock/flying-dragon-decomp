@@ -3,7 +3,7 @@
 #include "globals.h"
 #include "prototypes.h"
 s32 func_8010E340_func_80106F30(char*);
-s32 func_8010E940_func_80106F30(s32, s32, s32, void*);
+s32 __osPfsReadRam_func_80106F30(s32, s32, s32, void*);
 s32 func_8010EB70_func_80106F30(char*,u8);
 s32 func_8010E414_func_80107050(char*,u16*,u8,u8);
 
@@ -23,7 +23,7 @@ s32 func_80106F30(char *arg0, s32 *arg1, s32 *arg2) {
         if (ret != 0) return ret;
     }
     for (i = 0; i < (*((s32*)((char*)(arg0)+0x50))); i++) {
-        ret = func_8010E940_func_80106F30((*((s32*)((char*)(arg0)+0x4))), (*((s32*)((char*)(arg0)+0x8))), (u16)((*((s32*)((char*)(arg0)+0x5C))) + i), &local);
+        ret = __osPfsReadRam_func_80106F30((*((s32*)((char*)(arg0)+0x4))), (*((s32*)((char*)(arg0)+0x8))), (u16)((*((s32*)((char*)(arg0)+0x5C))) + i), &local);
         if (ret != 0) return ret;
         if ((*((u16*)((char*)(&(local))+0x4))) != 0 && (*((s32*)((char*)(&(local))))) != 0) count++;
     }
@@ -52,4 +52,4 @@ s32 func_80107050(Struct_Copy104_4 *arg0, u8 *arg1, Struct_Copy2_2 *arg2, Struct
     return 0;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f71B30/func_80107124.s")
+#pragma GLOBAL_ASM("asm/nonmatchings/f71B30/osPfsReadWriteFile.s")

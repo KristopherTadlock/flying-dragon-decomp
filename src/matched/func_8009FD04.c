@@ -17,7 +17,7 @@ void * func_800ADEA8(); /* extern */
 void * func_800AE19C();               /* extern */
 void * func_800AE274();             /* extern */
 void osSetThreadPri();            /* extern */
-int func_801045C0();                            /* extern */
+int osWritebackDCacheAll();                            /* extern */
 
 void func_8009FD04(void) {
     char *sp44;
@@ -48,7 +48,7 @@ void func_8009FD04(void) {
     (*((void**)&D_801696C8)) = temp_v1 + 8;
     M2C_FIELD(temp_v1, s32 *, 4) = 0;
     M2C_FIELD(temp_v1, s32 *, 0) = 0xB8000000;
-    func_801045C0();
+    osWritebackDCacheAll();
     temp_a1 = (D_801696CC << 0xE) + ((char*)&D_801490C8);
     func_8009C1A8(sp44, temp_a1, ((s32) ((char *) (*((void**)&D_801696C8)) - temp_a1) >> 3) * 8, 6, 0);
     if (D_8016B24C != 0) {
@@ -64,7 +64,7 @@ void func_8009FD04(void) {
         (*((void**)&D_801696C8)) = temp_v1 + 8;
         M2C_FIELD(temp_v1, s32 *, 4) = 0;
         M2C_FIELD(temp_v1, s32 *, 0) = 0xB8000000;
-        func_801045C0();
+        osWritebackDCacheAll();
         temp_a1 = (D_801696CC << 0xE) + ((char*)&D_801490C8);
         func_8009C1A8(sp44, temp_a1, ((s32) ((char *) (*((void**)&D_801696C8)) - temp_a1) >> 3) * 8, 4, 0);
     }
@@ -82,7 +82,7 @@ void func_8009FD04(void) {
     (*((void**)&D_801696C8)) = temp_v1 + 8;
     M2C_FIELD(temp_v1, s32 *, 4) = 0;
     M2C_FIELD(temp_v1, s32 *, 0) = 0xB8000000;
-    func_801045C0();
+    osWritebackDCacheAll();
     temp_a1 = (D_801696CC << 0xE) + ((char*)&D_801490C8);
     func_8009C1A8(sp44, temp_a1, ((s32) ((char *) (*((void**)&D_801696C8)) - temp_a1) >> 3) * 8, 6, 0);
     if ((*((u16*)&D_80122450)) == 1) {
@@ -109,7 +109,7 @@ void func_8009FD04(void) {
         (*((void**)&D_801696C8)) = temp_v1 + 8;
         M2C_FIELD(temp_v1, s32 *, 4) = 0;
         M2C_FIELD(temp_v1, s32 *, 0) = 0xB8000000;
-        func_801045C0();
+        osWritebackDCacheAll();
         temp_a1 = (D_801696CC << 0xE) + ((char*)&D_801490C8);
         func_8009C1A8(sp44, temp_a1, ((s32) ((char *) (*((void**)&D_801696C8)) - temp_a1) >> 3) * 8, 6, 0);
     }

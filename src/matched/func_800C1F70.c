@@ -23,7 +23,7 @@ void func_800C1F70(s32 a0, s32 a1, s32 a2, s32 a3, s32 arg4, s32 arg5, s32 *arg6
             return;
         }
         do {
-            func_80096450(1);
+            gameWaitFrames(1);
         } while (func_800C2360(a0, a1, a2, arg4, arg5, D_802092F4) == 0);
         func_801223E8(D_802092B4);
     } else if ((a3 & 0xF000) == 0xE000) {

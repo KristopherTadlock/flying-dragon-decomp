@@ -9,10 +9,10 @@ s32 osRecvMesg_func_8010D080(Struct_D_80129F40*,s32*,s32);
 s32 osSendMesg_func_8010D0C4(char*,void*,s32);
 
 /* __ull_rshift [medium-high confidence]
- * u64 func_8010CD70(u64 a, u64 b)
+ * u64 __ull_rshift(u64 a, u64 b)
  * Compiler-runtime 64-bit logical right shift (dsrlv); args arrive in $a0-$a3, result sign-extended into $v0/$v1 pair per IDO convention. No direct callers found (runtime library member).
  * Asm-only: 64-bit runtime helper; IDO emits calls, not this body, from C. */
-#pragma GLOBAL_ASM("asm/nonmatchings/f77970/func_8010CD70.s")
+#pragma GLOBAL_ASM("asm/nonmatchings/f77970/__ull_rshift.s")
 
 /* __ull_rem [medium confidence]
  * u64 func_8010CD9C(u64 a, u64 b)
@@ -21,16 +21,16 @@ s32 osSendMesg_func_8010D0C4(char*,void*,s32);
 #pragma GLOBAL_ASM("asm/nonmatchings/f77970/func_8010CD9C.s")
 
 /* __ull_div [medium-high confidence]
- * u64 func_8010CDD8(u64 a, u64 b)
+ * u64 __ull_div(u64 a, u64 b)
  * Unsigned 64-bit quotient (ddivu + mflo); break 7 on divide by zero. Called from osInitialize path.
  * Asm-only: 64-bit runtime helper. */
-#pragma GLOBAL_ASM("asm/nonmatchings/f77970/func_8010CDD8.s")
+#pragma GLOBAL_ASM("asm/nonmatchings/f77970/__ull_div.s")
 
 /* __ll_lshift [medium-high confidence]
- * s64 func_8010CE14(s64 a, s64 b)
+ * s64 __ll_lshift(s64 a, s64 b)
  * 64-bit left shift (dsllv).
  * Asm-only: 64-bit runtime helper. */
-#pragma GLOBAL_ASM("asm/nonmatchings/f77970/func_8010CE14.s")
+#pragma GLOBAL_ASM("asm/nonmatchings/f77970/__ll_lshift.s")
 
 /* __ull_mod (probable) [medium confidence]
  * u64 func_8010CE40(u64 a, u64 b)
@@ -39,10 +39,10 @@ s32 osSendMesg_func_8010D0C4(char*,void*,s32);
 #pragma GLOBAL_ASM("asm/nonmatchings/f77970/func_8010CE40.s")
 
 /* __ll_div [medium-high confidence]
- * s64 func_8010CE7C(s64 a, s64 b)
+ * s64 __ll_div(s64 a, s64 b)
  * Signed 64-bit quotient (ddiv + mflo); break 7 on divide by zero, break 6 on INT64_MIN/-1 overflow.
  * Asm-only: 64-bit runtime helper. */
-#pragma GLOBAL_ASM("asm/nonmatchings/f77970/func_8010CE7C.s")
+#pragma GLOBAL_ASM("asm/nonmatchings/f77970/__ll_div.s")
 
 /* __ull_mul / __ll_mul [medium-high confidence]
  * s64 func_8010CED8(s64 a, s64 b)
@@ -57,16 +57,16 @@ s32 osSendMesg_func_8010D0C4(char*,void*,s32);
 #pragma GLOBAL_ASM("asm/nonmatchings/f77970/func_8010CF08.s")
 
 /* __ll_mod [medium-high confidence]
- * s64 func_8010CF68(s64 a, s64 b)
+ * s64 __ll_mod(s64 a, s64 b)
  * Signed 64-bit modulo with sign-of-divisor (floored) result: ddiv + mfhi, then adjusts by +=b when remainder and divisor signs differ. Break 7/6 traps as in __ll_div.
  * Asm-only: 64-bit runtime helper. */
-#pragma GLOBAL_ASM("asm/nonmatchings/f77970/func_8010CF68.s")
+#pragma GLOBAL_ASM("asm/nonmatchings/f77970/__ll_mod.s")
 
 /* __ll_rshift [medium-high confidence]
- * s64 func_8010D004(s64 a, s64 b)
+ * s64 __ll_rshift(s64 a, s64 b)
  * 64-bit arithmetic right shift (dsrav).
  * Asm-only: 64-bit runtime helper. */
-#pragma GLOBAL_ASM("asm/nonmatchings/f77970/func_8010D004.s")
+#pragma GLOBAL_ASM("asm/nonmatchings/f77970/__ll_rshift.s")
 
 /* Converted wave176 w1 tranche 6: local typedefs/externs replaced by
    shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */

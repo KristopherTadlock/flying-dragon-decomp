@@ -19,7 +19,7 @@ void func_803421B4(Obj *, s32, s32);
 void func_8033BA70(s32 *, s32, s32);
 void func_8033E048(s32, s32, s32, s32);
 u16 func_8033BC20(s32, s32, s32);
-void func_80096450(s32);
+void gameWaitFrames(s32);
 void func_80343D70(s32);
 s32 func_800AC384(u32);
 void func_800ADAC4(char *, s32, s32, s32, s32, u16);
@@ -34,7 +34,7 @@ s32 func_8034236C(Obj *arg0, s32 arg1) {
     func_8033E048(arg0[arg0->f0].cells[arg0->f4].f0, 0x60, 0x40, 0x3F);
     func_8033BC20(D_8020C038, 1, 0xA);
     while (1) {
-        func_80096450(1);
+        gameWaitFrames(1);
         func_80343D70(0);
         v = func_8033BC20(D_8020C038, 0, 0xA);
         if ((v & 0x8000) && ((s32 *)((char *)arg0 + arg0->f0 * 4))[2] != 0) {

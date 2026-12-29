@@ -19,7 +19,7 @@ extern Block_func_80324114 D_8020A818_func_80324114;
 extern Entry_func_80324114 D_8020A880_func_80324114[];
 extern s32 D_8013F97C_func_80324114;
 extern void func_8031F6C0_func_80324114(s32, s32, s32, s32);
-extern s32 func_80098B28_func_80324114(void);
+extern s32 gameRand_func_80324114(void);
 extern void func_8031F22C_func_80324114(s32, s32, s32, s32);
 extern void func_80326490_func_80324114(void);
 s32 func_80324114(void) {
@@ -38,7 +38,7 @@ s32 func_80324114(void) {
         break;
     case 1:
         { s32 k;
-        k = func_80098B28_func_80324114() % 9;
+        k = gameRand_func_80324114() % 9;
         for (i = 0; i < 8; i++) {
             D_8020A818_func_80324114.w[i] = D_8035344C_func_80324114[k].w[i];
         } }

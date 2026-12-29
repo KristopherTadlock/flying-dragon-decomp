@@ -2,7 +2,7 @@
 #include "structs.h"
 #include "globals.h"
 #include "prototypes.h"
-s32 func_80096450_func_800CC4C0();
+s32 gameWaitFrames_func_800CC4C0();
 s32 func_8009B2A4_func_800CC4C0();
 void func_800A1CF4_func_800CC4C0();
 s32 func_800A6424_func_800CC4C0(s32,s32,s32,s32,void (*)(),s32 (*)(),void (*)(),s32 (*)());
@@ -49,7 +49,7 @@ void func_800CC4C0(void) {
     D_8020ACE4 = 0x80;
     D_8020ACD8 = 0xB;
     func_800ABA5C_func_800CC4C0();
-    func_80096450_func_800CC4C0(0);
+    gameWaitFrames_func_800CC4C0(0);
     while (1) {
         func_8009B2A4_func_800CC4C0(1, 0x47);
         if (D_8020ACE8 != 0x80) {

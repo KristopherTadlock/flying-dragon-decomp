@@ -10,6 +10,6 @@
 
 void main(void) {
     osInitialize();
-    osCreateThread(&D_8016D550, 1, func_800AA1EC, 0, &D_8016F8B0, 1);
+    osCreateThread(&D_8016D550, 1, mainThreadEntry, 0, &D_8016F8B0, 1);
     osStartThread(&D_8016D550);
 }

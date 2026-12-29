@@ -23,7 +23,7 @@ void func_800DB614_func_800DB80C(s32);
 void func_800DB698_func_800DB80C(s32);
 s32 func_800AC384_func_800DB80C();
 void func_800B86C0_func_800DB80C();
-s32 func_80098B28_func_800DC068(void);
+s32 gameRand_func_800DC068(void);
 void func_800DC480_func_800DC1D0(void);
 void func_800EAD8C_func_800DC1D0(void);
 void func_800DE630_func_800DE5E0(void);
@@ -659,7 +659,7 @@ int func_800DC068(Struct_D_801343C0 *arg0, Gfx *arg1) {
         n++;
     }
     if (n == 0) return 0;
-    r = func_80098B28_func_800DC068() % n;
+    r = gameRand_func_800DC068() % n;
     *arg1 = arr[r];
     return 1;
 }

@@ -3,7 +3,7 @@
 #include "globals.h"
 #include "prototypes.h"
 void func_800C2270_func_800C4AA8(s32, s32, s32, s32, s32);
-s32 func_80096450_func_800C4EBC();
+s32 gameWaitFrames_func_800C4EBC();
 void func_800AE9E4_func_800C4EBC(void);
 void func_800C559C_func_800C4EBC(s32, s32);
 void func_800C65D0_func_800C4EBC(void);
@@ -198,7 +198,7 @@ void func_800C4AA8(s32 arg0, s32 arg1) {
 /* Converted wave173 w1 tranche 3: local typedefs/externs replaced by
    shared headers; local prototypes kept (prototypes.h not adopted). */
 
-void func_80096450_func_800C4B54(int);
+void gameWaitFrames_func_800C4B54(int);
 void func_800AE9E4_func_800C4B54(void);
 int func_800C2300_func_800C4B54(int *, int, int, int, int, int);
 void func_800C4D24_func_800C4B54(int, int);
@@ -213,7 +213,7 @@ void func_800C4B54_func_800C4B54(int arg0, int arg1, int arg2) {
             if (arg2 != 0) {
                 func_800FF440_func_800C4B54();
             } else {
-                func_80096450_func_800C4B54(1);
+                gameWaitFrames_func_800C4B54(1);
             }
             if (func_800C2300_func_800C4B54(&D_80208290, D_8020A730, D_8020A734, D_8020A738, D_8020A73C, D_8020A740) != 0) {
                 break;
@@ -233,7 +233,7 @@ void func_800C4B54_func_800C4B54(int arg0, int arg1, int arg2) {
         if (arg2 != 0) {
             func_800FF440_func_800C4B54();
         } else {
-            func_80096450_func_800C4B54(1);
+            gameWaitFrames_func_800C4B54(1);
         }
     }
     if (arg1 >= 0) {
@@ -299,7 +299,7 @@ void func_800C4EBC(int arg0, int arg1, int arg2) {
     state = 0;
     D_802082A4 = (*((s32*)((char*)(&D_802082BC)))) = 1;
     while (1) {
-        func_80096450_func_800C4EBC(1);
+        gameWaitFrames_func_800C4EBC(1);
         switch (state) {
         case 0:
             if (func_800C2300(((char*)&D_80208290), (*((s32*)((char*)(&D_8020A730)))), D_8020A734, D_8020A738, D_8020A73C, D_8020A740) != 0) {

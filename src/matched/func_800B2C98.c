@@ -32,7 +32,7 @@ void func_800B2C98(void) {
         p = func_800C0A68(1);
         func_80098E8C();
         func_800C1A64((*((s32*)((char*)(p)+0x10))));
-        hi = func_80098B28() % 5;
+        hi = gameRand() % 5;
         (D_8013FCE8.unkC) = 0;
         (*((f32*)((char*)(&D_8013FCD8)))) = 0.0f;
         (*((f32*)((char*)(&D_8013FCD8)+0x4))) = 0.0f;
@@ -73,7 +73,7 @@ void func_800B2C98(void) {
         func_800B37E4();
         D_801224A4 |= 0x80000000;
         func_80098E8C();
-        func_80096450(0);
+        gameWaitFrames(0);
         func_800C07EC(1);
     }
 }

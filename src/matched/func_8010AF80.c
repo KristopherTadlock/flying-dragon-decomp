@@ -14,6 +14,6 @@ void func_8010AF80(Struct_D_80208FB4 *arg0) {
     if ((*((s32*)((char*)(((char*)(base)+((*((u32*)((char*)(arg0)+0x3C))))*48))+0x28))) == 0) {
         (*((s16*)((char*)(&(local))))) = 0;
         (*((Struct_D_80208FA4**)((char*)(&(local))+0x4))) = &base[(*((u32*)((char*)(arg0)+0x3C)))];
-        func_801116FC(&(((char*)((char*)(arg0)+0x14))[0]), &local, 0);
+        __alAddEvent(&(((char*)((char*)(arg0)+0x14))[0]), &local, 0);
     }
 }

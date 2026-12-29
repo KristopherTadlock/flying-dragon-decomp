@@ -7,7 +7,7 @@
 
 void osRecvMesg(void *, char **, u8);
 void osSendMesg(void *, void *, u8);
-void func_801045C0(void);
+void osWritebackDCacheAll(void);
 void func_801045F0(void);
 s32 func_80104610(void *);
 void func_801047AC(void *);
@@ -22,7 +22,7 @@ void func_8009B75C(char *obj) {
     state = 0;
     while (1) {
         osRecvMesg(((u8*)((char*)(obj)+0x4)), &sp50, 1);
-        func_801045C0();
+        osWritebackDCacheAll();
         unk = (*((char**)((char*)(obj)+0x66C)));
         if (unk != 0) {
             func_801045F0();

@@ -22,13 +22,13 @@ void func_800D1ACC(void) {
         a1 += D_8020AD74->unk3FC * 2 + 5;
     }
     if (D_8020AD64->unk190 == 2 || (D_8020AD64->unk190 == 4 && (D_8020AD60->unk1D0 & 0x8000))) {
-        a1 -= func_80098B58(10) * 4;
+        a1 -= gameRandBelow(10) * 4;
         if (a1 < 0) {
             a1 = 0;
         }
     }
     if (D_8020AD64->unk190 == 3 || (D_8020AD64->unk190 == 4 && (D_8020AD60->unk1D0 & 0x4000))) {
-        a1 += func_80098B58(10) * 4;
+        a1 += gameRandBelow(10) * 4;
     }
     D_8020AD60->unk4 = a1;
     if (D_8020FED4 == 0) {

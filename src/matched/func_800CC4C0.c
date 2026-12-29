@@ -34,7 +34,7 @@ void func_800CC4C0(void) {
     D_8020ACE4 = 0x80;
     D_8020ACD8 = 0xB;
     func_800ABA5C();
-    func_80096450(0);
+    gameWaitFrames(0);
     while (1) {
         func_8009B2A4(1, 0x47);
         if (D_8020ACE8 != 0x80) {

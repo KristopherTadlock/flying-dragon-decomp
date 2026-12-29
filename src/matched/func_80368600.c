@@ -31,7 +31,7 @@ extern s32 D_80375D78[];
 extern s32 D_80375D88[];
 extern void osSetThreadPri(s32, s32);
 extern void func_8009CB00(s32);
-extern void func_801045C0(void);
+extern void osWritebackDCacheAll(void);
 extern void func_8009C1A8(u8 *, struct Gfx *, s32, s32, s32);
 extern void func_8009D438(u16 *, s32);
 extern struct Gfx *func_800ACC84(struct Gfx *, void *);
@@ -55,7 +55,7 @@ void func_80368600(void) {
         p->unk0 = 0xE9000000;
         p->unk4 = 0;
         p = D_801696C8++; p->unk0 = 0xB8000000; p->unk4 = 0;
-        func_801045C0();
+        osWritebackDCacheAll();
         func_8009C1A8(sp34, D_8016B374, ((s32)((u8 *)D_801696C8 - (u8 *)D_8016B374) >> 3) * 8, 6, 0);
     }
     if (D_80372868 != 0 || D_80372864 != 0 || D_80372860 != 0) {
@@ -68,7 +68,7 @@ void func_80368600(void) {
         if (D_802082A4 != 0) D_801696C8 = func_800AE274(D_801696C8, D_80208290);
         p = D_801696C8++; p->unk0 = 0xE9000000; p->unk4 = 0;
         p = D_801696C8++; p->unk0 = 0xB8000000; p->unk4 = 0;
-        func_801045C0();
+        osWritebackDCacheAll();
         base = (struct Gfx *)(D_801490C8 + (D_801696CC << 0xE));
         func_8009C1A8(sp34, base, ((s32)((u8 *)D_801696C8 - (u8 *)base) >> 3) * 8, 6, 0);
     }
@@ -82,7 +82,7 @@ void func_80368600(void) {
         p->unk0 = 0xE9000000;
         p->unk4 = 0;
         p = D_801696C8++; p->unk0 = 0xB8000000; p->unk4 = 0;
-        func_801045C0();
+        osWritebackDCacheAll();
         base = (struct Gfx *)(D_801490C8 + (D_801696CC << 0xE));
         func_8009C1A8(sp34, base, ((s32)((u8 *)D_801696C8 - (u8 *)base) >> 3) * 8, 6, 0);
     }
@@ -96,7 +96,7 @@ void func_80368600(void) {
         p->unk0 = 0xE9000000;
         p->unk4 = 0;
         p = D_801696C8++; p->unk0 = 0xB8000000; p->unk4 = 0;
-        func_801045C0();
+        osWritebackDCacheAll();
         func_8009C1A8(sp34, D_8016B370, ((s32)((u8 *)D_801696C8 - (u8 *)D_8016B370) >> 3) * 8, 6, 0);
     }
     if (D_80372874 != 0) {
@@ -111,7 +111,7 @@ void func_80368600(void) {
         } while (s0 != D_80375D78);
         p = D_801696C8++; p->unk0 = 0xE9000000; p->unk4 = 0;
         p = D_801696C8++; p->unk0 = 0xB8000000; p->unk4 = 0;
-        func_801045C0();
+        osWritebackDCacheAll();
         base = (struct Gfx *)(D_801490C8 + (D_801696CC << 0xE));
         func_8009C1A8(sp34, base, ((s32)((u8 *)D_801696C8 - (u8 *)base) >> 3) * 8, 6, 0);
         D_801696C8 = (struct Gfx *)(D_801490C8 + (D_801696CC << 0xE));
@@ -124,7 +124,7 @@ void func_80368600(void) {
         }
         p = D_801696C8++; p->unk0 = 0xE9000000; p->unk4 = 0;
         p = D_801696C8++; p->unk0 = 0xB8000000; p->unk4 = 0;
-        func_801045C0();
+        osWritebackDCacheAll();
         base = (struct Gfx *)(D_801490C8 + (D_801696CC << 0xE));
         func_8009C1A8(sp34, base, ((s32)((u8 *)D_801696C8 - (u8 *)base) >> 3) * 8, 6, 0);
     }
@@ -137,7 +137,7 @@ void func_80368600(void) {
     if (D_8037286C != 2 && D_80372874 == 0) D_801696C8 = func_800AE19C(D_801696C8, 0);
     p = D_801696C8++; p->unk0 = 0xE9000000; p->unk4 = 0;
     p = D_801696C8++; p->unk0 = 0xB8000000; p->unk4 = 0;
-    func_801045C0();
+    osWritebackDCacheAll();
     base = (struct Gfx *)(D_801490C8 + (D_801696CC << 0xE));
     func_8009C1A8(sp34, base, ((s32)((u8 *)D_801696C8 - (u8 *)base) >> 3) * 8, 6, 0);
     func_8009D438(&D_80122450, 0x40);

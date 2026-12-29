@@ -10,7 +10,7 @@ extern Pair *D_80357458[];
 extern s32 D_8035FAD8;
 extern s32 D_8035FAE0;
 extern s32 D_8035FB14;
-extern void func_80096450(s32);
+extern void gameWaitFrames(s32);
 extern void func_800995AC(s32, s32);
 extern void func_80099650(s32);
 extern void func_800A0374(s32);
@@ -52,7 +52,7 @@ void func_8034443C(void) {
     D_802082A4 = 1;
     func_800995AC(1, 0xC);
     do {
-        func_80096450(1);
+        gameWaitFrames(1);
         func_8034473C();
         func_80344884();
         if (D_8013F97C & 0x0C000C00) {

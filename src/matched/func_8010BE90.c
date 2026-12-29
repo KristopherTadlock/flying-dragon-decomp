@@ -9,7 +9,7 @@
 
 
 void func_8010BE90(void){
-func_80103C60((char*)&D_80134350,0x60);
+bzero((char*)&D_80134350,0x60);
 D_801343B0=(Struct_D_801343B0*)&D_80134350;
 D_801343B4=(Struct_D_801343B4*)((char*)&D_80134350+0x30);
 D_801343B4->unk2=1;
@@ -23,5 +23,5 @@ D_801343B4->unk0=0x20;
 D_801343B4->unkC=((Struct_D_801346E0*)*(void**)&D_801343B4->unk8)->unk4;
 while((*(volatile unsigned int*)0xA4400010)>=11);
 (*(volatile unsigned int*)0xA4400000)=0;
-func_8010C3E0();
+__osViSwapContext();
 }

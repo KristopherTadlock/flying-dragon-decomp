@@ -17,7 +17,7 @@ void func_800ABF74(u8 arg0) {
             func_8010AE40(((char*)&D_80200A50), D_80200AB8[arg0][i]);
             if (func_800AC160(arg0, i) == 1) {
                 func_8010AFF0(((char*)&D_80200A50));
-                func_80096450(1);
+                gameWaitFrames(1);
             }
             i++;
         } while (i < (u32) (*((s16*)((char*)(((char**)&D_80200AA8)[arg0])+0xE))));

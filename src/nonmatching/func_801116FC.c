@@ -3,12 +3,12 @@
  *
  * __alAddEvent [tentative identification,
  * docs/libultra-identification.md]
- * void func_801116FC(void *queue, s16 *evt, s32 delta)
+ * void __alAddEvent(void *queue, s16 *evt, s32 delta)
  * (prototype: include/prototypes.h:1126; evt is really a 16-byte
  * event record, s16* is the modal converted-decl type.)
  *
  * Inserts a timed event into a delta-time queue (74 call sites
- * across the audio code). Under interrupt mask (func_801021C0(1),
+ * across the audio code). Under interrupt mask (osSetIntMask(1),
  * restored on every exit): takes a node from the queue's free list
  * (silently drops the event if none), unlinks it
  * (func_80107D70), copies the 16-byte event into node+0xC
@@ -37,16 +37,16 @@ typedef struct {
 } ALEventQueue;
 
 #ifdef NON_MATCHING
-void func_801116FC(void *queueArg, s16 *evt, s32 delta) {
+void __alAddEvent(void *queueArg, s16 *evt, s32 delta) {
     ALEventQueue *queue = (ALEventQueue *)queueArg;
     ALEventNode *node;
     ALEventNode **prevSlot;
-    s32 oldMask = func_801021C0(1);
+    s32 oldMask = osSetIntMask(1);
     s32 immediate = (delta == 0x7FFFFFFF);
 
     node = queue->freeList;
     if (node == NULL) {
-        func_801021C0(oldMask);
+        osSetIntMask(oldMask);
         return;
     }
     func_80107D70((char *)node);
@@ -69,8 +69,8 @@ void func_801116FC(void *queueArg, s16 *evt, s32 delta) {
         delta -= cur->delta;
         prevSlot = &cur->next;
     }
-    func_801021C0(oldMask);
+    osSetIntMask(oldMask);
 }
 #else
-#pragma GLOBAL_ASM("asm/nonmatchings/f7C1E0/func_801116FC.s")
+#pragma GLOBAL_ASM("asm/nonmatchings/f7C1E0/__alAddEvent.s")
 #endif

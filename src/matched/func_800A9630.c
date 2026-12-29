@@ -33,7 +33,7 @@ void func_800A9630(s32 arg0) {
         if (b->unk170 == b->unk30) {
             s0 += 0x64;
         } else {
-            a2 = (func_80098B28() & 1) ? 1 : 2;
+            a2 = (gameRand() & 1) ? 1 : 2;
             v0 = arg0 ? D_8013F980 : D_8013F974;
             if (v0 == 0xE) {
                 a2 = 0;
@@ -55,11 +55,11 @@ void func_800A9630(s32 arg0) {
     func_80098E8C();
     func_80098A80(0, 0);
     func_800AB910(0x32);
-    func_80096450(1);
+    gameWaitFrames(1);
     func_800AB9B4();
     func_800A2180(s0, 6, a2, 0);
     func_800AB910(0x36);
-    func_80096450(1);
+    gameWaitFrames(1);
     func_800AB9B4();
     func_80098E70(1);
 }

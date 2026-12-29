@@ -2,7 +2,7 @@
 #include "structs.h"
 #include "globals.h"
 #include "prototypes.h"
-s32 func_80098B28_func_800CE828(void);
+s32 gameRand_func_800CE828(void);
 u8 func_800CE6C8_func_800CE828(void);
 void func_800CE6F4_func_800CE828(void);
 void func_800CE730_func_800CE828(void);
@@ -53,7 +53,7 @@ void func_800CE828(void) {
         break;
     case 7:
         func_800CE6F4_func_800CE828();
-        v = func_80098B28_func_800CE828() & 0x3F;
+        v = gameRand_func_800CE828() & 0x3F;
         if (v < 8) {
             D_8020AD60->unk1D8 = v + 8;
         } else {

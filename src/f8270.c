@@ -29,7 +29,7 @@ void guLookAt_func_800A05F8(void*,f32,f32,f32,f32,f32,f32,f32,f32,f32);
 void osSetThreadPri_func_800A05F8(Struct_D_80134320*, int);
 s32 guOrtho_func_800A05F8(void*, f32, f32, f32, f32, f32, f32, f32);
 s32 guMtxIdent_func_800A05F8(s32);
-void func_801045C0_func_800A05F8(void);
+void osWritebackDCacheAll_func_800A05F8(void);
 void func_8009C1A8_func_800A0D60(void*, void*, s32, s32, s32);
 void func_8009CB00_func_800A0D60(s32);
 void func_8009D438_func_800A0D60(void*, s32);
@@ -37,7 +37,7 @@ Gfx* func_800ACC84_func_800A0D60(Gfx*, void*);
 Gfx* func_800AE19C_func_800A0D60(Gfx*,s32);
 Gfx* func_800AE274_func_800A0D60(Gfx*, void*);
 void osSetThreadPri_func_800A0D60(Struct_D_80134320*, int);
-void func_801045C0_func_800A0D60(void);
+void osWritebackDCacheAll_func_800A0D60(void);
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f8270/func_8009D670.s")
 
@@ -207,7 +207,7 @@ void * func_800ADEA8_func_8009FD04(); /* extern */
 void * func_800AE19C_func_8009FD04();               /* extern */
 void * func_800AE274_func_8009FD04();             /* extern */
 void osSetThreadPri_func_8009FD04();            /* extern */
-int func_801045C0_func_8009FD04();                            /* extern */
+int osWritebackDCacheAll_func_8009FD04();                            /* extern */
 
 void func_8009FD04_func_8009FD04(void) {
     char *sp44;
@@ -238,7 +238,7 @@ void func_8009FD04_func_8009FD04(void) {
     (*((void**)&D_801696C8)) = temp_v1 + 8;
     M2C_FIELD(temp_v1, s32 *, 4) = 0;
     M2C_FIELD(temp_v1, s32 *, 0) = 0xB8000000;
-    func_801045C0_func_8009FD04();
+    osWritebackDCacheAll_func_8009FD04();
     temp_a1 = (D_801696CC << 0xE) + ((char*)&D_801490C8);
     func_8009C1A8_func_8009FD04(sp44, temp_a1, ((s32) ((char *) (*((void**)&D_801696C8)) - temp_a1) >> 3) * 8, 6, 0);
     if (D_8016B24C != 0) {
@@ -254,7 +254,7 @@ void func_8009FD04_func_8009FD04(void) {
         (*((void**)&D_801696C8)) = temp_v1 + 8;
         M2C_FIELD(temp_v1, s32 *, 4) = 0;
         M2C_FIELD(temp_v1, s32 *, 0) = 0xB8000000;
-        func_801045C0_func_8009FD04();
+        osWritebackDCacheAll_func_8009FD04();
         temp_a1 = (D_801696CC << 0xE) + ((char*)&D_801490C8);
         func_8009C1A8_func_8009FD04(sp44, temp_a1, ((s32) ((char *) (*((void**)&D_801696C8)) - temp_a1) >> 3) * 8, 4, 0);
     }
@@ -272,7 +272,7 @@ void func_8009FD04_func_8009FD04(void) {
     (*((void**)&D_801696C8)) = temp_v1 + 8;
     M2C_FIELD(temp_v1, s32 *, 4) = 0;
     M2C_FIELD(temp_v1, s32 *, 0) = 0xB8000000;
-    func_801045C0_func_8009FD04();
+    osWritebackDCacheAll_func_8009FD04();
     temp_a1 = (D_801696CC << 0xE) + ((char*)&D_801490C8);
     func_8009C1A8_func_8009FD04(sp44, temp_a1, ((s32) ((char *) (*((void**)&D_801696C8)) - temp_a1) >> 3) * 8, 6, 0);
     if ((*((u16*)&D_80122450)) == 1) {
@@ -299,7 +299,7 @@ void func_8009FD04_func_8009FD04(void) {
         (*((void**)&D_801696C8)) = temp_v1 + 8;
         M2C_FIELD(temp_v1, s32 *, 4) = 0;
         M2C_FIELD(temp_v1, s32 *, 0) = 0xB8000000;
-        func_801045C0_func_8009FD04();
+        osWritebackDCacheAll_func_8009FD04();
         temp_a1 = (D_801696CC << 0xE) + ((char*)&D_801490C8);
         func_8009C1A8_func_8009FD04(sp44, temp_a1, ((s32) ((char *) (*((void**)&D_801696C8)) - temp_a1) >> 3) * 8, 6, 0);
     }
@@ -351,7 +351,7 @@ void func_800A05F8(void) {
     D_801696C8 = func_800ACC84_func_800A05F8(D_801696C8, &(*((Struct_800A05F8M328*)&D_8016B328)));
     GFXW(0xE9000000, 0)
     GFXW(0xB8000000, 0)
-    func_801045C0_func_800A05F8();
+    osWritebackDCacheAll_func_800A05F8();
     func_8009C1A8_func_800A05F8(p, ((Gfx *)D_8016B374), (((int)D_801696C8 - (int)((Gfx *)D_8016B374)) >> 3) << 3, 6, 0);
     D_801696C8 = ((Gfx *)D_8016B370);
     p = &((Struct_800A05F8Small*)((Struct_800A05F8Small*)&D_80148E08))[D_801696CC];
@@ -360,7 +360,7 @@ void func_800A05F8(void) {
     D_801696C8 = func_800ACC84_func_800A05F8(D_801696C8,((char*)&D_8016B310));
     GFXW(0xE9000000, 0)
     GFXW(0xB8000000, 0)
-    func_801045C0_func_800A05F8();
+    osWritebackDCacheAll_func_800A05F8();
     func_8009C1A8_func_800A05F8(p, ((Gfx *)D_8016B370), (((int)D_801696C8 - (int)((Gfx *)D_8016B370)) >> 3) << 3, 6, 0);
     D_801696C8 = (Gfx *)&((Struct_800A05F8Big*)((Struct_800A05F8Big*)&D_801490C8))[D_801696CC];
     p = &((Struct_800A05F8Small*)((Struct_800A05F8Small*)&D_80148E08))[D_801696CC];
@@ -377,7 +377,7 @@ void func_800A05F8(void) {
     func_800C7E20_func_800A05F8(&D_801696C8);
     { Gfx *_g = D_801696C8++; _g->w1 = 0; _g->w0 = 0xE9000000; }
     GFXW(0xB8000000, 0)
-    func_801045C0_func_800A05F8();
+    osWritebackDCacheAll_func_800A05F8();
     q = (Gfx *)&((Struct_800A05F8Big*)((Struct_800A05F8Big*)&D_801490C8))[D_801696CC];
     func_8009C1A8_func_800A05F8(p, q, (((int)D_801696C8 - (int)q) >> 3) << 3, 2, 0);
     D_801696C8 = (Gfx *)&((Struct_800A05F8Big*)((Struct_800A05F8Big*)&D_801490C8))[D_801696CC];
@@ -387,7 +387,7 @@ void func_800A05F8(void) {
     if (D_802082A4 != 0) D_801696C8 = func_800AE274_func_800A05F8(D_801696C8,((char*)&D_80208290));
     { Gfx *_g = D_801696C8++; _g->w1 = 0; _g->w0 = 0xE9000000; }
     GFXW(0xB8000000, 0)
-    func_801045C0_func_800A05F8();
+    osWritebackDCacheAll_func_800A05F8();
     q = (Gfx *)&((Struct_800A05F8Big*)((Struct_800A05F8Big*)&D_801490C8))[D_801696CC];
     func_8009C1A8_func_800A05F8(p, q, (((int)D_801696C8 - (int)q) >> 3) << 3, 6, 0);
     D_801696C8 = (Gfx *)&((Struct_800A05F8Big*)((Struct_800A05F8Big*)&D_801490C8))[D_801696CC];
@@ -397,7 +397,7 @@ void func_800A05F8(void) {
     D_801696C8 = func_800AE19C_func_800A05F8(D_801696C8, 0);
     GFXW(0xE9000000, 0)
     GFXW(0xB8000000, 0)
-    func_801045C0_func_800A05F8();
+    osWritebackDCacheAll_func_800A05F8();
     q = (Gfx *)&((Struct_800A05F8Big*)((Struct_800A05F8Big*)&D_801490C8))[D_801696CC];
     func_8009C1A8_func_800A05F8(p, q, (((int)D_801696C8 - (int)q) >> 3) << 3, 6, 0);
     func_8009D438_func_800A05F8(&(*((int*)&D_80122450)), 0x40);
@@ -464,7 +464,7 @@ void func_800A0D60(void) {
     (*((s32**)&D_801696C8)) = r + 2;
     r[1] = 0;
     r[0] = 0xB8000000;
-    func_801045C0_func_800A0D60();
+    osWritebackDCacheAll_func_800A0D60();
     q = (int *)((char*)&D_801490C8 + (D_801696CC) * 16384);
     func_8009C1A8_func_800A0D60(p, q, (((int)(*((s32**)&D_801696C8)) - (int)q) >> 3) << 3, 6, 0);
     (*((s32**)&D_801696C8)) = (int *)((char*)&D_801490C8 + (D_801696CC) * 16384);
@@ -482,7 +482,7 @@ void func_800A0D60(void) {
     (*((s32**)&D_801696C8)) = r + 2;
     r[1] = 0;
     r[0] = 0xB8000000;
-    func_801045C0_func_800A0D60();
+    osWritebackDCacheAll_func_800A0D60();
     q = (int *)((char*)&D_801490C8 + (D_801696CC) * 16384);
     func_8009C1A8_func_800A0D60(p, q, (((int)(*((s32**)&D_801696C8)) - (int)q) >> 3) << 3, 6, 0);
     (*((s32**)&D_801696C8)) = (int *)((char*)&D_801490C8 + (D_801696CC) * 16384);
@@ -503,7 +503,7 @@ void func_800A0D60(void) {
     (*((s32**)&D_801696C8)) = r + 2;
     r[1] = 0;
     r[0] = 0xB8000000;
-    func_801045C0_func_800A0D60();
+    osWritebackDCacheAll_func_800A0D60();
     q = (int *)((char*)&D_801490C8 + (D_801696CC) * 16384);
     func_8009C1A8_func_800A0D60(p, q, (((int)(*((s32**)&D_801696C8)) - (int)q) >> 3) << 3, 6, 0);
     func_8009D438_func_800A0D60(((s32*)&D_80122450), 0x40);

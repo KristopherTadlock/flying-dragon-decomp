@@ -3,7 +3,7 @@
 #include "globals.h"
 #include "prototypes.h"
 void func_80109D64_func_8010A170(void*, s16*);
-void func_8010A05C_func_8010A170(void*, void*);
+void alSeqNew_func_8010A170(void*, void*);
 
 /* Converted wave179 w1 tranche 9: local struct/extern views replaced
    by shared headers; unanchored/named fields via canonical unkXX or
@@ -40,7 +40,7 @@ void func_80109BA0(char *dst, char *src) {
  *
  * __alSeqGetByte [tentative identification,
  * docs/libultra-identification.md]
- * u8 func_80109C40(ALSeqView *seq, s32 track)
+ * u8 __alSeqGetByte(ALSeqView *seq, s32 track)
  * (no prototype in include/prototypes.h; 11 call sites in the seq
  * event readers func_80109D04/func_80109D64.)
  *
@@ -55,7 +55,7 @@ void func_80109BA0(char *dst, char *src) {
  * a count of 0 wraps to 0xFF -- preserved exactly as in the asm).
  */
 
-/* Local view (shared with func_8010A05C candidate; move to
+/* Local view (shared with alSeqNew candidate; move to
  * include/structs.h on integrate). Offsets from asm + the copy
  * routines func_80109B00/func_80109BA0 in src/f74700.c. Field names
  * tentative. */
@@ -74,7 +74,7 @@ typedef struct {
 } ALSeqView;             /* size 0xF8 */
 
 #ifdef NON_MATCHING
-u8 func_80109C40(ALSeqView *seq, s32 track) {
+u8 __alSeqGetByte(ALSeqView *seq, s32 track) {
     u8 b;
     if (seq->loopCount[track] != 0) {
         b = *seq->loopPtr[track]++;
@@ -96,7 +96,7 @@ u8 func_80109C40(ALSeqView *seq, s32 track) {
     return b;
 }
 #else
-#pragma GLOBAL_ASM("asm/nonmatchings/f74700/func_80109C40.s")
+#pragma GLOBAL_ASM("asm/nonmatchings/f74700/__alSeqGetByte.s")
 #endif
 
 /* NON_MATCHING candidate (wave185 w4) -- NOT matched. Piece: src/f74700.c.
@@ -105,32 +105,32 @@ u8 func_80109C40(ALSeqView *seq, s32 track) {
  * docs/libultra-identification.md]
  * s32 func_80109D04(ALSeqView *seq, s32 track)
  * (no prototype in include/prototypes.h; ALSeqView is defined by
- * the func_80109C40 candidate in the same piece, tranche 1.)
+ * the __alSeqGetByte candidate in the same piece, tranche 1.)
  *
  * Reads a MIDI variable-length quantity from a sequence track via
- * func_80109C40 (__alSeqGetByte): 7 bits per byte, high bit is the
+ * __alSeqGetByte (__alSeqGetByte): 7 bits per byte, high bit is the
  * continuation flag, most significant group first.
  *
  * ABI caveat: the original takes seq/track in $t2/$t3 (static/IPA
  * convention), not $a0/$a1 -- the same convention its callers
- * func_80109D64 and the func_8010A05C candidate note. The clean
+ * func_80109D64 and the alSeqNew candidate note. The clean
  * prototype below is source-level semantics only. The original
  * also has a dead duplicate jr/nop after its return (8 of its
  * 96 bytes), not reproduced.
  */
 
-u8 func_80109C40(ALSeqView *seq, s32 track); /* __alSeqGetByte, tentative */
+u8 __alSeqGetByte(ALSeqView *seq, s32 track); /* __alSeqGetByte, tentative */
 
 #ifdef NON_MATCHING
 s32 func_80109D04(ALSeqView *seq, s32 track) {
-    u8 b = func_80109C40(seq, track);
+    u8 b = __alSeqGetByte(seq, track);
     s32 value;
     if ((b & 0x80) == 0) {
         return b;
     }
     value = b & 0x7F;
     do {
-        b = func_80109C40(seq, track);
+        b = __alSeqGetByte(seq, track);
         value = (value << 7) | (b & 0x7F);
     } while ((b & 0x80) != 0);
     return value;
@@ -144,7 +144,7 @@ s32 func_80109D04(ALSeqView *seq, s32 track) {
 /* NON_MATCHING candidate (wave184 w5) -- NOT matched. Piece: src/f74700.c.
  *
  * alSeqNew [confident identification, docs/libultra-identification.md]
- * void func_8010A05C(ALSeqView *seq, void *midi)
+ * void alSeqNew(ALSeqView *seq, void *midi)
  * (prototype: include/prototypes.h:1015, as void(void*, void*).)
  *
  * Initialises a sequence from its data block: stores the base
@@ -164,15 +164,15 @@ s32 func_80109D04(ALSeqView *seq, s32 track) {
  * the same normal prototype. Flagged in docs/non-matching.json.
  */
 
-/* Local view: see func_80109C40 candidate; move to structs.h. */
-/* ALSeqView defined in func_80109C40.c (same piece) */
+/* Local view: see __alSeqGetByte candidate; move to structs.h. */
+/* ALSeqView defined in __alSeqGetByte.c (same piece) */
 
 /* __alSeqGetVarLen (tentative); normal prototype for readability,
  * original ABI is $t2/$t3 -- see caveat above. */
 s32 func_80109D04(ALSeqView *seq, s32 track);
 
 #ifdef NON_MATCHING
-void func_8010A05C(void *seqArg, void *midi) {
+void alSeqNew(void *seqArg, void *midi) {
     /* void* to match include/prototypes.h; typed view inside. */
     ALSeqView *seq = (ALSeqView *)seqArg;
     s32 i;
@@ -198,7 +198,7 @@ void func_8010A05C(void *seqArg, void *midi) {
     seq->invDivision = (f32)(1.0 / (f64)(u32)((s32 *)midi)[0x10]);
 }
 #else
-#pragma GLOBAL_ASM("asm/nonmatchings/f74700/func_8010A05C.s")
+#pragma GLOBAL_ASM("asm/nonmatchings/f74700/alSeqNew.s")
 #endif
 
 /* Converted wave182 w1 tranche 12: typed reconstruction; local
@@ -207,7 +207,7 @@ void func_8010A05C(void *seqArg, void *midi) {
 void func_8010A170(void **a, Struct_8010A170Dst *b, unsigned int n) {
     Struct_8010A170Src local;
     int i;
-    func_8010A05C_func_8010A170(&local, *a);
+    alSeqNew_func_8010A170(&local, *a);
     do {
         b->a = local.a;
         b->b = local.b;

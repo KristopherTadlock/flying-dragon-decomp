@@ -8,8 +8,8 @@
 
 
 int func_80104A50(void) {
-    register int mask = func_8010B2F0();
+    register int mask = __osDisableInt();
     register int ret = *D_801343B0->unk8;
-    func_8010B310(mask);
+    __osRestoreInt(mask);
     return ret;
 }

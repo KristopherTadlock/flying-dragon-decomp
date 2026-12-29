@@ -11,7 +11,7 @@
 
 extern s32 D_80209170_func_8034B99C;
 extern void func_800AB910_func_8034B99C(s32);
-extern void func_80096450_func_8034B99C(s32);
+extern void gameWaitFrames_func_8034B99C(s32);
 extern void func_800AB9B4_func_8034B99C(void);
 void func_8034B99C(void) {
     if ((D_80209170_func_8034B99C >= 0xB9) && (D_80209170_func_8034B99C < 0xBD)) {
@@ -19,7 +19,7 @@ void func_8034B99C(void) {
     } else {
         func_800AB910_func_8034B99C(0x33);
     }
-    func_80096450_func_8034B99C(1);
+    gameWaitFrames_func_8034B99C(1);
     func_800AB9B4_func_8034B99C();
 }
 
@@ -43,7 +43,7 @@ extern s32 D_8035ACAC_func_8034B9F8;
 extern void func_800AE02C_func_8034B9F8(void);
 extern void func_800CB6A0_func_8034B9F8(s32, Local_func_8034B9F8 *);
 extern void func_800AB910_func_8034B9F8(s32);
-extern void func_80096450_func_8034B9F8(s32);
+extern void gameWaitFrames_func_8034B9F8(s32);
 extern void func_800AB9B4_func_8034B9F8(void);
 extern void func_800C2270_func_8034B9F8(char *, s32, s32, s32, s32);
 extern void func_8033B734_func_8034B9F8(s32);
@@ -71,7 +71,7 @@ void func_8034B9F8(void) {
                 func_800AB910_func_8034B9F8(0x29);
                 break;
             }
-            func_80096450_func_8034B9F8(1);
+            gameWaitFrames_func_8034B9F8(1);
             func_800AB9B4_func_8034B9F8();
         }
         func_800C2270_func_8034B9F8(D_80208290_func_8034B9F8, 4, 0x14, 0xC0A7, 0xB);
@@ -246,7 +246,7 @@ extern s32 D_802092F8_func_8034C1E4;
 extern s32 D_802092FC_func_8034C1E4;
 extern s32 D_8020FE80_func_8034C1E4[];
 extern s32 D_8035ACF4_func_8034C1E4;
-void func_80096450_func_8034C1E4(s32);
+void gameWaitFrames_func_8034C1E4(s32);
 void func_80098E70_func_8034C1E4(s32);
 void func_800A59BC_func_8034C1E4(s32, s32, s32, s32, s32, void *, void *, s32, s32);
 void func_800AB910_func_8034C1E4(s32);
@@ -270,7 +270,7 @@ void func_8034C1E4(s32 arg0, s32 arg1, s32 arg2) {
         z = D_8020FE80_func_8034C1E4[92];
     }
     func_800AB910_func_8034C1E4(0x2E);
-    func_80096450_func_8034C1E4(1);
+    gameWaitFrames_func_8034C1E4(1);
     func_800AB9B4_func_8034C1E4();
     D_802092F8_func_8034C1E4 = D_80209170_func_8034C1E4[0] = arg0;
     D_802092FC_func_8034C1E4 = arg1;
@@ -335,7 +335,7 @@ extern s32 D_8035ACB4_func_8034C6EC;
 extern s32 D_8035ACAC_func_8034C6EC;
 extern void func_800CB6A0_func_8034C6EC(s32, Local_func_8034C6EC *);
 extern void func_800AB910_func_8034C6EC(s32);
-extern void func_80096450_func_8034C6EC(s32);
+extern void gameWaitFrames_func_8034C6EC(s32);
 extern void func_800AB9B4_func_8034C6EC(void);
 extern void func_800C2270_func_8034C6EC(char *, s32, s32, s32, s32);
 extern void func_8033E048_func_8034C6EC(s32, s32, s32, s32);
@@ -360,7 +360,7 @@ void func_8034C6EC(void) {
             func_800AB910_func_8034C6EC(0x29);
             break;
         }
-        func_80096450_func_8034C6EC(1);
+        gameWaitFrames_func_8034C6EC(1);
         func_800AB9B4_func_8034C6EC();
         func_800C2270_func_8034C6EC(D_80208290_func_8034C6EC, 4, 0x14, 0xC13C, 0xB);
         func_8033E048_func_8034C6EC(D_802092FC_func_8034C6EC, 0x80, 0x50, 0x3F);

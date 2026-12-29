@@ -8,4 +8,4 @@
 
 
 
-void func_80109AC0(char *a0, s16 a1) { char msg[16]; a0 = (char *)((char*)((char*)(a0)+0x48)); (*((s16*)((char*)(&(msg))))) = 10; (*((s16*)((char*)(&(msg))+0x4))) = a1; func_801116FC(a0, &msg, 0); }
+void func_80109AC0(char *a0, s16 a1) { char msg[16]; a0 = (char *)((char*)((char*)(a0)+0x48)); (*((s16*)((char*)(&(msg))))) = 10; (*((s16*)((char*)(&(msg))+0x4))) = a1; __alAddEvent(a0, &msg, 0); }

@@ -10,7 +10,7 @@
 Struct_D_8020D5D0 *func_80104690(void *a0) {
     Struct_D_8020D5D0 *p;
     p = &D_8020D5D0;
-    func_8010C710(a0, p, 0x40);
+    bcopy(a0, p, 0x40);
     if (p->unk10) p->unk10 = osVirtualToPhysical(p->unk10);
     if (p->unk18) p->unk18 = osVirtualToPhysical(p->unk18);
     if (p->unk20) p->unk20 = osVirtualToPhysical(p->unk20);

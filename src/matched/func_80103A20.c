@@ -11,7 +11,7 @@
 /* osViSetSpecialFeatures (func_80103A20): Set VI gamma/dither/divot special-feature bits. */
 void osViSetSpecialFeatures(int a0) {
     register int s;
-    s = func_8010B2F0();
+    s = __osDisableInt();
     if (a0 & 1) (D_801343B4->unkC) |= 8;
     if (a0 & 2) (D_801343B4->unkC) &= ~8;
     if (a0 & 4) (D_801343B4->unkC) |= 4;
@@ -27,5 +27,5 @@ void osViSetSpecialFeatures(int a0) {
         (D_801343B4->unkC) |= (*((s32*)((char*)((*((char**)((char*)(D_801343B4)+0x8))))+0x4))) & 0x300;
     }
     (D_801343B4->unk0) |= 8;
-    func_8010B310(s);
+    __osRestoreInt(s);
 }

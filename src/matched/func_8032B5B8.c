@@ -11,7 +11,7 @@ struct E { s32 a; s32 b; s32 c; s32 d; s32 e; s32 f; s32 g; s32 h; s32 i; s32 j;
 extern struct E D_8035EBA8;
 extern char D_8D6B10[];
 extern char D_8D6E00[];
-void func_80096450(s32);
+void gameWaitFrames(s32);
 void func_800967CC(char *, s32, s32);
 void func_800AC384(s32);
 void func_800ADA54(s32 *);
@@ -52,7 +52,7 @@ s32 func_8032B5B8(void) {
     func_80326CF4(D_80354FD4, D_8035E788, 0);
     i = 0;
     while (1) {
-        func_80096450(0);
+        gameWaitFrames(0);
         if (D_8020C038 == 0) {
             var_s0 = D_8013F97C;
         } else {

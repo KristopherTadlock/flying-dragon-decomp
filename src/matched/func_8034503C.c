@@ -5,7 +5,7 @@ extern s32 D_8020ACD0; extern s32 D_8020ACD4; extern s32 D_8020ACDC; extern s32 
 extern s32 D_8020ACE4; extern s32 D_8020ACE8; extern s32 D_8020C038;
 extern u16 D_80353834[]; extern s32 D_803574AC[]; extern u16 D_803574D8[];
 extern s32 D_8035E12C; extern s32 D_8035E134;
-void func_80096450(s32); void func_80098A80(s32, s32); void func_800995AC(s32, s32);
+void gameWaitFrames(s32); void func_80098A80(s32, s32); void func_800995AC(s32, s32);
 void func_80099650(s32); void func_8009F9A8(s32); void func_800AB910(s32);
 void func_800AB9B4(void); void func_800ABA5C(void); void func_800AE02C(void);
 void func_800C1F70(char *, s32, s32, s32, s32, s32, s32);
@@ -20,11 +20,11 @@ void func_8034503C(void) {
     D_8020AAA4 = D_8020ACE0;
     D_8020AAA8 = D_8020ACE4;
     func_800ABA5C();
-    func_80096450(0);
+    gameWaitFrames(0);
     func_80099650(0xC);
     func_800AE02C();
     func_80098A80(0, 0);
-    func_80096450(0);
+    gameWaitFrames(0);
     func_8009F9A8(7);
     func_800C1F70(D_80208290, 0xA, 2, 0x804C, 0, 0, 0);
     func_800C1F70(D_80208290, 2, 3, 0x9CC, 2, 2, 0);
@@ -46,14 +46,14 @@ void func_8034503C(void) {
     func_803462DC(0, D_8035E12C, D_8020AAA4);
     func_80324688();
     func_800AB910(0x10);
-    func_80096450(1);
+    gameWaitFrames(1);
     func_800AB9B4();
     D_802082A4 = 1;
     func_800995AC(1, 0xC);
     func_8033B358();
     i = 0;
     while (1) {
-        func_80096450(0);
+        gameWaitFrames(0);
         if (D_8020C038 == 0) {
             v = D_8013F97C;
         } else {

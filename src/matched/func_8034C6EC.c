@@ -19,7 +19,7 @@ extern s32 D_8035ACB4;
 extern s32 D_8035ACAC;
 extern void func_800CB6A0(s32, Local *);
 extern void func_800AB910(s32);
-extern void func_80096450(s32);
+extern void gameWaitFrames(s32);
 extern void func_800AB9B4(void);
 extern void func_800C2270(char *, s32, s32, s32, s32);
 extern void func_8033E048(s32, s32, s32, s32);
@@ -44,7 +44,7 @@ void func_8034C6EC(void) {
             func_800AB910(0x29);
             break;
         }
-        func_80096450(1);
+        gameWaitFrames(1);
         func_800AB9B4();
         func_800C2270(D_80208290, 4, 0x14, 0xC13C, 0xB);
         func_8033E048(D_802092FC, 0x80, 0x50, 0x3F);

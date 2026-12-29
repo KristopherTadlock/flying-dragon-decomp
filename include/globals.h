@@ -306,7 +306,7 @@ extern char D_80133A70[];                           /* 1 decls; */
 extern char D_80133D40[];                           /* 1 decls; */
 extern s32 D_80134298;                              /* 2 decls; */
 extern s32 osClockRate;                              /* 2 decls; */ /* canonical name for D_80134298 (wave184) */
-extern s32 D_801342A0;                              /* 3 decls; conflicts: signedness/type; */
+extern s32 __osGlobalIntMask;                              /* 3 decls; conflicts: signedness/type; */
 extern Struct_D_801342B0 D_801342B0;                /* 3 decls; conflicts: struct-vs-scalar/array-view; */
 extern s32 D_801342B8;                              /* 1 decls; */
 extern Struct_D_801342CC *D_801342CC;               /* 1 decls; */
@@ -315,8 +315,8 @@ extern s32 D_801342E0;                              /* 1 decls; */
 extern Struct_D_801342F0 *D_801342F0;               /* 7 decls; conflicts: pointer-vs-value,struct-vs-scalar/array-view; */
 extern u8 D_80134300;                               /* 1 decls; */
 extern s32 D_80134310;                              /* 1 decls; */
-extern Struct_D_80134318 *D_80134318;               /* 4 decls; conflicts: pointer-vs-value,struct-vs-scalar/array-view; */
-extern Struct_D_8013431C *D_8013431C;               /* 2 decls; */
+extern Struct_D_80134318 *__osRunQueue;               /* 4 decls; conflicts: pointer-vs-value,struct-vs-scalar/array-view; */
+extern Struct_D_8013431C *__osThreadList;               /* 2 decls; */
 extern Struct_D_80134320 *D_80134320;               /* 7 decls; conflicts: struct-vs-scalar/array-view; */
 extern Struct_D_80134320 *__osRunningThread;               /* 7 decls; conflicts: struct-vs-scalar/array-view; */ /* canonical name for D_80134320 (wave184) */
 extern Struct_D_80134350 D_80134350;                /* 1 decls; */

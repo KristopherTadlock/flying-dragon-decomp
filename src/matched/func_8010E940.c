@@ -5,7 +5,7 @@
 #include "structs.h"
 #include "globals.h"
 
-int func_8010C710(unsigned char *, int, int);
+int bcopy(unsigned char *, int, int);
 int func_8010DA00(int, unsigned char *);
 int func_8010DB00(void);
 int func_8010DB44(void);
@@ -14,7 +14,7 @@ int func_8010EE20(unsigned short);
 int osRecvMesg(int, int, int);
 unsigned char func_8010EEF0(unsigned char *);
 
-int func_8010E940(int arg0, int arg1, unsigned short arg2, int arg3) {
+int __osPfsReadRam(int arg0, int arg1, unsigned short arg2, int arg3) {
     int retries; int i; int ret; unsigned char *p; int buf[4];
     retries = 2;
     func_8010DB00();
@@ -49,7 +49,7 @@ int func_8010E940(int arg0, int arg1, unsigned short arg2, int arg3) {
                 if (ret != 0) goto out;
                 ret = 4;
             } else {
-                func_8010C710(p + 6, arg3, 0x20);
+                bcopy(p + 6, arg3, 0x20);
             }
         } else {
             ret = 1;

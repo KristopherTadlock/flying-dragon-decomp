@@ -7,6 +7,9 @@ osResetType = 0x8000030C;
 osAppNMIBuffer = 0x8000031C;
 osClockRate = 0x80134298;
 __osRunningThread = 0x80134320;
+__osGlobalIntMask = 0x801342A0;
+__osRunQueue = 0x80134318;
+__osThreadList = 0x8013431C;
 
 AI_DRAM_ADDR_REG = 0xA4500000;
 AI_LEN_REG = 0xA4500004;

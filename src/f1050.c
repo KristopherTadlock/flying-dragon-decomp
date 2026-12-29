@@ -4,32 +4,32 @@
 #include "prototypes.h"
 s32 func_800965DC_func_80096450(s8, s8);
 void func_8009732C_func_80096450(void);
-s32 func_80098B28_func_80096450(void);
+s32 gameRand_func_80096450(void);
 void func_8009ACEC_func_80096450(void);
 s32 osRecvMesg_func_80096450(Struct_D_80129F40*,s32*,s32);
-s32 func_80096450_func_800966C8();
+s32 gameWaitFrames_func_800966C8();
 s32 osRecvMesg_func_800966C8(Struct_D_80129F40*,s32*,s32);
 s32 osRecvMesg_func_80096730(Struct_D_80129F40*,s32*,s32);
-s32 func_801021C0_func_80096730();
-void func_80102260_func_80096730(s32, s32);
+s32 osSetIntMask_func_80096730();
+void osInvalDCache_func_80096730(s32, s32);
 int func_80102310_func_80096730(Struct_80102310S*, int, int, int, int, int, int);
 void func_801223E8_func_800972F4(s32);
-f32 func_801021B0_func_8009746C(f32);
+f32 sqrtf_func_8009746C(f32);
 f32 cosf_func_8009746C(f32);
 f32 sinf_func_8009746C(f32);
 void func_800ACAC0_func_80098A80(void);
-s32 func_801021C0_func_80098A80();
+s32 osSetIntMask_func_80098A80();
 void osSetThreadPri_func_80098A80(Struct_D_80134320*, int);
-s32 func_801021C0_func_80098AF0();
-s32 func_80103530_func_80098B28(void);
-s32 func_80098B28_func_80098B58(void);
+s32 osSetIntMask_func_80098AF0();
+s32 guRandom_func_80098B28(void);
+s32 gameRand_func_80098B58(void);
 void func_800966C8_func_80098E8C();
 void func_800AADA8_func_80098E8C(void);
 void guLookAt_func_80098EDC(void*,f32,f32,f32,f32,f32,f32,f32,f32,f32);
 s32 guOrtho_func_80098EDC(void*, f32, f32, f32, f32, f32, f32, f32);
 s32 guMtxIdent_func_80098EDC(s32);
-s32 func_80096450_func_800995AC();
-s32 func_80096450_func_80099650();
+s32 gameWaitFrames_func_800995AC();
+s32 gameWaitFrames_func_80099650();
 void func_800966C8_func_80099650();
 
 /* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
@@ -41,7 +41,7 @@ void func_800966C8_func_80099650();
 
 
 
-s32 func_80096450(s32 arg0) {
+s32 gameWaitFrames(s32 arg0) {
     s32 v1;
     arg0 /= 2;
     if (arg0 == 0) {
@@ -60,7 +60,7 @@ s32 func_80096450(s32 arg0) {
     D_8013F97C = ~D_8013F970 & D_8013F974;
     D_8013F970 = D_8013F974;
     D_8013F984 = D_8013F97C >> 0x10;
-    func_80098B28_func_80096450();
+    gameRand_func_80096450();
     D_80122488++;
     if ((*((void (**)(s32*))&D_8012247C)) != 0) {
         (*((void (**)(s32*))&D_8012247C))(&D_80122488);
@@ -77,8 +77,8 @@ s32 func_80096450(s32 arg0) {
 /* Converted wave177 w1 tranche 7: local typedefs/externs replaced by
    shared headers; local prototypes kept (prototypes.h not adopted). */
 
-float func_800AF910_func_800965DC(float, float);
-float func_801021B0_func_800965DC(float, float);
+float gameAtan2f_func_800965DC(float, float);
+float sqrtf_func_800965DC(float, float);
 
 int func_800965DC_func_800965DC(signed char arg0, signed char arg1) {
     float z;
@@ -89,8 +89,8 @@ int func_800965DC_func_800965DC(signed char arg0, signed char arg1) {
     int result;
     x = arg0;
     y = arg1;
-    z = (float)((double)func_800AF910_func_800965DC(y, x) * D_801347D0);
-    w = func_801021B0_func_800965DC(x * x + y * y, x);
+    z = (float)((double)gameAtan2f_func_800965DC(y, x) * D_801347D0);
+    w = sqrtf_func_800965DC(x * x + y * y, x);
     p = &D_801224CC; result = 0; while (1) { if (p->unk0 < w && w < p->unk4 && p->unk8 <= z) { result = p->unkC; break; } p++; if (p == (Struct_D_801224CC *)&D_8012263C) break; }
     return result;
 }
@@ -104,7 +104,7 @@ int func_800965DC_func_800965DC(signed char arg0, signed char arg1) {
 void func_800966C8(void) {
     s32 x;
     x = D_80122494;
-    func_80096450_func_800966C8();
+    gameWaitFrames_func_800966C8();
     if (x == D_80122494) {
         do {
             osRecvMesg_func_800966C8(D_8013F9B0, 0, 1);
@@ -122,16 +122,16 @@ void func_800966C8(void) {
 int func_80096730(int a0, int a1, int a2) {
     char buf[0x18];
     int v;
-    v = func_801021C0_func_80096730(1);
+    v = osSetIntMask_func_80096730(1);
     if (a2 != 0) {
         if (a2 & 1) {
             a2++;
         }
-        func_80102260_func_80096730(a1, a2);
+        osInvalDCache_func_80096730(a1, a2);
         func_80102310_func_80096730(buf, 0, 0, a0, a1, a2, &D_80181D98);
         osRecvMesg_func_80096730(&D_80181D98, 0, 1);
     }
-    return func_801021C0_func_80096730(v);
+    return osSetIntMask_func_80096730(v);
 }
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f1050/func_800967CC.s")
@@ -209,7 +209,7 @@ void func_8009746C(char *arg0, signed char *arg1, unsigned char *arg2) {
     d = -d;
     q = c * b;
     t = p * p + d * d + q * q;
-    scale = 120.0f / func_801021B0_func_8009746C(t);
+    scale = 120.0f / sqrtf_func_8009746C(t);
     arg1[0] = p * scale;
     arg1[1] = d * scale;
     arg1[2] = q * scale;
@@ -328,12 +328,12 @@ float func_80098888(float arg0, float arg1, float arg2) {
 
 
 void func_80098A80(s32 arg0, s32 arg1) {
-    s32 v = func_801021C0_func_80098A80(1);
+    s32 v = osSetIntMask_func_80098A80(1);
     D_80122480 = arg0;
     (*((s32*)&D_8012247C)) = arg1;
     osSetThreadPri_func_80098A80(((char*)&D_80146C50), 10);
     D_80123134 = 0;
-    func_801021C0_func_80098A80(v);
+    osSetIntMask_func_80098A80(v);
     func_800ACAC0_func_80098A80();
     D_80122468 = 0;
 }
@@ -344,17 +344,17 @@ void func_80098A80(s32 arg0, s32 arg1) {
 
 int func_80098AF0(int a) {
     int x;
-    x = func_801021C0_func_80098AF0(1);
+    x = osSetIntMask_func_80098AF0(1);
     D_80122484 = a;
-    return func_801021C0_func_80098AF0(x);
+    return osSetIntMask_func_80098AF0(x);
 }
 
 /* Converted wave179 w1 tranche 9: local typedefs/externs replaced by
    shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
 
-int func_80098B28(void) {
-    int v = func_80103530_func_80098B28();
+int gameRand(void) {
+    int v = guRandom_func_80098B28();
     if (v < 0) v = -v;
     return v;
 }
@@ -363,8 +363,8 @@ int func_80098B28(void) {
    shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
 
-int func_80098B58(int a0) {
-    return func_80098B28_func_80098B58() % (a0 + 1);
+int gameRandBelow(int a0) {
+    return gameRand_func_80098B58() % (a0 + 1);
 }
 
 /* Converted wave179 w1 tranche 9: local typedefs/externs replaced by
@@ -372,7 +372,7 @@ int func_80098B58(int a0) {
 
 
 int func_80098BAC(int arg0) {
-    if (arg0 < func_80098B58(0x64)) {
+    if (arg0 < gameRandBelow(0x64)) {
         return 1;
     }
     return 0;
@@ -502,11 +502,11 @@ void func_800995AC(int arg0, int arg1) {
     i = 0xFF;
     do {
         D_80122450.unkF = i;
-        func_80096450_func_800995AC(1);
+        gameWaitFrames_func_800995AC(1);
         i -= arg1;
     } while (i > 0);
     (*((u16*)&(D_80122450.unk0))) = 0;
-    func_80096450_func_800995AC(1);
+    gameWaitFrames_func_800995AC(1);
 }
 
 /* Converted wave171 w6 pilot: local typedefs/externs replaced by
@@ -530,7 +530,7 @@ void func_80099650(int arg0) {
         i = 0;
         do {
             D_80122450.unkF = i;
-            func_80096450_func_80099650(1);
+            gameWaitFrames_func_80099650(1);
             i += arg0;
         } while (i < 0xFF);
         D_80122450.unk0 = 0;

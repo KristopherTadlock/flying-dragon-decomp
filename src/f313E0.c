@@ -38,7 +38,7 @@ void func_8011DDC0_func_800C8B40(void*);
 s32 func_800C7280_func_800C8CD8(s32, s32, u16, void*, s32, s32, void*, f32, s32, s32);
 f32 cosf_func_800C8EB0(f32);
 f32 sinf_func_800C8EB0(f32);
-f32 func_800AF910_func_800C8FB0(f32, f32);
+f32 gameAtan2f_func_800C8FB0(f32, f32);
 void func_800B3A40_func_800C9010(u16,u16,u16,char*,s32,s32,s32,f32,s32,s32);
 s32 func_800C7280_func_800C9010(s32, s32, u16, void*, s32, s32, void*, f32, s32, s32);
 
@@ -607,7 +607,7 @@ void func_800C8EB0(char *arg0, char *arg1, float arg2) {
 
 
 void func_800C8FB0(void) {
-    D_8020A7E8 = func_800AF910_func_800C8FB0((D_8013F790.unk0) - (D_8013F790.unkC), (D_8013F790.unk8) - (D_8013F790.unk14)) * D_80135BC0 - D_80135BC8;
+    D_8020A7E8 = gameAtan2f_func_800C8FB0((D_8013F790.unk0) - (D_8013F790.unkC), (D_8013F790.unk8) - (D_8013F790.unk14)) * D_80135BC0 - D_80135BC8;
 }
 
 /* Converted wave171 w6 pilot: local typedefs/externs replaced by

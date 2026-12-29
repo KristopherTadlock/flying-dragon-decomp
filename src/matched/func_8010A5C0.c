@@ -10,4 +10,4 @@
 
 void func_8010A5C0(char *a0, int a1) { char m[16]; (*((s16*)((char*)(&(m)))))=13;
     (*((s32*)((char*)(&(m))+0x4)))=a1;
-    a0+=0x48; func_801116FC(a0,&m,0); }
+    a0+=0x48; __alAddEvent(a0,&m,0); }

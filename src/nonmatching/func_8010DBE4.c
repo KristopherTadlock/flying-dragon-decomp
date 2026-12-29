@@ -3,7 +3,7 @@
  *
  * __osPfsCheckSum [tentative identification,
  * docs/libultra-identification.md]
- * void func_8010DBE4(char *idPage, u16 *sum, u16 *invSum)
+ * void __osPfsCheckSum(char *idPage, u16 *sum, u16 *invSum)
  * (prototype: include/prototypes.h:1085.)
  *
  * Controller-pak ID checksum: over the first 0x1C u16 words of the
@@ -15,7 +15,7 @@
  */
 
 #ifdef NON_MATCHING
-void func_8010DBE4(char *idPage, u16 *sum, u16 *invSum) {
+void __osPfsCheckSum(char *idPage, u16 *sum, u16 *invSum) {
     u16 *w = (u16 *)idPage;
     s32 i;
     *invSum = 0;
@@ -26,5 +26,5 @@ void func_8010DBE4(char *idPage, u16 *sum, u16 *invSum) {
     }
 }
 #else
-#pragma GLOBAL_ASM("asm/nonmatchings/f786B0/func_8010DBE4.s")
+#pragma GLOBAL_ASM("asm/nonmatchings/f786B0/__osPfsCheckSum.s")
 #endif

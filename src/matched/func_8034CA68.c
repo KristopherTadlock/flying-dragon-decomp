@@ -2,7 +2,7 @@ typedef signed char s8;typedef unsigned char u8;typedef short s16;typedef unsign
 extern u32 D_8035ACB4;
 extern s32 D_8035ACC4;
 extern s16 D_8035E158[];
-s32 func_80098B28(s32 *);
+s32 gameRand(s32 *);
 void func_8034CA68(void) {
     switch (D_8035ACB4) {
     case 0:
@@ -14,7 +14,7 @@ void func_8034CA68(void) {
         } else {
             D_8035E158[0x2F6] = (s16) (D_8035E158[0x2F6] + 8);
             if (D_8035E158[0x2F6] == 0x80) {
-                D_8035ACB4 = (u32) (func_80098B28(&D_8035ACC4) % 5);
+                D_8035ACB4 = (u32) (gameRand(&D_8035ACC4) % 5);
                 D_8035ACC4 = 0;
             }
         }
@@ -28,7 +28,7 @@ void func_8034CA68(void) {
         } else {
             D_8035E158[0x2F6] = (s16) (D_8035E158[0x2F6] - 8);
             if (D_8035E158[0x2F6] == 0x80) {
-                D_8035ACB4 = (u32) (func_80098B28(&D_8035ACC4) % 5);
+                D_8035ACB4 = (u32) (gameRand(&D_8035ACC4) % 5);
                 D_8035ACC4 = 0;
             }
         }
@@ -42,7 +42,7 @@ void func_8034CA68(void) {
         } else {
             D_8035E158[0x2F7] = (s16) (D_8035E158[0x2F7] + 8);
             if (D_8035E158[0x2F7] == 0x50) {
-                D_8035ACB4 = (u32) (func_80098B28(&D_8035ACC4) % 5);
+                D_8035ACB4 = (u32) (gameRand(&D_8035ACC4) % 5);
                 D_8035ACC4 = 0;
             }
         }
@@ -56,7 +56,7 @@ void func_8034CA68(void) {
         } else {
             D_8035E158[0x2F7] = (s16) (D_8035E158[0x2F7] - 8);
             if (D_8035E158[0x2F7] == 0x50) {
-                D_8035ACB4 = (u32) (func_80098B28(&D_8035ACC4) % 5);
+                D_8035ACB4 = (u32) (gameRand(&D_8035ACC4) % 5);
                 D_8035ACC4 = 0;
             }
         }
@@ -78,7 +78,7 @@ void func_8034CA68(void) {
                 D_8035E158[0x2FF] = 0x400;
             }
             if (D_8035E158[0x2FE] == 0x400) {
-                D_8035ACB4 = (u32) (func_80098B28(&D_8035ACC4) % 5);
+                D_8035ACB4 = (u32) (gameRand(&D_8035ACC4) % 5);
                 D_8035ACC4 = 0;
             }
         }

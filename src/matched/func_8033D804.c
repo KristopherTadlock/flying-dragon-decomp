@@ -6,9 +6,9 @@ typedef struct { s32 w[4]; } B;
 extern A D_803565CC;
 extern B D_803565DC;
 extern s32 D_8020AE9C;
-extern s32 func_80098B28(void);
+extern s32 gameRand(void);
 extern void func_800AC30C(s32, s32);
-extern void func_80096450(s32);
+extern void gameWaitFrames(s32);
 extern void func_800AC384(s32);
 void func_8033D804(void)
 {
@@ -18,8 +18,8 @@ void func_8033D804(void)
     a = D_803565CC;
     b = D_803565DC;
     D_8020AE9C = 0;
-    r = func_80098B28() % 3;
+    r = gameRand() % 3;
     func_800AC30C(2, a.e[r].b);
-    func_80096450(1);
+    gameWaitFrames(1);
     func_800AC384(b.w[r] + 0x41);
 }

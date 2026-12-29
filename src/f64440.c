@@ -13,7 +13,7 @@ void func_800FB548_func_800FB21C();
 void func_800FB4A8_func_800FB548(u8*, f32*, f32);
 void func_800DC480_func_800FB548(void);
 void func_800DEDE8_func_800FB548(void);
-f32 func_801021B0_func_800FB548(f32);
+f32 sqrtf_func_800FB548(f32);
 void func_800E83B4_func_800FC374();
 s32 func_800FC52C_func_800FC374();
 void func_800FE04C_func_800FDF94(char*,s32);
@@ -26,7 +26,7 @@ void func_800DE5E0_func_800FE04C(void);
 void func_800DED20_func_800FE04C();
 s32 func_800ED978_func_800FE04C();
 void func_800FD0E8_func_800FE04C(void*, void**);
-f32 func_801021B0_func_800FE04C(f32);
+f32 sqrtf_func_800FE04C(f32);
 s32 func_800AC384_func_800FE52C();
 void func_800C9010_func_800FE52C(u16, u16, u16, s32, s32, s32, s32, f32, s32, s32);
 s32 func_8011D6EC_func_800FE52C(void*, void*);
@@ -489,7 +489,7 @@ void func_800FB548(s32 arg0) {
             return;
         }
         {
-            var_fa0 = func_801021B0_func_800FB548((D_8020AD6C->unk1B8) * (D_8020AD6C->unk1B8) + (D_8020AD6C->unk1C0) * (D_8020AD6C->unk1C0));
+            var_fa0 = sqrtf_func_800FB548((D_8020AD6C->unk1B8) * (D_8020AD6C->unk1B8) + (D_8020AD6C->unk1C0) * (D_8020AD6C->unk1C0));
             var_fa0 = ((f32)(u32)(D_8020AD5C->unk120) - (f32)(u32)(*((s32*)((char*)(D_8020AD6C)+0x16C))) - 50.0f) + var_fa0;
             if ((f64)var_fa0 < 15.0) {
                 var_fa0 = 15.0f;
@@ -634,7 +634,7 @@ void func_800FE04C(char *arg0, s32 arg1) {
     B((*((char**)&D_8020AD60)), 0x79) = 1;
     dx = F(P(sp1C, 0), 0x34) - F((*((char**)&D_8020AD6C)), 0x18);
     dz = F(P(sp1C, 0), 0x3C) - F((*((char**)&D_8020AD6C)), 0x20);
-    I((*((char**)&D_8020AD70)), 0x80) = (u32)func_801021B0_func_800FE04C(dx * dx + dz * dz);
+    I((*((char**)&D_8020AD70)), 0x80) = (u32)sqrtf_func_800FE04C(dx * dx + dz * dz);
     if ((I((*((char**)&D_8020AD6C)), 0x104) & 0x08800000) == 0x08800000 &&
         (I((*((char**)&D_8020AD6C)), 0x104) |= 0x400000, I((*((char**)&D_8020AD74)), 0x148) == 0) &&
         !(B((*((char**)&D_8020AD74)), 0x78) & 4) &&

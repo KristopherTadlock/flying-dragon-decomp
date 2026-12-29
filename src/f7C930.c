@@ -2,7 +2,7 @@
 #include "structs.h"
 #include "globals.h"
 #include "prototypes.h"
-void func_801116FC_func_80111DA0(void*,s16*,s32);
+void __alAddEvent_func_80111DA0(void*,s16*,s32);
 void func_8011581C_func_80111DA0(char*,char*);
 
 /* Converted wave179 w1 tranche 9: local struct/extern views replaced
@@ -54,7 +54,7 @@ void func_80111DA0(char *a3) {
                 if ((*((s32*)((char*)(a3)+0x84))) != -1) (*((s32*)((char*)(a3)+0x84))) = (*((s32*)((char*)(a3)+0x84))) - 1;
             }
             (msg.unk0) = 0;
-            func_801116FC_func_80111DA0((char *)a3 + 0x48, &msg, (*((s32*)((char*)(a3)+0x24))) * sp24);
+            __alAddEvent_func_80111DA0((char *)a3 + 0x48, &msg, (*((s32*)((char*)(a3)+0x24))) * sp24);
         }
     }
 }

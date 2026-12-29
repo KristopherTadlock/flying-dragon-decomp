@@ -11,11 +11,11 @@ void osCreateMesgQueue_func_80103D00(void *, void *, int);
 void osSetEventMesg_func_80103D00(int, void *, void *);
 int osGetThreadPri(void *);
 void osSetThreadPri_func_80103D00(void *, int);
-int func_8010B2F0(void);
+int __osDisableInt(void);
 void osCreateThread_func_80103D00(void *, int, void *, void *, void *, int);
 void func_8010BE90_func_80103D00(void);
 void osStartThread_func_80103D00(void *);
-void func_8010B310_func_80103D00(int);
+void __osRestoreInt_func_80103D00(int);
 /* osCreateViManager (osCreateViManager): Create the VI manager thread and its event queue. */
 void osCreateViManager(int pri) {
     int s; int saved; int cur;
@@ -39,7 +39,7 @@ void osCreateViManager(int pri) {
         saved = cur;
         osSetThreadPri_func_80103D00(0, pri);
     }
-    s = func_8010B2F0();
+    s = __osDisableInt();
     D_801330F0.unk0 = 1;
     D_801330F0.unk4 = D_8020C330;
     D_801330F0.unk8 = D_8020D4E0;
@@ -50,7 +50,7 @@ void osCreateViManager(int pri) {
     osCreateThread_func_80103D00(D_8020C330, 0, func_80103E80_func_80103D00, &D_801330F0, D_8020D4E0B, pri);
     func_8010BE90_func_80103D00();
     osStartThread_func_80103D00(D_8020C330);
-    func_8010B310_func_80103D00(s);
+    __osRestoreInt_func_80103D00(s);
     if (saved != -1) {
         osSetThreadPri_func_80103D00(0, saved);
     }

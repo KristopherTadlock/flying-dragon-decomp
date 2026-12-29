@@ -38,11 +38,11 @@ void func_800CCBFC(void) {
     func_80098E8C();
     func_80098A80(0, 0);
     func_800AB910(0x32);
-    func_80096450(1);
+    gameWaitFrames(1);
     func_800AB9B4();
     func_800A2180(v, 6, (x & 7) * 4, 0);
     func_800AB910(0x36);
-    func_80096450(1);
+    gameWaitFrames(1);
     func_800AB9B4();
     func_80098E70(1);
     func_800AE8FC();
@@ -50,6 +50,6 @@ void func_800CCBFC(void) {
     D_802082A4 = D_802082BC = 1;
     func_800CCD38();
     do {
-        func_80096450(0);
+        gameWaitFrames(0);
     } while (func_800CCDAC() == 0);
 }

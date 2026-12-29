@@ -2,7 +2,7 @@
  *
  * __alSeqGetByte [tentative identification,
  * docs/libultra-identification.md]
- * u8 func_80109C40(ALSeqView *seq, s32 track)
+ * u8 __alSeqGetByte(ALSeqView *seq, s32 track)
  * (no prototype in include/prototypes.h; 11 call sites in the seq
  * event readers func_80109D04/func_80109D64.)
  *
@@ -17,7 +17,7 @@
  * a count of 0 wraps to 0xFF -- preserved exactly as in the asm).
  */
 
-/* Local view (shared with func_8010A05C candidate; move to
+/* Local view (shared with alSeqNew candidate; move to
  * include/structs.h on integrate). Offsets from asm + the copy
  * routines func_80109B00/func_80109BA0 in src/f74700.c. Field names
  * tentative. */
@@ -36,7 +36,7 @@ typedef struct {
 } ALSeqView;             /* size 0xF8 */
 
 #ifdef NON_MATCHING
-u8 func_80109C40(ALSeqView *seq, s32 track) {
+u8 __alSeqGetByte(ALSeqView *seq, s32 track) {
     u8 b;
     if (seq->loopCount[track] != 0) {
         b = *seq->loopPtr[track]++;
@@ -58,5 +58,5 @@ u8 func_80109C40(ALSeqView *seq, s32 track) {
     return b;
 }
 #else
-#pragma GLOBAL_ASM("asm/nonmatchings/f74700/func_80109C40.s")
+#pragma GLOBAL_ASM("asm/nonmatchings/f74700/__alSeqGetByte.s")
 #endif

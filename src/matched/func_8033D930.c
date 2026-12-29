@@ -8,7 +8,7 @@ typedef float f32;
 typedef double f64;
 extern s32 D_802082A4;
 extern s32 D_8035E148;
-void func_80096450(s32);
+void gameWaitFrames(s32);
 void func_800995AC(s32, s32);
 void func_80099650(s32);
 void func_80098A80(s32, s32);
@@ -31,7 +31,7 @@ void func_8033D930(s32 arg0, s32 arg1) {
     func_800AE9E4();
     func_800AE02C();
     func_80098A80(0, 0);
-    func_80096450(1);
+    gameWaitFrames(1);
     func_800A0374(7);
     func_8033DFCC(arg0, 3, 2);
     func_8033D21C(arg0, 0x18, 0x28, 0x3F, 1);

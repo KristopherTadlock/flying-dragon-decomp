@@ -42,7 +42,7 @@ void func_800FB548(s32 arg0) {
             return;
         }
         {
-            var_fa0 = func_801021B0((D_8020AD6C->unk1B8) * (D_8020AD6C->unk1B8) + (D_8020AD6C->unk1C0) * (D_8020AD6C->unk1C0));
+            var_fa0 = sqrtf((D_8020AD6C->unk1B8) * (D_8020AD6C->unk1B8) + (D_8020AD6C->unk1C0) * (D_8020AD6C->unk1C0));
             var_fa0 = ((f32)(u32)(D_8020AD5C->unk120) - (f32)(u32)(*((s32*)((char*)(D_8020AD6C)+0x16C))) - 50.0f) + var_fa0;
             if ((f64)var_fa0 < 15.0) {
                 var_fa0 = 15.0f;

@@ -15,13 +15,13 @@
 int osSendMesg(char *s, void *msg, int flag) {
     register int saved;
     register int idx;
-    saved = func_8010B2F0();
+    saved = __osDisableInt();
     while (((OSMesgQueue *)s)->validCount >= ((OSMesgQueue *)s)->msgCount) {
         if (flag == 1) {
             ((s16*)__osRunningThread)[8] = 8;
-            func_8010B99C(&((OSMesgQueue *)s)->fullqueue);
+            __osEnqueueAndYield(&((OSMesgQueue *)s)->fullqueue);
         } else {
-            func_8010B310(saved);
+            __osRestoreInt(saved);
             return -1;
         }
     }
@@ -30,9 +30,9 @@ int osSendMesg(char *s, void *msg, int flag) {
     ((OSMesgQueue *)s)->validCount++;
     if (*((void **)((OSMesgQueue *)s)->mtqueue) != 0) {
         register void *node;
-        node = func_8010BAE4(s);
+        node = __osPopThread(s);
         osStartThread(node);
     }
-    func_8010B310(saved);
+    __osRestoreInt(saved);
     return 0;
 }

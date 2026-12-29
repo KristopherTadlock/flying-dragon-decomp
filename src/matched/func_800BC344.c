@@ -13,7 +13,7 @@
 
 void func_800BC344(void) {
     func_800AB910(D_8012C498[(*((u8*)&D_802091EC))]);
-    func_80096450(1);
+    gameWaitFrames(1);
     func_800AB9B4();
     {
         int v;

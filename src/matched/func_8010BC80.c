@@ -15,13 +15,13 @@
 int osJamMesg(char *arg0, int arg1, int arg2) {
     register int saved;
     register int v;
-    saved = func_8010B2F0();
+    saved = __osDisableInt();
     while (((OSMesgQueue *)arg0)->validCount >= ((OSMesgQueue *)arg0)->msgCount) {
         if (arg2 == 1) {
             (*((s16*)((char*)(__osRunningThread)+0x10))) = 8;
-            func_8010B99C(&((OSMesgQueue *)arg0)->fullqueue);
+            __osEnqueueAndYield(&((OSMesgQueue *)arg0)->fullqueue);
         } else {
-            func_8010B310(saved);
+            __osRestoreInt(saved);
             return -1;
         }
     }
@@ -29,9 +29,9 @@ int osJamMesg(char *arg0, int arg1, int arg2) {
     ((OSMesgQueue *)arg0)->msg[((OSMesgQueue *)arg0)->first] = (void *)arg1;
     ((OSMesgQueue *)arg0)->validCount++;
     if (*((void **)((OSMesgQueue *)arg0)->mtqueue) != 0) {
-        v = func_8010BAE4(arg0);
+        v = __osPopThread(arg0);
         osStartThread(v);
     }
-    func_8010B310(saved);
+    __osRestoreInt(saved);
     return 0;
 }

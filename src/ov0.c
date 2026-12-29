@@ -37,7 +37,7 @@ extern u8 D_80375C80_func_80366904; extern u8 D_8012246C_func_80366904; extern u
 extern s32 D_80123134_func_80366904; extern u32 D_80372860_func_80366904;
 void func_80098A80_func_80366904(); void func_80098AF0_func_80366904(s32); void func_800AE02C_func_80366904(void); void func_80122300_func_80366904(void);
 void func_80368574_func_80366904(s32, void *); void func_80368600_func_80366904(void);
-void func_800995AC_func_80366904(s32, s32); void func_80096450_func_80366904(s32); void func_80099650_func_80366904(s32);
+void func_800995AC_func_80366904(s32, s32); void gameWaitFrames_func_80366904(s32); void func_80099650_func_80366904(s32);
 void func_80366904(void) {
     D_802082A4_func_80366904 = D_802082BC_func_80366904 = D_802082C0_func_80366904 = D_80372874_func_80366904 = D_8037286C_func_80366904 = D_80372864_func_80366904 = D_80372868_func_80366904 = D_8013FA24_func_80366904 = D_80122460_func_80366904 = 0;
     D_8016B338_func_80366904 = 0;
@@ -53,7 +53,7 @@ void func_80366904(void) {
     D_80123134_func_80366904 = 1;
     D_80372860_func_80366904 = 1;
     func_800995AC_func_80366904(0, 9);
-    func_80096450_func_80366904(0xF);
+    gameWaitFrames_func_80366904(0xF);
     func_80099650_func_80366904(9);
     D_80372860_func_80366904 = 0;
     func_80098A80_func_80366904(0, 0);

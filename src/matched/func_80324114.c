@@ -17,7 +17,7 @@ extern Block D_8020A818;
 extern Entry D_8020A880[];
 extern s32 D_8013F97C;
 extern void func_8031F6C0(s32, s32, s32, s32);
-extern s32 func_80098B28(void);
+extern s32 gameRand(void);
 extern void func_8031F22C(s32, s32, s32, s32);
 extern void func_80326490(void);
 s32 func_80324114(void) {
@@ -36,7 +36,7 @@ s32 func_80324114(void) {
         break;
     case 1:
         { s32 k;
-        k = func_80098B28() % 9;
+        k = gameRand() % 9;
         for (i = 0; i < 8; i++) {
             D_8020A818.w[i] = D_8035344C[k].w[i];
         } }

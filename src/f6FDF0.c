@@ -13,8 +13,8 @@ void osCreateThread_func_801051F0();
 void osStartThread_func_801051F0();
 void func_8010536C_func_801051F0();
 s32 osGetThreadPri_func_801051F0();
-s32 func_8010B2F0_func_801051F0();
-void func_8010B310_func_801051F0();
+s32 __osDisableInt_func_801051F0();
+void __osRestoreInt_func_801051F0();
 void func_8010D030_func_801051F0();
 void func_8010D0F0_func_801051F0();
 void func_8010D1D0_func_801051F0();
@@ -38,7 +38,7 @@ void osCreatePiManager_func_801051F0(s32 arg0, void *arg1, void *arg2, s32 arg3)
             sp28 = temp_v0;
             osSetThreadPri_func_801051F0(0, arg0);
         }
-        sp2C = func_8010B2F0_func_801051F0();
+        sp2C = __osDisableInt_func_801051F0();
         D_801342B0.unk0 = 1;
         D_801342B0.unk4 = &D_8020D710;
         D_801342B0.unk8 = arg1;
@@ -48,7 +48,7 @@ void osCreatePiManager_func_801051F0(s32 arg0, void *arg1, void *arg2, s32 arg3)
         D_801342B0.unk18 = func_8010D1D0_func_801051F0;
         osCreateThread_func_801051F0(&D_8020D710, 0, func_8010D400_func_801051F0, &D_801342B0, &D_8020E8C0, arg0);
         osStartThread_func_801051F0(&D_8020D710);
-        func_8010B310_func_801051F0(sp2C);
+        __osRestoreInt_func_801051F0(sp2C);
         if (sp28 != -1) {
             osSetThreadPri_func_801051F0(0, sp28);
         }

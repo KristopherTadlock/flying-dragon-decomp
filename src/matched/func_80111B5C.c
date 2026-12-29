@@ -37,5 +37,5 @@ void func_80111B5C(char *arg0, char *arg1, int a2) {
     func_801133E0((*((void**)((char*)(arg0)+0x14))), arg1, 0, a2);
     (*((s16*)((char*)(&(local))))) = 5;
     (*((char**)((char*)(&(local))+0x4))) = arg1;
-    func_801116FC(((char*)((char*)(arg0)+0x48)), &local, a2);
+    __alAddEvent(((char*)((char*)(arg0)+0x48)), &local, a2);
 }

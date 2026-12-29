@@ -24,7 +24,7 @@ int func_800B95F0(int arg0, int arg1) {
     case 0:
         switch (arg1) {
         case 0:
-            t = func_80098B28() % 100 < 20 ? 1 : 0;
+            t = gameRand() % 100 < 20 ? 1 : 0;
             if (t) {
                 func_800B9C8C(((u8*)((char*)(&(s)))), 1, 0);
                 ret = func_800B98A0(((u8*)((char*)(&(s))))) & 0xFF;
@@ -48,7 +48,7 @@ int func_800B95F0(int arg0, int arg1) {
     case 1:
         switch (arg1) {
         case 0:
-            t = func_80098B28() % 100 < 20 ? 1 : 0;
+            t = gameRand() % 100 < 20 ? 1 : 0;
             if (t) {
                 func_800B9C8C(((u8*)((char*)(&(s)))), 0, 0);
                 ret = func_800B98A0(((u8*)((char*)(&(s))))) & 0xFF;

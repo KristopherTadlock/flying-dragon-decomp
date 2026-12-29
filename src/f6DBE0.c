@@ -2,7 +2,7 @@
 #include "structs.h"
 #include "globals.h"
 #include "prototypes.h"
-f32 func_801021B0_func_80102FE0(f32);
+f32 sqrtf_func_80102FE0(f32);
 s32 guMtxIdentF_func_80102FE0(f32 (*)[4]);
 
 /* Converted wave179 w1 tranche 9: local typedefs/externs replaced by
@@ -22,7 +22,7 @@ void guLookAtF(float mf[4][4], float xEye, float yEye, float zEye, float xAt, fl
     xLook = xAt - xEye;
     yLook = yAt - yEye;
     zLook = zAt - zEye;
-    len = func_801021B0_func_80102FE0(xLook * xLook + yLook * yLook + zLook * zLook);
+    len = sqrtf_func_80102FE0(xLook * xLook + yLook * yLook + zLook * zLook);
     len = -1.0 / len;
     xLook *= len;
     yLook *= len;
@@ -30,7 +30,7 @@ void guLookAtF(float mf[4][4], float xEye, float yEye, float zEye, float xAt, fl
     xRight = yUp * zLook - zUp * yLook;
     yRight = zUp * xLook - xUp * zLook;
     zRight = xUp * yLook - yUp * xLook;
-    len = func_801021B0_func_80102FE0(xRight * xRight + yRight * yRight + zRight * zRight);
+    len = sqrtf_func_80102FE0(xRight * xRight + yRight * yRight + zRight * zRight);
     len = 1.0 / len;
     xRight *= len;
     yRight *= len;
@@ -38,7 +38,7 @@ void guLookAtF(float mf[4][4], float xEye, float yEye, float zEye, float xAt, fl
     xUp = yLook * zRight - zLook * yRight;
     yUp = zLook * xRight - xLook * zRight;
     zUp = xLook * yRight - yLook * xRight;
-    len = func_801021B0_func_80102FE0(xUp * xUp + yUp * yUp + zUp * zUp);
+    len = sqrtf_func_80102FE0(xUp * xUp + yUp * yUp + zUp * zUp);
     len = 1.0 / len;
     xUp *= len;
     yUp *= len;

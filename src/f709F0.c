@@ -4,7 +4,7 @@
 #include "prototypes.h"
 s32 func_8010E414_func_801065F4(char*,u16*,u8,u8);
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f709F0/func_80105DF0.s")
+#pragma GLOBAL_ASM("asm/nonmatchings/f709F0/osPfsChecker.s")
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f709F0/func_80106328.s")
 
@@ -41,11 +41,11 @@ s32 func_801065F4(Struct_801065F4Pfs *pfs, Struct_801065F4U page, Struct_801065F
 s32 func_80106BE0_func_80106790(Struct_80106790Pfs *, u16, s32, char *, char *, s32 *);
 s32 func_80106968_func_80106790(Struct_80106790Pfs *, Struct_80106790U *, u8, u8, Struct_80106790U *);
 s32 func_8010E414_func_80106790(Struct_80106790Pfs *, Struct_80106790U *, u8, u8);
-s32 func_8010E940_func_80106790();
+s32 __osPfsReadRam_func_80106790();
 s32 func_8010EB70_func_80106790(Struct_80106790Pfs *, s32);
-s32 func_8010E6F0_func_80106790();
-void func_80103C60_func_80106790(void *, s32);
-s32 func_80106790(Struct_80106790Pfs *pfs, u16 arg1, s32 arg2, char *arg3, char *arg4) {
+s32 __osPfsWriteRam_func_80106790();
+void bzero_func_80106790(void *, s32);
+s32 osPfsDeleteFile(Struct_80106790Pfs *pfs, u16 arg1, s32 arg2, char *arg3, char *arg4) {
     s32 fileNo;
     s32 ret;
     Struct_80106790U table[128];
@@ -60,17 +60,17 @@ s32 func_80106790(Struct_80106790Pfs *pfs, u16 arg1, s32 arg2, char *arg3, char 
     if (ret != 0) {
         return ret;
     }
-    if (pfs->unk65 != 0) {
+    if (((OSPfs*)pfs)->unk65 != 0) {
         ret = func_8010EB70_func_80106790(pfs, 0);
         if (ret != 0) {
             return ret;
         }
     }
-    ret = func_8010E940_func_80106790(pfs->unk4, pfs->unk8, (pfs->unk5C + fileNo) & 0xFFFF, &dir);
+    ret = __osPfsReadRam_func_80106790((s32)((OSPfs*)pfs)->queue, ((OSPfs*)pfs)->channel, (((OSPfs*)pfs)->dirPage + fileNo) & 0xFFFF, &dir);
     if (ret != 0) {
         return ret;
     }
-    for (bank = dir.unk6, page = dir.unk7; (s32)bank < pfs->unk64;) {
+    for (bank = dir.unk6, page = dir.unk7; (s32)bank < ((OSPfs*)pfs)->banks;) {
         ret = func_8010E414_func_80106790(pfs, table, 0, bank);
         if (ret != 0) {
             return ret;
@@ -89,11 +89,11 @@ s32 func_80106790(Struct_80106790Pfs *pfs, u16 arg1, s32 arg2, char *arg3, char 
         bank = next.b.hi;
         page = next.b.lo;
     }
-    if ((s32)bank >= pfs->unk64) {
+    if ((s32)bank >= ((OSPfs*)pfs)->banks) {
         return 3;
     }
-    func_80103C60_func_80106790(&dir, 0x20);
-    return func_8010E6F0_func_80106790(pfs->unk4, pfs->unk8, (pfs->unk5C + fileNo) & 0xFFFF, &dir, 0);
+    bzero_func_80106790(&dir, 0x20);
+    return __osPfsWriteRam_func_80106790((s32)((OSPfs*)pfs)->queue, ((OSPfs*)pfs)->channel, (((OSPfs*)pfs)->dirPage + fileNo) & 0xFFFF, &dir, 0);
 }
 
 /* Converted wave182 w1 tranche 12: typed reconstruction; local

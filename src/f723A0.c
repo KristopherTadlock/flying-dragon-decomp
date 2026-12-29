@@ -8,7 +8,7 @@ void func_8010DB00_func_801077A0();
 s32 func_8010DB44_func_801077A0(void);
 s32 func_8010EE20_func_80107908(s32);
 void func_80107908_func_80107A14(s32, u8*);
-s32 func_8010E940_func_80107A14(s32, s32, s32, void*);
+s32 __osPfsReadRam_func_80107A14(s32, s32, s32, void*);
 s32 func_8010EB70_func_80107A14(char*,u8);
 
 /* Converted wave180 w1 tranche 10: local struct/extern views replaced
@@ -93,14 +93,14 @@ int osPfsInit(int a0, char *s, int a2) {
     v = func_8010EB70_func_80107A14(s, 0xFE);
     if (v == 2) v = func_8010EB70_func_80107A14(s, 0x80);
     if (v != 0) return v;
-    v = func_8010E940_func_80107A14(a0, a2, 0x400, buf);
+    v = __osPfsReadRam_func_80107A14(a0, a2, 0x400, buf);
     if (v == 2) v = 4;
     if (v != 0) return v;
     if (buf[0x1F] == 0xFE) return 0xB;
     v = func_8010EB70_func_80107A14(s, 0x80);
     if (v == 2) v = 4;
     if (v != 0) return v;
-    v = func_8010E940_func_80107A14(a0, a2, 0x400, buf);
+    v = __osPfsReadRam_func_80107A14(a0, a2, 0x400, buf);
     if (v == 2) v = 4;
     if (v != 0) return v;
     if (buf[0x1F] != 0x80) return 0xB;

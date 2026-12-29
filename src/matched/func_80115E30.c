@@ -18,11 +18,11 @@ Struct_D_801342CC *func_80115E30(void) {
     D_8020FDF0.unk7 = 2;
     D_8020FDF0.unk9 = 1;
     D_8020FDF0.unk10 = 0;
-    func_80103C60(&D_8020FE04, 0x60);
-    v = func_8010B2F0();
+    bzero(&D_8020FE04, 0x60);
+    v = __osDisableInt();
     D_8020FDF0.unk0 = D_801342CC;
     D_801342CC = &D_8020FDF0;
     D_8020FE64 = &D_8020FDF0;
-    func_8010B310(v);
+    __osRestoreInt(v);
     return &D_8020FDF0;
 }

@@ -15,7 +15,7 @@ extern void func_800C1F70(s32 *, s32, s32, s32, s32, s32, s32);
 extern void func_800AEA3C(s32 *, s32, s32, u16 *);
 extern void func_800995AC(s32, s32);
 extern void func_800AC384(s32);
-extern void func_80096450(s32);
+extern void gameWaitFrames(s32);
 extern void func_80099650(s32);
 extern void func_80098A80(s32, s32);
 s32 func_8036DA50(s32 arg0) {
@@ -64,7 +64,7 @@ s32 func_8036DA50(s32 arg0) {
         buf[3] = var_s0 == 0 ? 0xF3 : 0xFFFA;
         buf[4] = 0xFFFC;
         func_800AEA3C(&D_80208290, 10, 14, buf);
-        func_80096450(1);
+        gameWaitFrames(1);
     }
     func_800AC384(0x1F);
     func_80099650(12);

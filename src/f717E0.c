@@ -3,7 +3,7 @@
 #include "globals.h"
 #include "prototypes.h"
 s32 func_8010E340_func_80106BE0(char*);
-s32 func_8010E940_func_80106BE0(s32, s32, s32, void*);
+s32 __osPfsReadRam_func_80106BE0(s32, s32, s32, void*);
 
 /* Converted wave182 w1 tranche 12: typed reconstruction; local
    struct layouts moved to proposals/structs-additions.diff,
@@ -22,7 +22,7 @@ s32 func_80106BE0(Struct_80106BE0A *arg0, u16 arg1, s32 arg2, char *arg3, char *
         return ret;
     }
     for (i = 0; i < arg0->unk50; i++) {
-        ret = func_8010E940_func_80106BE0(arg0->unk4, arg0->unk8, (u16)(arg0->unk5C + i), &buf);
+        ret = __osPfsReadRam_func_80106BE0(arg0->unk4, arg0->unk8, (u16)(arg0->unk5C + i), &buf);
         if (ret != 0) {
             return ret;
         }

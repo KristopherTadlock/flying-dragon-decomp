@@ -16,5 +16,5 @@ void func_8010AE60(Struct_D_80208FB4 *a0, short a1) {
     (*((s16*)((char*)(&(msg))))) = 3;
     (*((char**)((char*)(&(msg))+0x4))) = base + (*((s32*)((char*)(a0)+0x3C))) * 0x30;
     (*((s16*)((char*)(&(msg))+0x8))) = a1;
-    func_801116FC(q, &msg, 0);
+    __alAddEvent(q, &msg, 0);
 }

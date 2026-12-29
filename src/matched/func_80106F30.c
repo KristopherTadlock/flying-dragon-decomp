@@ -18,7 +18,7 @@ s32 func_80106F30(char *arg0, s32 *arg1, s32 *arg2) {
         if (ret != 0) return ret;
     }
     for (i = 0; i < (*((s32*)((char*)(arg0)+0x50))); i++) {
-        ret = func_8010E940((*((s32*)((char*)(arg0)+0x4))), (*((s32*)((char*)(arg0)+0x8))), (u16)((*((s32*)((char*)(arg0)+0x5C))) + i), &local);
+        ret = __osPfsReadRam((*((s32*)((char*)(arg0)+0x4))), (*((s32*)((char*)(arg0)+0x8))), (u16)((*((s32*)((char*)(arg0)+0x5C))) + i), &local);
         if (ret != 0) return ret;
         if ((*((u16*)((char*)(&(local))+0x4))) != 0 && (*((s32*)((char*)(&(local))))) != 0) count++;
     }

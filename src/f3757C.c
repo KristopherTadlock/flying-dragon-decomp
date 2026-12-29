@@ -12,7 +12,7 @@ void func_800C2270_func_800CCB5C(s32, s32, s32, s32, s32);
 s32 func_800C2300_func_800CCBC0(s32, s32, s32, s32, s32, s32);
 void func_800CCD38_func_800CCBFC(void);
 s32 func_800CCDAC_func_800CCBFC(void);
-s32 func_80096450_func_800CCBFC();
+s32 gameWaitFrames_func_800CCBFC();
 void func_80098A80_func_800CCBFC();
 s32 func_80098E70_func_800CCBFC(s32);
 void func_80098E8C_func_800CCBFC();
@@ -131,11 +131,11 @@ void func_800CCBFC(void) {
     func_80098E8C_func_800CCBFC();
     func_80098A80_func_800CCBFC(0, 0);
     func_800AB910_func_800CCBFC(0x32);
-    func_80096450_func_800CCBFC(1);
+    gameWaitFrames_func_800CCBFC(1);
     func_800AB9B4_func_800CCBFC();
     func_800A2180_func_800CCBFC(v, 6, (x & 7) * 4, 0);
     func_800AB910_func_800CCBFC(0x36);
-    func_80096450_func_800CCBFC(1);
+    gameWaitFrames_func_800CCBFC(1);
     func_800AB9B4_func_800CCBFC();
     func_80098E70_func_800CCBFC(1);
     func_800AE8FC_func_800CCBFC();
@@ -143,7 +143,7 @@ void func_800CCBFC(void) {
     D_802082A4 = D_802082BC = 1;
     func_800CCD38_func_800CCBFC();
     do {
-        func_80096450_func_800CCBFC(0);
+        gameWaitFrames_func_800CCBFC(0);
     } while (func_800CCDAC_func_800CCBFC() == 0);
 }
 

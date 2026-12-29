@@ -17,13 +17,13 @@ int func_8010E340(char *s) {
         if (v == 2) v = func_8010EB70(s, 0);
         if (v != 0) return v;
     }
-    v = func_8010E940((*((void**)((char*)(s)+0x4))), (*((void**)((char*)(s)+0x8))), 1, buf);
+    v = __osPfsReadRam((*((void**)((char*)(s)+0x4))), (*((void**)((char*)(s)+0x8))), 1, buf);
     if (v != 0) {
         if (v != 2) return v;
-        v = func_8010E940((*((void**)((char*)(s)+0x4))), (*((void**)((char*)(s)+0x8))), 1, buf);
+        v = __osPfsReadRam((*((void**)((char*)(s)+0x4))), (*((void**)((char*)(s)+0x8))), 1, buf);
         if (v != 0) return v;
     }
-    v = func_801146B0(((char*)((char*)(s)+0xC)), buf, 0x20);
+    v = bcmp(((char*)((char*)(s)+0xC)), buf, 0x20);
     if (v != 0) return 2;
     return 0;
 }

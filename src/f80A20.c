@@ -2,9 +2,9 @@
 #include "structs.h"
 #include "globals.h"
 #include "prototypes.h"
-void func_80103C60_func_80115E30(char*, s32);
-s32 func_8010B2F0_func_80115E30(void);
-void func_8010B310_func_80115E30(s32);
+void bzero_func_80115E30(char*, s32);
+s32 __osDisableInt_func_80115E30(void);
+void __osRestoreInt_func_80115E30(s32);
 
 /* Converted wave180 w1 tranche 10: local struct/extern views replaced
    by shared headers; unanchored/named fields via canonical unkXX or
@@ -28,11 +28,11 @@ Struct_D_801342CC *func_80115E30(void) {
     D_8020FDF0.unk7 = 2;
     D_8020FDF0.unk9 = 1;
     D_8020FDF0.unk10 = 0;
-    func_80103C60_func_80115E30(&D_8020FE04, 0x60);
-    v = func_8010B2F0_func_80115E30();
+    bzero_func_80115E30(&D_8020FE04, 0x60);
+    v = __osDisableInt_func_80115E30();
     D_8020FDF0.unk0 = D_801342CC;
     D_801342CC = &D_8020FDF0;
     D_8020FE64 = &D_8020FDF0;
-    func_8010B310_func_80115E30(v);
+    __osRestoreInt_func_80115E30(v);
     return &D_8020FDF0;
 }

@@ -14,7 +14,7 @@ int func_8010EB70(char *a0, u8 a1) {
     for (i = 0; i < 0x20; i++) {
         buf[i] = a1;
     }
-    ret = func_8010E6F0((*((s32*)((char*)(a0)+0x4))), (*((s32*)((char*)(a0)+0x8))), 0x400, buf, 0);
+    ret = __osPfsWriteRam((*((s32*)((char*)(a0)+0x4))), (*((s32*)((char*)(a0)+0x8))), 0x400, buf, 0);
     if (ret == 0) {
         (*((u8*)((char*)(a0)+0x65))) = a1;
     }

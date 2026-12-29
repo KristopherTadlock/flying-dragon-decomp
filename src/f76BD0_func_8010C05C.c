@@ -5,8 +5,8 @@
 s32 osSendMesg_func_8010C05C(char*,void*,s32);
 void func_8010C1D4_func_8010C05C(s64);
 u64 func_8010C248_func_8010C05C(Struct_D_801343C0*);
-u32 func_8010C6E0_func_8010C05C(void);
-void func_80114240_func_8010C05C(s32);
+u32 osGetCount_func_8010C05C(void);
+void __osSetCompare_func_8010C05C(s32);
 
 /* Converted wave180 w1 tranche 10: local struct/extern views replaced
    by shared headers; unanchored/named fields via canonical unkXX or
@@ -27,11 +27,11 @@ void func_8010C05C(void) {
     while (1) {
         node = (*((Struct_D_801343C0**)((char*)(D_801343C0))));
         if (node == D_801343C0) {
-            func_80114240_func_8010C05C(0);
+            __osSetCompare_func_8010C05C(0);
             D_8020EAB0 = 0;
             return;
         }
-        now = func_8010C6E0_func_8010C05C();
+        now = osGetCount_func_8010C05C();
         elapsed = now - D_8020EAB0;
         D_8020EAB0 = now;
         if (elapsed < (node->unk10)) {

@@ -14,7 +14,7 @@ void func_8011168C(char *a0) {
     char *node;
     char *next;
     int saved;
-    saved = func_801021C0(1);
+    saved = osSetIntMask(1);
     node = (*((char**)((char*)(a0)+0x8)));
     while (node != 0) {
         next = (*((char**)((char*)(node))));
@@ -22,5 +22,5 @@ void func_8011168C(char *a0) {
         func_80107DA0(node, a0);
         node = next;
     }
-    func_801021C0(saved);
+    osSetIntMask(saved);
 }

@@ -17,7 +17,7 @@ void func_800C4EBC(int arg0, int arg1, int arg2) {
     state = 0;
     D_802082A4 = (*((s32*)((char*)(&D_802082BC)))) = 1;
     while (1) {
-        func_80096450(1);
+        gameWaitFrames(1);
         switch (state) {
         case 0:
             if (func_800C2300(((char*)&D_80208290), (*((s32*)((char*)(&D_8020A730)))), D_8020A734, D_8020A738, D_8020A73C, D_8020A740) != 0) {

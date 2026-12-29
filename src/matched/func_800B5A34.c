@@ -133,7 +133,7 @@ void func_800B5A34(s32 arg0) {
                         func_8009BB2C(0, 0, 1.0f, 1.0f);
                     }
                     func_800AE02C();
-                    func_80115F10(((char*)&D_8016B3D0), -1);
+                    longjmp(((char*)&D_8016B3D0), -1);
                 }
                 D_8016B514 = sp4C;
                 D_80122488 = sp5C;

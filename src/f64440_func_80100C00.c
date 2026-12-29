@@ -2,9 +2,9 @@
 #include "structs.h"
 #include "globals.h"
 #include "prototypes.h"
-f32 func_800AF910_func_80100C00(f32, f32);
+f32 gameAtan2f_func_80100C00(f32, f32);
 void func_800DC350_func_80100C00();
-f32 func_801021B0_func_80100C00(f32);
+f32 sqrtf_func_80100C00(f32);
 f32 cosf_func_80100C00(f32);
 f32 sinf_func_80100C00(f32);
 void guMtxXFMF_func_80100C00(f32 (*)[4],f32,f32,f32,f32*,f32*,f32*);
@@ -30,8 +30,8 @@ void func_80100C00(s32 arg0) {
         x = -(D_8020AD60->unk18);
         z = (D_8020AD60->unk10);
         if (x != 0.0f || z != 0.0f) {
-            dist = func_801021B0_func_80100C00(x * x + z * z);
-            angle = func_800AF910_func_80100C00(z, x) * 180.0 / 3.141592653589793;
+            dist = sqrtf_func_80100C00(x * x + z * z);
+            angle = gameAtan2f_func_80100C00(z, x) * 180.0 / 3.141592653589793;
             angle = (180.0 - (D_8020AD5C->unk28)) + angle;
             if (angle < 0.0f) {
                 angle += 360.0;

@@ -2,7 +2,7 @@
 #include "structs.h"
 #include "globals.h"
 #include "prototypes.h"
-s32 func_80098B28_func_800CDDB4(void);
+s32 gameRand_func_800CDDB4(void);
 s32 func_800CDD70_func_800CDDB4();
 
 /* Converted wave180 w1 tranche 10: local struct/extern views replaced
@@ -96,6 +96,6 @@ pos:
   if (v1 < 100) goto call;
   return 0;
 call:
-  v1 = (func_80098B28_func_800CDDB4() % 100 < v1) ? 1 : 0;
+  v1 = (gameRand_func_800CDDB4() % 100 < v1) ? 1 : 0;
   return v1;
 }

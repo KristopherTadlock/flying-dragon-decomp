@@ -30,7 +30,7 @@ void func_8009746C(char *arg0, signed char *arg1, unsigned char *arg2) {
     d = -d;
     q = c * b;
     t = p * p + d * d + q * q;
-    scale = 120.0f / func_801021B0(t);
+    scale = 120.0f / sqrtf(t);
     arg1[0] = p * scale;
     arg1[1] = d * scale;
     arg1[2] = q * scale;

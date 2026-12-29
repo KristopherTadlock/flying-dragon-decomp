@@ -46,7 +46,7 @@ void func_800CE828(void) {
         break;
     case 7:
         func_800CE6F4();
-        v = func_80098B28() & 0x3F;
+        v = gameRand() & 0x3F;
         if (v < 8) {
             D_8020AD60->unk1D8 = v + 8;
         } else {

@@ -72,7 +72,7 @@ void func_800C07EC(int a){func_800AE02C_func_800C07EC();if(a!=4)func_801223E8_fu
  * doubled. D_8012248C and D_802092A4 are two counters (neither is in
  * include/globals.h yet -- local externs below). When D_802092A4 is
  * (unsigned) behind D_8012248C, the deficit arg0 - D_8012248C +
- * D_802092A4 - 1 is handed to func_80096450 (the pad/wait routine) if
+ * D_802092A4 - 1 is handed to gameWaitFrames (the pad/wait routine) if
  * nonzero, and both counters are re-read afterwards. Finally
  * D_8012248C is cleared and D_802092A4 is set to the (possibly
  * re-read) difference D_8012248C - D_802092A4. The unsigned compare
@@ -94,7 +94,7 @@ void func_800C082C(s32 arg0) {
     if ((u32)prev < (u32)cur) {
         arg0 = arg0 - cur + prev - 1;
         if (arg0 != 0) {
-            func_80096450(arg0);
+            gameWaitFrames(arg0);
             cur = D_8012248C;
             prev = D_802092A4;
         }

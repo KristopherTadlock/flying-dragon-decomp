@@ -26,7 +26,7 @@ int func_800A5BBC(int arg0, int arg1, int arg2, int arg3, int arg4) {
     func_80098A80(0, 0, &D_802082BC);
     func_800AE02C();
     func_80098E8C();
-    func_80096450(1);
+    gameWaitFrames(1);
     func_80122300();
     return 0;
 }

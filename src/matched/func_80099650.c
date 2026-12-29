@@ -23,7 +23,7 @@ void func_80099650(int arg0) {
         i = 0;
         do {
             D_80122450.unkF = i;
-            func_80096450(1);
+            gameWaitFrames(1);
             i += arg0;
         } while (i < 0xFF);
         D_80122450.unk0 = 0;

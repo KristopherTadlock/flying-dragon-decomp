@@ -4,7 +4,7 @@
 #include "prototypes.h"
 void func_800C2270_func_800C1F70(s32, s32, s32, s32, s32);
 s32 func_800C2A1C_func_800C1F70(u16*, s32, s32);
-s32 func_80096450_func_800C1F70();
+s32 gameWaitFrames_func_800C1F70();
 s16* func_800ADB80_func_800C1F70(Struct_D_801342CC*,s32,s32,u16);
 s32 func_800C2360_func_800C1F70(s32, s32, s32, s32, s32, s32);
 s32 func_800C34F8_func_800C1F70();
@@ -40,7 +40,7 @@ void func_800C1F70(s32 a0, s32 a1, s32 a2, s32 a3, s32 arg4, s32 arg5, s32 *arg6
             return;
         }
         do {
-            func_80096450_func_800C1F70(1);
+            gameWaitFrames_func_800C1F70(1);
         } while (func_800C2360_func_800C1F70(a0, a1, a2, arg4, arg5, D_802092F4) == 0);
         func_801223E8_func_800C1F70(D_802092B4);
     } else if ((a3 & 0xF000) == 0xE000) {

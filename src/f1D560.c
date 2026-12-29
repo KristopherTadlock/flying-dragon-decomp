@@ -12,10 +12,10 @@ char* func_800B2F00_func_800B2BD0();
 void func_800B2A68_func_800B2C3C(void);
 void func_800B2EA8_func_800B2C3C(char*,char,char);
 char* func_800B2F00_func_800B2C3C();
-s32 func_80096450_func_800B2C98();
+s32 gameWaitFrames_func_800B2C98();
 void func_800966C8_func_800B2C98();
 void func_80097A98_func_800B2C98();
-s32 func_80098B28_func_800B2C98(void);
+s32 gameRand_func_800B2C98(void);
 s32 func_80098E70_func_800B2C98(s32);
 void func_80098E8C_func_800B2C98();
 void func_800B37E4_func_800B2C98(void);
@@ -176,7 +176,7 @@ void func_800B2C98(void) {
         p = func_800C0A68_func_800B2C98(1);
         func_80098E8C_func_800B2C98();
         func_800C1A64_func_800B2C98((*((s32*)((char*)(p)+0x10))));
-        hi = func_80098B28_func_800B2C98() % 5;
+        hi = gameRand_func_800B2C98() % 5;
         (D_8013FCE8.unkC) = 0;
         (*((f32*)((char*)(&D_8013FCD8)))) = 0.0f;
         (*((f32*)((char*)(&D_8013FCD8)+0x4))) = 0.0f;
@@ -217,7 +217,7 @@ void func_800B2C98(void) {
         func_800B37E4_func_800B2C98();
         D_801224A4 |= 0x80000000;
         func_80098E8C_func_800B2C98();
-        func_80096450_func_800B2C98(0);
+        gameWaitFrames_func_800B2C98(0);
         func_800C07EC_func_800B2C98(1);
     }
 }

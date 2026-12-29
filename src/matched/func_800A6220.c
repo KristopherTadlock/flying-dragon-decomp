@@ -37,22 +37,22 @@ s32 func_800A6220(s32 arg0, s32 arg1, s32 arg2, void (*arg3)(void), s32 (*arg4)(
     (D_80122450.unkC) = (D_80122450.unkD) = (D_80122450.unkE) = 0;
     (*((u16*)((char*)(&D_80122450)))) = 3;
     (D_80122450.unkF) = 0;
-    while ((D_80122450.unkF) < 0x80) { func_80096450(1); (D_80122450.unkF) += 0xC; }
+    while ((D_80122450.unkF) < 0x80) { gameWaitFrames(1); (D_80122450.unkF) += 0xC; }
     if (arg3 != 0) arg3();
     while (1) {
-        func_80096450(1);
+        gameWaitFrames(1);
         if (arg4 != 0) ret = arg4();
         if (ret != 0) break;
         func_800A561C();
     }
     (*((u16*)((char*)(&D_80122450)))) = 1;
-    while ((D_80122450.unkF) < 0xF0) { func_80096450(1); (D_80122450.unkF) += 0xC; }
+    while ((D_80122450.unkF) < 0xF0) { gameWaitFrames(1); (D_80122450.unkF) += 0xC; }
     D_8012A084 = 0;
     func_80098A80(0, 0);
     func_800AE02C();
     D_802082A4 = D_802082BC = D_802082C0 = D_8013FA24 = 0;
     func_80098E8C();
-    func_80096450(1);
+    gameWaitFrames(1);
     func_80122300();
     return 0;
 }

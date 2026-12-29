@@ -7,7 +7,7 @@
    by shared headers; unanchored/named fields via canonical unkXX or
    byte-offset exception views. Local prototypes kept. */
 
-float func_800AF910(float fa0, float fa1) {
+float gameAtan2f(float fa0, float fa1) {
     Struct_Copy2048_4 local;
     int v0;
     float r;

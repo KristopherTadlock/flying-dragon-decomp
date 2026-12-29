@@ -17,7 +17,7 @@ extern u16 D_803551D0[];
 extern s32 D_8035EAE8;
 extern u8 D_8D6B10[];
 extern u8 D_8D6E00[];
-extern void func_80096450(s32);
+extern void gameWaitFrames(s32);
 extern s32 func_800967CC(u8 *, s32, s32);
 extern void func_800AC384(s32);
 extern void func_800ADA54(s32 *);
@@ -61,7 +61,7 @@ s32 func_8032EA9C(void) {
     func_80326CF4(&D_80355094, D_8035EAE8, 0);
     i = 0;
     while (1) {
-        func_80096450(0);
+        gameWaitFrames(0);
         if (D_8020C038 == 0) {
             buttons = D_8013F97C;
         } else {

@@ -22,7 +22,7 @@ extern s32 D_80376094_func_80367990;
 extern s32 D_80376098_func_80367990;
 extern s32 D_8037609C_func_80367990;
 extern s32 D_803760A0_func_80367990;
-extern void func_80096450_func_80367990(s32);
+extern void gameWaitFrames_func_80367990(s32);
 extern void func_800AC384_func_80367990(s32);
 extern void func_800AE02C_func_80367990(void);
 extern void func_800AEA3C_func_80367990(u8 *, s32, s32, u16 *);
@@ -32,7 +32,7 @@ s32 func_80367990(void) {
     s32 *p;
     s32 *q;
     s32 c;
-    func_80096450_func_80367990(1);
+    gameWaitFrames_func_80367990(1);
     func_800AE02C_func_80367990();
     func_80368158_func_80367990(D_80372C04_func_80367990, D_80372878_func_80367990, D_80372874_func_80367990, 1.0f, 6);
     func_80368158_func_80367990(D_80372E04_func_80367990[D_80372878_func_80367990], D_8037287C_func_80367990[D_80372878_func_80367990], D_80372874_func_80367990, 1.0f, 5);
@@ -277,7 +277,7 @@ extern s32 D_80375D78_func_80368600[];
 extern s32 D_80375D88_func_80368600[];
 extern void osSetThreadPri_func_80368600(s32, s32);
 extern void func_8009CB00_func_80368600(s32);
-extern void func_801045C0_func_80368600(void);
+extern void osWritebackDCacheAll_func_80368600(void);
 extern void func_8009C1A8_func_80368600(u8 *, struct Gfx_func_80368600 *, s32, s32, s32);
 extern void func_8009D438_func_80368600(u16 *, s32);
 extern struct Gfx_func_80368600 *func_800ACC84_func_80368600(struct Gfx_func_80368600 *, void *);
@@ -301,7 +301,7 @@ void func_80368600(void) {
         p->unk0 = 0xE9000000;
         p->unk4 = 0;
         p = D_801696C8_func_80368600++; p->unk0 = 0xB8000000; p->unk4 = 0;
-        func_801045C0_func_80368600();
+        osWritebackDCacheAll_func_80368600();
         func_8009C1A8_func_80368600(sp34, D_8016B374_func_80368600, ((s32)((u8 *)D_801696C8_func_80368600 - (u8 *)D_8016B374_func_80368600) >> 3) * 8, 6, 0);
     }
     if (D_80372868_func_80368600 != 0 || D_80372864_func_80368600 != 0 || D_80372860_func_80368600 != 0) {
@@ -314,7 +314,7 @@ void func_80368600(void) {
         if (D_802082A4_func_80368600 != 0) D_801696C8_func_80368600 = func_800AE274_func_80368600(D_801696C8_func_80368600, D_80208290_func_80368600);
         p = D_801696C8_func_80368600++; p->unk0 = 0xE9000000; p->unk4 = 0;
         p = D_801696C8_func_80368600++; p->unk0 = 0xB8000000; p->unk4 = 0;
-        func_801045C0_func_80368600();
+        osWritebackDCacheAll_func_80368600();
         base = (struct Gfx_func_80368600 *)(D_801490C8_func_80368600 + (D_801696CC_func_80368600 << 0xE));
         func_8009C1A8_func_80368600(sp34, base, ((s32)((u8 *)D_801696C8_func_80368600 - (u8 *)base) >> 3) * 8, 6, 0);
     }
@@ -328,7 +328,7 @@ void func_80368600(void) {
         p->unk0 = 0xE9000000;
         p->unk4 = 0;
         p = D_801696C8_func_80368600++; p->unk0 = 0xB8000000; p->unk4 = 0;
-        func_801045C0_func_80368600();
+        osWritebackDCacheAll_func_80368600();
         base = (struct Gfx_func_80368600 *)(D_801490C8_func_80368600 + (D_801696CC_func_80368600 << 0xE));
         func_8009C1A8_func_80368600(sp34, base, ((s32)((u8 *)D_801696C8_func_80368600 - (u8 *)base) >> 3) * 8, 6, 0);
     }
@@ -342,7 +342,7 @@ void func_80368600(void) {
         p->unk0 = 0xE9000000;
         p->unk4 = 0;
         p = D_801696C8_func_80368600++; p->unk0 = 0xB8000000; p->unk4 = 0;
-        func_801045C0_func_80368600();
+        osWritebackDCacheAll_func_80368600();
         func_8009C1A8_func_80368600(sp34, D_8016B370_func_80368600, ((s32)((u8 *)D_801696C8_func_80368600 - (u8 *)D_8016B370_func_80368600) >> 3) * 8, 6, 0);
     }
     if (D_80372874_func_80368600 != 0) {
@@ -357,7 +357,7 @@ void func_80368600(void) {
         } while (s0 != D_80375D78_func_80368600);
         p = D_801696C8_func_80368600++; p->unk0 = 0xE9000000; p->unk4 = 0;
         p = D_801696C8_func_80368600++; p->unk0 = 0xB8000000; p->unk4 = 0;
-        func_801045C0_func_80368600();
+        osWritebackDCacheAll_func_80368600();
         base = (struct Gfx_func_80368600 *)(D_801490C8_func_80368600 + (D_801696CC_func_80368600 << 0xE));
         func_8009C1A8_func_80368600(sp34, base, ((s32)((u8 *)D_801696C8_func_80368600 - (u8 *)base) >> 3) * 8, 6, 0);
         D_801696C8_func_80368600 = (struct Gfx_func_80368600 *)(D_801490C8_func_80368600 + (D_801696CC_func_80368600 << 0xE));
@@ -370,7 +370,7 @@ void func_80368600(void) {
         }
         p = D_801696C8_func_80368600++; p->unk0 = 0xE9000000; p->unk4 = 0;
         p = D_801696C8_func_80368600++; p->unk0 = 0xB8000000; p->unk4 = 0;
-        func_801045C0_func_80368600();
+        osWritebackDCacheAll_func_80368600();
         base = (struct Gfx_func_80368600 *)(D_801490C8_func_80368600 + (D_801696CC_func_80368600 << 0xE));
         func_8009C1A8_func_80368600(sp34, base, ((s32)((u8 *)D_801696C8_func_80368600 - (u8 *)base) >> 3) * 8, 6, 0);
     }
@@ -383,7 +383,7 @@ void func_80368600(void) {
     if (D_8037286C_func_80368600 != 2 && D_80372874_func_80368600 == 0) D_801696C8_func_80368600 = func_800AE19C_func_80368600(D_801696C8_func_80368600, 0);
     p = D_801696C8_func_80368600++; p->unk0 = 0xE9000000; p->unk4 = 0;
     p = D_801696C8_func_80368600++; p->unk0 = 0xB8000000; p->unk4 = 0;
-    func_801045C0_func_80368600();
+    osWritebackDCacheAll_func_80368600();
     base = (struct Gfx_func_80368600 *)(D_801490C8_func_80368600 + (D_801696CC_func_80368600 << 0xE));
     func_8009C1A8_func_80368600(sp34, base, ((s32)((u8 *)D_801696C8_func_80368600 - (u8 *)base) >> 3) * 8, 6, 0);
     func_8009D438_func_80368600(&D_80122450_func_80368600, 0x40);

@@ -24,9 +24,9 @@ void func_800995AC(int arg0, int arg1) {
     i = 0xFF;
     do {
         D_80122450.unkF = i;
-        func_80096450(1);
+        gameWaitFrames(1);
         i -= arg1;
     } while (i > 0);
     (*((u16*)&(D_80122450.unk0))) = 0;
-    func_80096450(1);
+    gameWaitFrames(1);
 }

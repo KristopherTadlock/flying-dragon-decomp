@@ -9,9 +9,9 @@
 
 /* osViSetEvent (func_801040F0): Register the queue/message sent on VI retrace. */
 void osViSetEvent(int a0, int a1, int a2) {
-    register int mask = func_8010B2F0();
+    register int mask = __osDisableInt();
     D_801343B4->unk10 = a0;
     D_801343B4->unk14 = a1;
     D_801343B4->unk2 = a2;
-    func_8010B310(mask);
+    __osRestoreInt(mask);
 }

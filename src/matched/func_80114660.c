@@ -13,8 +13,8 @@
 /* osYieldThread (func_80114660): Yield the CPU to the next runnable thread. */
 void osYieldThread(void) {
     register int s;
-    s = func_8010B2F0();
+    s = __osDisableInt();
     (*((s16*)((char*)(__osRunningThread)+0x10))) = 2;
-    func_8010B99C(((s32*)&D_80134318));
-    func_8010B310(s);
+    __osEnqueueAndYield(((s32*)&__osRunQueue));
+    __osRestoreInt(s);
 }

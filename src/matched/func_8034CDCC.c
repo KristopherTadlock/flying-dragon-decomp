@@ -6,7 +6,7 @@ extern s32 D_8013F97C;
 extern s32 D_8013F980;
 extern s32 D_8013F974;
 void func_800A56BC(s32);
-void func_80096450(s32);
+void gameWaitFrames(s32);
 void func_8033B754(s32);
 void func_8034CDCC(void) {
     s32 i;
@@ -16,7 +16,7 @@ void func_8034CDCC(void) {
     func_800A56BC(0x10);
     i = 0;
 loop:
-    func_80096450(0);
+    gameWaitFrames(0);
     if (D_8020C038 == 0) { v0 = D_8013F97C; } else { v0 = D_8013F984; }
     if (D_8020C038 == 0) { v1 = D_8013F974 & 0xFFFF; } else { v1 = D_8013F980 & 0xFFFF; }
     v0 |= v1;

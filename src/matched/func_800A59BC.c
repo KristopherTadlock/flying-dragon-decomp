@@ -41,14 +41,14 @@ int func_800A59BC(int arg0, int arg1, int arg2, int arg3, int arg4, int arg5, in
         return 0;
     case 3:
         func_800AB910(0x2E);
-        func_80096450(1);
+        gameWaitFrames(1);
         func_800AB9B4();
         D_8016B4DC = arg1;
         func_800A2180(0x1B1, 0x16, 3, 0);
         break;
     case 4:
         func_800AB910(0x2D);
-        func_80096450(1);
+        gameWaitFrames(1);
         func_800AB9B4();
         D_8016B4DC = 1;
         func_800A2180(0x1B2, 0x16, 3, 0);
@@ -59,7 +59,7 @@ int func_800A59BC(int arg0, int arg1, int arg2, int arg3, int arg4, int arg5, in
     func_800AE02C();
     D_802082A4 = D_802082BC = D_802082C0 = D_8013FA24 = 0;
     func_80098E8C();
-    func_80096450(1);
+    gameWaitFrames(1);
     func_80122300();
     return 0;
 }

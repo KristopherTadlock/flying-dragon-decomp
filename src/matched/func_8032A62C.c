@@ -14,7 +14,7 @@ extern s32 D_8020C038;
 extern s32 D_80354FF4;
 extern u16 D_8035513C[];
 extern s32 D_8035E780;
-void func_80096450(s32);
+void gameWaitFrames(s32);
 void func_800AC384(s32);
 void func_800ADAC4(s32 *, s32, s32, s32, s32, s32);
 void func_800C1F70(s32 *, s32, s32, s32, s32, s32, s32);
@@ -26,7 +26,7 @@ s32 func_8032A62C(void) {
     s32 result;
     func_803315A8(&D_8016B310, 3, 0xB, 0xB, 4, 0);
     func_800ADAC4(&D_80208290, 3, 0xB, 0x14, 8, 0xFFFF);
-    func_80096450(0);
+    gameWaitFrames(0);
     func_800C1F70(&D_80208290, 5, 0xB, 0x80EE, 0, 0, 0x9000);
     func_800C1F70(&D_80208290, 5, 0xD, 0x80F2, 0, 0, 0);
     func_800C1F70(&D_80208290, 5, 0xF, 0x80F3, 0, 0, 0);
@@ -35,7 +35,7 @@ s32 func_8032A62C(void) {
     func_80326CF4(&D_80354FF4, D_8035E780, 0);
     func_8031F450();
     while (1) {
-        func_80096450(0);
+        gameWaitFrames(0);
         if (D_8020C038 == 0) {
             buttons = D_8013F97C;
         } else {

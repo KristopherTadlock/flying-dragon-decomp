@@ -12,7 +12,7 @@ u64 func_8010C248(Struct_D_801343C0 *arg0) {
     Struct_D_801343C0 *node;
     u64 val;
     int saved;
-    saved = func_8010B2F0();
+    saved = __osDisableInt();
     node = (*((Struct_D_801343C0**)((char*)(D_801343C0))));
     val = (arg0->unk10);
     for (; node != D_801343C0 && val > (node->unk10); node = (*((Struct_D_801343C0**)((char*)(node))))) {
@@ -26,6 +26,6 @@ u64 func_8010C248(Struct_D_801343C0 *arg0) {
     (*((Struct_D_801343C0**)((char*)(arg0)+0x4))) = (*((Struct_D_801343C0**)((char*)(node)+0x4)));
     (*((Struct_D_801343C0**)((char*)((*((Struct_D_801343C0**)((char*)(node)+0x4))))))) = arg0;
     (*((Struct_D_801343C0**)((char*)(node)+0x4))) = arg0;
-    func_8010B310(saved);
+    __osRestoreInt(saved);
     return val;
 }

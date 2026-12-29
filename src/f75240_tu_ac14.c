@@ -21,7 +21,7 @@
 void *alHeapAlloc(s32, s32, s32, s32, s32);
 void func_801118AC(void *, void *, s32);
 void func_80113260(void *, char *);
-void func_801116FC(void *, void *, s32);
+void __alAddEvent(void *, void *, s32);
 s32 func_80111820(void *, void *);
 
 extern char func_8010A6CC[];
@@ -55,6 +55,6 @@ static void func_8010AC14(char *s, Struct_D_8012C3C4 *t) {
     (*((s32*)((char*)(s)+0x38))) = (s32)g;
     func_80113260(g, s); }
     (*((s16*)((char*)(&(msg))))) = 5;
-    func_801116FC(&(((char*)((char*)(s)+0x14))[0]), &msg, (*((s32*)((char*)(s)+0x48))));
+    __alAddEvent(&(((char*)((char*)(s)+0x14))[0]), &msg, (*((s32*)((char*)(s)+0x48))));
     (*((s32*)((char*)(s)+0x4C))) = func_80111820(&(((char*)((char*)(s)+0x14))[0]), &(((s32*)((char*)(s)+0x28))[0]));
 }

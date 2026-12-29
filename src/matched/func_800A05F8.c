@@ -30,7 +30,7 @@ void func_800A05F8(void) {
     D_801696C8 = func_800ACC84(D_801696C8, &(*((Struct_800A05F8M328*)&D_8016B328)));
     GFXW(0xE9000000, 0)
     GFXW(0xB8000000, 0)
-    func_801045C0();
+    osWritebackDCacheAll();
     func_8009C1A8(p, ((Gfx *)D_8016B374), (((int)D_801696C8 - (int)((Gfx *)D_8016B374)) >> 3) << 3, 6, 0);
     D_801696C8 = ((Gfx *)D_8016B370);
     p = &((Struct_800A05F8Small*)((Struct_800A05F8Small*)&D_80148E08))[D_801696CC];
@@ -39,7 +39,7 @@ void func_800A05F8(void) {
     D_801696C8 = func_800ACC84(D_801696C8,((char*)&D_8016B310));
     GFXW(0xE9000000, 0)
     GFXW(0xB8000000, 0)
-    func_801045C0();
+    osWritebackDCacheAll();
     func_8009C1A8(p, ((Gfx *)D_8016B370), (((int)D_801696C8 - (int)((Gfx *)D_8016B370)) >> 3) << 3, 6, 0);
     D_801696C8 = (Gfx *)&((Struct_800A05F8Big*)((Struct_800A05F8Big*)&D_801490C8))[D_801696CC];
     p = &((Struct_800A05F8Small*)((Struct_800A05F8Small*)&D_80148E08))[D_801696CC];
@@ -56,7 +56,7 @@ void func_800A05F8(void) {
     func_800C7E20(&D_801696C8);
     { Gfx *_g = D_801696C8++; _g->w1 = 0; _g->w0 = 0xE9000000; }
     GFXW(0xB8000000, 0)
-    func_801045C0();
+    osWritebackDCacheAll();
     q = (Gfx *)&((Struct_800A05F8Big*)((Struct_800A05F8Big*)&D_801490C8))[D_801696CC];
     func_8009C1A8(p, q, (((int)D_801696C8 - (int)q) >> 3) << 3, 2, 0);
     D_801696C8 = (Gfx *)&((Struct_800A05F8Big*)((Struct_800A05F8Big*)&D_801490C8))[D_801696CC];
@@ -66,7 +66,7 @@ void func_800A05F8(void) {
     if (D_802082A4 != 0) D_801696C8 = func_800AE274(D_801696C8,((char*)&D_80208290));
     { Gfx *_g = D_801696C8++; _g->w1 = 0; _g->w0 = 0xE9000000; }
     GFXW(0xB8000000, 0)
-    func_801045C0();
+    osWritebackDCacheAll();
     q = (Gfx *)&((Struct_800A05F8Big*)((Struct_800A05F8Big*)&D_801490C8))[D_801696CC];
     func_8009C1A8(p, q, (((int)D_801696C8 - (int)q) >> 3) << 3, 6, 0);
     D_801696C8 = (Gfx *)&((Struct_800A05F8Big*)((Struct_800A05F8Big*)&D_801490C8))[D_801696CC];
@@ -76,7 +76,7 @@ void func_800A05F8(void) {
     D_801696C8 = func_800AE19C(D_801696C8, 0);
     GFXW(0xE9000000, 0)
     GFXW(0xB8000000, 0)
-    func_801045C0();
+    osWritebackDCacheAll();
     q = (Gfx *)&((Struct_800A05F8Big*)((Struct_800A05F8Big*)&D_801490C8))[D_801696CC];
     func_8009C1A8(p, q, (((int)D_801696C8 - (int)q) >> 3) << 3, 6, 0);
     func_8009D438(&(*((int*)&D_80122450)), 0x40);

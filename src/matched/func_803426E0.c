@@ -11,7 +11,7 @@ extern char D_80356A90[];
 extern s32 D_8013F97C;
 extern s32 D_8013F984;
 extern s32 D_8020C038;
-void func_80096450(s32);
+void gameWaitFrames(s32);
 void func_800AC384(s32);
 void func_800ADAC4(char *, s32, s32, s32, s32, s32);
 void func_800AEA3C(char *, s32, s32, char *);
@@ -42,7 +42,7 @@ s32 func_803426E0(volatile s32 arg0, s32 *arg1) {
     func_803405D8();
     func_8033BA70(D_80356670, *arg1, 0);
     while (1) {
-        func_80096450(1);
+        gameWaitFrames(1);
         func_80343D70(0);
         if (D_8020C038 == 0) {
             input = D_8013F97C;
@@ -86,7 +86,7 @@ s32 func_803426E0(volatile s32 arg0, s32 *arg1) {
     }
     func_8033BA70(D_80356670, *arg1, 1);
     func_800ADAC4(D_80208290, 0x1A, 0x12, 0xC, 8, 0xFFFF);
-    func_80096450(1);
+    gameWaitFrames(1);
     func_80343D70(0);
     func_803443C0(0);
     return v;

@@ -9,6 +9,6 @@
 void func_800EBB9C(void) {
     if (D_8020AD5C->unk190 + 1 == D_8020AD5C->unk18C) {
         D_8020AD64->unk2 |= 8;
-        D_8020AD64->unk14C = func_80098B58(0x64) + 0x64;
+        D_8020AD64->unk14C = gameRandBelow(0x64) + 0x64;
     }
 }

@@ -3,7 +3,7 @@
 #include "globals.h"
 #include "prototypes.h"
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f70570/func_80105970.s")
+#pragma GLOBAL_ASM("asm/nonmatchings/f70570/osPfsAllocateFile.s")
 
 /* Converted wave179 w1 tranche 9: local struct/extern views replaced
    by shared headers; unanchored/named fields via canonical unkXX or

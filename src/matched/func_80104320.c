@@ -15,28 +15,28 @@
 /* osStartThread (func_80104320): Make a created or queued thread runnable. */
 void osStartThread(Struct_D_80134320 *t) {
     register int s;
-    s = func_8010B2F0();
-    switch (t->unk10) {
+    s = __osDisableInt();
+    switch (((OSThread*)t)->state) {
     case 8:
-        t->unk10 = 2;
-        func_8010BA9C(&D_80134318, t);
+        ((OSThread*)t)->state = 2;
+        __osEnqueueThread(&__osRunQueue, t);
         break;
     case 1:
-        if (t->unk8 == 0 || t->unk8 == &D_80134318) {
-            t->unk10 = 2;
-            func_8010BA9C(&D_80134318, t);
+        if (((OSThread*)t)->queue == 0 || ((OSThread*)t)->queue == (OSThread**)&__osRunQueue) {
+            ((OSThread*)t)->state = 2;
+            __osEnqueueThread(&__osRunQueue, t);
         } else {
-            t->unk10 = 8;
-            func_8010BA9C(t->unk8, t);
-            func_8010BA9C(&D_80134318, func_8010BAE4(t->unk8));
+            ((OSThread*)t)->state = 8;
+            __osEnqueueThread(((OSThread*)t)->queue, t);
+            __osEnqueueThread(&__osRunQueue, __osPopThread(((OSThread*)t)->queue));
         }
         break;
     }
     if (__osRunningThread == 0) {
-        func_8010BAF4();
-    } else if (__osRunningThread->unk4 < D_80134318->unk4) {
-        __osRunningThread->unk10 = 2;
-        func_8010B99C(&D_80134318);
+        __osDispatchThread();
+    } else if (((OSThread*)__osRunningThread)->priority < ((OSThread*)__osRunQueue)->priority) {
+        ((OSThread*)__osRunningThread)->state = 2;
+        __osEnqueueAndYield(&__osRunQueue);
     }
-    func_8010B310(s);
+    __osRestoreInt(s);
 }

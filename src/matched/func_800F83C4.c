@@ -34,7 +34,7 @@ void func_800F83C4(s32 arg0) {
     D_8020AD70->unk84 = v0;
     D_8020AD74->unk47 += v0 + 0xF;
     D_8020AD74->unk47 = v0 >> 1;
-    v0 = (s32)func_801021B0((f32)(v0 * 0x2D));
+    v0 = (s32)sqrtf((f32)(v0 * 0x2D));
     if (D_8020AD74->unk47 >= v0) D_8020AD74->unk47 = v0;
     if (D_8020FE80.unk54 == 0) {
         a0b = D_8020AD74->unk47;

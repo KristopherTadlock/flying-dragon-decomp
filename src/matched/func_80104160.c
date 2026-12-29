@@ -13,9 +13,9 @@
 void osSetEventMesg(int i, int x, int y) {
     register int s;
     Struct_D_8020D550 *e;
-    s = func_8010B2F0();
+    s = __osDisableInt();
     e = &(((Struct_D_8020D550*)&D_8020D550)[i]);
     (e->unk0) = x;
     (e->unk4) = y;
-    func_8010B310(s);
+    __osRestoreInt(s);
 }

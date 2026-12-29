@@ -9,7 +9,7 @@
 
 
 void func_80114610(int a0) {
-    register int s = func_8010B2F0();
-    D_801342A0 |= a0;
-    func_8010B310(s);
+    register int s = __osDisableInt();
+    __osGlobalIntMask |= a0;
+    __osRestoreInt(s);
 }

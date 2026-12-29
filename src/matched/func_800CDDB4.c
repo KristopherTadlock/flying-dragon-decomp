@@ -93,6 +93,6 @@ pos:
   if (v1 < 100) goto call;
   return 0;
 call:
-  v1 = (func_80098B28() % 100 < v1) ? 1 : 0;
+  v1 = (gameRand() % 100 < v1) ? 1 : 0;
   return v1;
 }

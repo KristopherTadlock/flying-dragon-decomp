@@ -9,9 +9,9 @@
 
 int func_8009B634(char *a0, Gfx *a1, int a2) {
     int x;
-    x = func_801021C0(1);
+    x = osSetIntMask(1);
     (*((s32*)((char*)(a1)+0x4))) = a2;
     (*((s32*)((char*)(a1)))) = (int)(*((Gfx**)((char*)(a0)+0x668)));
     (*((Gfx**)((char*)(a0)+0x668))) = a1;
-    return func_801021C0(x);
+    return osSetIntMask(x);
 }

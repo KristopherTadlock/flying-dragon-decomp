@@ -16,8 +16,8 @@ f32 func_8009A498(char *arg0) {
     }
     guMtxXFMF(((char*)((char*)(arg0)+0x1D4)), 100.0f, 100.0f, 0.0f, &sp44, &sp40, &sp3C);
     guMtxXFMF(((char*)((char*)(arg0)+0x214)), 100.0f, 100.0f, 0.0f, &sp38, &sp34, &sp30);
-    sp2C = func_800AF910(sp3C, sp44) * D_801349A8;
-    y = sp2C - (f32)(func_800AF910(sp30, sp38) * D_801349B0);
+    sp2C = gameAtan2f(sp3C, sp44) * D_801349A8;
+    y = sp2C - (f32)(gameAtan2f(sp30, sp38) * D_801349B0);
     sp40 = y;
     sp2C = y;
     if (y < 0.0f) {

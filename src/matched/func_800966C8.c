@@ -11,7 +11,7 @@
 void func_800966C8(void) {
     s32 x;
     x = D_80122494;
-    func_80096450();
+    gameWaitFrames();
     if (x == D_80122494) {
         do {
             osRecvMesg(D_8013F9B0, 0, 1);

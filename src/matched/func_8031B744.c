@@ -26,7 +26,7 @@ Gfx *func_800ADEA8(Gfx *, void *, s16, s16, s32, s32, s32, s32, s32, s32, s32, s
 Gfx *func_800AE19C(Gfx *, s32);
 Gfx *func_800AE274(Gfx *, void *);
 void osSetThreadPri(s32, s32);
-void func_801045C0(void);
+void osWritebackDCacheAll(void);
 #define GFXW(a,b) { Gfx *_g = D_801696C8++; _g->unk0 = (a); _g->unk4 = (b); }
 
 void func_8031B744(void) {
@@ -44,7 +44,7 @@ void func_8031B744(void) {
         if (D_8035156C != 0) D_801696C8 = func_800ACC84(D_801696C8, D_8035AC48);
         GFXW(0xE9000000, 0)
         GFXW(0xB8000000, 0)
-        func_801045C0();
+        osWritebackDCacheAll();
         q = (Gfx *)&D_801490C8[D_801696CC];
         func_8009C1A8(p, q, (((s32)D_801696C8 - (s32)q) >> 3) << 3, 6, 0);
     }
@@ -76,7 +76,7 @@ void func_8031B744(void) {
         if (D_80351584 != 0) D_801696C8 = func_800ADEA8(D_801696C8, D_80351584, (s16)(D_8035E118 * 4), (s16)(D_8035E120 * 4), D_8035E128, D_8035E130, D_8035E138, D_8035E140, D_8035E14C, D_8035E758, D_8035E760, D_8035E768);
         GFXW(0xE9000000, 0)
         GFXW(0xB8000000, 0)
-        func_801045C0();
+        osWritebackDCacheAll();
         q = (Gfx *)&D_801490C8[D_801696CC];
         func_8009C1A8(p, q, (((s32)D_801696C8 - (s32)q) >> 3) << 3, 6, 0);
     }
@@ -91,7 +91,7 @@ void func_8031B744(void) {
         if (D_80351560 != 0) D_801696C8 = func_800ACC84(D_801696C8, D_8035A7E8);
         GFXW(0xE9000000, 0)
         GFXW(0xB8000000, 0)
-        func_801045C0();
+        osWritebackDCacheAll();
         q = (Gfx *)&D_801490C8[D_801696CC];
         func_8009C1A8(p, q, (((s32)D_801696C8 - (s32)q) >> 3) << 3, 6, 0);
     }
@@ -103,7 +103,7 @@ void func_8031B744(void) {
     D_801696C8 = func_800AE19C(D_801696C8, 0);
     GFXW(0xE9000000, 0)
     GFXW(0xB8000000, 0)
-    func_801045C0();
+    osWritebackDCacheAll();
     q = (Gfx *)&D_801490C8[D_801696CC];
     func_8009C1A8(p, q, (((s32)D_801696C8 - (s32)q) >> 3) << 3, 6, 0);
     if (D_80122450 == 1) func_8009D438((s32 *)&D_80122450, 0);
@@ -114,7 +114,7 @@ void func_8031B744(void) {
     if (D_802082A4 != 0) D_801696C8 = func_800AE274(D_801696C8, D_80208290);
     GFXW(0xE9000000, 0)
         GFXW(0xB8000000, 0)
-        func_801045C0();
+        osWritebackDCacheAll();
         q = (Gfx *)&D_801490C8[D_801696CC];
         func_8009C1A8(p, q, (((s32)D_801696C8 - (s32)q) >> 3) << 3, 6, 0);
     func_8009D438((s32 *)&D_80122450, 0x40);

@@ -36,14 +36,14 @@ extern s32 D_80376020_func_8036CDDC;
 extern s32 D_80376024_func_8036CDDC;
 extern s32 D_8013F97C_func_8036CDDC;
 extern void func_8036CF58_func_8036CDDC(void);
-extern void func_80096450_func_8036CDDC(s32);
+extern void gameWaitFrames_func_8036CDDC(s32);
 extern void func_8036D36C_func_8036CDDC(void);
 extern void func_800AC384_func_8036CDDC(s32);
 extern void func_8036D178_func_8036CDDC(void);
 s32 func_8036CDDC(void) {
     func_8036CF58_func_8036CDDC();
     while (1) {
-        func_80096450_func_8036CDDC(1);
+        gameWaitFrames_func_8036CDDC(1);
         func_8036D36C_func_8036CDDC();
         if (D_8013F97C_func_8036CDDC & 0x8000) {
             func_800AC384_func_8036CDDC(0x1F);

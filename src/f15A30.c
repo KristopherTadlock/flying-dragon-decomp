@@ -26,7 +26,7 @@ void func_80109A80_func_800AB7E0(char*,s32);
 void func_800ABA5C_func_800AB910(void);
 s32 func_80096730_func_800AB910(s32, s32, s32);
 void func_80109AC0_func_800AB9B4(char*,s16);
-void func_8010A05C_func_800AB9B4(void*, void*);
+void alSeqNew_func_800AB9B4(void*, void*);
 void func_8010A5C0_func_800AB9B4(char*, s32);
 s32 func_8010A600_func_800AB9B4(char*);
 void func_80109AC0_func_800ABA28(char*,s16);
@@ -38,10 +38,10 @@ s32 func_8010AC14_func_800ABAA4();
 void func_8010ADF0_func_800ABD30(Struct_8010ADF0S*, short);
 void func_8010AE40_func_800ABF20(char*,s16);
 void func_8010AFF0_func_800ABF20(Struct_D_80208FB4*);
-s32 func_80096450_func_800ABF74();
+s32 gameWaitFrames_func_800ABF74();
 void func_8010AE40_func_800ABF74(char*,s16);
 void func_8010AFF0_func_800ABF74(Struct_D_80208FB4*);
-s32 func_80096450_func_800AC05C();
+s32 gameWaitFrames_func_800AC05C();
 void func_8010AE40_func_800AC05C(char*,s16);
 void func_8010AFF0_func_800AC05C(Struct_D_80208FB4*);
 void func_8010AE40_func_800AC160(char*,s16);
@@ -242,7 +242,7 @@ s32 func_800AB9B4(void) {
         return 0;
     }
     func_80109AC0_func_800AB9B4(((char*)&D_802008D0), 0x6590);
-    func_8010A05C_func_800AB9B4(&D_80200950, D_80200A48);
+    alSeqNew_func_800AB9B4(&D_80200950, D_80200A48);
     func_8010A5C0_func_800AB9B4(((char*)&D_802008D0), &D_80200950);
     func_8010A600_func_800AB9B4(((char*)&D_802008D0));
     return 1;
@@ -385,7 +385,7 @@ void func_800ABF74(u8 arg0) {
             func_8010AE40_func_800ABF74(((char*)&D_80200A50), D_80200AB8[arg0][i]);
             if (func_800AC160(arg0, i) == 1) {
                 func_8010AFF0_func_800ABF74(((char*)&D_80200A50));
-                func_80096450_func_800ABF74(1);
+                gameWaitFrames_func_800ABF74(1);
             }
             i++;
         } while (i < (u32) (*((s16*)((char*)(((char**)&D_80200AA8)[arg0])+0xE))));
@@ -410,7 +410,7 @@ void func_800AC05C(void) {
                 func_8010AE40_func_800AC05C(&D_80200A50, D_80200AB8[i][j]);
                 if (func_800AC160(i, j) == 1) {
                     func_8010AFF0_func_800AC05C(&D_80200A50);
-                    func_80096450_func_800AC05C(1);
+                    gameWaitFrames_func_800AC05C(1);
                 }
             }
         }

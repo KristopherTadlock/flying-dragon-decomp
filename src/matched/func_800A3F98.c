@@ -18,12 +18,12 @@ void func_800A3F98(void) {
     i = 0;
     do {
         D_80122450.unkC = D_80122450.unkD = D_80122450.unkE = D_80122450.unkF = i;
-        func_80096450(0);
+        gameWaitFrames(0);
         i += 0x40;
         if (i < 0xC0) continue;
         break;
     } while (1);
     D_80122450.unkC = D_80122450.unkD = D_80122450.unkE = D_80122450.unkF = 0xFF;
-    func_80096450(0);
+    gameWaitFrames(0);
     D_80122450.unk0 = 0;
 }

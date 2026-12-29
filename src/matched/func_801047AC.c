@@ -23,7 +23,7 @@ void func_801047AC(char *s) {
             (*((s32*)((char*)(q)+0x10))) = *(int *)(((*((s32*)((char*)(s)+0x38))) + 0xBFC) | 0xA0000000);
         }
     }
-    func_8010B270(q, 0x40);
+    osWritebackDCache(q, 0x40);
     osSpSetStatus(0x2B00);
     while (func_8010CA20(0x4001000) == -1) {
     }

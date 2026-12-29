@@ -11,7 +11,7 @@
 
 void func_800BC4EC(void) {
     func_800AB910(0x11);
-    func_80096450(1);
+    gameWaitFrames(1);
     func_800AB9B4();
     func_800C2270(&D_80208290, 4, 0x14, 0xC013, 0xC);
 }

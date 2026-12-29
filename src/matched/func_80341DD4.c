@@ -19,7 +19,7 @@ void func_803418AC(s32, s32);
 void func_800C2F50(char *, s32, s32, s32);
 void func_800C1F70(char *, s32, s32, s32, s32, s32, s32);
 void func_80340890(u16);
-void func_80096450(s32);
+void gameWaitFrames(s32);
 void func_80343D70(s32);
 void func_800AC384(s32);
 s32 func_80341DD4(s32 *arg0, s32 *arg1, s32 arg2) {
@@ -39,7 +39,7 @@ s32 func_80341DD4(s32 *arg0, s32 *arg1, s32 arg2) {
     func_800C1F70(D_80208290, 4, 0x14, *p + 0x8000, 0, 4, 0);
     func_80340890(*p);
     while (1) {
-        func_80096450(1);
+        gameWaitFrames(1);
         func_80343D70(0);
         if (D_8020C038 == 0) {
             v = D_8013F97C;

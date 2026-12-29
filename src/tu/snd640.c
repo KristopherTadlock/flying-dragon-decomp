@@ -14,7 +14,7 @@
  * 106 diffs). empty1/empty2 must be called before each A640 call site
  * in the dead block, else one stub is jr/sw $a0,0(sp) (2 diffs).
  * .text 160, trim to 140; relocs only at +8/+0x48/+0x54/+0x64
- * (func_801021C0/07D70/07DA0), none in tail. Integration:
+ * (osSetIntMask/07D70/07DA0), none in tail. Integration:
  * tu_groups {"name":"snd640","opt":"-O3","funcs":["func_8010A640"],
  * "static":["func_8010A640"],"trim":true}; remove from asm-only.txt.
  * Verified diff=0 (check_piece.py). Wave141 w2. */
@@ -26,8 +26,8 @@
 void *alHeapAlloc(s32, s32, s32, s32, s32);
 void func_80107D70(void *);
 void func_80107DA0(void *, void *);
-s32 func_801021C0(s32);
-void func_801116FC(void *, Struct_D_801224CC *, s32);
+s32 osSetIntMask(s32);
+void __alAddEvent(void *, Struct_D_801224CC *, s32);
 s32 func_80111820(void *, Struct_D_801224CC *);
 void func_801118AC(void *, void *, s32);
 void func_80113260(void *, Struct_D_801288C4 *);
@@ -58,7 +58,7 @@ void caller_a6cc(Struct_D_801288C4 *player) {
     do {
         if ((*((s16*)((char*)(nextEvent)))) == 5) {
             (*((s16*)((char*)(&(msg))))) = 5;
-            func_801116FC(evtq, &msg, (*((s32*)((char*)(player)+0x48))));
+            __alAddEvent(evtq, &msg, (*((s32*)((char*)(player)+0x48))));
         } else {
             Struct_D_80208FA4 *voice = (*((void**)((char*)(nextEvent)+0x4)));
             Struct_D_801224CC *sound = (*((Struct_D_801224CC**)((char*)(voice)+0x1C)));
@@ -89,7 +89,7 @@ void caller_a6cc(Struct_D_801288C4 *player) {
                     if (D_80137140 < (f64)((f32)(*((s32*)((char*)((*((Struct_D_801224CC**)((char*)(sound)))))))) / (voice->unk24))) {
                         delta = 0x7FFFFFFF;
                     }
-                    func_801116FC(evtq, &msg, delta);
+                    __alAddEvent(evtq, &msg, delta);
                 }
                 break;
             case 1:
@@ -102,7 +102,7 @@ void caller_a6cc(Struct_D_801288C4 *player) {
                     if (when != 0) {
                         (*((s16*)((char*)(&(msg))))) = 7;
                         (*((void**)((char*)(&(msg))+0x4))) = voice;
-                        func_801116FC(evtq, &msg, when);
+                        __alAddEvent(evtq, &msg, when);
                         (*((s32*)((char*)(voice)+0x28))) = 2;
                     } else {
                         func_801132B0((*((void**)((char*)(player)+0x38))), voice);
@@ -154,7 +154,7 @@ void caller_a6cc(Struct_D_801288C4 *player) {
                                   ((*((u8*)((char*)((*((Struct_D_801224CC**)((char*)(sound)))))+0xD))) * (*((s16*)((char*)(voice)+0x2C)))) / 127, when);
                     (*((s16*)((char*)(&(msg))))) = 1;
                     (*((void**)((char*)(&(msg))+0x4))) = voice;
-                    func_801116FC(evtq, &msg, when);
+                    __alAddEvent(evtq, &msg, when);
                 }
                 break;
             case 7:
@@ -179,7 +179,7 @@ static void func_8010A640(void *evtq, Struct_D_80208FA4 *voice) {
     Struct_D_801342CC *node;
     Struct_D_801342CC *next;
     s32 saved;
-    saved = func_801021C0(1);
+    saved = osSetIntMask(1);
     node = ((Struct_D_801342CC **)evtq)[2];
     while (node != 0) {
         next = (*((Struct_D_801342CC**)((char*)(node))));
@@ -192,5 +192,5 @@ static void func_8010A640(void *evtq, Struct_D_80208FA4 *voice) {
         }
         node = next;
     }
-    func_801021C0(saved);
+    osSetIntMask(saved);
 }

@@ -15,7 +15,7 @@ extern s32 D_8020FED4;
 extern s32 D_8035FA34;
 extern s32 D_8035FA60;
 extern s32 D_8035FAD0;
-s32 func_80098B28(void);
+s32 gameRand(void);
 void func_800AC30C(s32, s32);
 void func_800AC384(s32);
 void func_800ACA94(void);
@@ -31,7 +31,7 @@ void func_80324414(void) {
     while (1) {
         found = 0;
         if (D_8020FED4 != 0) {
-            v = func_80098B28() % 10 + 9;
+            v = gameRand() % 10 + 9;
             if (v == 0xF) {
                 v = 9;
             }
@@ -39,7 +39,7 @@ void func_80324414(void) {
                 v = 0xA;
             }
         } else {
-            v = func_80098B28() % 9;
+            v = gameRand() % 9;
             if (v == 8) {
                 v = 0;
             }

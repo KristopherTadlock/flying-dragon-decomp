@@ -20,7 +20,7 @@ void func_800AC05C(void) {
                 func_8010AE40(&D_80200A50, D_80200AB8[i][j]);
                 if (func_800AC160(i, j) == 1) {
                     func_8010AFF0(&D_80200A50);
-                    func_80096450(1);
+                    gameWaitFrames(1);
                 }
             }
         }

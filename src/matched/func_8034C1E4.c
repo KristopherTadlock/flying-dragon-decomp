@@ -12,7 +12,7 @@ extern s32 D_802092F8;
 extern s32 D_802092FC;
 extern s32 D_8020FE80[];
 extern s32 D_8035ACF4;
-void func_80096450(s32);
+void gameWaitFrames(s32);
 void func_80098E70(s32);
 void func_800A59BC(s32, s32, s32, s32, s32, void *, void *, s32, s32);
 void func_800AB910(s32);
@@ -36,7 +36,7 @@ void func_8034C1E4(s32 arg0, s32 arg1, s32 arg2) {
         z = D_8020FE80[92];
     }
     func_800AB910(0x2E);
-    func_80096450(1);
+    gameWaitFrames(1);
     func_800AB9B4();
     D_802092F8 = D_80209170[0] = arg0;
     D_802092FC = arg1;

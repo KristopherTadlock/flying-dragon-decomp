@@ -28,7 +28,7 @@ s32 func_800A6424(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void (*arg4)(), s32 (*
         arg4();
     }
     while (1) {
-        func_80096450(1);
+        gameWaitFrames(1);
         if (arg5 != 0) {
             var_s1 = arg5();
         }
@@ -52,7 +52,7 @@ s32 func_800A6424(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void (*arg4)(), s32 (*
             arg6();
         }
         while (1) {
-            func_80096450(1);
+            gameWaitFrames(1);
             if (arg7 != 0) {
                 var_s1 = arg7();
             }
@@ -68,7 +68,7 @@ s32 func_800A6424(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void (*arg4)(), s32 (*
     func_800AE02C();
     D_802082A4 = D_802082BC = D_802082C0 = 0;
     func_80098E8C();
-    func_80096450(1);
+    gameWaitFrames(1);
     func_80122300();
     return 0;
 }

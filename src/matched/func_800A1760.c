@@ -14,7 +14,7 @@ void func_800A1760(int arg0) {
     int a;
     int b;
     int c;
-    func_80096450(arg0);
+    gameWaitFrames(arg0);
     if (D_8020FED8 == 1 && D_8020C104 == 0 && ((*((s32*)&D_8013F974)) & 0x10001000)) {
         a = (*((s32*)&D_8013F970));
         b = (*((s32*)&D_8013F974));

@@ -10,7 +10,7 @@ extern u8 D_803550AC[][4][2];
 extern u8 D_80355104[];
 void func_800CB6A0(u16, u8 *);
 s32 func_80339D10(u16);
-s32 func_80098B28(void);
+s32 gameRand(void);
 void func_803270A0(Arg0 *arg0, s32 arg1, u8 arg2) {
     s32 pad; s32 i; s32 j; s32 found; s32 v; s32 s1; s32 k; s32 t;
     s32 a1;
@@ -53,7 +53,7 @@ void func_803270A0(Arg0 *arg0, s32 arg1, u8 arg2) {
                     for (k = 0; k < 2; k++) {
                         a1 = (D_803550AC[arg1][arg2][k] != 0xFF && buf[0x15] == D_803550AC[arg1][arg2][k]) ? 3 : 0;
                     }
-                    arg0->unk8[arg0->unk0].unk8 = func_80098B28() % 4 + s1 + t + a1;
+                    arg0->unk8[arg0->unk0].unk8 = gameRand() % 4 + s1 + t + a1;
                     arg0->unk0++;
                 }
             }

@@ -10,7 +10,7 @@ void func_800BC77C(void) {
     int x;
     int v;
     func_800AB910(D_8012CB78[*D_80209218]);
-    func_80096450(1);
+    gameWaitFrames(1);
     func_800AB9B4();
     x = *D_80209210 - 9;
     v = D_8012C994[x][*D_80209204];

@@ -35,7 +35,7 @@ typedef struct {
     u32 w1;
 } AcmdView;
 
-u32 osVirtualToPhysical(u32); /* func_80104C50; not declared in this piece */
+u32 osVirtualToPhysical(u32); /* osVirtualToPhysical; not declared in this piece */
 
 #ifdef NON_MATCHING
 AcmdView *func_80114C90(ALFxView *fx, s16 *in, s32 bufOffset,

@@ -8,7 +8,7 @@
 void func_8010A170(void **a, Struct_8010A170Dst *b, unsigned int n) {
     Struct_8010A170Src local;
     int i;
-    func_8010A05C(&local, *a);
+    alSeqNew(&local, *a);
     do {
         b->a = local.a;
         b->b = local.b;

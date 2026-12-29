@@ -7,17 +7,17 @@ s32 osSendMesg_func_8010DAB0(char*,void*,s32);
 void func_8010DAB0_func_8010DB00(void);
 s32 osRecvMesg_func_8010DB00(Struct_D_80129F40*,s32*,s32);
 s32 osSendMesg_func_8010DB44(char*,void*,s32);
-void func_8010DBE4_func_8010E030(char*,u16*,u16*);
-s32 func_8010E6F0_func_8010E030(s32,s32,u16,char*,s32);
-s32 func_8010E940_func_8010E030(s32, s32, s32, void*);
+void __osPfsCheckSum_func_8010E030(char*,u16*,u16*);
+s32 __osPfsWriteRam_func_8010E030(s32,s32,u16,char*,s32);
+s32 __osPfsReadRam_func_8010E030(s32, s32, s32, void*);
 s32 func_8010EB70_func_8010E030(char*,u8);
-s32 func_8010E940_func_8010E340(s32, s32, s32, void*);
+s32 __osPfsReadRam_func_8010E340(s32, s32, s32, void*);
 s32 func_8010EB70_func_8010E340(char*,u8);
-s32 func_801146B0_func_8010E340(void*, void*, s32);
+s32 bcmp_func_8010E340(void*, void*, s32);
 u16 func_8010DB70_func_8010E414(u8*, s32);
-void func_8010C710_func_8010E414(void*, void*, s32);
-s32 func_8010E6F0_func_8010E414(s32,s32,u16,char*,s32);
-s32 func_8010E940_func_8010E414(s32, s32, s32, void*);
+void bcopy_func_8010E414(void*, void*, s32);
+s32 __osPfsWriteRam_func_8010E414(s32,s32,u16,char*,s32);
+s32 __osPfsReadRam_func_8010E414(s32, s32, s32, void*);
 s32 func_8010EB70_func_8010E414(char*,u8);
 
 /* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
@@ -68,7 +68,7 @@ unsigned short func_8010DB70(u8 *a, int n)
  *
  * __osPfsCheckSum [tentative identification,
  * docs/libultra-identification.md]
- * void func_8010DBE4(char *idPage, u16 *sum, u16 *invSum)
+ * void __osPfsCheckSum(char *idPage, u16 *sum, u16 *invSum)
  * (prototype: include/prototypes.h:1085.)
  *
  * Controller-pak ID checksum: over the first 0x1C u16 words of the
@@ -80,7 +80,7 @@ unsigned short func_8010DB70(u8 *a, int n)
  */
 
 #ifdef NON_MATCHING
-void func_8010DBE4(char *idPage, u16 *sum, u16 *invSum) {
+void __osPfsCheckSum(char *idPage, u16 *sum, u16 *invSum) {
     u16 *w = (u16 *)idPage;
     s32 i;
     *invSum = 0;
@@ -91,7 +91,7 @@ void func_8010DBE4(char *idPage, u16 *sum, u16 *invSum) {
     }
 }
 #else
-#pragma GLOBAL_ASM("asm/nonmatchings/f786B0/func_8010DBE4.s")
+#pragma GLOBAL_ASM("asm/nonmatchings/f786B0/__osPfsCheckSum.s")
 #endif
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f786B0/func_8010DCE0.s")
@@ -122,11 +122,11 @@ s32 func_8010E030(char *arg0, char *arg1) {
     vals[2] = 4;
     vals[3] = 6;
     for (i = 1; i < 4; i++) {
-        ret = func_8010E940_func_8010E030((*((s32*)((char*)(arg0)+0x4))), (*((s32*)((char*)(arg0)+0x8))), vals[i], arg1);
+        ret = __osPfsReadRam_func_8010E030((*((s32*)((char*)(arg0)+0x4))), (*((s32*)((char*)(arg0)+0x8))), vals[i], arg1);
         if (ret != 0) {
             return ret;
         }
-        func_8010DBE4_func_8010E030(arg1, &sp52, &sp50);
+        __osPfsCheckSum_func_8010E030(arg1, &sp52, &sp50);
         if ((*((u16*)((char*)(arg1)+0x1C))) == sp52 && (*((u16*)((char*)(arg1)+0x1E))) == sp50) {
             break;
         }
@@ -136,7 +136,7 @@ s32 func_8010E030(char *arg0, char *arg1) {
     }
     for (j = 0; j < 4; j++) {
         if (j != i) {
-            ret = func_8010E6F0_func_8010E030((*((s32*)((char*)(arg0)+0x4))), (*((s32*)((char*)(arg0)+0x8))), vals[j], arg1, 1);
+            ret = __osPfsWriteRam_func_8010E030((*((s32*)((char*)(arg0)+0x4))), (*((s32*)((char*)(arg0)+0x8))), vals[j], arg1, 1);
             if (ret != 0) {
                 return ret;
             }
@@ -154,8 +154,8 @@ s32 func_8010E030(char *arg0, char *arg1) {
  *
  * Reads and validates a controller-pak ID page. If pfs->unk65 is
  * set, func_8010EB70(pfs->chan, 0) must succeed first. Reads page 1
- * via func_8010E940 (ram read) and verifies its checksums with
- * func_8010DBE4 (__osPfsCheckSum) against the stored sums at
+ * via __osPfsReadRam (ram read) and verifies its checksums with
+ * __osPfsCheckSum (__osPfsCheckSum) against the stored sums at
  * id+0x1C/+0x1E. On mismatch, func_8010E030(pfs, id) decides:
  * error 10 rebuilds the ID via func_8010DCE0 (repair) into a
  * second buffer, other errors return, 0 keeps the read ID. If bit
@@ -200,11 +200,11 @@ s32 func_8010E194(OSPfsView *pfs) {
             return ret;
         }
     }
-    ret = func_8010E940(pfs->chan, pfs->bank, 1, id);
+    ret = __osPfsReadRam(pfs->chan, pfs->bank, 1, id);
     if (ret != 0) {
         return ret;
     }
-    func_8010DBE4((char *)id, &sum, &invSum);
+    __osPfsCheckSum((char *)id, &sum, &invSum);
     if (sum != *(u16 *)(id + 0x1C) || invSum != *(u16 *)(id + 0x1E)) {
         ret = func_8010E030((char *)pfs, (char *)id);
         if (ret == 10) {
@@ -227,7 +227,7 @@ s32 func_8010E194(OSPfsView *pfs) {
         }
         cur = repaired;
     }
-    func_8010C710(cur, pfs->id, 0x20);
+    bcopy(cur, pfs->id, 0x20);
     b = cur[0x1A];
     pfs->unk4C = cur[0x1B];
     pfs->unk50 = 16;
@@ -236,7 +236,7 @@ s32 func_8010E194(OSPfsView *pfs) {
     pfs->unk58 = b * 8 + 8;
     pfs->unk5C = b * 16 + 8;
     pfs->unk64 = b;
-    return func_8010E940(pfs->chan, pfs->bank, 7, pfs->label);
+    return __osPfsReadRam(pfs->chan, pfs->bank, 7, pfs->label);
 }
 #else
 #pragma GLOBAL_ASM("asm/nonmatchings/f786B0/func_8010E194.s")
@@ -257,13 +257,13 @@ int func_8010E340(char *s) {
         if (v == 2) v = func_8010EB70_func_8010E340(s, 0);
         if (v != 0) return v;
     }
-    v = func_8010E940_func_8010E340((*((void**)((char*)(s)+0x4))), (*((void**)((char*)(s)+0x8))), 1, buf);
+    v = __osPfsReadRam_func_8010E340((*((void**)((char*)(s)+0x4))), (*((void**)((char*)(s)+0x8))), 1, buf);
     if (v != 0) {
         if (v != 2) return v;
-        v = func_8010E940_func_8010E340((*((void**)((char*)(s)+0x4))), (*((void**)((char*)(s)+0x8))), 1, buf);
+        v = __osPfsReadRam_func_8010E340((*((void**)((char*)(s)+0x4))), (*((void**)((char*)(s)+0x8))), 1, buf);
         if (v != 0) return v;
     }
-    v = func_801146B0_func_8010E340(((char*)((char*)(s)+0xC)), buf, 0x20);
+    v = bcmp_func_8010E340(((char*)((char*)(s)+0xC)), buf, 0x20);
     if (v != 0) return 2;
     return 0;
 }
@@ -284,7 +284,7 @@ s32 func_8010E414(char *arg0, u16 *arg1, u8 arg2, u8 arg3) {
     s32 unk48;
     u16 *ptr;
     if (arg2 == 0 && arg3 == D_801343F4 && (*((s32*)((char*)(arg0)+0x8))) == D_801343F0) {
-        func_8010C710_func_8010E414(&D_8020EB00, arg1, 0x100);
+        bcopy_func_8010E414(&D_8020EB00, arg1, 0x100);
         return 0;
     }
     if ((*((u8*)((char*)(arg0)+0x65))) != 0) {
@@ -299,10 +299,10 @@ s32 func_8010E414(char *arg0, u16 *arg1, u8 arg2, u8 arg3) {
     }
     for (i = 0, ptr = arg1; i < 8; i++) {
         if (arg2 == 1) {
-            func_8010E6F0_func_8010E414((*((s32*)((char*)(arg0)+0x4))), (*((s32*)((char*)(arg0)+0x8))), (u16)((*((s32*)((char*)(arg0)+0x54))) + (arg3 << 3) + i), ptr, 0);
-            ret = func_8010E6F0_func_8010E414((*((s32*)((char*)(arg0)+0x4))), (*((s32*)((char*)(arg0)+0x8))), (u16)((*((s32*)((char*)(arg0)+0x58))) + (arg3 << 3) + i), ptr, 0);
+            __osPfsWriteRam_func_8010E414((*((s32*)((char*)(arg0)+0x4))), (*((s32*)((char*)(arg0)+0x8))), (u16)((*((s32*)((char*)(arg0)+0x54))) + (arg3 << 3) + i), ptr, 0);
+            ret = __osPfsWriteRam_func_8010E414((*((s32*)((char*)(arg0)+0x4))), (*((s32*)((char*)(arg0)+0x8))), (u16)((*((s32*)((char*)(arg0)+0x58))) + (arg3 << 3) + i), ptr, 0);
         } else {
-            ret = func_8010E940_func_8010E414((*((s32*)((char*)(arg0)+0x4))), (*((s32*)((char*)(arg0)+0x8))), (u16)((*((s32*)((char*)(arg0)+0x54))) + (arg3 << 3) + i), ptr);
+            ret = __osPfsReadRam_func_8010E414((*((s32*)((char*)(arg0)+0x4))), (*((s32*)((char*)(arg0)+0x8))), (u16)((*((s32*)((char*)(arg0)+0x54))) + (arg3 << 3) + i), ptr);
         }
         if (ret != 0) {
             return ret;
@@ -315,7 +315,7 @@ s32 func_8010E414(char *arg0, u16 *arg1, u8 arg2, u8 arg3) {
         ret = func_8010DB70_func_8010E414(ptr, len);
         if ((u8)ret != ((u8 *)arg1)[1]) {
             for (i = 0, ptr = arg1; i < 8; i++) {
-                func_8010E940_func_8010E414((*((s32*)((char*)(arg0)+0x4))), (*((s32*)((char*)(arg0)+0x8))), (u16)((*((s32*)((char*)(arg0)+0x58))) + (arg3 << 3) + i), ptr);
+                __osPfsReadRam_func_8010E414((*((s32*)((char*)(arg0)+0x4))), (*((s32*)((char*)(arg0)+0x8))), (u16)((*((s32*)((char*)(arg0)+0x58))) + (arg3 << 3) + i), ptr);
                 ptr += 16;
             }
             ret = func_8010DB70_func_8010E414((u16 *)((u8 *)arg1 + (unk48 << 1)), len);
@@ -323,13 +323,13 @@ s32 func_8010E414(char *arg0, u16 *arg1, u8 arg2, u8 arg3) {
                 return 3;
             }
             for (i = 0, ptr = arg1; i < 8; i++) {
-                func_8010E6F0_func_8010E414((*((s32*)((char*)(arg0)+0x4))), (*((s32*)((char*)(arg0)+0x8))), (u16)((*((s32*)((char*)(arg0)+0x54))) + (arg3 << 3) + i), ptr, 0);
+                __osPfsWriteRam_func_8010E414((*((s32*)((char*)(arg0)+0x4))), (*((s32*)((char*)(arg0)+0x8))), (u16)((*((s32*)((char*)(arg0)+0x54))) + (arg3 << 3) + i), ptr, 0);
                 ptr += 16;
             }
         }
     }
     D_801343F4 = arg3;
-    func_8010C710_func_8010E414(arg1, &D_8020EB00, 0x100);
+    bcopy_func_8010E414(arg1, &D_8020EB00, 0x100);
     D_801343F0 = (*((s32*)((char*)(arg0)+0x8)));
     return 0;
 }

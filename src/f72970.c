@@ -124,7 +124,7 @@ char *func_80107F40(void) {
 
 void func_80107F70(void) {}
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f72970/func_80107F78.s")
+#pragma GLOBAL_ASM("asm/nonmatchings/f72970/alAudioFrame.s")
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f72970/func_80108210.s")
 

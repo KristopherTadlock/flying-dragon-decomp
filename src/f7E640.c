@@ -3,8 +3,8 @@
 #include "globals.h"
 #include "prototypes.h"
 void func_80114074_func_80113FC0();
-void func_8010BA9C_func_80114074(void*, void*);
-void* func_8010BAE4_func_80114074(void*);
+void __osEnqueueThread_func_80114074(void*, void*);
+void* __osPopThread_func_80114074(void*);
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f7E640/func_80113A40.s")
 
@@ -24,7 +24,7 @@ void func_80113FC0(void) {
     *(volatile u32 *)0xA5000510 = temp_a0->unk10;
     func_80114074_func_80113FC0(temp_a0, (volatile u32 *)0xA5000510);
     *(volatile u32 *)0xA4600010 = 2;
-    D_801342A0 |= 0x100401;
+    __osGlobalIntMask |= 0x100401;
 }
 
 /* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
@@ -39,8 +39,8 @@ void func_80114074(void) {
         s->unk14[idx] = D_8020D594;
         s->unk8++;
         if (*s->unk0 != 0) {
-            int r = func_8010BAE4_func_80114074(s);
-            func_8010BA9C_func_80114074(&D_80134318, r);
+            int r = __osPopThread_func_80114074(s);
+            __osEnqueueThread_func_80114074(&__osRunQueue, r);
         }
     }
 }

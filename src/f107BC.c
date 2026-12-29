@@ -2,7 +2,7 @@
 #include "structs.h"
 #include "globals.h"
 #include "prototypes.h"
-s32 func_80096450_func_800A5BBC();
+s32 gameWaitFrames_func_800A5BBC();
 void func_80098A80_func_800A5BBC();
 void func_80098E8C_func_800A5BBC();
 void func_800A2180_func_800A5BBC(s32, s32, s32, s32);
@@ -18,7 +18,7 @@ s32 func_800A5EDC_func_800A5D14();
 void func_800ACBFC_func_800A5D14(char*,void*,s16,s16,s16,s16,s16,s16,s16,s16);
 void func_800AE8FC_func_800A5D14(void);
 void* func_80122324_func_800A5D14(s32);
-s32 func_80096450_func_800A6220();
+s32 gameWaitFrames_func_800A6220();
 void func_80098A80_func_800A6220();
 s32 func_80098E70_func_800A6220(s32);
 void func_80098E8C_func_800A6220();
@@ -27,7 +27,7 @@ void func_800A561C_func_800A6220(void);
 void func_800AE02C_func_800A6220();
 void func_800AE8FC_func_800A6220(void);
 void func_80122300_func_800A6220(void);
-s32 func_80096450_func_800A6424();
+s32 gameWaitFrames_func_800A6424();
 void func_80098A80_func_800A6424();
 void func_80098E8C_func_800A6424();
 void func_80099650_func_800A6424(s32);
@@ -62,7 +62,7 @@ int func_800A5BBC(int arg0, int arg1, int arg2, int arg3, int arg4) {
     func_80098A80_func_800A5BBC(0, 0, &D_802082BC);
     func_800AE02C_func_800A5BBC();
     func_80098E8C_func_800A5BBC();
-    func_80096450_func_800A5BBC(1);
+    gameWaitFrames_func_800A5BBC(1);
     func_80122300_func_800A5BBC();
     return 0;
 }
@@ -170,22 +170,22 @@ s32 func_800A6220(s32 arg0, s32 arg1, s32 arg2, void (*arg3)(void), s32 (*arg4)(
     (D_80122450.unkC) = (D_80122450.unkD) = (D_80122450.unkE) = 0;
     (*((u16*)((char*)(&D_80122450)))) = 3;
     (D_80122450.unkF) = 0;
-    while ((D_80122450.unkF) < 0x80) { func_80096450_func_800A6220(1); (D_80122450.unkF) += 0xC; }
+    while ((D_80122450.unkF) < 0x80) { gameWaitFrames_func_800A6220(1); (D_80122450.unkF) += 0xC; }
     if (arg3 != 0) arg3();
     while (1) {
-        func_80096450_func_800A6220(1);
+        gameWaitFrames_func_800A6220(1);
         if (arg4 != 0) ret = arg4();
         if (ret != 0) break;
         func_800A561C_func_800A6220();
     }
     (*((u16*)((char*)(&D_80122450)))) = 1;
-    while ((D_80122450.unkF) < 0xF0) { func_80096450_func_800A6220(1); (D_80122450.unkF) += 0xC; }
+    while ((D_80122450.unkF) < 0xF0) { gameWaitFrames_func_800A6220(1); (D_80122450.unkF) += 0xC; }
     D_8012A084 = 0;
     func_80098A80_func_800A6220(0, 0);
     func_800AE02C_func_800A6220();
     D_802082A4 = D_802082BC = D_802082C0 = D_8013FA24 = 0;
     func_80098E8C_func_800A6220();
-    func_80096450_func_800A6220(1);
+    gameWaitFrames_func_800A6220(1);
     func_80122300_func_800A6220();
     return 0;
 }
@@ -216,7 +216,7 @@ s32 func_800A6424(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void (*arg4)(), s32 (*
         arg4();
     }
     while (1) {
-        func_80096450_func_800A6424(1);
+        gameWaitFrames_func_800A6424(1);
         if (arg5 != 0) {
             var_s1 = arg5();
         }
@@ -240,7 +240,7 @@ s32 func_800A6424(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void (*arg4)(), s32 (*
             arg6();
         }
         while (1) {
-            func_80096450_func_800A6424(1);
+            gameWaitFrames_func_800A6424(1);
             if (arg7 != 0) {
                 var_s1 = arg7();
             }
@@ -256,7 +256,7 @@ s32 func_800A6424(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void (*arg4)(), s32 (*
     func_800AE02C_func_800A6424();
     D_802082A4 = D_802082BC = D_802082C0 = 0;
     func_80098E8C_func_800A6424();
-    func_80096450_func_800A6424(1);
+    gameWaitFrames_func_800A6424(1);
     func_80122300_func_800A6424();
     return 0;
 }

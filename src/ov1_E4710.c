@@ -2,7 +2,7 @@
 
 
 extern s32 D_80208290_func_80350910;extern s32 *D_8016B320_func_80350910;extern char D_8DB3A0[];extern char D_8DB6F0[];extern u16 D_80358DFC_func_80350910[];extern u16 *D_80358DAC_func_80350910[];extern u16 D_80358E10_func_80350910[];extern s32 D_8013F97C_func_80350910;extern s32 D_8013F984_func_80350910;
-void func_800ADA54(s32 *);void func_800967CC(s32, s32, s32);void func_800AEA3C(s32 *, s32, s32, u16 *);void func_80350B28(s32, s32);void func_80096450(s32);void func_800AC384(s32);
+void func_800ADA54(s32 *);void func_800967CC(s32, s32, s32);void func_800AEA3C(s32 *, s32, s32, u16 *);void func_80350B28(s32, s32);void gameWaitFrames(s32);void func_800AC384(s32);
 s32 func_80350910(s32 a0, s32 a1, s32 a2, s32 a3) { s32 i; s32 v;
 func_800ADA54(&D_80208290_func_80350910);
 func_800967CC((s32)D_8DB3A0, *D_8016B320_func_80350910, (s32)D_8DB6F0 - (s32)D_8DB3A0);
@@ -11,7 +11,7 @@ func_800AEA3C(&D_80208290_func_80350910, 4, 4, D_80358DFC_func_80350910);
 func_800AEA3C(&D_80208290_func_80350910, 25, 4, D_80358DAC_func_80350910[a2]);
 func_800AEA3C(&D_80208290_func_80350910, 6, 7, D_80358E10_func_80350910);
 i = 0;
-while(1){func_80350B28(i,a2);while(1){func_80096450(1);v=!a0 ? D_8013F97C_func_80350910 : D_8013F984_func_80350910;if(v&0x4008)goto done;if((v&0x800)&&i!=0){func_800AC384(31);i--;break;}if((v&0x400)&&i<5){func_800AC384(31);i++;break;}}}done:return v;
+while(1){func_80350B28(i,a2);while(1){gameWaitFrames(1);v=!a0 ? D_8013F97C_func_80350910 : D_8013F984_func_80350910;if(v&0x4008)goto done;if((v&0x800)&&i!=0){func_800AC384(31);i--;break;}if((v&0x400)&&i<5){func_800AC384(31);i++;break;}}}done:return v;
 }
 
        
@@ -59,7 +59,7 @@ void func_800AEA3C_func_80350C9C(s32 *, s32, s32, u16 *);
 void func_80350FC4_func_80350C9C(s32, s32, s16);
 void func_803513CC_func_80350C9C(s32, s32, s32);
 void func_80351188_func_80350C9C(s32);
-void func_80096450_func_80350C9C(s32);
+void gameWaitFrames_func_80350C9C(s32);
 void func_800AC384_func_80350C9C(s32);
 s32 func_80350C9C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     struct S_func_80350C9C *p;
@@ -99,7 +99,7 @@ loop_3:
     func_803513CC_func_80350C9C(8, 7, acc);
     func_80351188_func_80350C9C(0);
 loop_12:
-    func_80096450_func_80350C9C(1);
+    gameWaitFrames_func_80350C9C(1);
     v = arg0 == 0 ? D_8013F97C_func_80350C9C : D_8013F984_func_80350C9C;
     if (!(v & 0x4004)) {
         if ((v & 0x300) && arg3 != 0) {

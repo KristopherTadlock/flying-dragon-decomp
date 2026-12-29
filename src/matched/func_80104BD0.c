@@ -10,8 +10,8 @@
 
 /* osViSetYScale (func_80104BD0): Set vertical VI scaling. */
 void osViSetYScale(float a0) {
-    register int s = func_8010B2F0();
+    register int s = __osDisableInt();
     D_801343B4->unk24 = a0;
     D_801343B4->unk0 |= 4;
-    func_8010B310(s);
+    __osRestoreInt(s);
 }

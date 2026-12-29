@@ -1,6 +1,6 @@
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef float f32; typedef double f64;
 typedef struct { char pad[0x4000]; } W;
-s32 func_80096450();
+s32 gameWaitFrames();
 s32 func_800967CC();
 s32 func_80098E70();
 s32 func_80098E8C();
@@ -123,7 +123,7 @@ loop_1:
         func_80098E70(0);
     }
 loop_11:
-    func_80096450(0);
+    gameWaitFrames(0);
     if (D_8020C038 == 0) {
         loc.temp_v0 = D_8013F97C;
     } else {

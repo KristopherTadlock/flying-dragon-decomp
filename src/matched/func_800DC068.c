@@ -33,7 +33,7 @@ int func_800DC068(Struct_D_801343C0 *arg0, Gfx *arg1) {
         n++;
     }
     if (n == 0) return 0;
-    r = func_80098B28() % n;
+    r = gameRand() % n;
     *arg1 = arr[r];
     return 1;
 }

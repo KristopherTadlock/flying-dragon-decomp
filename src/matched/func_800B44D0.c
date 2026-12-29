@@ -9,7 +9,7 @@
 
 
 void func_800B44D0(void) {
-    func_80096450();
+    gameWaitFrames();
     func_800AE02C();
     if (D_8020C03C & 0x80) {
         if (D_80122488 & 1) {

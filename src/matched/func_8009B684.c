@@ -13,7 +13,7 @@ void func_8009B684(char *arg0, char *arg1) {
     int v;
     cur = (*((char**)((char*)(arg0)+0x668)));
     prev = 0;
-    v = func_801021C0(1);
+    v = osSetIntMask(1);
     while (cur != 0) {
         if (cur == arg1) {
             if (prev != 0) {
@@ -26,5 +26,5 @@ void func_8009B684(char *arg0, char *arg1) {
         prev = cur;
         cur = (*((char**)((char*)(cur))));
     }
-    func_801021C0(v);
+    osSetIntMask(v);
 }

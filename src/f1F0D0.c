@@ -2,7 +2,7 @@
 #include "structs.h"
 #include "globals.h"
 #include "prototypes.h"
-s32 func_80096450_func_800B44D0();
+s32 gameWaitFrames_func_800B44D0();
 void func_800AADA8_func_800B44D0(void);
 void func_800AE02C_func_800B44D0();
 void func_800B4810_func_800B4528(void);
@@ -54,7 +54,7 @@ void func_800B405C_func_800B5A34(s32, s32, s32);
 void func_800B4304_func_800B5A34(s32, u16);
 void func_800B51BC_func_800B5A34(s32, s32*);
 void func_800B713C_func_800B5A34(void);
-void func_80115F10_func_800B5A34(void*, s32);
+void longjmp_func_800B5A34(void*, s32);
 void func_800B44D0_func_800B5EA4();
 void func_800C0720_func_800B5EA4(s32);
 void func_800C07EC_func_800B5EA4(s32);
@@ -120,7 +120,7 @@ void func_800ADAC4_func_800B86C0(char*,s32,s32,s32,s32,u16);
 
 
 void func_800B44D0(void) {
-    func_80096450_func_800B44D0();
+    gameWaitFrames_func_800B44D0();
     func_800AE02C_func_800B44D0();
     if (D_8020C03C & 0x80) {
         if (D_80122488 & 1) {
@@ -600,7 +600,7 @@ void func_800B5A34(s32 arg0) {
                         func_8009BB2C_func_800B5A34(0, 0, 1.0f, 1.0f);
                     }
                     func_800AE02C_func_800B5A34();
-                    func_80115F10_func_800B5A34(((char*)&D_8016B3D0), -1);
+                    longjmp_func_800B5A34(((char*)&D_8016B3D0), -1);
                 }
                 D_8016B514 = sp4C;
                 D_80122488 = sp5C;
