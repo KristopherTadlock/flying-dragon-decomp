@@ -1189,3 +1189,32 @@ for the tail; (d) data-extraction phase (jump-
 table carve into build, graphics/model format);
 (e) publish decision (repo/visibility) — still
 gated on full C recompile per his 2026-12-25 rule.
+
+## Phase 4 (Michael 2026-12-29: "Do all of the above")
+
+Wave 184: 0 exact, but data/readability progress on
+all three workstreams. Combined unchanged
+1429/1862 C-matched (76.7%), 391388/843124 bytes
+(46.4%) + 39 asm-documented + 8 NON_MATCHING.
+Closers-in-TU-context now TESTED and inert: audio
+complete TUs (audiocore masked6, auxbus FEB0 24 /
+FFDC 410->420, envmixer invariant) and 16
+non-audio plateaus tied standalone 15/16 (1FD4C
+worse). TU context is not the missing lever.
+Data: 131 jump tables carved into build (6564B);
+credits/char-names/audio-directory/S1/B1 banks
+source-form generated, 104206B byte-identical
+(tools/gen_data_segments.py, generated gitignored).
+NON_MATCHING mechanism landed (src/nonmatching/,
+docs/non-matching.json/md, NON_MATCHING=1 compile
+check; matching build asm, checksum green), first
+8 functions/1596B. Readability: 60 libultra
+functions + 5 globals renamed canonical
+(docs/renames.json), OSMesgQueue fields, verified
+byte-identical. JP (Hiryu no Ken Twin) and PAL
+versions added by Michael as parallel loops in
+this repo (separate denominators); cross-decomp
+protocol: stuck on one version, consult the
+others before parking. Commits b5a42a3, 5241a22,
+e2ba431, 4cbf9df; local only, push pending
+Michael relay approval.
