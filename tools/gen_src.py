@@ -435,6 +435,10 @@ def main():
                     parts.append(code.rstrip())
                 elif f["name"] in asm_doc:
                     parts.append((ROOT / "src" / "asm" / f"{f['name']}.c").read_text().rstrip())
+                elif (ROOT / "src" / "nonmatching" / f"{f['name']}.c").exists():
+                    # NON_MATCHING registry (docs/non-matching.json): clean
+                    # C under #ifdef, GLOBAL_ASM in the matching build.
+                    parts.append((ROOT / "src" / "nonmatching" / f"{f['name']}.c").read_text().rstrip())
                 else:
                     parts.append(f'#pragma GLOBAL_ASM("asm/nonmatchings/{pname}/{f["name"]}.s")')
                 parts.append("")

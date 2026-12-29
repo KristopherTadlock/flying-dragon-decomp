@@ -23,6 +23,10 @@ def main():
     flags = opt.split()
     if not any(f.startswith("-mips") for f in flags):
         flags.append("-mips2")
+    if os.environ.get("NON_MATCHING"):
+        # Readability build only: clean C for registry functions
+        # (docs/non-matching.json); checksum expected to differ.
+        flags.append("-DNON_MATCHING")
     ido_cc = os.environ.get("IDO_CC", str(pathlib.Path.home() / "workspace/tools/ido/5.3/cc"))
     if ("-O3" in flags or "-mips1" in flags) and "GLOBAL_ASM" not in (ROOT / src).read_text():
         # asm-processor does not accept -O3; -O3/-mips1 pieces are single
