@@ -230,5 +230,137 @@
    "local OSPfsView; callee prototypes in include/prototypes.h have char* first args, casts used",
    "second repair is in-place when ID came from repair buffer, preserved as in asm"
   ]
+ },
+ {
+  "name": "func_8009D670",
+  "canonical": null,
+  "confidence": "game code, semantics from asm",
+  "piece": "src/f8270.c",
+  "size": 84,
+  "best_diff": "7 (near-misses wave 158)",
+  "validation": "IDO 5.3 -O2: compiled 80B, raw diff 17/20 words; no calls in either; 0x06000000 x2 present",
+  "caveats": [
+   "globals D_80127540/D_80127544 not in include/globals.h",
+   "no prototype in include/prototypes.h",
+   "asm leaves advanced cmd pointer in $v0; clean C is void"
+  ]
+ },
+ {
+  "name": "func_800D19CC",
+  "canonical": null,
+  "confidence": "game code, semantics from asm",
+  "piece": "src/f3B9F0.c",
+  "size": 80,
+  "best_diff": "wdiff 13 (near-misses wave 152)",
+  "validation": "IDO 5.3 -O2: compiled 96B, raw diff 17/20 words; no calls in either",
+  "caveats": [
+   "definition s32(s32,u8*,u8*,u8*,u8*) for unspecified prototype; return is table base as in asm"
+  ]
+ },
+ {
+  "name": "func_800BA004",
+  "canonical": null,
+  "confidence": "game code, semantics from asm",
+  "piece": "src/f2488C.c",
+  "size": 300,
+  "best_diff": "42 plateau (near-misses wave 129)",
+  "validation": "IDO 5.3 -O2: compiled 240B, raw diff 57/60 words; no calls in either",
+  "caveats": [
+   "no prototype in include/prototypes.h",
+   "original 4-bit unrolled popcount; clean bit loop, second pass recounts low 8 bits of first word as in asm"
+  ]
+ },
+ {
+  "name": "func_800CABCC",
+  "canonical": null,
+  "confidence": "game code, semantics from asm",
+  "piece": "src/f355E0.c",
+  "size": 368,
+  "best_diff": "wdiff 12 (near-misses waves 147-158)",
+  "validation": "IDO 5.3 -O2: compiled 368B (exact size), raw diff 92/92 words; jal sequence identical (gameRand=80098B28,800C0258,800C027C,800A89E4,800A89E4,800CAD78,800C0258,800C027C,800CAD3C,800DB4E4,800A7708,gameRand)",
+  "caveats": [
+   "no prototype in include/prototypes.h (also callees func_800CAD78/func_800A7708, declared locally unspecified)"
+  ]
+ },
+ {
+  "name": "func_800BB9C4",
+  "canonical": null,
+  "confidence": "game code, semantics from asm",
+  "piece": "src/f25E34.c",
+  "size": 436,
+  "best_diff": "trunc 8 (near-misses waves 135-137)",
+  "validation": "IDO 5.3 -O2: compiled 432B, raw diff 91/108 words; jal sequence identical (800BB8D8,800BB65C,800BB5EC,800BB65C,gameRandBelow=80098B58,800BB8D8,800BB65C,800BB65C,gameRandBelow)",
+  "caveats": [
+   "global D_80209200 not in include/globals.h",
+   "definition s32(void) for unspecified prototype; asm return is leftover state, clean C returns 0"
+  ]
+ },
+ {
+  "name": "func_800993A8",
+  "canonical": null,
+  "confidence": "game code, semantics from asm",
+  "piece": "src/f1050.c",
+  "size": 516,
+  "best_diff": "trunc 14 (near-misses waves 136-137)",
+  "validation": "IDO 5.3 -O2: compiled 560B, raw diff 129/129 words; jal func_80098EDC matches; 0x06000000/0x04000000/0xB5000000/0xE7000000 opcodes present",
+  "caveats": [
+   "no prototype in include/prototypes.h",
+   "globals D_801226F8/D_8013F890 not in include/globals.h"
+  ]
+ },
+ {
+  "name": "func_800D055C",
+  "canonical": null,
+  "confidence": "game code, semantics from asm",
+  "piece": "src/f3A968.c",
+  "size": 580,
+  "best_diff": "wdiff 2 (near-misses waves 150-158)",
+  "validation": "IDO 5.3 -O2: compiled 624B, raw diff 141/145 words; all 15 callees present in asm order (800D6020,800D07A0,800D1890,800D07B4,800D0860,800D08E4,800D0970,800D09DC,800D0B10,800D0F3C,800D07A0,800D15E0,800D1730,800D07B4,800D1A1C), 5 via jalr through prototype casts; switch jump table order verified against ROM jtbl_80135E40",
+  "caveats": [
+   "callee func_800D0F3C has no prototype in include/prototypes.h",
+   "callees func_800D0970/func_800D0B10/func_800D15E0/func_800D1730/func_800D1A1C called with s32 arg their header prototypes do not declare; cast at call site",
+   "asm leaves result in $v0; header prototype is void(void), result discarded"
+  ]
+ },
+ {
+  "name": "func_800F19B4",
+  "canonical": null,
+  "confidence": "game code, semantics from asm",
+  "piece": "src/f57220.c",
+  "size": 480,
+  "best_diff": "20 (near-misses wave 120/121)",
+  "validation": "IDO 5.3 -O2: compiled 416B, raw diff 100/104 words; jal sequence identical (800D6020,800F5500,800F1B94,800ED978); 90.0 double threshold from D_801369F8 verified in ROM",
+  "caveats": [
+   "no prototype in include/prototypes.h",
+   "distance byte and table byte (beyond 0xFF test) are dead in asm, preserved as dead locals"
+  ]
+ },
+ {
+  "name": "func_8010FEB0",
+  "canonical": "__alAuxBusProcess helper",
+  "confidence": "tentative",
+  "piece": "src/f7A530.c",
+  "size": 300,
+  "best_diff": "masked 22 (near-misses wave 154)",
+  "validation": "IDO 5.3 -O3: compiled 320B, raw diff 74/75 words; no jal in either (sample callback jalr in both); 0x08000000/0x04000000/0x0F000000/0x01000000 Acmd opcodes and 0x1FFFFFFF masks present",
+  "caveats": [
+   "ABI: original takes cmd/nsamp/voice/bufOffset/flags/gain/count in $s0-$s6 (static/IPA); clean C uses normal prototype, source-level semantics only",
+   "no prototype in include/prototypes.h",
+   "local AcmdView; piece does not include globals.h"
+  ]
+ },
+ {
+  "name": "func_80114FA4",
+  "canonical": "__alFxUpdate",
+  "confidence": "tentative",
+  "piece": "src/f7FBA4.c",
+  "size": 548,
+  "best_diff": "148 (near-misses wave 123)",
+  "validation": "IDO 5.3 -O3: compiled 528B, raw diff 132/132 words; same 4 callees (80114B30,80114E18,osVirtualToPhysical=80104C50,80114E18) with null-branch emitted first; 32768.0 (0x47000000) x2 and 0x08000000/0x05000000 Acmd opcodes present",
+  "caveats": [
+   "no prototype in include/prototypes.h",
+   "piece includes only common.h; callees declared locally, func_80114E18 in call-site shape differing from header prototype",
+   "local AcmdView; no FX/Acmd types in include/structs.h"
+  ]
  }
 ]
