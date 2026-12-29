@@ -1316,3 +1316,24 @@ functions/+7 globals game* descriptive
 fields. Commits f768bd5, ecfe06a, 8c09fe7,
 182dae5; split+verify byte-identical, local
 only, push pending Michael relay approval.
+
+Wave 190: 0 exact. Combined unchanged
+1433/1862 C-matched (77.0%), 395192/843124
+bytes (46.9%) +39 asm +68 NON_MATCHING.
+Matching gains: B223C bd235->109 exact length
+(Sub* before null check, separate ifs; switch
+bd102), DA7B4 bd192 (pad bug fix; sibling
+DA9F4 bd236 same blocker), 4B464 bd224.
+Correction: wave189 16E7C bd366 was self-init
+artifact; honest best bd505/bd597. Rotation 8
+new, 0 exact, closest DA9F4/A19F4 bd236/262;
+definition lever inert x3. Data: texture-only
+descriptor chunks + glyph pointer tables
+445624B byte-identical (30 texture_desc,
+8 tables, 162 streams; 0x8A41E0 tile-records
+resolved). NON_MATCHING tranche7 +10/4348B
+(total 68, AAFF0 prototype fixed).
+Readability tranche6 +21/+6 renames (307+25).
+Commits 4d73f5f, e6b531a + readability;
+split+verify byte-identical, local only, push
+pending Michael relay approval.
