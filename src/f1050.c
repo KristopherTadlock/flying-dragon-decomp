@@ -255,9 +255,96 @@ void func_8009746C(char *arg0, signed char *arg1, unsigned char *arg2) {
     arg2[2] = (*((u8*)((char*)(arg0)+0xA)));
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f1050/func_800975C8.s")
+/* NON_MATCHING candidate (wave188 w4) -- NOT matched. Piece: src/f1050.c.
+ * Best known diff: none recorded (not in docs/near-misses.md).
+ *
+ * Game code, no canonical name; semantics read from the asm.
+ * void func_800975C8(s16 *base, s32 count, s32 delta,
+ *                    s32 low, s32 high, s32 adjust)
+ * (no prototype in include/prototypes.h; delta is truncated
+ * to s16 by the asm, hence the cast.)
+ *
+ * Walks count / 4 records of 0x40 bytes (remainder ignored;
+ * count is shifted logically, so a negative count is huge).
+ * Each record's four s16 fields at +0x00/+0x10/+0x20/+0x30
+ * first all gain (s16)delta. Then, on the updated values: if
+ * any field is below low, all four gain adjust; else if any
+ * field is above high, all four lose adjust. Stores are s16,
+ * so every step truncates.
+ */
 
+#ifdef NON_MATCHING
+void func_800975C8(s16 *base, s32 count, s32 delta, s32 low,
+                   s32 high, s32 adjust) {
+    u32 i;
+    s32 j;
+    s16 *rec;
+    for (i = 0; i < ((u32)count >> 2); i++) {
+        rec = base + i * 0x20;
+        for (j = 0; j < 4; j++) {
+            rec[j * 8] = (s16)(rec[j * 8] + (s16)delta);
+        }
+        if (rec[0] < low || rec[8] < low || rec[16] < low ||
+            rec[24] < low) {
+            for (j = 0; j < 4; j++) {
+                rec[j * 8] = (s16)(rec[j * 8] + adjust);
+            }
+        } else if (rec[0] > high || rec[8] > high ||
+                   rec[16] > high || rec[24] > high) {
+            for (j = 0; j < 4; j++) {
+                rec[j * 8] = (s16)(rec[j * 8] - adjust);
+            }
+        }
+    }
+}
+#else
+#pragma GLOBAL_ASM("asm/nonmatchings/f1050/func_800975C8.s")
+#endif
+
+/* NON_MATCHING candidate (wave188 w4) -- NOT matched. Piece: src/f1050.c.
+ * Best known diff: none recorded (not in docs/near-misses.md).
+ *
+ * Game code, no canonical name; semantics read from the asm.
+ * void func_80097720(s16 *base, s32 count, s32 delta,
+ *                    s32 low, s32 high, s32 adjust)
+ * (no prototype in include/prototypes.h; delta is truncated
+ * to s16 by the asm, hence the cast.)
+ *
+ * Twin of func_800975C8 shifted by 4 bytes: walks count / 4
+ * records of 0x40 bytes (remainder ignored; logical shift),
+ * adjusting the four s16 fields at +0x04/+0x14/+0x24/+0x34.
+ * All four first gain (s16)delta; then if any updated field
+ * is below low all four gain adjust, else if any is above
+ * high all four lose adjust. Stores truncate to s16.
+ */
+
+#ifdef NON_MATCHING
+void func_80097720(s16 *base, s32 count, s32 delta, s32 low,
+                   s32 high, s32 adjust) {
+    u32 i;
+    s32 j;
+    s16 *rec;
+    for (i = 0; i < ((u32)count >> 2); i++) {
+        rec = base + 2 + i * 0x20;
+        for (j = 0; j < 4; j++) {
+            rec[j * 8] = (s16)(rec[j * 8] + (s16)delta);
+        }
+        if (rec[0] < low || rec[8] < low || rec[16] < low ||
+            rec[24] < low) {
+            for (j = 0; j < 4; j++) {
+                rec[j * 8] = (s16)(rec[j * 8] + adjust);
+            }
+        } else if (rec[0] > high || rec[8] > high ||
+                   rec[16] > high || rec[24] > high) {
+            for (j = 0; j < 4; j++) {
+                rec[j * 8] = (s16)(rec[j * 8] - adjust);
+            }
+        }
+    }
+}
+#else
 #pragma GLOBAL_ASM("asm/nonmatchings/f1050/func_80097720.s")
+#endif
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f1050/func_80097880.s")
 
@@ -354,7 +441,53 @@ float func_80098888(float arg0, float arg1, float arg2) {
     return r;
 }
 
+/* NON_MATCHING candidate (wave188 w4) -- NOT matched. Piece: src/f1050.c.
+ * Best known diff: none recorded (not in docs/near-misses.md).
+ *
+ * Game code, no canonical name; semantics read from the asm.
+ * f32 func_80098980(f32 cur, f32 target, f32 step, s32 flag)
+ * (no prototype in include/prototypes.h; third float arrives in
+ * $a2 under IDO o32, hence the mtc1 in the asm. D_8013FCF4 is
+ * s32 in include/globals.h and used as-is; D_80134820 is not in
+ * the header, local extern below, ROM value 7.8.)
+ *
+ * Move cur toward target by step. If D_8013FCF4 is in 1..7 and
+ * flag != 0, snap straight to target. Rising (cur < target):
+ * cur + step, clamped at target. Falling: step is rescaled to
+ * min(step / 7.8, min(cur / 20.0, 0.5)) in double then float,
+ * and the result is cur - that, clamped at target.
+ */
+
+extern f64 D_80134820;
+
+#ifdef NON_MATCHING
+f32 func_80098980(f32 cur, f32 target, f32 step, s32 flag) {
+    f32 cap;
+    if (D_8013FCF4 >= 1 && D_8013FCF4 < 8 && flag != 0) {
+        return target;
+    }
+    if (cur < target) {
+        if (step < target - cur) {
+            return cur + step;
+        }
+        return target;
+    }
+    step = (f32)((f64)step / D_80134820);
+    cap = (f32)((f64)cur / 20.0);
+    if (!(cap < 0.5f)) {
+        cap = 0.5f;
+    }
+    if (!(cap < step)) {
+        step = cap;
+    }
+    if (step < cur - target) {
+        return cur - step;
+    }
+    return target;
+}
+#else
 #pragma GLOBAL_ASM("asm/nonmatchings/f1050/func_80098980.s")
+#endif
 
 /* Converted wave179 w1 tranche 9: local struct/extern views replaced
    by shared headers; unanchored/named fields via canonical unkXX or

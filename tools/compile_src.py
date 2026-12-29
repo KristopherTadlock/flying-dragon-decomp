@@ -34,8 +34,9 @@ def main():
         cmd = [ido_cc, "-c", "-G0", *flags, "-non_shared",
                "-Wab,-r4300_mul", "-I", "include", "-o", out, src]
         subprocess.run(cmd, cwd=ROOT, check=True)
-        subprocess.run([sys.executable, str(ROOT / "tools/trim_sections.py"), out],
-                       cwd=ROOT, check=True)
+        if not os.environ.get("NON_MATCHING"):
+            subprocess.run([sys.executable, str(ROOT / "tools/trim_sections.py"), out],
+                           cwd=ROOT, check=True)
         return
     cmd = [
         sys.executable, str(ROOT / "tools/asm-processor/build.py"), ido_cc,
@@ -44,8 +45,12 @@ def main():
         "-I", "include", "-o", out, src,
     ]
     subprocess.run(cmd, cwd=ROOT, check=True)
-    subprocess.run([sys.executable, str(ROOT / "tools/trim_sections.py"), out],
-                   cwd=ROOT, check=True)
+    if not os.environ.get("NON_MATCHING"):
+        # Readability build section sizes intentionally differ from the
+        # original extents; trimming to docs/section_sizes.json would
+        # reject clean C that compiles larger than the asm it replaces.
+        subprocess.run([sys.executable, str(ROOT / "tools/trim_sections.py"), out],
+                       cwd=ROOT, check=True)
 
 
 if __name__ == "__main__":
