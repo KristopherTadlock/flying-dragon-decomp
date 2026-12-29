@@ -77,7 +77,7 @@
  * The same descriptor shape fits the other gameTilemapLayerInit tilemap
  * chunks checked (0x8C80A0, 0x8CD050, 0x637740, 0x91EE20; the last
  * has three layers).  Model/other graphics chunks also go through
- * gameLzDecompress (e.g. func_800B28A0), so the LZ layer is general;
+ * gameLzDecompress (e.g. gameLoadModelChunks), so the LZ layer is general;
  * their decompressed layouts are not typed here.
  */
 #ifndef FD_CHARSET_FONT_H
@@ -99,10 +99,10 @@
 
 typedef struct TilemapDesc {
     u16 *cells;         /* +0x00, w*h cells */
-    void *unk4;         /* +0x04 */
+    void *tile_recs;    /* +0x04, TilemapTileRec array (tilemap_chunks.h) */
     u16 *palette;       /* +0x08 */
     u8 *texture;        /* +0x0C, 4096 tiles x 32 B in the font chunk */
-    u16 format;         /* +0x10, 0x0400 in the font chunk */
+    u16 tex_width;      /* +0x10, texture width in pixels (0x0400 font) */
     u16 unk12;          /* +0x12, low 2 bits used by the renderer */
     u8 w;               /* +0x14, cells (0 = 0x100) */
     u8 h;               /* +0x15 */

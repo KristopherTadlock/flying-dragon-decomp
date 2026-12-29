@@ -17,14 +17,14 @@ void func_800AB350_func_800AB78C(void);
 void osCreateThread_func_800AB78C(Struct_D_8013431C*,s32,s32,s32,s32,s32);
 void osStartThread_func_800AB78C(Struct_D_80134320*);
 void func_800AB6E4_func_800AB7E0(s32);
-s32 func_80096730_func_800AB7E0(s32, s32, s32);
+s32 gameRomDmaRead_func_800AB7E0(s32, s32, s32);
 void* alHeapAlloc_func_800AB7E0(s32,s32,char*,u32,u32);
 void alSeqpNew_func_800AB7E0(char*,char*);
 void alBnkfNew_func_800AB7E0(void*, s32);
 void func_80109A38_func_800AB7E0(char*,s32);
 void alSeqpSetBank_func_800AB7E0(char*,s32);
 void func_800ABA5C_func_800AB910(void);
-s32 func_80096730_func_800AB910(s32, s32, s32);
+s32 gameRomDmaRead_func_800AB910(s32, s32, s32);
 void alSeqpSetVol_func_800AB9B4(char*,s16);
 void alSeqNew_func_800AB9B4(void*, void*);
 void alSeqpSetSeq_func_800AB9B4(char*, s32);
@@ -241,12 +241,12 @@ void func_800AB284(void) {
    shared headers; local prototypes kept (prototypes.h not adopted). */
 
 Struct_D_801295B8 *alHeapAlloc_func_800AB6E4(int, int, int *, int, int);
-void func_80096730_func_800AB6E4(int, Struct_D_801295B8 *, int);
+void gameRomDmaRead_func_800AB6E4(int, Struct_D_801295B8 *, int);
 void func_800AB6E4_func_800AB6E4(int arg0) {
     int size;
-    func_80096730_func_800AB6E4(arg0, D_801295B8 = alHeapAlloc_func_800AB6E4(0, 0, D_801841F0, 1, 4), 4);
+    gameRomDmaRead_func_800AB6E4(arg0, D_801295B8 = alHeapAlloc_func_800AB6E4(0, 0, D_801841F0, 1, 4), 4);
     size = D_801295B8->unk2 * 8 + 4;
-    func_80096730_func_800AB6E4(arg0, D_801295B8 = alHeapAlloc_func_800AB6E4(0, 0, D_801841F0, 1, size), size);
+    gameRomDmaRead_func_800AB6E4(arg0, D_801295B8 = alHeapAlloc_func_800AB6E4(0, 0, D_801841F0, 1, size), size);
 }
 
 /* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
@@ -290,7 +290,7 @@ void func_800AB7E0(u8 arg0) {
     func_80109A38_func_800AB7E0((*((s32*)&D_801295B8)), (p->unk8));
     size = (p->unk4) - (p->unk0);
     (*((char**)&D_801295B4)) = alHeapAlloc_func_800AB7E0(0, 0, ((char*)&D_801841F0), 1, size);
-    func_80096730_func_800AB7E0((p->unk0), (*((char**)&D_801295B4)), size);
+    gameRomDmaRead_func_800AB7E0((p->unk0), (*((char**)&D_801295B4)), size);
     alBnkfNew_func_800AB7E0((*((char**)&D_801295B4)), (p->unkC));
     alSeqpSetBank_func_800AB7E0(((char*)&D_802008D0), (*((s32*)((char*)(D_801295B4)+0x4))));
 }
@@ -315,7 +315,7 @@ int func_800AB910(int arg0) {
     if ((*((s16*)((char*)(((Struct_D_801295B8 *)p))+0x2))) < a1) return 0;
     a2 = (*((s32*)((char*)(((char*)(p)+(a1 + 1)*8))))); x = (*((s32*)((char*)(((char*)(p)+(a1)*8))+0x4)));
     if (a2 & 1) a2 += 1;
-    func_80096730_func_800AB910(x, D_80200A48, a2);
+    gameRomDmaRead_func_800AB910(x, D_80200A48, a2);
     return 1;
 }
 
@@ -398,7 +398,7 @@ void func_800ABAA4(void) {
  * Loads a bank/sequence pair: the 12-byte entry at
  * D_80129664 + arg1*12 holds {start, end, arg} and the slot at
  * D_801FE340 + arg0*4 holds the destination pointer. Copies/loads
- * via func_80096730(start, slot, end-start), then
+ * via gameRomDmaRead(start, slot, end-start), then
  * alBnkfNew(slot, entry->arg). The sequence object at
  * *(slot+4)+0xC is stored to D_80200AA8[arg0]; its s16 count at
  * +0xE bounds a loop converting each pointer at seq+0x10+i*4 via
@@ -418,7 +418,7 @@ void func_800ABC0C(u8 arg0, u8 arg1) {
     s16 **bufSlot = &D_80200AB8[arg0 & 0xFF];
     char *seq;
     s32 i;
-    func_80096730(entry[0], *slot, entry[1] - entry[0]);
+    gameRomDmaRead(entry[0], *slot, entry[1] - entry[0]);
     alBnkfNew((void *)*slot, entry[2]);
     seq = *(char **)(*(char **)(*slot + 4) + 0xC);
     *seqSlot = seq;

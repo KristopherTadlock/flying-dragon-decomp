@@ -4,7 +4,7 @@
 #include "prototypes.h"
 s32 gameWaitFrames_func_800B44D0();
 void func_800AADA8_func_800B44D0(void);
-void func_800AE02C_func_800B44D0();
+void gameClearSpriteQueue_func_800B44D0();
 void func_800B4810_func_800B4528(void);
 void func_800B4ADC_func_800B4528(void);
 void func_800B4BBC_func_800B4528(void);
@@ -48,7 +48,7 @@ void func_800ABA5C_func_800B5A34(void);
 void func_800ACA94_func_800B5A34(void);
 void gameTilemapFillRect_func_800B5A34(char*,s32,s32,s32,s32,u16);
 void func_800ADBC8_func_800B5A34(void*, s32, s32, void*);
-void func_800AE02C_func_800B5A34();
+void gameClearSpriteQueue_func_800B5A34();
 void func_800B3F88_func_800B5A34(s32, s32, s32);
 void func_800B405C_func_800B5A34(s32, s32, s32);
 void func_800B4304_func_800B5A34(s32, u16);
@@ -56,25 +56,25 @@ void func_800B51BC_func_800B5A34(s32, s32*);
 void func_800B713C_func_800B5A34(void);
 void longjmp_func_800B5A34(void*, s32);
 void func_800B44D0_func_800B5EA4();
-void func_800C0720_func_800B5EA4(s32);
+void gameLoadIndexedTextureDesc_func_800B5EA4(s32);
 void func_800C07EC_func_800B5EA4(s32);
 s32* func_800C08AC_func_800B5EA4(void);
 s32 func_800C10D8_func_800B5EA4(char*);
 void func_800B44D0_func_800B5F08();
-void func_800C0720_func_800B5F08(s32);
+void gameLoadIndexedTextureDesc_func_800B5F08(s32);
 void func_800C07EC_func_800B5F08(s32);
 s32* func_800C08AC_func_800B5F08(void);
 s32 func_800C1AF0_func_800B5F08(char*);
 void func_800B44D0_func_800B5F5C();
-void func_800C0720_func_800B5F5C(s32);
+void gameLoadIndexedTextureDesc_func_800B5F5C(s32);
 void func_800C07EC_func_800B5F5C(s32);
 s32* func_800C08AC_func_800B5F5C(void);
 void func_800B44D0_func_800B6000();
-void func_800C0720_func_800B6000(s32);
+void gameLoadIndexedTextureDesc_func_800B6000(s32);
 void func_800C07EC_func_800B6000(s32);
 s32* func_800C08AC_func_800B6000(void);
 void func_800B44D0_func_800B6064();
-void func_800C0720_func_800B6064(s32);
+void gameLoadIndexedTextureDesc_func_800B6064(s32);
 void func_800C07EC_func_800B6064(s32);
 s32* func_800C08AC_func_800B6064(void);
 void gameDrawGlyphStream_func_800B60D8(s32*, s32, s32, u16*);
@@ -84,7 +84,7 @@ s32 func_8009B2A4_func_800B61A4();
 void func_8009BB2C_func_800B61A4(s32, s32, f32, f32);
 void gameLoadFontChunk_func_800B61A4(void);
 void gameUnloadFontChunk_func_800B61A4(void);
-void func_800C0720_func_800B61A4(s32);
+void gameLoadIndexedTextureDesc_func_800B61A4(s32);
 void func_800C07EC_func_800B61A4(s32);
 s32* func_800C08AC_func_800B61A4(void);
 s32 func_800C1470_func_800B61A4();
@@ -92,7 +92,7 @@ void func_800B3F88_func_800B6460(s32, s32, s32);
 void func_800B405C_func_800B6460(s32, s32, s32);
 s16* gameTilemapSetCell_func_800B6CDC(Struct_D_801342CC*,s32,s32,u16);
 void func_800ADBC8_func_800B6CDC(void*, s32, s32, void*);
-void func_800AE02C_func_800B6CDC();
+void gameClearSpriteQueue_func_800B6CDC();
 void func_800B3CD0_func_800B6CDC(s32, s32, s32, s32, s32);
 void func_800B43D8_func_800B6CDC(s32, u16);
 void osSetThreadPri_func_800B6CDC(Struct_D_80134320*, int);
@@ -121,7 +121,7 @@ void gameTilemapFillRect_func_800B86C0(char*,s32,s32,s32,s32,u16);
 
 void func_800B44D0(void) {
     gameWaitFrames_func_800B44D0();
-    func_800AE02C_func_800B44D0();
+    gameClearSpriteQueue_func_800B44D0();
     if (D_8020C03C & 0x80) {
         if (D_80122488 & 1) {
             func_800AADA8_func_800B44D0();
@@ -599,7 +599,7 @@ void func_800B5A34(s32 arg0) {
                     if (D_8020FED4 == 0) {
                         func_8009BB2C_func_800B5A34(0, 0, 1.0f, 1.0f);
                     }
-                    func_800AE02C_func_800B5A34();
+                    gameClearSpriteQueue_func_800B5A34();
                     longjmp_func_800B5A34(((char*)&D_8016B3D0), -1);
                 }
                 D_8016B514 = sp4C;
@@ -625,7 +625,7 @@ void func_800B5A34(s32 arg0) {
 
 void func_800B5EA4(void) {
     char *p;
-    func_800C0720_func_800B5EA4(1);
+    gameLoadIndexedTextureDesc_func_800B5EA4(1);
     p = func_800C08AC_func_800B5EA4();
     (*((s32*)((char*)(p)+0xC))) = 10;
     func_800B44D0_func_800B5EA4(1);
@@ -645,7 +645,7 @@ void func_800B5EA4(void) {
 
 void func_800B5F08(void) {
     int s0;
-    func_800C0720_func_800B5F08(4);
+    gameLoadIndexedTextureDesc_func_800B5F08(4);
     s0 = func_800C08AC_func_800B5F08();
     do {
         func_800B44D0_func_800B5F08(1);
@@ -662,9 +662,9 @@ void func_800B5F08(void) {
   
 void func_800B5F5C(void) {
     s32 x;
-    func_800C0720_func_800B5F5C(2);
+    gameLoadIndexedTextureDesc_func_800B5F5C(2);
     D_8016B518 = *(Struct_D_8016B518 *)D_80209298;
-    func_800C0720_func_800B5F5C(0);
+    gameLoadIndexedTextureDesc_func_800B5F5C(0);
     x = func_800C08AC_func_800B5F5C();
     do { func_800B44D0_func_800B5F5C(1); } while (func_800C0BB8(x) != 0);
     func_800B44D0_func_800B5F5C(1);
@@ -683,7 +683,7 @@ void func_800B5F5C(void) {
 
 void func_800B6000(void) {
     s32 v;
-    func_800C0720_func_800B6000(1);
+    gameLoadIndexedTextureDesc_func_800B6000(1);
     v = func_800C08AC_func_800B6000();
     while (func_800C131C(v) != 0) {
         func_800B44D0_func_800B6000(0);
@@ -701,7 +701,7 @@ void func_800B6000(void) {
 
 void func_800B6064(int a0) {
     void *s0;
-    func_800C0720_func_800B6064(1);
+    gameLoadIndexedTextureDesc_func_800B6064(1);
     s0 = func_800C08AC_func_800B6064();
     while (func_800C1870(s0, a0) != 0) {
         func_800B44D0_func_800B6064(0);
@@ -758,7 +758,7 @@ s32 func_800B61A4(s32 a0) {
     if ((*((s32*)((char*)(&D_8020FE80)+0x58))) == 3) {
         return func_8009B2A4_func_800B61A4(0, 0x13);
     }
-    func_800C0720_func_800B61A4(1);
+    gameLoadIndexedTextureDesc_func_800B61A4(1);
     s3 = 1;
     if ((*((s32*)((char*)(&D_8020FE80)+0x58))) == 2 && (*((s32*)((char*)(&D_8020FE80)+0x54))) == 1) {
         t0 = 3;
@@ -985,7 +985,7 @@ void func_800B6CDC(void) {
         }
     }
     osSetThreadPri_func_800B6CDC(0, 0xF);
-    func_800AE02C_func_800B6CDC();
+    gameClearSpriteQueue_func_800B6CDC();
     if (D_8016B528 != 0) {
         func_800B43D8_func_800B6CDC(0, 0xFF00);
         func_800B43D8_func_800B6CDC(1, 0xFF00);

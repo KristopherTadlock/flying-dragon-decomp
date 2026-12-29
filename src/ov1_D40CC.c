@@ -152,7 +152,7 @@ extern char D_8016B170_func_80340654[];
 extern char D_8035A7B8_func_80340654[];
 extern s32 D_802082A4_func_80340654;
 extern void func_80099650_func_80340654(s32);
-extern void func_800AE02C_func_80340654(void);
+extern void gameClearSpriteQueue_func_80340654(void);
 extern void func_80098A80_func_80340654(s32, s32);
 extern void func_8033B734_func_80340654(s32);
 extern void gameWaitFrames_func_80340654(s32);
@@ -163,7 +163,7 @@ extern void func_800995AC_func_80340654(s32, s32);
 void func_80340654(void) {
     s32 i;
     func_80099650_func_80340654(0xC);
-    func_800AE02C_func_80340654();
+    gameClearSpriteQueue_func_80340654();
     func_80098A80_func_80340654(0, 0);
     for (i = 0; i < 0x40; i++) {
         func_8033B734_func_80340654(i);
@@ -192,7 +192,7 @@ extern s32 D_8035A7AC_func_8034071C;
 extern char gameTextLayer0_func_8034071C[];
 extern s32 D_8035A900_func_8034071C[];
 extern u16 *D_802092B0_func_8034071C;
-void func_800C2270_func_8034071C(char *, s32, s32, s32, s32);
+void gameSetTextArchiveStream_func_8034071C(char *, s32, s32, s32, s32);
 void func_800C2F50_func_8034071C(char *, s32, s32, s32);
 void gameWaitFrames_func_8034071C(s32);
 void func_80343D70_func_8034071C(s32);
@@ -225,7 +225,7 @@ void func_8034071C(Arg_func_8034071C arg) {
     default:
         break;
     }
-    func_800C2270_func_8034071C(gameTextLayer0_func_8034071C, 4, 0x14, arg.f2, 4);
+    gameSetTextArchiveStream_func_8034071C(gameTextLayer0_func_8034071C, 4, 0x14, arg.f2, 4);
     func_800C2F50_func_8034071C(gameTextLayer0_func_8034071C, 4, 0x14, 5);
     D_8035A900_func_8034071C[5] = 1;
     while (1) {

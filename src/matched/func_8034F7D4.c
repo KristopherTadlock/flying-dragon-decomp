@@ -6,7 +6,7 @@ s32 func_80098E70();
 s32 func_80098E8C();
 s32 func_800AC384();
 s32 func_800ADA54();
-s32 func_800AE02C();
+s32 gameClearSpriteQueue();
 s32 func_800C1F70();
 s32 func_80350910();
 s32 func_80350C9C();
@@ -40,7 +40,7 @@ loop_1:
     if (loc.a64 != 0) {
         func_80098E8C();
     }
-    func_800AE02C();
+    gameClearSpriteQueue();
     func_800ADA54(&gameTextLayer0);
     loc.temp_v0 = (s32)&D_8DB060;
     gameLzDecompress(loc.temp_v0, *D_8016B320, loc.a50);

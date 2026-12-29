@@ -129,7 +129,7 @@ s32 func_80098E70_func_8034F7D4();
 s32 func_80098E8C_func_8034F7D4();
 s32 func_800AC384_func_8034F7D4();
 s32 func_800ADA54_func_8034F7D4();
-s32 func_800AE02C_func_8034F7D4();
+s32 gameClearSpriteQueue_func_8034F7D4();
 s32 func_800C1F70_func_8034F7D4();
 s32 func_80350910_func_8034F7D4();
 s32 func_80350C9C_func_8034F7D4();
@@ -163,7 +163,7 @@ loop_1:
     if (loc_func_8034F7D4.a64 != 0) {
         func_80098E8C_func_8034F7D4();
     }
-    func_800AE02C_func_8034F7D4();
+    gameClearSpriteQueue_func_8034F7D4();
     func_800ADA54_func_8034F7D4(&gameTextLayer0_func_8034F7D4);
     loc_func_8034F7D4.temp_v0 = (s32)&D_8DB060;
     gameLzDecompress_func_8034F7D4(loc_func_8034F7D4.temp_v0, *D_8016B320_func_8034F7D4, loc_func_8034F7D4.a50);

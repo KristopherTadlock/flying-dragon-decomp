@@ -89,18 +89,18 @@ s32 func_8036CDDC(void) {
 extern s32 D_80376020_func_8036CF58;
 extern s32 D_8037601C_func_8036CF58;
 extern u8 D_80375C80_func_8036CF58[];
-void func_800AE02C_func_8036CF58(void);
-void func_800AE038_func_8036CF58(u8 *, s16, s16, s32, s32, s32, s32, s32, s32, s32, s32);
+void gameClearSpriteQueue_func_8036CF58(void);
+void gameQueueSpriteDraw_func_8036CF58(u8 *, s16, s16, s32, s32, s32, s32, s32, s32, s32, s32);
 void func_8036CF58(void) {
     s32 x;
     s32 i;
     s32 y;
     x = 0x28;
     y = D_80376020_func_8036CF58 * 8 + 0x50;
-    func_800AE02C_func_8036CF58();
+    gameClearSpriteQueue_func_8036CF58();
     if (++D_8037601C_func_8036CF58 & 0x10) {
         for (i = 0; i < 0x1E; i++) {
-            func_800AE038_func_8036CF58(D_80375C80_func_8036CF58, x, y, 8, 8, 0x10, 0, 0, 0, 0x400, 0x400);
+            gameQueueSpriteDraw_func_8036CF58(D_80375C80_func_8036CF58, x, y, 8, 8, 0x10, 0, 0, 0, 0x400, 0x400);
             x += 8;
         }
     }

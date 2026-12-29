@@ -5,7 +5,7 @@
 s32 gameWaitFrames_func_800A1760();
 void func_80098BE4_func_800A1760(s16*, s16*, s16*, s16*);
 void func_80096B24_func_800A1870(Struct_D_801288C4*,s32,Struct_8020FE80*);
-void func_800B28A0_func_800A1C10(char*,s32);
+void gameLoadModelChunks_func_800A1C10(char*,s32);
 s32 func_8011D2B8_func_800A1C10(s32, u8, s32, s32);
 s32 func_8011D310_func_800A1C10(s32, u8, s32, s32);
 s32 func_8009B2A4_func_800A1EE4();
@@ -88,7 +88,7 @@ void func_800A1C10(int arg0) {
                 p->unkC = func_8011D2B8_func_800A1C10(i, p->unk284, p->unk4, D_8013FB3C);
                 D_8013F868 = 1;
             }
-            func_800B28A0_func_800A1C10(p, p->unk4);
+            gameLoadModelChunks_func_800A1C10(p, p->unk4);
         }
         p++;
     }

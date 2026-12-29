@@ -11,9 +11,9 @@
   
 void func_800B5F5C(void) {
     s32 x;
-    func_800C0720(2);
+    gameLoadIndexedTextureDesc(2);
     D_8016B518 = *(Struct_D_8016B518 *)D_80209298;
-    func_800C0720(0);
+    gameLoadIndexedTextureDesc(0);
     x = func_800C08AC();
     do { func_800B44D0(1); } while (func_800C0BB8(x) != 0);
     func_800B44D0(1);

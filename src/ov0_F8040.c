@@ -166,8 +166,8 @@ void func_8036FBF8(S_func_8036FBF8 *a0) {
 
        
 extern s32 gameTextLayer0_func_8036FCC4[];
-void func_800AE02C_func_8036FCC4(void);
-void func_800AE038();
+void gameClearSpriteQueue_func_8036FCC4(void);
+void gameQueueSpriteDraw();
 typedef struct { s16 f0; s16 f2; s16 f4; s16 f6; s16 f8; s16 fA; s16 fC; s16 fE; s16 f10; s16 f12; } Elem_func_8036FCC4;
 typedef struct { s16 count; s16 pad; Elem_func_8036FCC4 *elems; } List_func_8036FCC4;
 typedef struct { s16 f0; s16 pad; s16 dx; s16 dy; List_func_8036FCC4 *list; } Item_func_8036FCC4;
@@ -176,13 +176,13 @@ void func_8036FCC4(S_func_8036FCC4 *a0) {
     s16 j;
     s32 i;
     S_func_8036FCC4 *p;
-    func_800AE02C_func_8036FCC4();
+    gameClearSpriteQueue_func_8036FCC4();
     for (i = 0, p = a0; i != 0x18; i += 0xC) {
         if (p->f54 != 0) {
             List_func_8036FCC4 *l = p->list;
             for (j = 0; j < l->count; j++) {
                 Elem_func_8036FCC4 *e = &l->elems[j];
-                func_800AE038(gameTextLayer0_func_8036FCC4, (s16)(e->f0 + p->dx), (s16)(e->f2 + p->dy), e->f4, e->f6, e->f8, e->fA, e->fC, e->fE, e->f10, e->f12);
+                gameQueueSpriteDraw(gameTextLayer0_func_8036FCC4, (s16)(e->f0 + p->dx), (s16)(e->f2 + p->dy), e->f4, e->f6, e->f8, e->fA, e->fC, e->fE, e->f10, e->f12);
             }
         }
         p = (S_func_8036FCC4 *)((u8 *)p + 0xC);

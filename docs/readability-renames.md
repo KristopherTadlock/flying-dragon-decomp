@@ -355,3 +355,86 @@ unchanged by this tranche; integrated after wave189
 NON_MATCHING tranche6 + exact func_8031CC5C at
 1433/1862 C-matched (77.0%), 395192/843124 bytes
 (46.9%) + 39 asm-documented + 58 NON_MATCHING.
+
+## Wave190 tranche 6
+
+21 more functions and 6 globals renamed, same mechanism as
+wave184/185/187/188/189 (`docs/renames.json` is the map, now 307
+functions + 25 globals; inventory/registries/piece filenames keep
+address names). Selection: data-proven loaders/consumers from the
+wave189 tilemap inventory (`docs/data-tilemap-chunks.md`) and the
+sprite-queue consumers of the texture descriptors. All names are
+descriptive `game*` names, not claimed original; tentative where
+noted.
+
+Loaders: `func_800B28A0` -> `gameLoadModelChunks` (tentative --
+model/graphics chunks from the two 21-entry tables into object
++0x180/+0x108), `func_800C21BC` -> `gameLoadTextArchiveStream`
+(nested text archive: DMA the outer archive, LZ-decompress the
+inner glyph stream), `func_800C2270` -> `gameSetTextArchiveStream`
+(loads a stream, sets the text cursor/stream globals),
+`func_800C2A1C` -> `gameCopyTextArchiveStream` (copies a stream
+to a caller buffer up to the `0xFFFC` terminator),
+`func_80096730` -> `gameRomDmaRead` (PI DMA ROM -> RAM with
+D-cache invalidate). Layer-chunk loaders (LZ-decompress a table
+entry, `gameTilemapLayerInit` it, return the chunk):
+`func_8009FAA4` -> `gameLoadLayerChunkA` (`D_80127564` table),
+`func_800A056C` -> `gameLoadLayerChunkB` (`D_801276A0` table),
+`func_8031B484` -> `gameLoadOv1LayerChunk`,
+`func_80368574` -> `gameLoadOv0LayerChunk`. Texture-descriptor
+installers: `func_800A4EC8` -> `gameLoadTextureDescChunk` (all
+19 table entries are texture_desc), `func_800C0720` ->
+`gameLoadIndexedTextureDesc` (texture_desc table, index 4 =
+no load), `func_8031B510` -> `gameLoadTextureDescSlot`
+(double-buffered slot, palette overwritten with `0x843`),
+`func_80367E4C` -> `gameLoadOv0CellmapLayers` (clones the
+texture-desc layer eight times, 20x15 cells, loads one cellmap
+chunk into each).
+
+Sprite queue: `func_8010B060` -> `gameSpriteDescInit` (fills a
+0x18-byte sprite descriptor from a tilemap descriptor),
+`func_800ADEA8` -> `gameEmitSpriteDraw` (NON_MATCHING; emits the
+RDP commands referencing one sprite descriptor),
+`func_800AE038` -> `gameQueueSpriteDraw`,
+`func_800AE19C` -> `gameEmitQueuedSprites`,
+`func_800AE02C` -> `gameClearSpriteQueue`,
+`func_800ACC78` -> `gameClearSpriteDescs`,
+`func_800ACB18` -> `gameAllocSpritePools` (tentative -- also
+allocates the player-object array). Globals:
+`D_80129F34` -> `gameSpriteDescCapacity`, `D_80129F38` ->
+`gameSpriteQueueCapacity`, `D_80129F3C` -> `gameSpriteDescPool`,
+`D_80129F40` -> `gameSpriteQueue`, `D_80129F44` ->
+`gameSpriteDescCount`, `D_80129F48` -> `gameSpriteQueueCount`.
+
+`func_8031CC5C` -> `gameOv1SettingsLoop` (tentative): the ov1
+settings-screen modal loop; it snapshots the eleven settings
+globals, dispatches pad adjust bits per player, and restores the
+snapshot on the cancel exit. The matched source now documents
+the wave189 definition lever (tentative in-TU definitions of
+`D_8035F2D8[2]`/`D_8035F8A0[2]` make IDO CSE the pair-restore
+lui; plain externs were 17-33 words off).
+
+Screen-setup functions that also load tilemap chunks
+(`func_800A0BC8`, `func_800A4F5C`, `func_800A5D14`,
+`func_800973C4`, `func_8009F9A8`, NON_MATCHING `func_80097248`)
+were left alone: their role beyond loading is not proven.
+
+Struct fields: `TilemapDesc.unk4` -> `tile_recs`
+(`TilemapTileRec *`, wave189 per-tile records) and
+`TilemapDesc.format` -> `tex_width` (wave189 texture width) in
+`include/structs.h` and `include/charset_font.h`;
+`TilemapTileRec` added to `include/structs.h` (the renderer
+`gameTilemapLayerRender` is still asm, so no matched C indexes
+tile records yet), `TextureDesc` alias for the texture-only
+descriptor variant, and `SpriteDesc`
+(texture/palette/tex_width + offset-named rest) used by
+`gameSpriteDescInit` (inline casts, no locals).
+`gameLoadTextureDescSlot`'s local views name `desc`/`palette`;
+`gameLoadOv0CellmapLayers`' local views name
+`desc`/`cells`/`w`/`h`/`tile_w`/`tile_h`.
+
+Verification (wave190): gen_src regenerated, `make split` clean,
+and `make verify` byte-identical ROM
+(SHA-1 5472fe1dcaaacaecba8d1bed8eab4a2146e58665). Combined
+unchanged 1433/1862 C-matched (77.0%), 395192/843124 bytes
+(46.9%) + 39 asm-documented + 68 NON_MATCHING (integrated after tranche7).

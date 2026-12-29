@@ -10,33 +10,33 @@ s32 func_800BBFD8_func_800BC174();
 s32 gameWaitFrames_func_800BC344();
 s32 func_800AB910_func_800BC344(s32);
 s32 func_800AB9B4_func_800BC344(void);
-void func_800C2270_func_800BC344(s32, s32, s32, s32, s32);
+void gameSetTextArchiveStream_func_800BC344(s32, s32, s32, s32, s32);
 s32 func_800C2300_func_800BC3C4(s32, s32, s32, s32, s32, s32);
 s32 func_800BB768_func_800BC400();
 s32 gameWaitFrames_func_800BC400();
 s32 func_800AB910_func_800BC400(s32);
 s32 func_800AB9B4_func_800BC400(void);
-void func_800C2270_func_800BC400(s32, s32, s32, s32, s32);
+void gameSetTextArchiveStream_func_800BC400(s32, s32, s32, s32, s32);
 s32 func_800C2300_func_800BC4B0(s32, s32, s32, s32, s32, s32);
 s32 gameWaitFrames_func_800BC4EC();
 s32 func_800AB910_func_800BC4EC(s32);
 s32 func_800AB9B4_func_800BC4EC(void);
-void func_800C2270_func_800BC4EC(s32, s32, s32, s32, s32);
+void gameSetTextArchiveStream_func_800BC4EC(s32, s32, s32, s32, s32);
 s32 func_800C2300_func_800BC53C(s32, s32, s32, s32, s32, s32);
 s32 gameWaitFrames_func_800BC578();
 s32 func_800AB910_func_800BC578(s32);
 s32 func_800AB9B4_func_800BC578(void);
-void func_800C2270_func_800BC578(s32, s32, s32, s32, s32);
+void gameSetTextArchiveStream_func_800BC578(s32, s32, s32, s32, s32);
 s32 func_800C2300_func_800BC630(s32, s32, s32, s32, s32, s32);
 s32 gameWaitFrames_func_800BC66C();
 s32 func_800AB910_func_800BC66C(s32);
 s32 func_800AB9B4_func_800BC66C(void);
-void func_800C2270_func_800BC66C(s32, s32, s32, s32, s32);
+void gameSetTextArchiveStream_func_800BC66C(s32, s32, s32, s32, s32);
 s32 func_800C2300_func_800BC740(s32, s32, s32, s32, s32, s32);
 s32 gameWaitFrames_func_800BC77C();
 s32 func_800AB910_func_800BC77C(s32);
 s32 func_800AB9B4_func_800BC77C(void);
-void func_800C2270_func_800BC77C(s32, s32, s32, s32, s32);
+void gameSetTextArchiveStream_func_800BC77C(s32, s32, s32, s32, s32);
 s32 func_800C2300_func_800BC830(s32, s32, s32, s32, s32, s32);
 s32 func_8009B2A4_func_800BC86C();
 s32 func_8009B2A4_func_800BD030();
@@ -390,7 +390,7 @@ void func_800BC344(void) {
     {
         int v;
         v = D_8012C46C[(*((u8*)&D_802091EC))];
-        func_800C2270_func_800BC344(((char*)&gameTextLayer0), 4, 0x14, v + 0xC000, 0xC);
+        gameSetTextArchiveStream_func_800BC344(((char*)&gameTextLayer0), 4, 0x14, v + 0xC000, 0xC);
     }
 }
 
@@ -423,7 +423,7 @@ void func_800BC400(void) {
     gameWaitFrames_func_800BC400(1);
     func_800AB9B4_func_800BC400();
     y = D_8012C4C4[(*((s32*)((char*)(((char*)&D_8012C3C4+(x)*12)))))];
-    func_800C2270_func_800BC400(((char*)&gameTextLayer0), 4, 0x14, y + 0xC000, 0xC);
+    gameSetTextArchiveStream_func_800BC400(((char*)&gameTextLayer0), 4, 0x14, y + 0xC000, 0xC);
 }
 
 /* Converted wave172 w1 tranche 2: local typedefs/externs replaced by
@@ -445,7 +445,7 @@ void func_800BC4EC(void) {
     func_800AB910_func_800BC4EC(0x11);
     gameWaitFrames_func_800BC4EC(1);
     func_800AB9B4_func_800BC4EC();
-    func_800C2270_func_800BC4EC(&gameTextLayer0, 4, 0x14, 0xC013, 0xC);
+    gameSetTextArchiveStream_func_800BC4EC(&gameTextLayer0, 4, 0x14, 0xC013, 0xC);
 }
 
 /* Converted wave176 w1 tranche 6: local typedefs/externs replaced by
@@ -475,7 +475,7 @@ void func_800BC578(void) {
         v = 1;
     }
     x = D_8012C51C[v][*D_80209204];
-    func_800C2270_func_800BC578(((char*)&gameTextLayer0), 4, 0x14, x + 0xC000, 1);
+    gameSetTextArchiveStream_func_800BC578(((char*)&gameTextLayer0), 4, 0x14, x + 0xC000, 1);
 }
 
 /* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
@@ -509,7 +509,7 @@ void func_800BC66C(void) {
     }
     v += *D_80209210 - 9;
     temp = D_8012C5A0[v][*D_80209204];
-    func_800C2270_func_800BC66C(&gameTextLayer0, 4, 0x14, temp + 0xC000, 1);
+    gameSetTextArchiveStream_func_800BC66C(&gameTextLayer0, 4, 0x14, temp + 0xC000, 1);
     D_8020922C = 0;
 }
 
@@ -533,7 +533,7 @@ void func_800BC77C(void) {
     func_800AB9B4_func_800BC77C();
     x = *D_80209210 - 9;
     v = D_8012C994[x][*D_80209204];
-    func_800C2270_func_800BC77C(&gameTextLayer0, 4, 0x14, v + 0xC000, 1);
+    gameSetTextArchiveStream_func_800BC77C(&gameTextLayer0, 4, 0x14, v + 0xC000, 1);
     D_8020922C = 0;
 }
 

@@ -25,7 +25,7 @@ extern void func_80098E8C(void);
 extern void func_800A0374(s32);
 extern void func_800AB910(s32);
 extern void func_800AB9B4(void);
-extern void func_800AE02C(void);
+extern void gameClearSpriteQueue(void);
 extern void func_800C1F70(s32 *, s32, s32, s32, s32, s32, s32);
 extern void func_8031F22C(s32, s32, s32, s32);
 extern void func_8031F450(void);
@@ -41,7 +41,7 @@ extern void func_80349410(s32, s32, s32, s32);
 void func_80349AC0(s32 arg0, s32 arg1) {
     s32 i;
     func_80098E8C();
-    func_800AE02C();
+    gameClearSpriteQueue();
     func_80098A80(0, 0);
     gameWaitFrames(0);
     func_800A0374(0x1C);

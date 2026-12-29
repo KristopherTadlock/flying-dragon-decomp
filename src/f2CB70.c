@@ -2,18 +2,18 @@
 #include "structs.h"
 #include "globals.h"
 #include "prototypes.h"
-void func_800C2270_func_800C1F70(s32, s32, s32, s32, s32);
-s32 func_800C2A1C_func_800C1F70(u16*, s32, s32);
+void gameSetTextArchiveStream_func_800C1F70(s32, s32, s32, s32, s32);
+s32 gameCopyTextArchiveStream_func_800C1F70(u16*, s32, s32);
 s32 gameDrawNumberTiles_func_800C1F70();
 s32 gameWaitFrames_func_800C1F70();
 s16* gameTilemapSetCell_func_800C1F70(Struct_D_801342CC*,s32,s32,u16);
 s32 func_800C2360_func_800C1F70(s32, s32, s32, s32, s32, s32);
 void func_801223E8_func_800C1F70(s32);
-s32 func_800C21BC_func_800C2270(s32, s32);
+s32 gameLoadTextArchiveStream_func_800C2270(s32, s32);
 void func_800C2F50_func_800C2270(s32, s32, s32, s32);
 s32 func_800C2360_func_800C2300(s32, s32, s32, s32, s32, s32);
 void func_801223E8_func_800C2300(s32);
-s32 func_800C21BC_func_800C2A1C(s32, s32);
+s32 gameLoadTextArchiveStream_func_800C2A1C(s32, s32);
 void func_801223E8_func_800C2A1C(s32);
 void gameTilemapFillRect_func_800C2F50(char*,s32,s32,s32,s32,u16);
 void gameDrawGlyphStream_func_800C2FA0(s32*, s32, s32, u16*);
@@ -35,7 +35,7 @@ void func_800C1F70(s32 a0, s32 a1, s32 a2, s32 a3, s32 arg4, s32 arg5, s32 *arg6
     s32 v0;
     D_802092F0 = D_802092F4 = arg6;
     if ((a3 & 0xF000) == 0xC000) {
-        func_800C2270_func_800C1F70(a0, a1, a2, a3, arg5);
+        gameSetTextArchiveStream_func_800C1F70(a0, a1, a2, a3, arg5);
         if (D_802092B4 == 0) {
             return;
         }
@@ -54,7 +54,7 @@ void func_800C1F70(s32 a0, s32 a1, s32 a2, s32 a3, s32 arg4, s32 arg5, s32 *arg6
         }
     } else {
         D_802092B8 = 0;
-        v0 = func_800C2A1C_func_800C1F70(D_80209510, arg5, a3 & 0x7FFF);
+        v0 = gameCopyTextArchiveStream_func_800C1F70(D_80209510, arg5, a3 & 0x7FFF);
         D_80209510[v0] = 0xFFFC;
         gameTextCursorX = a1;
         gameTextCursorY = a2;
@@ -70,13 +70,13 @@ void func_800C1F70(s32 a0, s32 a1, s32 a2, s32 a3, s32 arg4, s32 arg5, s32 *arg6
    by shared headers; unanchored/named fields via canonical unkXX or
    byte-offset exception views. Local prototypes kept. */
 
-int func_80122324_func_800C21BC(int); void func_80096730_func_800C21BC(int, int, int); void func_801223E8_func_800C21BC(int); int gameLzDecompress_func_800C21BC(int, int, int);
-int func_800C21BC_func_800C21BC(int a0, int a1) {
+int func_80122324_func_800C21BC(int); void gameRomDmaRead_func_800C21BC(int, int, int); void func_801223E8_func_800C21BC(int); int gameLzDecompress_func_800C21BC(int, int, int);
+int gameLoadTextArchiveStream_func_800C21BC(int a0, int a1) {
     int buf; Struct_D_8012D0E4 *e; int start; int size;
     e = &(((Struct_D_8012D0E4*)&D_8012D0E4)[a0]); start = (e->unk0); size = (e->unk4) - start; buf = 0;
     if (size != 0) {
         buf = func_80122324_func_800C21BC(size);
-        func_80096730_func_800C21BC(start, buf, size);
+        gameRomDmaRead_func_800C21BC(start, buf, size);
         start = (*((s32*)((char*)(((Struct_D_8012D0E4 *)(buf + a1 * 8)))))) + (e->unk0);
         size = (*((s32*)((char*)(((Struct_D_8012D0E4 *)(buf + a1 * 8)))+0x4)));
         func_801223E8_func_800C21BC(buf);
@@ -90,9 +90,9 @@ int func_800C21BC_func_800C21BC(int a0, int a1) {
    shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
 
-void func_800C2270(int a,int b,int c,int d,int e){
+void gameSetTextArchiveStream(int a,int b,int c,int d,int e){
 int v;
-v=func_800C21BC_func_800C2270(D_8012D144[e],d&0x3FFF);
+v=gameLoadTextArchiveStream_func_800C2270(D_8012D144[e],d&0x3FFF);
 D_802092B0=D_802092B4=v;
 gameTextCursorX=b;
 gameTextCursorY=c;
@@ -126,12 +126,12 @@ int func_800C2300(int a, int b, int c, int d, int e, int f) {
 
 
 
-int func_800C2A1C(unsigned short *arg0, int arg1, int arg2) {
+int gameCopyTextArchiveStream(unsigned short *arg0, int arg1, int arg2) {
     unsigned short *src;
     int i;
     unsigned short *dst;
     unsigned short *p;
-    src = func_800C21BC_func_800C2A1C(arg1, arg2);
+    src = gameLoadTextArchiveStream_func_800C2A1C(arg1, arg2);
     if (src == 0) { i = 0; dst = arg0; } else { dst = arg0; i = 0; p = src; do { *dst = *p; if (*p++ == 0xFFFC) break; i++; dst++; } while (i != 0x100); func_801223E8_func_800C2A1C(src); }
     *dst = 0xFF80;
     return i;

@@ -44,7 +44,7 @@ void func_800B6CDC(void) {
         }
     }
     osSetThreadPri(0, 0xF);
-    func_800AE02C();
+    gameClearSpriteQueue();
     if (D_8016B528 != 0) {
         func_800B43D8(0, 0xFF00);
         func_800B43D8(1, 0xFF00);

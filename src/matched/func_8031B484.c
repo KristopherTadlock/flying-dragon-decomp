@@ -3,7 +3,7 @@ typedef struct { s32 unk0; s32 unk4; } Ent;
 extern Ent D_80352914[]; extern s32 D_80122420; extern s32 D_80122424;
 extern s32 gameLzDecompress(s32, s32, s32);
 extern void gameTilemapLayerInit(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
-s32 func_8031B484(s32 arg0, s32 arg1) {
+s32 gameLoadOv1LayerChunk(s32 arg0, s32 arg1) {
     s32 v = gameLzDecompress(D_80352914[arg0].unk0, 0, D_80352914[arg0].unk4 - D_80352914[arg0].unk0);
     gameTilemapLayerInit(arg1, v, 0, 0, D_80122420, D_80122424, 0, 0, 0x400, 0x400);
     return v;

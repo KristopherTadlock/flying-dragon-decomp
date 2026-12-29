@@ -13,11 +13,11 @@
 struct S_func_8031F194 { s16 a; s16 b; s16 c; s16 d; s16 e; };
 extern struct S_func_8031F194 D_8035A8A0_func_8031F194[];
 extern s32 D_8016B1B8_func_8031F194;
-void func_800AE038(s32 *, s16, s16, s32, s32, s16, s16, s16, s32, s32, s32);
+void gameQueueSpriteDraw(s32 *, s16, s16, s32, s32, s16, s16, s16, s32, s32, s32);
 void func_8031F194(void) {
     s32 i;
     for (i = 0; i < 9; i++) {
-        func_800AE038(&D_8016B1B8_func_8031F194, D_8035A8A0_func_8031F194[i].a, D_8035A8A0_func_8031F194[i].b, 0x20, 0x30,
+        gameQueueSpriteDraw(&D_8016B1B8_func_8031F194, D_8035A8A0_func_8031F194[i].a, D_8035A8A0_func_8031F194[i].b, 0x20, 0x30,
                       D_8035A8A0_func_8031F194[i].c, D_8035A8A0_func_8031F194[i].d, D_8035A8A0_func_8031F194[i].e, 0, 0x400, 0x400);
     }
 }
@@ -88,7 +88,7 @@ typedef struct { s16 unk0[8]; s16 unk10[8]; s16 unk20[8]; s16 unk30[8]; s16 unk4
 extern Entry_func_8031F450 D_8035A938_func_8031F450[];
 extern Entry_func_8031F450 D_8035A9F8_func_8031F450[];
 extern char D_8016B1B8_func_8031F450[];
-extern void func_800AE038_func_8031F450(char *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern void gameQueueSpriteDraw_func_8031F450(char *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 
 void func_8031F450(void) {
     s32 i;
@@ -96,7 +96,7 @@ void func_8031F450(void) {
     for (i = 0; i < 2; i++) {
         for (j = 0; j < 8; j++) {
             if (D_8035A938_func_8031F450[i].unk0[j] != 0xFF) {
-                func_800AE038_func_8031F450(D_8016B1B8_func_8031F450, D_8035A938_func_8031F450[i].unk10[j], D_8035A938_func_8031F450[i].unk20[j], 0x20, 0x30,
+                gameQueueSpriteDraw_func_8031F450(D_8016B1B8_func_8031F450, D_8035A938_func_8031F450[i].unk10[j], D_8035A938_func_8031F450[i].unk20[j], 0x20, 0x30,
                               D_8035A938_func_8031F450[i].unk30[j], D_8035A938_func_8031F450[i].unk40[j], D_8035A938_func_8031F450[i].unk50[j],
                               -0x100, 0x400, 0x400);
             }
@@ -115,7 +115,7 @@ extern s16 D_80352FD0_func_8031F530[];
 extern s16 D_80352FD4_func_8031F530[];
 extern s16 D_80352FD8_func_8031F530[];
 extern s16 D_80352FE4_func_8031F530[];
-void func_800AE038_func_8031F530(void *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+void gameQueueSpriteDraw_func_8031F530(void *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 void func_8031F530(s32 arg0, s32 arg1, s32 arg2) {
     struct Elem_func_8031F530 *p;
     s32 i;
@@ -124,7 +124,7 @@ void func_8031F530(s32 arg0, s32 arg1, s32 arg2) {
         for (i = 0; i < 2; i++) {
             p = &D_8035A9F8_func_8031F530[i];
             if (p->f0 != 0xFF) {
-                func_800AE038_func_8031F530(&D_8035AC78_func_8031F530, p->f1, p->f2, 0x30, 0x10, p->f3, p->f4, 5, -0x100, 0x400, 0x400);
+                gameQueueSpriteDraw_func_8031F530(&D_8035AC78_func_8031F530, p->f1, p->f2, 0x30, 0x10, p->f3, p->f4, 5, -0x100, 0x400, 0x400);
             }
         }
         break;
@@ -394,20 +394,20 @@ extern s32 D_8035E134_func_803217D8;
 extern s16 D_8035E7A8_func_803217D8[];
 extern u8 D_8016B1B8_func_803217D8[];
 extern s32 D_8020FED4_func_803217D8;
-extern void func_800AE02C_func_803217D8(void);
+extern void gameClearSpriteQueue_func_803217D8(void);
 extern void func_8031F194_func_803217D8(void);
 extern void func_8031F450_func_803217D8(void);
-extern void func_800AE038_func_803217D8(u8 *, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16);
+extern void gameQueueSpriteDraw_func_803217D8(u8 *, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16);
 extern void func_8031F6C0_func_803217D8(s32, s32, s32, s32);
 void func_803217D8(void) {
-    func_800AE02C_func_803217D8();
+    gameClearSpriteQueue_func_803217D8();
     func_8031F194_func_803217D8();
     func_8031F450_func_803217D8();
     if (!(D_8020AAA4_func_803217D8 & 0x80) && D_8035E12C_func_803217D8 < 9) {
-        func_800AE038_func_803217D8(D_8016B1B8_func_803217D8, D_8035E7A8_func_803217D8[0], D_8035E7A8_func_803217D8[1], D_8035E7A8_func_803217D8[2], D_8035E7A8_func_803217D8[3], D_8035E7A8_func_803217D8[4], D_8035E7A8_func_803217D8[5], D_8035E7A8_func_803217D8[6], D_8035E7A8_func_803217D8[7], D_8035E7A8_func_803217D8[8], D_8035E7A8_func_803217D8[9]);
+        gameQueueSpriteDraw_func_803217D8(D_8016B1B8_func_803217D8, D_8035E7A8_func_803217D8[0], D_8035E7A8_func_803217D8[1], D_8035E7A8_func_803217D8[2], D_8035E7A8_func_803217D8[3], D_8035E7A8_func_803217D8[4], D_8035E7A8_func_803217D8[5], D_8035E7A8_func_803217D8[6], D_8035E7A8_func_803217D8[7], D_8035E7A8_func_803217D8[8], D_8035E7A8_func_803217D8[9]);
     }
     if (!(D_8020AAA8_func_803217D8 & 0x80) && D_8035E134_func_803217D8 < 9) {
-        func_800AE038_func_803217D8(D_8016B1B8_func_803217D8, D_8035E7A8_func_803217D8[10], D_8035E7A8_func_803217D8[11], D_8035E7A8_func_803217D8[12], D_8035E7A8_func_803217D8[13], D_8035E7A8_func_803217D8[14], D_8035E7A8_func_803217D8[15], D_8035E7A8_func_803217D8[16], D_8035E7A8_func_803217D8[17], D_8035E7A8_func_803217D8[18], D_8035E7A8_func_803217D8[19]);
+        gameQueueSpriteDraw_func_803217D8(D_8016B1B8_func_803217D8, D_8035E7A8_func_803217D8[10], D_8035E7A8_func_803217D8[11], D_8035E7A8_func_803217D8[12], D_8035E7A8_func_803217D8[13], D_8035E7A8_func_803217D8[14], D_8035E7A8_func_803217D8[15], D_8035E7A8_func_803217D8[16], D_8035E7A8_func_803217D8[17], D_8035E7A8_func_803217D8[18], D_8035E7A8_func_803217D8[19]);
     }
     if (D_8020FED4_func_803217D8 != 0) {
         func_8031F6C0_func_803217D8(0, 1, 0, 0);
@@ -573,38 +573,38 @@ extern Pair_func_80321D50 D_80352D10_func_80321D50[];
 extern s16 D_80352D68_func_80321D50[];
 extern s32 D_8016B1B8_func_80321D50;
 extern s32 gameTextLayer0_func_80321D50;
-void func_800AE02C_func_80321D50(void);
-void func_800AE038_func_80321D50(s32 *, s16, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+void gameClearSpriteQueue_func_80321D50(void);
+void gameQueueSpriteDraw_func_80321D50(s32 *, s16, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 void func_80321D50(void) {
     s32 i;
-    func_800AE02C_func_80321D50();
+    gameClearSpriteQueue_func_80321D50();
     for (i = 0; i < 5; i++) {
         s32 v;
         v = D_8020AAB0_func_80321D50[i];
         if (!(v & 0x80)) {
-            func_800AE038_func_80321D50(&D_8016B1B8_func_80321D50, D_803532F4_func_80321D50[i], 0x30, 0x20, 0x30, D_80352D10_func_80321D50[v].unk0, D_80352D10_func_80321D50[v].unk2, D_80352D68_func_80321D50[v], 0, 0x400, 0x400);
+            gameQueueSpriteDraw_func_80321D50(&D_8016B1B8_func_80321D50, D_803532F4_func_80321D50[i], 0x30, 0x20, 0x30, D_80352D10_func_80321D50[v].unk0, D_80352D10_func_80321D50[v].unk2, D_80352D68_func_80321D50[v], 0, 0x400, 0x400);
         }
     }
     for (i = 0; i < 5; i++) {
         s32 v;
         v = D_8020AAC8_func_80321D50[i];
         if (!(v & 0x80)) {
-            func_800AE038_func_80321D50(&D_8016B1B8_func_80321D50, D_803532F4_func_80321D50[i], 0xA0, 0x20, 0x30, D_80352D10_func_80321D50[v].unk0, D_80352D10_func_80321D50[v].unk2, D_80352D68_func_80321D50[v], 0, 0x400, 0x400);
+            gameQueueSpriteDraw_func_80321D50(&D_8016B1B8_func_80321D50, D_803532F4_func_80321D50[i], 0xA0, 0x20, 0x30, D_80352D10_func_80321D50[v].unk0, D_80352D10_func_80321D50[v].unk2, D_80352D68_func_80321D50[v], 0, 0x400, 0x400);
         }
     }
     if (D_8020AAA4_func_80321D50 & 0x80) {
         for (i = 0; i < (D_8020AAA4_func_80321D50 & 0x7F); i++) {
-            func_800AE038_func_80321D50(&gameTextLayer0_func_80321D50, D_803532F4_func_80321D50[i], 0x30, 0x20, 0x30, 0x1E0, 0x70, 0xD1, 0, 0x400, 0x400);
+            gameQueueSpriteDraw_func_80321D50(&gameTextLayer0_func_80321D50, D_803532F4_func_80321D50[i], 0x30, 0x20, 0x30, 0x1E0, 0x70, 0xD1, 0, 0x400, 0x400);
         }
         if (D_8020AAE0_func_80321D50 != 0) for (i = 0; i < D_8020AAE0_func_80321D50; i++) {
-            func_800AE038_func_80321D50(&gameTextLayer0_func_80321D50, D_803532F4_func_80321D50[i], 0xA0, 0x20, 0x30, 0x1E0, 0x70, 0xD1, 0, 0x400, 0x400);
+            gameQueueSpriteDraw_func_80321D50(&gameTextLayer0_func_80321D50, D_803532F4_func_80321D50[i], 0xA0, 0x20, 0x30, 0x1E0, 0x70, 0xD1, 0, 0x400, 0x400);
         }
     } else {
         for (i = 0; i < (D_8020AAA8_func_80321D50 & 0x7F); i++) {
-            func_800AE038_func_80321D50(&gameTextLayer0_func_80321D50, D_803532F4_func_80321D50[i], 0xA0, 0x20, 0x30, 0x1E0, 0x70, 0xD1, 0, 0x400, 0x400);
+            gameQueueSpriteDraw_func_80321D50(&gameTextLayer0_func_80321D50, D_803532F4_func_80321D50[i], 0xA0, 0x20, 0x30, 0x1E0, 0x70, 0xD1, 0, 0x400, 0x400);
         }
         if (D_8020AADC_func_80321D50 != 0) for (i = 0; i < D_8020AADC_func_80321D50; i++) {
-            func_800AE038_func_80321D50(&gameTextLayer0_func_80321D50, D_803532F4_func_80321D50[i], 0x30, 0x20, 0x30, 0x1E0, 0x70, 0xD1, 0, 0x400, 0x400);
+            gameQueueSpriteDraw_func_80321D50(&gameTextLayer0_func_80321D50, D_803532F4_func_80321D50[i], 0x30, 0x20, 0x30, 0x1E0, 0x70, 0xD1, 0, 0x400, 0x400);
         }
     }
 }

@@ -2,7 +2,7 @@
 #include "structs.h"
 #include "globals.h"
 #include "prototypes.h"
-void func_800AE038_func_800C1BE4(char*,s16,s16,s16,s16,s16,s16,s16,s16,s16,s16);
+void gameQueueSpriteDraw_func_800C1BE4(char*,s16,s16,s16,s16,s16,s16,s16,s16,s16,s16);
 
 /* Converted wave177 w1 tranche 7: local typedefs/externs replaced by
    shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
@@ -141,7 +141,7 @@ void func_800C1BE4(Struct_8020FE80 *arg0) {
         do {
             q = P(p,0x10);
             if (I(p,0) != 0) {
-                func_800AE038_func_800C1BE4(I(q,0), S(q,4), S(q,6), S(q,8), S(q,0xA), S(q,0xC), S(q,0xE), S(q,0x10), S(q,0x12), S(q,0x14), S(q,0x16));
+                gameQueueSpriteDraw_func_800C1BE4(I(q,0), S(q,4), S(q,6), S(q,8), S(q,0xA), S(q,0xC), S(q,0xE), S(q,0x10), S(q,0x12), S(q,0x14), S(q,0x16));
             }
             p = P(p,0x14);
         } while (p != 0);

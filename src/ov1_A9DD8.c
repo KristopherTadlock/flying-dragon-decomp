@@ -108,15 +108,15 @@ extern s32 D_8020FE80_func_803180F0[];
 extern s32 D_8035A7E8_func_803180F0;
 extern s32 D_8035E798_func_803180F0;
 extern struct Entry_func_803180F0 D_8035FAE8_func_803180F0[];
-extern void func_800AE02C_func_803180F0(void);
-extern void func_800AE038_func_803180F0(s32 *, s16, s16, s16, s32, s32, s32, s32, s32, s32, s32);
+extern void gameClearSpriteQueue_func_803180F0(void);
+extern void gameQueueSpriteDraw_func_803180F0(s32 *, s16, s16, s16, s32, s32, s32, s32, s32, s32, s32);
 void func_803180F0(void) {
     s32 i;
-    func_800AE02C_func_803180F0();
+    gameClearSpriteQueue_func_803180F0();
     for (i = 0; i < 2; i++) {
         if (D_8020FE80_func_803180F0[0x16] != 1 || D_8020C104_func_803180F0 != 0) {
             if ((D_8035E798_func_803180F0 == 1 && i == 0) || (D_8035E798_func_803180F0 == 2 && i == 1) || D_8035E798_func_803180F0 == 0) {
-                func_800AE038_func_803180F0(&D_8035A7E8_func_803180F0, D_8035FAE8_func_803180F0[i].f[0], D_8035FAE8_func_803180F0[i].f[1], D_8035FAE8_func_803180F0[i].f[2],
+                gameQueueSpriteDraw_func_803180F0(&D_8035A7E8_func_803180F0, D_8035FAE8_func_803180F0[i].f[0], D_8035FAE8_func_803180F0[i].f[1], D_8035FAE8_func_803180F0[i].f[2],
                               D_8035FAE8_func_803180F0[i].f[3], D_8035FAE8_func_803180F0[i].f[4], D_8035FAE8_func_803180F0[i].f[5], D_8035FAE8_func_803180F0[i].f[6],
                               D_8035FAE8_func_803180F0[i].f[7], D_8035FAE8_func_803180F0[i].f[8], D_8035FAE8_func_803180F0[i].f[9]);
             }
@@ -127,7 +127,7 @@ void func_803180F0(void) {
                 D_8035FAE8_func_803180F0[i].f[0] = D_8035FAE8_func_803180F0[i ^ 1].f[0];
                 D_8035FAE8_func_803180F0[i].f[1] = D_8035FAE8_func_803180F0[i ^ 1].f[1];
             }
-            func_800AE038_func_803180F0(&D_8035A7E8_func_803180F0, D_8035FAE8_func_803180F0[i].f[0], D_8035FAE8_func_803180F0[i].f[1], D_8035FAE8_func_803180F0[i].f[2],
+            gameQueueSpriteDraw_func_803180F0(&D_8035A7E8_func_803180F0, D_8035FAE8_func_803180F0[i].f[0], D_8035FAE8_func_803180F0[i].f[1], D_8035FAE8_func_803180F0[i].f[2],
                           D_8035FAE8_func_803180F0[i].f[3], D_8035FAE8_func_803180F0[i].f[4], D_8035FAE8_func_803180F0[i].f[5], D_8035FAE8_func_803180F0[i].f[6],
                           D_8035FAE8_func_803180F0[i].f[7], D_8035FAE8_func_803180F0[i].f[8], D_8035FAE8_func_803180F0[i].f[9]);
         }

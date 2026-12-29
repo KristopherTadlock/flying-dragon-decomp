@@ -6,10 +6,21 @@ void func_8031CF40(s32, s32);
 void func_8031D148(s32, s32);
 void func_8031EE1C(s32, s32);
 s32 func_800AC384();
+/* Definition lever (wave189 exact): these tentative in-TU
+ * definitions of the saved-settings pairs make IDO CSE the
+ * pair-restore lui; as plain externs the function was 17-33
+ * words off.  Do not replace with extern declarations. */
 s32 D_8035F2D8[2];
 s32 D_8035F8A0[2];
 
-void func_8031CC5C(void) {
+/* Ov1 settings-screen modal loop (descriptive name, tentative):
+ * snapshots the eleven settings globals the caller
+ * (func_8031C764) just displayed, waits frames, dispatches pad
+ * bits 0xC00/0x300 per player to the adjust handlers, and exits
+ * on pad 0xC000 -- restoring the snapshot (cancel, 0x4000, sound
+ * 0xC9) or keeping the edits (0x8000, sound 0x1F). */
+
+void gameOv1SettingsLoop(void) {
     s32 pad[4];
     s32 a;
     s32 b;

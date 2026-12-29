@@ -32,7 +32,7 @@ void func_800CB1E0(void) {
         }
     }
     D_802082A4 = D_802082BC = 0;
-    func_800AE02C();
+    gameClearSpriteQueue();
     func_80099650(0xC);
     (*((s16*)&D_80122450)) = 0;
     gameUnloadFontChunk();

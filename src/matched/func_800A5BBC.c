@@ -24,7 +24,7 @@ int func_800A5BBC(int arg0, int arg1, int arg2, int arg3, int arg4) {
     func_80098E8C();
     D_802082A4 = D_802082BC = D_802082C0 = D_8013FA24 = 0;
     func_80098A80(0, 0, &D_802082BC);
-    func_800AE02C();
+    gameClearSpriteQueue();
     func_80098E8C();
     gameWaitFrames(1);
     func_80122300();

@@ -4,7 +4,7 @@
 #include "prototypes.h"
 void* func_80122324_func_800ACB18(s32);
 void gameTilemapDescRebase_func_800ACBFC(s32*);
-Gfx* func_800ADEA8_func_800AE19C(Gfx*, void*, s16, s16, s32, s32, s32, s32, s32, s32, s32, s32);
+Gfx* gameEmitSpriteDraw_func_800AE19C(Gfx*, void*, s16, s16, s32, s32, s32, s32, s32, s32, s32, s32);
 void gameTilemapLayerInit_func_800AE8FC(char*,void*,s16,s16,s16,s16,s16,s16,s16,s16);
 s32 gameLzDecompress_func_800AE8FC(s32, s32, s32);
 void func_801223E8_func_800AE9E4(s32);
@@ -15,10 +15,10 @@ void func_801223E8_func_800AF3EC(s32);
    shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
 void func_800ACAC0(void) {
-    D_80129F34 = 0x4B0;
-    D_80129F3C = (int)D_80200D60;
-    D_80129F38 = 0x32;
-    D_80129F40 = (int)D_80207DE0;
+    gameSpriteDescCapacity = 0x4B0;
+    gameSpriteDescPool = (int)D_80200D60;
+    gameSpriteQueueCapacity = 0x32;
+    gameSpriteQueue = (int)D_80207DE0;
     D_801224C4 = 2;
     D_801224C0 = (int)D_8013EFE0;
 }
@@ -28,14 +28,14 @@ void func_800ACAC0(void) {
 
 
 
-void func_800ACB18(s32 arg0, s32 arg1, s32 arg2) {
+void gameAllocSpritePools(s32 arg0, s32 arg1, s32 arg2) {
     if (arg0 != 0) {
-        D_80129F34 = arg0;
-        D_80129F3C = func_80122324_func_800ACB18(arg0 * 0x18);
+        gameSpriteDescCapacity = arg0;
+        gameSpriteDescPool = func_80122324_func_800ACB18(arg0 * 0x18);
     }
     if (arg1 != 0) {
-        D_80129F38 = arg1;
-        D_80129F40 = func_80122324_func_800ACB18(arg1 * 0x18);
+        gameSpriteQueueCapacity = arg1;
+        gameSpriteQueue = func_80122324_func_800ACB18(arg1 * 0x18);
     }
     if (arg2 != 0) {
         D_801224C4 = arg2;
@@ -76,7 +76,7 @@ void gameTilemapLayerInit(char *arg0, void *arg1, s16 arg2, s16 arg3, s16 arg4, 
 /* Converted wave177 w1 tranche 7: local typedefs/externs replaced by
    shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
-void func_800ACC78(void) { D_80129F44 = 0; }
+void gameClearSpriteDescs(void) { gameSpriteDescCount = 0; }
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f176C0/func_800ACC84.s")
 
@@ -275,19 +275,19 @@ void func_800ADC70(char *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5,
  * Best known diff: none recorded (not in docs/near-misses.md).
  *
  * Game code, no canonical name; semantics read from the asm.
- * Gfx *func_800ADEA8(Gfx *gfx, void *a1, s16 a2, s16 a3,
+ * Gfx *gameEmitSpriteDraw(Gfx *gfx, void *a1, s16 a2, s16 a3,
  *                    s32 a4, s32 a5, s32 a6, s32 a7, s32 a8,
  *                    s32 a9, s32 a10, s32 a11)
  * (matches include/prototypes.h; stack args a4..a11 are read
- * as s16 by the asm. D_80129F44/D_80129F3C/D_80208370 are s32
- * in include/globals.h; callee func_8010B060 prototype is in
+ * as s16 by the asm. gameSpriteDescCount/gameSpriteDescPool/D_80208370 are s32
+ * in include/globals.h; callee gameSpriteDescInit prototype is in
  * include/prototypes.h.)
  *
  * If the pointer at a1+0x10 is null, returns gfx untouched.
- * Else D_80208370 = D_80129F3C + D_80129F44 * 24 and
- * D_80129F44++. If ((s16)a9 >> 8) & 0xFF is nonzero, emits
+ * Else D_80208370 = gameSpriteDescPool + gameSpriteDescCount * 24 and
+ * gameSpriteDescCount++. If ((s16)a9 >> 8) & 0xFF is nonzero, emits
  * {0xFA000000, that byte} and advances gfx. Calls
- * func_8010B060(D_80208370, word at obj+0xC,
+ * gameSpriteDescInit(D_80208370, word at obj+0xC,
  * word at obj+8 + 2 * (s16)a8, s16 at obj+0x10, (s16)a4,
  * (s16)a5, 2, (s16 at obj+0x12) & 3, (s16)a6, (s16)a7) where
  * obj is the pointer at a1+0x10. Then emits three commands:
@@ -298,21 +298,21 @@ void func_800ADC70(char *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5,
  */
 
 #ifdef NON_MATCHING
-Gfx *func_800ADEA8(Gfx *gfx, void *a1, s16 a2, s16 a3, s32 a4,
+Gfx *gameEmitSpriteDraw(Gfx *gfx, void *a1, s16 a2, s16 a3, s32 a4,
                    s32 a5, s32 a6, s32 a7, s32 a8, s32 a9,
                    s32 a10, s32 a11) {
     char *obj = *(char **)((char *)a1 + 0x10);
     if (obj == 0) {
         return gfx;
     }
-    D_80208370 = D_80129F3C + D_80129F44 * 24;
-    D_80129F44++;
+    D_80208370 = gameSpriteDescPool + gameSpriteDescCount * 24;
+    gameSpriteDescCount++;
     if ((((s16)a9 >> 8) & 0xFF) != 0) {
         gfx[0].w0 = 0xFA000000;
         gfx[0].w1 = ((s16)a9 >> 8) & 0xFF;
         gfx++;
     }
-    func_8010B060((char *)D_80208370, *(s32 *)(obj + 0xC),
+    gameSpriteDescInit((char *)D_80208370, *(s32 *)(obj + 0xC),
                   *(s32 *)(obj + 8) + 2 * (s16)a8,
                   *(s16 *)(obj + 0x10), (s16)a4, (s16)a5, 2,
                   *(s16 *)(obj + 0x12) & 3, (s16)a6, (s16)a7);
@@ -326,22 +326,22 @@ Gfx *func_800ADEA8(Gfx *gfx, void *a1, s16 a2, s16 a3, s32 a4,
     return gfx + 3;
 }
 #else
-#pragma GLOBAL_ASM("asm/nonmatchings/f176C0/func_800ADEA8.s")
+#pragma GLOBAL_ASM("asm/nonmatchings/f176C0/gameEmitSpriteDraw.s")
 #endif
 
 /* Converted wave177 w1 tranche 7: local typedefs/externs replaced by
    shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
-void func_800AE02C(void) { D_80129F48 = 0; }
+void gameClearSpriteQueue(void) { gameSpriteQueueCount = 0; }
 
 /* Converted wave179 w1 tranche 9: local struct/extern views replaced
    by shared headers; unanchored/named fields via canonical unkXX or
    byte-offset exception views. Local prototypes kept. */
 
-void func_800AE038(char *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, s16 arg6, s16 arg7, s16 arg8, s16 arg9, s16 arg10) {
+void gameQueueSpriteDraw(char *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, s16 arg6, s16 arg7, s16 arg8, s16 arg9, s16 arg10) {
     Struct_D_80129F40 *e;
-    if ((*((s32*)((char*)(arg0)+0x10))) != 0 && D_80129F48 < D_80129F38) {
-        e = &D_80129F40[D_80129F48];
+    if ((*((s32*)((char*)(arg0)+0x10))) != 0 && gameSpriteQueueCount < gameSpriteQueueCapacity) {
+        e = &gameSpriteQueue[gameSpriteQueueCount];
         (e->unk0) = arg0;
         (e->unk4) = arg1;
         (e->unk6) = arg2;
@@ -356,7 +356,7 @@ void func_800AE038(char *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5,
         (e->unk4) = (arg1 * 4 + arg3 * 2) - (s16)(f32)(2.0 * ((f64)(f32)arg3 * 1024.0) / (f64)(f32)arg9);
         (e->unk6) = (arg2 * 4 + arg4 * 2) - (s16)(f32)(2.0 * ((f64)(f32)arg4 * 1024.0) / (f64)(f32)arg10);
         (e->unk10) = arg7 * 0x10;
-        D_80129F48++;
+        gameSpriteQueueCount++;
     }
 }
 
@@ -364,12 +364,12 @@ void func_800AE038(char *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5,
    shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
 
-Gfx *func_800AE19C(Gfx *arg0, int arg1) {
+Gfx *gameEmitQueuedSprites(Gfx *arg0, int arg1) {
     Struct_D_80129F40 *p; int i; int u; int arg2;
-    p = D_80129F40;
-    for (i = 0; i < (arg2 = D_80129F48); i++, p++) {
+    p = gameSpriteQueue;
+    for (i = 0; i < (arg2 = gameSpriteQueueCount); i++, p++) {
         u = (p->unk12 >> 2) & 0x3F;
-        if (u == arg1) arg0 = (Gfx *)func_800ADEA8_func_800AE19C((int)arg0, p->unk0, p->unk4, p->unk6, p->unk8, p->unkA, p->unkC, p->unkE, p->unk10, p->unk12, p->unk14, p->unk16);
+        if (u == arg1) arg0 = (Gfx *)gameEmitSpriteDraw_func_800AE19C((int)arg0, p->unk0, p->unk4, p->unk6, p->unk8, p->unkA, p->unkC, p->unkE, p->unk10, p->unk12, p->unk14, p->unk16);
     }
     return arg0;
 }

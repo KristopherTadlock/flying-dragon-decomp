@@ -12,7 +12,7 @@
 
 void func_800B5F08(void) {
     int s0;
-    func_800C0720(4);
+    gameLoadIndexedTextureDesc(4);
     s0 = func_800C08AC();
     do {
         func_800B44D0(1);

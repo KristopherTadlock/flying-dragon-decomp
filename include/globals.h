@@ -131,12 +131,12 @@ extern u8 D_80129B87;                               /* 1 decls; */
 extern s32 D_80129F28;                              /* 5 decls; conflicts: pointer-vs-value,struct-vs-scalar/array-view; */
 extern s32 D_80129F2C;                              /* 1 decls; */
 extern s32 D_80129F30;                              /* 1 decls; */
-extern s32 D_80129F34;                              /* 2 decls; */
-extern s32 D_80129F38;                              /* 3 decls; */
-extern s32 D_80129F3C;                              /* 2 decls; */
-extern Struct_D_80129F40 *D_80129F40;               /* 4 decls; conflicts: pointer-vs-value,struct-vs-scalar/array-view; */
-extern s32 D_80129F44;                              /* 1 decls; */
-extern s32 D_80129F48;                              /* 3 decls; */
+extern s32 gameSpriteDescCapacity;                              /* 2 decls; */
+extern s32 gameSpriteQueueCapacity;                              /* 3 decls; */
+extern s32 gameSpriteDescPool;                              /* 2 decls; */
+extern Struct_D_80129F40 *gameSpriteQueue;               /* 4 decls; conflicts: pointer-vs-value,struct-vs-scalar/array-view; */
+extern s32 gameSpriteDescCount;                              /* 1 decls; */
+extern s32 gameSpriteQueueCount;                              /* 3 decls; */
 extern u16 D_80129F4C[];                            /* 1 decls; */
 extern s32 D_8012A084;                              /* 9 decls; */
 extern s32 D_8012A088;                              /* 4 decls; */

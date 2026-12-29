@@ -119,7 +119,7 @@ void func_800966C8(void) {
 
 
 
-int func_80096730(int a0, int a1, int a2) {
+int gameRomDmaRead(int a0, int a1, int a2) {
     char buf[0x18];
     int v;
     v = osSetIntMask_func_80096730(1);

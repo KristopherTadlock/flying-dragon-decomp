@@ -7,7 +7,7 @@ extern s32 D_8035E148;
 extern s32 D_802082A4;
 extern void func_80099650(s32);
 extern void gameUnloadFontChunk(void);
-extern void func_800AE02C(void);
+extern void gameClearSpriteQueue(void);
 extern void func_80098A80(s32, s32);
 extern void gameWaitFrames(s32);
 extern void func_800A0374(s32);
@@ -37,7 +37,7 @@ void func_8033D544(s32 arg0, s32 arg1) {
     func_80099650(0x30);
     D_802082A4 = 0;
     gameUnloadFontChunk();
-    func_800AE02C();
+    gameClearSpriteQueue();
     func_80098A80(0, 0);
     gameWaitFrames(1);
     func_800A0374(7);

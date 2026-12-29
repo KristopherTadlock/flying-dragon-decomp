@@ -19,8 +19,8 @@ extern void func_80099650(s32);
 extern void func_800A0374(s32);
 extern void func_800AA2E0(s32);
 extern void func_800AC384(s32);
-extern void func_800AE02C(void);
-extern void func_800AE038(u8 *, s16, s16, s32, s32, s32, s32, s32, s32, s32, s32);
+extern void gameClearSpriteQueue(void);
+extern void gameQueueSpriteDraw(u8 *, s16, s16, s32, s32, s32, s32, s32, s32, s32, s32);
 extern void gameDrawGlyphStream(u8 *, s32, s32, u8 *);
 extern void func_800CD0A4(s32, s32);
 extern s32 func_80370EFC(void);
@@ -63,12 +63,12 @@ loop:
             func_800AC384(0x1F);
         }
         y = sel * 0x10 + 0x50;
-        func_800AE02C();
-        func_800AE038(gameTextLayer0, 0x30, y, 8, 0x10, 0x368, 0, 0x76, -0x8000, 0x400, 0x400);
+        gameClearSpriteQueue();
+        gameQueueSpriteDraw(gameTextLayer0, 0x30, y, 8, 0x10, 0x368, 0, 0x76, -0x8000, 0x400, 0x400);
         for (x = 0x38; x != 0x108; x += 8) {
-            func_800AE038(gameTextLayer0, x, y, 8, 0x10, 0x370, 0, 0x76, -0x8000, 0x400, 0x400);
+            gameQueueSpriteDraw(gameTextLayer0, x, y, 8, 0x10, 0x370, 0, 0x76, -0x8000, 0x400, 0x400);
         }
-        func_800AE038(gameTextLayer0, x, y, 8, 0x10, 0x378, 0, 0x76, -0x8000, 0x400, 0x400);
+        gameQueueSpriteDraw(gameTextLayer0, x, y, 8, 0x10, 0x378, 0, 0x76, -0x8000, 0x400, 0x400);
         gameWaitFrames(1);
     }
     if (D_8020C038 == 0) {
@@ -93,6 +93,6 @@ loop:
     func_80099650(0x11);
     D_802082A4 = D_802082BC = 0;
     func_80098A80(0, 0);
-    func_800AE02C();
+    gameClearSpriteQueue();
     return sel;
 }

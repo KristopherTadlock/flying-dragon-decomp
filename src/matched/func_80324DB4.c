@@ -15,7 +15,7 @@ extern s16 D_80352D10[][2];
 extern s16 D_80352D68[];
 extern s16 D_8035367C[];
 extern s16 D_80353698[];
-extern void func_800AE038(char *, s16, s16, s32, s32, s32, s32, s32, s32, s32, s32);
+extern void gameQueueSpriteDraw(char *, s16, s16, s32, s32, s32, s32, s32, s32, s32, s32);
 void func_80324DB4(s32 arg0, s32 arg1) {
     s32 i;
     s32 sel;
@@ -25,11 +25,11 @@ void func_80324DB4(s32 arg0, s32 arg1) {
         for (i = 0; i != 14; i++) {
             v = D_8020A818[i];
             if (marker != v) {
-                func_800AE038(D_8016B1B8, D_8035367C[i], D_80353698[i], 0x20, 0x30,
+                gameQueueSpriteDraw(D_8016B1B8, D_8035367C[i], D_80353698[i], 0x20, 0x30,
                     D_80352D10[D_8020A880[v].f0][0], D_80352D10[D_8020A880[v].f0][1],
                     D_80352D68[D_8020A880[v].f0], 0, 0x400, 0x400);
             } else {
-                func_800AE038(D_8016B1B8, D_8035367C[i], D_80353698[i], 0x20, 0x30,
+                gameQueueSpriteDraw(D_8016B1B8, D_8035367C[i], D_80353698[i], 0x20, 0x30,
                     D_80352D10[15][0], D_80352D10[15][1], D_80352D68[15], 0, 0x400, 0x400);
             }
         }
@@ -44,12 +44,12 @@ void func_80324DB4(s32 arg0, s32 arg1) {
         v = D_8020A818[i];
         if (marker != v) {
             if (sel != i) {
-                func_800AE038(D_8016B1B8, D_8035367C[i], D_80353698[i], 0x20, 0x30,
+                gameQueueSpriteDraw(D_8016B1B8, D_8035367C[i], D_80353698[i], 0x20, 0x30,
                     D_80352D10[D_8020A880[v].f0][0], D_80352D10[D_8020A880[v].f0][1],
                     D_80352D68[D_8020A880[v].f0], 0, 0x400, 0x400);
             }
         } else {
-            func_800AE038(D_8016B1B8, D_8035367C[i], D_80353698[i], 0x20, 0x30,
+            gameQueueSpriteDraw(D_8016B1B8, D_8035367C[i], D_80353698[i], 0x20, 0x30,
                 D_80352D10[15][0], D_80352D10[15][1], D_80352D68[15], 0, 0x400, 0x400);
         }
     }

@@ -5,4 +5,4 @@
 #include "globals.h"
 #include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
-void func_800ACC78(void) { D_80129F44 = 0; }
+void gameClearSpriteDescs(void) { gameSpriteDescCount = 0; }

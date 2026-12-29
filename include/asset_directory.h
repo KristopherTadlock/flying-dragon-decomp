@@ -24,7 +24,7 @@
  * 32 stride-12 bank descriptors followed by the 16-byte music descriptor
  * D_801297E4 (ROM 0x943E4).  Consumer func_800ABC0C indexes
  * D_80129664[arg1] with stride 12: DMAs bank_start..bank_end via
- * func_80096730, then calls alBnkfNew func_80109934(loaded, pool_base),
+ * gameRomDmaRead, then calls alBnkfNew func_80109934(loaded, pool_base),
  * which adds pool_base to every ADPCM wavetable sample_base
  * (src/tu/bank.c func_80109830).  For all 32 SFX entries
  * pool_base == bank_end: the sample pool immediately follows the bank

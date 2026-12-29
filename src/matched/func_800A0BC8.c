@@ -10,10 +10,10 @@ int func_80122300();
 int gameLoadFontChunk();
 int gameLzDecompress();
 int gameTilemapLayerInit();
-int func_800A056C();
-int func_800AE02C();
+int gameLoadLayerChunkB();
+int gameClearSpriteQueue();
 int func_80098A80();
-int func_800ACB18();
+int gameAllocSpritePools();
 int func_800A0D60();
 void func_800A0BC8(void) {
     int v;
@@ -22,11 +22,11 @@ void func_800A0BC8(void) {
     gameTilemapLayerInit(((char*)&D_8016B170), v, 0, 0, D_80122420, D_80122424, 0, 0, 0x400, 0x400);
     gameTilemapLayerInit(((char*)&D_8016B188), v + 0x18, 0, 0, D_80122420, D_80122424, 0, 0, 0x400, 0x400);
     gameTilemapLayerInit(((char*)&D_8016B1A0), v + 0x30, 0, 0, D_80122420, D_80122424, 0, 0, 0x400, 0x400);
-    func_800A056C(0x1F, ((char*)&D_8016B340));
-    func_800A056C(0x20, ((char*)&D_8016B358));
+    gameLoadLayerChunkB(0x1F, ((char*)&D_8016B340));
+    gameLoadLayerChunkB(0x20, ((char*)&D_8016B358));
     D_8012246C = D_80122470 = D_80122474 = 0;
-    func_800AE02C();
+    gameClearSpriteQueue();
     func_80098A80(func_800A0D60, 0);
     D_80123134 = 1;
-    func_800ACB18(0xFA0, 0xC8, 0);
+    gameAllocSpritePools(0xFA0, 0xC8, 0);
 }

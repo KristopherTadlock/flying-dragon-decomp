@@ -18,7 +18,7 @@ void func_800C1F70(s32 a0, s32 a1, s32 a2, s32 a3, s32 arg4, s32 arg5, s32 *arg6
     s32 v0;
     D_802092F0 = D_802092F4 = arg6;
     if ((a3 & 0xF000) == 0xC000) {
-        func_800C2270(a0, a1, a2, a3, arg5);
+        gameSetTextArchiveStream(a0, a1, a2, a3, arg5);
         if (D_802092B4 == 0) {
             return;
         }
@@ -37,7 +37,7 @@ void func_800C1F70(s32 a0, s32 a1, s32 a2, s32 a3, s32 arg4, s32 arg5, s32 *arg6
         }
     } else {
         D_802092B8 = 0;
-        v0 = func_800C2A1C(D_80209510, arg5, a3 & 0x7FFF);
+        v0 = gameCopyTextArchiveStream(D_80209510, arg5, a3 & 0x7FFF);
         D_80209510[v0] = 0xFFFC;
         gameTextCursorX = a1;
         gameTextCursorY = a2;

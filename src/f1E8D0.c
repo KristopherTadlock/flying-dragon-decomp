@@ -2,7 +2,7 @@
 #include "structs.h"
 #include "globals.h"
 #include "prototypes.h"
-void func_800AE038_func_800B424C(char*,s16,s16,s16,s16,s16,s16,s16,s16,s16,s16);
+void gameQueueSpriteDraw_func_800B424C(char*,s16,s16,s16,s16,s16,s16,s16,s16,s16,s16);
 u8 func_800B40E4_func_800B4304(s32, u8*, u8*, u8*);
 void func_800B424C_func_800B4304(s32,s32,s32,char*,u16);
 u8 func_800B40E4_func_800B43D8(s32, u8*, u8*, u8*);
@@ -160,7 +160,7 @@ void func_800B424C(int arg0, int arg1, int arg2, char *arg3, unsigned short arg4
         } else {
             arg2++;
         }
-        func_800AE038_func_800B424C(((char*)&D_8016B518), (*((s16*)((char*)(arg3)))), (*((s16*)((char*)(arg3)+0x2))), 0x10, 0x10, (*((u8*)((char*)(((char*)&D_8012A820+(arg1)*2))))), (*((u8*)((char*)(((char*)&D_8012A820+(arg1)*2))+0x1))), D_8012A938[arg2], arg4, 0x400, 0x400);
+        gameQueueSpriteDraw_func_800B424C(((char*)&D_8016B518), (*((s16*)((char*)(arg3)))), (*((s16*)((char*)(arg3)+0x2))), 0x10, 0x10, (*((u8*)((char*)(((char*)&D_8012A820+(arg1)*2))))), (*((u8*)((char*)(((char*)&D_8012A820+(arg1)*2))+0x1))), D_8012A938[arg2], arg4, 0x400, 0x400);
     }
 }
 

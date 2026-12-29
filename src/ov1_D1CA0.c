@@ -6,7 +6,7 @@ extern s32 D_8035E148_func_8033DEA0;
 extern s32 D_802082A4_func_8033DEA0;
 void func_80099650_func_8033DEA0(s32);
 void gameUnloadFontChunk_func_8033DEA0(void);
-void func_800AE02C_func_8033DEA0(void);
+void gameClearSpriteQueue_func_8033DEA0(void);
 void func_80098A80_func_8033DEA0(s32, s32);
 void gameWaitFrames_func_8033DEA0(s32);
 void func_800A0374_func_8033DEA0(s32);
@@ -26,7 +26,7 @@ void func_8033DEA0(s32 arg0, s32 arg1) {
     func_80099650_func_8033DEA0(0x30);
     D_802082A4_func_8033DEA0 = 0;
     gameUnloadFontChunk_func_8033DEA0();
-    func_800AE02C_func_8033DEA0();
+    gameClearSpriteQueue_func_8033DEA0();
     func_80098A80_func_8033DEA0(0, 0);
     gameWaitFrames_func_8033DEA0(1);
     func_800A0374_func_8033DEA0(7);
@@ -183,13 +183,13 @@ void func_8033E3B8(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 #pragma GLOBAL_ASM("asm/nonmatchings/ov1_D1CA0/func_8033EB78.s")
 
  
-u16 *func_800C21BC(s32);
+u16 *gameLoadTextArchiveStream(s32);
 void func_801223E8_func_8033ECE8(u16 *);
 void func_8033ECE8(u16 *arg0)
 {
     u16 *src;
     s32 i;
-    src = func_800C21BC(5);
+    src = gameLoadTextArchiveStream(5);
     for (i = 0; i < 0x3F; i++) {
         arg0[i] = src[i];
         if (src[i] == 0xFFFC) break;

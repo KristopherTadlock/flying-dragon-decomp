@@ -6,9 +6,9 @@
 #include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
 
-void func_800C2270(int a,int b,int c,int d,int e){
+void gameSetTextArchiveStream(int a,int b,int c,int d,int e){
 int v;
-v=func_800C21BC(D_8012D144[e],d&0x3FFF);
+v=gameLoadTextArchiveStream(D_8012D144[e],d&0x3FFF);
 D_802092B0=D_802092B4=v;
 gameTextCursorX=b;
 gameTextCursorY=c;

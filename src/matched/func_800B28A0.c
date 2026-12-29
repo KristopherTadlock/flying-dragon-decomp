@@ -7,7 +7,7 @@
 #include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
 
-void func_800B28A0(char *arg0, int arg1) {
+void gameLoadModelChunks(char *arg0, int arg1) {
     char *p;
     int start;
     int diff;

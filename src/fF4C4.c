@@ -14,7 +14,7 @@ s32 gameLzDecompress_func_800A4F5C(s32, s32, s32);
 void func_8009BB2C_func_800A4F5C(s32, s32, f32, f32);
 void gameTilemapLayerInit_func_800A4F5C(char*,void*,s16,s16,s16,s16,s16,s16,s16,s16);
 void gameLoadFontChunk_func_800A4F5C(void);
-void func_800A4EC8_func_800A516C();
+void gameLoadTextureDescChunk_func_800A516C();
 void func_8009BB2C_func_800A51F8(s32, s32, f32, f32);
 void func_80097A98_func_800A52B0();
 void func_800A4178_func_800A52B0(char*,s32);
@@ -103,7 +103,7 @@ void func_800A4CD4(void) {
 
 
 
-void func_800A4EC8(int arg0) {
+void gameLoadTextureDescChunk(int arg0) {
     int x;
     int start;
     int size;
@@ -171,7 +171,7 @@ void func_800A516C(int arg0) {
     D_8020833C = D_8020833E;
     D_80208342 = 0x400;
     D_80208340 = D_80208342;
-    func_800A4EC8_func_800A516C(arg0, &D_80208342);
+    gameLoadTextureDescChunk_func_800A516C(arg0, &D_80208342);
 }
 
 /* Converted wave178 w1 tranche 8: local typedefs/externs replaced by

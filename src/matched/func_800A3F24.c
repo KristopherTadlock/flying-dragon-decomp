@@ -19,7 +19,7 @@ start=e->unk0;
 size=e->unk4-start;
 if(size!=0){
 ret=func_80122324(size);
-func_80096730(start,ret,size);
+gameRomDmaRead(start,ret,size);
 }else{
 ret=0;
 }

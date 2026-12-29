@@ -461,7 +461,7 @@ void func_800B25BC(char *arg0, s32 arg1, s32 arg2, s32 arg3) {
    byte-offset exception views. Local prototypes kept. */
 
 
-void func_800B28A0(char *arg0, int arg1) {
+void gameLoadModelChunks(char *arg0, int arg1) {
     char *p;
     int start;
     int diff;

@@ -1539,7 +1539,7 @@ extern u16 D_80353834_func_8034503C[]; extern s32 D_803574AC_func_8034503C[]; ex
 extern s32 D_8035E12C_func_8034503C; extern s32 D_8035E134_func_8034503C;
 void gameWaitFrames_func_8034503C(s32); void func_80098A80_func_8034503C(s32, s32); void func_800995AC_func_8034503C(s32, s32);
 void func_80099650_func_8034503C(s32); void func_8009F9A8_func_8034503C(s32); void func_800AB910_func_8034503C(s32);
-void func_800AB9B4_func_8034503C(void); void func_800ABA5C_func_8034503C(void); void func_800AE02C_func_8034503C(void);
+void func_800AB9B4_func_8034503C(void); void func_800ABA5C_func_8034503C(void); void gameClearSpriteQueue_func_8034503C(void);
 void func_800C1F70_func_8034503C(char *, s32, s32, s32, s32, s32, s32);
 void func_8031EFC8_func_8034503C(s32); void func_8031F22C_func_8034503C(s32, s32, s32, s32);
 void func_80324688_func_8034503C(void); void func_8033B358_func_8034503C(void);
@@ -1554,7 +1554,7 @@ void func_8034503C(void) {
     func_800ABA5C_func_8034503C();
     gameWaitFrames_func_8034503C(0);
     func_80099650_func_8034503C(0xC);
-    func_800AE02C_func_8034503C();
+    gameClearSpriteQueue_func_8034503C();
     func_80098A80_func_8034503C(0, 0);
     gameWaitFrames_func_8034503C(0);
     func_8009F9A8_func_8034503C(7);
@@ -1620,7 +1620,7 @@ void func_8034503C(void) {
     D_8020ACE4_func_8034503C = D_8020AAA8_func_8034503C;
     func_80099650_func_8034503C(0xC);
     D_802082A4_func_8034503C = D_802082C0_func_8034503C = 0;
-    func_800AE02C_func_8034503C();
+    gameClearSpriteQueue_func_8034503C();
     func_80098A80_func_8034503C(0, 0);
 }
 
@@ -2069,7 +2069,7 @@ extern void func_80098E8C_func_80349AC0(void);
 extern void func_800A0374_func_80349AC0(s32);
 extern void func_800AB910_func_80349AC0(s32);
 extern void func_800AB9B4_func_80349AC0(void);
-extern void func_800AE02C_func_80349AC0(void);
+extern void gameClearSpriteQueue_func_80349AC0(void);
 extern void func_800C1F70_func_80349AC0(s32 *, s32, s32, s32, s32, s32, s32);
 extern void func_8031F22C_func_80349AC0(s32, s32, s32, s32);
 extern void func_8031F450_func_80349AC0(void);
@@ -2085,7 +2085,7 @@ extern void func_80349410_func_80349AC0(s32, s32, s32, s32);
 void func_80349AC0(s32 arg0, s32 arg1) {
     s32 i;
     func_80098E8C_func_80349AC0();
-    func_800AE02C_func_80349AC0();
+    gameClearSpriteQueue_func_80349AC0();
     func_80098A80_func_80349AC0(0, 0);
     gameWaitFrames_func_80349AC0(0);
     func_800A0374_func_80349AC0(0x1C);

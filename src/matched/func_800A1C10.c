@@ -20,7 +20,7 @@ void func_800A1C10(int arg0) {
                 p->unkC = func_8011D2B8(i, p->unk284, p->unk4, D_8013FB3C);
                 D_8013F868 = 1;
             }
-            func_800B28A0(p, p->unk4);
+            gameLoadModelChunks(p, p->unk4);
         }
         p++;
     }

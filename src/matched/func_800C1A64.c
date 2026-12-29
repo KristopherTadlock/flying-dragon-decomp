@@ -10,7 +10,7 @@
 
 
 void func_800C1A64(char *arg0) {
-    func_800AE02C(arg0);
+    gameClearSpriteQueue(arg0);
     func_800C08E4(arg0, 0xD0, 0xD0, D_8012CF30);
-    func_800AE038((*((s32*)((char*)(arg0)))), (*((s16*)((char*)(arg0)+0x4))), (*((s16*)((char*)(arg0)+0x6))), (*((s16*)((char*)(arg0)+0x8))), (*((s16*)((char*)(arg0)+0xA))), (*((s16*)((char*)(arg0)+0xC))), (*((s16*)((char*)(arg0)+0xE))), (*((s16*)((char*)(arg0)+0x10))), (*((s16*)((char*)(arg0)+0x12))), (*((s16*)((char*)(arg0)+0x14))), (*((s16*)((char*)(arg0)+0x16))));
+    gameQueueSpriteDraw((*((s32*)((char*)(arg0)))), (*((s16*)((char*)(arg0)+0x4))), (*((s16*)((char*)(arg0)+0x6))), (*((s16*)((char*)(arg0)+0x8))), (*((s16*)((char*)(arg0)+0xA))), (*((s16*)((char*)(arg0)+0xC))), (*((s16*)((char*)(arg0)+0xE))), (*((s16*)((char*)(arg0)+0x10))), (*((s16*)((char*)(arg0)+0x12))), (*((s16*)((char*)(arg0)+0x14))), (*((s16*)((char*)(arg0)+0x16))));
 }

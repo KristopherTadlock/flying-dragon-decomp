@@ -28,7 +28,7 @@ void func_800B2C98(void) {
     s32 hi;
     Struct_D_8012A650 *q;
     if (D_8020FEF0 < 2) {
-        func_800C0720(1);
+        gameLoadIndexedTextureDesc(1);
         p = func_800C0A68(1);
         func_80098E8C();
         func_800C1A64((*((s32*)((char*)(p)+0x10))));

@@ -40,7 +40,7 @@ extern void func_80099650(s32);
 extern void gameUnloadFontChunk(void);
 extern void func_800ACA94(void);
 extern void func_800ABA5C(void);
-extern void func_800AE02C(void);
+extern void gameClearSpriteQueue(void);
 extern void func_80098A80(void *, s32);
 extern void func_800A1CF4(char *);
 extern void func_8009B2A4(s32, s32);
@@ -133,7 +133,7 @@ void func_803279F8(void) {
     gameUnloadFontChunk();
     func_800ACA94();
     func_800ABA5C();
-    func_800AE02C();
+    gameClearSpriteQueue();
     func_80098A80(0, 0);
     func_800A1CF4(D_8020FE80);
     func_8009B2A4(0, D_8020C038 + 0xF);

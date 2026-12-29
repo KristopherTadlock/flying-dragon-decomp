@@ -2,7 +2,7 @@
 #include "structs.h"
 #include "globals.h"
 #include "prototypes.h"
-void func_800C2270_func_800C4AA8(s32, s32, s32, s32, s32);
+void gameSetTextArchiveStream_func_800C4AA8(s32, s32, s32, s32, s32);
 s32 gameWaitFrames_func_800C4EBC();
 void gameUnloadFontChunk_func_800C4EBC(void);
 void func_800C559C_func_800C4EBC(s32, s32);
@@ -189,7 +189,7 @@ void func_800C4A1C(int arg0) {
 
   
 void func_800C4AA8(s32 arg0, s32 arg1) {
-    func_800C2270_func_800C4AA8(((char*)&gameTextLayer0), 4, 0x14, arg0, 0);
+    gameSetTextArchiveStream_func_800C4AA8(((char*)&gameTextLayer0), 4, 0x14, arg0, 0);
     D_8020A730 = 4; D_8020A734 = 0x14; D_8020A738 = 2; D_8020A73C = 0;
     D_8020A740 = 0; D_8020A744 = arg1;
     if ((D_8020C038 == 0 ? D_8013F974 : D_8013F980) & 0x1000) D_8020A72C = 1;

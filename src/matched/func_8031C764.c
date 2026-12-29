@@ -10,7 +10,7 @@ extern char D_8CC880[]; extern char D_8CCB10[];
 void gameLzDecompress(char *, s32, s32);
 void func_800ADA54(s32 *);
 void func_800C1F70(s32 *, s32, s32, u16, s32, s32, s32);
-void func_8031CC5C(void);
+void gameOv1SettingsLoop(void);
 void func_8031EE1C(s32, s32);
 void func_8031C764(void) {
     D_802082A4 = 0;
@@ -53,5 +53,5 @@ void func_8031C764(void) {
         }
     }
     D_802082A4 = 1;
-    func_8031CC5C();
+    gameOv1SettingsLoop();
 }

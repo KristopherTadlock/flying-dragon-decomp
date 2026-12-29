@@ -22,6 +22,6 @@ int func_800AB910(int arg0) {
     if ((*((s16*)((char*)(((Struct_D_801295B8 *)p))+0x2))) < a1) return 0;
     a2 = (*((s32*)((char*)(((char*)(p)+(a1 + 1)*8))))); x = (*((s32*)((char*)(((char*)(p)+(a1)*8))+0x4)));
     if (a2 & 1) a2 += 1;
-    func_80096730(x, D_80200A48, a2);
+    gameRomDmaRead(x, D_80200A48, a2);
     return 1;
 }

@@ -9,7 +9,7 @@ extern s32 D_80357658[];
 extern s32 D_8035770C[];
 extern s32 D_8035ACF0;
 s32 func_800C2300(void *, s32, s32, s32, s32, s32);
-void func_800C2270(void *, s32, s32, s32, s32);
+void gameSetTextArchiveStream(void *, s32, s32, s32, s32);
 s32 func_800AB910(s32);
 s32 func_800AB9B4(void);
 void func_8033B754(s32);
@@ -41,7 +41,7 @@ s32 func_8034C894(void) {
                 }
             }
             if (!found) {
-                func_800C2270(&gameTextLayer0, 4, 0x14, D_802092FC + 0xC000, 0xE);
+                gameSetTextArchiveStream(&gameTextLayer0, 4, 0x14, D_802092FC + 0xC000, 0xE);
                 D_8035ACAC++;
                 result = 0;
             }

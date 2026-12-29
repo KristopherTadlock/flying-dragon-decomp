@@ -5,4 +5,4 @@
 #include "globals.h"
 #include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
-void func_800C07EC(int a){func_800AE02C();if(a!=4)func_801223E8(D_80209290[a]);}
+void func_800C07EC(int a){gameClearSpriteQueue();if(a!=4)func_801223E8(D_80209290[a]);}

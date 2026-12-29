@@ -12,7 +12,7 @@ extern s32 D_8035A7AC;
 extern char gameTextLayer0[];
 extern s32 D_8035A900[];
 extern u16 *D_802092B0;
-void func_800C2270(char *, s32, s32, s32, s32);
+void gameSetTextArchiveStream(char *, s32, s32, s32, s32);
 void func_800C2F50(char *, s32, s32, s32);
 void gameWaitFrames(s32);
 void func_80343D70(s32);
@@ -45,7 +45,7 @@ void func_8034071C(Arg arg) {
     default:
         break;
     }
-    func_800C2270(gameTextLayer0, 4, 0x14, arg.f2, 4);
+    gameSetTextArchiveStream(gameTextLayer0, 4, 0x14, arg.f2, 4);
     func_800C2F50(gameTextLayer0, 4, 0x14, 5);
     D_8035A900[5] = 1;
     while (1) {

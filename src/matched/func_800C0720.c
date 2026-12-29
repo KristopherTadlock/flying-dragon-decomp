@@ -8,7 +8,7 @@
 #include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
   
-void func_800C0720(int arg0) {
+void gameLoadIndexedTextureDesc(int arg0) {
     int a1; int buf; int v1; Struct_D_8012CF48 *e; int a0;
     if (arg0 == 4) { D_802092A0 = ((char*)&D_8016B500); return; }
     buf = func_80122324(0x14);

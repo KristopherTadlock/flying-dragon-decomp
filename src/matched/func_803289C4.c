@@ -4,7 +4,7 @@ extern u16 D_80354CEC[]; extern u16 D_80354D04[]; extern u16 D_80354D1C[];
 extern s32 D_8035EAF8; extern s32 D_8035EAFC; extern s32 D_8035EB00; extern s32 D_8035EB04;
 extern s32 D_8035EB5C;
 void gameTilemapFillRect(s32 *, s32, s32, s32, s32, s32);
-void func_800AE02C(void);
+void gameClearSpriteQueue(void);
 s32 func_800BF63C(s32, s32);
 void func_800C1F70(s32 *, s32, s32, s32, s32, s32, s32);
 void func_8031F22C(s32, s32, s32, s32);
@@ -41,7 +41,7 @@ void func_803289C4(void) {
     sp3C = sp3C * 1000; sp38 = (D_8021106C[D_8020C038] - sp3C) / 100; func_800C1F70(&gameTextLayer0, 0x21, 6, sp38 + 0xE000, 1, 1, 0);
     sp38 = sp38 * 100; sp34 = (D_8021106C[D_8020C038] - sp3C - sp38) / 10; func_800C1F70(&gameTextLayer0, 0x22, 6, sp34 + 0xE000, 1, 1, 0);
     sp34 = sp34 * 10; sp3C = D_8021106C[D_8020C038] - sp3C - sp38 - sp34; func_800C1F70(&gameTextLayer0, 0x23, 6, sp3C + 0xE000, 1, 0, 0);
-    func_800AE02C();
+    gameClearSpriteQueue();
     func_8031F22C(2, D_8035EB5C + 9, 0, 0x86);
     func_8031F450();
 }

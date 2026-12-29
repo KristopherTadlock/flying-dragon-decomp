@@ -65,7 +65,7 @@ s32 func_800A6424(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void (*arg4)(), s32 (*
     }
     D_8012A084 = 0;
     func_80098A80(0, 0);
-    func_800AE02C();
+    gameClearSpriteQueue();
     D_802082A4 = D_802082BC = D_802082C0 = 0;
     func_80098E8C();
     gameWaitFrames(1);

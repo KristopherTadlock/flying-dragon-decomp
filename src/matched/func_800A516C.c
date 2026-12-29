@@ -17,5 +17,5 @@ void func_800A516C(int arg0) {
     D_8020833C = D_8020833E;
     D_80208342 = 0x400;
     D_80208340 = D_80208342;
-    func_800A4EC8(arg0, &D_80208342);
+    gameLoadTextureDescChunk(arg0, &D_80208342);
 }

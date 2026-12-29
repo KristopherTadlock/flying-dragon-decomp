@@ -194,20 +194,72 @@ typedef struct OSContStatus {
     u8 errno_;                        /* +0x3 (errno is a macro) */
 } OSContStatus;
 
-/* Tilemap descriptor (wave188 data work; also in charset_font.h for
- * the data tools -- do not include both headers in one TU). */
+/* Per-tile record in a tilemap descriptor's +0x04 section
+ * (wave189 data work, docs/data-tilemap-chunks.md; also in
+ * tilemap_chunks.h for the data tools -- do not include both
+ * headers in one TU).  The renderer gameTilemapLayerRender is
+ * still asm, so no matched C indexes these yet. */
+typedef struct TilemapTileRec {
+    s16 tex_x;          /* +0x00, texture x of the tile */
+    s16 tex_y;          /* +0x02, texture y (plus scroll fraction) */
+    s16 palette_index;  /* +0x04, in colors; used only when the
+                           cell's palette nibble is 0 */
+    s16 flip;           /* +0x06, bit 0/1: texture-rectangle flips */
+} TilemapTileRec;       /* 8 bytes */
+FD_STATIC_ASSERT(fd_assert_tilemap_tile_rec_size,
+                 sizeof(TilemapTileRec) == 8);
+
+/* Tilemap descriptor (wave188/189 data work; also in
+ * charset_font.h for the data tools -- do not include both
+ * headers in one TU).  Pointer fields are byte offsets from the
+ * descriptor's own address in the chunk, rebased by
+ * gameTilemapDescRebase. */
 typedef struct TilemapDesc {
-    u16 *cells;         /* +0x00, w*h cells */
-    void *unk4;         /* +0x04 */
-    u16 *palette;       /* +0x08 */
-    u8 *texture;        /* +0x0C */
-    u16 format;         /* +0x10 */
-    u16 unk12;          /* +0x12, low 2 bits used by the renderer */
-    u8 w;               /* +0x14, cells (0 = 0x100) */
-    u8 h;               /* +0x15 */
-    u8 tile_w;          /* +0x16, pixels (0 = 0x100) */
-    u8 tile_h;          /* +0x17 */
-} TilemapDesc;          /* 0x18 bytes */
+    u16 *cells;             /* +0x00, w*h cells */
+    TilemapTileRec *tile_recs; /* +0x04, indexed by cell & 0xFFF */
+    u16 *palette;           /* +0x08 */
+    u8 *texture;            /* +0x0C */
+    u16 tex_width;          /* +0x10, texture width in pixels
+                               (wave189: exact 4bpp height divisor) */
+    u16 unk12;              /* +0x12, low 2 bits used by the renderer */
+    u8 w;                   /* +0x14, cells (0 = 0x100) */
+    u8 h;                   /* +0x15 */
+    u8 tile_w;              /* +0x16, pixels (0 = 0x100) */
+    u8 tile_h;              /* +0x17 */
+} TilemapDesc;              /* 0x18 bytes */
+
+/* Texture-only descriptor variant (wave189): the same 0x18-byte
+ * descriptor installed by gameTilemapLayerInit for sprite sheets
+ * with w = h = tile_w = tile_h = 0 and cells == tile_recs
+ * (usually == palette) -- palette + texture, no cell map
+ * (gameLoadTextureDescChunk / gameLoadIndexedTextureDesc /
+ * gameLoadTextureDescSlot chunks).  Same layout, descriptive
+ * alias only; cells/tile_recs must not be read as a cell map. */
+typedef TilemapDesc TextureDesc;
+
+/* Sprite descriptor (wave190): the 0x18-byte pool entries
+ * gameSpriteDescInit fills from a TilemapDesc (texture,
+ * palette + 2*index, tex_width, unk12 & 3) for the RDP
+ * texture-rectangle command gameEmitSpriteDraw emits; pool
+ * gameSpriteDescPool / count gameSpriteDescCount / capacity
+ * gameSpriteDescCapacity.  Only texture/palette/tex_width are
+ * proven; the rest keep offset names. */
+typedef struct SpriteDesc {
+    u8 *texture;        /* +0x00 */
+    u16 *palette;       /* +0x04 */
+    s16 tex_width;      /* +0x08, from TilemapDesc.tex_width */
+    s16 unkA;           /* +0x0A */
+    s16 unkC;           /* +0x0C */
+    u8 unkE;            /* +0x0E */
+    u8 unkF;            /* +0x0F, TilemapDesc.unk12 & 3 at the
+                           gameEmitSpriteDraw call site */
+    s16 unk10;          /* +0x10 */
+    s16 unk12;          /* +0x12 */
+    s16 unk14;          /* +0x14, not written by gameSpriteDescInit */
+    s16 unk16;          /* +0x16, not written by gameSpriteDescInit */
+} SpriteDesc;           /* 0x18 bytes on the 32-bit target */
+FD_STATIC_ASSERT(fd_assert_sprite_desc_size,
+                 sizeof(SpriteDesc) == 0x18 || sizeof(void *) != 4);
 
 /* Tilemap layer state (wave189): the 0x18-byte object
  * gameTilemapLayerInit fills and gameTilemapLayerRender /
@@ -1146,7 +1198,7 @@ typedef struct Struct_D_801298F4 {
     f32 unk4;                         /* +0x4 */ /* 1 obs */
 } Struct_D_801298F4; /* emitted size 0x8, lower bound only */
 
-/* D_80129F40: 22 field obs, 1 offset conflicts */
+/* gameSpriteQueue: 22 field obs, 1 offset conflicts */
 typedef struct Struct_D_80129F40 {
     void *unk0;                       /* +0x0 */ /* 2 obs */
     s16 unk4;                         /* +0x4 */ /* 2 obs */

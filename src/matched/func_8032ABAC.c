@@ -6,7 +6,7 @@ extern char D_8D7D10[];
 extern s32 D_8016B36C;
 extern s32 D_8020C038;
 extern s32 D_8035EB5C;
-void func_800AE02C(void);
+void gameClearSpriteQueue(void);
 void func_800ADA54(s32 *);
 void gameLzDecompress(char *, s32, s32);
 void func_800C1F70(s32 *, s32, s32, s32, s32, s32, s32);
@@ -15,7 +15,7 @@ void func_803304F4(s32, s32);
 void func_80331BF8(s32);
 void func_8033B754(s32);
 void func_8032ABAC(s32 arg0) {
-    func_800AE02C();
+    gameClearSpriteQueue();
     func_800ADA54(&gameTextLayer0); gameLzDecompress(D_8D7A00, *D_8016B320, D_8D7D10 - D_8D7A00);
     func_800C1F70(&gameTextLayer0, 3, 10, 0x51E, 2, 2, 0);
     func_800C1F70(&gameTextLayer0, 35, 10, 0x520, 2, 2, 0);

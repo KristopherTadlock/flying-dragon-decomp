@@ -8,7 +8,7 @@
 
 
 void func_800A5CA4(void) {
-    func_800AE02C();
+    gameClearSpriteQueue();
     if (D_8016B4D0 != 0) {
         D_8016B440 = D_8016B4D0();
     } else {

@@ -9,7 +9,7 @@ extern s32 D_8020C038;
 extern s32 D_8013F984;
 extern s32 D_8013F97C;
 extern void func_800A0374(s32);
-extern void func_80368574(s32, s32 *);
+extern void gameLoadOv0LayerChunk(s32, s32 *);
 extern void func_800ADA54(s32 *);
 extern void func_800C1F70(s32 *, s32, s32, s32, s32, s32, s32);
 extern void gameDrawGlyphStream(s32 *, s32, s32, u16 *);
@@ -23,7 +23,7 @@ s32 func_8036DA50(s32 arg0) {
     s32 var_v0;
     u32 var_s0;
     func_800A0374(0x20);
-    func_80368574(2, &gameTextLayer1);
+    gameLoadOv0LayerChunk(2, &gameTextLayer1);
     func_800ADA54(&gameTextLayer1);
     switch (arg0) {
     case 0:

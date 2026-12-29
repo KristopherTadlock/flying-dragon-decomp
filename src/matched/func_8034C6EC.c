@@ -21,7 +21,7 @@ extern void func_800CB6A0(s32, Local *);
 extern void func_800AB910(s32);
 extern void gameWaitFrames(s32);
 extern void func_800AB9B4(void);
-extern void func_800C2270(char *, s32, s32, s32, s32);
+extern void gameSetTextArchiveStream(char *, s32, s32, s32, s32);
 extern void func_8033E048(s32, s32, s32, s32);
 extern void func_800AC384(s32);
 extern void func_8033B754(s32);
@@ -46,12 +46,12 @@ void func_8034C6EC(void) {
         }
         gameWaitFrames(1);
         func_800AB9B4();
-        func_800C2270(gameTextLayer0, 4, 0x14, 0xC13C, 0xB);
+        gameSetTextArchiveStream(gameTextLayer0, 4, 0x14, 0xC13C, 0xB);
         func_8033E048(D_802092FC, 0x80, 0x50, 0x3F);
         D_8035E158.f5FC = 0x400;
         D_8035E158.f5FE = 0x400;
     } else {
-        func_800C2270(gameTextLayer0, 4, 0x14, 0xC13D, 0xB);
+        gameSetTextArchiveStream(gameTextLayer0, 4, 0x14, 0xC13D, 0xB);
         func_8033E048(D_80209170, 0x80, 0x50, 0x3F);
         D_8035E158.f5FC = 0x400;
         D_8035E158.f5FE = 0x400;

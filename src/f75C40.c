@@ -17,14 +17,14 @@ int alSndpGetState(Struct_D_80208FB4 *arg0) {
    by shared headers; unanchored/named fields via canonical unkXX or
    byte-offset exception views. Local prototypes kept. */
 
-void func_8010B060(char *s, int a1, int a2, short a3, short a4, short a5, unsigned char a6, unsigned char a7, short a8, short a9) {
-    (*((s32*)((char*)(s)))) = a1;
-    (*((s32*)((char*)(s)+0x4))) = a2;
-    (*((s16*)((char*)(s)+0x8))) = a3;
-    (*((s16*)((char*)(s)+0xA))) = a4;
-    (*((s16*)((char*)(s)+0xC))) = a5;
-    (*((u8*)((char*)(s)+0xE))) = a6;
-    (*((u8*)((char*)(s)+0xF))) = a7;
-    (*((s16*)((char*)(s)+0x10))) = a8;
-    (*((s16*)((char*)(s)+0x12))) = a9;
+void gameSpriteDescInit(char *s, int a1, int a2, short a3, short a4, short a5, unsigned char a6, unsigned char a7, short a8, short a9) {
+    ((SpriteDesc *)s)->texture = (u8 *)a1;
+    ((SpriteDesc *)s)->palette = (u16 *)a2;
+    ((SpriteDesc *)s)->tex_width = a3;
+    ((SpriteDesc *)s)->unkA = a4;
+    ((SpriteDesc *)s)->unkC = a5;
+    ((SpriteDesc *)s)->unkE = a6;
+    ((SpriteDesc *)s)->unkF = a7;
+    ((SpriteDesc *)s)->unk10 = a8;
+    ((SpriteDesc *)s)->unk12 = a9;
 }

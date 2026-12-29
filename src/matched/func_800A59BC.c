@@ -56,7 +56,7 @@ int func_800A59BC(int arg0, int arg1, int arg2, int arg3, int arg4, int arg5, in
     }
     func_80098E8C();
     func_80098A80(0, 0);
-    func_800AE02C();
+    gameClearSpriteQueue();
     D_802082A4 = D_802082BC = D_802082C0 = D_8013FA24 = 0;
     func_80098E8C();
     gameWaitFrames(1);

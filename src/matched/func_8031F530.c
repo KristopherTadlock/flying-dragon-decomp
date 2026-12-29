@@ -9,7 +9,7 @@ extern s16 D_80352FD0[];
 extern s16 D_80352FD4[];
 extern s16 D_80352FD8[];
 extern s16 D_80352FE4[];
-void func_800AE038(void *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+void gameQueueSpriteDraw(void *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 void func_8031F530(s32 arg0, s32 arg1, s32 arg2) {
     struct Elem *p;
     s32 i;
@@ -18,7 +18,7 @@ void func_8031F530(s32 arg0, s32 arg1, s32 arg2) {
         for (i = 0; i < 2; i++) {
             p = &D_8035A9F8[i];
             if (p->f0 != 0xFF) {
-                func_800AE038(&D_8035AC78, p->f1, p->f2, 0x30, 0x10, p->f3, p->f4, 5, -0x100, 0x400, 0x400);
+                gameQueueSpriteDraw(&D_8035AC78, p->f1, p->f2, 0x30, 0x10, p->f3, p->f4, 5, -0x100, 0x400, 0x400);
             }
         }
         break;

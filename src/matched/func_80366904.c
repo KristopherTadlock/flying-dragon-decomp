@@ -3,17 +3,17 @@ extern s32 D_80122460; extern s32 D_8013FA24; extern s32 D_80372868; extern s32 
 extern s32 D_802082C0; extern s32 D_802082BC; extern s32 D_802082A4; extern s32 D_8016B338;
 extern u8 D_80375C80; extern u8 D_8012246C; extern u8 D_80122470; extern u8 D_80122474;
 extern s32 D_80123134; extern u32 D_80372860;
-void func_80098A80(); void func_80098AF0(s32); void func_800AE02C(void); void func_80122300(void);
-void func_80368574(s32, void *); void func_80368600(void);
+void func_80098A80(); void func_80098AF0(s32); void gameClearSpriteQueue(void); void func_80122300(void);
+void gameLoadOv0LayerChunk(s32, void *); void func_80368600(void);
 void func_800995AC(s32, s32); void gameWaitFrames(s32); void func_80099650(s32);
 void func_80366904(void) {
     D_802082A4 = D_802082BC = D_802082C0 = D_80372874 = D_8037286C = D_80372864 = D_80372868 = D_8013FA24 = D_80122460 = 0;
     D_8016B338 = 0;
     func_80098A80(0, 0, &D_80372868, &D_80372864);
     func_80098AF0(0);
-    func_800AE02C();
+    gameClearSpriteQueue();
     func_80122300();
-    func_80368574(9, &D_80375C80);
+    gameLoadOv0LayerChunk(9, &D_80375C80);
     D_8012246C = 0;
     D_80122470 = 0;
     D_80122474 = 0;

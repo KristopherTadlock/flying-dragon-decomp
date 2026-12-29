@@ -73,7 +73,7 @@ void func_800A05F8(void) {
     p = &((Struct_800A05F8Small*)((Struct_800A05F8Small*)&D_80148E08))[D_801696CC];
     func_8009CB00(4);
     GFXW(0xFA000000, 0x7F)
-    D_801696C8 = func_800AE19C(D_801696C8, 0);
+    D_801696C8 = gameEmitQueuedSprites(D_801696C8, 0);
     GFXW(0xE9000000, 0)
     GFXW(0xB8000000, 0)
     osWritebackDCacheAll();

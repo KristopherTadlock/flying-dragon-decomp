@@ -36,7 +36,7 @@ extern void func_8009C1A8(u8 *, struct Gfx *, s32, s32, s32);
 extern void func_8009D438(u16 *, s32);
 extern struct Gfx *func_800ACC84(struct Gfx *, void *);
 extern struct Gfx *func_800AD32C(struct Gfx *, void *);
-extern struct Gfx *func_800AE19C(struct Gfx *, s32);
+extern struct Gfx *gameEmitQueuedSprites(struct Gfx *, s32);
 extern struct Gfx *gameTilemapLayerRender(struct Gfx *, void *);
 void func_80368600(void) {
     u8 *sp34;
@@ -77,7 +77,7 @@ void func_80368600(void) {
         D_801696C8 = (struct Gfx *)(D_801490C8 + (D_801696CC << 0xE));
         sp34 = D_80148E08 + D_801696CC * 0x58;
         func_8009CB00(1);
-        D_801696C8 = func_800AE19C(D_801696C8, 0);
+        D_801696C8 = gameEmitQueuedSprites(D_801696C8, 0);
         p = D_801696C8++;
         p->unk0 = 0xE9000000;
         p->unk4 = 0;
@@ -105,7 +105,7 @@ void func_80368600(void) {
         s1 = D_80375D48; s0 = D_80375D68;
         do {
             if (*s1 != 0) { func_8009CB00(1); D_801696C8 = gameTilemapLayerRender(D_801696C8, *s1); }
-            if (*s0 != 0) { func_8009CB00(4); D_801696C8 = func_800AE19C(D_801696C8, *s0); }
+            if (*s0 != 0) { func_8009CB00(4); D_801696C8 = gameEmitQueuedSprites(D_801696C8, *s0); }
             s1++;
             s0++;
         } while (s0 != D_80375D78);
@@ -118,7 +118,7 @@ void func_80368600(void) {
         sp34 = D_80148E08 + D_801696CC * 0x58;
         while (s0 < D_80375D88) {
             if (*s1 != 0) { func_8009CB00(1); D_801696C8 = gameTilemapLayerRender(D_801696C8, *s1); }
-            if (*s0 != 0) { func_8009CB00(4); D_801696C8 = func_800AE19C(D_801696C8, *s0); }
+            if (*s0 != 0) { func_8009CB00(4); D_801696C8 = gameEmitQueuedSprites(D_801696C8, *s0); }
             s1++;
             s0++;
         }
@@ -134,7 +134,7 @@ void func_80368600(void) {
     if (D_802082A4 != 0) D_801696C8 = gameTilemapLayerRender(D_801696C8, gameTextLayer0);
     if (D_8037286C != 0) D_801696C8 = gameTilemapLayerRender(D_801696C8, D_80375CC8);
     if (D_80372870 != 0) D_801696C8 = gameTilemapLayerRender(D_801696C8, D_80375CE0);
-    if (D_8037286C != 2 && D_80372874 == 0) D_801696C8 = func_800AE19C(D_801696C8, 0);
+    if (D_8037286C != 2 && D_80372874 == 0) D_801696C8 = gameEmitQueuedSprites(D_801696C8, 0);
     p = D_801696C8++; p->unk0 = 0xE9000000; p->unk4 = 0;
     p = D_801696C8++; p->unk0 = 0xB8000000; p->unk4 = 0;
     osWritebackDCacheAll();

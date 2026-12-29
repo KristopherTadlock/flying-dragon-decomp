@@ -5,7 +5,7 @@
 s32 gameLzDecompress_func_800C0720(s32, s32, s32);
 void gameTilemapLayerInit_func_800C0720(char*,void*,s16,s16,s16,s16,s16,s16,s16,s16);
 void* func_80122324_func_800C0720(s32);
-void func_800AE02C_func_800C07EC();
+void gameClearSpriteQueue_func_800C07EC();
 void func_801223E8_func_800C07EC(s32);
 void* func_80122324_func_800C08AC(s32);
 void func_800C08E4_func_800C0A10(char*,s32,s32,char*);
@@ -31,8 +31,8 @@ void func_800C082C_func_800C1870(s32);
 void func_800C1BE4_func_800C1870(Struct_8020FE80*);
 void* func_80122324_func_800C1870(s32);
 void func_800C08E4_func_800C1A64(char*,s32,s32,char*);
-void func_800AE02C_func_800C1A64();
-void func_800AE038_func_800C1A64(char*,s16,s16,s16,s16,s16,s16,s16,s16,s16,s16);
+void gameClearSpriteQueue_func_800C1A64();
+void gameQueueSpriteDraw_func_800C1A64(char*,s16,s16,s16,s16,s16,s16,s16,s16,s16,s16);
 char* func_800C0A68_func_800C1AF0(s32);
 void* func_800C0B00_func_800C1AF0(char*,s32,s32,s32,s32);
 s32 func_800AC384_func_800C1AF0();
@@ -45,7 +45,7 @@ void func_800C1BE4_func_800C1AF0(Struct_8020FE80*);
    local view this function was matched with. */
 
   
-void func_800C0720(int arg0) {
+void gameLoadIndexedTextureDesc(int arg0) {
     int a1; int buf; int v1; Struct_D_8012CF48 *e; int a0;
     if (arg0 == 4) { D_802092A0 = ((char*)&D_8016B500); return; }
     buf = func_80122324_func_800C0720(0x14);
@@ -60,7 +60,7 @@ void func_800C0720(int arg0) {
 /* Converted wave176 w1 tranche 6: local typedefs/externs replaced by
    shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
-void func_800C07EC(int a){func_800AE02C_func_800C07EC();if(a!=4)func_801223E8_func_800C07EC(D_80209290[a]);}
+void func_800C07EC(int a){gameClearSpriteQueue_func_800C07EC();if(a!=4)func_801223E8_func_800C07EC(D_80209290[a]);}
 
 /* NON_MATCHING candidate (wave184 w5) -- NOT matched. Piece: src/f2B320.c.
  * Best known diff: 2 words, plateau (docs/near-misses.md waves 119-150).
@@ -436,9 +436,9 @@ s32 func_800C1870(char *arg0, s32 arg1) {
 
 
 void func_800C1A64(char *arg0) {
-    func_800AE02C_func_800C1A64(arg0);
+    gameClearSpriteQueue_func_800C1A64(arg0);
     func_800C08E4_func_800C1A64(arg0, 0xD0, 0xD0, D_8012CF30);
-    func_800AE038_func_800C1A64((*((s32*)((char*)(arg0)))), (*((s16*)((char*)(arg0)+0x4))), (*((s16*)((char*)(arg0)+0x6))), (*((s16*)((char*)(arg0)+0x8))), (*((s16*)((char*)(arg0)+0xA))), (*((s16*)((char*)(arg0)+0xC))), (*((s16*)((char*)(arg0)+0xE))), (*((s16*)((char*)(arg0)+0x10))), (*((s16*)((char*)(arg0)+0x12))), (*((s16*)((char*)(arg0)+0x14))), (*((s16*)((char*)(arg0)+0x16))));
+    gameQueueSpriteDraw_func_800C1A64((*((s32*)((char*)(arg0)))), (*((s16*)((char*)(arg0)+0x4))), (*((s16*)((char*)(arg0)+0x6))), (*((s16*)((char*)(arg0)+0x8))), (*((s16*)((char*)(arg0)+0xA))), (*((s16*)((char*)(arg0)+0xC))), (*((s16*)((char*)(arg0)+0xE))), (*((s16*)((char*)(arg0)+0x10))), (*((s16*)((char*)(arg0)+0x12))), (*((s16*)((char*)(arg0)+0x14))), (*((s16*)((char*)(arg0)+0x16))));
 }
 
 /* Converted wave179 w1 tranche 9: local struct/extern views replaced

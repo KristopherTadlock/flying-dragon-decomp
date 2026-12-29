@@ -9,7 +9,7 @@
 s32 gameWaitFrames(); /* wave180w3 v6: unspecified - caller arg-count variation in converted set */
 s32 func_800965DC(s8, s8);                                      /* definition, 1 protos (0 unspecified); */
 void func_800966C8(); /* wave180w3 v5: unspecified - dead-arg caller(s) x3 in converted set; was void func_800966C8(void); */
-s32 func_80096730(s32, s32, s32);                               /* definition, 4 protos (2 unspecified); conflicts: return-type,arg-types; */
+s32 gameRomDmaRead(s32, s32, s32);                               /* definition, 4 protos (2 unspecified); conflicts: return-type,arg-types; */
 s32 gameLzDecompress(s32, s32, s32);                               /* modal-prototype, 24 protos (3 unspecified); conflicts: return-type,arg-types; */
 void func_80096B24(Struct_D_801288C4*,s32,Struct_8020FE80*);  /* wave180w3 v2: modal-literal(converted decls x1); was void(void*,s32,void*) */
 void func_80097248(); /* wave180w3 v5: unspecified - dead-arg caller(s) x1 in converted set; was void func_80097248(void); */
@@ -79,11 +79,11 @@ s32 func_8009F7AC(char*,s32,s32,s32);  /* wave180w3 v2: definition-literal(conve
 void func_8009F958(char*,s16,s16,s16,u8,u8,u8,u8);  /* wave180w3 v2: definition-literal(converted); was void(void*,s16,s16,s16,u8,u8,u8,u8) */
 void func_8009F9A0(void);                                       /* definition, 0 protos (0 unspecified); */
 void func_8009F9A8(s32);                                        /* definition, 1 protos (0 unspecified); */
-s32 func_8009FAA4(s32, s32);                                    /* definition, 1 protos (0 unspecified); conflicts: return-type,arg-types; */
+s32 gameLoadLayerChunkA(s32, s32);                                    /* definition, 1 protos (0 unspecified); conflicts: return-type,arg-types; */
 void func_8009FB30(void);                                       /* definition, 1 protos (1 unspecified); */
 void func_8009FD04(void);                                       /* definition, 1 protos (0 unspecified); */
 void func_800A0374(s32);                                        /* modal-prototype, 12 protos (0 unspecified); */
-s32 func_800A056C(s32, s32);                                    /* definition, 1 protos (1 unspecified); */
+s32 gameLoadLayerChunkB(s32, s32);                                    /* definition, 1 protos (1 unspecified); */
 void func_800A05F8(void);                                       /* definition, 0 protos (0 unspecified); */
 void func_800A0BC8(void);                                       /* definition, 1 protos (0 unspecified); */
 void func_800A0D60(void);                                       /* definition, 1 protos (1 unspecified); */
@@ -115,7 +115,7 @@ s32 func_800A4400(u8, s32);                                     /* definition, 1
 void func_800A4440(void);                                       /* definition, 1 protos (0 unspecified); */
 void func_800A48C4(void);                                       /* modal-prototype, 2 protos (1 unspecified); */
 void func_800A4CD4(void);                                       /* definition, 0 protos (0 unspecified); */
-void func_800A4EC8(); /* wave180w3: unspecified - dead-arg caller func_800A516C passes 2 args, definition takes 1 */
+void gameLoadTextureDescChunk(); /* wave180w3: unspecified - dead-arg caller func_800A516C passes 2 args, definition takes 1 */
 void func_800A4F5C(void);                                       /* definition, 1 protos (0 unspecified); */
 void func_800A50C8(s32);                                        /* definition, 1 protos (1 unspecified); */
 void func_800A516C(s32);                                        /* definition, 1 protos (1 unspecified); */
@@ -196,10 +196,10 @@ void func_800AC92C(void);                                       /* definition, 1
 void func_800AC92C_stub(void);                                  /* definition, 0 protos (0 unspecified); */
 void func_800ACA94(void);                                       /* definition, 7 protos (0 unspecified); */
 void func_800ACAC0(void);                                       /* definition, 1 protos (1 unspecified); */
-void func_800ACB18(s32, s32, s32);                              /* definition, 4 protos (1 unspecified); */
+void gameAllocSpritePools(s32, s32, s32);                              /* definition, 4 protos (1 unspecified); */
 void gameTilemapDescRebase(s32*);                                       /* definition, 1 protos (1 unspecified); */
 void gameTilemapLayerInit(char*,void*,s16,s16,s16,s16,s16,s16,s16,s16);  /* wave180w3 v2: definition-literal(converted); was void(void*,void*,s16,s16,s16,s16,s16,s16,s16,s16) */
-void func_800ACC78(void);                                       /* definition, 0 protos (0 unspecified); */
+void gameClearSpriteDescs(void);                                       /* definition, 0 protos (0 unspecified); */
 Gfx* func_800ACC84(Gfx*, void*);                                /* modal-prototype, 5 protos (1 unspecified); conflicts: return-type,arg-types; */
 void* func_800AD32C(void*, void*);                              /* modal-prototype, 1 protos (0 unspecified); */
 void func_800ADA54(char*);  /* wave180w3 v2: definition-literal(converted); was void(void*) */
@@ -207,10 +207,10 @@ void gameTilemapFillRect(char*,s32,s32,s32,s32,u16);  /* wave180w3 v2: definitio
 s16* gameTilemapSetCell(Struct_D_801342CC*,s32,s32,u16);  /* wave181w1 v8: definition-literal (tranche-10 definition) */
 void func_800ADBC8(void*, s32, s32, void*);                     /* modal-prototype, 5 protos (2 unspecified); conflicts: arg-types; */
 void func_800ADC70(char*,s32,s32,s32,s32,s32,u16*);  /* wave180w3 v2: definition-literal(converted); was void(void*,s32,s32,s32,s32,s32,u16*) */
-Gfx* func_800ADEA8(Gfx*, void*, s16, s16, s32, s32, s32, s32, s32, s32, s32, s32);/* modal-prototype, 3 protos (2 unspecified); */
-void func_800AE02C(); /* wave180w3 v5: unspecified - dead-arg caller(s) x1 in converted set; was void func_800AE02C(void); */
-void func_800AE038(char*,s16,s16,s16,s16,s16,s16,s16,s16,s16,s16);  /* wave180w3 v2: definition-literal(converted); was void(void*,s16,s16,s16,s16,s16,s16,s16,s16,s16,s16) */
-Gfx* func_800AE19C(Gfx*,s32); /* wave180w3 v6: caller signature is real (docs/header-reconstruction); definition edit exact */
+Gfx* gameEmitSpriteDraw(Gfx*, void*, s16, s16, s32, s32, s32, s32, s32, s32, s32, s32);/* modal-prototype, 3 protos (2 unspecified); */
+void gameClearSpriteQueue(); /* wave180w3 v5: unspecified - dead-arg caller(s) x1 in converted set; was void gameClearSpriteQueue(void); */
+void gameQueueSpriteDraw(char*,s16,s16,s16,s16,s16,s16,s16,s16,s16,s16);  /* wave180w3 v2: definition-literal(converted); was void(void*,s16,s16,s16,s16,s16,s16,s16,s16,s16,s16) */
+Gfx* gameEmitQueuedSprites(Gfx*,s32); /* wave180w3 v6: caller signature is real (docs/header-reconstruction); definition edit exact */
 Gfx* gameTilemapLayerRender(Gfx*, void*);                                /* modal-prototype, 5 protos (1 unspecified); conflicts: return-type,arg-types; */
 void gameLoadFontChunk(void);                                       /* definition, 9 protos (4 unspecified); */
 void gameUnloadFontChunk(void);                                       /* definition, 12 protos (3 unspecified); */
@@ -238,7 +238,7 @@ void func_800B2120(Struct_801224C0*);  /* wave180w3 v2: modal-literal(converted 
 void func_800B21DC(char*,s32,s32,s32,s32,s32,s32,s32);  /* wave180w3 v2: definition-literal(converted); was void(void*,s32,s32,s32,s32,s32,s32,s32) */
 void func_800B223C(Struct_801224C0*);  /* wave180w3 v2: modal-literal(converted decls x1); was void(void*) */
 void func_800B25BC(char*,s32,s32,s32);  /* wave181w1 v8: definition-literal (tranche-10 definition) */
-void func_800B28A0(char*,s32);  /* wave180w3 v2: definition-literal(converted); was void(void*,s32) */
+void gameLoadModelChunks(char*,s32);  /* wave180w3 v2: definition-literal(converted); was void(void*,s32) */
 void func_800B2960(void);                                       /* definition, 0 protos (0 unspecified); */
 void func_800B2998(void);                                       /* definition, 0 protos (0 unspecified); */
 void func_800B29E0(Struct_801224C0*,s32,s32);  /* wave180w3 v2: definition-literal(converted); was void(void*,s32,s32) */
@@ -385,7 +385,7 @@ void func_800C0258(void);                                       /* definition, 3
 void func_800C027C(void);                                       /* definition, 4 protos (0 unspecified); */
 void func_800C02A0(s32, s32);                                   /* modal-prototype, 2 protos (1 unspecified); */
 s32 func_800C0490(s32);                                         /* definition, 0 protos (0 unspecified); */
-void func_800C0720(s32);                                        /* definition, 7 protos (7 unspecified); */
+void gameLoadIndexedTextureDesc(s32);                                        /* definition, 7 protos (7 unspecified); */
 void func_800C07EC(s32);                                        /* definition, 7 protos (7 unspecified); */
 void func_800C082C(s32);                                        /* modal-prototype, 4 protos (1 unspecified); */
 s32* func_800C08AC(void);                                       /* definition, 6 protos (6 unspecified); */
@@ -404,11 +404,11 @@ void func_800C1A64(char*);  /* wave180w3 v2: definition-literal(converted); was 
 s32 func_800C1AF0(char*);  /* wave180w3 v2: definition-literal(converted); was s32(void*) */
 void func_800C1BE4(Struct_8020FE80*);  /* wave180w3 v2: definition-literal(converted); was void(void*) */
 void func_800C1F70(s32, s32, s32, s32, s32, s32, s32*);         /* definition, 95 protos (6 unspecified); conflicts: arg-types; */
-s32 func_800C21BC(s32, s32);                                    /* definition, 3 protos (1 unspecified); conflicts: return-type,arg-count; */
-void func_800C2270(s32, s32, s32, s32, s32);                    /* definition, 19 protos (8 unspecified); conflicts: arg-types; */
+s32 gameLoadTextArchiveStream(s32, s32);                                    /* definition, 3 protos (1 unspecified); conflicts: return-type,arg-count; */
+void gameSetTextArchiveStream(s32, s32, s32, s32, s32);                    /* definition, 19 protos (8 unspecified); conflicts: arg-types; */
 s32 func_800C2300(s32, s32, s32, s32, s32, s32);                /* definition, 17 protos (9 unspecified); conflicts: return-type,arg-types; */
 s32 func_800C2360(s32, s32, s32, s32, s32, s32);                /* modal-prototype, 2 protos (1 unspecified); */
-s32 func_800C2A1C(u16*, s32, s32);                              /* definition, 1 protos (1 unspecified); */
+s32 gameCopyTextArchiveStream(u16*, s32, s32);                              /* definition, 1 protos (1 unspecified); */
 s32 func_800C2AB8(u16*);                                        /* definition, 0 protos (0 unspecified); */
 void func_800C2F50(s32, s32, s32, s32);                         /* definition, 2 protos (0 unspecified); conflicts: arg-types; */
 s32 func_800C2FA0(s32, s32);                                    /* definition, 0 protos (0 unspecified); */
@@ -1031,7 +1031,7 @@ void alSndpSetPan(Struct_D_80208FB4*,u8);  /* wave181w1 v8: definition-literal (
 void alSndpPlay(Struct_D_80208FB4*);  /* wave181w1 v8: definition-literal (tranche-10 definition) */
 void alSndpStop(Struct_D_80208FB4*);  /* wave181w1 v8: definition-literal (tranche-10 definition) */
 s32 alSndpGetState(Struct_D_80208FB4*);  /* wave181w1 v8: definition-literal (tranche-10 definition) */
-void func_8010B060(char*,s32,s32,s16,s16,s16,u8,u8,s16,s16);  /* wave180w3 v2: definition-literal(converted); was void(void*,s32,s32,s16,s16,s16,u8,u8,s16,s16) */
+void gameSpriteDescInit(char*,s32,s32,s16,s16,s16,u8,u8,s16,s16);  /* wave180w3 v2: definition-literal(converted); was void(void*,s32,s32,s16,s16,s16,u8,u8,s16,s16) */
 void guRotateRPYF(f32 (*)[4],f32,f32,f32); /* wave180w3 v5: literal array/fnptr arg from definition guRotateRPYF.c */
 void guRotateRPY(void*, f32, f32, f32);                       /* definition, 0 protos (0 unspecified); */
 s32 osGetThreadPri(Struct_D_80134320*);  /* wave180w3 v2: definition-literal(converted); was s32(void*) */
@@ -1240,8 +1240,8 @@ void func_8031A490(s32);                                        /* definition, 0
 void func_8031A564(s32, s32, s32);                              /* modal-prototype, 1 protos (0 unspecified); */
 void func_8031B15C(void);                                       /* definition, 0 protos (0 unspecified); */
 void func_8031B340(void);                                       /* definition, 0 protos (0 unspecified); */
-s32 func_8031B484(s32, s32);                                    /* definition, 2 protos (0 unspecified); conflicts: return-type,arg-types; */
-void func_8031B510(s32, void**, s32, void*);                    /* definition, 1 protos (0 unspecified); conflicts: arg-types; */
+s32 gameLoadOv1LayerChunk(s32, s32);                                    /* definition, 2 protos (0 unspecified); conflicts: return-type,arg-types; */
+void gameLoadTextureDescSlot(s32, void**, s32, void*);                    /* definition, 1 protos (0 unspecified); conflicts: arg-types; */
 void func_8031B6E4(s32, s32, s32);                              /* definition, 1 protos (0 unspecified); */
 void func_8031B744(void);                                       /* definition, 2 protos (0 unspecified); */
 void func_8031C08C(s32);                                        /* definition, 1 protos (0 unspecified); */
@@ -1250,7 +1250,7 @@ void func_8031C2D8(void);                                       /* modal-prototy
 void func_8031C508(void);                                       /* definition, 1 protos (0 unspecified); */
 void func_8031C5F0(void);                                       /* definition, 0 protos (0 unspecified); */
 void func_8031C764(void);                                       /* definition, 1 protos (0 unspecified); */
-void func_8031CC5C(void);                                       /* modal-prototype, 1 protos (0 unspecified); */
+void gameOv1SettingsLoop(void);                                       /* modal-prototype, 1 protos (0 unspecified); */
 void func_8031CF40(s32, s32);                                   /* definition, 0 protos (0 unspecified); */
 void func_8031D148(s32, s32);                                   /* definition, 0 protos (0 unspecified); */
 void func_8031D27C(s32);                                        /* definition, 1 protos (0 unspecified); conflicts: arg-count; */
@@ -1593,11 +1593,11 @@ void func_80367680(s32, s32);                                   /* definition, 1
 s32 func_80367734(void);                                        /* definition, 0 protos (0 unspecified); */
 s32 func_80367990(void);                                        /* definition, 4 protos (1 unspecified); */
 void func_80367DD0(s32);                                        /* definition, 5 protos (1 unspecified); conflicts: arg-count; */
-void func_80367E4C(void);                                       /* definition, 0 protos (0 unspecified); */
+void gameLoadOv0CellmapLayers(void);                                       /* definition, 0 protos (0 unspecified); */
 void func_80367FC4(s16, s32, f32, s32, s16, s32, s32);          /* definition, 0 protos (0 unspecified); */
 void func_803680B0(s32, s32, f32, s32);                         /* definition, 0 protos (0 unspecified); */
 void func_80368158(u8*, s32, s32, f32, s32);                    /* modal-prototype, 1 protos (0 unspecified); */
-s32 func_80368574(s32, s32);                                    /* definition, 4 protos (0 unspecified); conflicts: return-type,arg-types; */
+s32 gameLoadOv0LayerChunk(s32, s32);                                    /* definition, 4 protos (0 unspecified); conflicts: return-type,arg-types; */
 void func_80368600(void);                                       /* definition, 1 protos (0 unspecified); */
 void func_80368DFC(s32);                                        /* definition, 1 protos (1 unspecified); */
 s32 func_8036AE5C();                                            /* unspecified-only, 1 protos (1 unspecified); */

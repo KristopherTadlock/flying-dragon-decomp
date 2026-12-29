@@ -4,11 +4,11 @@ extern u16 D_80355124[];
 extern u16 D_8035512C[];
 extern u16 D_80355134[];
 extern s32 D_8035EB58;
-void func_800AE02C(void);
+void gameClearSpriteQueue(void);
 void gameTilemapFillRect(s32 *, s32, s32, s32, s32, s32);
 void func_800C1F70(s32 *, s32, s32, u16, s32, s32, s32);
 void func_803292B8(void) {
-    func_800AE02C();
+    gameClearSpriteQueue();
     gameTilemapFillRect(&gameTextLayer0, 4, 0x17, 0x20, 4, 0xFFFF);
     func_800C1F70(&gameTextLayer0, 4, 0x17, 0x764, 2, 2, 0);
     func_800C1F70(&gameTextLayer0, 4, 0x19, 0x75C, 2, 2, 0);

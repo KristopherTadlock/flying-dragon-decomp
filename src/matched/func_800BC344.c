@@ -18,6 +18,6 @@ void func_800BC344(void) {
     {
         int v;
         v = D_8012C46C[(*((u8*)&D_802091EC))];
-        func_800C2270(((char*)&gameTextLayer0), 4, 0x14, v + 0xC000, 0xC);
+        gameSetTextArchiveStream(((char*)&gameTextLayer0), 4, 0x14, v + 0xC000, 0xC);
     }
 }

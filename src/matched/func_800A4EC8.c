@@ -8,7 +8,7 @@
 
 
 
-void func_800A4EC8(int arg0) {
+void gameLoadTextureDescChunk(int arg0) {
     int x;
     int start;
     int size;

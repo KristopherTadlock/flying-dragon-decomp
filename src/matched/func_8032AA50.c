@@ -7,7 +7,7 @@ extern u8 D_8D7D10[];
 void func_8032ABAC(void *);
 s32 func_8032AD74(void);
 void func_803324C0(void *);
-void func_800AE02C(void);
+void gameClearSpriteQueue(void);
 void func_800ADA54(void *);
 void gameLzDecompress(void *, void *, s32);
 void func_803289C4(void);
@@ -19,7 +19,7 @@ void func_8032AA50(void) {
     if (func_8032AD74() == 0) {
         func_803324C0(buf);
     }
-    func_800AE02C();
+    gameClearSpriteQueue();
     func_800ADA54(&gameTextLayer0); gameLzDecompress(D_8D7A00, *D_8016B320, D_8D7D10 - D_8D7A00);
     D_8016B36C = 1;
     func_803289C4();

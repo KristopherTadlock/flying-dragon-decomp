@@ -32,7 +32,7 @@ s32 func_800B61A4(s32 a0) {
     if ((*((s32*)((char*)(&D_8020FE80)+0x58))) == 3) {
         return func_8009B2A4(0, 0x13);
     }
-    func_800C0720(1);
+    gameLoadIndexedTextureDesc(1);
     s3 = 1;
     if ((*((s32*)((char*)(&D_8020FE80)+0x58))) == 2 && (*((s32*)((char*)(&D_8020FE80)+0x54))) == 1) {
         t0 = 3;

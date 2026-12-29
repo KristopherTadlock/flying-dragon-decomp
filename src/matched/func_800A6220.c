@@ -49,7 +49,7 @@ s32 func_800A6220(s32 arg0, s32 arg1, s32 arg2, void (*arg3)(void), s32 (*arg4)(
     while ((D_80122450.unkF) < 0xF0) { gameWaitFrames(1); (D_80122450.unkF) += 0xC; }
     D_8012A084 = 0;
     func_80098A80(0, 0);
-    func_800AE02C();
+    gameClearSpriteQueue();
     D_802082A4 = D_802082BC = D_802082C0 = D_8013FA24 = 0;
     func_80098E8C();
     gameWaitFrames(1);

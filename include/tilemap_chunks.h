@@ -9,29 +9,29 @@
  * each, pointer fields are byte offsets from the descriptor's own
  * address, rebased by func_800ACBC8), then, in order: one u16 cell
  * map per layer (w*h*2 bytes; layers may differ in w/h -- ov0 table
- * entry 1 is 20x15 + 28x22 -- but share tile size, format and the
+ * entry 1 is 20x15 + 28x22 -- but share tile size, tex_width and the
  * sections below), the +4 section, the palette, and the texture,
  * which runs to the end of the decompressed chunk.  There is no
  * slack between sections.
  *
  * +4 SECTION = per-tile records (renderer func_800AE274, asm).
  * For a nonzero cell, tile = cell & 0xFFF indexes an 8-byte record
- * of four s16 at unk4 + tile*8:
+ * of four s16 at tile_recs + tile*8:
  *   [0] texture x of the tile (passed to the sprite filler
- *       func_8010B060), [1] texture y (plus scroll fraction),
+ *       gameSpriteDescInit), [1] texture y (plus scroll fraction),
  *   [2] palette index in colors, used only when the cell's palette
  *       nibble is 0 (palette pointer = palette + [2]*2; a nonzero
  *       cell palette p instead selects palette + p*0x200),
  *   [3] flip flags: bit 0 / bit 1 become the two flip bits of the
  *       RDP texture-rectangle word the renderer emits.
- * Record count is unk4_bytes/8 (font chunk: 4096).  In every
- * converted chunk [0] < format and [1] <= texture height (below;
+ * Record count is tile_recs_bytes/8 (font chunk: 4096).  In every
+ * converted chunk [0] < tex_width and [1] <= texture height (below;
  * equality only in records no cell references);
  * [2] is not range-asserted (a few records for unused tiles carry
  * values outside the palette, e.g. 0xE120 in ROM 0x8CD050).
  *
- * format (+0x10) = texture width in pixels.  It is stored by
- * func_8010B060 into the sprite struct, and texture_bytes*2/format
+ * tex_width (+0x10) = texture width in pixels.  It is stored by
+ * gameSpriteDescInit into the sprite struct, and texture_bytes*2/tex_width
  * (4bpp) is an exact integer height in every converted chunk
  * (0x80/0x100/0x200/0x400, and 0xBC with height 190 for the ov0
  * 0x898990 chunk).  unk12 (+0x12) is 0 in all converted tilemap
@@ -39,9 +39,9 @@
  *
  * TEXTURE-ONLY DESCRIPTOR VARIANT (inventoried, not converted).
  * Many func_800ACBFC-installed chunks have w = h = tile_w = tile_h
- * = 0 and cells == unk4 (usually == palette): no cell map, just
+ * = 0 and cells == tile_recs (usually == palette): no cell map, just
  * palette + texture under the same descriptor (e.g. the
- * func_800A4EC8 / func_800C0720 tables, ROM 0x4D0370).  Installing
+ * gameLoadTextureDescChunk / gameLoadIndexedTextureDesc tables, ROM 0x4D0370).  Installing
  * via func_800ACBFC therefore does not by itself prove a tilemap.
  *
  * CELLMAP OVERLAYS.  Other func_800967CC chunks decompress to

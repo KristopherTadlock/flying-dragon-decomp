@@ -12,7 +12,7 @@
 
 void func_800B6064(int a0) {
     void *s0;
-    func_800C0720(1);
+    gameLoadIndexedTextureDesc(1);
     s0 = func_800C08AC();
     while (func_800C1870(s0, a0) != 0) {
         func_800B44D0(0);

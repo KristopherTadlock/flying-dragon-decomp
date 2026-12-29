@@ -13,7 +13,7 @@ extern char D_8016B170[];
 extern char D_8035A7B8[];
 extern s32 D_802082A4;
 extern void func_80099650(s32);
-extern void func_800AE02C(void);
+extern void gameClearSpriteQueue(void);
 extern void func_80098A80(s32, s32);
 extern void func_8033B734(s32);
 extern void gameWaitFrames(s32);
@@ -24,7 +24,7 @@ extern void func_800995AC(s32, s32);
 void func_80340654(void) {
     s32 i;
     func_80099650(0xC);
-    func_800AE02C();
+    gameClearSpriteQueue();
     func_80098A80(0, 0);
     for (i = 0; i < 0x40; i++) {
         func_8033B734(i);

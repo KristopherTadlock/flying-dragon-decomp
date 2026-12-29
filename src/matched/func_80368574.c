@@ -5,7 +5,7 @@ extern s32 D_80122420;
 extern s32 D_80122424;
 s32 gameLzDecompress(s32, s32, s32);
 void gameTilemapLayerInit(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
-s32 func_80368574(s32 a0, s32 a1) {
+s32 gameLoadOv0LayerChunk(s32 a0, s32 a1) {
     s32 v;
     v = gameLzDecompress(D_803739F0[a0].f0, 0, D_803739F0[a0].f4 - D_803739F0[a0].f0);
     gameTilemapLayerInit(a1, v, 0, 0, D_80122420, D_80122424, 0, 0, 0x400, 0x400);

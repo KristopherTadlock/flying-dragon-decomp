@@ -7,7 +7,7 @@
  * Loads a bank/sequence pair: the 12-byte entry at
  * D_80129664 + arg1*12 holds {start, end, arg} and the slot at
  * D_801FE340 + arg0*4 holds the destination pointer. Copies/loads
- * via func_80096730(start, slot, end-start), then
+ * via gameRomDmaRead(start, slot, end-start), then
  * alBnkfNew(slot, entry->arg). The sequence object at
  * *(slot+4)+0xC is stored to D_80200AA8[arg0]; its s16 count at
  * +0xE bounds a loop converting each pointer at seq+0x10+i*4 via
@@ -27,7 +27,7 @@ void func_800ABC0C(u8 arg0, u8 arg1) {
     s16 **bufSlot = &D_80200AB8[arg0 & 0xFF];
     char *seq;
     s32 i;
-    func_80096730(entry[0], *slot, entry[1] - entry[0]);
+    gameRomDmaRead(entry[0], *slot, entry[1] - entry[0]);
     alBnkfNew((void *)*slot, entry[2]);
     seq = *(char **)(*(char **)(*slot + 4) + 0xC);
     *seqSlot = seq;

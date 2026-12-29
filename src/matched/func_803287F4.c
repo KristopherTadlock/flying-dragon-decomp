@@ -18,7 +18,7 @@ extern s32 D_8016B36C;
 extern s32 D_8035EC14;
 extern s32 D_802082A4;
 void func_80099650(s32);
-void func_800AE02C(void);
+void gameClearSpriteQueue(void);
 void func_80098A80(s32, s32);
 void gameWaitFrames(s32);
 void func_800A0374(s32);
@@ -34,12 +34,12 @@ void func_803287F4(s32 arg0) {
     if (arg0 == 0) {
         if (D_8035EB58 == 2) {
             func_80099650(0x60);
-            func_800AE02C();
+            gameClearSpriteQueue();
             func_80098A80(0, 0);
             gameWaitFrames(0);
             func_800A0374(D_80355118[D_8035EB58]);
         } else {
-            func_800AE02C();
+            gameClearSpriteQueue();
             func_800ADA54(gameTextLayer0); if (D_8035EB58 == 0) { gameLzDecompress(D_8D7A00, *D_8016B320, (s32)D_8D7D10 - (s32)D_8D7A00);
             } else {
                 gameLzDecompress(D_8DA420, *D_8016B320, (s32)D_8DA770 - (s32)D_8DA420);
@@ -47,7 +47,7 @@ void func_803287F4(s32 arg0) {
         }
     } else if (arg0 == 1) {
         func_80098E8C();
-        func_800AE02C();
+        gameClearSpriteQueue();
         func_80098A80(0, 0);
         gameWaitFrames(0);
         func_800A0374(D_80355118[D_8035EB58]);

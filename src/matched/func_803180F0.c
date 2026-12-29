@@ -15,15 +15,15 @@ extern s32 D_8020FE80[];
 extern s32 D_8035A7E8;
 extern s32 D_8035E798;
 extern struct Entry D_8035FAE8[];
-extern void func_800AE02C(void);
-extern void func_800AE038(s32 *, s16, s16, s16, s32, s32, s32, s32, s32, s32, s32);
+extern void gameClearSpriteQueue(void);
+extern void gameQueueSpriteDraw(s32 *, s16, s16, s16, s32, s32, s32, s32, s32, s32, s32);
 void func_803180F0(void) {
     s32 i;
-    func_800AE02C();
+    gameClearSpriteQueue();
     for (i = 0; i < 2; i++) {
         if (D_8020FE80[0x16] != 1 || D_8020C104 != 0) {
             if ((D_8035E798 == 1 && i == 0) || (D_8035E798 == 2 && i == 1) || D_8035E798 == 0) {
-                func_800AE038(&D_8035A7E8, D_8035FAE8[i].f[0], D_8035FAE8[i].f[1], D_8035FAE8[i].f[2],
+                gameQueueSpriteDraw(&D_8035A7E8, D_8035FAE8[i].f[0], D_8035FAE8[i].f[1], D_8035FAE8[i].f[2],
                               D_8035FAE8[i].f[3], D_8035FAE8[i].f[4], D_8035FAE8[i].f[5], D_8035FAE8[i].f[6],
                               D_8035FAE8[i].f[7], D_8035FAE8[i].f[8], D_8035FAE8[i].f[9]);
             }
@@ -34,7 +34,7 @@ void func_803180F0(void) {
                 D_8035FAE8[i].f[0] = D_8035FAE8[i ^ 1].f[0];
                 D_8035FAE8[i].f[1] = D_8035FAE8[i ^ 1].f[1];
             }
-            func_800AE038(&D_8035A7E8, D_8035FAE8[i].f[0], D_8035FAE8[i].f[1], D_8035FAE8[i].f[2],
+            gameQueueSpriteDraw(&D_8035A7E8, D_8035FAE8[i].f[0], D_8035FAE8[i].f[1], D_8035FAE8[i].f[2],
                           D_8035FAE8[i].f[3], D_8035FAE8[i].f[4], D_8035FAE8[i].f[5], D_8035FAE8[i].f[6],
                           D_8035FAE8[i].f[7], D_8035FAE8[i].f[8], D_8035FAE8[i].f[9]);
         }

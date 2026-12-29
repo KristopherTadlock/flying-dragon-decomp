@@ -2,12 +2,12 @@
 #include "structs.h"
 #include "globals.h"
 #include "prototypes.h"
-s32 func_8009FAA4_func_8009F9A8(s32, s32);
+s32 gameLoadLayerChunkA_func_8009F9A8(s32, s32);
 void func_8009FD04_func_8009F9A8(void);
 s32 gameLzDecompress_func_8009F9A8(s32, s32, s32);
 void func_80098A80_func_8009F9A8();
-void func_800ACB18_func_8009F9A8(s32, s32, s32);
-void func_800AE02C_func_8009F9A8();
+void gameAllocSpritePools_func_8009F9A8(s32, s32, s32);
+void gameClearSpriteQueue_func_8009F9A8();
 void gameLoadFontChunk_func_8009F9A8(void);
 void func_80122300_func_8009F9A8(void);
 s32 gameLzDecompress_func_8009FAA4(s32, s32, s32);
@@ -22,7 +22,7 @@ void func_8009C314_func_800A05F8(s32);
 void func_8009CB00_func_800A05F8(s32);
 void func_8009D438_func_800A05F8(void*, s32);
 Gfx* func_800ACC84_func_800A05F8(Gfx*, void*);
-Gfx* func_800AE19C_func_800A05F8(Gfx*,s32);
+Gfx* gameEmitQueuedSprites_func_800A05F8(Gfx*,s32);
 Gfx* gameTilemapLayerRender_func_800A05F8(Gfx*, void*);
 void func_800C7E20_func_800A05F8(Gfx**);
 void guLookAt_func_800A05F8(void*,f32,f32,f32,f32,f32,f32,f32,f32,f32);
@@ -34,7 +34,7 @@ void func_8009C1A8_func_800A0D60(void*, void*, s32, s32, s32);
 void func_8009CB00_func_800A0D60(s32);
 void func_8009D438_func_800A0D60(void*, s32);
 Gfx* func_800ACC84_func_800A0D60(Gfx*, void*);
-Gfx* func_800AE19C_func_800A0D60(Gfx*,s32);
+Gfx* gameEmitQueuedSprites_func_800A0D60(Gfx*,s32);
 Gfx* gameTilemapLayerRender_func_800A0D60(Gfx*, void*);
 void osSetThreadPri_func_800A0D60(Struct_D_80134320*, int);
 void osWritebackDCacheAll_func_800A0D60(void);
@@ -155,20 +155,20 @@ void func_8009F9A8(int arg0) {
     int temp;
     func_80122300_func_8009F9A8();
     gameLoadFontChunk_func_8009F9A8();
-    func_8009FAA4_func_8009F9A8(0, &D_8016B1D0);
+    gameLoadLayerChunkA_func_8009F9A8(0, &D_8016B1D0);
     if (arg0 != 0) {
         temp = ((s32 (*)[2])&D_80127564)[arg0][1] - ((s32 (*)[2])&D_80127564)[arg0][0];
         gameLzDecompress_func_8009F9A8(((s32 (*)[2])&D_80127564)[arg0][0], *D_8016B1E0, temp);
     }
-    func_8009FAA4_func_8009F9A8(D_8020FED4 + 4, &D_8016B1B8);
-    func_8009FAA4_func_8009F9A8(8, &D_8016B1E8);
-    func_8009FAA4_func_8009F9A8(9, &D_8016B200);
+    gameLoadLayerChunkA_func_8009F9A8(D_8020FED4 + 4, &D_8016B1B8);
+    gameLoadLayerChunkA_func_8009F9A8(8, &D_8016B1E8);
+    gameLoadLayerChunkA_func_8009F9A8(9, &D_8016B200);
     D_8016B24C = 0;
     D_8012246C = D_80122470 = D_80122474 = 0;
-    func_800AE02C_func_8009F9A8();
+    gameClearSpriteQueue_func_8009F9A8();
     func_80098A80_func_8009F9A8((void *)func_8009FD04_func_8009F9A8, 0);
     D_80123134 = 1;
-    func_800ACB18_func_8009F9A8(0xBB8, 0x64, 0);
+    gameAllocSpritePools_func_8009F9A8(0xBB8, 0x64, 0);
 }
 
 /* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
@@ -178,7 +178,7 @@ void func_8009F9A8(int arg0) {
 
 
 
-int func_8009FAA4(int arg0, int arg1) {
+int gameLoadLayerChunkA(int arg0, int arg1) {
     int temp;
     temp = gameLzDecompress_func_8009FAA4(((Struct_D_80127564*)&D_80127564)[arg0].unk0, 0, ((Struct_D_80127564*)&D_80127564)[arg0].unk4 - ((Struct_D_80127564*)&D_80127564)[arg0].unk0);
     gameTilemapLayerInit_func_8009FAA4(arg1, temp, 0, 0, D_80122420, D_80122424, 0, 0, 0x400, 0x400);
@@ -231,8 +231,8 @@ int func_8009CB00_func_8009FD04();                     /* extern */
 int func_8009D438_func_8009FD04();              /* extern */
 int func_8009FB30_func_8009FD04();                            /* extern */
 void * func_800ACC84_func_8009FD04();             /* extern */
-void * func_800ADEA8_func_8009FD04(); /* extern */
-void * func_800AE19C_func_8009FD04();               /* extern */
+void * gameEmitSpriteDraw_func_8009FD04(); /* extern */
+void * gameEmitQueuedSprites_func_8009FD04();               /* extern */
 void * gameTilemapLayerRender_func_8009FD04();             /* extern */
 void osSetThreadPri_func_8009FD04();            /* extern */
 int osWritebackDCacheAll_func_8009FD04();                            /* extern */
@@ -248,16 +248,16 @@ void func_8009FD04_func_8009FD04(void) {
     sp44 = (D_801696CC * 0x58) + ((char*)&D_80148E08);
     func_8009CB00_func_8009FD04(3);
     if ((D_80129F28 != 0) && (D_8020833E & 0xFC)) {
-        (*((void**)&D_801696C8)) = func_800ADEA8_func_8009FD04((*((void**)&D_801696C8)), D_80129F28, (s16) (D_80208330 * 4), (s16) (D_80208332 * 4), (s32) D_80208334, (s32) D_80208336, (s32) D_80208338, (s32) D_8020833A, (s32) D_8020833C, (s32) D_8020833E, (s32) D_80208340, (s32) D_80208342);
+        (*((void**)&D_801696C8)) = gameEmitSpriteDraw_func_8009FD04((*((void**)&D_801696C8)), D_80129F28, (s16) (D_80208330 * 4), (s16) (D_80208332 * 4), (s32) D_80208334, (s32) D_80208336, (s32) D_80208338, (s32) D_8020833A, (s32) D_8020833C, (s32) D_8020833E, (s32) D_80208340, (s32) D_80208342);
     }
     if ((D_80129F2C != 0) && (D_80208352 & 0xFC)) {
-        (*((void**)&D_801696C8)) = func_800ADEA8_func_8009FD04((*((void**)&D_801696C8)), D_80129F2C, (s16) (D_80208344 * 4), (s16) (D_80208346 * 4), (s32) D_80208348, (s32) D_8020834A, (s32) D_8020834C, (s32) D_8020834E, (s32) D_80208350, (s32) D_80208352, (s32) D_80208354, (s32) D_80208356);
+        (*((void**)&D_801696C8)) = gameEmitSpriteDraw_func_8009FD04((*((void**)&D_801696C8)), D_80129F2C, (s16) (D_80208344 * 4), (s16) (D_80208346 * 4), (s32) D_80208348, (s32) D_8020834A, (s32) D_8020834C, (s32) D_8020834E, (s32) D_80208350, (s32) D_80208352, (s32) D_80208354, (s32) D_80208356);
     }
-    temp_v0 = func_800AE19C_func_8009FD04((*((void**)&D_801696C8)), 1);
+    temp_v0 = gameEmitQueuedSprites_func_8009FD04((*((void**)&D_801696C8)), 1);
     (*((void**)&D_801696C8)) = temp_v0;
     temp_v0 = func_800ACC84_func_8009FD04(temp_v0, ((char*)&D_8016B1D0));
     (*((void**)&D_801696C8)) = temp_v0;
-    (*((void**)&D_801696C8)) = func_800AE19C_func_8009FD04(temp_v0, 0);
+    (*((void**)&D_801696C8)) = gameEmitQueuedSprites_func_8009FD04(temp_v0, 0);
     temp_v0 = (*((void**)&D_801696C8));
     (*((void**)&D_801696C8)) = temp_v0 + 8;
     M2C_FIELD(temp_v0, s32 *, 0) = 0xE9000000;
@@ -311,10 +311,10 @@ void func_8009FD04_func_8009FD04(void) {
         sp44 = (D_801696CC * 0x58) + ((char*)&D_80148E08);
         func_8009CB00_func_8009FD04(3);
         if ((D_80129F28 != 0) && !(D_8020833E & 0xFC)) {
-            (*((void**)&D_801696C8)) = func_800ADEA8_func_8009FD04((*((void**)&D_801696C8)), D_80129F28, (s16) (D_80208330 * 4), (s16) (D_80208332 * 4), (s32) D_80208334, (s32) D_80208336, (s32) D_80208338, (s32) D_8020833A, (s32) D_8020833C, (s32) D_8020833E, (s32) D_80208340, (s32) D_80208342);
+            (*((void**)&D_801696C8)) = gameEmitSpriteDraw_func_8009FD04((*((void**)&D_801696C8)), D_80129F28, (s16) (D_80208330 * 4), (s16) (D_80208332 * 4), (s32) D_80208334, (s32) D_80208336, (s32) D_80208338, (s32) D_8020833A, (s32) D_8020833C, (s32) D_8020833E, (s32) D_80208340, (s32) D_80208342);
         }
         if ((D_80129F2C != 0) && !(D_80208352 & 0xFC)) {
-            (*((void**)&D_801696C8)) = func_800ADEA8_func_8009FD04((*((void**)&D_801696C8)), D_80129F2C, (s16) (D_80208344 * 4), (s16) (D_80208346 * 4), (s32) D_80208348, (s32) D_8020834A, (s32) D_8020834C, (s32) D_8020834E, (s32) D_80208350, (s32) D_80208352, (s32) D_80208354, (s32) D_80208356);
+            (*((void**)&D_801696C8)) = gameEmitSpriteDraw_func_8009FD04((*((void**)&D_801696C8)), D_80129F2C, (s16) (D_80208344 * 4), (s16) (D_80208346 * 4), (s32) D_80208348, (s32) D_8020834A, (s32) D_8020834C, (s32) D_8020834E, (s32) D_80208350, (s32) D_80208352, (s32) D_80208354, (s32) D_80208356);
         }
         if (D_802082BC != 0) {
             (*((void**)&D_801696C8)) = gameTilemapLayerRender_func_8009FD04((*((void**)&D_801696C8)), ((char*)&gameTextLayer1));
@@ -344,7 +344,7 @@ void func_8009FD04_func_8009FD04(void) {
 
 
 
-int func_800A056C(int a0, int a1) {
+int gameLoadLayerChunkB(int a0, int a1) {
     int v;
     v = gameLzDecompress_func_800A056C(D_801276A0[a0][0], 0, D_801276A0[a0][1] - D_801276A0[a0][0]);
     gameTilemapLayerInit_func_800A056C(a1, v, 0, 0, D_80122420, D_80122424, 0, 0, 0x400, 0x400);
@@ -422,7 +422,7 @@ void func_800A05F8(void) {
     p = &((Struct_800A05F8Small*)((Struct_800A05F8Small*)&D_80148E08))[D_801696CC];
     func_8009CB00_func_800A05F8(4);
     GFXW(0xFA000000, 0x7F)
-    D_801696C8 = func_800AE19C_func_800A05F8(D_801696C8, 0);
+    D_801696C8 = gameEmitQueuedSprites_func_800A05F8(D_801696C8, 0);
     GFXW(0xE9000000, 0)
     GFXW(0xB8000000, 0)
     osWritebackDCacheAll_func_800A05F8();
@@ -441,10 +441,10 @@ int func_80122300_func_800A0BC8();
 int gameLoadFontChunk_func_800A0BC8();
 int gameLzDecompress_func_800A0BC8();
 int gameTilemapLayerInit_func_800A0BC8();
-int func_800A056C_func_800A0BC8();
-int func_800AE02C_func_800A0BC8();
+int gameLoadLayerChunkB_func_800A0BC8();
+int gameClearSpriteQueue_func_800A0BC8();
 int func_80098A80_func_800A0BC8();
-int func_800ACB18_func_800A0BC8();
+int gameAllocSpritePools_func_800A0BC8();
 int func_800A0D60_func_800A0BC8();
 void func_800A0BC8_func_800A0BC8(void) {
     int v;
@@ -453,13 +453,13 @@ void func_800A0BC8_func_800A0BC8(void) {
     gameTilemapLayerInit_func_800A0BC8(((char*)&D_8016B170), v, 0, 0, D_80122420, D_80122424, 0, 0, 0x400, 0x400);
     gameTilemapLayerInit_func_800A0BC8(((char*)&D_8016B188), v + 0x18, 0, 0, D_80122420, D_80122424, 0, 0, 0x400, 0x400);
     gameTilemapLayerInit_func_800A0BC8(((char*)&D_8016B1A0), v + 0x30, 0, 0, D_80122420, D_80122424, 0, 0, 0x400, 0x400);
-    func_800A056C_func_800A0BC8(0x1F, ((char*)&D_8016B340));
-    func_800A056C_func_800A0BC8(0x20, ((char*)&D_8016B358));
+    gameLoadLayerChunkB_func_800A0BC8(0x1F, ((char*)&D_8016B340));
+    gameLoadLayerChunkB_func_800A0BC8(0x20, ((char*)&D_8016B358));
     D_8012246C = D_80122470 = D_80122474 = 0;
-    func_800AE02C_func_800A0BC8();
+    gameClearSpriteQueue_func_800A0BC8();
     func_80098A80_func_800A0BC8(func_800A0D60_func_800A0BC8, 0);
     D_80123134 = 1;
-    func_800ACB18_func_800A0BC8(0xFA0, 0xC8, 0);
+    gameAllocSpritePools_func_800A0BC8(0xFA0, 0xC8, 0);
 }
 
 /* Converted wave179 w1 tranche 9: local struct/extern views replaced
@@ -522,7 +522,7 @@ void func_800A0D60(void) {
     r = (*((s32**)&D_801696C8));
     (*((s32**)&D_801696C8)) = r + 2;
     r[0] = 0xFA000000; r[1] = 0x7F;
-    (*((s32**)&D_801696C8)) = func_800AE19C_func_800A0D60((*((s32**)&D_801696C8)), 0);
+    (*((s32**)&D_801696C8)) = gameEmitQueuedSprites_func_800A0D60((*((s32**)&D_801696C8)), 0);
     r = (*((s32**)&D_801696C8));
     (*((s32**)&D_801696C8)) = r + 2;
     r[0] = 0xE9000000;

@@ -25,7 +25,7 @@ void func_800BF7A8(void) {
     }
     gameWaitFrames(1);
     func_800AB9B4();
-    func_800C2270(((char*)&gameTextLayer0), 4, 4, 0xC014, 0xD);
+    gameSetTextArchiveStream(((char*)&gameTextLayer0), 4, 4, 0xC014, 0xD);
     D_80209184 = 0;
     D_80209188 = 0x168;
 }

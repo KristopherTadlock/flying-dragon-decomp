@@ -7,5 +7,5 @@
 
 
 void func_800CC97C(void) {
-    func_800C2270(&gameTextLayer0, 4, 0x14, D_8012E68A[D_8012E670[D_8020ACD0]] + 0xC000, 0xC);
+    gameSetTextArchiveStream(&gameTextLayer0, 4, 0x14, D_8012E68A[D_8012E670[D_8020ACD0]] + 0xC000, 0xC);
 }
