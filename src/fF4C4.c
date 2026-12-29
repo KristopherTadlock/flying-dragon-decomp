@@ -106,10 +106,9 @@ void func_800A4CD4(void) {
     func_80097A98_func_800A4CD4();
 }
 
-     
+/* Converted wave176 w1 tranche 6: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
 
-extern int D_8012907C_func_800A4EC8[][2];
-extern int D_80129F28_func_800A4EC8;
 int func_80122324();
 int func_800967CC();
 void func_800ACBFC();
@@ -117,10 +116,10 @@ void func_800A4EC8(int arg0) {
     int x;
     int start;
     int size;
-    start = D_8012907C_func_800A4EC8[arg0][0];
-    size = D_8012907C_func_800A4EC8[arg0][1] - start;
-    D_80129F28_func_800A4EC8 = func_80122324(0x14);
-    func_800ACBFC(D_80129F28_func_800A4EC8, func_800967CC(start, 0, size), 0, 0, 0, 0, 0, 0, 0x400, 0x400);
+    start = D_8012907C[arg0][0];
+    size = D_8012907C[arg0][1] - start;
+    D_80129F28 = func_80122324(0x14);
+    func_800ACBFC(D_80129F28, func_800967CC(start, 0, size), 0, 0, 0, 0, 0, 0, 0x400, 0x400);
 }
 
 void func_8009BB2C_func_800A4F5C(int, int, float, float);
@@ -290,27 +289,29 @@ void func_800A52B0(void) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/fF4C4/func_800A5460.s")
 
+/* Converted wave176 w1 tranche 6: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+
 void func_800A52B0_func_800A561C(void);
 int func_800A5460(void);
-extern int D_8016B454_func_800A561C;
-extern int D_8016B458_func_800A561C;
+
 void func_800A561C(void) {
     while (1) {
-        if (D_8016B454_func_800A561C < 0) {
-            if (D_8016B458_func_800A561C & 2) {
+        if (D_8016B454 < 0) {
+            if (D_8016B458 & 2) {
                 func_800A52B0_func_800A561C();
             }
             return;
         }
-        if (D_8016B454_func_800A561C != 0) {
-            D_8016B454_func_800A561C--;
+        if (D_8016B454 != 0) {
+            D_8016B454--;
         }
-        if (D_8016B454_func_800A561C != 0) {
+        if (D_8016B454 != 0) {
             func_800A52B0_func_800A561C();
             return;
         }
         if (func_800A5460() == 0) {
-            D_8016B454_func_800A561C = -1;
+            D_8016B454 = -1;
         }
     }
 }

@@ -47,48 +47,44 @@ void func_800C4648(int a0) {
     }
 }
 
-extern int D_8020C298_func_800C46D4;
-extern int D_8020A728_func_800C46D4;
-extern int D_8020A710_func_800C46D4;
-extern int D_8020A714_func_800C46D4;
+/* Converted wave176 w1 tranche 6: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+
 void func_800C46D4(int arg0) {
-    switch (D_8020C298_func_800C46D4 | D_8020A728_func_800C46D4) {
+    switch (D_8020C298 | D_8020A728) {
     case 0:
-        D_8020A710_func_800C46D4 = 0xC0C6;
-        D_8020A714_func_800C46D4 = 0xC0B1;
+        D_8020A710 = 0xC0C6;
+        D_8020A714 = 0xC0B1;
         break;
     case 1:
-        D_8020A710_func_800C46D4 = 0xC1B3;
-        D_8020A714_func_800C46D4 = 0xC0B3;
+        D_8020A710 = 0xC1B3;
+        D_8020A714 = 0xC0B3;
         break;
     case 2:
-        D_8020A710_func_800C46D4 = 0xC1B3;
-        D_8020A714_func_800C46D4 = 0xC0B7;
+        D_8020A710 = 0xC1B3;
+        D_8020A714 = 0xC0B7;
         break;
     }
 }
 
-     
+/* Converted wave176 w1 tranche 6: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
 
-extern int D_8020A710_func_800C4760;
-extern int D_8020A714_func_800C4760;
-extern int D_8020A728_func_800C4760;
-extern int D_8020C298_func_800C4760;
 void func_800C4760(short arg0) {
     int v;
-    v = D_8020C298_func_800C4760 | D_8020A728_func_800C4760;
+    v = D_8020C298 | D_8020A728;
     switch (v) {
     case 0:
-        D_8020A710_func_800C4760 = 0xc0cb;
-        D_8020A714_func_800C4760 = 0xc0b5;
+        D_8020A710 = 0xc0cb;
+        D_8020A714 = 0xc0b5;
         break;
     case 1:
-        D_8020A710_func_800C4760 = 0xc1b3;
-        D_8020A714_func_800C4760 = 0xc0b9;
+        D_8020A710 = 0xc1b3;
+        D_8020A714 = 0xc0b9;
         break;
     case 2:
-        D_8020A710_func_800C4760 = 0xc1b3;
-        D_8020A714_func_800C4760 = 0xc0b4;
+        D_8020A710 = 0xc1b3;
+        D_8020A714 = 0xc0b4;
         break;
     }
 }
@@ -118,23 +114,22 @@ void func_800C47EC(s32 arg0) {
 
 void func_800C4878(unsigned char a){switch(D_8020C298|D_8020A728){case 0:D_8020A710=0xC0D5;D_8020A714=0xC0B5;return;case 1:D_8020A710=0xC1B3;D_8020A714=0xC0BC;return;case 2:D_8020A710=0xC1B3;D_8020A714=0xC0BD;return;}}
 
-extern int D_8020A710_func_800C4904;
-extern int D_8020A714_func_800C4904;
-extern int D_8020A728_func_800C4904;
-extern int D_8020C298_func_800C4904;
+/* Converted wave176 w1 tranche 6: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+
 void func_800C4904(int arg0) {
-    switch (D_8020C298_func_800C4904 | D_8020A728_func_800C4904) {
+    switch (D_8020C298 | D_8020A728) {
     case 0:
-        D_8020A710_func_800C4904 = 0xC09E;
-        D_8020A714_func_800C4904 = 0xC0BE;
+        D_8020A710 = 0xC09E;
+        D_8020A714 = 0xC0BE;
         break;
     case 1:
-        D_8020A710_func_800C4904 = 0xC1B3;
-        D_8020A714_func_800C4904 = 0xC0BF;
+        D_8020A710 = 0xC1B3;
+        D_8020A714 = 0xC0BF;
         break;
     case 2:
-        D_8020A710_func_800C4904 = 0xC1B3;
-        D_8020A714_func_800C4904 = 0xC0B4;
+        D_8020A710 = 0xC1B3;
+        D_8020A714 = 0xC0B4;
         break;
     }
 }

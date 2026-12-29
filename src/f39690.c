@@ -69,27 +69,27 @@ done:
     func_800CFD68_func_800CEB18(D_8020AD60->unk1D4);
 }
 
+/* Converted wave176 w1 tranche 6: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
 
-typedef struct{char pad[0x87];u8 unk87;char pad2[0x1A8-0x88];s16 unk1A8;char pad3[0x1D4-0x1AA];union{struct{s16 unk1D4;s16 unk1D6;};struct{char pad4;u8 unk1D5;};};char pad5[0x1E0-0x1D8];int unk1E0;int unk1E4;}S_func_800CED3C;
-extern S_func_800CED3C *D_8020AD60_func_800CED3C;
 void func_800CFD68_func_800CED3C(int);void func_800CFE04(int);
 void func_800CED3C(void){
-if(D_8020AD60_func_800CED3C->unk1E4==0){
-func_800CFD68_func_800CED3C(D_8020AD60_func_800CED3C->unk1D6);
-D_8020AD60_func_800CED3C->unk1A8=0;
-D_8020AD60_func_800CED3C->unk1E4++;
-}else if(D_8020AD60_func_800CED3C->unk1E4<D_8020AD60_func_800CED3C->unk1E0){
-D_8020AD60_func_800CED3C->unk1E4++;
-}else if(D_8020AD60_func_800CED3C->unk1E0<D_8020AD60_func_800CED3C->unk1E4&&D_8020AD60_func_800CED3C->unk1E0!=0){
-func_800CFD68_func_800CED3C(D_8020AD60_func_800CED3C->unk1D4);
-D_8020AD60_func_800CED3C->unk1A8=0;
-D_8020AD60_func_800CED3C->unk1E4++;
+if(D_8020AD60->unk1E4==0){
+func_800CFD68_func_800CED3C(D_8020AD60->unk1D6);
+D_8020AD60->unk1A8=0;
+D_8020AD60->unk1E4++;
+}else if(D_8020AD60->unk1E4<D_8020AD60->unk1E0){
+D_8020AD60->unk1E4++;
+}else if(D_8020AD60->unk1E0<D_8020AD60->unk1E4&&D_8020AD60->unk1E0!=0){
+func_800CFD68_func_800CED3C(D_8020AD60->unk1D4);
+D_8020AD60->unk1A8=0;
+D_8020AD60->unk1E4++;
 }else{
-if((D_8020AD60_func_800CED3C->unk1D5&0xC0)==0xC0){
-D_8020AD60_func_800CED3C->unk87=D_8020AD60_func_800CED3C->unk1D5&0x3F;
+if((D_8020AD60->s_unk1D5.unk1D5&0xC0)==0xC0){
+D_8020AD60->unk87=D_8020AD60->s_unk1D5.unk1D5&0x3F;
 }else{
-func_800CFD68_func_800CED3C(D_8020AD60_func_800CED3C->unk1D4);
-D_8020AD60_func_800CED3C->unk87=0;
+func_800CFD68_func_800CED3C(D_8020AD60->unk1D4);
+D_8020AD60->unk87=0;
 }
 func_800CFE04(0);
 }
@@ -285,39 +285,34 @@ void func_800CF7D0(void) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f39690/func_800CF924.s")
 
+/* Converted wave176 w1 tranche 6: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
 
-
-struct W_func_800CFAC8 { char pad0[0x188]; int f188; char pad18C[0x1A4 - 0x18C]; int f1A4; char pad1A8[0x1D4 - 0x1A8]; s16 f1D4; char pad1D6[2]; int f1D8; };
-struct X_func_800CFAC8 { char pad0[0x28]; u8 f28; char pad29[0x36 - 0x29]; u8 f36; char pad37[0x68 - 0x37]; int f68; };
-struct Q_func_800CFAC8 { char pad0[0x104]; int f104; };
-extern struct W_func_800CFAC8 *D_8020AD60_func_800CFAC8;
-extern struct X_func_800CFAC8 *D_8020AD64_func_800CFAC8;
-extern struct Q_func_800CFAC8 *D_8020AD6C_func_800CFAC8;
 extern void func_800CF1DC_func_800CFAC8(void);
 extern void func_800D1D1C_func_800CFAC8(void);
 extern void func_800CFD68_func_800CFAC8(int);
 extern void func_800CE624_func_800CFAC8(void);
 void func_800CFAC8(void) {
     int saved;
-    if (D_8020AD60_func_800CFAC8->f1D8 != 0) {
-        D_8020AD64_func_800CFAC8->f68 = 0x12;
-        D_8020AD60_func_800CFAC8->f1D8--;
-        if (!(D_8020AD6C_func_800CFAC8->f104 & 0x200000) || (D_8020AD6C_func_800CFAC8->f104 & 0x4000000)) {
+    if (D_8020AD60->unk1D8 != 0) {
+        D_8020AD64->unk68 = 0x12;
+        D_8020AD60->unk1D8--;
+        if (!(D_8020AD6C->unk104 & 0x200000) || (D_8020AD6C->unk104 & 0x4000000)) {
             func_800CF1DC_func_800CFAC8();
         }
-    } else if (!(D_8020AD6C_func_800CFAC8->f104 & 0x200000) || (D_8020AD6C_func_800CFAC8->f104 & 0x4000000)) {
+    } else if (!(D_8020AD6C->unk104 & 0x200000) || (D_8020AD6C->unk104 & 0x4000000)) {
         func_800CF1DC_func_800CFAC8();
     }
-    saved = D_8020AD64_func_800CFAC8->f36;
+    saved = D_8020AD64->unk36;
     func_800D1D1C_func_800CFAC8();
-    if ((D_8020AD64_func_800CFAC8->f28 & 0x80) && D_8020AD64_func_800CFAC8->f36 && D_8020AD64_func_800CFAC8->f36 != 1 && saved != D_8020AD64_func_800CFAC8->f36) goto ce;
-        func_800CFD68_func_800CFAC8(D_8020AD60_func_800CFAC8->f1D4);
+    if ((D_8020AD64->unk28 & 0x80) && D_8020AD64->unk36 && D_8020AD64->unk36 != 1 && saved != D_8020AD64->unk36) goto ce;
+        func_800CFD68_func_800CFAC8(D_8020AD60->unk1D4);
     return;
 ce:
-        D_8020AD60_func_800CFAC8->f1A4 = D_8020AD64_func_800CFAC8->f36;
+        D_8020AD60->unk1A4 = D_8020AD64->unk36;
         func_800CE624_func_800CFAC8();
-        if (D_8020AD60_func_800CFAC8->f188 != 9) {
-            D_8020AD60_func_800CFAC8->f188 = 1;
+        if (D_8020AD60->unk188 != 9) {
+            D_8020AD60->unk188 = 1;
         }
 }
 

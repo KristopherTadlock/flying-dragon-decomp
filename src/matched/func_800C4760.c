@@ -1,9 +1,9 @@
-typedef unsigned char u8; typedef signed char s8; typedef unsigned short u16; typedef short s16; typedef unsigned int u32; typedef int s32;
+/* Converted wave176 w1 tranche 6: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
 
-extern int D_8020A710;
-extern int D_8020A714;
-extern int D_8020A728;
-extern int D_8020C298;
 void func_800C4760(short arg0) {
     int v;
     v = D_8020C298 | D_8020A728;

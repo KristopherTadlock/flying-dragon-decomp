@@ -1,4 +1,6 @@
-#include "common.h"
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
 
 extern int D_801343E0_func_8010DAB0;
 extern char D_8020EAE0_func_8010DAB0;
@@ -23,9 +25,11 @@ void func_8010DB00(void) {
     func_80102070_func_8010DB00(&D_8020EAE8_func_8010DB00, &sp1C, 1);
 }
 
-extern int D_8020EAE8_func_8010DB44[];
+/* Converted wave176 w1 tranche 6: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+
 int func_80104470_func_8010DB44();
-int func_8010DB44(void) { return func_80104470_func_8010DB44(D_8020EAE8_func_8010DB44, 0, 0); }
+int func_8010DB44(void) { return func_80104470_func_8010DB44(D_8020EAE8, 0, 0); }
 
 
 unsigned short func_8010DB70(u8 *a, int n)

@@ -313,14 +313,13 @@ default:return 0;
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f176C0/func_800AF248.s")
 
-extern int D_802082C4_func_800AF3EC;
-extern int D_802082F8_func_800AF3EC;
-extern int D_802082C0_func_800AF3EC;
-extern int *D_802082D8_func_800AF3EC;
+/* Converted wave176 w1 tranche 6: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+
 void func_800AE9E4_func_800AF3EC(void);
 void func_801223E8_func_800AF3EC(int);
 void func_800AF3EC(void) {
-    if (D_802082C4_func_800AF3EC != 0) { D_802082C4_func_800AF3EC = D_802082F8_func_800AF3EC = 0; if (D_802082C0_func_800AF3EC == 2) func_800AE9E4_func_800AF3EC(); func_801223E8_func_800AF3EC(*D_802082D8_func_800AF3EC); }
+    if (D_802082C4 != 0) { D_802082C4 = D_802082F8 = 0; if (D_802082C0 == 2) func_800AE9E4_func_800AF3EC(); func_801223E8_func_800AF3EC(*D_802082D8); }
 }
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f176C0/func_800AF450.s")

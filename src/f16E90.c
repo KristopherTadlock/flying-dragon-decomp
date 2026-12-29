@@ -96,25 +96,25 @@ s32 func_800AC384(u32 arg0) {
 
 void func_800AC66C(void) {}
 
-extern int D_8020FED4_func_800AC674;
-extern int D_8020FFDC_func_800AC674;
-extern int D_8020FFE8_func_800AC674;
+/* Converted wave176 w1 tranche 6: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+
 void func_800AC30C_func_800AC674(int, unsigned char);
 void func_800AC674(void) {
-    if (D_8020FED4_func_800AC674 == 0) {
+    if (D_8020FED4 == 0) {
         func_800AC30C_func_800AC674(1, 0x1E);
     } else {
         func_800AC30C_func_800AC674(1, 0x1F);
     }
-    if (D_8020FFDC_func_800AC674 == 0x14) {
+    if (D_8020FFDC == 0x14) {
         func_800AC30C_func_800AC674(2, 8);
     } else {
-        func_800AC30C_func_800AC674(2, D_8020FFDC_func_800AC674);
+        func_800AC30C_func_800AC674(2, D_8020FFDC);
     }
-    if (D_8020FFE8_func_800AC674 == 0x14) {
+    if (D_8020FFE8 == 0x14) {
         func_800AC30C_func_800AC674(3, 8);
     } else {
-        func_800AC30C_func_800AC674(3, D_8020FFE8_func_800AC674);
+        func_800AC30C_func_800AC674(3, D_8020FFE8);
     }
 }
 

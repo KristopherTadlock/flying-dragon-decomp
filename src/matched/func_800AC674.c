@@ -1,6 +1,9 @@
-extern int D_8020FED4;
-extern int D_8020FFDC;
-extern int D_8020FFE8;
+/* Converted wave176 w1 tranche 6: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
 void func_800AC30C(int, unsigned char);
 void func_800AC674(void) {
     if (D_8020FED4 == 0) {

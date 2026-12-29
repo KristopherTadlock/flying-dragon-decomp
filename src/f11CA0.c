@@ -632,31 +632,27 @@ d=D_8020B780[a].unk30-D_8020B780[b].unk30; if(d<0)d=0; D_8020C260+=d;
 b=0; while(1){if(D_8020C260<D_801294F8[a])break; b++; if(b==7)break;}
 D_8020C21C=b;}
 
-extern int D_8020FED8_func_800A9A90;
-extern int D_8020C274_func_800A9A90;
-extern int D_8020C07C_func_800A9A90;
-extern int D_8020C190_func_800A9A90[];
-extern int D_8020C1D0_func_800A9A90[];
-extern int D_8020C210_func_800A9A90;
-extern int D_80129518_func_800A9A90[];
+/* Converted wave176 w1 tranche 6: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+
 void func_800A9A90(void) {
     int i;
     int n;
     int v;
-    if (D_8020FED8_func_800A9A90 == 1) {
-        if (D_8020C274_func_800A9A90 != 0) {
-            if (D_8020C07C_func_800A9A90 == 0) {
+    if (D_8020FED8 == 1) {
+        if (D_8020C274 != 0) {
+            if (D_8020C07C == 0) {
                 i = 0;
                 do {
                     n = 0;
-                    v = D_8020C190_func_800A9A90[i];
+                    v = D_8020C190[i];
                     do {
-                        if (v < D_80129518_func_800A9A90[n]) {
+                        if (v < D_80129518[n]) {
                             break;
                         }
                         n++;
                     } while (n != 8);
-                    D_8020C1D0_func_800A9A90[i] = n;
+                    D_8020C1D0[i] = n;
                     i++;
                 } while (i < 16);
             }

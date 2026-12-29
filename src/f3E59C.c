@@ -36,44 +36,23 @@ tail:
  func_800D1ACC_func_800D399C();
 }
 
-typedef struct {
-    char pad[0x174];
-    int unk174;
-} EntryA_func_800D3B24;
+/* Converted wave176 w1 tranche 6: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
 
-typedef struct {
-    char pad[0x28];
-    unsigned char unk28;
-    char pad2[0x36 - 0x29];
-    unsigned char unk36;
-} EntryB_func_800D3B24;
-
-typedef struct {
-    char pad[2];
-    unsigned char unk2;
-    char pad2[0x1C8 - 3];
-    int unk1C8;
-} EntryC_func_800D3B24;
-
-extern EntryA_func_800D3B24 *D_8020AD74_func_800D3B24;
-extern EntryB_func_800D3B24 *D_8020AD64_func_800D3B24;
-extern EntryC_func_800D3B24 *D_8020AD60_func_800D3B24;
-extern int D_8020FED4_func_800D3B24;
-extern unsigned char D_801304C0_func_800D3B24[];
 int func_800CE1A0_func_800D3B24(unsigned char);
-void func_800D1ACC_func_800D3B24(EntryC_func_800D3B24 **);
+void func_800D1ACC_func_800D3B24(Struct_8020AEA8 **);
 
 void func_800D3B24(void)
 {
-    if (func_800CE1A0_func_800D3B24(D_801304C0_func_800D3B24[D_8020AD74_func_800D3B24->unk174]) != 0) {
-        D_8020AD64_func_800D3B24->unk36 = 0x4F;
-        D_8020AD64_func_800D3B24->unk28 |= 0xA0;
-        D_8020AD60_func_800D3B24->unk1C8 = 0;
-        D_8020AD60_func_800D3B24->unk2 = 8;
-        if (D_8020FED4_func_800D3B24 == 0) {
-            D_8020AD60_func_800D3B24->unk2 = 0x10;
+    if (func_800CE1A0_func_800D3B24(D_801304C0[D_8020AD74->unk174]) != 0) {
+        D_8020AD64->unk36 = 0x4F;
+        D_8020AD64->unk28 |= 0xA0;
+        D_8020AD60->unk1C8 = 0;
+        D_8020AD60->unk2 = 8;
+        if (D_8020FED4 == 0) {
+            D_8020AD60->unk2 = 0x10;
         }
-        func_800D1ACC_func_800D3B24(&D_8020AD60_func_800D3B24);
+        func_800D1ACC_func_800D3B24(&D_8020AD60);
     }
 }
 

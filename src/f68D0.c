@@ -2,15 +2,14 @@
 #include "structs.h"
 #include "globals.h"
 
-extern int D_8012312C_func_8009BCD0;
-extern short D_80146E04_func_8009BCD0;
-extern short D_80146E06_func_8009BCD0;
-extern int D_801696CC_func_8009BCD0;
+/* Converted wave176 w1 tranche 6: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+
 void func_8009BCD0(void) {
-    D_80146E04_func_8009BCD0 = 2;
-    D_80146E06_func_8009BCD0 = 4;
-    D_8012312C_func_8009BCD0 = -1;
-    D_801696CC_func_8009BCD0 = 0;
+    D_80146E04 = 2;
+    D_80146E06 = 4;
+    D_8012312C = -1;
+    D_801696CC = 0;
 }
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f68D0/func_8009BD00.s")

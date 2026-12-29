@@ -366,24 +366,23 @@ void func_800BF7A8(void) {
     D_80209188_func_800BF7A8 = 0x168;
 }
 
-extern int D_8013F974_func_800BF84C;
-extern int D_80208290_func_800BF84C;
-extern int D_80209184_func_800BF84C;
-extern int D_80209188_func_800BF84C;
+/* Converted wave176 w1 tranche 6: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+
 int func_800C2300(int *, int, int, int, int, int);
 int func_800BF84C(void) {
     int r = 0;
-    if (D_80209184_func_800BF84C == 0) {
-        r = func_800C2300(&D_80208290_func_800BF84C, 4, 4, 2, 0xD, 0);
+    if (D_80209184 == 0) {
+        r = func_800C2300(&D_80208290, 4, 4, 2, 0xD, 0);
     }
     if (r != 0) {
-        D_80209184_func_800BF84C = 1;
+        D_80209184 = 1;
     }
-    if (D_8013F974_func_800BF84C & 0x10001000) {
+    if (D_8013F974 & 0x10001000) {
         return 1;
     }
-    if (D_80209184_func_800BF84C != 0) {
-        if (--D_80209188_func_800BF84C == 0) {
+    if (D_80209184 != 0) {
+        if (--D_80209188 == 0) {
             return 1;
         }
     }

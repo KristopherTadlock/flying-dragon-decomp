@@ -2,7 +2,10 @@
 #include "structs.h"
 #include "globals.h"
 
-void func_800C3988_func_800C3940();extern int D_8020A71C_func_800C3940,D_8020A720_func_800C3940,D_8020A724_func_800C3940,D_8020A728_func_800C3940;void func_800C3940(int x){D_8020A71C_func_800C3940=D_8020A720_func_800C3940=D_8020A724_func_800C3940=D_8020A728_func_800C3940=0;func_800C3988_func_800C3940(x,&D_8020A720_func_800C3940);}
+/* Converted wave176 w1 tranche 6: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+
+void func_800C3988_func_800C3940();void func_800C3940(int x){D_8020A71C=D_8020A720=D_8020A724=D_8020A728=0;func_800C3988_func_800C3940(x,&D_8020A720);}
 
 /* Converted wave172 w1 tranche 2: local typedefs/externs replaced by
    shared headers; local prototypes kept (prototypes.h not adopted). */

@@ -67,12 +67,13 @@ void func_800B8A2C(void) {
     }
 }
 
-extern int D_80208290_func_800B8B6C;
-extern int D_8012C314_func_800B8B6C;
+/* Converted wave176 w1 tranche 6: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+
 void func_800AEA3C_func_800B8B6C();
 void func_800B8A2C_func_800B8B6C();
 void func_800B8B6C(void) {
-    func_800AEA3C_func_800B8B6C(&D_80208290_func_800B8B6C, 4, 2, &D_8012C314_func_800B8B6C);
+    func_800AEA3C_func_800B8B6C(&D_80208290, 4, 2, &D_8012C314);
     func_800B8A2C_func_800B8B6C();
 }
 

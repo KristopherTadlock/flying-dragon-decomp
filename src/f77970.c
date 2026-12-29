@@ -1,4 +1,6 @@
-#include "common.h"
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
 
 /* __ull_rshift [medium-high confidence]
  * u64 func_8010CD70(u64 a, u64 b)
@@ -60,15 +62,16 @@
  * Asm-only: 64-bit runtime helper. */
 #pragma GLOBAL_ASM("asm/nonmatchings/f77970/func_8010D004.s")
 
+/* Converted wave176 w1 tranche 6: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+
 int func_80103990_func_8010D030();
 int func_80104470_func_8010D030();
-extern int D_801343D0_func_8010D030;
-extern int D_8020EAC0_func_8010D030;
-extern int D_8020EAC8_func_8010D030;
+
 void func_8010D030(void) {
-    D_801343D0_func_8010D030 = 1;
-    func_80103990_func_8010D030(&D_8020EAC8_func_8010D030, &D_8020EAC0_func_8010D030, 1);
-    func_80104470_func_8010D030(&D_8020EAC8_func_8010D030, 0, 0);
+    D_801343D0 = 1;
+    func_80103990_func_8010D030(&D_8020EAC8, &D_8020EAC0, 1);
+    func_80104470_func_8010D030(&D_8020EAC8, 0, 0);
 }
 
 extern int D_801343D0_func_8010D080;

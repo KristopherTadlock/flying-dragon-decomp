@@ -478,8 +478,10 @@ typedef struct Struct_8020B780 {
     u8 unk3E;                         /* +0x3E */ /* 4 obs */
     u8 unk3F;                         /* +0x3F */ /* 8 obs */
     u8 pad_40[0x2];
-    u8 unk42;                         /* +0x42 */ /* 3 obs, alt: s16 */
-    u8 pad_43[0x2];
+    union { u8 unk42;                 /* +0x42 */ /* 3 obs */
+            struct { s16 unk42; } s_unk42; /* alt s16 view +0x42, func_800FC374 sh */
+    }; /* +0x42 */
+    u8 pad_44[0x1];
     u8 unk45;                         /* +0x45 */ /* 2 obs */
     u8 pad_46[0x1];
     u8 unk47;                         /* +0x47 */ /* 2 obs */
@@ -531,8 +533,9 @@ typedef struct Struct_8020B780 {
     s32 unk94;                        /* +0x94 */ /* 2 obs */
     s32 unk98;                        /* +0x98 */ /* 2 obs */
     s32 unk9C;                        /* +0x9C */ /* 2 obs */
-    u8 pad_A0[0x3];
-    u8 unkA3;                         /* +0xA3 */ /* 5 obs */
+    union { s32 unkA0;                /* +0xA0 */ /* func_800F83C4 indexed s32 store */
+            struct { u8 pad_A0[3]; u8 unkA3; }; /* unkA3 +0xA3, 5 obs */
+    }; /* +0xA0 */
     u8 pad_A4[0x44];
     u16 *unkE8;                       /* +0xE8 */ /* 2 obs */
     s32 unkEC;                        /* +0xEC */ /* 2 obs */

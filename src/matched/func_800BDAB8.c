@@ -1,6 +1,9 @@
-extern int D_80209164;
-extern int D_80209168;
-extern int D_80209194;
+/* Converted wave176 w1 tranche 6: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
 int func_80339D90();
 int func_80339D50();
 int func_800BDAB8(void) {

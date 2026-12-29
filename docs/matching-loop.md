@@ -937,3 +937,32 @@ web cast lever: D26BC bd 607->306. Repo tree drift
 (headers/tools reverted mid-wave by concurrent
 harness) detected, restored, workers re-verified vs
 HEAD. Candidates wave175-w1..w6.tar.gz.
+
+Wave 176 (2026-12-28): +1 exact. Combined C-matched
+1428/1862 (76.7%), 391204/843124 (46.4%) + 39
+asm-documented. Exact: func_800CC4C0 (1212B;
+chained assignments only, seed bd 783->0; switch
+jump table carved rodata 657680/52B, 13 cases).
+Header tranche 6: 47/48 exact + proposals FC374
+(B780 unk42 s16 union view), F83C4 1148B (unkA0
+anon union + multi-anchor), AABF0 (globals
+D_801841E8 char[]) = 235 converted total; strict
+pool EXHAUSTED. Remainder: 27 multi-anchor relaxed,
+43 size-gated strict-ok, 139 loose, 363 structs.h
+coverage long tail. Overlay untouched pool
+EXHAUSTED (last 4 ov1 attempted, parked masked
+535-651); every unmatched ov0/ov1 function has had
+a dedicated pass. Main low-band untouched 26
+attempted: 0 exact, low band bd2-12 all coloring
+plateaus parked at seed; unseeded seqp/cseqp
+ProcessEvent/Handler now have real m2c drafts
+(static/IPA TU context needed for ProcessEvent
+pair). Closers/audiocore: no improvement anywhere
+(E6F0 sb-perm space provably exhausted 720/720).
+Structural: FAE5C masked 521->435, 22220 751->733.
+Rotation high band: CC4C0 exact, E0E28 666->460
+(pp locals); 48 remain bd>=784. Repo-tree drift
+recurred twice during integration (structs/globals/
+gen_src/match_test reverted to pre-171 snapshots);
+restored from HEAD, edits reapplied, verify
+byte-identical. Candidates wave176-w1..w6.tar.gz.

@@ -57,16 +57,18 @@ int func_800AA2E0(int arg0) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f14D90/func_800AA344.s")
 
+/* Converted wave176 w1 proposal (needs globals-841E8): local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
 
-extern char D_80182038_func_800AABF0[],D_801841E8_func_800AABF0[]; void func_800AA344(void); void func_801041D0_func_800AABF0(char*,int,void*,void*,char*,int); void func_80104320_func_800AABF0(char*);
+void func_800AA344(void); void func_801041D0_func_800AABF0(char*,int,void*,void*,char*,int); void func_80104320_func_800AABF0(char*);
 void func_800AABF0(void*a){
-func_801041D0_func_800AABF0(D_80182038_func_800AABF0,
+func_801041D0_func_800AABF0(D_80182038,
 2,
 func_800AA344,
 a,
-D_801841E8_func_800AABF0,
+D_801841E8,
 0x73);
-func_80104320_func_800AABF0(D_80182038_func_800AABF0);}
+func_80104320_func_800AABF0(D_80182038);}
 
 typedef struct {
     char pad0[6];

@@ -1,4 +1,6 @@
-#include "common.h"
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
 
 
 struct Inner_func_800C9100 { char pad[0x2c1]; u8 b; };
@@ -11,11 +13,12 @@ int func_800C9124(void) {
     return 1;
 }
 
+/* Converted wave176 w1 tranche 6: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
 
-extern s32 D_8020AD40_func_800C9148;
 s32 func_800C9100_func_800C9148(s32);
 s32 func_800C9148(s32 arg0) {
-    if (D_8020AD40_func_800C9148 == 3) {
+    if (D_8020AD40 == 3) {
         return 0;
     }
     return func_800C9100_func_800C9148(arg0);

@@ -1,22 +1,14 @@
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef float f32; typedef double f64;
-typedef struct {
-    char pad0[4]; s32 unk4; char pad8[0x1E]; u8 unk26; char pad27; f32 unk28;
-    char pad2C[0x1B]; u8 unk47; char pad48[2]; u8 unk4A; char pad4B[0x2B]; u8 unk76; char pad77; u8 unk78; char pad79; u8 unk7A;
-    char pad7B[9]; s16 unk84; char pad86[0x12]; s32 unk98; s32 unk9C; union { s32 unkA0; struct { char x[3]; u8 unkA3; }; };
-    char padA4[0x4C]; u8 unkF0; char padF1[3]; s32 unkF4; char padF8[0xC]; s32 unk104;
-    char pad108[0x20]; u16 unk128; char pad12A[2]; s16 unk12C; s16 unk12E;
-    char pad130[0x14]; u8 unk144; char pad145[0x3B]; s32 unk180;
-    char pad184[0x65]; s8 unk1E9; char pad1EA[9]; s8 unk1F3; char pad1F4[0x64]; f32 unk258;
-} S;
-typedef struct { char pad0[0x54]; s32 unk54; s32 unk58; } T;
-extern S *D_8020AD5C; extern S *D_8020AD60; extern S *D_8020AD64; extern S *D_8020AD6C; extern S *D_8020AD70; extern S *D_8020AD74;
-extern s32 D_8020AE74; extern s32 D_8020AE78; extern s32 D_8020AE7C; extern s32 D_8020AE80;
-extern s32 D_8020C050; extern s32 D_8020C104; extern T D_8020FE80; extern s32 D_8020FED8;
-s32 func_800D60E8(s32, S *, s32 *, S **);
+/* Converted wave176 w1 proposal (multi-anchor retype; needs b780 unkA0): local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
+s32 func_800D60E8(s32, Struct_801224C0 *, s32 *, Struct_8020B780 **);
 void func_800D6210(s16 *, s8, s8, s32);
 f32 func_801021B0(f32);
 void func_800F83C4(s32 arg0) {
-    s32 v0; s32 a0b; S *p;
+    s32 v0; s32 a0b; Struct_801224C0 *p;
     D_8020AD70->unk76 &= 0xEF;
     D_8020AD70->unk76 |= (D_8020AD64->unk26 & 0x80) >> 3;
     D_8020AD6C->unk258 = 0.0f;

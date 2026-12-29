@@ -17,7 +17,10 @@ void func_800C0720(int arg0) {
     func_800ACBFC_func_800C0720(buf, a1, 0, 0, 0, 0, 0, 0, 0x400, 0x400);
 }
 
-void func_800AE02C();void func_801223E8();extern int D_80209290_func_800C07EC[];void func_800C07EC(int a){func_800AE02C();if(a!=4)func_801223E8(D_80209290_func_800C07EC[a]);}
+/* Converted wave176 w1 tranche 6: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+
+void func_800AE02C();void func_801223E8();void func_800C07EC(int a){func_800AE02C();if(a!=4)func_801223E8(D_80209290[a]);}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f2B320/func_800C082C.s")
 

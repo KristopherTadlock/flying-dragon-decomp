@@ -2,8 +2,6 @@
 #include "structs.h"
 #include "globals.h"
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f370C0/func_800CC4C0.s")
-
 
 extern int D_8020ACD0_func_800CC97C;
 extern int D_8012E670_func_800CC97C[];
@@ -128,8 +126,10 @@ extern int D_8020C288_func_800CCD38; extern int D_8020FFDC_func_800CCD38; extern
 void func_800C2270_func_800CCD38(char*,int,int,int,int);
 void func_800CCD38(void){ int v; if(D_8020C288_func_800CCD38==0) v=D_8020FFDC_func_800CCD38-9; else v=D_8020FFE8_func_800CCD38-9; func_800C2270_func_800CCD38(&D_80208290_func_800CCD38,4,0x14,D_8012E708_func_800CCD38[v]+0xC000,1); }
 
-extern int D_80208290_func_800CCDAC;
+/* Converted wave176 w1 tranche 6: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+
 void func_800C2300_func_800CCDAC();
 void func_800CCDAC(void) {
-    func_800C2300_func_800CCDAC(&D_80208290_func_800CCDAC, 4, 0x14, 2, 1, 0);
+    func_800C2300_func_800CCDAC(&D_80208290, 4, 0x14, 2, 1, 0);
 }

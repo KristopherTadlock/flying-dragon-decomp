@@ -598,7 +598,7 @@ extern u8 D_80181E60[];                             /* 1 decls; */
 extern Struct_D_80182000 D_80182000;                /* 7 decls; conflicts: array-vs-scalar,struct-vs-scalar/array-view; */
 extern s32 D_80182028[];                            /* 1 decls; */
 extern char D_80182038[];                           /* 1 decls; */
-extern void *D_801841E8;                            /* 1 decls; */
+extern char D_801841E8[];                           /* 1 decls; */
 extern s32 D_801841F0[];                            /* 5 decls; conflicts: array-vs-scalar; */
 extern char D_80184200;                             /* 1 decls; */
 extern s32 D_801FE320;                              /* 1 decls; */
