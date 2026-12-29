@@ -1,8 +1,9 @@
-extern int D_8020AF64;
-extern int D_8020B260;
-extern int D_8020AEAC[];
-struct S_func_800F4C64 { char pad[0x72]; short unk72; char pad2; char unk75; char pad3[0x6A]; int unkE0; char pad4[0x218]; };
-extern struct S_func_800F4C64 D_8020AEA8[];
+/* Converted wave175 w1 tranche 5: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
 void func_800F4C64(void) {
     int i;
     D_8020AF64 = 0;

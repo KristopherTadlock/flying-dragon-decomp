@@ -1,10 +1,12 @@
-struct S { char pad[0x54]; int f54; int f58; char pad2[8]; int f64; };
-struct T { char pad[0xE8]; int fE8; char pad2[0xFC]; int f1E8; };
-extern struct S D_8020FE80;
-extern struct T D_80215BC0;
+/* Converted wave175 w1 tranche 5: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
 void func_800CDB98(void) {
-    if (D_8020FE80.f54 == 0 && D_8020FE80.f64 < 2 && D_8020FE80.f58 == 2) {
-        D_80215BC0.fE8++;
-        D_80215BC0.f1E8++;
+    if (D_8020FE80.unk54 == 0 && D_8020FE80.unk64 < 2 && D_8020FE80.unk58 == 2) {
+        D_80215BC0.unkE8++;
+        D_80215BC0.unk1E8++;
     }
 }

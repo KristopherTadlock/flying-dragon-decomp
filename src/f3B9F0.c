@@ -373,28 +373,21 @@ void func_800D35CC(void) {
     func_800D1ACC_func_800D35CC();
 }
 
-typedef struct { char pad[2]; unsigned char unk2; } S1_func_800D36D4;
-typedef struct { char pad[4]; short unk4; char pad2[0x28-6]; unsigned char unk28; char pad3[0x36-0x29]; unsigned char unk36; } S2_func_800D36D4;
-typedef struct { char pad[0x124]; unsigned short unk124; unsigned short unk126; } S3_func_800D36D4;
-typedef struct { char pad[0x174]; int unk174; } S4_func_800D36D4;
-extern S1_func_800D36D4 *D_8020AD60_func_800D36D4;
-extern S2_func_800D36D4 *D_8020AD64_func_800D36D4;
-extern S3_func_800D36D4 *D_8020AD6C_func_800D36D4;
-extern S4_func_800D36D4 *D_8020AD74_func_800D36D4;
-extern unsigned char D_80130540_func_800D36D4[];
-extern int D_8020FED4_func_800D36D4;
+/* Converted wave175 w1 tranche 5: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+
 int func_800CE1A0_func_800D36D4(unsigned char);
 void func_800D4868_func_800D36D4(unsigned char);
 void func_800D1ACC_func_800D36D4(void);
 void func_800D36D4(void) {
-    if (D_8020AD64_func_800D36D4->unk4 == 5 && D_8020AD6C_func_800D36D4->unk124 == 0) {
-        if (D_8020AD6C_func_800D36D4->unk126 != 2 && D_8020AD6C_func_800D36D4->unk126 != 3 && D_8020AD6C_func_800D36D4->unk126 != 0xB && func_800CE1A0_func_800D36D4(D_80130540_func_800D36D4[D_8020AD74_func_800D36D4->unk174]) != 0) {
-            D_8020AD64_func_800D36D4->unk36 = 0x12;
-            func_800D4868_func_800D36D4(D_8020AD64_func_800D36D4->unk36);
-            D_8020AD64_func_800D36D4->unk28 |= 0xC0;
-            D_8020AD60_func_800D36D4->unk2 = 8;
-            if (D_8020FED4_func_800D36D4 == 0) {
-                D_8020AD60_func_800D36D4->unk2 = 0x10;
+    if (D_8020AD64->unk4 == 5 && D_8020AD6C->unk124 == 0) {
+        if (D_8020AD6C->unk126 != 2 && D_8020AD6C->unk126 != 3 && D_8020AD6C->unk126 != 0xB && func_800CE1A0_func_800D36D4(D_80130540[D_8020AD74->unk174]) != 0) {
+            D_8020AD64->unk36 = 0x12;
+            func_800D4868_func_800D36D4(D_8020AD64->unk36);
+            D_8020AD64->unk28 |= 0xC0;
+            D_8020AD60->unk2 = 8;
+            if (D_8020FED4 == 0) {
+                D_8020AD60->unk2 = 0x10;
             }
             func_800D1ACC_func_800D36D4();
         }

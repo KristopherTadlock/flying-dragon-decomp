@@ -86,22 +86,20 @@ void func_800B33E0(void) {
     func_800B3A0C_func_800B33E0(y);
 }
 
+/* Converted wave175 w1 tranche 5: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
 
-struct A_func_800B3508 { char pad[8]; u8 f8; };
-struct B_func_800B3508 { char pad[0x2C3]; u8 f2C3; char pad2[0x2D8-0x2C4]; };
-extern struct A_func_800B3508 *D_80208FB4_func_800B3508;
-extern struct B_func_800B3508 *D_801224C0_func_800B3508;
 void func_800B2ED4_func_800B3508();
 void func_800B3A0C_func_800B3508();
 void func_800B3508(void) {
-    struct B_func_800B3508 *q;
+    Struct_801224C0 *q;
     u8 x;
     u8 y;
-    struct A_func_800B3508 *p;
-    p = D_80208FB4_func_800B3508;
+    Struct_D_80208FB4 *p;
+    p = D_80208FB4;
     func_800B2ED4_func_800B3508(p, &x, &y);
-    q = &D_801224C0_func_800B3508[p->f8];
-    q->f2C3 = 2;
+    q = &D_801224C0[p->unk8];
+    q->unk2C3 = 2;
     func_800B3A0C_func_800B3508(y);
 }
 

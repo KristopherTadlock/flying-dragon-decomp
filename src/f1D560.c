@@ -116,20 +116,19 @@ void func_800B2BD0(struct S_func_800B2BD0 *arg0) {
     }
 }
 
-      
+/* Converted wave175 w1 tranche 5: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
 
 void func_800B2A68_func_800B2C3C();
 s32 func_800B2F00_func_800B2C3C();
 void func_800B2EA8_func_800B2C3C();
-extern s32 D_80209004_func_800B2C3C;
-extern s32 D_80122488_func_800B2C3C;
-extern s32 D_80208FBC_func_800B2C3C;
+
 void func_800B2C3C(void) {
-    if (D_80209004_func_800B2C3C == 0) {
-        D_80209004_func_800B2C3C = 1;
+    if (D_80209004 == 0) {
+        D_80209004 = 1;
         func_800B2A68_func_800B2C3C();
         func_800B2EA8_func_800B2C3C(func_800B2F00_func_800B2C3C(8), 0x63, 8);
-        D_80208FBC_func_800B2C3C = D_80122488_func_800B2C3C;
+        D_80208FBC = D_80122488;
     }
 }
 

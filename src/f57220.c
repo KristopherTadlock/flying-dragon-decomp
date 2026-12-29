@@ -429,21 +429,19 @@ int func_800EFD68(int arg0, unsigned short arg1, int arg2, int arg3) {
     return 1;
 }
 
-      
-struct A_func_800EFDBC { u8 unk0; char pad[0x48]; u8 unk49; };
-struct B_func_800EFDBC { char pad[7]; u8 unk7; };
-extern struct A_func_800EFDBC *D_8020AD64_func_800EFDBC;
-extern struct B_func_800EFDBC *D_8020AD60_func_800EFDBC;
+/* Converted wave175 w1 tranche 5: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+
 s32 func_800ED978_func_800EFDBC();
 s32 func_800EFDBC(s32 arg0, u16 arg1, u16 arg2, s32 arg3) {
-    if (D_8020AD64_func_800EFDBC->unk0 != 0) {
+    if (D_8020AD64->unk0 != 0) {
         return 0;
     }
     if (func_800ED978_func_800EFDBC(arg1) == 0) {
         return 0;
     }
-    D_8020AD60_func_800EFDBC->unk7 = arg2;
-    D_8020AD64_func_800EFDBC->unk49 |= 0x20;
+    D_8020AD60->unk7 = arg2;
+    D_8020AD64->unk49 |= 0x20;
     return 1;
 }
 
@@ -1010,17 +1008,17 @@ int func_800F2C78(int a0,int a1){
 
 void func_800F2D08(void){if(D_8020AE9C){if(D_8020C264<100)D_8020C264++;}else{if(D_8020C262<100)D_8020C262++;}}
 
-extern int D_8020AE9C_func_800F2D5C;
-extern unsigned char D_8020C263_func_800F2D5C;
-extern unsigned char D_8020C265_func_800F2D5C;
+/* Converted wave175 w1 tranche 5: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+
 void func_800F2D5C(void) {
-    if (D_8020AE9C_func_800F2D5C != 0) {
-        if (D_8020C265_func_800F2D5C < 100) {
-            D_8020C265_func_800F2D5C++;
+    if (D_8020AE9C != 0) {
+        if (D_8020C265 < 100) {
+            D_8020C265++;
         }
     } else {
-        if (D_8020C263_func_800F2D5C < 100) {
-            D_8020C263_func_800F2D5C++;
+        if (D_8020C263 < 100) {
+            D_8020C263++;
         }
     }
 }

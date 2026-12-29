@@ -1,4 +1,6 @@
-#include "common.h"
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
 
 
 typedef struct { char pad[0xA2]; unsigned short xA2; unsigned short xA4; char pad2[2]; unsigned char xA8; unsigned char a[9]; unsigned char b[9]; } Dst_func_800F9840;
@@ -608,15 +610,14 @@ s32 func_800FB21C(void) {
     return 0;
 }
 
-      
+/* Converted wave175 w1 tranche 5: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
 
-typedef struct { char pad[0x25]; u8 f25; u8 f26; } S_func_800FB4A8;
-extern S_func_800FB4A8 *D_8020AD74_func_800FB4A8; extern S_func_800FB4A8 *D_8020AD64_func_800FB4A8;
 void func_800FB4A8(u8 *arg0, f32 *arg1, f32 arg2) {
-    if (D_8020AD74_func_800FB4A8->f25 & 0x80) {
-        if ((arg0[0] ^ D_8020AD64_func_800FB4A8->f26) & 0x80) *arg1 += arg2; else *arg1 -= arg2;
+    if (D_8020AD74->unk25 & 0x80) {
+        if ((arg0[0] ^ D_8020AD64->unk26) & 0x80) *arg1 += arg2; else *arg1 -= arg2;
     } else {
-        if (((arg0[0] ^ D_8020AD64_func_800FB4A8->f26) & 0x80) == 0) *arg1 += arg2; else *arg1 -= arg2;
+        if (((arg0[0] ^ D_8020AD64->unk26) & 0x80) == 0) *arg1 += arg2; else *arg1 -= arg2;
     }
 }
 

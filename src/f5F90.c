@@ -1,4 +1,6 @@
-#include "common.h"
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
 
 typedef struct { short unk0; short unk2; char unk4[0x38]; char unk3C[0x38]; char unk74[0x38]; char unkAC[0x38]; char unkE4[0x38]; char unk11C[0x3C]; char unk158[0x1B0]; char unk308[0x1B0]; char unk4B8[0x1B0]; int unk668; int unk66C; int unk670; int unk674; unsigned int unk678; } S_func_8009B390;
 extern char D_80133110_func_8009B390[][80];
@@ -51,7 +53,9 @@ int func_8009B568(int arg0) {
 
 void *func_8009B570(void *a0) { return (char *)a0 + 0x3C; }
 
-extern int D_80123110_func_8009B578;
+/* Converted wave175 w1 tranche 5: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+
 void func_80102070_func_8009B578();
 void func_8009B70C_func_8009B578();
 void func_8009B578(char *a0) {
@@ -59,7 +63,7 @@ void func_8009B578(char *a0) {
     x = 0;
     while (1) {
         func_80102070_func_8009B578(a0 + 0x74, &x, 1);
-        D_80123110_func_8009B578++;
+        D_80123110++;
         switch (x) {
         case 0x29A:
             func_8009B70C_func_8009B578(a0, a0);

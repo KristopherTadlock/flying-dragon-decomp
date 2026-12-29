@@ -702,35 +702,20 @@ void func_800DC1D0(void) {
     }
 }
 
-struct A_func_800DC350 { char pad[0x2d8]; };
-struct B_func_800DC350 { char pad[0x2fc]; };
-struct C_func_800DC350 { char pad[0x45c]; };
-struct D_func_800DC350 { char pad[0x170]; };
-extern int D_8020AE9C_func_800DC350;
-extern int D_8020AEA0_func_800DC350;
-extern struct A_func_800DC350 *D_801224C0_func_800DC350;
-extern struct A_func_800DC350 *D_8020AD5C_func_800DC350;
-extern struct B_func_800DC350 *D_8020AD60_func_800DC350;
-extern struct C_func_800DC350 *D_8020AD64_func_800DC350;
-extern struct D_func_800DC350 *D_8020AD68_func_800DC350;
-extern struct A_func_800DC350 *D_8020AD6C_func_800DC350;
-extern struct B_func_800DC350 *D_8020AD70_func_800DC350;
-extern struct C_func_800DC350 *D_8020AD74_func_800DC350;
-extern struct D_func_800DC350 *D_8020AD78_func_800DC350;
-extern struct B_func_800DC350 D_8020AEA8_func_800DC350[];
-extern struct C_func_800DC350 D_8020B780_func_800DC350[];
-extern struct D_func_800DC350 D_8020B4A0_func_800DC350[];
+/* Converted wave175 w1 tranche 5: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+
 void func_800DC350(int arg0, int arg1) {
-    D_8020AE9C_func_800DC350 = arg0;
-    D_8020AEA0_func_800DC350 = arg1;
-    D_8020AD5C_func_800DC350 = D_801224C0_func_800DC350 + arg0;
-    D_8020AD60_func_800DC350 = &D_8020AEA8_func_800DC350[arg0];
-    D_8020AD64_func_800DC350 = &D_8020B780_func_800DC350[arg0];
-    D_8020AD68_func_800DC350 = &D_8020B4A0_func_800DC350[arg0];
-    D_8020AD6C_func_800DC350 = D_801224C0_func_800DC350 + arg1;
-    D_8020AD70_func_800DC350 = &D_8020AEA8_func_800DC350[arg1];
-    D_8020AD74_func_800DC350 = &D_8020B780_func_800DC350[arg1];
-    D_8020AD78_func_800DC350 = &D_8020B4A0_func_800DC350[arg1];
+    D_8020AE9C = arg0;
+    D_8020AEA0 = arg1;
+    D_8020AD5C = D_801224C0 + arg0;
+    D_8020AD60 = &D_8020AEA8[arg0];
+    D_8020AD64 = &D_8020B780[arg0];
+    D_8020AD68 = &D_8020B4A0[arg0];
+    D_8020AD6C = D_801224C0 + arg1;
+    D_8020AD70 = &D_8020AEA8[arg1];
+    D_8020AD74 = &D_8020B780[arg1];
+    D_8020AD78 = &D_8020B4A0[arg1];
 }
 
 extern int D_8020AD5C_func_800DC480[];
@@ -900,19 +885,14 @@ void func_800DEFF4(void) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f436B0/func_800DF0FC.s")
 
-typedef struct {
-    char pad[0x40];
-    unsigned char unk40;
-    char pad2[0x2FC - 0x41];
-} Entry_func_800DF26C;
-
-extern Entry_func_800DF26C D_8020AEA8_func_800DF26C[];
+/* Converted wave175 w1 tranche 5: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
 
 void func_800DF26C(int arg0, int arg1)
 {
-    Entry_func_800DF26C *p;
+    Struct_8020AEA8 *p;
 
-    p = &D_8020AEA8_func_800DF26C[arg0];
+    p = &D_8020AEA8[arg0];
     p->unk40 = 0;
     if (arg1 & 0x40) {
         p->unk40 |= 1;

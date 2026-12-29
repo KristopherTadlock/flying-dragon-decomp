@@ -99,22 +99,19 @@ void func_800C40B4(int arg0) {
     }
 }
 
-extern int D_8020A710_func_800C4190;
-extern int D_8020A714_func_800C4190;
-extern int D_8020A71C_func_800C4190;
-extern int D_8020A720_func_800C4190;
-extern int D_8020C038_func_800C4190;
-extern unsigned char D_80210635_func_800C4190[][0x78C];
+/* Converted wave175 w1 tranche 5: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+
 void func_800C4190(int arg0) {
     if (arg0 == 5) {
-        if (D_80210635_func_800C4190[D_8020C038_func_800C4190][arg0] >= 3 || D_8020A71C_func_800C4190 != 0) {
-            D_8020A710_func_800C4190 = 0xC10A;
-            D_8020A714_func_800C4190 = 0xC10B;
+        if (D_80210635[D_8020C038][arg0] >= 3 || D_8020A71C != 0) {
+            D_8020A710 = 0xC10A;
+            D_8020A714 = 0xC10B;
         }
     } else if (arg0 == 8) {
-        if (D_80210635_func_800C4190[D_8020C038_func_800C4190][arg0] >= 7 || D_8020A720_func_800C4190 != 0) {
-            D_8020A710_func_800C4190 = 0xC0FC;
-            D_8020A714_func_800C4190 = 0xC0FD;
+        if (D_80210635[D_8020C038][arg0] >= 7 || D_8020A720 != 0) {
+            D_8020A710 = 0xC0FC;
+            D_8020A714 = 0xC0FD;
         }
     }
 }

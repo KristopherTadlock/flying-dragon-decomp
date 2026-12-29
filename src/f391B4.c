@@ -2,20 +2,19 @@
 #include "structs.h"
 #include "globals.h"
 
-struct S_func_800CE5B4 { char pad[0x28]; unsigned char f28; char pad2[0xD]; unsigned char f36; };
-struct T_func_800CE5B4 { char pad[0x188]; int f188; char pad2[0x18]; int f1A4; };
-extern struct S_func_800CE5B4 *D_8020AD64_func_800CE5B4;
-extern struct T_func_800CE5B4 *D_8020AD60_func_800CE5B4;
+/* Converted wave175 w1 tranche 5: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+
 void func_800D1D1C_func_800CE5B4();
 void func_800CE624_func_800CE5B4();
 void func_800CE650_func_800CE5B4();
 void func_800CE5B4(void) {
     func_800D1D1C_func_800CE5B4();
-    if ((D_8020AD64_func_800CE5B4->f28 & 0x80) != 0) {
-        D_8020AD60_func_800CE5B4->f1A4 = D_8020AD64_func_800CE5B4->f36;
+    if ((D_8020AD64->unk28 & 0x80) != 0) {
+        D_8020AD60->unk1A4 = D_8020AD64->unk36;
         func_800CE624_func_800CE5B4();
-        if (D_8020AD60_func_800CE5B4->f188 < 9) {
-            D_8020AD60_func_800CE5B4->f188++;
+        if (D_8020AD60->unk188 < 9) {
+            D_8020AD60->unk188++;
         }
         func_800CE650_func_800CE5B4();
     }

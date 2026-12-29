@@ -96,15 +96,14 @@ void func_800EBB54(void) {
     }
 }
 
-struct S_func_800EBB9C { char pad[0x18C]; int f18C; int f190; };
-struct T_func_800EBB9C { char pad[2]; unsigned char f2; char pad2[0x149]; int f14C; };
-extern struct S_func_800EBB9C *D_8020AD5C_func_800EBB9C;
-extern struct T_func_800EBB9C *D_8020AD64_func_800EBB9C;
+/* Converted wave175 w1 tranche 5: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+
 int func_80098B58();
 void func_800EBB9C(void) {
-    if (D_8020AD5C_func_800EBB9C->f190 + 1 == D_8020AD5C_func_800EBB9C->f18C) {
-        D_8020AD64_func_800EBB9C->f2 |= 8;
-        D_8020AD64_func_800EBB9C->f14C = func_80098B58(0x64) + 0x64;
+    if (D_8020AD5C->unk190 + 1 == D_8020AD5C->unk18C) {
+        D_8020AD64->unk2 |= 8;
+        D_8020AD64->unk14C = func_80098B58(0x64) + 0x64;
     }
 }
 

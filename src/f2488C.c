@@ -1,4 +1,6 @@
-#include "common.h"
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
 
 struct S_func_800B9C8C_func_800B9C8C { char pad[0x190]; int unk190; };
 struct L_func_800B9C8C_func_800B9C8C { char pad[5]; unsigned char unk5; unsigned char unk6; char pad2[0x11]; };
@@ -18,27 +20,27 @@ void func_800B9C8C(struct S_func_800B9C8C_func_800B9C8C *arg0, unsigned char arg
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f2488C/func_800B9D54.s")
 
-extern int D_80209234_func_800B9D90;
-extern int D_802091C8_func_800B9D90;
-extern int D_80209238_func_800B9D90[];
+/* Converted wave175 w1 tranche 5: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+
 void func_800B9D90(void) {
-    if (D_80209234_func_800B9D90 & 1) {
-        D_80209238_func_800B9D90[D_802091C8_func_800B9D90] |= 1;
+    if (D_80209234 & 1) {
+        D_80209238[D_802091C8] |= 1;
     }
-    if (D_80209234_func_800B9D90 & 2) {
-        D_80209238_func_800B9D90[D_802091C8_func_800B9D90] |= 2;
+    if (D_80209234 & 2) {
+        D_80209238[D_802091C8] |= 2;
     }
-    if (D_80209234_func_800B9D90 & 4) {
-        D_80209238_func_800B9D90[D_802091C8_func_800B9D90] |= 4;
+    if (D_80209234 & 4) {
+        D_80209238[D_802091C8] |= 4;
     }
-    if (D_80209234_func_800B9D90 & 8) {
-        D_80209238_func_800B9D90[D_802091C8_func_800B9D90] |= 8;
+    if (D_80209234 & 8) {
+        D_80209238[D_802091C8] |= 8;
     }
-    if (D_80209234_func_800B9D90 & 0x10) {
-        D_80209238_func_800B9D90[D_802091C8_func_800B9D90] |= 0x10;
+    if (D_80209234 & 0x10) {
+        D_80209238[D_802091C8] |= 0x10;
     }
-    if (D_80209234_func_800B9D90 & 0x20) {
-        D_80209238_func_800B9D90[D_802091C8_func_800B9D90] |= 0x20;
+    if (D_80209234 & 0x20) {
+        D_80209238[D_802091C8] |= 0x20;
     }
 }
 

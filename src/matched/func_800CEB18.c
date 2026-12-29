@@ -1,21 +1,9 @@
-typedef signed char s8;
-typedef unsigned char u8;
-typedef short s16;
-typedef unsigned short u16;
-typedef int s32;
-typedef unsigned int u32;
-typedef float f32;
-typedef double f64;
-struct A { char pad[0x188]; s32 unk188; char pad2[0x18]; s32 unk1A4; char pad3[2]; s16 unk1AA; char pad4[0x28]; s16 unk1D4; char pad5[2]; s32 unk1D8; };
-struct B { char pad[0x28]; u8 unk28; char pad2[0xD]; u8 unk36; };
-struct C { char pad[0x104]; s32 unk104; };
-extern struct A *D_8020AD60;
-extern struct B *D_8020AD64;
-extern struct C *D_8020AD6C;
-extern s32 D_8020C080;
-extern s32 D_8020C0C0;
-extern s32 D_8020C104;
-extern s32 D_8020FED8;
+/* Converted wave175 w1 tranche 5: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
 s32 func_800CE624(); s32 func_800CFD68(); s32 func_800D1D1C();
 void func_800CEB18(void) {
     if (D_8020FED8 == 1 && D_8020C104 == 0 && D_8020C080 < 2 && D_8020C0C0 == 3) {

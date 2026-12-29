@@ -1,4 +1,9 @@
-extern int D_80123110;
+/* Converted wave175 w1 tranche 5: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
 void func_80102070();
 void func_8009B70C();
 void func_8009B578(char *a0) {

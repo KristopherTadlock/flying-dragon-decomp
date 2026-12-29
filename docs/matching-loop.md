@@ -914,3 +914,26 @@ small gains (E78B4 476->389, B7EE4 515->442), ov1
 untouched pool down to 26 (EBC0 full 1045->503).
 De-m2c: ACC84 full 1368->1260, 22220 1142->804,
 1696C unroll 947->653. Candidates wave174-w1..w6.
+
+Wave 175 (2026-12-28): +2 exact. Combined C-matched
+1427/1862 (76.6%), 389992/843124 (46.3%) + 39
+asm-documented. Exacts: func_800A6220 (516B;
+direct-field fade loops + capture-return keeping v0
+live) and func_80106790 osPfsDeleteFile tentative
+(472B; u8 bank + (s32) bound compares + u8 E414 bank
+param = matched definition). Header tranche 5:
+38 exact + E68D4 bonus + 9B578 TU-identical = 185
+converted total; strict remaining 48; AEA8/B4A0
+unk76 union proposals rejected (no demand; premise
+misattributed), follow-ups B780 unk42 s16 view /
+multi-anchor relaxation. Audiocore TU re-verified:
+C40/D04 exact-in-TU (static, -O3), blockers D64 2 /
+A05C 4 diffs invariant; TU nets +5 funcs/1328B when
+they close, do not integrate partial. PFS splice
+dead lever. Rotation pools: main untouched 88 (24
+low-band incl. 2 bogus seeds + 62 bd>=666 + 2
+unseeded), overlay untouched 4 largest. Unsigned-
+web cast lever: D26BC bd 607->306. Repo tree drift
+(headers/tools reverted mid-wave by concurrent
+harness) detected, restored, workers re-verified vs
+HEAD. Candidates wave175-w1..w6.tar.gz.

@@ -1,15 +1,18 @@
-#include "common.h"
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
 
-extern float D_80137510_func_80113740;
-extern float D_80137514_func_80113740;
+/* Converted wave175 w1 tranche 5: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+
 float func_80113740(int n) {
     float result;
     float base;
     result = 1.0f;
     if (n >= 0) {
-        base = D_80137510_func_80113740;
+        base = D_80137510;
     } else {
-        base = D_80137514_func_80113740;
+        base = D_80137514;
         n = -n;
     }
     while (n != 0) {

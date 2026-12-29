@@ -282,32 +282,29 @@ void func_800BC630(void) {
     func_800C2300_func_800BC630(D_80208290_func_800BC630, 4, 0x14, 2, 1, 0);
 }
 
+/* Converted wave175 w1 tranche 5: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+
 int func_800AB910_func_800BC66C(int);
 void func_80096450_func_800BC66C(int);
 void func_800AB9B4_func_800BC66C(void);
 void func_800C2270_func_800BC66C(void *, int, int, int, int);
-extern int D_8012C968_func_800BC66C[];
-extern int D_8012C5A0_func_800BC66C[][11];
-extern int D_80208290_func_800BC66C;
-extern int *D_80209218_func_800BC66C;
-extern int *D_80209210_func_800BC66C;
-extern int *D_80209204_func_800BC66C;
-extern int D_8020922C_func_800BC66C;
+
 void func_800BC66C(void) {
     int v;
     int temp;
-    func_800AB910_func_800BC66C(D_8012C968_func_800BC66C[*D_80209218_func_800BC66C]);
+    func_800AB910_func_800BC66C(D_8012C968[*D_80209218]);
     func_80096450_func_800BC66C(1);
     func_800AB9B4_func_800BC66C();
-    if (*D_80209218_func_800BC66C == 0) {
+    if (*D_80209218 == 0) {
         v = 0;
     } else {
         v = 11;
     }
-    v += *D_80209210_func_800BC66C - 9;
-    temp = D_8012C5A0_func_800BC66C[v][*D_80209204_func_800BC66C];
-    func_800C2270_func_800BC66C(&D_80208290_func_800BC66C, 4, 0x14, temp + 0xC000, 1);
-    D_8020922C_func_800BC66C = 0;
+    v += *D_80209210 - 9;
+    temp = D_8012C5A0[v][*D_80209204];
+    func_800C2270_func_800BC66C(&D_80208290, 4, 0x14, temp + 0xC000, 1);
+    D_8020922C = 0;
 }
 
 extern char D_80208290_func_800BC740;
@@ -702,14 +699,14 @@ done:
             goto loop2;
 }
 
-extern int D_802091AC_func_800BE0BC;
-extern int D_8020916C_func_800BE0BC;
-extern int D_802091B0_func_800BE0BC;
+/* Converted wave175 w1 tranche 5: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+
 void func_800BE0BC(void) {
-    if (D_8020916C_func_800BE0BC != D_802091AC_func_800BE0BC) {
-        D_802091B0_func_800BE0BC = 1;
+    if (D_8020916C != D_802091AC) {
+        D_802091B0 = 1;
     } else {
-        D_802091B0_func_800BE0BC = 0;
+        D_802091B0 = 0;
     }
 }
 

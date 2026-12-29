@@ -22,10 +22,12 @@ case 3: p = (Big_func_800C5B6C *)&D_8020FE80_func_800C5B6C[arg0][j]; if (v == p-
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f3019C/func_800C5CC8.s")
 
-extern int D_8012DB18_func_800C6204[];
+/* Converted wave175 w1 tranche 5: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+
 int func_800C6204(int a) {
     int i;
-    for (i = 0; a < D_8012DB18_func_800C6204[i]; i++) {
+    for (i = 0; a < D_8012DB18[i]; i++) {
     }
     return 10 - i;
 }

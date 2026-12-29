@@ -1,6 +1,9 @@
-extern int D_80209234;
-extern int D_802091C8;
-extern int D_80209238[];
+/* Converted wave175 w1 tranche 5: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
 void func_800B9D90(void) {
     if (D_80209234 & 1) {
         D_80209238[D_802091C8] |= 1;

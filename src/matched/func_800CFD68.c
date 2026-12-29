@@ -1,23 +1,21 @@
+/* Converted wave175 w1 tranche 5: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
 
-typedef struct { char pad[0x28]; float f28; char pad2[0x144]; float f170; } A;
-typedef struct { char pad[0x1A8]; short f1A8; short f1AA; } B;
-typedef struct { char pad[0x26]; unsigned char f26; } C;
-extern A *D_8020AD5C;
-extern B *D_8020AD60;
-extern C *D_8020AD64;
-extern double D_80135E28;
 float func_800CE1E0(float, float);
 void func_800CFD68(int a0) {
     if (a0 & 0xC0) {
-        if (D_80135E28 < func_800CE1E0(D_8020AD5C->f28, D_8020AD5C->f170)) {
+        if (D_80135E28 < func_800CE1E0(D_8020AD5C->unk28, D_8020AD5C->unk170)) {
             a0 = (a0 & 0xFF3F) | 0x40;
-            D_8020AD60->f1A8 = 0;
+            D_8020AD60->unk1A8 = 0;
         }
     }
-    if (!(D_8020AD64->f26 & 0x80)) {
+    if (!(D_8020AD64->unk26 & 0x80)) {
         if (a0 & 0xC0) {
             a0 ^= 0xC0;
         }
     }
-    D_8020AD60->f1AA = a0;
+    D_8020AD60->unk1AA = a0;
 }

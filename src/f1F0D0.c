@@ -2,16 +2,17 @@
 #include "structs.h"
 #include "globals.h"
 
-extern int D_8020C03C_func_800B44D0;
-extern int D_80122488_func_800B44D0;
+/* Converted wave175 w1 tranche 5: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+
 void func_80096450_func_800B44D0();
 void func_800AE02C_func_800B44D0();
 void func_800AADA8_func_800B44D0();
 void func_800B44D0(void) {
     func_80096450_func_800B44D0();
     func_800AE02C_func_800B44D0();
-    if (D_8020C03C_func_800B44D0 & 0x80) {
-        if (D_80122488_func_800B44D0 & 1) {
+    if (D_8020C03C & 0x80) {
+        if (D_80122488 & 1) {
             func_800AADA8_func_800B44D0();
         }
     }
@@ -1136,9 +1137,11 @@ void func_800B8580(void) {
     func_800ADAC4_func_800B8580(&D_80208290_func_800B8580, 0x10, 0x18, 0x14, 2, 0xFFFF);
 }
 
-extern int D_80208290_func_800B85C0;
+/* Converted wave175 w1 tranche 5: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+
 void func_800ADAC4_func_800B85C0();
-void func_800B85C0(void){ func_800ADAC4_func_800B85C0(&D_80208290_func_800B85C0,0xa,0x1a,0x1a,2,0xffff); }
+void func_800B85C0(void){ func_800ADAC4_func_800B85C0(&D_80208290,0xa,0x1a,0x1a,2,0xffff); }
 
 extern char D_80208290_func_800B8600[];
 void func_800ADAC4_func_800B8600();

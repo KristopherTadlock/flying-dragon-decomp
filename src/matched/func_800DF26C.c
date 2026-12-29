@@ -1,14 +1,12 @@
-typedef struct {
-    char pad[0x40];
-    unsigned char unk40;
-    char pad2[0x2FC - 0x41];
-} Entry;
-
-extern Entry D_8020AEA8[];
+/* Converted wave175 w1 tranche 5: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
 
 void func_800DF26C(int arg0, int arg1)
 {
-    Entry *p;
+    Struct_8020AEA8 *p;
 
     p = &D_8020AEA8[arg0];
     p->unk40 = 0;

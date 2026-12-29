@@ -135,14 +135,13 @@ void func_800CD438(s32 a) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f379F0/func_800CD49C.s")
 
-struct S_func_800CDB98 { char pad[0x54]; int f54; int f58; char pad2[8]; int f64; };
-struct T_func_800CDB98 { char pad[0xE8]; int fE8; char pad2[0xFC]; int f1E8; };
-extern struct S_func_800CDB98 D_8020FE80_func_800CDB98;
-extern struct T_func_800CDB98 D_80215BC0_func_800CDB98;
+/* Converted wave175 w1 tranche 5: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+
 void func_800CDB98(void) {
-    if (D_8020FE80_func_800CDB98.f54 == 0 && D_8020FE80_func_800CDB98.f64 < 2 && D_8020FE80_func_800CDB98.f58 == 2) {
-        D_80215BC0_func_800CDB98.fE8++;
-        D_80215BC0_func_800CDB98.f1E8++;
+    if (D_8020FE80.unk54 == 0 && D_8020FE80.unk64 < 2 && D_8020FE80.unk58 == 2) {
+        D_80215BC0.unkE8++;
+        D_80215BC0.unk1E8++;
     }
 }
 

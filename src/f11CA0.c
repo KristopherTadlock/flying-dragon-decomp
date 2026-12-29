@@ -110,7 +110,10 @@ void func_800A73C0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     D_8012A084_func_800A73C0 = 0;
 }
 
-extern int D_8020C104_func_800A75B4;extern int D_8013F974_func_800A75B4;void func_800A75B4(void){int y=D_8013F974_func_800A75B4;int x=D_8020C104_func_800A75B4;if(x!=0&&x<0xff&&(y&0x10001000))D_8020C104_func_800A75B4=0xff;}
+/* Converted wave175 w1 tranche 5: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+
+void func_800A75B4(void){int y=D_8013F974;int x=D_8020C104;if(x!=0&&x<0xff&&(y&0x10001000))D_8020C104=0xff;}
 
 extern int D_8020C03C_func_800A75F4;
 extern int D_8020C070_func_800A75F4;

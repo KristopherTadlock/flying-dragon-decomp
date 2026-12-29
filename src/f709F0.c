@@ -32,7 +32,67 @@ s32 func_801065F4(Pfs_func_801065F4 *pfs, U_func_801065F4 page, Bank_func_801065
     return count;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f709F0/func_80106790.s")
+  
+typedef struct { s32 unk0; s32 unk4; s32 unk8; char pad[0x50]; s32 unk5C; s32 unk60; u8 unk64; u8 unk65; } Pfs_func_80106790;
+typedef union { u16 h; struct { u8 hi; u8 lo; } b_func_80106790; } U_func_80106790;
+typedef struct { s32 unk0; u16 unk4; u8 unk6; u8 unk7; char unk8[0x18]; } Dir_func_80106790;
+s32 func_80106BE0(Pfs_func_80106790 *, u16, s32, char *, char *, s32 *);
+s32 func_80106968_func_80106790(Pfs_func_80106790 *, U_func_80106790 *, u8, u8, U_func_80106790 *);
+s32 func_8010E414_func_80106790(Pfs_func_80106790 *, U_func_80106790 *, u8, u8);
+s32 func_8010E940();
+s32 func_8010EB70(Pfs_func_80106790 *, s32);
+s32 func_8010E6F0();
+void func_80103C60_func_80106790(void *, s32);
+s32 func_80106790(Pfs_func_80106790 *pfs, u16 arg1, s32 arg2, char *arg3, char *arg4) {
+    s32 fileNo;
+    s32 ret;
+    U_func_80106790 table[128];
+    Dir_func_80106790 dir;
+    u8 page;
+    U_func_80106790 next;
+    u8 bank;
+    if (arg1 == 0 || arg2 == 0) {
+        return 5;
+    }
+    ret = func_80106BE0(pfs, arg1, arg2, arg3, arg4, &fileNo);
+    if (ret != 0) {
+        return ret;
+    }
+    if (pfs->unk65 != 0) {
+        ret = func_8010EB70(pfs, 0);
+        if (ret != 0) {
+            return ret;
+        }
+    }
+    ret = func_8010E940(pfs->unk4, pfs->unk8, (pfs->unk5C + fileNo) & 0xFFFF, &dir);
+    if (ret != 0) {
+        return ret;
+    }
+    for (bank = dir.unk6, page = dir.unk7; (s32)bank < pfs->unk64;) {
+        ret = func_8010E414_func_80106790(pfs, table, 0, bank);
+        if (ret != 0) {
+            return ret;
+        }
+        ret = func_80106968_func_80106790(pfs, table, page, bank, &next);
+        if (ret != 0) {
+            return ret;
+        }
+        ret = func_8010E414_func_80106790(pfs, table, 1, bank);
+        if (ret != 0) {
+            return ret;
+        }
+        if (next.h == 1) {
+            break;
+        }
+        bank = next.b_func_80106790.hi;
+        page = next.b_func_80106790.lo;
+    }
+    if ((s32)bank >= pfs->unk64) {
+        return 3;
+    }
+    func_80103C60_func_80106790(&dir, 0x20);
+    return func_8010E6F0(pfs->unk4, pfs->unk8, (pfs->unk5C + fileNo) & 0xFFFF, &dir, 0);
+}
 
   
 typedef struct { char pad[0x60]; s32 unk60; } S_func_80106968;

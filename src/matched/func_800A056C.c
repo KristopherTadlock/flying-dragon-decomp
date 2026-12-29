@@ -1,6 +1,9 @@
-extern int D_801276A0[][2];
-extern int D_80122420;
-extern int D_80122424;
+/* Converted wave175 w1 tranche 5: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
 int func_800967CC(int a0, int a1, int a2);
 void func_800ACBFC(int a0, int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9);
 int func_800A056C(int a0, int a1) {
