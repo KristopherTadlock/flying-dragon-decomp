@@ -2,7 +2,7 @@
 #include "structs.h"
 #include "globals.h"
 #include "prototypes.h"
-s32 func_80102070_func_801076F0(Struct_D_80129F40*,s32*,s32);
+s32 osRecvMesg_func_801076F0(Struct_D_80129F40*,s32*,s32);
 void func_80105620_func_801076F0(u8);
 s32 func_8010DA00_func_801076F0(s32, void*);
 void func_8010DB00_func_801076F0();
@@ -17,13 +17,14 @@ s32 func_8010DB44_func_801076F0(void);
 
 
 
-int func_801076F0(void *a) {
+/* osContStartQuery (osContStartQuery): Start an asynchronous controller query. */
+int osContStartQuery(void *a) {
     int ret = 0;
     func_8010DB00_func_801076F0();
     if (D_8020E920) {
         func_80105620_func_801076F0(0);
         ret = func_8010DA00_func_801076F0(1, ((char*)&D_8020E8E0));
-        func_80102070_func_801076F0(a, 0, 1);
+        osRecvMesg_func_801076F0(a, 0, 1);
     }
     ret = func_8010DA00_func_801076F0(0, ((char*)&D_8020E8E0));
     D_8020E920 = 0;

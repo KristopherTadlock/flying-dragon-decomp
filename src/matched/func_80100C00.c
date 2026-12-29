@@ -33,8 +33,8 @@ void func_80100C00(s32 arg0) {
                 angle -= 360.0;
             }
             angle = angle * 3.141592653589793 / 180.0;
-            x = func_80102420(angle) * dist;
-            z = func_80102590(angle) * dist;
+            x = cosf(angle) * dist;
+            z = sinf(angle) * dist;
             (D_8020AD5C->unk18) += x;
             (D_8020AD5C->unk100) += (D_8020AD60->unk14);
             (D_8020AD5C->unk20) += z;
@@ -45,7 +45,7 @@ void func_80100C00(s32 arg0) {
         (D_8020AD60->unk18) = 0.0f;
         (D_8020AD60->unk10) = (D_8020AD60->unk14) = (D_8020AD60->unk18);
     }
-    func_80102940(D_8013F808, (D_8020AD5C->unk18), (D_8020AD5C->unk100), (D_8020AD5C->unk20), &x, &y, &z);
+    guMtxXFMF(D_8013F808, (D_8020AD5C->unk18), (D_8020AD5C->unk100), (D_8020AD5C->unk20), &x, &y, &z);
     (D_8020AD5C->unk174) = x;
     (D_8020AD5C->unk176) = y;
     (D_8020AD5C->unk178) = z;

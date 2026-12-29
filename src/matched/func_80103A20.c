@@ -8,7 +8,8 @@
 
 
 
-void func_80103A20(int a0) {
+/* osViSetSpecialFeatures (func_80103A20): Set VI gamma/dither/divot special-feature bits. */
+void osViSetSpecialFeatures(int a0) {
     register int s;
     s = func_8010B2F0();
     if (a0 & 1) (D_801343B4->unkC) |= 8;

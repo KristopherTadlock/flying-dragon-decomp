@@ -3,9 +3,9 @@
 #include "globals.h"
 #include "prototypes.h"
 s32 func_8009BD00_func_8009C120();
-void func_801041D0_func_8009C120(Struct_D_8013431C*,s32,s32,s32,s32,s32);
-void func_80104320_func_8009C120(Struct_D_80134320*);
-s32 func_80102070_func_8009C174(Struct_D_80129F40*,s32*,s32);
+void osCreateThread_func_8009C120(Struct_D_8013431C*,s32,s32,s32,s32,s32);
+void osStartThread_func_8009C120(Struct_D_80134320*);
+s32 osRecvMesg_func_8009C174(Struct_D_80129F40*,s32*,s32);
 
 /* Converted wave176 w1 tranche 6: local typedefs/externs replaced by
    shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
@@ -27,8 +27,8 @@ void func_8009BCD0(void) {
 
 
 void func_8009C120(int arg0) {
-    func_801041D0_func_8009C120(&D_80146C50, 6, func_8009BD00_func_8009C120, arg0, &D_80148E08, 10);
-    func_80104320_func_8009C120(&D_80146C50);
+    osCreateThread_func_8009C120(&D_80146C50, 6, func_8009BD00_func_8009C120, arg0, &D_80148E08, 10);
+    osStartThread_func_8009C120(&D_80146C50);
 }
 
 /* Converted wave174 w1 tranche 4: local typedefs/externs replaced by
@@ -38,7 +38,7 @@ void func_8009C120(int arg0) {
 short func_8009C174(void) {
     short *p;
     p = 0;
-    func_80102070_func_8009C174(&D_80146C10, &p, 1);
+    osRecvMesg_func_8009C174(&D_80146C10, &p, 1);
     return *p;
 }
 

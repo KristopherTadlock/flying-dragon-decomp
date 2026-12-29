@@ -7,4 +7,5 @@
 #include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
  
-void func_80104080(unsigned char a) { register int s; s = func_8010B2F0(); if (a) (D_801343B4->unk0) |= 0x20; else (D_801343B4->unk0) &= ~0x20; func_8010B310(s); }
+/* osViBlack (func_80104080): Blank or unblank VI output. */
+void osViBlack(unsigned char a) { register int s; s = func_8010B2F0(); if (a) (D_801343B4->unk0) |= 0x20; else (D_801343B4->unk0) &= ~0x20; func_8010B310(s); }

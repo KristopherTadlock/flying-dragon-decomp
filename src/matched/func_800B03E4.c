@@ -52,5 +52,5 @@ void func_800B03E4(Struct_801224C0 *arg0) {
     }
     m1 = *(Struct_D_8016B468 *) ((u8 *) func_8011CA88((arg0->unkC), 0) + 0x110);
     m2 = *(Struct_D_8016B468 *) ((u8 *) func_8011CA88((arg0->unkC), 1) + 0x110);
-    func_801029E0(&m1, &m2, &((char*)((char*)(arg0)+0x214))[0]);
+    guMtxCatF(&m1, &m2, &((char*)((char*)(arg0)+0x214))[0]);
 }

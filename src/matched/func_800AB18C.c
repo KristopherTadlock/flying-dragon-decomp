@@ -21,9 +21,9 @@ void *func_800AB18C(Struct_D_80200AD8 **arg0) {
         for (i = 0; i < 30; i++) {
             q = ((char*)&D_80200AE8 + (i) * 20);
             func_80107DA0(((char*)&D_80200AFC + (i) * 20), q);
-            (*((s32*)((char*)(((char*)&D_80200AE8+(i)*20))+0x10))) = func_80107BB0(0, 0, ((char*)&D_801841F0), 1, 0x1000);
+            (*((s32*)((char*)(((char*)&D_80200AE8+(i)*20))+0x10))) = alHeapAlloc(0, 0, ((char*)&D_801841F0), 1, 0x1000);
         }
-        (*((s32*)((char*)(((char*)&D_80200AE8+(i)*20))+0x10))) = func_80107BB0(0, 0, ((char*)&D_801841F0), 1, 0x1000);
+        (*((s32*)((char*)(((char*)&D_80200AE8+(i)*20))+0x10))) = alHeapAlloc(0, 0, ((char*)&D_801841F0), 1, 0x1000);
     }
     *arg0 = &D_80200AD8;
     return (void *)func_800AAFF0;

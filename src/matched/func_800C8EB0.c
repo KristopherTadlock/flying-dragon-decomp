@@ -21,9 +21,9 @@ void func_800C8EB0(char *arg0, char *arg1, float arg2) {
         arg2 -= 180.0f;
     }
     arg2 = (float)((double)arg2 * D_80135BB0 / D_80135BB8);
-    s = func_80102590(arg2);
-    (*((f32*)((char*)(arg1)))) += z * s - x * func_80102420(arg2);
+    s = sinf(arg2);
+    (*((f32*)((char*)(arg1)))) += z * s - x * cosf(arg2);
     (*((f32*)((char*)(arg1)+0x4))) += (*((f32*)((char*)(arg0)+0x4)));
-    s = func_80102590(arg2);
-    (*((f32*)((char*)(arg1)+0x8))) += z * func_80102420(arg2) + x * s;
+    s = sinf(arg2);
+    (*((f32*)((char*)(arg1)+0x8))) += z * cosf(arg2) + x * s;
 }

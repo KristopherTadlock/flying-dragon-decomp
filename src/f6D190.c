@@ -2,15 +2,16 @@
 #include "structs.h"
 #include "globals.h"
 #include "prototypes.h"
-f32 func_80102590_func_80102750(f32);
-f32 func_80102420_func_80102750(f32);
-s32 func_80103820_func_80102750(f32 (*)[4]);
-void func_8010BE00_func_80102750(f32*, f32*, f32*);
+f32 sinf_func_80102750(f32);
+f32 cosf_func_80102750(f32);
+s32 guMtxIdentF_func_80102750(f32 (*)[4]);
+void guNormalize_func_80102750(f32*, f32*, f32*);
 
 /* Converted wave180 w1 tranche 10: local typedefs/externs replaced by
    shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
-float func_80102590(float arg0) {
+/* sinf (sinf): Single-precision sine, argument in radians. */
+float sinf(float arg0) {
     int ix; int i;
     int n;
     double x;
@@ -55,15 +56,16 @@ float func_80102590(float arg0) {
    shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
    
-void func_80102750(f32 mf[4][4],f32 a,f32 x,f32 y,f32 z){ f32 s; f32 c; f32 xy; f32 yz; volatile f32 zx; D_8020C320=D_80136EC0;
- func_8010BE00_func_80102750(&x,&y,&z);
+/* guRotateF (guRotateF): Build a float rotation matrix for angle degrees about an axis. */
+void guRotateF(f32 mf[4][4],f32 a,f32 x,f32 y,f32 z){ f32 s; f32 c; f32 xy; f32 yz; volatile f32 zx; D_8020C320=D_80136EC0;
+ guNormalize_func_80102750(&x,&y,&z);
  a*=D_8020C320;
- s=func_80102590_func_80102750(a);
- c=func_80102420_func_80102750(a);
+ s=sinf_func_80102750(a);
+ c=cosf_func_80102750(a);
  xy=x*y*(1.0f-c);
  yz=y*z*(1.0f-c);
  zx=z*x*(1.0f-c);
- func_80103820_func_80102750(mf);
+ guMtxIdentF_func_80102750(mf);
  mf[0][0]=(1.0f-x*x)*c+x*x;
  mf[2][1]=yz-x*s;
  mf[1][2]=yz+x*s;

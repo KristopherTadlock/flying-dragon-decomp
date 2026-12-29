@@ -10,7 +10,8 @@ void func_8010B310_func_801040F0(s32);
 
 
 
-void func_801040F0(int a0, int a1, int a2) {
+/* osViSetEvent (osViSetEvent): Register the queue/message sent on VI retrace. */
+void osViSetEvent(int a0, int a1, int a2) {
     register int mask = func_8010B2F0_func_801040F0();
     D_801343B4->unk10 = a0;
     D_801343B4->unk14 = a1;

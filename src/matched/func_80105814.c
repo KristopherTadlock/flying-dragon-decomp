@@ -6,7 +6,8 @@
 #include "globals.h"
 #include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
-void func_80105814(Struct_D_8012E908*arg0){int i;
+/* osContGetReadData (func_80105814): Collect button/stick data from a controller read. */
+void osContGetReadData(Struct_D_8012E908*arg0){int i;
 Struct_D_8012AB10 temp;
 Struct_D_8012AB10*src=((Struct_D_8012AB10*)&D_8020E8E0);
 for(i=0;

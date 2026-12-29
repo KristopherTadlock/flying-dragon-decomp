@@ -11,6 +11,17 @@
 /* libultra display-list command; D_801696C8 is Gfx* (w0/w1 in matched code) */
 typedef struct Gfx { s32 w0; s32 w1; } Gfx;
 
+/* libultra message queue (wave184): field offsets proven by
+   osCreateMesgQueue/osSendMesg/osRecvMesg/osJamMesg bodies. */
+typedef struct OSMesgQueue {
+    void *mtqueue;                    /* +0x0 threads waiting to receive */
+    void *fullqueue;                  /* +0x4 threads waiting to send */
+    s32 validCount;                   /* +0x8 messages currently queued */
+    s32 first;                        /* +0xC index of oldest message */
+    s32 msgCount;                     /* +0x10 capacity of msg buffer */
+    void **msg;                       /* +0x14 message buffer */
+} OSMesgQueue;
+
 /* ==== Struct_801224C0: D_801224C0 (pointer variable, heap) ====
    D_801224C0 is a pointer to 2 heap elements (func_800DC350: AD5C=base+arg0, AD6C=base+arg1; stride 0x2D8 from /0x2D8 index math and +0x2D8 second-element access)
    anchors ['D_801224C0', 'D_8020AD5C', 'D_8020AD6C'], 565 field obs (375 accessed), 25 folded from 2nd element, 97 fields kept, 8 demoted overlaps, 22 offset conflicts */

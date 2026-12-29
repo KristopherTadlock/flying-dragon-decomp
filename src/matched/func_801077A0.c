@@ -27,9 +27,9 @@ int func_801077A0(Struct_D_8012C3C4 *s, int a1) {
     }
     D_8020E920 = 0xFE;
     func_8010DA00(1, ((char*)&D_8020E970 + ((s->unk8)) * 64));
-    func_80102070((s->unk4), 0, 1);
+    osRecvMesg((s->unk4), 0, 1);
     func_8010DA00(0, ((char*)&D_8020E970 + ((s->unk8)) * 64));
-    func_80102070((s->unk4), 0, 1);
+    osRecvMesg((s->unk4), 0, 1);
     ret = p[2] & 0xC0;
     if (ret == 0) {
         if (a1 == 0) {

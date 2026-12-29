@@ -13,21 +13,21 @@ void func_8009B8E0(char *arg0) {
     void *sp44; char *sp40;
     sp44 = 0; sp40 = 0;
     while (1) {
-        func_80102070(((char*)((char*)(arg0)+0x3C)), &sp40, 1);
+        osRecvMesg(((char*)((char*)(arg0)+0x3C)), &sp40, 1);
         func_8009BA34(arg0, sp40);
         if ((*((s32*)((char*)(arg0)+0x670))) != 0) {
             (*((char**)((char*)(arg0)+0x674))) = sp40;
-            func_80102070(((char*)((char*)(arg0)+0x11C)), (char **)&sp44, 1);
+            osRecvMesg(((char*)((char*)(arg0)+0x11C)), (char **)&sp44, 1);
             (*((char**)((char*)(arg0)+0x674))) = 0;
         }
         (*((s32*)((char*)(arg0)+0x66C))) = (s32)sp40;
         func_801047AC((char *)sp40 + 0x10);
         func_8010493C((char *)sp40 + 0x10);
-        func_80102070(((char*)((char*)(arg0)+0xAC)), (char **)&sp44, 1);
+        osRecvMesg(((char*)((char*)(arg0)+0xAC)), (char **)&sp44, 1);
         (*((s32*)((char*)(arg0)+0x66C))) = 0;
-        func_80102070(((char*)((char*)(arg0)+0xE4)), (char **)&sp44, 1);
-        if ((*((s32*)((char*)(arg0)+0x678))) != 0) { func_80104080(0); (*((s32*)((char*)(arg0)+0x678))) = 0; }
-        if ((*((s32*)((char*)(sp40)+0x8))) & 0x40) func_80104980((*((s32*)((char*)(sp40)+0xC))));
-        func_80104470((*((s32*)((char*)(sp40)+0x50))), (*((s32*)((char*)(sp40)+0x54))), 1);
+        osRecvMesg(((char*)((char*)(arg0)+0xE4)), (char **)&sp44, 1);
+        if ((*((s32*)((char*)(arg0)+0x678))) != 0) { osViBlack(0); (*((s32*)((char*)(arg0)+0x678))) = 0; }
+        if ((*((s32*)((char*)(sp40)+0x8))) & 0x40) osViSwapBuffer((*((s32*)((char*)(sp40)+0xC))));
+        osSendMesg((*((s32*)((char*)(sp40)+0x50))), (*((s32*)((char*)(sp40)+0x54))), 1);
     }
 }

@@ -45,8 +45,11 @@ extern char D_8DBA30[];                             /* 1 decls; */
 extern char D_0091EE20[];                           /* 1 decls; */
 extern char D_00925C40[];                           /* 1 decls; */
 extern s32 D_80000300;                              /* 1 decls; */
+extern s32 osTvType;                              /* 1 decls; */ /* canonical name for D_80000300 (wave184) */
 extern s32 D_8000030C;                              /* 1 decls; */
+extern s32 osResetType;                              /* 1 decls; */ /* canonical name for D_8000030C (wave184) */
 extern char D_8000031C[];                           /* 1 decls; */
+extern char osAppNMIBuffer[];                           /* 1 decls; */ /* canonical name for D_8000031C (wave184) */
 extern s32 D_8010BC70;                              /* 1 decls; */
 extern s32 D_80122420;                              /* 15 decls; */
 extern s32 D_80122424;                              /* 15 decls; */
@@ -302,6 +305,7 @@ extern char D_80133480[];                           /* 1 decls; */
 extern char D_80133A70[];                           /* 1 decls; */
 extern char D_80133D40[];                           /* 1 decls; */
 extern s32 D_80134298;                              /* 2 decls; */
+extern s32 osClockRate;                              /* 2 decls; */ /* canonical name for D_80134298 (wave184) */
 extern s32 D_801342A0;                              /* 3 decls; conflicts: signedness/type; */
 extern Struct_D_801342B0 D_801342B0;                /* 3 decls; conflicts: struct-vs-scalar/array-view; */
 extern s32 D_801342B8;                              /* 1 decls; */
@@ -314,6 +318,7 @@ extern s32 D_80134310;                              /* 1 decls; */
 extern Struct_D_80134318 *D_80134318;               /* 4 decls; conflicts: pointer-vs-value,struct-vs-scalar/array-view; */
 extern Struct_D_8013431C *D_8013431C;               /* 2 decls; */
 extern Struct_D_80134320 *D_80134320;               /* 7 decls; conflicts: struct-vs-scalar/array-view; */
+extern Struct_D_80134320 *__osRunningThread;               /* 7 decls; conflicts: struct-vs-scalar/array-view; */ /* canonical name for D_80134320 (wave184) */
 extern Struct_D_80134350 D_80134350;                /* 1 decls; */
 extern Struct_D_801343B0 *D_801343B0;               /* 4 decls; conflicts: pointer-vs-value,struct-vs-scalar/array-view; */
 extern Struct_D_801343B4 *D_801343B4;               /* 9 decls; */

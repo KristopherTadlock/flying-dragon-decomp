@@ -11,26 +11,27 @@
 
 
 
-int func_80102070(Struct_D_80129F40 *a0, int *a1, int a2) {
+/* osRecvMesg (func_80102070): Receive a message from a queue, blocking if empty and flag set. */
+int osRecvMesg(Struct_D_80129F40 *a0, int *a1, int a2) {
     register int s0;
     register void *s1;
     s0 = func_8010B2F0();
-    while ((*((s32*)((char*)(a0)+0x8))) == 0) {
+    while (((OSMesgQueue *)a0)->validCount == 0) {
         if (a2 == 0) {
             func_8010B310(s0);
             return -1;
         }
-        (*((s16*)((char*)(D_80134320)+0x10))) = 8;
+        (*((s16*)((char*)(__osRunningThread)+0x10))) = 8;
         func_8010B99C(a0);
     }
     if (a1 != 0) {
-        *a1 = (*((s32**)((char*)(a0)+0x14)))[(*((s32*)((char*)(a0)+0xC)))];
+        *a1 = (int)((OSMesgQueue *)a0)->msg[((OSMesgQueue *)a0)->first];
     }
-    (*((s32*)((char*)(a0)+0xC))) = ((*((s32*)((char*)(a0)+0xC))) + 1) % (*((s32*)((char*)(a0)+0x10)));
-    (*((s32*)((char*)(a0)+0x8)))--;
-    if ((*((void**)((char*)((*((char**)((char*)(a0)+0x4))))))) != 0) {
+    ((OSMesgQueue *)a0)->first = (((OSMesgQueue *)a0)->first + 1) % ((OSMesgQueue *)a0)->msgCount;
+    ((OSMesgQueue *)a0)->validCount--;
+    if (*((void **)((OSMesgQueue *)a0)->fullqueue) != 0) {
         s1 = func_8010BAE4((char *)a0 + 4);
-        func_80104320(s1);
+        osStartThread(s1);
     }
     func_8010B310(s0);
     return 0;

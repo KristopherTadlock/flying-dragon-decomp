@@ -40,7 +40,7 @@ int func_8010D1D0(Struct_D_801342D0 *handle, int direction, u32 devAddr, void *d
         }
         ((Struct_D_801342D0**)&D_801342D0)[domain] = handle;
     }
-    *(volatile u32 *)0xA4600000 = func_80104C50(dramAddr);
+    *(volatile u32 *)0xA4600000 = osVirtualToPhysical(dramAddr);
     *(volatile u32 *)0xA4600004 = ((*((u32*)((char*)(handle)+0xC))) | devAddr) & 0x1FFFFFFF;
     switch (direction) {
     case 0:

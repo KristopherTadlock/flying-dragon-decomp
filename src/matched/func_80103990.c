@@ -6,11 +6,12 @@
 #include "globals.h"
 #include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
-void func_80103990(char *a0, int a1, int a2) {
-    (*((void**)((char*)(a0)))) = &D_80134310;
-    (*((void**)((char*)(a0)+0x4))) = &D_80134310;
-    (*((s32*)((char*)(a0)+0x8))) = 0;
-    (*((s32*)((char*)(a0)+0xC))) = 0;
-    (*((s32*)((char*)(a0)+0x10))) = a2;
-    (*((s32*)((char*)(a0)+0x14))) = a1;
+/* osCreateMesgQueue (func_80103990): Initialise a message queue over a caller-supplied buffer. */
+void osCreateMesgQueue(char *a0, int a1, int a2) {
+    ((OSMesgQueue *)a0)->mtqueue = &D_80134310;
+    ((OSMesgQueue *)a0)->fullqueue = &D_80134310;
+    ((OSMesgQueue *)a0)->validCount = 0;
+    ((OSMesgQueue *)a0)->first = 0;
+    ((OSMesgQueue *)a0)->msgCount = a2;
+    ((OSMesgQueue *)a0)->msg = (void **)a1;
 }

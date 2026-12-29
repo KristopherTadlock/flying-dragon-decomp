@@ -57,12 +57,12 @@ void func_800B2C98(void) {
                 if (func_800B3578() != 0) {
                     break;
                 }
-                func_80103450(0, 0xF);
+                osSetThreadPri(0, 0xF);
                 func_800B3844(1);
                 func_800C7D1C();
                 func_800FFA98();
                 func_80097A98();
-                func_80103450(0, 5);
+                osSetThreadPri(0, 5);
                 if ((*((s32*)&D_8013F974)) & 0x10001000) {
                     break;
                 }

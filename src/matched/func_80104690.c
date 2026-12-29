@@ -11,12 +11,12 @@ Struct_D_8020D5D0 *func_80104690(void *a0) {
     Struct_D_8020D5D0 *p;
     p = &D_8020D5D0;
     func_8010C710(a0, p, 0x40);
-    if (p->unk10) p->unk10 = func_80104C50(p->unk10);
-    if (p->unk18) p->unk18 = func_80104C50(p->unk18);
-    if (p->unk20) p->unk20 = func_80104C50(p->unk20);
-    if (p->unk28) p->unk28 = func_80104C50(p->unk28);
-    if (p->unk2C) p->unk2C = func_80104C50(p->unk2C);
-    if (p->unk30) p->unk30 = func_80104C50(p->unk30);
-    if (p->unk38) p->unk38 = func_80104C50(p->unk38);
+    if (p->unk10) p->unk10 = osVirtualToPhysical(p->unk10);
+    if (p->unk18) p->unk18 = osVirtualToPhysical(p->unk18);
+    if (p->unk20) p->unk20 = osVirtualToPhysical(p->unk20);
+    if (p->unk28) p->unk28 = osVirtualToPhysical(p->unk28);
+    if (p->unk2C) p->unk2C = osVirtualToPhysical(p->unk2C);
+    if (p->unk30) p->unk30 = osVirtualToPhysical(p->unk30);
+    if (p->unk38) p->unk38 = osVirtualToPhysical(p->unk38);
     return p;
 }

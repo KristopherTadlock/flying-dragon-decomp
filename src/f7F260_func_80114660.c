@@ -14,10 +14,11 @@ void func_8010B99C_func_80114660(void*);
 
 
 
-void func_80114660(void) {
+/* osYieldThread (osYieldThread): Yield the CPU to the next runnable thread. */
+void osYieldThread(void) {
     register int s;
     s = func_8010B2F0_func_80114660();
-    (*((s16*)((char*)(D_80134320)+0x10))) = 2;
+    (*((s16*)((char*)(__osRunningThread)+0x10))) = 2;
     func_8010B99C_func_80114660(((s32*)&D_80134318));
     func_8010B310_func_80114660(s);
 }

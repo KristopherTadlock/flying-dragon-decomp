@@ -5,6 +5,7 @@
 #include "globals.h"
 #include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
-int func_8010C700(void) {
+/* osSpGetStatus (func_8010C700): Read the SP status register. */
+int osSpGetStatus(void) {
     return *(volatile int *)0xA4040010;
 }

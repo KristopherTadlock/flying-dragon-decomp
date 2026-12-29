@@ -38,7 +38,7 @@ void func_8010C05C(void) {
         (*((Struct_D_801343C0**)((char*)(node)))) = 0;
         (*((Struct_D_801343C0**)((char*)(node)+0x4))) = 0;
         if ((node->unk18) != 0) {
-            func_80104470((node->unk18), (*((s32*)((char*)(node)+0x1C))), 0);
+            osSendMesg((node->unk18), (*((s32*)((char*)(node)+0x1C))), 0);
         }
         if ((node->unk8) != 0) {
             (node->unk10) = (node->unk8);

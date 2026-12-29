@@ -14,7 +14,7 @@ int func_8010D0F0(int dir, unsigned int dev, void *dram, unsigned int size) {
     while (st & 3) {
         st = (*((volatile u32*)((char*)(((char *)0xA4600000))+0x10)));
     }
-    (*((volatile u32*)((char*)(((char *)0xA4600000))))) = func_80104C50(dram);
+    (*((volatile u32*)((char*)(((char *)0xA4600000))))) = osVirtualToPhysical(dram);
     (*((volatile u32*)((char*)(((char *)0xA4600000))+0x4))) = (osRomBase | dev) & 0x1FFFFFFF;
     switch (dir) {
     case 0:

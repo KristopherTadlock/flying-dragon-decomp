@@ -18,7 +18,7 @@
  * address is load-bearing for matching; D_801342F0 extern decl
  * retained for reference. */
 
-void *func_80107BB0(s32, s32, s32, s32, s32);
+void *alHeapAlloc(s32, s32, s32, s32, s32);
 void func_801118AC(void *, void *, s32);
 void func_80113260(void *, char *);
 void func_801116FC(void *, void *, s32);
@@ -43,12 +43,12 @@ static void func_8010AC14(char *s, Struct_D_8012C3C4 *t) {
     (*((s32*)((char*)(s)+0x44))) = (t->unk0);
     (*((s32*)((char*)(s)+0x3C))) = -1;
     (*((s32*)((char*)(s)+0x48))) = 16000;
-    p = func_80107BB0(0, 0, (t->unk8), 1, (t->unk0) * 48);
+    p = alHeapAlloc(0, 0, (t->unk8), 1, (t->unk0) * 48);
     (*((s32*)((char*)(s)+0x40))) = (s32)p;
     for (i = 0; i < (u32)(t->unk0); i++) {
         *(s32 *)(p + i * 48 + 28) = 0;
     }
-    func_801118AC(&(((char*)((char*)(s)+0x14))[0]), func_80107BB0(0, 0, (t->unk8), 1, (t->unk4) * 28), (t->unk4));
+    func_801118AC(&(((char*)((char*)(s)+0x14))[0]), alHeapAlloc(0, 0, (t->unk8), 1, (t->unk4) * 28), (t->unk4));
     { void *g = *(void **)0x801342F0; (*((s32*)((char*)(s)))) = 0;
     (*((void**)((char*)(s)+0x8))) = func_8010A6CC;
     (*((void**)((char*)(s)+0x4))) = s;

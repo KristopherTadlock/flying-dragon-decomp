@@ -14,5 +14,5 @@ void func_8010D080(void) {
     if (D_801343D0 == 0) {
         func_8010D030();
     }
-    func_80102070(((s32*)&D_8020EAC8), &x, 1);
+    osRecvMesg(((s32*)&D_8020EAC8), &x, 1);
 }

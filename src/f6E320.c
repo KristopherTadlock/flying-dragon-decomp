@@ -2,14 +2,15 @@
 #include "structs.h"
 #include "globals.h"
 #include "prototypes.h"
-s32 func_80103720_func_801038A8(f32 (*)[4],char*);
-s32 func_80103820_func_801038A8(f32 (*)[4]);
+s32 guMtxF2L_func_801038A8(f32 (*)[4],char*);
+s32 guMtxIdentF_func_801038A8(f32 (*)[4]);
 
 /* Converted wave179 w1 tranche 9: local struct/extern views replaced
    by shared headers; unanchored/named fields via canonical unkXX or
    byte-offset exception views. Local prototypes kept. */
 
-s32 func_80103720(float mf[4][4], char *m) {
+/* guMtxF2L (guMtxF2L): Convert a float 4x4 matrix to fixed-point Mtx form. */
+s32 guMtxF2L(float mf[4][4], char *m) {
     int *ip;
     int *fp;
     int i;
@@ -31,7 +32,8 @@ s32 func_80103720(float mf[4][4], char *m) {
 /* Converted wave179 w1 tranche 9: local typedefs/externs replaced by
    shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
-s32 func_80103820(float m[4][4]) {
+/* guMtxIdentF (guMtxIdentF): Set a float 4x4 matrix to identity. */
+s32 guMtxIdentF(float m[4][4]) {
     int i;
     int j;
     for (i = 0; i < 4; i++) {
@@ -46,10 +48,11 @@ s32 func_80103820(float m[4][4]) {
 
 
 
-int func_801038A8(int a) {
+/* guMtxIdent (guMtxIdent): Fixed-point identity matrix. */
+int guMtxIdent(int a) {
     char buf[0x40];
-    func_80103820_func_801038A8(buf);
-    return func_80103720_func_801038A8(buf, a);
+    guMtxIdentF_func_801038A8(buf);
+    return guMtxF2L_func_801038A8(buf, a);
 }
 
 /* NON_MATCHING candidate (wave184 w5) -- NOT matched. Piece: src/f6E320.c.

@@ -16,7 +16,7 @@ void * func_800ACC84();             /* extern */
 void * func_800ADEA8(); /* extern */
 void * func_800AE19C();               /* extern */
 void * func_800AE274();             /* extern */
-void func_80103450();            /* extern */
+void osSetThreadPri();            /* extern */
 int func_801045C0();                            /* extern */
 
 void func_8009FD04(void) {
@@ -25,7 +25,7 @@ void func_8009FD04(void) {
     char *temp_v0;
     char *temp_v1;
 
-    func_80103450(0, 0xA);
+    osSetThreadPri(0, 0xA);
     (*((void**)&D_801696C8)) = (D_801696CC << 0xE) + ((char*)&D_801490C8);
     sp44 = (D_801696CC * 0x58) + ((char*)&D_80148E08);
     func_8009CB00(3);
@@ -115,6 +115,6 @@ void func_8009FD04(void) {
     }
     func_8009D438(((u16*)&D_80122450), 0x40);
     if (D_80123134 != 0) {
-        func_80103450(0, 0x37);
+        osSetThreadPri(0, 0x37);
     }
 }

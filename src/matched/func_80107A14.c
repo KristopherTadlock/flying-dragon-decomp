@@ -9,7 +9,8 @@
 
 
 
-int func_80107A14(int a0, char *s, int a2) {
+/* osPfsInit (func_80107A14): Initialise a Controller Pak (PFS) handle. */
+int osPfsInit(int a0, char *s, int a2) {
     int v;
     unsigned char buf[0x20];
     (*((s32*)((char*)(s)+0x4))) = a0;

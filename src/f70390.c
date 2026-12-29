@@ -3,7 +3,7 @@
 #include "globals.h"
 #include "prototypes.h"
 void func_801058A0_func_80105790(void);
-s32 func_80102070_func_80105790(Struct_D_80129F40*,s32*,s32);
+s32 osRecvMesg_func_80105790(Struct_D_80129F40*,s32*,s32);
 s32 func_8010DA00_func_80105790(s32, void*);
 void func_8010DB00_func_80105790();
 s32 func_8010DB44_func_80105790(void);
@@ -16,13 +16,14 @@ s32 func_8010DB44_func_80105790(void);
 
 
 
-int func_80105790(int a) {
+/* osContStartReadData (osContStartReadData): Start an asynchronous controller read. */
+int osContStartReadData(int a) {
     int r;
     func_8010DB00_func_80105790(a);
     if (D_8020E920 != 1) {
         func_801058A0_func_80105790();
         func_8010DA00_func_80105790(1, &D_8020E8E0);
-        func_80102070_func_80105790(a, 0, 1);
+        osRecvMesg_func_80105790(a, 0, 1);
     }
     r = func_8010DA00_func_80105790(0, &D_8020E8E0);
     D_8020E920 = 1;
@@ -34,7 +35,8 @@ int func_80105790(int a) {
    by shared headers; unanchored/named fields via canonical unkXX or
    byte-offset exception views. Local prototypes kept. */
 
-void func_80105814(Struct_D_8012E908*arg0){int i;
+/* osContGetReadData (osContGetReadData): Collect button/stick data from a controller read. */
+void osContGetReadData(Struct_D_8012E908*arg0){int i;
 Struct_D_8012AB10 temp;
 Struct_D_8012AB10*src=((Struct_D_8012AB10*)&D_8020E8E0);
 for(i=0;

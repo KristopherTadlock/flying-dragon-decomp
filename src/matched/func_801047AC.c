@@ -24,7 +24,7 @@ void func_801047AC(char *s) {
         }
     }
     func_8010B270(q, 0x40);
-    func_8010C6F0(0x2B00);
+    osSpSetStatus(0x2B00);
     while (func_8010CA20(0x4001000) == -1) {
     }
     while (func_8010CA60(1, 0x4000FC0, q, 0x40) == -1) {

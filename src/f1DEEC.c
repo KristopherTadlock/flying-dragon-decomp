@@ -128,7 +128,7 @@ void func_800B3508(void) {
    byte-offset exception views. Local prototypes kept. */
 
 void func_80098E8C_func_800B35FC();
-void func_80103450_func_800B35FC();
+void osSetThreadPri_func_800B35FC();
 void func_800B6688_func_800B35FC();
 s32 func_800C8BE8_func_800B35FC();
 void func_800AFB10_func_800B35FC();
@@ -143,7 +143,7 @@ s32 func_800B35FC_func_800B35FC(s32 arg) {
     func_80098E8C_func_800B35FC(arg);
     D_8016B514 = 0;
     D_80209048 = 1;
-    func_80103450_func_800B35FC(0, 0xF);
+    osSetThreadPri_func_800B35FC(0, 0xF);
     func_800B6688_func_800B35FC();
     func_800C8BE8_func_800B35FC();
     (D_801224C0->unk104) &= ~0x20000000;
@@ -177,7 +177,7 @@ s32 func_800B35FC_func_800B35FC(s32 arg) {
             }
         }
     }
-    func_80103450_func_800B35FC(0, 5);
+    osSetThreadPri_func_800B35FC(0, 5);
     D_80209048 = 0;
     D_80208FA0 = 2;
     return ret;

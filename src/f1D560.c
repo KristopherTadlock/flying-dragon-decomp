@@ -26,7 +26,7 @@ char* func_800C0A68_func_800B2C98(s32);
 void func_800C1A64_func_800B2C98(char*);
 void func_800C7D1C_func_800B2C98(void);
 void func_800FFA98_func_800B2C98(void);
-void func_80103450_func_800B2C98(Struct_D_80134320*, int);
+void osSetThreadPri_func_800B2C98(Struct_D_80134320*, int);
 
 /* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
    shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
@@ -201,12 +201,12 @@ void func_800B2C98(void) {
                 if (func_800B3578() != 0) {
                     break;
                 }
-                func_80103450_func_800B2C98(0, 0xF);
+                osSetThreadPri_func_800B2C98(0, 0xF);
                 func_800B3844_func_800B2C98(1);
                 func_800C7D1C_func_800B2C98();
                 func_800FFA98_func_800B2C98();
                 func_80097A98_func_800B2C98();
-                func_80103450_func_800B2C98(0, 5);
+                osSetThreadPri_func_800B2C98(0, 5);
                 if ((*((s32*)&D_8013F974)) & 0x10001000) {
                     break;
                 }

@@ -5,7 +5,7 @@
 s32 func_8011CBAC_func_800B035C();
 s32 func_8011CC2C_func_800B035C();
 void func_80099F88_func_800B03E4(Struct_801224C0*,Struct_801224C0*);
-void func_801029E0_func_800B03E4(f32 (*)[4],f32 (*)[4],f32 (*)[4]);
+void guMtxCatF_func_800B03E4(f32 (*)[4],f32 (*)[4],f32 (*)[4]);
 s32 func_8011CA88_func_800B03E4(s32,s16);
 void func_8011CCAC_func_800B03E4(s32);
 s32 func_8011D0F0_func_800B03E4();
@@ -136,7 +136,7 @@ void func_800B03E4(Struct_801224C0 *arg0) {
     }
     m1 = *(Struct_D_8016B468 *) ((u8 *) func_8011CA88_func_800B03E4((arg0->unkC), 0) + 0x110);
     m2 = *(Struct_D_8016B468 *) ((u8 *) func_8011CA88_func_800B03E4((arg0->unkC), 1) + 0x110);
-    func_801029E0_func_800B03E4(&m1, &m2, &((char*)((char*)(arg0)+0x214))[0]);
+    guMtxCatF_func_800B03E4(&m1, &m2, &((char*)((char*)(arg0)+0x214))[0]);
 }
 
 /* Converted wave173 w1 tranche 3: local typedefs/externs replaced by

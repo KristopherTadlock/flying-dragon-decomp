@@ -11,7 +11,8 @@ void func_8010B310_func_801041D0(s32);
 
 
 
-void func_801041D0(Struct_D_8013431C*s,int a1,int a2,int a3,int a4,int a5){
+/* osCreateThread (osCreateThread): Initialise a thread context and link it into the thread list. */
+void osCreateThread(Struct_D_8013431C*s,int a1,int a2,int a3,int a4,int a5){
 register int v;
 unsigned int local;
 (s->unk14)=a1;

@@ -3,7 +3,7 @@
 #include "globals.h"
 #include "prototypes.h"
 f32 func_800AF910_func_8009A498(f32, f32);
-void func_80102940_func_8009A498(f32 (*)[4],f32,f32,f32,f32*,f32*,f32*);
+void guMtxXFMF_func_8009A498(f32 (*)[4],f32,f32,f32,f32*,f32*,f32*);
 void func_800AF820_func_8009AB68();
 void func_8009AD84_func_8009AC04(s16, s16, s32, u8, u8, u8, u8);
 void func_800AF450_func_8009AC04(s32, s32, s32);
@@ -24,8 +24,8 @@ f32 func_8009A498(char *arg0) {
     if ((*((s16*)((char*)(arg0)+0x256)) == (*((s16*)((char*)(arg0)+0x254))))) {
         return 0.0f;
     }
-    func_80102940_func_8009A498(((char*)((char*)(arg0)+0x1D4)), 100.0f, 100.0f, 0.0f, &sp44, &sp40, &sp3C);
-    func_80102940_func_8009A498(((char*)((char*)(arg0)+0x214)), 100.0f, 100.0f, 0.0f, &sp38, &sp34, &sp30);
+    guMtxXFMF_func_8009A498(((char*)((char*)(arg0)+0x1D4)), 100.0f, 100.0f, 0.0f, &sp44, &sp40, &sp3C);
+    guMtxXFMF_func_8009A498(((char*)((char*)(arg0)+0x214)), 100.0f, 100.0f, 0.0f, &sp38, &sp34, &sp30);
     sp2C = func_800AF910_func_8009A498(sp3C, sp44) * D_801349A8;
     y = sp2C - (f32)(func_800AF910_func_8009A498(sp30, sp38) * D_801349B0);
     sp40 = y;

@@ -6,8 +6,9 @@
 #include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
 
-int func_80103404(void *a0, f32 a1, f32 a2, f32 a3) {
+/* guScale (func_80103404): Fixed-point wrapper around guScaleF. */
+int guScale(void *a0, f32 a1, f32 a2, f32 a3) {
     f32 buf[4][4];
-    func_801033B0(buf, a1, a2, a3);
-    return func_80103720(buf, a0);
+    guScaleF(buf, a1, a2, a3);
+    return guMtxF2L(buf, a0);
 }

@@ -7,10 +7,10 @@
 
   
 void func_800AABF0(void*a){
-func_801041D0(D_80182038,
+osCreateThread(D_80182038,
 2,
 func_800AA344,
 a,
 D_801841E8,
 0x73);
-func_80104320(D_80182038);}
+osStartThread(D_80182038);}

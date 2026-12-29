@@ -29,7 +29,7 @@ extern u8 *D_80375D48[];
 extern s32 D_80375D68[];
 extern s32 D_80375D78[];
 extern s32 D_80375D88[];
-extern void func_80103450(s32, s32);
+extern void osSetThreadPri(s32, s32);
 extern void func_8009CB00(s32);
 extern void func_801045C0(void);
 extern void func_8009C1A8(u8 *, struct Gfx *, s32, s32, s32);
@@ -44,7 +44,7 @@ void func_80368600(void) {
     s32 *s0;
     struct Gfx *p;
     struct Gfx *base;
-    func_80103450(0, 0xA);
+    osSetThreadPri(0, 0xA);
     if (D_8016B328.unk10 != 0) {
         D_801696C8 = D_8016B374;
         sp34 = D_80148E08 + D_801696CC * 0x58;
@@ -141,5 +141,5 @@ void func_80368600(void) {
     base = (struct Gfx *)(D_801490C8 + (D_801696CC << 0xE));
     func_8009C1A8(sp34, base, ((s32)((u8 *)D_801696C8 - (u8 *)base) >> 3) * 8, 6, 0);
     func_8009D438(&D_80122450, 0x40);
-    if (D_80123134 != 0) func_80103450(0, 0x37);
+    if (D_80123134 != 0) osSetThreadPri(0, 0x37);
 }

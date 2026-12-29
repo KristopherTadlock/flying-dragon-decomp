@@ -5,11 +5,11 @@
 #include "structs.h"
 #include "globals.h"
 
-void func_80103310(f32 [4][4], f32, f32, f32);
-void func_801033B0(f32 [4][4], f32, f32, f32);
-void func_80102750(f32 [4][4], f32, f32, f32, f32);
-void func_801029E0(f32 [4][4], f32 [4][4], f32 [4][4]);
-void func_80103720(f32 [4][4], char *);
+void guTranslateF(f32 [4][4], f32, f32, f32);
+void guScaleF(f32 [4][4], f32, f32, f32);
+void guRotateF(f32 [4][4], f32, f32, f32, f32);
+void guMtxCatF(f32 [4][4], f32 [4][4], f32 [4][4]);
+void guMtxF2L(f32 [4][4], char *);
 int func_8009F7AC(char *arg0, int arg1, int arg2, int arg3) {
     f32 sp178[4][4];
     f32 sp138[4][4];
@@ -20,22 +20,22 @@ int func_8009F7AC(char *arg0, int arg1, int arg2, int arg3) {
     int dummy;
     char *sp28;
     Gfx *g;
-    func_80103310(sp138, (*((f32*)((char*)(&((*((char (*)[12])((char*)(arg0))))))))), (*((f32*)((char*)(&((*((char (*)[12])((char*)(arg0))))))+0x4))), (*((f32*)((char*)(&((*((char (*)[12])((char*)(arg0))))))+0x8))));
-    func_801033B0(sp178, (*((f32*)((char*)(&((*((char (*)[12])((char*)(arg0)+0x18)))))))), (*((f32*)((char*)(&((*((char (*)[12])((char*)(arg0)+0x18)))))+0x4))), (*((f32*)((char*)(&((*((char (*)[12])((char*)(arg0)+0x18)))))+0x8))));
-    func_80102750(spF8, (*((f32*)((char*)(arg0)+0xC))), 1.0f, 0.0f, 0.0f);
-    func_80102750(spB8, (*((f32*)((char*)(arg0)+0x10))), 0.0f, 1.0f, 0.0f);
-    func_80102750(sp78, (*((f32*)((char*)(arg0)+0x14))), 0.0f, 0.0f, 1.0f);
+    guTranslateF(sp138, (*((f32*)((char*)(&((*((char (*)[12])((char*)(arg0))))))))), (*((f32*)((char*)(&((*((char (*)[12])((char*)(arg0))))))+0x4))), (*((f32*)((char*)(&((*((char (*)[12])((char*)(arg0))))))+0x8))));
+    guScaleF(sp178, (*((f32*)((char*)(&((*((char (*)[12])((char*)(arg0)+0x18)))))))), (*((f32*)((char*)(&((*((char (*)[12])((char*)(arg0)+0x18)))))+0x4))), (*((f32*)((char*)(&((*((char (*)[12])((char*)(arg0)+0x18)))))+0x8))));
+    guRotateF(spF8, (*((f32*)((char*)(arg0)+0xC))), 1.0f, 0.0f, 0.0f);
+    guRotateF(spB8, (*((f32*)((char*)(arg0)+0x10))), 0.0f, 1.0f, 0.0f);
+    guRotateF(sp78, (*((f32*)((char*)(arg0)+0x14))), 0.0f, 0.0f, 1.0f);
     if (arg3 != 0) {
-        func_801029E0(sp78, spB8, sp38);
-        func_801029E0(sp38, spF8, sp38);
+        guMtxCatF(sp78, spB8, sp38);
+        guMtxCatF(sp38, spF8, sp38);
     } else {
-        func_801029E0(sp78, spF8, sp38);
-        func_801029E0(sp38, spB8, sp38);
+        guMtxCatF(sp78, spF8, sp38);
+        guMtxCatF(sp38, spB8, sp38);
     }
-    func_801029E0(sp178, sp38, sp38);
-    func_801029E0(sp38, sp138, sp38);
+    guMtxCatF(sp178, sp38, sp38);
+    guMtxCatF(sp38, sp138, sp38);
     sp28 = &(*((char (*)[64])((char*)(arg0)+0x28)));
-    func_80103720(sp38, sp28);
+    guMtxF2L(sp38, sp28);
     g = D_801696C8; D_801696C8 = g + 1; (*((s32*)((char*)(g)))) = 0x01020040; (*((s32*)((char*)(g)+0x4))) = (int)sp28;
     if (arg2 != 0) {
         g = D_801696C8; D_801696C8 = g + 1; (*((s32*)((char*)(g)))) = 0x06000000; (*((s32*)((char*)(g)+0x4))) = arg2 + 0x80000000;

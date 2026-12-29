@@ -11,26 +11,27 @@
 
 
 
-int func_80104470(char *s, void *msg, int flag) {
+/* osSendMesg (func_80104470): Append a message to a queue, blocking if full and flag set. */
+int osSendMesg(char *s, void *msg, int flag) {
     register int saved;
     register int idx;
     saved = func_8010B2F0();
-    while ((*((s32*)((char*)(s)+0x8))) >= (*((s32*)((char*)(s)+0x10)))) {
+    while (((OSMesgQueue *)s)->validCount >= ((OSMesgQueue *)s)->msgCount) {
         if (flag == 1) {
-            ((s16*)D_80134320)[8] = 8;
-            func_8010B99C(&(*((s32*)((char*)(s)+0x4))));
+            ((s16*)__osRunningThread)[8] = 8;
+            func_8010B99C(&((OSMesgQueue *)s)->fullqueue);
         } else {
             func_8010B310(saved);
             return -1;
         }
     }
-    idx = ((*((s32*)((char*)(s)+0xC))) + (*((s32*)((char*)(s)+0x8)))) % (*((s32*)((char*)(s)+0x10)));
-    (*((void***)((char*)(s)+0x14)))[idx] = msg;
-    (*((s32*)((char*)(s)+0x8)))++;
-    if (*(*((void***)((char*)(s)))) != 0) {
+    idx = (((OSMesgQueue *)s)->first + ((OSMesgQueue *)s)->validCount) % ((OSMesgQueue *)s)->msgCount;
+    ((OSMesgQueue *)s)->msg[idx] = msg;
+    ((OSMesgQueue *)s)->validCount++;
+    if (*((void **)((OSMesgQueue *)s)->mtqueue) != 0) {
         register void *node;
         node = func_8010BAE4(s);
-        func_80104320(node);
+        osStartThread(node);
     }
     func_8010B310(saved);
     return 0;

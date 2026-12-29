@@ -6,7 +6,7 @@ void func_80107D70_func_80112F60(char*);
 void func_80107DA0_func_80112F60(char*,char**);
 void func_80111974_func_80113064(char*,s32);
 void func_80113064_func_801130D4(char*);
-void* func_80107BB0_func_801130D4(s32,s32,char*,u32,u32);
+void* alHeapAlloc_func_801130D4(s32,s32,char*,u32,u32);
 void func_801118AC_func_801130D4(char*,char*,s32);
 void func_8011293C_func_801130D4(void);
 void func_80113260_func_801130D4(char*,char*);
@@ -91,9 +91,9 @@ void func_801130D4(char *arg0, char *arg1) {
     (*((s32*)((char*)(arg0)+0x84))) = 0;
     (*((s16*)((char*)(arg0)+0x38))) = 9;
     (*((u8*)((char*)(arg0)+0x34))) = (*((u8*)((char*)(arg1)+0x8)));
-    (*((s32*)((char*)(arg0)+0x60))) = (int)func_80107BB0_func_801130D4(0, 0, temp, (*((u8*)((char*)(arg1)+0x8))), 0x10);
+    (*((s32*)((char*)(arg0)+0x60))) = (int)alHeapAlloc_func_801130D4(0, 0, temp, (*((u8*)((char*)(arg1)+0x8))), 0x10);
     func_80113064_func_801130D4(arg0);
-    p = func_80107BB0_func_801130D4(0, 0, temp, (*((s32*)((char*)(arg1)))), 0x38);
+    p = alHeapAlloc_func_801130D4(0, 0, temp, (*((s32*)((char*)(arg1)))), 0x38);
     (*((void**)((char*)(arg0)+0x6C))) = 0;
     i = 0;
     if ((*((s32*)((char*)(arg1)))) > 0) {
@@ -107,7 +107,7 @@ void func_801130D4(char *arg0, char *arg1) {
     }
     (*((s32*)((char*)(arg0)+0x64))) = 0;
     (*((s32*)((char*)(arg0)+0x68))) = 0;
-    func_801118AC_func_801130D4(((char*)((char*)(arg0)+0x48)), func_80107BB0_func_801130D4(0, 0, temp, (*((s32*)((char*)(arg1)+0x4))), 0x1C), (*((s32*)((char*)(arg1)+0x4))));
+    func_801118AC_func_801130D4(((char*)((char*)(arg0)+0x48)), alHeapAlloc_func_801130D4(0, 0, temp, (*((s32*)((char*)(arg1)+0x4))), 0x1C), (*((s32*)((char*)(arg1)+0x4))));
     (*((s32*)((char*)(arg0)))) = 0;
     (*((void**)((char*)(arg0)+0x8))) = (void *)func_8011293C_func_801130D4;
     (*((void**)((char*)(arg0)+0x4))) = arg0;

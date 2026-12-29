@@ -16,14 +16,14 @@ s32 func_800C7B80_func_800C7D1C();
 void func_800C86D0_func_800C7F5C(char*);
 void func_800C86D0_func_800C7FBC(char*);
 void func_800C8B40_func_800C7FBC(char*);
-f32 func_80102420_func_800C8270(f32);
-f32 func_80102590_func_800C8270(f32);
+f32 cosf_func_800C8270(f32);
+f32 sinf_func_800C8270(f32);
 s32 func_8011DE64_func_800C8270(s32);
 void func_800C8EB0_func_800C86D0(char*,char*,f32);
 void func_800CA190_func_800C86D0(char*,s32,Struct_D_8012C3C4*,f32);
-void func_80102750_func_800C86D0(f32 (*)[4],f32,f32,f32,f32);
-void func_801029E0_func_800C86D0(f32 (*)[4],f32 (*)[4],f32 (*)[4]);
-void func_8010B0B0_func_800C86D0(f32 (*)[4],f32,f32,f32);
+void guRotateF_func_800C86D0(f32 (*)[4],f32,f32,f32,f32);
+void guMtxCatF_func_800C86D0(f32 (*)[4],f32 (*)[4],f32 (*)[4]);
+void guRotateRPYF_func_800C86D0(f32 (*)[4],f32,f32,f32);
 s32 func_8011CA88_func_800C86D0(s32,s16);
 void func_8011D3B8_func_800C86D0(s32, f32*);
 void func_8011D650_func_800C86D0(void*);
@@ -36,8 +36,8 @@ void func_8011DDC0_func_800C86D0(void*);
 void func_8011DE2C_func_800C86D0(void*, s32);
 void func_8011DDC0_func_800C8B40(void*);
 s32 func_800C7280_func_800C8CD8(s32, s32, u16, void*, s32, s32, void*, f32, s32, s32);
-f32 func_80102420_func_800C8EB0(f32);
-f32 func_80102590_func_800C8EB0(f32);
+f32 cosf_func_800C8EB0(f32);
+f32 sinf_func_800C8EB0(f32);
 f32 func_800AF910_func_800C8FB0(f32, f32);
 void func_800B3A40_func_800C9010(u16,u16,u16,char*,s32,s32,s32,f32,s32,s32);
 s32 func_800C7280_func_800C9010(s32, s32, u16, void*, s32, s32, void*, f32, s32, s32);
@@ -326,10 +326,10 @@ s32 func_800C8270(char *arg0) {
             angle = (*((f32*)((char*)(arg0)+0x20))) - 180.0f;
         }
         angle = angle * D_80135BA0 / D_80135BA8;
-        sp1C = func_80102590_func_800C8270(angle);
-        (*((f32*)((char*)(arg0)+0x34))) += sp2C * sp1C - sp30 * func_80102420_func_800C8270(angle);
-        sp1C = func_80102590_func_800C8270(angle);
-        (*((f32*)((char*)(arg0)+0x3C))) += sp2C * func_80102420_func_800C8270(angle) + sp30 * sp1C;
+        sp1C = sinf_func_800C8270(angle);
+        (*((f32*)((char*)(arg0)+0x34))) += sp2C * sp1C - sp30 * cosf_func_800C8270(angle);
+        sp1C = sinf_func_800C8270(angle);
+        (*((f32*)((char*)(arg0)+0x3C))) += sp2C * cosf_func_800C8270(angle) + sp30 * sp1C;
     } else {
         (*((f32*)((char*)(arg0)+0x34))) += sp30;
         (*((f32*)((char*)(arg0)+0x3C))) += sp2C;
@@ -417,7 +417,7 @@ void func_800C86D0(char *arg0) {
         if ((*((s32*)((char*)(temp_s1)+0x4))) == 0) {
             var_fv0 += D_8013FCCC;
         }
-        func_80102750_func_800C86D0(&sp70, var_fv0, 0.0f, 1.0f, 0.0f);
+        guRotateF_func_800C86D0(&sp70, var_fv0, 0.0f, 1.0f, 0.0f);
     } else {
         var_fv0 += D_8013FCCC;
         if (var_fv0 >= 360.0f) {
@@ -431,15 +431,15 @@ void func_800C86D0(char *arg0) {
         var_fv0 += D_8020A7E8;
         if ((*((s32*)((char*)(temp_s1)+0x4))) != 0) {
             var_fv0 -= D_8013FCCC;
-            func_8010B0B0_func_800C86D0(&sp70, -D_8013FCD0, var_fv0, -(*((f32*)&D_8013FCC8)));
+            guRotateRPYF_func_800C86D0(&sp70, -D_8013FCD0, var_fv0, -(*((f32*)&D_8013FCC8)));
         } else {
-            func_80102750_func_800C86D0(&sp70, var_fv0, 0.0f, 1.0f, 0.0f);
+            guRotateF_func_800C86D0(&sp70, var_fv0, 0.0f, 1.0f, 0.0f);
         }
     }
-    func_80102750_func_800C86D0(&sp30, (*((f32*)((char*)(arg0)+0x24))), 0.0f, 0.0f, 1.0f);
-    func_801029E0_func_800C86D0(&sp30, &sp70, &sp70);
-    func_80102750_func_800C86D0(&sp30, (*((f32*)((char*)(arg0)+0x28))), (f32)(*((s16*)((char*)(arg0)+0x4C))) / 100.0f, (f32)(*((s16*)((char*)(arg0)+0x4E))) / 100.0f, (f32)(*((s16*)((char*)(arg0)+0x50))) / 100.0f);
-    func_801029E0_func_800C86D0(&sp30, &sp70, &sp70);
+    guRotateF_func_800C86D0(&sp30, (*((f32*)((char*)(arg0)+0x24))), 0.0f, 0.0f, 1.0f);
+    guMtxCatF_func_800C86D0(&sp30, &sp70, &sp70);
+    guRotateF_func_800C86D0(&sp30, (*((f32*)((char*)(arg0)+0x28))), (f32)(*((s16*)((char*)(arg0)+0x4C))) / 100.0f, (f32)(*((s16*)((char*)(arg0)+0x4E))) / 100.0f, (f32)(*((s16*)((char*)(arg0)+0x50))) / 100.0f);
+    guMtxCatF_func_800C86D0(&sp30, &sp70, &sp70);
     func_8011DC28_func_800C86D0(temp_s1, &sp70);
     if (!((*((u16*)((char*)(arg0)))) & 0x10) && ((*((s16*)((char*)(arg0)+0x4))) != 0)) {
         if (!((*((u16*)((char*)(arg0)))) & 3)) {
@@ -594,11 +594,11 @@ void func_800C8EB0(char *arg0, char *arg1, float arg2) {
         arg2 -= 180.0f;
     }
     arg2 = (float)((double)arg2 * D_80135BB0 / D_80135BB8);
-    s = func_80102590_func_800C8EB0(arg2);
-    (*((f32*)((char*)(arg1)))) += z * s - x * func_80102420_func_800C8EB0(arg2);
+    s = sinf_func_800C8EB0(arg2);
+    (*((f32*)((char*)(arg1)))) += z * s - x * cosf_func_800C8EB0(arg2);
     (*((f32*)((char*)(arg1)+0x4))) += (*((f32*)((char*)(arg0)+0x4)));
-    s = func_80102590_func_800C8EB0(arg2);
-    (*((f32*)((char*)(arg1)+0x8))) += z * func_80102420_func_800C8EB0(arg2) + x * s;
+    s = sinf_func_800C8EB0(arg2);
+    (*((f32*)((char*)(arg1)+0x8))) += z * cosf_func_800C8EB0(arg2) + x * s;
 }
 
 /* Converted wave179 w1 tranche 9: local struct/extern views replaced

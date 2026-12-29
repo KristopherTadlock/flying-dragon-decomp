@@ -9,6 +9,6 @@
 
 void func_8010DAB0(void) {
     D_801343E0 = 1;
-    func_80103990(&D_8020EAE8, &D_8020EAE0, 1);
-    func_80104470(&D_8020EAE8, 0, 0);
+    osCreateMesgQueue(&D_8020EAE8, &D_8020EAE0, 1);
+    osSendMesg(&D_8020EAE8, 0, 0);
 }

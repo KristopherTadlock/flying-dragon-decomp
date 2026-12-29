@@ -95,7 +95,7 @@ void func_800ADBC8_func_800B6CDC(void*, s32, s32, void*);
 void func_800AE02C_func_800B6CDC();
 void func_800B3CD0_func_800B6CDC(s32, s32, s32, s32, s32);
 void func_800B43D8_func_800B6CDC(s32, u16);
-void func_80103450_func_800B6CDC(Struct_D_80134320*, int);
+void osSetThreadPri_func_800B6CDC(Struct_D_80134320*, int);
 s32 func_800A70A0_func_800B7010();
 void func_800B6688_func_800B7994(void);
 void func_800AEA3C_func_800B7994(s32*, s32, s32, u16*);
@@ -984,13 +984,13 @@ void func_800B6CDC(void) {
             { s32 x = (*((u16*)((char*)(((char*)&D_8012ACC4+(a)*14))))) + 0xE; func_800ADBC8_func_800B6CDC(((char*)&D_8016B500), x, 0xD, &(((char*)((char*)(((char*)&D_8012ACC4+(a)*14))+0x2))[0])); }
         }
     }
-    func_80103450_func_800B6CDC(0, 0xF);
+    osSetThreadPri_func_800B6CDC(0, 0xF);
     func_800AE02C_func_800B6CDC();
     if (D_8016B528 != 0) {
         func_800B43D8_func_800B6CDC(0, 0xFF00);
         func_800B43D8_func_800B6CDC(1, 0xFF00);
     }
-    func_80103450_func_800B6CDC(0, 5);
+    osSetThreadPri_func_800B6CDC(0, 5);
     idx = D_8012AE1C[0] + 1;
     if (D_8020FF38 > 0 && D_8020FF38 < 5 && !(D_8020C274 & 1)) {
         func_800ADB80_func_800B6CDC(((char*)&D_8016B500), 8, 3, D_8012AE1C[idx]);

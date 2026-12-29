@@ -5,7 +5,8 @@
 #include "globals.h"
 #include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
-s32 func_80103820(float m[4][4]) {
+/* guMtxIdentF (func_80103820): Set a float 4x4 matrix to identity. */
+s32 guMtxIdentF(float m[4][4]) {
     int i;
     int j;
     for (i = 0; i < 4; i++) {

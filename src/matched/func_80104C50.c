@@ -6,7 +6,8 @@
 #include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
 
-u32 func_80104C50(u32 a0) {
+/* osVirtualToPhysical (func_80104C50): Convert a KSEG0/KSEG1 virtual address to physical. */
+u32 osVirtualToPhysical(u32 a0) {
     if (a0 >= 0x80000000 && a0 < 0xA0000000) return a0 & 0x1FFFFFFF;
     if (a0 >= 0xA0000000 && a0 < 0xC0000000) return a0 & 0x1FFFFFFF;
     return func_8010CB20(a0);

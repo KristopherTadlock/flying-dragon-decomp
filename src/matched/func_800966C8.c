@@ -14,7 +14,7 @@ void func_800966C8(void) {
     func_80096450();
     if (x == D_80122494) {
         do {
-            func_80102070(D_8013F9B0, 0, 1);
+            osRecvMesg(D_8013F9B0, 0, 1);
         } while (x == D_80122494);
     }
 }

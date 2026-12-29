@@ -4,7 +4,7 @@
 #include "prototypes.h"
 Struct_D_8020D5D0* func_80104690_func_801047AC(void*);
 void func_8010B270_func_801047AC(void*, s32);
-s32 func_8010C6F0_func_801047AC(u32);
+s32 osSpSetStatus_func_801047AC(u32);
 
 /* Converted wave180 w1 tranche 10: local struct/extern views replaced
    by shared headers; unanchored/named fields via canonical unkXX or
@@ -28,7 +28,7 @@ void func_801047AC(char *s) {
         }
     }
     func_8010B270_func_801047AC(q, 0x40);
-    func_8010C6F0_func_801047AC(0x2B00);
+    osSpSetStatus_func_801047AC(0x2B00);
     while (func_8010CA20(0x4001000) == -1) {
     }
     while (func_8010CA60(1, 0x4000FC0, q, 0x40) == -1) {

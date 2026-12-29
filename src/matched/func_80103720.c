@@ -6,7 +6,8 @@
 #include "globals.h"
 #include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
-s32 func_80103720(float mf[4][4], char *m) {
+/* guMtxF2L (func_80103720): Convert a float 4x4 matrix to fixed-point Mtx form. */
+s32 guMtxF2L(float mf[4][4], char *m) {
     int *ip;
     int *fp;
     int i;

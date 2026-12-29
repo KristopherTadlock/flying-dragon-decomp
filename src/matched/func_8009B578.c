@@ -11,7 +11,7 @@ void func_8009B578(char *a0) {
     int x;
     x = 0;
     while (1) {
-        func_80102070(a0 + 0x74, &x, 1);
+        osRecvMesg(a0 + 0x74, &x, 1);
         D_80123110++;
         switch (x) {
         case 0x29A:

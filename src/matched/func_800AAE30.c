@@ -14,17 +14,17 @@
 
 
 void func_800AAE30(void) {
-    func_80107B70(((char*)&D_801841F0), &D_80184200, 0x7A120);
-    D_801FE320 = func_80107BB0(0, 0, ((char*)&D_801841F0), 1, 0x9C40);
-    D_801FE324 = func_80107BB0(0, 0, ((char*)&D_801841F0), 1, 0x9C40);
-    D_801FE328 = func_80107BB0(0, 0, ((char*)&D_801841F0), 1, 0x40);
-    D_801FE32C = func_80107BB0(0, 0, ((char*)&D_801841F0), 1, 0x40);
-    D_801FE330 = func_80107BB0(0, 0, ((char*)&D_801841F0), 1, 0x8000);
-    D_801FE334 = func_80107BB0(0, 0, ((char*)&D_801841F0), 1, 0x8000);
-    D_801FE338 = func_80107BB0(0, 0, ((char*)&D_801841F0), 1, 0x8000);
-    func_80103990(&D_801FE350, &D_801FE380, 1);
-    func_80103990(&D_801FE368, &D_801FE384, 1);
-    D_80200888.unk18 = func_80107C10(0x5622);
+    alHeapInit(((char*)&D_801841F0), &D_80184200, 0x7A120);
+    D_801FE320 = alHeapAlloc(0, 0, ((char*)&D_801841F0), 1, 0x9C40);
+    D_801FE324 = alHeapAlloc(0, 0, ((char*)&D_801841F0), 1, 0x9C40);
+    D_801FE328 = alHeapAlloc(0, 0, ((char*)&D_801841F0), 1, 0x40);
+    D_801FE32C = alHeapAlloc(0, 0, ((char*)&D_801841F0), 1, 0x40);
+    D_801FE330 = alHeapAlloc(0, 0, ((char*)&D_801841F0), 1, 0x8000);
+    D_801FE334 = alHeapAlloc(0, 0, ((char*)&D_801841F0), 1, 0x8000);
+    D_801FE338 = alHeapAlloc(0, 0, ((char*)&D_801841F0), 1, 0x8000);
+    osCreateMesgQueue(&D_801FE350, &D_801FE380, 1);
+    osCreateMesgQueue(&D_801FE368, &D_801FE384, 1);
+    D_80200888.unk18 = osAiSetFrequency(0x5622);
     D_80200888.unk0 = 0x40;
     D_80200888.unk4 = 0x30;
     D_80200888.unk8 = 0x40;

@@ -12,7 +12,7 @@ int func_8010DB00_func_8010E940(void);
 int func_8010DB44_func_8010E940(void);
 int func_8010EBF0(int, int);
 int func_8010EE20(unsigned short);
-int func_80102070_func_8010E940(int, int, int);
+int osRecvMesg_func_8010E940(int, int, int);
 unsigned char func_8010EEF0(unsigned char *);
 
 int func_8010E940(int arg0, int arg1, unsigned short arg2, int arg3) {
@@ -40,9 +40,9 @@ int func_8010E940(int arg0, int arg1, unsigned short arg2, int arg3) {
         p[4] = buf[1];
         p[5] = buf[0] | func_8010EE20(arg2);
         func_8010DA00(1, ((u8*)&D_8020FDB0));
-        func_80102070_func_8010E940(arg0, 0, 1);
+        osRecvMesg_func_8010E940(arg0, 0, 1);
         func_8010DA00(0, ((u8*)&D_8020FDB0));
-        func_80102070_func_8010E940(arg0, 0, 1);
+        osRecvMesg_func_8010E940(arg0, 0, 1);
         ret = (p[2] & 0xC0) >> 4;
         if (ret == 0) {
             if (p[0x26] != func_8010EEF0(p + 6)) {

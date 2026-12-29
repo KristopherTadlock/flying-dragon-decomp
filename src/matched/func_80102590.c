@@ -5,7 +5,8 @@
 #include "globals.h"
 #include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
-float func_80102590(float arg0) {
+/* sinf (func_80102590): Single-precision sine, argument in radians. */
+float sinf(float arg0) {
     int ix; int i;
     int n;
     double x;

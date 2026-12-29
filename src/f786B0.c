@@ -2,11 +2,11 @@
 #include "structs.h"
 #include "globals.h"
 #include "prototypes.h"
-void func_80103990_func_8010DAB0(char*,s32,s32);
-s32 func_80104470_func_8010DAB0(char*,void*,s32);
+void osCreateMesgQueue_func_8010DAB0(char*,s32,s32);
+s32 osSendMesg_func_8010DAB0(char*,void*,s32);
 void func_8010DAB0_func_8010DB00(void);
-s32 func_80102070_func_8010DB00(Struct_D_80129F40*,s32*,s32);
-s32 func_80104470_func_8010DB44(char*,void*,s32);
+s32 osRecvMesg_func_8010DB00(Struct_D_80129F40*,s32*,s32);
+s32 osSendMesg_func_8010DB44(char*,void*,s32);
 void func_8010DBE4_func_8010E030(char*,u16*,u16*);
 s32 func_8010E6F0_func_8010E030(s32,s32,u16,char*,s32);
 s32 func_8010E940_func_8010E030(s32, s32, s32, void*);
@@ -27,8 +27,8 @@ s32 func_8010EB70_func_8010E414(char*,u8);
 
 void func_8010DAB0(void) {
     D_801343E0 = 1;
-    func_80103990_func_8010DAB0(&D_8020EAE8, &D_8020EAE0, 1);
-    func_80104470_func_8010DAB0(&D_8020EAE8, 0, 0);
+    osCreateMesgQueue_func_8010DAB0(&D_8020EAE8, &D_8020EAE0, 1);
+    osSendMesg_func_8010DAB0(&D_8020EAE8, 0, 0);
 }
 
 /* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
@@ -41,14 +41,14 @@ void func_8010DB00(void) {
     if (D_801343E0 == 0) {
         func_8010DAB0_func_8010DB00();
     }
-    func_80102070_func_8010DB00(&D_8020EAE8, &sp1C, 1);
+    osRecvMesg_func_8010DB00(&D_8020EAE8, &sp1C, 1);
 }
 
 /* Converted wave176 w1 tranche 6: local typedefs/externs replaced by
    shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
 
-int func_8010DB44(void) { return func_80104470_func_8010DB44(D_8020EAE8, 0, 0); }
+int func_8010DB44(void) { return osSendMesg_func_8010DB44(D_8020EAE8, 0, 0); }
 
 /* Converted wave179 w1 tranche 9: local typedefs/externs replaced by
    shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */

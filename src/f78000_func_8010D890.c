@@ -10,4 +10,5 @@ u32 func_8010C6E0_func_8010D890(void);
    shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
 
-long long func_8010D890(void){unsigned int count;unsigned int diff;long long t;register int s;s=func_8010B2F0_func_8010D890();count=func_8010C6E0_func_8010D890();diff=count-D_8020EAA8;t=D_8020EAA0;func_8010B310_func_8010D890(s);return t+diff;}
+/* osGetTime (osGetTime): Return the 64-bit system timer count. */
+long long osGetTime(void){unsigned int count;unsigned int diff;long long t;register int s;s=func_8010B2F0_func_8010D890();count=func_8010C6E0_func_8010D890();diff=count-D_8020EAA8;t=D_8020EAA0;func_8010B310_func_8010D890(s);return t+diff;}

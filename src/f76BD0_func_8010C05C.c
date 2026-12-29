@@ -2,7 +2,7 @@
 #include "structs.h"
 #include "globals.h"
 #include "prototypes.h"
-s32 func_80104470_func_8010C05C(char*,void*,s32);
+s32 osSendMesg_func_8010C05C(char*,void*,s32);
 void func_8010C1D4_func_8010C05C(s64);
 u64 func_8010C248_func_8010C05C(Struct_D_801343C0*);
 u32 func_8010C6E0_func_8010C05C(void);
@@ -44,7 +44,7 @@ void func_8010C05C(void) {
         (*((Struct_D_801343C0**)((char*)(node)))) = 0;
         (*((Struct_D_801343C0**)((char*)(node)+0x4))) = 0;
         if ((node->unk18) != 0) {
-            func_80104470_func_8010C05C((node->unk18), (*((s32*)((char*)(node)+0x1C))), 0);
+            osSendMesg_func_8010C05C((node->unk18), (*((s32*)((char*)(node)+0x1C))), 0);
         }
         if ((node->unk8) != 0) {
             (node->unk10) = (node->unk8);

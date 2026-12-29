@@ -22,10 +22,10 @@ void func_8009746C(char *arg0, signed char *arg1, unsigned char *arg2) {
     double k2;
     k1 = D_801347D8;
     k2 = D_801347E0;
-    a = func_80102420((*((f32*)((char*)(arg0)))) * k1 / k2);
-    b = func_80102420((*((f32*)((char*)(arg0)+0x4))) * k1 / k2);
-    c = func_80102590((*((f32*)((char*)(arg0)))) * k1 / k2);
-    d = func_80102590((*((f32*)((char*)(arg0)+0x4))) * k1 / k2);
+    a = cosf((*((f32*)((char*)(arg0)))) * k1 / k2);
+    b = cosf((*((f32*)((char*)(arg0)+0x4))) * k1 / k2);
+    c = sinf((*((f32*)((char*)(arg0)))) * k1 / k2);
+    d = sinf((*((f32*)((char*)(arg0)+0x4))) * k1 / k2);
     p = a * b;
     d = -d;
     q = c * b;

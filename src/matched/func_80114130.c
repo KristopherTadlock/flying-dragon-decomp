@@ -10,13 +10,14 @@
 
 
 
-void func_80114130(Struct_D_80134320 *a0) {
+/* osDestroyThread (func_80114130): Remove a thread from its queue and the thread list. */
+void osDestroyThread(Struct_D_80134320 *a0) {
     register int s;
     register Struct_D_80134320 *cur;
     register Struct_D_80134320 *next;
     s = func_8010B2F0();
     if (!a0) {
-        a0 = D_80134320;
+        a0 = __osRunningThread;
     } else if (a0->unk10 != 1) {
         func_8010B330(a0->unk8, a0);
     }
@@ -35,7 +36,7 @@ void func_80114130(Struct_D_80134320 *a0) {
             } while (cur->unk4 != -1);
         }
     }
-    if (a0 == D_80134320) {
+    if (a0 == __osRunningThread) {
         func_8010BAF4();
     }
     func_8010B310(s);

@@ -263,12 +263,12 @@ void func_8033F79C(s32 arg0, s32 arg1) {
 }
 
 
-void func_80103450_func_8033F830(s32, s32);
+void osSetThreadPri_func_8033F830(s32, s32);
 void func_800C7D1C_func_8033F830(void);
 void func_8033F830(void) {
-    func_80103450_func_8033F830(0, 0xF);
+    osSetThreadPri_func_8033F830(0, 0xF);
     func_800C7D1C_func_8033F830();
-    func_80103450_func_8033F830(0, 5);
+    osSetThreadPri_func_8033F830(0, 5);
 }
 
 #pragma GLOBAL_ASM("asm/nonmatchings/ov1_D1CA0/func_8033F868.s")

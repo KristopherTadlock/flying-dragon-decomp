@@ -10,7 +10,8 @@ s32 func_8010DB44_func_80105720(void);
 
 
 
-int func_80105720(unsigned char a) {
+/* osContSetCh (osContSetCh): Set the number of controller channels to poll. */
+int osContSetCh(unsigned char a) {
     int x = 0;
     func_8010DB00_func_80105720();
     if (a >= 5) D_8020E921 = 4; else D_8020E921 = a;

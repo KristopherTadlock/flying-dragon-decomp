@@ -17,9 +17,9 @@ void func_8009BA34(char *arg0, char *arg1) {
     int x;
     sp44 = 0;
     x = (*((s32*)((char*)(arg1)+0xC)));
-    while (func_801049D0() == x || func_80104A10() == x) {
+    while (osViGetCurrentFramebuffer() == x || osViGetNextFramebuffer() == x) {
         func_8009B634(arg0, &sp3C, arg0 + 0x11C);
-        func_80102070(arg0 + 0x11C, &sp44, 1);
+        osRecvMesg(arg0 + 0x11C, &sp44, 1);
         func_8009B684(arg0, &sp3C);
     }
 }

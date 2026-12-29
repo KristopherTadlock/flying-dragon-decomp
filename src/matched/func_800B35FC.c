@@ -6,7 +6,7 @@
 #include "globals.h"
 
 void func_80098E8C();
-void func_80103450();
+void osSetThreadPri();
 void func_800B6688();
 s32 func_800C8BE8();
 void func_800AFB10();
@@ -21,7 +21,7 @@ s32 func_800B35FC(s32 arg) {
     func_80098E8C(arg);
     D_8016B514 = 0;
     D_80209048 = 1;
-    func_80103450(0, 0xF);
+    osSetThreadPri(0, 0xF);
     func_800B6688();
     func_800C8BE8();
     (D_801224C0->unk104) &= ~0x20000000;
@@ -55,7 +55,7 @@ s32 func_800B35FC(s32 arg) {
             }
         }
     }
-    func_80103450(0, 5);
+    osSetThreadPri(0, 5);
     D_80209048 = 0;
     D_80208FA0 = 2;
     return ret;

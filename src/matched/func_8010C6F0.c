@@ -5,4 +5,5 @@
 #include "globals.h"
 #include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
-s32 func_8010C6F0(unsigned int arg0) { *(volatile unsigned int *)0xA4040010 = arg0; }
+/* osSpSetStatus (func_8010C6F0): Write the SP status register. */
+s32 osSpSetStatus(unsigned int arg0) { *(volatile unsigned int *)0xA4040010 = arg0; }

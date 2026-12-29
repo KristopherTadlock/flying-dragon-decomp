@@ -7,19 +7,20 @@
 
 
 
-void func_8010B0B0(float mf[4][4], float r, float p, float y) {
+/* guRotateRPYF (func_8010B0B0): Build a float roll/pitch/yaw rotation matrix. */
+void guRotateRPYF(float mf[4][4], float r, float p, float y) {
     float sinr, sinp, siny, cosr, cosp, cosy;
     r *= 0.017453292f;
     p *= 0.017453292f;
     y *= 0.017453292f;
     D_8020EA70 = 0.017453292f;
-    sinr = func_80102590(r);
-    cosr = func_80102420(r);
-    sinp = func_80102590(p);
-    cosp = func_80102420(p);
-    siny = func_80102590(y);
-    cosy = func_80102420(y);
-    func_80103820(mf);
+    sinr = sinf(r);
+    cosr = cosf(r);
+    sinp = sinf(p);
+    cosp = cosf(p);
+    siny = sinf(y);
+    cosy = cosf(y);
+    guMtxIdentF(mf);
     mf[0][0] = cosp * cosy;
     mf[0][1] = cosp * siny;
     mf[0][2] = -sinp;

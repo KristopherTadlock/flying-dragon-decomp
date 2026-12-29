@@ -6,4 +6,4 @@
 #include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
 
-int func_801045F0(void) { return func_8010C6F0(0x400); }
+int func_801045F0(void) { return osSpSetStatus(0x400); }

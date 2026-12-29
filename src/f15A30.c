@@ -3,22 +3,22 @@
 #include "globals.h"
 #include "prototypes.h"
 void* func_800AB18C_func_800AAE30(Struct_D_80200AD8**);
-void func_80103990_func_800AAE30(char*,s32,s32);
-void func_80107B70_func_800AAE30(char*,s32,s32);
-void* func_80107BB0_func_800AAE30(s32,s32,char*,u32,u32);
-s32 func_80107C10_func_800AAE30(u32);
+void osCreateMesgQueue_func_800AAE30(char*,s32,s32);
+void alHeapInit_func_800AAE30(char*,s32,s32);
+void* alHeapAlloc_func_800AAE30(s32,s32,char*,u32,u32);
+s32 osAiSetFrequency_func_800AAE30(u32);
 void func_80107DFC_func_800AAE30(s32*, s32*);
 void func_800AAFF0_func_800AB18C(void);
-void* func_80107BB0_func_800AB18C(s32,s32,char*,u32,u32);
+void* alHeapAlloc_func_800AB18C(s32,s32,char*,u32,u32);
 void func_80107DA0_func_800AB18C(char*,char**);
 void func_80107D70_func_800AB284(char*);
 void func_80107DA0_func_800AB284(char*,char**);
 void func_800AB350_func_800AB78C(void);
-void func_801041D0_func_800AB78C(Struct_D_8013431C*,s32,s32,s32,s32,s32);
-void func_80104320_func_800AB78C(Struct_D_80134320*);
+void osCreateThread_func_800AB78C(Struct_D_8013431C*,s32,s32,s32,s32,s32);
+void osStartThread_func_800AB78C(Struct_D_80134320*);
 void func_800AB6E4_func_800AB7E0(s32);
 s32 func_80096730_func_800AB7E0(s32, s32, s32);
-void* func_80107BB0_func_800AB7E0(s32,s32,char*,u32,u32);
+void* alHeapAlloc_func_800AB7E0(s32,s32,char*,u32,u32);
 void func_801096C0_func_800AB7E0(char*,char*);
 void func_80109934_func_800AB7E0(void*, s32);
 void func_80109A38_func_800AB7E0(char*,s32);
@@ -33,7 +33,7 @@ void func_80109AC0_func_800ABA28(char*,s16);
 s32 func_8010A600_func_800ABA28(char*);
 void func_801085D0_func_800ABA5C(char*);
 s32 func_8010A630_func_800ABA80(char*);
-void* func_80107BB0_func_800ABAA4(s32,s32,char*,u32,u32);
+void* alHeapAlloc_func_800ABAA4(s32,s32,char*,u32,u32);
 s32 func_8010AC14_func_800ABAA4();
 void func_8010ADF0_func_800ABD30(Struct_8010ADF0S*, short);
 void func_8010AE40_func_800ABF20(char*,s16);
@@ -60,17 +60,17 @@ void func_8010AE40_func_800AC1B4(char*,s16);
 
 
 void func_800AAE30(void) {
-    func_80107B70_func_800AAE30(((char*)&D_801841F0), &D_80184200, 0x7A120);
-    D_801FE320 = func_80107BB0_func_800AAE30(0, 0, ((char*)&D_801841F0), 1, 0x9C40);
-    D_801FE324 = func_80107BB0_func_800AAE30(0, 0, ((char*)&D_801841F0), 1, 0x9C40);
-    D_801FE328 = func_80107BB0_func_800AAE30(0, 0, ((char*)&D_801841F0), 1, 0x40);
-    D_801FE32C = func_80107BB0_func_800AAE30(0, 0, ((char*)&D_801841F0), 1, 0x40);
-    D_801FE330 = func_80107BB0_func_800AAE30(0, 0, ((char*)&D_801841F0), 1, 0x8000);
-    D_801FE334 = func_80107BB0_func_800AAE30(0, 0, ((char*)&D_801841F0), 1, 0x8000);
-    D_801FE338 = func_80107BB0_func_800AAE30(0, 0, ((char*)&D_801841F0), 1, 0x8000);
-    func_80103990_func_800AAE30(&D_801FE350, &D_801FE380, 1);
-    func_80103990_func_800AAE30(&D_801FE368, &D_801FE384, 1);
-    D_80200888.unk18 = func_80107C10_func_800AAE30(0x5622);
+    alHeapInit_func_800AAE30(((char*)&D_801841F0), &D_80184200, 0x7A120);
+    D_801FE320 = alHeapAlloc_func_800AAE30(0, 0, ((char*)&D_801841F0), 1, 0x9C40);
+    D_801FE324 = alHeapAlloc_func_800AAE30(0, 0, ((char*)&D_801841F0), 1, 0x9C40);
+    D_801FE328 = alHeapAlloc_func_800AAE30(0, 0, ((char*)&D_801841F0), 1, 0x40);
+    D_801FE32C = alHeapAlloc_func_800AAE30(0, 0, ((char*)&D_801841F0), 1, 0x40);
+    D_801FE330 = alHeapAlloc_func_800AAE30(0, 0, ((char*)&D_801841F0), 1, 0x8000);
+    D_801FE334 = alHeapAlloc_func_800AAE30(0, 0, ((char*)&D_801841F0), 1, 0x8000);
+    D_801FE338 = alHeapAlloc_func_800AAE30(0, 0, ((char*)&D_801841F0), 1, 0x8000);
+    osCreateMesgQueue_func_800AAE30(&D_801FE350, &D_801FE380, 1);
+    osCreateMesgQueue_func_800AAE30(&D_801FE368, &D_801FE384, 1);
+    D_80200888.unk18 = osAiSetFrequency_func_800AAE30(0x5622);
     D_80200888.unk0 = 0x40;
     D_80200888.unk4 = 0x30;
     D_80200888.unk8 = 0x40;
@@ -103,9 +103,9 @@ void *func_800AB18C(Struct_D_80200AD8 **arg0) {
         for (i = 0; i < 30; i++) {
             q = ((char*)&D_80200AE8 + (i) * 20);
             func_80107DA0_func_800AB18C(((char*)&D_80200AFC + (i) * 20), q);
-            (*((s32*)((char*)(((char*)&D_80200AE8+(i)*20))+0x10))) = func_80107BB0_func_800AB18C(0, 0, ((char*)&D_801841F0), 1, 0x1000);
+            (*((s32*)((char*)(((char*)&D_80200AE8+(i)*20))+0x10))) = alHeapAlloc_func_800AB18C(0, 0, ((char*)&D_801841F0), 1, 0x1000);
         }
-        (*((s32*)((char*)(((char*)&D_80200AE8+(i)*20))+0x10))) = func_80107BB0_func_800AB18C(0, 0, ((char*)&D_801841F0), 1, 0x1000);
+        (*((s32*)((char*)(((char*)&D_80200AE8+(i)*20))+0x10))) = alHeapAlloc_func_800AB18C(0, 0, ((char*)&D_801841F0), 1, 0x1000);
     }
     *arg0 = &D_80200AD8;
     return (void *)func_800AAFF0_func_800AB18C;
@@ -150,13 +150,13 @@ void func_800AB284(void) {
 /* Converted wave174 w1 tranche 4: local typedefs/externs replaced by
    shared headers; local prototypes kept (prototypes.h not adopted). */
 
-Struct_D_801295B8 *func_80107BB0_func_800AB6E4(int, int, int *, int, int);
+Struct_D_801295B8 *alHeapAlloc_func_800AB6E4(int, int, int *, int, int);
 void func_80096730_func_800AB6E4(int, Struct_D_801295B8 *, int);
 void func_800AB6E4_func_800AB6E4(int arg0) {
     int size;
-    func_80096730_func_800AB6E4(arg0, D_801295B8 = func_80107BB0_func_800AB6E4(0, 0, D_801841F0, 1, 4), 4);
+    func_80096730_func_800AB6E4(arg0, D_801295B8 = alHeapAlloc_func_800AB6E4(0, 0, D_801841F0, 1, 4), 4);
     size = D_801295B8->unk2 * 8 + 4;
-    func_80096730_func_800AB6E4(arg0, D_801295B8 = func_80107BB0_func_800AB6E4(0, 0, D_801841F0, 1, size), size);
+    func_80096730_func_800AB6E4(arg0, D_801295B8 = alHeapAlloc_func_800AB6E4(0, 0, D_801841F0, 1, size), size);
 }
 
 /* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
@@ -167,8 +167,8 @@ void func_800AB6E4_func_800AB6E4(int arg0) {
 
 
 void func_800AB78C(int a0) {
-    func_801041D0_func_800AB78C(D_801FE688, 5, func_800AB350_func_800AB78C, a0, ((char*)&D_80200838), 0x32);
-    func_80104320_func_800AB78C(D_801FE688);
+    osCreateThread_func_800AB78C(D_801FE688, 5, func_800AB350_func_800AB78C, a0, ((char*)&D_80200838), 0x32);
+    osStartThread_func_800AB78C(D_801FE688);
 }
 
 /* Converted wave179 w1 tranche 9: local struct/extern views replaced
@@ -185,7 +185,7 @@ void func_800AB78C(int a0) {
 void func_800AB7E0(u8 arg0) {
     Struct_D_801297E4 *p;
     int size;
-    (*((void**)&D_80200A48)) = func_80107BB0_func_800AB7E0(0, 0, ((char*)&D_801841F0), 1, 0x10000);
+    (*((void**)&D_80200A48)) = alHeapAlloc_func_800AB7E0(0, 0, ((char*)&D_801841F0), 1, 0x10000);
     (D_802008B0.unk0) = 0x20;
     (D_802008B0.unk4) = 0x40;
     (D_802008B0.unk8) = 0x10;
@@ -199,7 +199,7 @@ void func_800AB7E0(u8 arg0) {
     func_800AB6E4_func_800AB7E0((p->unk8));
     func_80109A38_func_800AB7E0((*((s32*)&D_801295B8)), (p->unk8));
     size = (p->unk4) - (p->unk0);
-    (*((char**)&D_801295B4)) = func_80107BB0_func_800AB7E0(0, 0, ((char*)&D_801841F0), 1, size);
+    (*((char**)&D_801295B4)) = alHeapAlloc_func_800AB7E0(0, 0, ((char*)&D_801841F0), 1, size);
     func_80096730_func_800AB7E0((p->unk0), (*((char**)&D_801295B4)), size);
     func_80109934_func_800AB7E0((*((char**)&D_801295B4)), (p->unkC));
     func_80109A80_func_800AB7E0(((char*)&D_802008D0), (*((s32*)((char*)(D_801295B4)+0x4))));
@@ -289,14 +289,14 @@ void func_800ABAA4(void) {
     s[1] = 0x40;
     s[2] = (int)((s32*)&D_801841F0);
     func_8010AC14_func_800ABAA4(&D_80200A50, s);
-    D_801FE340 = func_80107BB0_func_800ABAA4(0, 0, ((s32*)&D_801841F0), 1, 0x2500);
-    D_801FE344 = func_80107BB0_func_800ABAA4(0, 0, ((s32*)&D_801841F0), 1, 0x1000);
-    D_801FE348 = func_80107BB0_func_800ABAA4(0, 0, ((s32*)&D_801841F0), 1, 0x1010);
-    D_801FE34C = func_80107BB0_func_800ABAA4(0, 0, ((s32*)&D_801841F0), 1, 0x1010);
-    (*((s32*)&D_80200AB8)) = func_80107BB0_func_800ABAA4(0, 0, ((s32*)&D_801841F0), 1, 0x64);
-    D_80200ABC = func_80107BB0_func_800ABAA4(0, 0, ((s32*)&D_801841F0), 1, 0x64);
-    D_80200AC0 = func_80107BB0_func_800ABAA4(0, 0, ((s32*)&D_801841F0), 1, 0x64);
-    D_80200AC4 = func_80107BB0_func_800ABAA4(0, 0, ((s32*)&D_801841F0), 1, 0x64);
+    D_801FE340 = alHeapAlloc_func_800ABAA4(0, 0, ((s32*)&D_801841F0), 1, 0x2500);
+    D_801FE344 = alHeapAlloc_func_800ABAA4(0, 0, ((s32*)&D_801841F0), 1, 0x1000);
+    D_801FE348 = alHeapAlloc_func_800ABAA4(0, 0, ((s32*)&D_801841F0), 1, 0x1010);
+    D_801FE34C = alHeapAlloc_func_800ABAA4(0, 0, ((s32*)&D_801841F0), 1, 0x1010);
+    (*((s32*)&D_80200AB8)) = alHeapAlloc_func_800ABAA4(0, 0, ((s32*)&D_801841F0), 1, 0x64);
+    D_80200ABC = alHeapAlloc_func_800ABAA4(0, 0, ((s32*)&D_801841F0), 1, 0x64);
+    D_80200AC0 = alHeapAlloc_func_800ABAA4(0, 0, ((s32*)&D_801841F0), 1, 0x64);
+    D_80200AC4 = alHeapAlloc_func_800ABAA4(0, 0, ((s32*)&D_801841F0), 1, 0x64);
 }
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f15A30/func_800ABC0C.s")

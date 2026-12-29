@@ -13,6 +13,34 @@ import re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
+# Readability renames (wave184, docs/renames.json): matched sources and
+# shared headers use canonical libultra names; the inventory, registries
+# and split asm still use func_/D_ address names. Generation translates
+# canonical -> address name before the aliasing logic below (which is
+# keyed on address names) and back afterwards, so per-caller aliases
+# come out as e.g. osRecvMesg_func_801053E0 and definitions keep the
+# canonical name. Address-name aliases are emitted for every renamed
+# function so asm jal sites still link.
+_renames_path = ROOT / "docs" / "renames.json"
+_renames = json.loads(_renames_path.read_text()) if _renames_path.exists() else {}
+RENAMES = {**_renames.get("functions", {}), **_renames.get("globals", {})}
+RENAMES_REV = {v: k for k, v in RENAMES.items()}
+
+
+def to_old_names(code):
+    for new, old in sorted(RENAMES_REV.items(), key=lambda kv: -len(kv[0])):
+        code = re.sub(r"\b" + new + r"\b", old, code)
+    return code
+
+
+def to_new_names(code):
+    for old, new in sorted(RENAMES.items(), key=lambda kv: -len(kv[0])):
+        code = re.sub(r"\b" + old + r"_", new + "_", code)
+        code = re.sub(r"\b" + old + r"\b", new, code)
+    return code
+
+
+
 
 def inventory():
     funcs = json.loads((ROOT / "docs" / "functions.json").read_text())
@@ -235,10 +263,11 @@ def main():
             if uses_prototypes and ovnum is None:
                 for line in (ROOT / "include" / "prototypes.h").read_text().splitlines():
                     decl = line.split(";")[0] + ";"
-                    m = re.match(r"^(.+?)\b(func_[0-9A-Fa-f]+)\s*(\(.*\))\s*;$",
+                    m = re.match(r"^(.+?)\b(func_[0-9A-Fa-f]+|[A-Za-z_]\w*)\s*(\(.*\))\s*;$",
                                  decl)
                     if m:
-                        proto_entries[m.group(2)] = (m.group(1).strip(), m.group(3))
+                        key = RENAMES_REV.get(m.group(2), m.group(2))
+                        proto_entries[key] = (m.group(1).strip(), m.group(3))
             for f in piece_funcs:
                 if f["name"] in file_matched:
                     mp = ROOT / "src" / "matched" / f"{f['name']}.c"
@@ -246,7 +275,7 @@ def main():
                         alt = ROOT / "src" / "matched" / f"ov{ovnum}_{f['name']}.c"
                         if alt.exists():
                             mp = alt
-                    code = mp.read_text()
+                    code = to_old_names(mp.read_text())
                     if ovnum is not None and ovnum >= 6:
                         code = re.sub(r"\b" + f["name"] + r"\b",
                                       f"ov{ovnum}_{f['name']}", code)
@@ -432,9 +461,9 @@ def main():
                                 alias = f"{name}_{f['name']}"
                                 code = re.sub(r"\b" + name + r"\b", alias, code)
                                 aliases[alias] = int(name[2:], 16)
-                    parts.append(code.rstrip())
+                    parts.append(to_new_names(code).rstrip())
                 elif f["name"] in asm_doc:
-                    parts.append((ROOT / "src" / "asm" / f"{f['name']}.c").read_text().rstrip())
+                    parts.append(to_new_names((ROOT / "src" / "asm" / f"{f['name']}.c").read_text()).rstrip())
                 elif (ROOT / "src" / "nonmatching" / f"{f['name']}.c").exists():
                     # NON_MATCHING registry (docs/non-matching.json): clean
                     # C under #ifdef, GLOBAL_ASM in the matching build.
@@ -455,7 +484,7 @@ def main():
                     headers.append('#include "prototypes.h"')
                 parts[0:1] = headers
                 if alias_decls:
-                    parts[len(headers):len(headers)] = alias_decls
+                    parts[len(headers):len(headers)] = [to_new_names(d) for d in alias_decls]
             # padding between last function end and piece end is handled by
             # splat/asm-processor alignment; verify catches discrepancies.
             (ROOT / "src" / f"{pname}.c").write_text("\n".join(parts))
@@ -528,6 +557,18 @@ def main():
         json.dumps(section_sizes, indent=1, sort_keys=True) + "\n"
     )
     (ROOT / "flyingdragon.yaml").write_text(yaml)
+    # wave184 renames: per-caller aliases take the canonical prefix;
+    # every renamed function also gets its address name defined at the
+    # same address for asm jal sites, and a canonical definition that
+    # was aliased away (exception neighbour) gets the canonical name
+    # defined by assignment instead.
+    for old_name, new_name in _renames.get("functions", {}).items():
+        addr = int(old_name[5:], 16)
+        if f"{old_name}_{old_name}" in aliases:
+            aliases[new_name] = addr
+        aliases[old_name] = addr
+    aliases = {to_new_names(a) if a not in RENAMES else a: v
+               for a, v in aliases.items()}
     (ROOT / "undefined_aliases.txt").write_text(
         "".join(f"{a} = {v:#x};\n" for a, v in sorted(aliases.items()))
     )

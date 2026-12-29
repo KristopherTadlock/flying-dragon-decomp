@@ -2,8 +2,8 @@
 #include "structs.h"
 #include "globals.h"
 #include "prototypes.h"
-s32 func_80104470_func_80102310(char*,void*,s32);
-s32 func_8010BC80_func_80102310(char*,s32,s32);
+s32 osSendMesg_func_80102310(char*,void*,s32);
+s32 osJamMesg_func_80102310(char*,s32,s32);
 s32 func_8010BDD0_func_80102310(void);
 
 /* Converted wave183 w1: typed reconstruction; canon struct/global
@@ -23,7 +23,7 @@ s->f8=a4;
 s->fC=a3;
 s->f10=a5;
 s->f14=0;
-if(type==1){h=func_8010BDD0_func_80102310();r=func_8010BC80_func_80102310(h,s,0);}
-else{h=func_8010BDD0_func_80102310();r=func_80104470_func_80102310(h,s,0);}
+if(type==1){h=func_8010BDD0_func_80102310();r=osJamMesg_func_80102310(h,s,0);}
+else{h=func_8010BDD0_func_80102310();r=osSendMesg_func_80102310(h,s,0);}
 return r;
 }

@@ -70,10 +70,10 @@ s32 func_800C8270(char *arg0) {
             angle = (*((f32*)((char*)(arg0)+0x20))) - 180.0f;
         }
         angle = angle * D_80135BA0 / D_80135BA8;
-        sp1C = func_80102590(angle);
-        (*((f32*)((char*)(arg0)+0x34))) += sp2C * sp1C - sp30 * func_80102420(angle);
-        sp1C = func_80102590(angle);
-        (*((f32*)((char*)(arg0)+0x3C))) += sp2C * func_80102420(angle) + sp30 * sp1C;
+        sp1C = sinf(angle);
+        (*((f32*)((char*)(arg0)+0x34))) += sp2C * sp1C - sp30 * cosf(angle);
+        sp1C = sinf(angle);
+        (*((f32*)((char*)(arg0)+0x3C))) += sp2C * cosf(angle) + sp30 * sp1C;
     } else {
         (*((f32*)((char*)(arg0)+0x34))) += sp30;
         (*((f32*)((char*)(arg0)+0x3C))) += sp2C;

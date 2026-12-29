@@ -19,7 +19,7 @@ s->f8=a4;
 s->fC=a3;
 s->f10=a5;
 s->f14=0;
-if(type==1){h=func_8010BDD0();r=func_8010BC80(h,s,0);}
-else{h=func_8010BDD0();r=func_80104470(h,s,0);}
+if(type==1){h=func_8010BDD0();r=osJamMesg(h,s,0);}
+else{h=func_8010BDD0();r=osSendMesg(h,s,0);}
 return r;
 }

@@ -23,9 +23,9 @@ void func_800F90A4(f32 arg0, f32 arg1, f32 arg2) {
         arg1 = 0.0f;
     }
     D_8020AD70->unk10 = D_8020AD70->unk14 = D_8020AD70->unk18 = D_8020AD70->unk2C = 0.0f;
-    D_8020AD6C->unk18 = func_80102420(ang) * dist - D_8020AD6C->unk1B8 + D_8020AD5C->unk18;
+    D_8020AD6C->unk18 = cosf(ang) * dist - D_8020AD6C->unk1B8 + D_8020AD5C->unk18;
     D_8020AD6C->unk100 = D_8020AD5C->unk100 + arg1 - D_8020AD6C->unk1C4;
-    D_8020AD6C->unk20 = func_80102590(ang) * dist - D_8020AD6C->unk1C0 + D_8020AD5C->unk20;
+    D_8020AD6C->unk20 = sinf(ang) * dist - D_8020AD6C->unk1C0 + D_8020AD5C->unk20;
     D_8020AD74->unk194 = D_8020AD6C->unk1B8;
     D_8020AD74->unk198 = D_8020AD6C->unk1C4;
     D_8020AD74->unk19C = D_8020AD6C->unk1C0;

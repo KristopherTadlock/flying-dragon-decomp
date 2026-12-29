@@ -8,12 +8,13 @@
 
 
 
-void func_80104CD0(float mf[4][4], u16 *perspNorm, float fovy, float aspect, float near, float far, float scale) {
+/* guPerspectiveF (func_80104CD0): Build a float perspective projection matrix. */
+void guPerspectiveF(float mf[4][4], u16 *perspNorm, float fovy, float aspect, float near, float far, float scale) {
     float cot;
     int i, j;
-    func_80103820(mf);
+    guMtxIdentF(mf);
     fovy = fovy * D_80136ED0;
-    cot = func_80102420(fovy / 2) / func_80102590(fovy / 2);
+    cot = cosf(fovy / 2) / sinf(fovy / 2);
     mf[0][0] = cot / aspect;
     mf[1][1] = cot;
     mf[2][2] = (near + far) / (near - far);

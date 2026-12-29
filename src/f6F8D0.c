@@ -2,11 +2,11 @@
 #include "structs.h"
 #include "globals.h"
 #include "prototypes.h"
-f32 func_80102420_func_80104CD0(f32);
-f32 func_80102590_func_80104CD0(f32);
-s32 func_80103820_func_80104CD0(f32 (*)[4]);
-void func_80104CD0_func_80104F00(f32 (*)[4],u16*perspNorm,f32,f32,f32,f32,f32);
-s32 func_80103720_func_80104F00(f32 (*)[4],char*);
+f32 cosf_func_80104CD0(f32);
+f32 sinf_func_80104CD0(f32);
+s32 guMtxIdentF_func_80104CD0(f32 (*)[4]);
+void guPerspectiveF_func_80104F00(f32 (*)[4],u16*perspNorm,f32,f32,f32,f32,f32);
+s32 guMtxF2L_func_80104F00(f32 (*)[4],char*);
 
 /* Converted wave174 w1 tranche 4: local typedefs/externs replaced by
    shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
@@ -14,12 +14,13 @@ s32 func_80103720_func_80104F00(f32 (*)[4],char*);
 
 
 
-void func_80104CD0(float mf[4][4], u16 *perspNorm, float fovy, float aspect, float near, float far, float scale) {
+/* guPerspectiveF (guPerspectiveF): Build a float perspective projection matrix. */
+void guPerspectiveF(float mf[4][4], u16 *perspNorm, float fovy, float aspect, float near, float far, float scale) {
     float cot;
     int i, j;
-    func_80103820_func_80104CD0(mf);
+    guMtxIdentF_func_80104CD0(mf);
     fovy = fovy * D_80136ED0;
-    cot = func_80102420_func_80104CD0(fovy / 2) / func_80102590_func_80104CD0(fovy / 2);
+    cot = cosf_func_80104CD0(fovy / 2) / sinf_func_80104CD0(fovy / 2);
     mf[0][0] = cot / aspect;
     mf[1][1] = cot;
     mf[2][2] = (near + far) / (near - far);
@@ -46,8 +47,9 @@ void func_80104CD0(float mf[4][4], u16 *perspNorm, float fovy, float aspect, flo
 
 
 
-void func_80104F00(void *m, void *p, float a, float b, float c, float d, float e) {
+/* guPerspective (guPerspective): Fixed-point wrapper around guPerspectiveF_func_80104F00. */
+void guPerspective(void *m, void *p, float a, float b, float c, float d, float e) {
     char mf[64];
-    func_80104CD0_func_80104F00(&mf, p, a, b, c, d, e);
-    func_80103720_func_80104F00(&mf, m);
+    guPerspectiveF_func_80104F00(&mf, p, a, b, c, d, e);
+    guMtxF2L_func_80104F00(&mf, m);
 }

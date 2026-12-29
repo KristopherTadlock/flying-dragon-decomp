@@ -12,7 +12,8 @@
 
 
 
-void func_80104320(Struct_D_80134320 *t) {
+/* osStartThread (func_80104320): Make a created or queued thread runnable. */
+void osStartThread(Struct_D_80134320 *t) {
     register int s;
     s = func_8010B2F0();
     switch (t->unk10) {
@@ -31,10 +32,10 @@ void func_80104320(Struct_D_80134320 *t) {
         }
         break;
     }
-    if (D_80134320 == 0) {
+    if (__osRunningThread == 0) {
         func_8010BAF4();
-    } else if (D_80134320->unk4 < D_80134318->unk4) {
-        D_80134320->unk10 = 2;
+    } else if (__osRunningThread->unk4 < D_80134318->unk4) {
+        __osRunningThread->unk10 = 2;
         func_8010B99C(&D_80134318);
     }
     func_8010B310(s);

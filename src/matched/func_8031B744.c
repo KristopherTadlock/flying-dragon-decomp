@@ -25,7 +25,7 @@ Gfx *func_800ACC84(Gfx *, void *);
 Gfx *func_800ADEA8(Gfx *, void *, s16, s16, s32, s32, s32, s32, s32, s32, s32, s32);
 Gfx *func_800AE19C(Gfx *, s32);
 Gfx *func_800AE274(Gfx *, void *);
-void func_80103450(s32, s32);
+void osSetThreadPri(s32, s32);
 void func_801045C0(void);
 #define GFXW(a,b) { Gfx *_g = D_801696C8++; _g->unk0 = (a); _g->unk4 = (b); }
 
@@ -35,7 +35,7 @@ void func_8031B744(void) {
     u32 i;
     u16 *u;
     u16 tmp;
-    func_80103450(0, 0xA);
+    osSetThreadPri(0, 0xA);
     if (D_80351570 == 2) {
         D_801696C8 = (Gfx *)&D_801490C8[D_801696CC];
         p = &D_80148E08[D_801696CC];
@@ -118,5 +118,5 @@ void func_8031B744(void) {
         q = (Gfx *)&D_801490C8[D_801696CC];
         func_8009C1A8(p, q, (((s32)D_801696C8 - (s32)q) >> 3) << 3, 6, 0);
     func_8009D438((s32 *)&D_80122450, 0x40);
-    if (D_80123134 != 0) func_80103450(0, 0x37);
+    if (D_80123134 != 0) osSetThreadPri(0, 0x37);
 }

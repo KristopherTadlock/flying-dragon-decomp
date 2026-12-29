@@ -5,9 +5,9 @@
 f32 func_800AF910_func_80100C00(f32, f32);
 void func_800DC350_func_80100C00();
 f32 func_801021B0_func_80100C00(f32);
-f32 func_80102420_func_80100C00(f32);
-f32 func_80102590_func_80100C00(f32);
-void func_80102940_func_80100C00(f32 (*)[4],f32,f32,f32,f32*,f32*,f32*);
+f32 cosf_func_80100C00(f32);
+f32 sinf_func_80100C00(f32);
+void guMtxXFMF_func_80100C00(f32 (*)[4],f32,f32,f32,f32*,f32*,f32*);
 
 /* Converted wave180 w1 tranche 10: local struct/extern views replaced
    by shared headers; unanchored/named fields via canonical unkXX or
@@ -40,8 +40,8 @@ void func_80100C00(s32 arg0) {
                 angle -= 360.0;
             }
             angle = angle * 3.141592653589793 / 180.0;
-            x = func_80102420_func_80100C00(angle) * dist;
-            z = func_80102590_func_80100C00(angle) * dist;
+            x = cosf_func_80100C00(angle) * dist;
+            z = sinf_func_80100C00(angle) * dist;
             (D_8020AD5C->unk18) += x;
             (D_8020AD5C->unk100) += (D_8020AD60->unk14);
             (D_8020AD5C->unk20) += z;
@@ -52,7 +52,7 @@ void func_80100C00(s32 arg0) {
         (D_8020AD60->unk18) = 0.0f;
         (D_8020AD60->unk10) = (D_8020AD60->unk14) = (D_8020AD60->unk18);
     }
-    func_80102940_func_80100C00(D_8013F808, (D_8020AD5C->unk18), (D_8020AD5C->unk100), (D_8020AD5C->unk20), &x, &y, &z);
+    guMtxXFMF_func_80100C00(D_8013F808, (D_8020AD5C->unk18), (D_8020AD5C->unk100), (D_8020AD5C->unk20), &x, &y, &z);
     (D_8020AD5C->unk174) = x;
     (D_8020AD5C->unk176) = y;
     (D_8020AD5C->unk178) = z;

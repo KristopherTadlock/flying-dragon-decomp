@@ -275,7 +275,7 @@ extern u8 *D_80375D48_func_80368600[];
 extern s32 D_80375D68_func_80368600[];
 extern s32 D_80375D78_func_80368600[];
 extern s32 D_80375D88_func_80368600[];
-extern void func_80103450_func_80368600(s32, s32);
+extern void osSetThreadPri_func_80368600(s32, s32);
 extern void func_8009CB00_func_80368600(s32);
 extern void func_801045C0_func_80368600(void);
 extern void func_8009C1A8_func_80368600(u8 *, struct Gfx_func_80368600 *, s32, s32, s32);
@@ -290,7 +290,7 @@ void func_80368600(void) {
     s32 *s0;
     struct Gfx_func_80368600 *p;
     struct Gfx_func_80368600 *base;
-    func_80103450_func_80368600(0, 0xA);
+    osSetThreadPri_func_80368600(0, 0xA);
     if (D_8016B328_func_80368600.unk10 != 0) {
         D_801696C8_func_80368600 = D_8016B374_func_80368600;
         sp34 = D_80148E08_func_80368600 + D_801696CC_func_80368600 * 0x58;
@@ -387,7 +387,7 @@ void func_80368600(void) {
     base = (struct Gfx_func_80368600 *)(D_801490C8_func_80368600 + (D_801696CC_func_80368600 << 0xE));
     func_8009C1A8_func_80368600(sp34, base, ((s32)((u8 *)D_801696C8_func_80368600 - (u8 *)base) >> 3) * 8, 6, 0);
     func_8009D438_func_80368600(&D_80122450_func_80368600, 0x40);
-    if (D_80123134_func_80368600 != 0) func_80103450_func_80368600(0, 0x37);
+    if (D_80123134_func_80368600 != 0) osSetThreadPri_func_80368600(0, 0x37);
 }
 
        

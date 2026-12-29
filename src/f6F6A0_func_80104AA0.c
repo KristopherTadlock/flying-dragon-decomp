@@ -11,7 +11,8 @@ void func_8010B310_func_80104AA0(s32);
 
 
 
-void func_80104AA0(float x){
+/* osViSetXScale (osViSetXScale): Set horizontal VI scaling. */
+void osViSetXScale(float x){
 register unsigned int v;
 register int s;
 s=func_8010B2F0_func_80104AA0();

@@ -2,28 +2,29 @@
 #include "structs.h"
 #include "globals.h"
 #include "prototypes.h"
-f32 func_80102420_func_8010B0B0(f32);
-f32 func_80102590_func_8010B0B0(f32);
-s32 func_80103820_func_8010B0B0(f32 (*)[4]);
+f32 cosf_func_8010B0B0(f32);
+f32 sinf_func_8010B0B0(f32);
+s32 guMtxIdentF_func_8010B0B0(f32 (*)[4]);
 
 /* Converted wave177 w1 tranche 7: local typedefs/externs replaced by
    shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
 
 
-void func_8010B0B0(float mf[4][4], float r, float p, float y) {
+/* guRotateRPYF (guRotateRPYF): Build a float roll/pitch/yaw rotation matrix. */
+void guRotateRPYF(float mf[4][4], float r, float p, float y) {
     float sinr, sinp, siny, cosr, cosp, cosy;
     r *= 0.017453292f;
     p *= 0.017453292f;
     y *= 0.017453292f;
     D_8020EA70 = 0.017453292f;
-    sinr = func_80102590_func_8010B0B0(r);
-    cosr = func_80102420_func_8010B0B0(r);
-    sinp = func_80102590_func_8010B0B0(p);
-    cosp = func_80102420_func_8010B0B0(p);
-    siny = func_80102590_func_8010B0B0(y);
-    cosy = func_80102420_func_8010B0B0(y);
-    func_80103820_func_8010B0B0(mf);
+    sinr = sinf_func_8010B0B0(r);
+    cosr = cosf_func_8010B0B0(r);
+    sinp = sinf_func_8010B0B0(p);
+    cosp = cosf_func_8010B0B0(p);
+    siny = sinf_func_8010B0B0(y);
+    cosy = cosf_func_8010B0B0(y);
+    guMtxIdentF_func_8010B0B0(mf);
     mf[0][0] = cosp * cosy;
     mf[0][1] = cosp * siny;
     mf[0][2] = -sinp;

@@ -10,7 +10,7 @@
 int func_80104610(char *arg0) {
     int v;
     int r;
-    v = func_8010C700();
+    v = osSpGetStatus();
     if (v & 0x100) {
         r = 1;
     } else {

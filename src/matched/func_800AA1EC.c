@@ -10,9 +10,9 @@
 
 
 void func_800AA1EC(s32 arg0) {
-    func_801051F0(0x96, D_80181D78, D_80181CB0, 0x32);
-    func_801041D0(D_8016D700, 3, func_8009B170, arg0, D_801718B0, 5);
-    func_80104320(D_8016D700);
+    osCreatePiManager(0x96, D_80181D78, D_80181CB0, 0x32);
+    osCreateThread(D_8016D700, 3, func_8009B170, arg0, D_801718B0, 5);
+    osStartThread(D_8016D700);
     while (1) {
     }
 }

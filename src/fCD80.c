@@ -5,7 +5,7 @@
 s32 func_80096450_func_800A278C();
 void func_80098E8C_func_800A278C();
 void func_800A52B0_func_800A278C(void);
-void func_80103450_func_800A278C(Struct_D_80134320*, int);
+void osSetThreadPri_func_800A278C(Struct_D_80134320*, int);
 
 #pragma GLOBAL_ASM("asm/nonmatchings/fCD80/func_800A2180.s")
 
@@ -34,12 +34,12 @@ void func_800A278C(s32 arg0) {
                 if (D_8016B430 < D_8016B45C) {
                     if (D_8013F97C & 0x10001000) {
                         D_8016B464 = 1;
-                        func_80103450_func_800A278C(0, 0xF);
+                        osSetThreadPri_func_800A278C(0, 0xF);
                         while (D_8016B430 < D_8016B45C) {
                             func_800A52B0_func_800A278C();
                             D_8016B430++;
                         }
-                        func_80103450_func_800A278C(0, 5);
+                        osSetThreadPri_func_800A278C(0, 5);
                         func_80096450_func_800A278C(0x24);
                         D_8016B464 = 0;
                         D_8016B45C = 1;
@@ -47,12 +47,12 @@ void func_800A278C(s32 arg0) {
                 } else if (D_8016B430 < D_8016B460) {
                     if (D_8013F97C & 0x10001000) {
                         D_8016B464 = 1;
-                        func_80103450_func_800A278C(0, 0xF);
+                        osSetThreadPri_func_800A278C(0, 0xF);
                         while (D_8016B430 < D_8016B460) {
                             func_800A52B0_func_800A278C();
                             D_8016B430++;
                         }
-                        func_80103450_func_800A278C(0, 5);
+                        osSetThreadPri_func_800A278C(0, 5);
                         D_8016B464 = 0;
                         D_8016B45C = 1;
                     }

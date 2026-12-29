@@ -18,7 +18,7 @@ void func_800A0D60(void) {
     int *p;
     int *q;
     int *r;
-    func_80103450(0, 0xA);
+    osSetThreadPri(0, 0xA);
     (*((s32**)&D_801696C8)) = (int *)((char*)&D_801490C8 + (D_801696CC) * 16384);
     p = (int *)((char*)&D_80148E08 + (D_801696CC) * 88);
     func_8009CB00(3);
@@ -75,5 +75,5 @@ void func_800A0D60(void) {
     q = (int *)((char*)&D_801490C8 + (D_801696CC) * 16384);
     func_8009C1A8(p, q, (((int)(*((s32**)&D_801696C8)) - (int)q) >> 3) << 3, 6, 0);
     func_8009D438(((s32*)&D_80122450), 0x40);
-    if (D_80123134 != 0) func_80103450(0, 0x37);
+    if (D_80123134 != 0) osSetThreadPri(0, 0x37);
 }

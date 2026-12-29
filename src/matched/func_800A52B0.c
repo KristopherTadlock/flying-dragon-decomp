@@ -23,7 +23,7 @@ void func_800A52B0(void) {
     Struct_801224C0 *p;
     s32 i;
     if (D_8016B464 == 0) {
-        func_80103450(0, 0xF);
+        osSetThreadPri(0, 0xF);
     }
     if (D_8012A088 != 0) {
         D_8012A08C += 1;
@@ -62,6 +62,6 @@ void func_800A52B0(void) {
         D_8012905C();
     }
     if (D_8016B464 == 0) {
-        func_80103450(0, 5);
+        osSetThreadPri(0, 5);
     }
 }

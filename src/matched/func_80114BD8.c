@@ -13,8 +13,8 @@
 Struct_80114BD8Acmd *func_80114BD8(Struct_80114BD8Fx *fx, s32 in, s32 nsamp, Struct_80114BD8Acmd *cmd) {
     Struct_80114BD8Acmd *out = cmd; 
     { Struct_80114BD8Acmd *_g = out++; _g->w0 = 0x08000000 | (in & 0xFFFF); _g->w1 = ((in & 0xFFFF) << 16) | ((nsamp * 2) & 0xFFFF); }
-    { Struct_80114BD8Acmd *_g = out++; _g->w0 = 0x0B000020; _g->w1 = func_80104C50((char *)fx + 8); }
-    { Struct_80114BD8Acmd *_g = out++; _g->w0 = 0x0E000000 | ((fx->f2C & 0xFF) << 16) | (fx->f2 & 0xFFFF); _g->w1 = func_80104C50(fx->f28); }
+    { Struct_80114BD8Acmd *_g = out++; _g->w0 = 0x0B000020; _g->w1 = osVirtualToPhysical((char *)fx + 8); }
+    { Struct_80114BD8Acmd *_g = out++; _g->w0 = 0x0E000000 | ((fx->f2C & 0xFF) << 16) | (fx->f2 & 0xFFFF); _g->w1 = osVirtualToPhysical(fx->f28); }
     fx->f2C = 0;
     return out;
 }

@@ -11,7 +11,8 @@ u64 func_8010C248_func_8010D920(Struct_D_801343C0*);
    Local prototypes kept. */
 
 
-int func_8010D920(Struct_D_801343C0 *t, unsigned long long interval, unsigned long long value, void *q, void *msg) {
+/* osSetTimer (osSetTimer): Arm a timer to send a message after an interval. */
+int osSetTimer(Struct_D_801343C0 *t, unsigned long long interval, unsigned long long value, void *q, void *msg) {
     unsigned long long v;
     *(s32*)&t->unk0 = 0;
     *(s32*)&t->unk4 = 0;

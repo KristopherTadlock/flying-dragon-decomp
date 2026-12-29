@@ -3,13 +3,14 @@
 #include "globals.h"
 #include "prototypes.h"
 f32 func_801021B0_func_80102FE0(f32);
-s32 func_80103820_func_80102FE0(f32 (*)[4]);
+s32 guMtxIdentF_func_80102FE0(f32 (*)[4]);
 
 /* Converted wave179 w1 tranche 9: local typedefs/externs replaced by
    shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
 
-void func_80102FE0(float mf[4][4], float xEye, float yEye, float zEye, float xAt, float yAt, float zAt, float xUp, float yUp, float zUp) {
+/* guLookAtF (guLookAtF): Build a float look-at view matrix. */
+void guLookAtF(float mf[4][4], float xEye, float yEye, float zEye, float xAt, float yAt, float zAt, float xUp, float yUp, float zUp) {
     float len;
     float xLook;
     float yLook;
@@ -17,7 +18,7 @@ void func_80102FE0(float mf[4][4], float xEye, float yEye, float zEye, float xAt
     float xRight;
     float yRight;
     float zRight;
-    func_80103820_func_80102FE0(mf);
+    guMtxIdentF_func_80102FE0(mf);
     xLook = xAt - xEye;
     yLook = yAt - yEye;
     zLook = zAt - zEye;

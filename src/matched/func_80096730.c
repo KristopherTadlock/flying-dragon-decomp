@@ -19,7 +19,7 @@ int func_80096730(int a0, int a1, int a2) {
         }
         func_80102260(a1, a2);
         func_80102310(buf, 0, 0, a0, a1, a2, &D_80181D98);
-        func_80102070(&D_80181D98, 0, 1);
+        osRecvMesg(&D_80181D98, 0, 1);
     }
     return func_801021C0(v);
 }

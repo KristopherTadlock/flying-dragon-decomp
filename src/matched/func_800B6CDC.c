@@ -43,13 +43,13 @@ void func_800B6CDC(void) {
             { s32 x = (*((u16*)((char*)(((char*)&D_8012ACC4+(a)*14))))) + 0xE; func_800ADBC8(((char*)&D_8016B500), x, 0xD, &(((char*)((char*)(((char*)&D_8012ACC4+(a)*14))+0x2))[0])); }
         }
     }
-    func_80103450(0, 0xF);
+    osSetThreadPri(0, 0xF);
     func_800AE02C();
     if (D_8016B528 != 0) {
         func_800B43D8(0, 0xFF00);
         func_800B43D8(1, 0xFF00);
     }
-    func_80103450(0, 5);
+    osSetThreadPri(0, 5);
     idx = D_8012AE1C[0] + 1;
     if (D_8020FF38 > 0 && D_8020FF38 < 5 && !(D_8020C274 & 1)) {
         func_800ADB80(((char*)&D_8016B500), 8, 3, D_8012AE1C[idx]);

@@ -6,11 +6,12 @@
 /* Converted wave180 w1 tranche 10: local typedefs/externs replaced by
    shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
-int func_80107C10(unsigned int freq) {
+/* osAiSetFrequency (osAiSetFrequency): Program the audio DAC rate for a sample frequency. */
+int osAiSetFrequency(unsigned int freq) {
     register unsigned int dacRate;
     register unsigned char bitRate;
     register float f;
-    f = (float)D_80134298 / (float)freq + 0.5f;
+    f = (float)osClockRate / (float)freq + 0.5f;
     dacRate = (unsigned int)f;
     if (dacRate < 0x84) return -1;
     bitRate = dacRate / 66;
@@ -18,5 +19,5 @@ int func_80107C10(unsigned int freq) {
     *(volatile int *)0xA4500010 = dacRate - 1;
     *(volatile int *)0xA4500014 = bitRate - 1;
     *(volatile int *)0xA4500008 = 1;
-    return D_80134298 / (int)dacRate;
+    return osClockRate / (int)dacRate;
 }

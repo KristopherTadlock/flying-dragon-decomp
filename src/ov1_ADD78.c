@@ -359,7 +359,7 @@ Gfx_func_8031B744 *func_800ACC84(Gfx_func_8031B744 *, void *);
 Gfx_func_8031B744 *func_800ADEA8(Gfx_func_8031B744 *, void *, s16, s16, s32, s32, s32, s32, s32, s32, s32, s32);
 Gfx_func_8031B744 *func_800AE19C(Gfx_func_8031B744 *, s32);
 Gfx_func_8031B744 *func_800AE274(Gfx_func_8031B744 *, void *);
-void func_80103450_func_8031B744(s32, s32);
+void osSetThreadPri_func_8031B744(s32, s32);
 void func_801045C0_func_8031B744(void);
 #define GFXW(a,b) { Gfx_func_8031B744 *_g = D_801696C8_func_8031B744++; _g->unk0 = (a); _g->unk4 = (b); }
 
@@ -369,7 +369,7 @@ void func_8031B744(void) {
     u32 i;
     u16 *u;
     u16 tmp;
-    func_80103450_func_8031B744(0, 0xA);
+    osSetThreadPri_func_8031B744(0, 0xA);
     if (D_80351570_func_8031B744 == 2) {
         D_801696C8_func_8031B744 = (Gfx_func_8031B744 *)&D_801490C8_func_8031B744[D_801696CC_func_8031B744];
         p = &D_80148E08_func_8031B744[D_801696CC_func_8031B744];
@@ -452,7 +452,7 @@ void func_8031B744(void) {
         q = (Gfx_func_8031B744 *)&D_801490C8_func_8031B744[D_801696CC_func_8031B744];
         func_8009C1A8(p, q, (((s32)D_801696C8_func_8031B744 - (s32)q) >> 3) << 3, 6, 0);
     func_8009D438((s32 *)&D_80122450_func_8031B744, 0x40);
-    if (D_80123134_func_8031B744 != 0) func_80103450_func_8031B744(0, 0x37);
+    if (D_80123134_func_8031B744 != 0) osSetThreadPri_func_8031B744(0, 0x37);
 }
 
 

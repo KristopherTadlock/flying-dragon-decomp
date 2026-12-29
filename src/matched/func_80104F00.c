@@ -8,8 +8,9 @@
 
 
 
-void func_80104F00(void *m, void *p, float a, float b, float c, float d, float e) {
+/* guPerspective (func_80104F00): Fixed-point wrapper around guPerspectiveF. */
+void guPerspective(void *m, void *p, float a, float b, float c, float d, float e) {
     char mf[64];
-    func_80104CD0(&mf, p, a, b, c, d, e);
-    func_80103720(&mf, m);
+    guPerspectiveF(&mf, p, a, b, c, d, e);
+    guMtxF2L(&mf, m);
 }

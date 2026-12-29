@@ -7,13 +7,13 @@
    byte-offset exception views. Local prototypes kept. */
 
 extern void func_80114B10_func_8010F08C();
-extern int func_80107BB0_func_8010F08C();
+extern int alHeapAlloc_func_8010F08C();
 extern int func_80110480_func_8010F08C;
 extern int func_8011056C_func_8010F08C;
 
 void func_8010F08C(char *a, int arg1) {
 func_80114B10_func_8010F08C(a, &func_8011056C_func_8010F08C, &func_80110480_func_8010F08C, 1);
-(*((s32*)((char*)(a)+0x14))) = func_80107BB0_func_8010F08C(0, 0, arg1, 1, 0x20);
+(*((s32*)((char*)(a)+0x14))) = alHeapAlloc_func_8010F08C(0, 0, arg1, 1, 0x20);
 (*((s32*)((char*)(a)+0x24))) = 1;
 (*((s32*)((char*)(a)+0x30))) = 0;
 (*((s32*)((char*)(a)+0x1C))) = 0;

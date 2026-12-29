@@ -11,25 +11,26 @@
 
 
 
-int func_8010BC80(char *arg0, int arg1, int arg2) {
+/* osJamMesg (func_8010BC80): Insert a message at the head of a queue. */
+int osJamMesg(char *arg0, int arg1, int arg2) {
     register int saved;
     register int v;
     saved = func_8010B2F0();
-    while ((*((s32*)((char*)(arg0)+0x8))) >= (*((s32*)((char*)(arg0)+0x10)))) {
+    while (((OSMesgQueue *)arg0)->validCount >= ((OSMesgQueue *)arg0)->msgCount) {
         if (arg2 == 1) {
-            (*((s16*)((char*)(D_80134320)+0x10))) = 8;
-            func_8010B99C(&(*((s32*)((char*)(arg0)+0x4))));
+            (*((s16*)((char*)(__osRunningThread)+0x10))) = 8;
+            func_8010B99C(&((OSMesgQueue *)arg0)->fullqueue);
         } else {
             func_8010B310(saved);
             return -1;
         }
     }
-    (*((s32*)((char*)(arg0)+0xC))) = ((*((s32*)((char*)(arg0)+0xC))) + (*((s32*)((char*)(arg0)+0x10))) - 1) % (*((s32*)((char*)(arg0)+0x10)));
-    (*((s32**)((char*)(arg0)+0x14)))[(*((s32*)((char*)(arg0)+0xC)))] = arg1;
-    (*((s32*)((char*)(arg0)+0x8)))++;
-    if (*(*((s32**)((char*)(arg0)))) != 0) {
+    ((OSMesgQueue *)arg0)->first = (((OSMesgQueue *)arg0)->first + ((OSMesgQueue *)arg0)->msgCount - 1) % ((OSMesgQueue *)arg0)->msgCount;
+    ((OSMesgQueue *)arg0)->msg[((OSMesgQueue *)arg0)->first] = (void *)arg1;
+    ((OSMesgQueue *)arg0)->validCount++;
+    if (*((void **)((OSMesgQueue *)arg0)->mtqueue) != 0) {
         v = func_8010BAE4(arg0);
-        func_80104320(v);
+        osStartThread(v);
     }
     func_8010B310(saved);
     return 0;

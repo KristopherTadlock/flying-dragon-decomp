@@ -9,7 +9,7 @@
 
 
 void main(void) {
-    func_80104F60();
-    func_801041D0(&D_8016D550, 1, func_800AA1EC, 0, &D_8016F8B0, 1);
-    func_80104320(&D_8016D550);
+    osInitialize();
+    osCreateThread(&D_8016D550, 1, func_800AA1EC, 0, &D_8016F8B0, 1);
+    osStartThread(&D_8016D550);
 }

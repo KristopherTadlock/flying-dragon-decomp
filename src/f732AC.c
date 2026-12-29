@@ -2,7 +2,7 @@
 #include "structs.h"
 #include "globals.h"
 #include "prototypes.h"
-void* func_80107BB0_func_801096C0(s32,s32,char*,u32,u32);
+void* alHeapAlloc_func_801096C0(s32,s32,char*,u32,u32);
 void func_801090AC_func_801096C0(void);
 void func_801118AC_func_801096C0(char*,char*,s32);
 void func_80113064_func_801096C0(char*);
@@ -43,9 +43,9 @@ void func_801096C0(char *arg0, char *arg1) {
     (*((s32*)((char*)(arg0)+0x78))) = (*((s32*)((char*)(arg1)+0x18)));
     (*((s16*)((char*)(arg0)+0x38))) = 9;
     (*((u8*)((char*)(arg0)+0x34))) = (*((u8*)((char*)(arg1)+0x8)));
-    (*((void**)((char*)(arg0)+0x60))) = func_80107BB0_func_801096C0(0, 0, sp2C, (*((u8*)((char*)(arg1)+0x8))), 0x10);
+    (*((void**)((char*)(arg0)+0x60))) = alHeapAlloc_func_801096C0(0, 0, sp2C, (*((u8*)((char*)(arg1)+0x8))), 0x10);
     func_80113064_func_801096C0(arg0);
-    node = func_80107BB0_func_801096C0(0, 0, sp2C, (*((s32*)((char*)(arg1)))), 0x38);
+    node = alHeapAlloc_func_801096C0(0, 0, sp2C, (*((s32*)((char*)(arg1)))), 0x38);
     (*((char**)((char*)(arg0)+0x6C))) = 0;
     i = 0;
     if ((*((s32*)((char*)(arg1)))) > 0) {
@@ -59,7 +59,7 @@ void func_801096C0(char *arg0, char *arg1) {
     }
     (*((s32*)((char*)(arg0)+0x64))) = 0;
     (*((s32*)((char*)(arg0)+0x68))) = 0;
-    func_801118AC_func_801096C0(((char*)((char*)(arg0)+0x48)), func_80107BB0_func_801096C0(0, 0, sp2C, (*((s32*)((char*)(arg1)+0x4))), 0x1C), (*((s32*)((char*)(arg1)+0x4))));
+    func_801118AC_func_801096C0(((char*)((char*)(arg0)+0x48)), alHeapAlloc_func_801096C0(0, 0, sp2C, (*((s32*)((char*)(arg1)+0x4))), 0x1C), (*((s32*)((char*)(arg1)+0x4))));
     (*((s32*)((char*)(arg0)))) = 0;
     (*((void**)((char*)(arg0)+0x8))) = func_801090AC_func_801096C0;
     (*((void**)((char*)(arg0)+0x4))) = arg0;

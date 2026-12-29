@@ -7,7 +7,8 @@
 
 
 
-int func_80105720(unsigned char a) {
+/* osContSetCh (func_80105720): Set the number of controller channels to poll. */
+int osContSetCh(unsigned char a) {
     int x = 0;
     func_8010DB00();
     if (a >= 5) D_8020E921 = 4; else D_8020E921 = a;

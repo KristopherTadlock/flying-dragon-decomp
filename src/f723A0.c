@@ -2,7 +2,7 @@
 #include "structs.h"
 #include "globals.h"
 #include "prototypes.h"
-s32 func_80102070_func_801077A0(Struct_D_80129F40*,s32*,s32);
+s32 osRecvMesg_func_801077A0(Struct_D_80129F40*,s32*,s32);
 s32 func_8010DA00_func_801077A0(s32, void*);
 void func_8010DB00_func_801077A0();
 s32 func_8010DB44_func_801077A0(void);
@@ -36,9 +36,9 @@ int func_801077A0(Struct_D_8012C3C4 *s, int a1) {
     }
     D_8020E920 = 0xFE;
     func_8010DA00_func_801077A0(1, ((char*)&D_8020E970 + ((s->unk8)) * 64));
-    func_80102070_func_801077A0((s->unk4), 0, 1);
+    osRecvMesg_func_801077A0((s->unk4), 0, 1);
     func_8010DA00_func_801077A0(0, ((char*)&D_8020E970 + ((s->unk8)) * 64));
-    func_80102070_func_801077A0((s->unk4), 0, 1);
+    osRecvMesg_func_801077A0((s->unk4), 0, 1);
     ret = p[2] & 0xC0;
     if (ret == 0) {
         if (a1 == 0) {
@@ -82,7 +82,8 @@ void func_80107908(int count, unsigned char *dst) {
 
 
 
-int func_80107A14(int a0, char *s, int a2) {
+/* osPfsInit (osPfsInit): Initialise a Controller Pak (PFS) handle. */
+int osPfsInit(int a0, char *s, int a2) {
     int v;
     unsigned char buf[0x20];
     (*((s32*)((char*)(s)+0x4))) = a0;
@@ -112,4 +113,5 @@ int func_80107A14(int a0, char *s, int a2) {
    by shared headers; unanchored/named fields via canonical unkXX or
    byte-offset exception views. Local prototypes kept. */
 
-void func_80107B70(char*a0,int a1,int a2){int t=16-(a1&15); if(t!=16) (*((s32*)((char*)(a0))))=a1+t; else (*((s32*)((char*)(a0))))=a1; (*((s32*)((char*)(a0)+0x8)))=a2; (*((s32*)((char*)(a0)+0xC)))=0; (*((s32*)((char*)(a0)+0x4)))=(*((s32*)((char*)(a0))));}
+/* alHeapInit (alHeapInit): Initialise a simple bump-allocator audio heap. */
+void alHeapInit(char*a0,int a1,int a2){int t=16-(a1&15); if(t!=16) (*((s32*)((char*)(a0))))=a1+t; else (*((s32*)((char*)(a0))))=a1; (*((s32*)((char*)(a0)+0x8)))=a2; (*((s32*)((char*)(a0)+0xC)))=0; (*((s32*)((char*)(a0)+0x4)))=(*((s32*)((char*)(a0))));}

@@ -2,11 +2,11 @@
 #include "structs.h"
 #include "globals.h"
 #include "prototypes.h"
-void func_80103990_func_8010D030(char*,s32,s32);
-s32 func_80104470_func_8010D030(char*,void*,s32);
+void osCreateMesgQueue_func_8010D030(char*,s32,s32);
+s32 osSendMesg_func_8010D030(char*,void*,s32);
 void func_8010D030_func_8010D080(void);
-s32 func_80102070_func_8010D080(Struct_D_80129F40*,s32*,s32);
-s32 func_80104470_func_8010D0C4(char*,void*,s32);
+s32 osRecvMesg_func_8010D080(Struct_D_80129F40*,s32*,s32);
+s32 osSendMesg_func_8010D0C4(char*,void*,s32);
 
 /* __ull_rshift [medium-high confidence]
  * u64 func_8010CD70(u64 a, u64 b)
@@ -76,8 +76,8 @@ s32 func_80104470_func_8010D0C4(char*,void*,s32);
 
 void func_8010D030(void) {
     D_801343D0 = 1;
-    func_80103990_func_8010D030(&D_8020EAC8, &D_8020EAC0, 1);
-    func_80104470_func_8010D030(&D_8020EAC8, 0, 0);
+    osCreateMesgQueue_func_8010D030(&D_8020EAC8, &D_8020EAC0, 1);
+    osSendMesg_func_8010D030(&D_8020EAC8, 0, 0);
 }
 
 /* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
@@ -92,7 +92,7 @@ void func_8010D080(void) {
     if (D_801343D0 == 0) {
         func_8010D030_func_8010D080();
     }
-    func_80102070_func_8010D080(((s32*)&D_8020EAC8), &x, 1);
+    osRecvMesg_func_8010D080(((s32*)&D_8020EAC8), &x, 1);
 }
 
 /* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
@@ -101,4 +101,4 @@ void func_8010D080(void) {
    local view this function was matched with. */
 
 
-void func_8010D0C4(void) { func_80104470_func_8010D0C4(((char*)&D_8020EAC8), 0, 0); }
+void func_8010D0C4(void) { osSendMesg_func_8010D0C4(((char*)&D_8020EAC8), 0, 0); }

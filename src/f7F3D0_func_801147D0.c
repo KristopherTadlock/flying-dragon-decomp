@@ -2,7 +2,7 @@
 #include "structs.h"
 #include "globals.h"
 #include "prototypes.h"
-s32 func_80102070_func_801147D0(Struct_D_80129F40*,s32*,s32);
+s32 osRecvMesg_func_801147D0(Struct_D_80129F40*,s32*,s32);
 s32 func_8010DA00_func_801147D0(s32, void*);
 void func_8010DB00_func_801147D0();
 s32 func_8010DB44_func_801147D0(void);
@@ -34,9 +34,9 @@ int func_801147D0(void *a0, u8 *out) {
     do {
         func_80114970_func_801147D0(0);
         result = func_8010DA00_func_801147D0(1, ((char*)&D_8020FDB0));
-        func_80102070_func_801147D0(a0, &local38, 1);
+        osRecvMesg_func_801147D0(a0, &local38, 1);
         result = func_8010DA00_func_801147D0(0, ((char*)&D_8020FDB0));
-        func_80102070_func_801147D0(a0, &local38, 1);
+        osRecvMesg_func_801147D0(a0, &local38, 1);
         func_80114A40_func_801147D0(&var37, buf);
         for (i = 0; i < D_8020E921; i++) {
             if (!((*((u8*)((char*)(((char*)(buf)+(i)*4))+0x2))) & 4)) {

@@ -6,7 +6,8 @@
 /* Converted wave179 w1 tranche 9: local typedefs/externs replaced by
    shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
-void func_801029E0(float a[4][4], float b[4][4], float c[4][4]) {
+/* guMtxCatF (guMtxCatF): Concatenate two float 4x4 matrices. */
+void guMtxCatF(float a[4][4], float b[4][4], float c[4][4]) {
     int i;
     int j;
     int k;

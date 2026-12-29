@@ -1,13 +1,13 @@
 #include "types.h"
 #include "structs.h"
 #include "prototypes.h"
-s32 func_80102070_func_8010D400(Struct_D_80129F40*,s32*,s32);
-s32 func_80104470_func_8010D400(char*,void*,s32);
+s32 osRecvMesg_func_8010D400(Struct_D_80129F40*,s32*,s32);
+s32 osSendMesg_func_8010D400(char*,void*,s32);
 void func_80114280_func_8010D400(u32);
 s32 func_801142E0_func_8010D400(Struct_D_801342D0*,s32,s32);
 s32 func_80114470_func_8010D400(Struct_D_801342D0*,s32,s32*);
 void func_80114610_func_8010D400(s32);
-void func_80114660_func_8010D400(void);
+void osYieldThread_func_8010D400(void);
 
 /* Wave181 w1: prototypes.h adopted (local prototypes dropped);
    local typedefs/externs remain (not converted to shared
@@ -37,7 +37,7 @@ void func_8010D400_func_8010D400(S_func_8010D400 *s) {
     T_func_8010D400 *t; void *y; void *x; s32 result; S_func_8010D400 *s2; s32 flag; W_func_8010D400 *w; U_func_8010D400 *u; s32 tmp;
     flag = 0; t = 0; result = 0; s2 = s;
     while (1) {
-        func_80102070_func_8010D400(s2->f8, &t, 1);
+        osRecvMesg_func_8010D400(s2->f8, &t, 1);
         if (t->f14 != 0 && ((u8 *)t->f14)[4] == 2 &&
             (t->f14->f14 == 0 || t->f14->f14 == 1)) {
             u = (U_func_8010D400 *)((char *)t->f14 + 20);
@@ -45,11 +45,11 @@ void func_8010D400_func_8010D400(S_func_8010D400 *s) {
             u->f8 = -1;
             if (u->f4 != 3) w->f4 = w->f4 - w->fC;
             flag = (u->f4 == 2 && t->f14->f14 == 0) ? 1 : 0;
-            func_80102070_func_8010D400(s2->f10, &x, 1);
+            osRecvMesg_func_8010D400(s2->f10, &x, 1);
             func_80114280_func_8010D400(0x00100401);
             func_801142E0_func_8010D400(t->f14, 0x05000510, u->f10 | 0x80000000);
             do {
-                func_80102070_func_8010D400(s2->fC, &y, 1);
+                osRecvMesg_func_8010D400(s2->fC, &y, 1);
                 u = (U_func_8010D400 *)((char *)t->f14 + 20);
                 w = (W_func_8010D400 *)((char *)u + u->f6 * 36 + 24);
                 if (w->f0 == 29) {
@@ -62,31 +62,31 @@ void func_8010D400_func_8010D400(S_func_8010D400 *s) {
                     *(s32 *)0xa4600010 = 2;
                     func_80114610_func_8010D400(0x00100c01);
                 }
-                func_80104470_func_8010D400(t->f4, t, 0);
+                osSendMesg_func_8010D400(t->f4, t, 0);
             } while (flag == 1 && t->f14->f2C == 0 && (flag = 0, 1));
-            func_80104470_func_8010D400(s2->f10, 0, 0);
-            if (t->f14->f1A == 1) func_80114660_func_8010D400();
+            osSendMesg_func_8010D400(s2->f10, 0, 0);
+            if (t->f14->f1A == 1) osYieldThread_func_8010D400();
             continue;
         }
         switch (t->f0) {
         case 11:
-            func_80102070_func_8010D400(s2->f10, &x, 1);
+            osRecvMesg_func_8010D400(s2->f10, &x, 1);
             result = s2->f14(0, t->fC, t->f8, t->f10);
             break;
         case 12:
-            func_80102070_func_8010D400(s2->f10, &x, 1);
+            osRecvMesg_func_8010D400(s2->f10, &x, 1);
             result = s2->f14(1, t->fC, t->f8, t->f10);
             break;
         case 15:
-            func_80102070_func_8010D400(s2->f10, &x, 1);
+            osRecvMesg_func_8010D400(s2->f10, &x, 1);
             result = s2->f18(t->f14, 0, t->fC, t->f8, t->f10);
             break;
         case 16:
-            func_80102070_func_8010D400(s2->f10, &x, 1);
+            osRecvMesg_func_8010D400(s2->f10, &x, 1);
             result = s2->f18(t->f14, 1, t->fC, t->f8, t->f10);
             break;
         case 10:
-            func_80104470_func_8010D400(t->f4, t, 0);
+            osSendMesg_func_8010D400(t->f4, t, 0);
             result = -1;
             break;
         default:
@@ -94,8 +94,8 @@ void func_8010D400_func_8010D400(S_func_8010D400 *s) {
             break;
         }
         if (result != 0) continue;
-        func_80102070_func_8010D400(s2->fC, &y, 1);
-        func_80104470_func_8010D400(t->f4, t, 0);
-        func_80104470_func_8010D400(s2->f10, 0, 0);
+        osRecvMesg_func_8010D400(s2->fC, &y, 1);
+        osSendMesg_func_8010D400(t->f4, t, 0);
+        osSendMesg_func_8010D400(s2->f10, 0, 0);
     }
 }

@@ -22,7 +22,7 @@
 void func_800A05F8(void) {
     void *p;
     Gfx *q;
-    func_80103450(0, 0xA);
+    osSetThreadPri(0, 0xA);
     D_801696C8 = ((Gfx *)D_8016B374);
     p = &((Struct_800A05F8Small*)((Struct_800A05F8Small*)&D_80148E08))[D_801696CC];
     func_8009CB00(3);
@@ -47,11 +47,11 @@ void func_800A05F8(void) {
     GFXW(0xBC000002, 0x80000040)
     GFXW(0x03860010, (int)&D_8013F5A8)
     GFXW(0x03880010, (int)&D_8013F5A0)
-    func_801036B4(&D_8016B0B0, 0.0f, 320.0f, 0.0f, 240.0f, -1.0f, 10.0f, 1.0f);
-    func_80103298(&D_8016B0F0, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f);
+    guOrtho(&D_8016B0B0, 0.0f, 320.0f, 0.0f, 240.0f, -1.0f, 10.0f, 1.0f);
+    guLookAt(&D_8016B0F0, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f);
     GFXW(0x01030040, (int)&D_8016B0B0)
     GFXW(0x01010040, (int)&D_8016B0F0)
-    func_801038A8(&D_8016B130);
+    guMtxIdent(&D_8016B130);
     GFXW(0x01020040, (int)&D_16B130)
     func_800C7E20(&D_801696C8);
     { Gfx *_g = D_801696C8++; _g->w1 = 0; _g->w0 = 0xE9000000; }
@@ -80,5 +80,5 @@ void func_800A05F8(void) {
     q = (Gfx *)&((Struct_800A05F8Big*)((Struct_800A05F8Big*)&D_801490C8))[D_801696CC];
     func_8009C1A8(p, q, (((int)D_801696C8 - (int)q) >> 3) << 3, 6, 0);
     func_8009D438(&(*((int*)&D_80122450)), 0x40);
-    if (D_80123134 != 0) func_80103450(0, 0x37);
+    if (D_80123134 != 0) osSetThreadPri(0, 0x37);
 }

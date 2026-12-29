@@ -20,7 +20,8 @@ s64 func_8010CDD8(s64,s64);
 
 
 
-void func_80104F60(void){
+/* osInitialize (func_80104F60): Initialise exception vectors, caches, TLB and clock rate. */
+void osInitialize(void){
  s32 sp34; u32 sp30; register s32 temp; Struct_80104F60Pair pair;
  sp30=0;
  D_8020D610=1;
@@ -41,8 +42,8 @@ void func_80104F60(void){
  if(sp30){ D_80134290.ll=sp30; }
  pair.ll=func_8010CED8(D_80134290.ll,3);
  D_80134290.ll=func_8010CDD8(pair.ll,4);
- if(D_8000030C==0) func_80103C60(D_8000031C,0x40);
- if(D_80000300==0) D_80134298=0x02F5B2D2;
- else if(D_80000300==2) D_80134298=0x02E6025C;
- else D_80134298=0x02E6D354;
+ if(osResetType==0) func_80103C60(osAppNMIBuffer,0x40);
+ if(osTvType==0) osClockRate=0x02F5B2D2;
+ else if(osTvType==2) osClockRate=0x02E6025C;
+ else osClockRate=0x02E6D354;
 }

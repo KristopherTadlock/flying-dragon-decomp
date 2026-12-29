@@ -10,7 +10,8 @@ void func_8010B310_func_801049D0(s32);
 
 
 
-int func_801049D0(void) {
+/* osViGetCurrentFramebuffer (osViGetCurrentFramebuffer): Return the framebuffer currently being displayed. */
+int osViGetCurrentFramebuffer(void) {
     register int s0;
     int unk4;
     s0 = func_8010B2F0_func_801049D0();

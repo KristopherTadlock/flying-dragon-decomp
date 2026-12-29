@@ -2,7 +2,7 @@
 #include "structs.h"
 #include "globals.h"
 #include "prototypes.h"
-u32 func_80104C50_func_8010D1D0(u32);
+u32 osVirtualToPhysical_func_8010D1D0(u32);
 
 /* Converted wave180 w1 tranche 10: local struct/extern views replaced
    by shared headers; unanchored/named fields via canonical unkXX or
@@ -42,7 +42,7 @@ int func_8010D1D0(Struct_D_801342D0 *handle, int direction, u32 devAddr, void *d
         }
         ((Struct_D_801342D0**)&D_801342D0)[domain] = handle;
     }
-    *(volatile u32 *)0xA4600000 = func_80104C50_func_8010D1D0(dramAddr);
+    *(volatile u32 *)0xA4600000 = osVirtualToPhysical_func_8010D1D0(dramAddr);
     *(volatile u32 *)0xA4600004 = ((*((u32*)((char*)(handle)+0xC))) | devAddr) & 0x1FFFFFFF;
     switch (direction) {
     case 0:

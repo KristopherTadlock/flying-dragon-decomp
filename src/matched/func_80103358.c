@@ -8,12 +8,13 @@
 
 
 
-int func_80103358(int a0, Struct_D_8012C3C4 v) {
+/* guTranslate (func_80103358): Fixed-point wrapper around guTranslateF. */
+int guTranslate(int a0, Struct_D_8012C3C4 v) {
     Struct_D_8016B468 buf;
     char pad[16];
-    func_80103820(&buf);
+    guMtxIdentF(&buf);
     (*((f32*)((char*)(&(buf))+0x30))) = (*((f32*)((char*)(&(v)))));
     (buf.unk34) = (*((f32*)((char*)(&(v))+0x4)));
     (buf.unk38) = (*((f32*)((char*)(&(v))+0x8)));
-    return func_80103720(&buf, a0);
+    return guMtxF2L(&buf, a0);
 }

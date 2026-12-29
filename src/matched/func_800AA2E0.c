@@ -8,7 +8,7 @@
 
 int func_800AA2E0(int arg0) {
     int r;
-    func_80105720(2); D_801295AC = arg0 + 1;
+    osContSetCh(2); D_801295AC = arg0 + 1;
     while (D_801295AC != 0) {}
     r = ((D_80182000.unk18 << 1) | D_80182000.unk4) & 0xFF;
     return r;

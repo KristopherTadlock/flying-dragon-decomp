@@ -75,7 +75,7 @@ void func_800C86D0(char *arg0) {
         if ((*((s32*)((char*)(temp_s1)+0x4))) == 0) {
             var_fv0 += D_8013FCCC;
         }
-        func_80102750(&sp70, var_fv0, 0.0f, 1.0f, 0.0f);
+        guRotateF(&sp70, var_fv0, 0.0f, 1.0f, 0.0f);
     } else {
         var_fv0 += D_8013FCCC;
         if (var_fv0 >= 360.0f) {
@@ -89,15 +89,15 @@ void func_800C86D0(char *arg0) {
         var_fv0 += D_8020A7E8;
         if ((*((s32*)((char*)(temp_s1)+0x4))) != 0) {
             var_fv0 -= D_8013FCCC;
-            func_8010B0B0(&sp70, -D_8013FCD0, var_fv0, -(*((f32*)&D_8013FCC8)));
+            guRotateRPYF(&sp70, -D_8013FCD0, var_fv0, -(*((f32*)&D_8013FCC8)));
         } else {
-            func_80102750(&sp70, var_fv0, 0.0f, 1.0f, 0.0f);
+            guRotateF(&sp70, var_fv0, 0.0f, 1.0f, 0.0f);
         }
     }
-    func_80102750(&sp30, (*((f32*)((char*)(arg0)+0x24))), 0.0f, 0.0f, 1.0f);
-    func_801029E0(&sp30, &sp70, &sp70);
-    func_80102750(&sp30, (*((f32*)((char*)(arg0)+0x28))), (f32)(*((s16*)((char*)(arg0)+0x4C))) / 100.0f, (f32)(*((s16*)((char*)(arg0)+0x4E))) / 100.0f, (f32)(*((s16*)((char*)(arg0)+0x50))) / 100.0f);
-    func_801029E0(&sp30, &sp70, &sp70);
+    guRotateF(&sp30, (*((f32*)((char*)(arg0)+0x24))), 0.0f, 0.0f, 1.0f);
+    guMtxCatF(&sp30, &sp70, &sp70);
+    guRotateF(&sp30, (*((f32*)((char*)(arg0)+0x28))), (f32)(*((s16*)((char*)(arg0)+0x4C))) / 100.0f, (f32)(*((s16*)((char*)(arg0)+0x4E))) / 100.0f, (f32)(*((s16*)((char*)(arg0)+0x50))) / 100.0f);
+    guMtxCatF(&sp30, &sp70, &sp70);
     func_8011DC28(temp_s1, &sp70);
     if (!((*((u16*)((char*)(arg0)))) & 0x10) && ((*((s16*)((char*)(arg0)+0x4))) != 0)) {
         if (!((*((u16*)((char*)(arg0)))) & 3)) {

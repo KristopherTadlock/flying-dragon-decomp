@@ -9,7 +9,8 @@
 
 
 
-void func_80104160(int i, int x, int y) {
+/* osSetEventMesg (func_80104160): Register the queue/message sent for a system event. */
+void osSetEventMesg(int i, int x, int y) {
     register int s;
     Struct_D_8020D550 *e;
     s = func_8010B2F0();

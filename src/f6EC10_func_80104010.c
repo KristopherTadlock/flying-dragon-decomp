@@ -12,7 +12,8 @@ void func_8010B310_func_80104010(s32);
 
 
 
-void func_80104010(char *a0) {
+/* osViSetMode (osViSetMode): Select the VI mode table for the next frame. */
+void osViSetMode(char *a0) {
     register int s = func_8010B2F0_func_80104010();
     (*((char**)((char*)(D_801343B4)+0x8))) = a0;
     (D_801343B4->unk0) = 1;

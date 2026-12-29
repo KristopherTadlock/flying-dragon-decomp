@@ -23,7 +23,7 @@
   
  
 
-void *func_80107BB0(s32, s32, s32, s32, s32);
+void *alHeapAlloc(s32, s32, s32, s32, s32);
 void func_80107D70(void *);
 void func_80107DA0(void *, void *);
 s32 func_801021C0(s32);

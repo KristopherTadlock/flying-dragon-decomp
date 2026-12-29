@@ -11,13 +11,14 @@
 
 
 
-int func_801076F0(void *a) {
+/* osContStartQuery (func_801076F0): Start an asynchronous controller query. */
+int osContStartQuery(void *a) {
     int ret = 0;
     func_8010DB00();
     if (D_8020E920) {
         func_80105620(0);
         ret = func_8010DA00(1, ((char*)&D_8020E8E0));
-        func_80102070(a, 0, 1);
+        osRecvMesg(a, 0, 1);
     }
     ret = func_8010DA00(0, ((char*)&D_8020E8E0));
     D_8020E920 = 0;

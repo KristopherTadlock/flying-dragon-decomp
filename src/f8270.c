@@ -12,9 +12,9 @@ void func_800AE8FC_func_8009F9A8(void);
 void func_80122300_func_8009F9A8(void);
 s32 func_800967CC_func_8009FAA4(s32, s32, s32);
 void func_800ACBFC_func_8009FAA4(char*,void*,s16,s16,s16,s16,s16,s16,s16,s16);
-void func_80103298_func_8009FB30(void*,f32,f32,f32,f32,f32,f32,f32,f32,f32);
-s32 func_801036B4_func_8009FB30(void*, f32, f32, f32, f32, f32, f32, f32);
-s32 func_801038A8_func_8009FB30(s32);
+void guLookAt_func_8009FB30(void*,f32,f32,f32,f32,f32,f32,f32,f32,f32);
+s32 guOrtho_func_8009FB30(void*, f32, f32, f32, f32, f32, f32, f32);
+s32 guMtxIdent_func_8009FB30(s32);
 s32 func_800967CC_func_800A056C(s32, s32, s32);
 void func_800ACBFC_func_800A056C(char*,void*,s16,s16,s16,s16,s16,s16,s16,s16);
 void func_8009C1A8_func_800A05F8(void*, void*, s32, s32, s32);
@@ -25,10 +25,10 @@ Gfx* func_800ACC84_func_800A05F8(Gfx*, void*);
 Gfx* func_800AE19C_func_800A05F8(Gfx*,s32);
 Gfx* func_800AE274_func_800A05F8(Gfx*, void*);
 void func_800C7E20_func_800A05F8(Gfx**);
-void func_80103298_func_800A05F8(void*,f32,f32,f32,f32,f32,f32,f32,f32,f32);
-void func_80103450_func_800A05F8(Struct_D_80134320*, int);
-s32 func_801036B4_func_800A05F8(void*, f32, f32, f32, f32, f32, f32, f32);
-s32 func_801038A8_func_800A05F8(s32);
+void guLookAt_func_800A05F8(void*,f32,f32,f32,f32,f32,f32,f32,f32,f32);
+void osSetThreadPri_func_800A05F8(Struct_D_80134320*, int);
+s32 guOrtho_func_800A05F8(void*, f32, f32, f32, f32, f32, f32, f32);
+s32 guMtxIdent_func_800A05F8(s32);
 void func_801045C0_func_800A05F8(void);
 void func_8009C1A8_func_800A0D60(void*, void*, s32, s32, s32);
 void func_8009CB00_func_800A0D60(s32);
@@ -36,7 +36,7 @@ void func_8009D438_func_800A0D60(void*, s32);
 Gfx* func_800ACC84_func_800A0D60(Gfx*, void*);
 Gfx* func_800AE19C_func_800A0D60(Gfx*,s32);
 Gfx* func_800AE274_func_800A0D60(Gfx*, void*);
-void func_80103450_func_800A0D60(Struct_D_80134320*, int);
+void osSetThreadPri_func_800A0D60(Struct_D_80134320*, int);
 void func_801045C0_func_800A0D60(void);
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f8270/func_8009D670.s")
@@ -47,11 +47,11 @@ void func_801045C0_func_800A0D60(void);
    by shared headers; unanchored/named fields via canonical unkXX or
    byte-offset exception views. Local prototypes kept. */
 
-void func_80103310_func_8009F7AC(f32 [4][4], f32, f32, f32);
-void func_801033B0_func_8009F7AC(f32 [4][4], f32, f32, f32);
-void func_80102750_func_8009F7AC(f32 [4][4], f32, f32, f32, f32);
-void func_801029E0_func_8009F7AC(f32 [4][4], f32 [4][4], f32 [4][4]);
-void func_80103720_func_8009F7AC(f32 [4][4], char *);
+void guTranslateF_func_8009F7AC(f32 [4][4], f32, f32, f32);
+void guScaleF_func_8009F7AC(f32 [4][4], f32, f32, f32);
+void guRotateF_func_8009F7AC(f32 [4][4], f32, f32, f32, f32);
+void guMtxCatF_func_8009F7AC(f32 [4][4], f32 [4][4], f32 [4][4]);
+void guMtxF2L_func_8009F7AC(f32 [4][4], char *);
 int func_8009F7AC_func_8009F7AC(char *arg0, int arg1, int arg2, int arg3) {
     f32 sp178[4][4];
     f32 sp138[4][4];
@@ -62,22 +62,22 @@ int func_8009F7AC_func_8009F7AC(char *arg0, int arg1, int arg2, int arg3) {
     int dummy;
     char *sp28;
     Gfx *g;
-    func_80103310_func_8009F7AC(sp138, (*((f32*)((char*)(&((*((char (*)[12])((char*)(arg0))))))))), (*((f32*)((char*)(&((*((char (*)[12])((char*)(arg0))))))+0x4))), (*((f32*)((char*)(&((*((char (*)[12])((char*)(arg0))))))+0x8))));
-    func_801033B0_func_8009F7AC(sp178, (*((f32*)((char*)(&((*((char (*)[12])((char*)(arg0)+0x18)))))))), (*((f32*)((char*)(&((*((char (*)[12])((char*)(arg0)+0x18)))))+0x4))), (*((f32*)((char*)(&((*((char (*)[12])((char*)(arg0)+0x18)))))+0x8))));
-    func_80102750_func_8009F7AC(spF8, (*((f32*)((char*)(arg0)+0xC))), 1.0f, 0.0f, 0.0f);
-    func_80102750_func_8009F7AC(spB8, (*((f32*)((char*)(arg0)+0x10))), 0.0f, 1.0f, 0.0f);
-    func_80102750_func_8009F7AC(sp78, (*((f32*)((char*)(arg0)+0x14))), 0.0f, 0.0f, 1.0f);
+    guTranslateF_func_8009F7AC(sp138, (*((f32*)((char*)(&((*((char (*)[12])((char*)(arg0))))))))), (*((f32*)((char*)(&((*((char (*)[12])((char*)(arg0))))))+0x4))), (*((f32*)((char*)(&((*((char (*)[12])((char*)(arg0))))))+0x8))));
+    guScaleF_func_8009F7AC(sp178, (*((f32*)((char*)(&((*((char (*)[12])((char*)(arg0)+0x18)))))))), (*((f32*)((char*)(&((*((char (*)[12])((char*)(arg0)+0x18)))))+0x4))), (*((f32*)((char*)(&((*((char (*)[12])((char*)(arg0)+0x18)))))+0x8))));
+    guRotateF_func_8009F7AC(spF8, (*((f32*)((char*)(arg0)+0xC))), 1.0f, 0.0f, 0.0f);
+    guRotateF_func_8009F7AC(spB8, (*((f32*)((char*)(arg0)+0x10))), 0.0f, 1.0f, 0.0f);
+    guRotateF_func_8009F7AC(sp78, (*((f32*)((char*)(arg0)+0x14))), 0.0f, 0.0f, 1.0f);
     if (arg3 != 0) {
-        func_801029E0_func_8009F7AC(sp78, spB8, sp38);
-        func_801029E0_func_8009F7AC(sp38, spF8, sp38);
+        guMtxCatF_func_8009F7AC(sp78, spB8, sp38);
+        guMtxCatF_func_8009F7AC(sp38, spF8, sp38);
     } else {
-        func_801029E0_func_8009F7AC(sp78, spF8, sp38);
-        func_801029E0_func_8009F7AC(sp38, spB8, sp38);
+        guMtxCatF_func_8009F7AC(sp78, spF8, sp38);
+        guMtxCatF_func_8009F7AC(sp38, spB8, sp38);
     }
-    func_801029E0_func_8009F7AC(sp178, sp38, sp38);
-    func_801029E0_func_8009F7AC(sp38, sp138, sp38);
+    guMtxCatF_func_8009F7AC(sp178, sp38, sp38);
+    guMtxCatF_func_8009F7AC(sp38, sp138, sp38);
     sp28 = &(*((char (*)[64])((char*)(arg0)+0x28)));
-    func_80103720_func_8009F7AC(sp38, sp28);
+    guMtxF2L_func_8009F7AC(sp38, sp28);
     g = D_801696C8; D_801696C8 = g + 1; (*((s32*)((char*)(g)))) = 0x01020040; (*((s32*)((char*)(g)+0x4))) = (int)sp28;
     if (arg2 != 0) {
         g = D_801696C8; D_801696C8 = g + 1; (*((s32*)((char*)(g)))) = 0x06000000; (*((s32*)((char*)(g)+0x4))) = arg2 + 0x80000000;
@@ -168,11 +168,11 @@ void func_8009FB30(void) {
     Gfx *g;
     unsigned char *p;
     int i;
-    func_801036B4_func_8009FB30(&D_8016B250, 0.0f, 320.0f, 0.0f, 240.0f, -1.0f, 10.0f, 1.0f);
-    func_80103298_func_8009FB30(&D_8016B290, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f);
+    guOrtho_func_8009FB30(&D_8016B250, 0.0f, 320.0f, 0.0f, 240.0f, -1.0f, 10.0f, 1.0f);
+    guLookAt_func_8009FB30(&D_8016B290, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f);
     g = D_801696C8++; g->w0 = 0x01030040; g->w1 = (int)&D_8016B250;
     g = D_801696C8++; g->w0 = 0x01010040; g->w1 = (int)&D_8016B290;
-    func_801038A8_func_8009FB30(&D_8016B2D0);
+    guMtxIdent_func_8009FB30(&D_8016B2D0);
     g = D_801696C8++; g->w0 = 0x01020040; g->w1 = (int)&D_16B2D0;
     g = D_801696C8++; g->w0 = 0x06000000; g->w1 = (int)&D_127658;
     p = D_8016B218;
@@ -206,7 +206,7 @@ void * func_800ACC84_func_8009FD04();             /* extern */
 void * func_800ADEA8_func_8009FD04(); /* extern */
 void * func_800AE19C_func_8009FD04();               /* extern */
 void * func_800AE274_func_8009FD04();             /* extern */
-void func_80103450_func_8009FD04();            /* extern */
+void osSetThreadPri_func_8009FD04();            /* extern */
 int func_801045C0_func_8009FD04();                            /* extern */
 
 void func_8009FD04_func_8009FD04(void) {
@@ -215,7 +215,7 @@ void func_8009FD04_func_8009FD04(void) {
     char *temp_v0;
     char *temp_v1;
 
-    func_80103450_func_8009FD04(0, 0xA);
+    osSetThreadPri_func_8009FD04(0, 0xA);
     (*((void**)&D_801696C8)) = (D_801696CC << 0xE) + ((char*)&D_801490C8);
     sp44 = (D_801696CC * 0x58) + ((char*)&D_80148E08);
     func_8009CB00_func_8009FD04(3);
@@ -305,7 +305,7 @@ void func_8009FD04_func_8009FD04(void) {
     }
     func_8009D438_func_8009FD04(((u16*)&D_80122450), 0x40);
     if (D_80123134 != 0) {
-        func_80103450_func_8009FD04(0, 0x37);
+        osSetThreadPri_func_8009FD04(0, 0x37);
     }
 }
 
@@ -343,7 +343,7 @@ int func_800A056C(int a0, int a1) {
 void func_800A05F8(void) {
     void *p;
     Gfx *q;
-    func_80103450_func_800A05F8(0, 0xA);
+    osSetThreadPri_func_800A05F8(0, 0xA);
     D_801696C8 = ((Gfx *)D_8016B374);
     p = &((Struct_800A05F8Small*)((Struct_800A05F8Small*)&D_80148E08))[D_801696CC];
     func_8009CB00_func_800A05F8(3);
@@ -368,11 +368,11 @@ void func_800A05F8(void) {
     GFXW(0xBC000002, 0x80000040)
     GFXW(0x03860010, (int)&D_8013F5A8)
     GFXW(0x03880010, (int)&D_8013F5A0)
-    func_801036B4_func_800A05F8(&D_8016B0B0, 0.0f, 320.0f, 0.0f, 240.0f, -1.0f, 10.0f, 1.0f);
-    func_80103298_func_800A05F8(&D_8016B0F0, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f);
+    guOrtho_func_800A05F8(&D_8016B0B0, 0.0f, 320.0f, 0.0f, 240.0f, -1.0f, 10.0f, 1.0f);
+    guLookAt_func_800A05F8(&D_8016B0F0, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f);
     GFXW(0x01030040, (int)&D_8016B0B0)
     GFXW(0x01010040, (int)&D_8016B0F0)
-    func_801038A8_func_800A05F8(&D_8016B130);
+    guMtxIdent_func_800A05F8(&D_8016B130);
     GFXW(0x01020040, (int)&D_16B130)
     func_800C7E20_func_800A05F8(&D_801696C8);
     { Gfx *_g = D_801696C8++; _g->w1 = 0; _g->w0 = 0xE9000000; }
@@ -401,7 +401,7 @@ void func_800A05F8(void) {
     q = (Gfx *)&((Struct_800A05F8Big*)((Struct_800A05F8Big*)&D_801490C8))[D_801696CC];
     func_8009C1A8_func_800A05F8(p, q, (((int)D_801696C8 - (int)q) >> 3) << 3, 6, 0);
     func_8009D438_func_800A05F8(&(*((int*)&D_80122450)), 0x40);
-    if (D_80123134 != 0) func_80103450_func_800A05F8(0, 0x37);
+    if (D_80123134 != 0) osSetThreadPri_func_800A05F8(0, 0x37);
 }
 
 /* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
@@ -450,7 +450,7 @@ void func_800A0D60(void) {
     int *p;
     int *q;
     int *r;
-    func_80103450_func_800A0D60(0, 0xA);
+    osSetThreadPri_func_800A0D60(0, 0xA);
     (*((s32**)&D_801696C8)) = (int *)((char*)&D_801490C8 + (D_801696CC) * 16384);
     p = (int *)((char*)&D_80148E08 + (D_801696CC) * 88);
     func_8009CB00_func_800A0D60(3);
@@ -507,5 +507,5 @@ void func_800A0D60(void) {
     q = (int *)((char*)&D_801490C8 + (D_801696CC) * 16384);
     func_8009C1A8_func_800A0D60(p, q, (((int)(*((s32**)&D_801696C8)) - (int)q) >> 3) << 3, 6, 0);
     func_8009D438_func_800A0D60(((s32*)&D_80122450), 0x40);
-    if (D_80123134 != 0) func_80103450_func_800A0D60(0, 0x37);
+    if (D_80123134 != 0) osSetThreadPri_func_800A0D60(0, 0x37);
 }

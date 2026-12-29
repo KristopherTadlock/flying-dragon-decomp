@@ -16,7 +16,7 @@
 void func_800AB7E0(u8 arg0) {
     Struct_D_801297E4 *p;
     int size;
-    (*((void**)&D_80200A48)) = func_80107BB0(0, 0, ((char*)&D_801841F0), 1, 0x10000);
+    (*((void**)&D_80200A48)) = alHeapAlloc(0, 0, ((char*)&D_801841F0), 1, 0x10000);
     (D_802008B0.unk0) = 0x20;
     (D_802008B0.unk4) = 0x40;
     (D_802008B0.unk8) = 0x10;
@@ -30,7 +30,7 @@ void func_800AB7E0(u8 arg0) {
     func_800AB6E4((p->unk8));
     func_80109A38((*((s32*)&D_801295B8)), (p->unk8));
     size = (p->unk4) - (p->unk0);
-    (*((char**)&D_801295B4)) = func_80107BB0(0, 0, ((char*)&D_801841F0), 1, size);
+    (*((char**)&D_801295B4)) = alHeapAlloc(0, 0, ((char*)&D_801841F0), 1, size);
     func_80096730((p->unk0), (*((char**)&D_801295B4)), size);
     func_80109934((*((char**)&D_801295B4)), (p->unkC));
     func_80109A80(((char*)&D_802008D0), (*((s32*)((char*)(D_801295B4)+0x4))));

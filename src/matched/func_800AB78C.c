@@ -10,6 +10,6 @@
 
 
 void func_800AB78C(int a0) {
-    func_801041D0(D_801FE688, 5, func_800AB350, a0, ((char*)&D_80200838), 0x32);
-    func_80104320(D_801FE688);
+    osCreateThread(D_801FE688, 5, func_800AB350, a0, ((char*)&D_80200838), 0x32);
+    osStartThread(D_801FE688);
 }

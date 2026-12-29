@@ -10,13 +10,14 @@
 
 
 
-int func_80105790(int a) {
+/* osContStartReadData (func_80105790): Start an asynchronous controller read. */
+int osContStartReadData(int a) {
     int r;
     func_8010DB00(a);
     if (D_8020E920 != 1) {
         func_801058A0();
         func_8010DA00(1, &D_8020E8E0);
-        func_80102070(a, 0, 1);
+        osRecvMesg(a, 0, 1);
     }
     r = func_8010DA00(0, &D_8020E8E0);
     D_8020E920 = 1;

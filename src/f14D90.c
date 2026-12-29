@@ -3,20 +3,20 @@
 #include "globals.h"
 #include "prototypes.h"
 void func_800AA1EC_main(s32);
-void func_801041D0_main(Struct_D_8013431C*,s32,s32,s32,s32,s32);
-void func_80104320_main(Struct_D_80134320*);
-void func_80104F60_main(void);
+void osCreateThread_main(Struct_D_8013431C*,s32,s32,s32,s32,s32);
+void osStartThread_main(Struct_D_80134320*);
+void osInitialize_main(void);
 void func_8009B170_func_800AA1EC(s32);
-void func_801041D0_func_800AA1EC(Struct_D_8013431C*,s32,s32,s32,s32,s32);
-void func_80104320_func_800AA1EC(Struct_D_80134320*);
-void func_801051F0_func_800AA1EC(s32, void*, void*, s32);
-void func_80103990_func_800AA280(char*,s32,s32);
-void func_80104160_func_800AA280(s32, s32, s32);
-s32 func_801053E0_func_800AA280(void*, s32, s32);
-s32 func_80105720_func_800AA2E0(u8);
+void osCreateThread_func_800AA1EC(Struct_D_8013431C*,s32,s32,s32,s32,s32);
+void osStartThread_func_800AA1EC(Struct_D_80134320*);
+void osCreatePiManager_func_800AA1EC(s32, void*, void*, s32);
+void osCreateMesgQueue_func_800AA280(char*,s32,s32);
+void osSetEventMesg_func_800AA280(s32, s32, s32);
+s32 osContInit_func_800AA280(void*, s32, s32);
+s32 osContSetCh_func_800AA2E0(u8);
 void func_800AA344_func_800AABF0(void);
-void func_801041D0_func_800AABF0(Struct_D_8013431C*,s32,s32,s32,s32,s32);
-void func_80104320_func_800AABF0(Struct_D_80134320*);
+void osCreateThread_func_800AABF0(Struct_D_8013431C*,s32,s32,s32,s32,s32);
+void osStartThread_func_800AABF0(Struct_D_80134320*);
 
 /* Converted wave173 w1 tranche 3: local typedefs/externs replaced by
    shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
@@ -25,9 +25,9 @@ void func_80104320_func_800AABF0(Struct_D_80134320*);
 
 
 void main(void) {
-    func_80104F60_main();
-    func_801041D0_main(&D_8016D550, 1, func_800AA1EC_main, 0, &D_8016F8B0, 1);
-    func_80104320_main(&D_8016D550);
+    osInitialize_main();
+    osCreateThread_main(&D_8016D550, 1, func_800AA1EC_main, 0, &D_8016F8B0, 1);
+    osStartThread_main(&D_8016D550);
 }
 
 /* Converted wave174 w1 tranche 4: local typedefs/externs replaced by
@@ -38,9 +38,9 @@ void main(void) {
 
 
 void func_800AA1EC(s32 arg0) {
-    func_801051F0_func_800AA1EC(0x96, D_80181D78, D_80181CB0, 0x32);
-    func_801041D0_func_800AA1EC(D_8016D700, 3, func_8009B170_func_800AA1EC, arg0, D_801718B0, 5);
-    func_80104320_func_800AA1EC(D_8016D700);
+    osCreatePiManager_func_800AA1EC(0x96, D_80181D78, D_80181CB0, 0x32);
+    osCreateThread_func_800AA1EC(D_8016D700, 3, func_8009B170_func_800AA1EC, arg0, D_801718B0, 5);
+    osStartThread_func_800AA1EC(D_8016D700);
     while (1) {
     }
 }
@@ -51,9 +51,9 @@ void func_800AA1EC(s32 arg0) {
   
 u8 func_800AA280(void) {
     u8 c;
-    func_80103990_func_800AA280(&D_80181DD0, &D_80181DE8, 1);
-    func_80104160_func_800AA280(5, &D_80181DD0, 0);
-    func_801053E0_func_800AA280(&D_80181DD0, &c, &D_80181E50);
+    osCreateMesgQueue_func_800AA280(&D_80181DD0, &D_80181DE8, 1);
+    osSetEventMesg_func_800AA280(5, &D_80181DD0, 0);
+    osContInit_func_800AA280(&D_80181DD0, &c, &D_80181E50);
     return c;
 }
 
@@ -63,7 +63,7 @@ u8 func_800AA280(void) {
 
 int func_800AA2E0(int arg0) {
     int r;
-    func_80105720_func_800AA2E0(2); D_801295AC = arg0 + 1;
+    osContSetCh_func_800AA2E0(2); D_801295AC = arg0 + 1;
     while (D_801295AC != 0) {}
     r = ((D_80182000.unk18 << 1) | D_80182000.unk4) & 0xFF;
     return r;
@@ -76,13 +76,13 @@ int func_800AA2E0(int arg0) {
 
   
 void func_800AABF0(void*a){
-func_801041D0_func_800AABF0(D_80182038,
+osCreateThread_func_800AABF0(D_80182038,
 2,
 func_800AA344_func_800AABF0,
 a,
 D_801841E8,
 0x73);
-func_80104320_func_800AABF0(D_80182038);}
+osStartThread_func_800AABF0(D_80182038);}
 
 /* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
    shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped).

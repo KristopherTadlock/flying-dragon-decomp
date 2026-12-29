@@ -6,7 +6,8 @@
 #include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
 
-void func_80102FE0(float mf[4][4], float xEye, float yEye, float zEye, float xAt, float yAt, float zAt, float xUp, float yUp, float zUp) {
+/* guLookAtF (func_80102FE0): Build a float look-at view matrix. */
+void guLookAtF(float mf[4][4], float xEye, float yEye, float zEye, float xAt, float yAt, float zAt, float xUp, float yUp, float zUp) {
     float len;
     float xLook;
     float yLook;
@@ -14,7 +15,7 @@ void func_80102FE0(float mf[4][4], float xEye, float yEye, float zEye, float xAt
     float xRight;
     float yRight;
     float zRight;
-    func_80103820(mf);
+    guMtxIdentF(mf);
     xLook = xAt - xEye;
     yLook = yAt - yEye;
     zLook = zAt - zEye;

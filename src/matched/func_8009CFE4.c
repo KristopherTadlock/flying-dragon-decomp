@@ -5,15 +5,15 @@
 #include "structs.h"
 #include "globals.h"
 
-void func_80103720(s32 *, s32);
-void func_80104F00(s32, u16 *, s32, s32, f32, f32, f32);
+void guMtxF2L(s32 *, s32);
+void guPerspective(s32, u16 *, s32, s32, f32, f32, f32);
 void func_8009CFE4(s32 arg0) {
     s32 pad[6];
     s32 sp2C;
     Gfx *g;
-    func_80104F00(arg0, &D_8013F878, D_8013F86C, 0x3FAAAAAB, D_8013F870, D_8013F874, 1.0f);
+    guPerspective(arg0, &D_8013F878, D_8013F86C, 0x3FAAAAAB, D_8013F870, D_8013F874, 1.0f);
     sp2C = arg0 + 0x40;
-    func_80103720(&D_8013F7C8, sp2C);
+    guMtxF2L(&D_8013F7C8, sp2C);
     if (D_8012A084 != 0 || D_8013F868 != 0) {
         g = ((Gfx**)&D_801696C8)[0];
         ((Gfx**)&D_801696C8)[0] = g + 1;

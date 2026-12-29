@@ -8,7 +8,8 @@
 #include "prototypes.h"  /* wave183 w1: local prototypes dropped */
 
 
-int func_8010D920(Struct_D_801343C0 *t, unsigned long long interval, unsigned long long value, void *q, void *msg) {
+/* osSetTimer (func_8010D920): Arm a timer to send a message after an interval. */
+int osSetTimer(Struct_D_801343C0 *t, unsigned long long interval, unsigned long long value, void *q, void *msg) {
     unsigned long long v;
     *(s32*)&t->unk0 = 0;
     *(s32*)&t->unk4 = 0;
