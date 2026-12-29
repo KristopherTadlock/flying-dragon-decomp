@@ -71,6 +71,18 @@ def main():
         rp = ROOT / f"docs/overlay{num}-rodata.json"
         ov_rodata[num] = {e["func"]: e for e in json.loads(rp.read_text())} if rp.exists() else {}
         rodata.update(ov_rodata[num])
+    # Jump tables of still-unmatched functions (docs/jump_tables.json,
+    # validated in docs/jump-table-carve-validation.md): carved as
+    # named data subsegments like matched rodata, but the owner has no
+    # C object yet, so fix_ld.py leaves the splat-generated asm piece
+    # (asm/data/rodata_<func>.data.s, from baserom at split time) in
+    # the link instead of swapping in a .rodata section. Size is
+    # tables-only except class B (tables + FP append, exact). When an
+    # owner later matches, its rodata registry entry supersedes the
+    # carve (same func name), whatever its exact extent.
+    jt_path = ROOT / "docs" / "jump_tables.json"
+    jump_tables = [dict(e, jump=True) for e in json.loads(jt_path.read_text())
+                   if e["func"] not in rodata] if jt_path.exists() else []
     # Libultra functions that only match at -O1 also get their own
     # piece, compiled with that flag (docs/piece_flags.json).
     o1_path = ROOT / "docs" / "o1.json"
@@ -450,11 +462,17 @@ def main():
     # data blob, split around carved rodata extents (placeholder data
     # subsegments; tools/fix_ld.py swaps in the C objects' .rodata)
     cur = 0x80E00
-    for e in sorted((e for e in rodata.values() if e["off"] < 0xA9BE0), key=lambda e: e["off"]):
+    main_carved = [e for e in rodata.values() if e["off"] < 0xA9BE0]
+    main_carved += [e for e in jump_tables if e["seg"] == "main"]
+    for e in sorted(main_carved, key=lambda e: e["off"]):
+        assert e["off"] >= cur, f"carved rodata overlap at {e['func']}"
         if e["off"] > cur:
             subs.append(f"      - [{cur:#X}, data]".replace("0X", "0x"))
             section_sizes[f"{cur:X}.data"] = {"data": e["off"] - cur}
         subs.append(f"      - [{e['off']:#X}, data, rodata_{e['func']}]".replace("0X", "0x"))
+        if e.get("jump"):
+            # linked as generated asm; trim_sections enforces extent
+            section_sizes[f"rodata_{e['func']}.data"] = {"data": e["size"]}
         cur = e["off"] + e["size"]
     if cur < 0xA9BE0:
         subs.append(f"      - [{cur:#X}, data]".replace("0X", "0x"))
@@ -479,12 +497,17 @@ def main():
         assert m, f"overlay{num} subsegments not found in yaml"
         ov_data_subs = []
         cur = dstart
-        for e in sorted(ov_rodata[num].values(), key=lambda e: e["off"]):
+        ov_carved = list(ov_rodata[num].values())
+        ov_carved += [e for e in jump_tables if e["seg"] == f"ov{num}"]
+        for e in sorted(ov_carved, key=lambda e: e["off"]):
+            assert e["off"] >= cur, f"carved rodata overlap at {e['func']}"
             if e["off"] > cur:
                 ov_data_subs.append(f"      - [{cur:#X}, data]".replace("0X", "0x"))
                 section_sizes[f"{cur:X}.data"] = {"data": e["off"] - cur}
             ov_data_subs.append(
                 f"      - [{e['off']:#X}, data, rodata_{e['func']}]".replace("0X", "0x"))
+            if e.get("jump"):
+                section_sizes[f"rodata_{e['func']}.data"] = {"data": e["size"]}
             cur = e["off"] + e["size"]
         if cur < rend:
             if num >= 6:

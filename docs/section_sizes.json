@@ -11,59 +11,65 @@
  "80E00.data": {
   "data": 124456
  },
- "9F4C0.data": {
-  "data": 248
+ "9F4D4.data": {
+  "data": 228
  },
  "9F5CC.data": {
-  "data": 24
+  "data": 4
  },
  "9F5F8.data": {
-  "data": 120
+  "data": 8
+ },
+ "9F664.data": {
+  "data": 12
  },
  "9F690.data": {
   "data": 8
  },
- "9F6B8.data": {
-  "data": 56
- },
  "9F70C.data": {
-  "data": 152
+  "data": 92
  },
- "9F7B8.data": {
-  "data": 2572
+ "9F7CC.data": {
+  "data": 388
+ },
+ "9F978.data": {
+  "data": 24
+ },
+ "9F9BC.data": {
+  "data": 2056
  },
  "A01E0.data": {
-  "data": 208
+  "data": 104
+ },
+ "A0264.data": {
+  "data": 76
  },
  "A02C4.data": {
-  "data": 44
+  "data": 12
+ },
+ "A02E4.data": {
+  "data": 12
  },
  "A0324.data": {
   "data": 12
  },
- "A0460.data": {
-  "data": 44
- },
- "A04B8.data": {
-  "data": 36
- },
  "A0508.data": {
-  "data": 52
+  "data": 8
  },
  "A059C.data": {
-  "data": 324
+  "data": 4
  },
- "A0764.data": {
-  "data": 236
+ "A06DC.data": {
+  "data": 4
+ },
+ "A0794.data": {
+  "data": 188
  },
  "A086C.data": {
   "data": 4
  },
  "A08AC.data": {
   "data": 4
- },
- "A08D0.data": {
-  "data": 64
  },
  "A0944.data": {
   "data": 12
@@ -72,31 +78,43 @@
   "data": 20
  },
  "A0A24.data": {
-  "data": 76
+  "data": 28
  },
  "A0A84.data": {
-  "data": 292
+  "data": 12
  },
- "A0BD8.data": {
-  "data": 216
+ "A0B0C.data": {
+  "data": 12
  },
- "A0CCC.data": {
-  "data": 84
- },
- "A0D30.data": {
-  "data": 112
+ "A0C78.data": {
+  "data": 56
  },
  "A0FF0.data": {
   "data": 104
  },
  "A106C.data": {
-  "data": 436
+  "data": 60
  },
- "A129C.data": {
-  "data": 104
+ "A1130.data": {
+  "data": 8
+ },
+ "A11EC.data": {
+  "data": 52
  },
  "A13FC.data": {
-  "data": 588
+  "data": 68
+ },
+ "A1470.data": {
+  "data": 8
+ },
+ "A157C.data": {
+  "data": 44
+ },
+ "A15C4.data": {
+  "data": 72
+ },
+ "A1644.data": {
+  "data": 4
  },
  "A164C.data": {
   "data": 4
@@ -108,25 +126,46 @@
   "data": 4
  },
  "A16E4.data": {
-  "data": 64
+  "data": 12
  },
  "A1758.data": {
-  "data": 40
+  "data": 8
  },
  "A179C.data": {
-  "data": 372
+  "data": 12
+ },
+ "A17D8.data": {
+  "data": 32
+ },
+ "A1854.data": {
+  "data": 188
  },
  "A192C.data": {
-  "data": 1108
+  "data": 452
  },
- "A1D84.data": {
-  "data": 108
- },
- "A1E0C.data": {
+ "A1D24.data": {
   "data": 36
  },
+ "A1D6C.data": {
+  "data": 20
+ },
+ "A1D84.data": {
+  "data": 44
+ },
+ "A1DD4.data": {
+  "data": 28
+ },
+ "A1E0C.data": {
+  "data": 4
+ },
  "A1E54.data": {
-  "data": 716
+  "data": 44
+ },
+ "A1EC4.data": {
+  "data": 12
+ },
+ "A2108.data": {
+  "data": 24
  },
  "A2148.data": {
   "data": 31384
@@ -134,53 +173,23 @@
  "E5360.data": {
   "data": 27096
  },
- "EBE90.data": {
-  "data": 140
+ "EC714.data": {
+  "data": 4
  },
- "EBF30.data": {
-  "data": 32
- },
- "EBF74.data": {
-  "data": 168
- },
- "EC040.data": {
-  "data": 40
- },
- "EC07C.data": {
-  "data": 28
- },
- "EC0DC.data": {
-  "data": 160
- },
- "EC190.data": {
-  "data": 872
- },
- "EC60C.data": {
-  "data": 268
- },
- "EC85C.data": {
-  "data": 348
- },
- "ECA0C.data": {
-  "data": 20
- },
- "ECAD0.data": {
-  "data": 6832
+ "ECB20.data": {
+  "data": 6752
  },
  "FB3F0.data": {
-  "data": 6328
+  "data": 6224
  },
  "FCCBC.data": {
-  "data": 248
- },
- "FCDE4.data": {
-  "data": 48
+  "data": 8
  },
  "FCE40.data": {
   "data": 5712
  },
  "FE4E4.data": {
-  "data": 812
+  "data": 764
  },
  "f1050": {
   "text": 13016
@@ -1540,5 +1549,260 @@
  },
  "ov9": {
   "text": 992
+ },
+ "rodata_func_80099A78.data": {
+  "data": 20
+ },
+ "rodata_func_8009C7A4.data": {
+  "data": 20
+ },
+ "rodata_func_8009D6C4.data": {
+  "data": 64
+ },
+ "rodata_func_800A10B0.data": {
+  "data": 36
+ },
+ "rodata_func_800A3540.data": {
+  "data": 56
+ },
+ "rodata_func_800A5460.data": {
+  "data": 60
+ },
+ "rodata_func_800A5EDC.data": {
+  "data": 20
+ },
+ "rodata_func_800AA344.data": {
+  "data": 40
+ },
+ "rodata_func_800AEA3C.data": {
+  "data": 24
+ },
+ "rodata_func_800AEC04.data": {
+  "data": 20
+ },
+ "rodata_func_800B162C.data": {
+  "data": 28
+ },
+ "rodata_func_800B3CD0.data": {
+  "data": 20
+ },
+ "rodata_func_800BA130.data": {
+  "data": 44
+ },
+ "rodata_func_800BBB78.data": {
+  "data": 36
+ },
+ "rodata_func_800C0BB8.data": {
+  "data": 24
+ },
+ "rodata_func_800C1470.data": {
+  "data": 20
+ },
+ "rodata_func_800C2360.data": {
+  "data": 316
+ },
+ "rodata_func_800C559C.data": {
+  "data": 28
+ },
+ "rodata_func_800C5CC8.data": {
+  "data": 20
+ },
+ "rodata_func_800CA5F8.data": {
+  "data": 64
+ },
+ "rodata_func_800D055C.data": {
+  "data": 48
+ },
+ "rodata_func_800D0F3C.data": {
+  "data": 124
+ },
+ "rodata_func_800D2154.data": {
+  "data": 48
+ },
+ "rodata_func_800D2A08.data": {
+  "data": 96
+ },
+ "rodata_func_800D4A78.data": {
+  "data": 160
+ },
+ "rodata_func_800D6210.data": {
+  "data": 56
+ },
+ "rodata_func_800D69C0.data": {
+  "data": 28
+ },
+ "rodata_func_800D6C6C.data": {
+  "data": 92
+ },
+ "rodata_func_800D7B60.data": {
+  "data": 20
+ },
+ "rodata_func_800E3FC0.data": {
+  "data": 40
+ },
+ "rodata_func_800E4808.data": {
+  "data": 96
+ },
+ "rodata_func_800E5674.data": {
+  "data": 128
+ },
+ "rodata_func_800E696C.data": {
+  "data": 52
+ },
+ "rodata_func_800EAEF8.data": {
+  "data": 104
+ },
+ "rodata_func_800ED978.data": {
+  "data": 48
+ },
+ "rodata_func_800EEE94.data": {
+  "data": 52
+ },
+ "rodata_func_800EF31C.data": {
+  "data": 52
+ },
+ "rodata_func_800EFE44.data": {
+  "data": 156
+ },
+ "rodata_func_800F0890.data": {
+  "data": 28
+ },
+ "rodata_func_800F446C.data": {
+  "data": 56
+ },
+ "rodata_func_800F747C.data": {
+  "data": 52
+ },
+ "rodata_func_800F8990.data": {
+  "data": 32
+ },
+ "rodata_func_800FAE5C.data": {
+  "data": 48
+ },
+ "rodata_func_800FC52C.data": {
+  "data": 72
+ },
+ "rodata_func_800FD0E8.data": {
+  "data": 20
+ },
+ "rodata_func_8010887C.data": {
+  "data": 388
+ },
+ "rodata_func_801090AC.data": {
+  "data": 176
+ },
+ "rodata_func_8010A6CC.data": {
+  "data": 36
+ },
+ "rodata_func_8010B370.data": {
+  "data": 36
+ },
+ "rodata_func_8010F300.data": {
+  "data": 32
+ },
+ "rodata_func_80110E8C.data": {
+  "data": 68
+ },
+ "rodata_func_8011211C.data": {
+  "data": 472
+ },
+ "rodata_func_8011293C.data": {
+  "data": 96
+ },
+ "rodata_func_80315FD8.data": {
+  "data": 20
+ },
+ "rodata_func_803174D8.data": {
+  "data": 80
+ },
+ "rodata_func_80318A6C.data": {
+  "data": 20
+ },
+ "rodata_func_803193B0.data": {
+  "data": 20
+ },
+ "rodata_func_8031A564.data": {
+  "data": 32
+ },
+ "rodata_func_8031D9D4.data": {
+  "data": 168
+ },
+ "rodata_func_8031F6C0.data": {
+  "data": 40
+ },
+ "rodata_func_803248FC.data": {
+  "data": 28
+ },
+ "rodata_func_8032CA94.data": {
+  "data": 160
+ },
+ "rodata_func_803304F4.data": {
+  "data": 44
+ },
+ "rodata_func_80330EC4.data": {
+  "data": 20
+ },
+ "rodata_func_803326B0.data": {
+  "data": 20
+ },
+ "rodata_func_80332BFC.data": {
+  "data": 196
+ },
+ "rodata_func_80333798.data": {
+  "data": 116
+ },
+ "rodata_func_80333D80.data": {
+  "data": 236
+ },
+ "rodata_func_803349D4.data": {
+  "data": 200
+ },
+ "rodata_func_80336140.data": {
+  "data": 40
+ },
+ "rodata_func_8033E8C4.data": {
+  "data": 264
+ },
+ "rodata_func_803454F0.data": {
+  "data": 184
+ },
+ "rodata_func_80346C14.data": {
+  "data": 20
+ },
+ "rodata_func_8034725C.data": {
+  "data": 76
+ },
+ "rodata_func_8034A8A4.data": {
+  "data": 68
+ },
+ "rodata_func_8034C404.data": {
+  "data": 20
+ },
+ "rodata_func_8034D9B0.data": {
+  "data": 80
+ },
+ "rodata_func_803659F0.data": {
+  "data": 104
+ },
+ "rodata_func_80368E74.data": {
+  "data": 48
+ },
+ "rodata_func_803692C0.data": {
+  "data": 48
+ },
+ "rodata_func_80369F48.data": {
+  "data": 48
+ },
+ "rodata_func_8036A464.data": {
+  "data": 48
+ },
+ "rodata_func_8036A958.data": {
+  "data": 48
+ },
+ "rodata_func_8036B4DC.data": {
+  "data": 48
+ },
+ "rodata_func_80370EFC.data": {
+  "data": 48
  }
 }
