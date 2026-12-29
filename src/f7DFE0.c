@@ -1,8 +1,8 @@
 #include "types.h"
 #include "structs.h"
 #include "prototypes.h"
-s32 func_80107E38_func_801133E0(Struct_D_801342F0*,s32);
-char* func_80107F40_func_801133E0();
+s32 __alSynSamplesToUsec_func_801133E0(Struct_D_801342F0*,s32);
+char* __alSynAllocEvent_func_801133E0();
 
 /* Wave181 w1: prototypes.h adopted (local prototypes dropped);
    local typedefs/externs remain (not converted to shared
@@ -17,15 +17,15 @@ typedef struct { int f0; int f4; s16 f8; char pad[2]; int fC; int f10; } Node_fu
 typedef struct { s16 x; s16 y; } Pair_func_801133E0;
 
 
-void func_801133E0_func_801133E0(A0_func_801133E0 *a0, A1_func_801133E0 *a1, Pair_func_801133E0 a2, int a3) {
+void alSynSetVol_func_801133E0(A0_func_801133E0 *a0, A1_func_801133E0 *a1, Pair_func_801133E0 a2, int a3) {
     Node_func_801133E0 *n;
     if (a1->f8 != 0) {
-        n = func_80107F40_func_801133E0(a0);
+        n = __alSynAllocEvent_func_801133E0(a0);
         if (n != 0) {
             n->f4 = a0->f1C + a1->f8->fD8;
             n->f8 = 11;
             n->fC = a2.y;
-            n->f10 = func_80107E38_func_801133E0(a0, a3);
+            n->f10 = __alSynSamplesToUsec_func_801133E0(a0, a3);
             n->f0 = 0;
             a1->f8->fC->fn(a1->f8->fC, 3, n);
         }

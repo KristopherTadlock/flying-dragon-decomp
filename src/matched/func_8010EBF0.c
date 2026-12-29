@@ -11,17 +11,17 @@
 
 
 
-int func_8010EBF0(void*a0,void*a1){
+int __osContExchange(void*a0,void*a1){
 int saved;
 int local;
 char s[4];
 D_801343F4=250;
-func_8010ECC0(a1,0);
+__osContBuildPakCmd(a1,0);
 __osSiRawStartDma(1,((char*)&D_8020FDB0));
 osRecvMesg(a0,&local,1);
 saved=__osSiRawStartDma(0,((char*)&D_8020FDB0));
 osRecvMesg(a0,&local,1);
-func_8010ED84(a1,&s);
+__osContParsePakStatus(a1,&s);
 if(((*((u8*)((char*)(&(s))+0x2)))&1)&&((*((u8*)((char*)(&(s))+0x2)))&2))return 2;
 if((*((u8*)((char*)(&(s))+0x3)))||!((*((u8*)((char*)(&(s))+0x2)))&1))return 1;
 if((*((u8*)((char*)(&(s))+0x2)))&4)return 4;

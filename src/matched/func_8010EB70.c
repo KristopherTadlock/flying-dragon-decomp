@@ -7,7 +7,7 @@
 #include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
 
-int func_8010EB70(char *a0, u8 a1) {
+int __osPfsWriteProbe(char *a0, u8 a1) {
     u8 buf[0x20];
     int i;
     int ret;

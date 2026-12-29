@@ -6,7 +6,7 @@
 #include "globals.h"
 #include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
-void func_80111974(char *a, int i) {
+void __alSeqpResetChannel(char *a, int i) {
     (*((u8*)((char*)(((char*)((*((Struct_D_801224CC**)((char*)(a)+0x60))))+(i)*16))+0x6))) = 0;
     (*((u8*)((char*)(((char*)((*((Struct_D_801224CC**)((char*)(a)+0x60))))+(i)*16))+0xA))) = 0;
     (*((u8*)((char*)(((char*)((*((Struct_D_801224CC**)((char*)(a)+0x60))))+(i)*16))+0x7))) = 0x40;

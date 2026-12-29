@@ -7,7 +7,7 @@
    shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
 extern int osRomBase;
-int func_8010CD10(int a0, int *a1) {
+int osPiReadIo(int a0, int *a1) {
     register int s;
     s = *(volatile int *)0xA4600010;
     while (s & 3) {

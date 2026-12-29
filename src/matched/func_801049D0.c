@@ -12,7 +12,7 @@ int osViGetCurrentFramebuffer(void) {
     register int s0;
     int unk4;
     s0 = __osDisableInt();
-    unk4 = D_801343B0->unk4;
+    unk4 = __osViCurrContext->unk4;
     __osRestoreInt(s0);
     return unk4;
 }

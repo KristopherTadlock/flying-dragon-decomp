@@ -7,7 +7,7 @@
 #include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
 
-unsigned char func_80111C88(char*a,void*p,int sz){
+unsigned char __alSeqpCheckNoteOff(char*a,void*p,int sz){
 char*n;
 char*s;
 int total;

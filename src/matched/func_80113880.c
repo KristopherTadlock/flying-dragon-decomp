@@ -7,10 +7,10 @@
 #include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
 
-void func_80113880(Struct_D_801343C0 *a, Struct_D_8012C3C4 *b, unsigned char c) {
+void alSynSetPan(Struct_D_801343C0 *a, Struct_D_8012C3C4 *b, unsigned char c) {
     Struct_D_801224CC *n;
     if ((*((char**)((char*)(b)+0x8))) != 0) {
-        n = func_80107F40();
+        n = __alSynAllocEvent();
         if (n != 0) {
             (*((s32*)((char*)(n)+0x4))) = (*((s32*)((char*)((*((char**)((char*)(b)+0x8))))+0xD8)))+ (*((s32*)((char*)(a)+0x1C))) ;
             (*((s16*)((char*)(n)+0x8))) = 12;

@@ -11,7 +11,7 @@
 
 
 
-void func_80111B5C(char *arg0, char *arg1, int a2) {
+void __alSeqpNoteOff(char *arg0, char *arg1, int a2) {
     char *sub = (*((char**)((char*)(arg1)+0x10)));
     char local[12];
     char pad[8];
@@ -33,8 +33,8 @@ void func_80111B5C(char *arg0, char *arg1, int a2) {
     (*((u8*)((char*)(sub)+0x34))) = 3;
     (*((u8*)((char*)(sub)+0x30))) = 0;
     (*((s32*)((char*)(sub)+0x24))) = (*((s32*)((char*)(arg0)+0x1C))) + a2;
-    func_80115E20((*((void**)((char*)(arg0)+0x14))), arg1, 0);
-    func_801133E0((*((void**)((char*)(arg0)+0x14))), arg1, 0, a2);
+    alSynSetPriority((*((void**)((char*)(arg0)+0x14))), arg1, 0);
+    alSynSetVol((*((void**)((char*)(arg0)+0x14))), arg1, 0, a2);
     (*((s16*)((char*)(&(local))))) = 5;
     (*((char**)((char*)(&(local))+0x4))) = arg1;
     __alAddEvent(((char*)((char*)(arg0)+0x48)), &local, a2);

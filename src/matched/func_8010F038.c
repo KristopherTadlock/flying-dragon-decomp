@@ -10,7 +10,7 @@
 
 
 void func_8010F038(char *a0, int a1, int a2) {
-    func_80114B10(a0, func_80111410, func_801113E0, 6);
+    __alBusInit(a0, func_80111410, func_801113E0, 6);
     (*((s32*)((char*)(a0)+0x14))) = 0;
     (*((s32*)((char*)(a0)+0x18))) = a2;
     (*((s32*)((char*)(a0)+0x1C))) = a1;

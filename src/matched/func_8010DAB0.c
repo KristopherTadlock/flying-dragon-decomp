@@ -7,7 +7,7 @@
 
 
 
-void func_8010DAB0(void) {
+void __osSiCreateAccessQueue(void) {
     D_801343E0 = 1;
     osCreateMesgQueue(&D_8020EAE8, &D_8020EAE0, 1);
     osSendMesg(&D_8020EAE8, 0, 0);

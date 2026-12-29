@@ -9,7 +9,7 @@ int bcopy(unsigned char *, int, int);
 int __osSiRawStartDma(int, unsigned char *);
 int osSiGetAccess(void);
 int osSiRelAccess(void);
-int func_8010EBF0(int, int);
+int __osContExchange(int, int);
 int __osContAddressCrc(unsigned short);
 int osRecvMesg(int, int, int);
 unsigned char __osContDataCrc(unsigned char *);
@@ -45,7 +45,7 @@ int __osPfsReadRam(int arg0, int arg1, unsigned short arg2, int arg3) {
         ret = (p[2] & 0xC0) >> 4;
         if (ret == 0) {
             if (p[0x26] != __osContDataCrc(p + 6)) {
-                ret = func_8010EBF0(arg0, arg1);
+                ret = __osContExchange(arg0, arg1);
                 if (ret != 0) goto out;
                 ret = 4;
             } else {

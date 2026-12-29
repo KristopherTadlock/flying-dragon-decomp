@@ -6,6 +6,6 @@
 #include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
 
-int func_80104C30(void) {
-    return func_8010CA20(0);
+int __osSpResetPc(void) {
+    return osSpSetPc(0);
 }

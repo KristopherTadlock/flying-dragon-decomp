@@ -5,7 +5,7 @@
  *
  * __alFxUpdate [tentative identification,
  * docs/libultra-identification.md]
- * AcmdView *func_80114FA4(void *fx, void *section, s32 buf,
+ * AcmdView *__alFxUpdate(void *fx, void *section, s32 buf,
  *                         s32 nsamp, AcmdView *cmd)
  * (no prototype in include/prototypes.h; piece f7FBA4.c
  * includes only common.h, so callees are declared locally.
@@ -40,7 +40,7 @@ AcmdView *func_80114E18(void *, s32, s32, s32, AcmdView *);
 u32 osVirtualToPhysical(u32);
 
 #ifdef NON_MATCHING
-AcmdView *func_80114FA4(void *fx, void *section, s32 buf,
+AcmdView *__alFxUpdate(void *fx, void *section, s32 buf,
                         s32 nsamp, AcmdView *cmd) {
     char *f = (char *)fx;
     char *s = (char *)section;
@@ -76,5 +76,5 @@ AcmdView *func_80114FA4(void *fx, void *section, s32 buf,
     }
 }
 #else
-#pragma GLOBAL_ASM("asm/nonmatchings/f7FBA4/func_80114FA4.s")
+#pragma GLOBAL_ASM("asm/nonmatchings/f7FBA4/__alFxUpdate.s")
 #endif

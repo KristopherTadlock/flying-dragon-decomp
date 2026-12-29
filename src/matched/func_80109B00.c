@@ -6,7 +6,7 @@
 #include "globals.h"
 #include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
-void func_80109B00(char *s, char *d) {
+void __alSeqSaveState(char *s, char *d) {
     int i;
     (*((s32*)((char*)(d)))) = (*((s32*)((char*)(s)+0x4)));
     (*((s32*)((char*)(d)+0x4))) = (*((s32*)((char*)(s)+0xC)));

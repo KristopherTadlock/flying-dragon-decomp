@@ -10,7 +10,7 @@ void __osRestoreInt_func_80115E30(s32);
    by shared headers; unanchored/named fields via canonical unkXX or
    byte-offset exception views. Local prototypes kept. */
 
-void func_80115E20(int arg0, char *arg1, short arg2) { (*((s16*)((char*)(arg1)+0x16))) = arg2; }
+void alSynSetPriority(int arg0, char *arg1, short arg2) { (*((s16*)((char*)(arg1)+0x16))) = arg2; }
 
 /* Converted wave177 w1 tranche 7: local typedefs/externs replaced by
    shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */

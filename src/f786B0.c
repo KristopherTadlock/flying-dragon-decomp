@@ -4,28 +4,28 @@
 #include "prototypes.h"
 void osCreateMesgQueue_func_8010DAB0(char*,s32,s32);
 s32 osSendMesg_func_8010DAB0(char*,void*,s32);
-void func_8010DAB0_func_8010DB00(void);
+void __osSiCreateAccessQueue_func_8010DB00(void);
 s32 osRecvMesg_func_8010DB00(Struct_D_80129F40*,s32*,s32);
 s32 osSendMesg_func_8010DB44(char*,void*,s32);
 void __osPfsCheckSum_func_8010E030(char*,u16*,u16*);
 s32 __osPfsWriteRam_func_8010E030(s32,s32,u16,char*,s32);
 s32 __osPfsReadRam_func_8010E030(s32, s32, s32, void*);
-s32 func_8010EB70_func_8010E030(char*,u8);
+s32 __osPfsWriteProbe_func_8010E030(char*,u8);
 s32 __osPfsReadRam_func_8010E340(s32, s32, s32, void*);
-s32 func_8010EB70_func_8010E340(char*,u8);
+s32 __osPfsWriteProbe_func_8010E340(char*,u8);
 s32 bcmp_func_8010E340(void*, void*, s32);
-u16 func_8010DB70_func_8010E414(u8*, s32);
+u16 __osPfsSumBytes_func_8010E414(u8*, s32);
 void bcopy_func_8010E414(void*, void*, s32);
 s32 __osPfsWriteRam_func_8010E414(s32,s32,u16,char*,s32);
 s32 __osPfsReadRam_func_8010E414(s32, s32, s32, void*);
-s32 func_8010EB70_func_8010E414(char*,u8);
+s32 __osPfsWriteProbe_func_8010E414(char*,u8);
 
 /* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
    shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
 
 
-void func_8010DAB0(void) {
+void __osSiCreateAccessQueue(void) {
     D_801343E0 = 1;
     osCreateMesgQueue_func_8010DAB0(&D_8020EAE8, &D_8020EAE0, 1);
     osSendMesg_func_8010DAB0(&D_8020EAE8, 0, 0);
@@ -39,7 +39,7 @@ void func_8010DAB0(void) {
 void osSiGetAccess(void) {
     int sp1C;
     if (D_801343E0 == 0) {
-        func_8010DAB0_func_8010DB00();
+        __osSiCreateAccessQueue_func_8010DB00();
     }
     osRecvMesg_func_8010DB00(&D_8020EAE8, &sp1C, 1);
 }
@@ -53,7 +53,7 @@ int osSiRelAccess(void) { return osSendMesg_func_8010DB44(D_8020EAE8, 0, 0); }
 /* Converted wave179 w1 tranche 9: local typedefs/externs replaced by
    shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
-unsigned short func_8010DB70(u8 *a, int n)
+unsigned short __osPfsSumBytes(u8 *a, int n)
 {
     register int s = 0;
     register u8 *p = a;
@@ -104,7 +104,7 @@ void __osPfsCheckSum(char *idPage, u16 *sum, u16 *invSum) {
 
 
 
-s32 func_8010E030(char *arg0, char *arg1) {
+s32 __osPfsRestoreId(char *arg0, char *arg1) {
     u16 vals[4];
     s32 i;
     u16 sp52;
@@ -112,7 +112,7 @@ s32 func_8010E030(char *arg0, char *arg1) {
     s32 j;
     s32 ret;
     if ((*((u8*)((char*)(arg0)+0x65))) != 0) {
-        ret = func_8010EB70_func_8010E030(arg0, 0);
+        ret = __osPfsWriteProbe_func_8010E030(arg0, 0);
         if (ret != 0) {
             return ret;
         }
@@ -153,10 +153,10 @@ s32 func_8010E030(char *arg0, char *arg1) {
  * (prototype: include/prototypes.h, unspecified.)
  *
  * Reads and validates a controller-pak ID page. If pfs->unk65 is
- * set, func_8010EB70(pfs->chan, 0) must succeed first. Reads page 1
+ * set, __osPfsWriteProbe(pfs->chan, 0) must succeed first. Reads page 1
  * via __osPfsReadRam (ram read) and verifies its checksums with
  * __osPfsCheckSum (__osPfsCheckSum) against the stored sums at
- * id+0x1C/+0x1E. On mismatch, func_8010E030(pfs, id) decides:
+ * id+0x1C/+0x1E. On mismatch, __osPfsRestoreId(pfs, id) decides:
  * error 10 rebuilds the ID via __osPfsRepairId (repair) into a
  * second buffer, other errors return, 0 keeps the read ID. If bit
  * 0 of the u16 at id+0x18 is clear the ID is repaired again
@@ -195,7 +195,7 @@ s32 __osPfsGetId(OSPfsView *pfs) {
     s32 ret;
     u8 b;
     if (pfs->unk65 != 0) {
-        ret = func_8010EB70((char *)pfs->chan, 0);
+        ret = __osPfsWriteProbe((char *)pfs->chan, 0);
         if (ret != 0) {
             return ret;
         }
@@ -206,7 +206,7 @@ s32 __osPfsGetId(OSPfsView *pfs) {
     }
     __osPfsCheckSum((char *)id, &sum, &invSum);
     if (sum != *(u16 *)(id + 0x1C) || invSum != *(u16 *)(id + 0x1E)) {
-        ret = func_8010E030((char *)pfs, (char *)id);
+        ret = __osPfsRestoreId((char *)pfs, (char *)id);
         if (ret == 10) {
             ret = __osPfsRepairId((char *)pfs, (char *)id, (char *)repaired);
             if (ret != 0) {
@@ -249,12 +249,12 @@ s32 __osPfsGetId(OSPfsView *pfs) {
 
 
 
-int func_8010E340(char *s) {
+int __osPfsVerifyId(char *s) {
     char buf[0x20];
     int v;
     if ((*((u8*)((char*)(s)+0x65)))) {
-        v = func_8010EB70_func_8010E340(s, 0);
-        if (v == 2) v = func_8010EB70_func_8010E340(s, 0);
+        v = __osPfsWriteProbe_func_8010E340(s, 0);
+        if (v == 2) v = __osPfsWriteProbe_func_8010E340(s, 0);
         if (v != 0) return v;
     }
     v = __osPfsReadRam_func_8010E340((*((void**)((char*)(s)+0x4))), (*((void**)((char*)(s)+0x8))), 1, buf);
@@ -277,7 +277,7 @@ int func_8010E340(char *s) {
 
 
 
-s32 func_8010E414(char *arg0, u16 *arg1, u8 arg2, u8 arg3) {
+s32 __osPfsAccessInodeTable(char *arg0, u16 *arg1, u8 arg2, u8 arg3) {
     s32 i;
     s32 len;
     s32 ret;
@@ -288,14 +288,14 @@ s32 func_8010E414(char *arg0, u16 *arg1, u8 arg2, u8 arg3) {
         return 0;
     }
     if ((*((u8*)((char*)(arg0)+0x65))) != 0) {
-        ret = func_8010EB70_func_8010E414(arg0, 0);
+        ret = __osPfsWriteProbe_func_8010E414(arg0, 0);
         if (ret != 0) {
             return ret;
         }
     }
     unk48 = arg3 > 0 ? 1 : (*((s32*)((char*)(arg0)+0x60)));
     if (arg2 == 1) {
-        ((u8 *)arg1)[1] = func_8010DB70_func_8010E414((u16 *)((u8 *)arg1 + (unk48 << 1)), (-unk48 << 1) + 0x100);
+        ((u8 *)arg1)[1] = __osPfsSumBytes_func_8010E414((u16 *)((u8 *)arg1 + (unk48 << 1)), (-unk48 << 1) + 0x100);
     }
     for (i = 0, ptr = arg1; i < 8; i++) {
         if (arg2 == 1) {
@@ -312,13 +312,13 @@ s32 func_8010E414(char *arg0, u16 *arg1, u8 arg2, u8 arg3) {
     if (arg2 == 0) {
         ptr = (u16 *)((u8 *)arg1 + (unk48 << 1));
         len = (-unk48 << 1) + 0x100;
-        ret = func_8010DB70_func_8010E414(ptr, len);
+        ret = __osPfsSumBytes_func_8010E414(ptr, len);
         if ((u8)ret != ((u8 *)arg1)[1]) {
             for (i = 0, ptr = arg1; i < 8; i++) {
                 __osPfsReadRam_func_8010E414((*((s32*)((char*)(arg0)+0x4))), (*((s32*)((char*)(arg0)+0x8))), (u16)((*((s32*)((char*)(arg0)+0x58))) + (arg3 << 3) + i), ptr);
                 ptr += 16;
             }
-            ret = func_8010DB70_func_8010E414((u16 *)((u8 *)arg1 + (unk48 << 1)), len);
+            ret = __osPfsSumBytes_func_8010E414((u16 *)((u8 *)arg1 + (unk48 << 1)), len);
             if ((u8)ret != ((u8 *)arg1)[1]) {
                 return 3;
             }

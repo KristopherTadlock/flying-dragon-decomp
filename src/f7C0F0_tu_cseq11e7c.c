@@ -1,7 +1,7 @@
 /* func_80111E7C piece (120 bytes, ROM 0x7CA7C), IDO 5.3
  * -O3 -mips2 -G0 -non_shared -Wab,-r4300_mul.
  * Static target + dead caller reproducing both real cseq call sites
- * (func_8011293C: &midi local + nextEvent, both with player) in
+ * (__alCSeqpHandler: &midi local + nextEvent, both with player) in
  * if (0), plus 200 dead if/else (threshold ~161-165; below that the
  * target inlines into the dead block and vanishes). Emits target
  * byte-exact except 2 bytes at .text+0, caller jr/nop stub at

@@ -15,7 +15,7 @@ void __osSetCompare_func_8010C1D4(s32);
 
 
 
-void func_8010C1D4(long long interval) {
+void __osSetTimerInterval(long long interval) {
     long long t;
     int s;
     s = __osDisableInt_func_8010C1D4();

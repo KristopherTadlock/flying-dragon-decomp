@@ -12,7 +12,7 @@
  * restored on every exit): takes a node from the queue's free list
  * (silently drops the event if none), unlinks it
  * (__alUnlink), copies the 16-byte event into node+0xC
- * (func_80115780 is bcopy-order: src, dst, n), then walks the
+ * (__alCopyBytes is bcopy-order: src, dst, n), then walks the
  * sorted list subtracting each node's delta until the insertion
  * point: the new node gets the remaining delta, the following
  * node's delta is reduced by it, and the node is linked in
@@ -22,19 +22,7 @@
  * the tail the node delta becomes 0 instead of 0x7FFFFFFF.
  */
 
-/* Local views; move to include/structs.h on integrate. */
-typedef struct ALEventNode {
-    struct ALEventNode *next; /* +0x00 */
-    s32 unk04;                /* +0x04 */
-    s32 delta;                /* +0x08 delta time to this event */
-    u8 event[16];             /* +0x0C copied event record */
-} ALEventNode;                /* size 0x1C */
-
-typedef struct {
-    ALEventNode *freeList;    /* +0x00 */
-    s32 unk04;                /* +0x04 */
-    ALEventNode *head;        /* +0x08 first queued event */
-} ALEventQueue;
+/* ALEventNode/ALEventQueue: include/structs.h (wave188 tranche4). */
 
 #ifdef NON_MATCHING
 void __alAddEvent(void *queueArg, s16 *evt, s32 delta) {
@@ -50,7 +38,7 @@ void __alAddEvent(void *queueArg, s16 *evt, s32 delta) {
         return;
     }
     __alUnlink((char *)node);
-    func_80115780((u8 *)evt, node->event, 0x10);
+    __alCopyBytes((u8 *)evt, node->event, 0x10);
 
     prevSlot = &queue->head;
     for (;;) {

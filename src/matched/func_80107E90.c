@@ -6,7 +6,7 @@
 #include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
  
-void func_80107E90(int a0,int a1){
+void __alSynLinkFreeVoice(int a0,int a1){
 __alUnlink(a1);
 __alLink(a1,a0+0x14);
 }

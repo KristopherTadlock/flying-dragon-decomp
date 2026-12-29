@@ -6,7 +6,7 @@
 #include "globals.h"
 #include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
-int func_8010AD50(char*s,char*a){char*entries;short i;int count;entries=(*((char**)((char*)(s)+0x40)));i=0;count=(*((s32*)((char*)(s)+0x44)));if(count>0)do{if((*((void**)((char*)(((char*)(entries)+(i)*48))+0x1C)))==0){(*((void**)((char*)(((char*)(entries)+(i)*48))+0x1C)))=a;
+int alSndpAllocate(char*s,char*a){char*entries;short i;int count;entries=(*((char**)((char*)(s)+0x40)));i=0;count=(*((s32*)((char*)(s)+0x44)));if(count>0)do{if((*((void**)((char*)(((char*)(entries)+(i)*48))+0x1C)))==0){(*((void**)((char*)(((char*)(entries)+(i)*48))+0x1C)))=a;
 (*((s16*)((char*)(((char*)(entries)+(i)*48))+0x20)))=5;
 (*((s32*)((char*)(((char*)(entries)+(i)*48))+0x28)))=0;
 (*((char*)((char*)(((char*)(entries)+(i)*48))+0x2E)))=0x40;

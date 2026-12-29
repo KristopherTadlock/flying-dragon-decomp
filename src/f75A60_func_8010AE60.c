@@ -9,7 +9,7 @@ void __alAddEvent_func_8010AE60(void*,s16*,s32);
    byte-offset exception views. Local prototypes kept. */
 
 
-void func_8010AE60(Struct_D_80208FB4 *a0, short a1) {
+void alSndpSetVol(Struct_D_80208FB4 *a0, short a1) {
     char *q;
     Struct_D_8012C3C4 msg;
     char *base;

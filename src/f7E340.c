@@ -6,7 +6,7 @@
 /* Converted wave175 w1 tranche 5: local typedefs/externs replaced by
    shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
-float func_80113740(int n) {
+float __alSemitoneRatio(int n) {
     float result;
     float base;
     result = 1.0f;
@@ -39,10 +39,10 @@ float func_80113740(int n) {
  *
  * Builds a voice-start event (type 13) for a sound and posts it to
  * the sound's handler. No-op if sound->unk08 is null or the voice
- * allocator func_80107F40(synth, sound) returns null. Event fields:
+ * allocator __alSynAllocEvent(synth, sound) returns null. Event fields:
  * unk04 = synth->unk1C + sound->unk08->unkD8 (a time), unk0A =
  * sound->unk1A, unk0C = arg3 (pitch/volume float), unk10 = arg4,
- * unk12 = arg5, unk13 = arg6, unk14 = func_80107E38(synth, arg7),
+ * unk12 = arg5, unk13 = arg6, unk14 = __alSynSamplesToUsec(synth, arg7),
  * unk18 = arg2. Posted as handler(sound->unk08->unk0C, 3, evt,
  * sound) where handler is the function pointer at
  * sound->unk08->unk0C+8.
@@ -97,7 +97,7 @@ void __alSynStartVoice(void *synth, SoundView *sound, s32 arg2, f32 arg3,
     if (sound->unk08 == NULL) {
         return;
     }
-    evt = (ALVoiceStartEvent *)func_80107F40(synth, sound);
+    evt = (ALVoiceStartEvent *)__alSynAllocEvent(synth, sound);
     if (evt == NULL) {
         return;
     }
@@ -109,7 +109,7 @@ void __alSynStartVoice(void *synth, SoundView *sound, s32 arg2, f32 arg3,
     evt->unk13 = arg6; /* dead abs() in asm, see header note */
     evt->unk10 = arg4;
     evt->unk0C = arg3;
-    evt->unk14 = func_80107E38((Struct_D_801342F0 *)synth, arg7);
+    evt->unk14 = __alSynSamplesToUsec((Struct_D_801342F0 *)synth, arg7);
     evt->unk18 = arg2;
     handlerObj = sound->unk08->unk0C;
     handler = *(void (**)(void *, s32, ALVoiceStartEvent *, SoundView *))

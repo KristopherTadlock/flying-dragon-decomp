@@ -19,7 +19,7 @@ void osDestroyThread(Struct_D_80134320 *a0) {
     if (!a0) {
         a0 = __osRunningThread;
     } else if (a0->unk10 != 1) {
-        func_8010B330(a0->unk8, a0);
+        __osRemoveThread(a0->unk8, a0);
     }
     if ((Struct_D_80134320*)__osThreadList == a0) {
         __osThreadList = *(void**)&((Struct_D_80134320*)__osThreadList)->unkC;

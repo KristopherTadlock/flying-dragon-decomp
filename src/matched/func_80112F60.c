@@ -8,7 +8,7 @@
 
 
 
-void func_80112F60(char *a0, char *a1)
+void __alCSeqpFlushEvents(char *a0, char *a1)
 {
     Struct_D_80129F40 *n;
     Struct_D_80129F40 *next;

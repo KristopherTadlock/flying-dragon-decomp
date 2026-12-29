@@ -9,7 +9,7 @@
 
 int osViGetCurrentMode(void) {
     register int mask = __osDisableInt();
-    register int ret = *((u8 *)((OSViContext *)D_801343B0)->mode);
+    register int ret = *((u8 *)((OSViContext *)__osViCurrContext)->mode);
     __osRestoreInt(mask);
     return ret;
 }

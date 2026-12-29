@@ -11,7 +11,7 @@
 
 
 
-s32 func_8010E414(char *arg0, u16 *arg1, u8 arg2, u8 arg3) {
+s32 __osPfsAccessInodeTable(char *arg0, u16 *arg1, u8 arg2, u8 arg3) {
     s32 i;
     s32 len;
     s32 ret;
@@ -22,14 +22,14 @@ s32 func_8010E414(char *arg0, u16 *arg1, u8 arg2, u8 arg3) {
         return 0;
     }
     if ((*((u8*)((char*)(arg0)+0x65))) != 0) {
-        ret = func_8010EB70(arg0, 0);
+        ret = __osPfsWriteProbe(arg0, 0);
         if (ret != 0) {
             return ret;
         }
     }
     unk48 = arg3 > 0 ? 1 : (*((s32*)((char*)(arg0)+0x60)));
     if (arg2 == 1) {
-        ((u8 *)arg1)[1] = func_8010DB70((u16 *)((u8 *)arg1 + (unk48 << 1)), (-unk48 << 1) + 0x100);
+        ((u8 *)arg1)[1] = __osPfsSumBytes((u16 *)((u8 *)arg1 + (unk48 << 1)), (-unk48 << 1) + 0x100);
     }
     for (i = 0, ptr = arg1; i < 8; i++) {
         if (arg2 == 1) {
@@ -46,13 +46,13 @@ s32 func_8010E414(char *arg0, u16 *arg1, u8 arg2, u8 arg3) {
     if (arg2 == 0) {
         ptr = (u16 *)((u8 *)arg1 + (unk48 << 1));
         len = (-unk48 << 1) + 0x100;
-        ret = func_8010DB70(ptr, len);
+        ret = __osPfsSumBytes(ptr, len);
         if ((u8)ret != ((u8 *)arg1)[1]) {
             for (i = 0, ptr = arg1; i < 8; i++) {
                 __osPfsReadRam((*((s32*)((char*)(arg0)+0x4))), (*((s32*)((char*)(arg0)+0x8))), (u16)((*((s32*)((char*)(arg0)+0x58))) + (arg3 << 3) + i), ptr);
                 ptr += 16;
             }
-            ret = func_8010DB70((u16 *)((u8 *)arg1 + (unk48 << 1)), len);
+            ret = __osPfsSumBytes((u16 *)((u8 *)arg1 + (unk48 << 1)), len);
             if ((u8)ret != ((u8 *)arg1)[1]) {
                 return 3;
             }

@@ -7,7 +7,7 @@
 #include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
 
-void func_8010AF80(Struct_D_80208FB4 *arg0) {
+void alSndpPlay(Struct_D_80208FB4 *arg0) {
     Struct_D_801224CC local;
     Struct_D_80208FA4 *base;
     base = (*((Struct_D_80208FA4**)((char*)(arg0)+0x40)));

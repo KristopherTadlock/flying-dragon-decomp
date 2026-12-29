@@ -1,3 +1,3 @@
 #include "common.h"
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f752CC/func_8010A6CC.s")
+#pragma GLOBAL_ASM("asm/nonmatchings/f752CC/__alSndpHandler.s")

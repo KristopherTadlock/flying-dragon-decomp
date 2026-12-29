@@ -4,7 +4,7 @@
 #include "prototypes.h"
 s32 __osDisableInt_func_80114130(void);
 void __osRestoreInt_func_80114130(s32);
-void func_8010B330_func_80114130(char*,char*);
+void __osRemoveThread_func_80114130(char*,char*);
 void __osDispatchThread_func_80114130(void);
 
 /* Converted wave183 w1: typed reconstruction; canon struct/global
@@ -24,7 +24,7 @@ void osDestroyThread(Struct_D_80134320 *a0) {
     if (!a0) {
         a0 = __osRunningThread;
     } else if (a0->unk10 != 1) {
-        func_8010B330_func_80114130(a0->unk8, a0);
+        __osRemoveThread_func_80114130(a0->unk8, a0);
     }
     if ((Struct_D_80134320*)__osThreadList == a0) {
         __osThreadList = *(void**)&((Struct_D_80134320*)__osThreadList)->unkC;

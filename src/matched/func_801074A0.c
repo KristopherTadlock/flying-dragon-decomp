@@ -19,7 +19,7 @@
 int osPfsInitPak(int arg0, char *arg1, int arg2) {
     int result; u16 sp6A; u16 sp68; char sp48[32]; char *sp44; int temp; char sp20[32];
     osSiGetAccess();
-    result = func_8010EBF0(arg0, arg2);
+    result = __osContExchange(arg0, arg2);
     osSiRelAccess();
     if (result != 0) {
         return result;
@@ -27,7 +27,7 @@ int osPfsInitPak(int arg0, char *arg1, int arg2) {
     (*((s32*)((char*)(arg1)+0x4))) = arg0;
     (*((s32*)((char*)(arg1)+0x8))) = arg2;
     (*((s32*)((char*)(arg1)))) = 0;
-    result = func_8010EB70(arg1, 0);
+    result = __osPfsWriteProbe(arg1, 0);
     if (result != 0) {
         return result;
     }
@@ -38,7 +38,7 @@ int osPfsInitPak(int arg0, char *arg1, int arg2) {
     __osPfsCheckSum(&sp48, &sp6A, &sp68);
     sp44 = &sp48;
     if ((*((u16*)((char*)(&(sp48))+0x1C))) != sp6A || (*((u16*)((char*)(&(sp48))+0x1E))) != sp68) {
-        result = func_8010E030(arg1, &sp48);
+        result = __osPfsRestoreId(arg1, &sp48);
         if (result != 0) {
             (*((s32*)((char*)(arg1)))) |= 4;
             return result;

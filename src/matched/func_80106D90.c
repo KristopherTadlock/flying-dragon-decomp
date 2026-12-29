@@ -5,8 +5,8 @@
 #include "structs.h"
 #include "globals.h"
 
-s32 func_8010E340(char *);
-s32 func_8010E414(char *, u16 *, s32, s32);
+s32 __osPfsVerifyId(char *);
+s32 __osPfsAccessInodeTable(char *, u16 *, s32, s32);
 s32 osPfsFreeBlocks(char *arg0, s32 *arg1) {
     s32 count;
     s32 i;
@@ -18,12 +18,12 @@ s32 osPfsFreeBlocks(char *arg0, s32 *arg1) {
     if (!((*((s32*)((char*)(arg0)))) & 1)) {
         return 5;
     }
-    ret = func_8010E340(arg0);
+    ret = __osPfsVerifyId(arg0);
     if (ret != 0) {
         return ret;
     }
     for (i = 0; i < (*((u8*)((char*)(arg0)+0x64))); i = (u8) (i + 1)) {
-        ret = func_8010E414(arg0, buf, 0, i & 0xFF);
+        ret = __osPfsAccessInodeTable(arg0, buf, 0, i & 0xFF);
         if (ret != 0) {
             return ret;
         }

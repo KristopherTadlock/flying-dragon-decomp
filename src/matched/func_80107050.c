@@ -7,11 +7,11 @@
 #include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
 
-s32 func_80107050(Struct_Copy104_4 *arg0, u8 *arg1, Struct_Copy2_2 *arg2, Struct_Copy2_2 *arg3) {
+s32 __osPfsNextInode(Struct_Copy104_4 *arg0, u8 *arg1, Struct_Copy2_2 *arg2, Struct_Copy2_2 *arg3) {
     s32 ret;
     if ((*((u8*)((char*)(&((*((char (*)[2])((char*)(arg3))))))))) != *arg1) {
         *arg1 = (*((u8*)((char*)(&((*((char (*)[2])((char*)(arg3)))))))));
-        ret = func_8010E414(arg0, arg2, 0, *arg1);
+        ret = __osPfsAccessInodeTable(arg0, arg2, 0, *arg1);
         if (ret != 0) return ret;
     }
     *arg3 = arg2[(*((u8*)((char*)(&((*((char (*)[2])((char*)(arg3))))))+0x1)))];

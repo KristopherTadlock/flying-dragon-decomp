@@ -5,7 +5,7 @@
 #include "structs.h"
 #include "globals.h"
 #include "prototypes.h"  /* wave183 w1: local prototypes dropped */
-int func_8010BDD0(void) {
+int __osPiGetCmdQueue(void) {
     if (D_801342B0.unk0 == 0) {
         return 0;
     }

@@ -5,7 +5,7 @@
 #include "globals.h"
 
 extern void __osViThread(void);
-void func_8010BFD0(void);
+void __osTimerInit(void);
 void osCreateMesgQueue(void *, void *, int);
 void osSetEventMesg(int, void *, void *);
 int osGetThreadPri(void *);
@@ -21,7 +21,7 @@ void osCreateViManager(int pri) {
     if (D_801330F0.unk0) {
         return;
     }
-    func_8010BFD0();
+    __osTimerInit();
     D_8013310C = 0;
     osCreateMesgQueue(D_8020D4E0, D_8020D4F8, 5);
     D_8020D510.unk0 = 13;

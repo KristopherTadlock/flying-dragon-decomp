@@ -9,7 +9,7 @@
  * IDO 5.3 -O3 -mips2 -G0 -non_shared -Wab,-r4300_mul.
  * DDC source verbatim from the wave131 auxbus TU (tu_aux.c), where it
  * is byte-exact in context; standalone it stubs out. The synthetic
- * dead caller below reproduces func_80110E8C's two DDC call sites
+ * dead caller below reproduces __alEnvmixerHandler's two DDC call sites
  * inside if (0), plus 81 dead if/else statements on a struct array
  * in the same dead block: the dead code counts toward IDO's inline
  * budget but is eliminated, so DDC is emitted out-of-line, byte-exact

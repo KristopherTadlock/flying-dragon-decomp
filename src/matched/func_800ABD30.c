@@ -11,7 +11,7 @@ void func_800ABD30(unsigned char arg0) {
     unsigned int i;
     if (((char**)&D_80200AA8)[arg0] != 0) {
         for (i = 0; i < (*((s16*)((char*)(((char**)&D_80200AA8)[arg0])+0xE))); i++) {
-            func_8010ADF0(((char*)&D_80200A50), D_80200AB8[arg0][i]);
+            alSndpDeallocate(((char*)&D_80200A50), D_80200AB8[arg0][i]);
         }
     }
 }

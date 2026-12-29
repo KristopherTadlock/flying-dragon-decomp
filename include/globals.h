@@ -297,6 +297,7 @@ extern u8 *D_80130ADC[];                            /* 1 decls; */
 extern u8 D_80131090[5][7];                         /* 1 decls; */
 extern u8 D_80132EF4[];                             /* 1 decls; */
 extern u8 D_80132F18[5][7][3];                      /* 1 decls; */
+extern s32 __guRandomSeed;                          /* guRandom seed (wave188) */
 extern Struct_D_801330F0 D_801330F0;                /* 1 decls; */
 extern s32 D_8013310C;                              /* 1 decls; */
 extern char D_80133110[][80];                       /* 1 decls; */
@@ -312,7 +313,7 @@ extern s32 D_801342B8;                              /* 1 decls; */
 extern Struct_D_801342CC *D_801342CC;               /* 1 decls; */
 extern Struct_D_801342D0 *D_801342D0;               /* 3 decls; */
 extern s32 D_801342E0;                              /* 1 decls; */
-extern Struct_D_801342F0 *D_801342F0;               /* 7 decls; conflicts: pointer-vs-value,struct-vs-scalar/array-view; */
+extern Struct_D_801342F0 *__alSynth;               /* 7 decls; conflicts: pointer-vs-value,struct-vs-scalar/array-view; */
 extern u8 D_80134300;                               /* 1 decls; */
 extern s32 D_80134310;                              /* 1 decls; */
 extern Struct_D_80134318 *__osRunQueue;               /* 4 decls; conflicts: pointer-vs-value,struct-vs-scalar/array-view; */
@@ -320,9 +321,9 @@ extern Struct_D_8013431C *__osThreadList;               /* 2 decls; */
 extern Struct_D_80134320 *D_80134320;               /* 7 decls; conflicts: struct-vs-scalar/array-view; */
 extern Struct_D_80134320 *__osRunningThread;               /* 7 decls; conflicts: struct-vs-scalar/array-view; */ /* canonical name for D_80134320 (wave184) */
 extern Struct_D_80134350 D_80134350;                /* 1 decls; */
-extern Struct_D_801343B0 *D_801343B0;               /* 4 decls; conflicts: pointer-vs-value,struct-vs-scalar/array-view; */
+extern Struct_D_801343B0 *__osViCurrContext;               /* 4 decls; conflicts: pointer-vs-value,struct-vs-scalar/array-view; */
 extern Struct_D_801343B4 *D_801343B4;               /* 9 decls; */
-extern Struct_D_801343C0 *D_801343C0;               /* 4 decls; */
+extern Struct_D_801343C0 *__osTimerQueue;               /* 4 decls; */
 extern s32 D_801343D0;                              /* 3 decls; */
 extern s32 D_801343E0;                              /* 2 decls; */
 extern s32 D_801343F0;                              /* 1 decls; */

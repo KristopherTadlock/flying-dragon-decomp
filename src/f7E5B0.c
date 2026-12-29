@@ -1,7 +1,7 @@
 #include "types.h"
 #include "structs.h"
 #include "prototypes.h"
-char* func_80107F40_func_801139B0();
+char* __alSynAllocEvent_func_801139B0();
 
 /* Wave181 w1: prototypes.h adopted (local prototypes dropped);
    local typedefs/externs remain (not converted to shared
@@ -16,11 +16,11 @@ struct Outer_func_801139B0 { char pad[8]; Inner_func_801139B0 *unk8; char pad2[0
 typedef struct { char pad[8]; void (*unk8)(void *, int, Node_func_801139B0 *, Outer_func_801139B0 *); } Obj_func_801139B0;
 typedef struct { char pad[0x1C]; int unk1C; } Arg0_func_801139B0;
 
-void func_801139B0_func_801139B0(Arg0_func_801139B0 *arg0, Outer_func_801139B0 *arg1, int arg2) {
+void alSynStartVoice_func_801139B0(Arg0_func_801139B0 *arg0, Outer_func_801139B0 *arg1, int arg2) {
     Node_func_801139B0 *v;
     Obj_func_801139B0 *o;
     if (arg1->unk8 != 0) {
-        v = func_80107F40_func_801139B0();
+        v = __alSynAllocEvent_func_801139B0();
         if (v != 0) {
             v->unk4 = arg0->unk1C + arg1->unk8->unkD8;
             v->unk8 = 14;

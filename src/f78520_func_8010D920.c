@@ -2,7 +2,7 @@
 #include "structs.h"
 #include "globals.h"
 #include "prototypes.h"
-void func_8010C1D4_func_8010D920(s64);
+void __osSetTimerInterval_func_8010D920(s64);
 u64 __osInsertTimer_func_8010D920(Struct_D_801343C0*);
 
 /* Converted wave183 w1: typed reconstruction; canon struct/global
@@ -25,8 +25,8 @@ int osSetTimer(Struct_D_801343C0 *t, unsigned long long interval, unsigned long 
     t->unk18 = q;
     t->unk1C = msg;
     v = __osInsertTimer_func_8010D920(t);
-    if (*(Struct_D_801343C0**)D_801343C0 == t) {
-        func_8010C1D4_func_8010D920(v);
+    if (*(Struct_D_801343C0**)__osTimerQueue == t) {
+        __osSetTimerInterval_func_8010D920(v);
     }
     return 0;
 }

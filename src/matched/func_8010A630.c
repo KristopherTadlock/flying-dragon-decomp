@@ -7,5 +7,5 @@
 #include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
 int alSeqpGetState(char *arg0) {
-    return (*((s32*)((char*)(arg0)+0x2C)));
+    return ((ALSeqPlayer *)arg0)->state;
 }

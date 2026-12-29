@@ -3,7 +3,7 @@
  *
  * __alAuxBusProcess helper [tentative identification,
  * docs/libultra-identification.md]
- * AcmdView *func_8010FEB0(AcmdView *cmd, s32 nsamp, void *voice,
+ * AcmdView *__alAuxBusProcessVoices(AcmdView *cmd, s32 nsamp, void *voice,
  *                         s16 bufOffset, s32 flags, s16 gain,
  *                         s32 count)
  * (no prototype in include/prototypes.h; piece f7A530.c does
@@ -31,7 +31,7 @@ typedef struct {
 } AcmdView;
 
 #ifdef NON_MATCHING
-AcmdView *func_8010FEB0(AcmdView *cmd, s32 nsamp, void *voice,
+AcmdView *__alAuxBusProcessVoices(AcmdView *cmd, s32 nsamp, void *voice,
                         s16 bufOffset, s32 flags, s16 gain,
                         s32 count) {
     char *v = (char *)voice;
@@ -63,5 +63,5 @@ AcmdView *func_8010FEB0(AcmdView *cmd, s32 nsamp, void *voice,
     return cmd;
 }
 #else
-#pragma GLOBAL_ASM("asm/nonmatchings/f7A530/func_8010FEB0.s")
+#pragma GLOBAL_ASM("asm/nonmatchings/f7A530/__alAuxBusProcessVoices.s")
 #endif

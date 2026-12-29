@@ -9,7 +9,7 @@ void __alAddEvent_func_8010AF80(void*,s16*,s32);
    byte-offset exception views. Local prototypes kept. */
 
 
-void func_8010AF80(Struct_D_80208FB4 *arg0) {
+void alSndpPlay(Struct_D_80208FB4 *arg0) {
     Struct_D_801224CC local;
     Struct_D_80208FA4 *base;
     base = (*((Struct_D_80208FA4**)((char*)(arg0)+0x40)));

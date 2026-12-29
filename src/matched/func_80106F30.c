@@ -11,10 +11,10 @@ s32 osPfsNumFiles(char *arg0, s32 *arg1, s32 *arg2) {
     s32 i; s32 count; char local[32]; s32 ret;
     count = 0;
     if (((*((s32*)((char*)(arg0)))) & 1) == 0) return 5;
-    ret = func_8010E340(arg0);
+    ret = __osPfsVerifyId(arg0);
     if (ret != 0) return ret;
     if ((*((u8*)((char*)(arg0)+0x65))) != 0) {
-        ret = func_8010EB70(arg0, 0);
+        ret = __osPfsWriteProbe(arg0, 0);
         if (ret != 0) return ret;
     }
     for (i = 0; i < (*((s32*)((char*)(arg0)+0x50))); i++) {

@@ -17,9 +17,9 @@ void func_800AC05C(void) {
     for (i = 0; i < 4; i++) {
         if (((char**)&D_80200AA8)[i] != 0) {
             for (j = 0; j < (*((s16*)((char*)(((char**)&D_80200AA8)[i])+0xE))); j++) {
-                func_8010AE40(&D_80200A50, D_80200AB8[i][j]);
+                alSndpSetSound(&D_80200A50, D_80200AB8[i][j]);
                 if (func_800AC160(i, j) == 1) {
-                    func_8010AFF0(&D_80200A50);
+                    alSndpStop(&D_80200A50);
                     gameWaitFrames(1);
                 }
             }

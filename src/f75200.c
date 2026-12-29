@@ -17,5 +17,5 @@ s32 alSeqpPlay(char*a0){short s[8]; s[0]=15; __alAddEvent_func_8010A600(&(*((cha
    byte-offset exception views. Local prototypes kept. */
 
 int alSeqpGetState(char *arg0) {
-    return (*((s32*)((char*)(arg0)+0x2C)));
+    return ((ALSeqPlayer *)arg0)->state;
 }

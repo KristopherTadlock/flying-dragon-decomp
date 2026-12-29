@@ -13,7 +13,7 @@
  * func_8010992C (bank) are inlined at every call, so their emitted
  * stubs are the jr/nop slots at 0x80109830, 0x80109838 and
  * 0x8010992C. func_80109840 (instrument) is static; only
- * func_80109934 (bank file, magic 0x4231) is extern. */
+ * alBnkfNew (bank file, magic 0x4231) is extern. */
    
 
 static void func_80109830(Struct_D_801342CC *q, int arg1, int arg3) {
@@ -65,7 +65,7 @@ static void func_8010992C(Struct_D_801224CC *entry, Gfx *arg, int a1) {
         }
     }
 }
-void func_80109934(Gfx *arg, int a1) {
+void alBnkfNew(Gfx *arg, int a1) {
     int i;
     if ((*((s16*)((char*)(arg)))) == 0x4231) {
         for (i = 0; i < (*((s16*)((char*)(arg)+0x2))); i++) {

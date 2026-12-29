@@ -12,11 +12,11 @@ struct Outer { char pad[8]; Inner *unk8; char pad2[0xE]; short unk1A; char pad3[
 typedef struct { char pad[8]; void (*unk8)(void *, int, Node *, Outer *); } Obj;
 typedef struct { char pad[0x1C]; int unk1C; } Arg0;
 
-void func_801139B0(Arg0 *arg0, Outer *arg1, int arg2) {
+void alSynStartVoice(Arg0 *arg0, Outer *arg1, int arg2) {
     Node *v;
     Obj *o;
     if (arg1->unk8 != 0) {
-        v = func_80107F40();
+        v = __alSynAllocEvent();
         if (v != 0) {
             v->unk4 = arg0->unk1C + arg1->unk8->unkD8;
             v->unk8 = 14;

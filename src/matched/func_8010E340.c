@@ -9,12 +9,12 @@
 
 
 
-int func_8010E340(char *s) {
+int __osPfsVerifyId(char *s) {
     char buf[0x20];
     int v;
     if ((*((u8*)((char*)(s)+0x65)))) {
-        v = func_8010EB70(s, 0);
-        if (v == 2) v = func_8010EB70(s, 0);
+        v = __osPfsWriteProbe(s, 0);
+        if (v == 2) v = __osPfsWriteProbe(s, 0);
         if (v != 0) return v;
     }
     v = __osPfsReadRam((*((void**)((char*)(s)+0x4))), (*((void**)((char*)(s)+0x8))), 1, buf);

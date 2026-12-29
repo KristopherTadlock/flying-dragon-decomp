@@ -5,7 +5,7 @@
 #include "structs.h"
 #include "globals.h"
 #include "prototypes.h"  /* wave183 w1: local prototypes dropped */
-void func_8010ECC0(int n, unsigned char a1) {
+void __osContBuildPakCmd(int n, unsigned char a1) {
     int i;
     Struct_8010ECC0Tmp tmp;
     unsigned char *p;

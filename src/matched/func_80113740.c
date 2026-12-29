@@ -5,7 +5,7 @@
 #include "globals.h"
 #include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
-float func_80113740(int n) {
+float __alSemitoneRatio(int n) {
     float result;
     float base;
     result = 1.0f;

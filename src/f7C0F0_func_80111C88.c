@@ -10,7 +10,7 @@ void __alLink_func_80111C88(char*,char**);
    byte-offset exception views. Local prototypes kept. */
 
 
-unsigned char func_80111C88(char*a,void*p,int sz){
+unsigned char __alSeqpCheckNoteOff(char*a,void*p,int sz){
 char*n;
 char*s;
 int total;

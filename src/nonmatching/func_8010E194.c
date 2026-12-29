@@ -6,10 +6,10 @@
  * (prototype: include/prototypes.h, unspecified.)
  *
  * Reads and validates a controller-pak ID page. If pfs->unk65 is
- * set, func_8010EB70(pfs->chan, 0) must succeed first. Reads page 1
+ * set, __osPfsWriteProbe(pfs->chan, 0) must succeed first. Reads page 1
  * via func_8010E940 (ram read) and verifies its checksums with
  * func_8010DBE4 (__osPfsCheckSum) against the stored sums at
- * id+0x1C/+0x1E. On mismatch, func_8010E030(pfs, id) decides:
+ * id+0x1C/+0x1E. On mismatch, __osPfsRestoreId(pfs, id) decides:
  * error 10 rebuilds the ID via __osPfsRepairId (repair) into a
  * second buffer, other errors return, 0 keeps the read ID. If bit
  * 0 of the u16 at id+0x18 is clear the ID is repaired again
@@ -48,7 +48,7 @@ s32 __osPfsGetId(OSPfsView *pfs) {
     s32 ret;
     u8 b;
     if (pfs->unk65 != 0) {
-        ret = func_8010EB70((char *)pfs->chan, 0);
+        ret = __osPfsWriteProbe((char *)pfs->chan, 0);
         if (ret != 0) {
             return ret;
         }
@@ -59,7 +59,7 @@ s32 __osPfsGetId(OSPfsView *pfs) {
     }
     func_8010DBE4((char *)id, &sum, &invSum);
     if (sum != *(u16 *)(id + 0x1C) || invSum != *(u16 *)(id + 0x1E)) {
-        ret = func_8010E030((char *)pfs, (char *)id);
+        ret = __osPfsRestoreId((char *)pfs, (char *)id);
         if (ret == 10) {
             ret = __osPfsRepairId((char *)pfs, (char *)id, (char *)repaired);
             if (ret != 0) {

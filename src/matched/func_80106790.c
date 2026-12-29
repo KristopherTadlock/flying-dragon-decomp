@@ -5,10 +5,10 @@
 #include "structs.h"
 #include "globals.h"
 s32 osPfsFindFile(Struct_80106790Pfs *, u16, s32, char *, char *, s32 *);
-s32 func_80106968(Struct_80106790Pfs *, Struct_80106790U *, u8, u8, Struct_80106790U *);
-s32 func_8010E414(Struct_80106790Pfs *, Struct_80106790U *, u8, u8);
+s32 __osPfsFreeInodeChain(Struct_80106790Pfs *, Struct_80106790U *, u8, u8, Struct_80106790U *);
+s32 __osPfsAccessInodeTable(Struct_80106790Pfs *, Struct_80106790U *, u8, u8);
 s32 __osPfsReadRam();
-s32 func_8010EB70(Struct_80106790Pfs *, s32);
+s32 __osPfsWriteProbe(Struct_80106790Pfs *, s32);
 s32 __osPfsWriteRam();
 void bzero(void *, s32);
 s32 osPfsDeleteFile(Struct_80106790Pfs *pfs, u16 arg1, s32 arg2, char *arg3, char *arg4) {
@@ -27,7 +27,7 @@ s32 osPfsDeleteFile(Struct_80106790Pfs *pfs, u16 arg1, s32 arg2, char *arg3, cha
         return ret;
     }
     if (((OSPfs*)pfs)->unk65 != 0) {
-        ret = func_8010EB70(pfs, 0);
+        ret = __osPfsWriteProbe(pfs, 0);
         if (ret != 0) {
             return ret;
         }
@@ -37,15 +37,15 @@ s32 osPfsDeleteFile(Struct_80106790Pfs *pfs, u16 arg1, s32 arg2, char *arg3, cha
         return ret;
     }
     for (bank = dir.unk6, page = dir.unk7; (s32)bank < ((OSPfs*)pfs)->banks;) {
-        ret = func_8010E414(pfs, table, 0, bank);
+        ret = __osPfsAccessInodeTable(pfs, table, 0, bank);
         if (ret != 0) {
             return ret;
         }
-        ret = func_80106968(pfs, table, page, bank, &next);
+        ret = __osPfsFreeInodeChain(pfs, table, page, bank, &next);
         if (ret != 0) {
             return ret;
         }
-        ret = func_8010E414(pfs, table, 1, bank);
+        ret = __osPfsAccessInodeTable(pfs, table, 1, bank);
         if (ret != 0) {
             return ret;
         }

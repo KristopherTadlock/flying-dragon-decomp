@@ -10,7 +10,7 @@
 
 
 void func_8010F114(Struct_D_801342F0 *arg0, int (*arg1)(void *), int arg2) {
-    func_80114B10(arg0, func_8010FFDC, func_8010F930, 0);
+    __alBusInit(arg0, __alAuxBusProcess, func_8010F930, 0);
     (*((s32*)((char*)(arg0)+0x14))) = alHeapAlloc(0, 0, arg2, 1, 0x20);
     (*((s32*)((char*)(arg0)+0x18))) = alHeapAlloc(0, 0, arg2, 1, 0x20);
     (*((s32*)((char*)(arg0)+0x30))) = arg1((char *)arg0 + 0x34);

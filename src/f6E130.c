@@ -8,7 +8,7 @@
  * guRandom [tentative identification, docs/libultra-identification.md]
  * s32 guRandom(void)   (prototype: include/prototypes.h:922)
  *
- * Advances the global seed D_801330E0 (not yet in include/globals.h --
+ * Advances the global seed __guRandomSeed (not yet in include/globals.h --
  * local extern below) by seed = ((4*seed + 2) * (4*seed + 3)) >> 2,
  * computed unsigned (multu/srl in the asm), stores it back and returns
  * it. Sole caller gameRand takes abs() of the result, so the
@@ -16,13 +16,13 @@
  * nop in the original (padding to 0x2C) is not reproduced by clean C.
  */
 
-extern s32 D_801330E0; /* seed; header gap, add to globals.h on integrate */
+extern s32 __guRandomSeed; /* seed; header gap, add to globals.h on integrate */
 
 #ifdef NON_MATCHING
 s32 guRandom(void) {
-    u32 t = (u32)D_801330E0 << 2;
-    D_801330E0 = (s32)(((t + 2) * (t + 3)) >> 2);
-    return D_801330E0;
+    u32 t = (u32)__guRandomSeed << 2;
+    __guRandomSeed = (s32)(((t + 2) * (t + 3)) >> 2);
+    return __guRandomSeed;
 }
 #else
 #pragma GLOBAL_ASM("asm/nonmatchings/f6E130/guRandom.s")

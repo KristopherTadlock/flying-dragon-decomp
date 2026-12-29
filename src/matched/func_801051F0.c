@@ -9,11 +9,11 @@ void osCreateMesgQueue();
 void osSetEventMesg();
 void osCreateThread();
 void osStartThread();
-void func_8010536C();
+void __osPiInitHandles();
 s32 osGetThreadPri();
 s32 __osDisableInt();
 void __osRestoreInt();
-void func_8010D030();
+void __osPiCreateAccessQueue();
 void osPiRawStartDma();
 void osEPiRawStartDma();
 void func_8010D400();
@@ -23,11 +23,11 @@ void osCreatePiManager(s32 arg0, void *arg1, void *arg2, s32 arg3) {
     s32 sp28;
     s32 temp_v0;
     if (D_801342B0.unk0 == 0) {
-        func_8010536C();
+        __osPiInitHandles();
         osCreateMesgQueue(arg1, arg2, arg3);
         osCreateMesgQueue(&D_8020E8C0, &D_8020E8D8, 1);
         if (D_801343D0 == 0) {
-            func_8010D030();
+            __osPiCreateAccessQueue();
         }
         osSetEventMesg(8, &D_8020E8C0, 0x22222222);
         sp28 = -1;

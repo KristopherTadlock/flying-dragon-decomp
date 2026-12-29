@@ -5,6 +5,6 @@
 #include "globals.h"
 #include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
-int func_8010C3D0(void) {
-    return (D_801343B0);
+int __osViGetCurrentContext(void) {
+    return (__osViCurrContext);
 }

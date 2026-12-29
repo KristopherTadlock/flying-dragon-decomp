@@ -8,7 +8,7 @@
 
  
 
-void func_80107EC8(char *a0) {
+void __alSynMoveFreeVoices(char *a0) {
     void *node;
     node = (*((void**)((char*)(a0)+0x14)));
     while (node != 0) {

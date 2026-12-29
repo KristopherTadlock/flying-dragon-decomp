@@ -7,7 +7,7 @@
 #include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
 #define IO_READ(a) (*(volatile u32 *)(a))
-void func_8010536C(void) {
+void __osPiInitHandles(void) {
     (*((u8*)((char*)(&D_8020D620)+0x5))) = IO_READ(0xA4600014);
     (*((u8*)((char*)(&D_8020D620)+0x8))) = IO_READ(0xA4600018);
     (*((u8*)((char*)(&D_8020D620)+0x6))) = IO_READ(0xA460001C);

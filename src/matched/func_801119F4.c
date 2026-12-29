@@ -8,7 +8,7 @@
 
 
 
-void func_801119F4(char *s, char *t) {
+void __alSeqpHandleSetBank(char *s, char *t) {
     void *v;
     int *p;
     int i;
@@ -18,11 +18,11 @@ void func_801119F4(char *s, char *t) {
         p++;
     } while (v == 0);
     for (i = 0; i < (*((u8*)((char*)(s)+0x34))); i++) {
-        func_80111974(s, i);
-        func_80111920(s, v, i);
+        __alSeqpResetChannel(s, i);
+        __alSeqpSetChannelInstrument(s, v, i);
     }
     if ((*((void**)((char*)(t)+0x8))) != 0) {
-        func_80111974(s, i);
-        func_80111920(s, (*((void**)((char*)(t)+0x8))), 9);
+        __alSeqpResetChannel(s, i);
+        __alSeqpSetChannelInstrument(s, (*((void**)((char*)(t)+0x8))), 9);
     }
 }

@@ -11,7 +11,7 @@
 
 
 void *memset(void *, int, int);
-int func_801077A0(Struct_D_8012C3C4 *s, int a1) {
+int __osMotorSetState(Struct_D_8012C3C4 *s, int a1) {
     int dummy[2];
     unsigned char *p;
     int ret;

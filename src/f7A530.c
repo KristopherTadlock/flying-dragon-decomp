@@ -1,9 +1,9 @@
 #include "types.h"
 #include "structs.h"
 #include "prototypes.h"
-void func_8010FB04_func_8010F930(void);
-void func_8010FFDC_func_8010F930(void);
-void func_80115780_func_8010F930(u8*, u8*, s32);
+void __alMainBusProcess_func_8010F930(void);
+void __alAuxBusProcess_func_8010F930(void);
+void __alCopyBytes_func_8010F930(u8*, u8*, s32);
 
 /* Wave181 w1: prototypes.h adopted (local prototypes dropped);
    local typedefs/externs remain (not converted to shared
@@ -51,14 +51,14 @@ void func_8010F930_func_8010F930(A_func_8010F930 *arg0, s32 arg1, B_func_8010F93
         arg0->unk38 = 0;
         switch (arg2->unk8) {
         case 0: {
-            arg0->unk4 = func_8010FFDC_func_8010F930;
+            arg0->unk4 = __alAuxBusProcess_func_8010F930;
             arg0->unk28->unk4 = (arg0->unk28->unk4 / 9) * 9;
             arg0->unk2C = (arg0->unk28->unk10->unk0 << 4) * arg0->unk28->unk10->unk4;
             if (arg0->unk28->unkC != 0) {
                 arg0->unk1C = arg0->unk28->unkC->unk0;
                 arg0->unk20 = arg0->unk28->unkC->unk4;
                 arg0->unk24 = arg0->unk28->unkC->unk8;
-                func_80115780_func_8010F930((char *)arg0->unk28->unkC + 0xC, arg0->unk18, 0x20);
+                __alCopyBytes_func_8010F930((char *)arg0->unk28->unkC + 0xC, arg0->unk18, 0x20);
             } else {
                 arg0->unk24 = 0;
                 arg0->unk20 = 0;
@@ -67,7 +67,7 @@ void func_8010F930_func_8010F930(A_func_8010F930 *arg0, s32 arg1, B_func_8010F93
         }
         break;
         case 1: {
-            arg0->unk4 = func_8010FB04_func_8010F930;
+            arg0->unk4 = __alMainBusProcess_func_8010F930;
             if (arg0->unk28->unkC != 0) {
                 arg0->unk1C = arg0->unk28->unkC->unk0;
                 arg0->unk20 = arg0->unk28->unkC->unk4;
@@ -101,14 +101,14 @@ void func_8010F930_func_8010F930(A_func_8010F930 *arg0, s32 arg1, B_func_8010F93
     }
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f7A530/func_8010FB04.s")
+#pragma GLOBAL_ASM("asm/nonmatchings/f7A530/__alMainBusProcess.s")
 
 /* NON_MATCHING candidate (wave186 w4) -- NOT matched. Piece: src/f7A530.c.
  * Best known diff: masked 22 (docs/near-misses.md wave 154, audio).
  *
  * __alAuxBusProcess helper [tentative identification,
  * docs/libultra-identification.md]
- * AcmdView *func_8010FEB0(AcmdView *cmd, s32 nsamp, void *voice,
+ * AcmdView *__alAuxBusProcessVoices(AcmdView *cmd, s32 nsamp, void *voice,
  *                         s16 bufOffset, s32 flags, s16 gain,
  *                         s32 count)
  * (no prototype in include/prototypes.h; piece f7A530.c does
@@ -136,7 +136,7 @@ typedef struct {
 } AcmdView;
 
 #ifdef NON_MATCHING
-AcmdView *func_8010FEB0(AcmdView *cmd, s32 nsamp, void *voice,
+AcmdView *__alAuxBusProcessVoices(AcmdView *cmd, s32 nsamp, void *voice,
                         s16 bufOffset, s32 flags, s16 gain,
                         s32 count) {
     char *v = (char *)voice;
@@ -168,7 +168,7 @@ AcmdView *func_8010FEB0(AcmdView *cmd, s32 nsamp, void *voice,
     return cmd;
 }
 #else
-#pragma GLOBAL_ASM("asm/nonmatchings/f7A530/func_8010FEB0.s")
+#pragma GLOBAL_ASM("asm/nonmatchings/f7A530/__alAuxBusProcessVoices.s")
 #endif
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f7A530/func_8010FFDC.s")
+#pragma GLOBAL_ASM("asm/nonmatchings/f7A530/__alAuxBusProcess.s")

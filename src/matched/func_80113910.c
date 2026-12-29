@@ -7,10 +7,10 @@
 #include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
 
-void func_80113910(Struct_D_801343C0 *a0, Struct_D_8012C3C4 *a1, char a2) {
+void alSynSetFXMix(Struct_D_801343C0 *a0, Struct_D_8012C3C4 *a1, char a2) {
     Struct_D_801224CC *v; void *u;
     if ((*((char**)((char*)(a1)+0x8))) == 0) return;
-    v = func_80107F40(a0);
+    v = __alSynAllocEvent(a0);
     if (v == 0) return;
     (*((s32*)((char*)(v)+0x4))) = (*((s32*)((char*)((*((char**)((char*)(a1)+0x8))))+0xD8)))+ (*((s32*)((char*)(a0)+0x1C))) ;
     (*((s16*)((char*)(v)+0x8))) = 0x10;

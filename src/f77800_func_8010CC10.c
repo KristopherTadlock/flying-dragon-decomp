@@ -7,7 +7,7 @@
    shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
 
-int func_8010CC10(int a0, int *a1) {
+int __osSiReadIo(int a0, int *a1) {
     if (osSiDmaBusy() != 0) {
         return -1;
     }

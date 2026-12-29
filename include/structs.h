@@ -117,6 +117,83 @@ typedef struct OSViContext {
     u8 pad_28[0x8];
 } OSViContext;
 
+/* libultra audio event queue (wave188 tranche4): 0x1C-byte nodes
+   proven by __alAddEvent/__alEvtqNextEvent/__alEvtqFlush (free list
+   at +0, queued head at +8, node delta at +8, 16-byte event record
+   at +0xC whose first s16 is the event type). */
+typedef struct ALEventNode {
+    struct ALEventNode *next;         /* +0x0 */
+    u8 pad_4[0x4];
+    s32 delta;                        /* +0x8 delta time to this event */
+    u8 event[16];                     /* +0xC event record, s16 type first */
+} ALEventNode;
+typedef struct ALEventQueue {
+    ALEventNode *freeList;            /* +0x0 */
+    u8 pad_4[0x4];
+    ALEventNode *head;                /* +0x8 first queued event */
+} ALEventQueue;
+
+/* libultra sequence player (wave188 tranche4): offsets proven by
+   alSeqpNew (synth/state/vol/maxChannels/evtq/channel states/voice
+   lists), alSeqpGetState (state) and the alSeqp event posters
+   (evtq at +0x48). */
+typedef struct ALSeqPlayer {
+    u8 pad_0[0x14];
+    void *synth;                      /* +0x14 */
+    void *seq;                        /* +0x18 */
+    u8 pad_1C[0x10];
+    s32 state;                        /* +0x2C */
+    u8 pad_30[0x2];
+    s16 vol;                          /* +0x32 */
+    u8 maxChannels;                   /* +0x34 */
+    u8 pad_35[0x13];
+    ALEventQueue evtq;                /* +0x48 */
+    u8 pad_54[0xC];
+    void *chanState;                  /* +0x60 per-channel state array */
+    void *voiceHead;                  /* +0x64 */
+    void *voiceTail;                  /* +0x68 */
+    void *voiceFree;                  /* +0x6C */
+} ALSeqPlayer;
+
+/* libultra sound-player voice (wave188 tranche4): 0x30-byte entries
+   proven by alSndpAllocate (sound/priority/pitch/vol/pan/fxmix
+   initialisation) and the __alSndpHandler event cases (state). */
+typedef struct ALSndVoice {
+    u8 pad_0[0x1C];
+    void *sound;                      /* +0x1C */
+    s16 priority;                     /* +0x20 */
+    u8 pad_22[0x2];
+    f32 pitch;                        /* +0x24 */
+    s32 state;                        /* +0x28 0=free 1=playing 2=stopping */
+    s16 vol;                          /* +0x2C */
+    u8 pan;                           /* +0x2E */
+    u8 fxmix;                         /* +0x2F */
+} ALSndVoice;
+
+/* libultra sound player (wave188 tranche4): offsets proven by the
+   alSndp event posters (evtq at +0x14, current sound index at
+   +0x3C, voice array at +0x40) and __alSndpHandler (synth,
+   frameTime). */
+typedef struct ALSndPlayer {
+    u8 pad_0[0x14];
+    ALEventQueue evtq;                /* +0x14 */
+    u8 pad_20[0x18];
+    void *synth;                      /* +0x38 */
+    s32 sound;                        /* +0x3C current sound/voice index */
+    ALSndVoice *voices;               /* +0x40 */
+    u8 pad_44[0x4];
+    s32 frameTime;                    /* +0x48 */
+} ALSndPlayer;
+
+/* libultra controller status (wave188 tranche4): 4-byte entries
+   proven by __osContParseQuery (errno from the reply status bits,
+   type/status filled only when errno is 0). */
+typedef struct OSContStatus {
+    u16 type;                         /* +0x0 */
+    u8 status;                        /* +0x2 */
+    u8 errno_;                        /* +0x3 (errno is a macro) */
+} OSContStatus;
+
 /* ==== Struct_801224C0: D_801224C0 (pointer variable, heap) ====
    D_801224C0 is a pointer to 2 heap elements (func_800DC350: AD5C=base+arg0, AD6C=base+arg1; stride 0x2D8 from /0x2D8 index math and +0x2D8 second-element access)
    anchors ['D_801224C0', 'D_8020AD5C', 'D_8020AD6C'], 565 field obs (375 accessed), 25 folded from 2nd element, 97 fields kept, 8 demoted overlaps, 22 offset conflicts */

@@ -6,7 +6,7 @@
 #include "globals.h"
 #include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
-void func_80111920(char *arg0, Struct_D_8012ACC4 *arg1, int arg2) {
+void __alSeqpSetChannelInstrument(char *arg0, Struct_D_8012ACC4 *arg1, int arg2) {
     (*((Struct_D_8012ACC4**)((char*)(((char*)((*((Struct_D_801224CC**)((char*)(arg0)+0x60))))+(arg2)*16))))) = arg1;
     (*((u8*)((char*)(((char*)((*((Struct_D_801224CC**)((char*)(arg0)+0x60))))+(arg2)*16))+0x7))) = (*((u8*)((char*)(arg1)+0x1)));
     (*((u8*)((char*)(((char*)((*((Struct_D_801224CC**)((char*)(arg0)+0x60))))+(arg2)*16))+0x9))) = (*((u8*)((char*)(arg1))));

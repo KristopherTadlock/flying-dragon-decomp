@@ -7,8 +7,8 @@
 
 
 void alClose(s32 arg0) {
-    if (D_801342F0 != 0) {
+    if (__alSynth != 0) {
         func_8010EF90(arg0);
-        D_801342F0 = 0;
+        __alSynth = 0;
     }
 }

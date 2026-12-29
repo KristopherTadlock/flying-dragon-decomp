@@ -45,14 +45,14 @@ void func_8010F930(A *arg0, s32 arg1, B *arg2) {
         arg0->unk38 = 0;
         switch (arg2->unk8) {
         case 0: {
-            arg0->unk4 = func_8010FFDC;
+            arg0->unk4 = __alAuxBusProcess;
             arg0->unk28->unk4 = (arg0->unk28->unk4 / 9) * 9;
             arg0->unk2C = (arg0->unk28->unk10->unk0 << 4) * arg0->unk28->unk10->unk4;
             if (arg0->unk28->unkC != 0) {
                 arg0->unk1C = arg0->unk28->unkC->unk0;
                 arg0->unk20 = arg0->unk28->unkC->unk4;
                 arg0->unk24 = arg0->unk28->unkC->unk8;
-                func_80115780((char *)arg0->unk28->unkC + 0xC, arg0->unk18, 0x20);
+                __alCopyBytes((char *)arg0->unk28->unkC + 0xC, arg0->unk18, 0x20);
             } else {
                 arg0->unk24 = 0;
                 arg0->unk20 = 0;
@@ -61,7 +61,7 @@ void func_8010F930(A *arg0, s32 arg1, B *arg2) {
         }
         break;
         case 1: {
-            arg0->unk4 = func_8010FB04;
+            arg0->unk4 = __alMainBusProcess;
             if (arg0->unk28->unkC != 0) {
                 arg0->unk1C = arg0->unk28->unkC->unk0;
                 arg0->unk20 = arg0->unk28->unkC->unk4;

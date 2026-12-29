@@ -6,7 +6,7 @@
 #include "globals.h"
 #include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
-char *func_80111FB0(char *a0, u8 a1, u8 a2, u8 a3) {
+char *__alSeqpAllocVoice(char *a0, u8 a1, u8 a2, u8 a3) {
     char *node = (*((char**)((char*)(a0)+0x6C)));
     if (node != 0) {
         (*((char**)((char*)(a0)+0x6C))) = (*((char**)((char*)(node))));

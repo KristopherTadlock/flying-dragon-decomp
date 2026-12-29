@@ -7,10 +7,10 @@
 #include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
 
-void func_80113064(char *arg0) {
+void __alSeqpResetChannels(char *arg0) {
     int i;
     for (i = 0; i < (*((u8*)((char*)(arg0)+0x34))); i++) {
         (*((s32*)((char*)(((char*)((*((Struct_D_801224CC**)((char*)(arg0)+0x60))))+(i)*16))))) = 0;
-        func_80111974(arg0, i);
+        __alSeqpResetChannel(arg0, i);
     }
 }

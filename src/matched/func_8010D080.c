@@ -12,7 +12,7 @@
 void osPiGetAccess(void) {
     int x;
     if (D_801343D0 == 0) {
-        func_8010D030();
+        __osPiCreateAccessQueue();
     }
     osRecvMesg(((s32*)&D_8020EAC8), &x, 1);
 }

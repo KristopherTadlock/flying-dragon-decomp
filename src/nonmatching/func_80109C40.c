@@ -4,7 +4,7 @@
  * docs/libultra-identification.md]
  * u8 __alSeqGetByte(ALSeqView *seq, s32 track)
  * (no prototype in include/prototypes.h; 11 call sites in the seq
- * event readers func_80109D04/__alSeqNextEvent.)
+ * event readers __alSeqGetVarLen/__alSeqNextEvent.)
  *
  * Returns the next byte of a sequence track. While the track's loop
  * count is nonzero, bytes come from the loop pointer and the count
@@ -19,7 +19,7 @@
 
 /* Local view (shared with alSeqNew candidate; move to
  * include/structs.h on integrate). Offsets from asm + the copy
- * routines func_80109B00/func_80109BA0 in src/f74700.c. Field names
+ * routines __alSeqSaveState/__alSeqRestoreState in src/f74700.c. Field names
  * tentative. */
 typedef struct {
     void *base;          /* +0x00 sequence data */

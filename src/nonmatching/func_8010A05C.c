@@ -9,12 +9,12 @@
  * then for each of 16 tracks clears loop state and, if the track's
  * offset word in the data header is nonzero, marks the track
  * present, points ptr[] at base+offset and reads the track's first
- * delta time via the variable-length reader func_80109D04.
+ * delta time via the variable-length reader __alSeqGetVarLen.
  * invDivision is 1.0 / (u32)division, division being the word at
  * base+0x40, computed in double then narrowed to f32 (div.d/cvt.s.d
  * in the asm; the unsigned conversion adds 2^32 for negative words).
  *
- * ABI caveat: the original calls func_80109D04 with seq/track in
+ * ABI caveat: the original calls __alSeqGetVarLen with seq/track in
  * $t2/$t3 (static/IPA convention), not $a0/$a1. The clean prototype
  * below is source-level semantics only; a NON_MATCHING build that
  * actually ran would need the callee's NON_MATCHING variant to use
@@ -26,7 +26,7 @@
 
 /* __alSeqGetVarLen (tentative); normal prototype for readability,
  * original ABI is $t2/$t3 -- see caveat above. */
-s32 func_80109D04(ALSeqView *seq, s32 track);
+s32 __alSeqGetVarLen(ALSeqView *seq, s32 track);
 
 #ifdef NON_MATCHING
 void alSeqNew(void *seqArg, void *midi) {
@@ -47,7 +47,7 @@ void alSeqNew(void *seqArg, void *midi) {
         if (offset != 0) {
             seq->trackMask |= 1 << i;
             seq->ptr[i] = (u8 *)midi + offset;
-            seq->delta[i] = func_80109D04(seq, i);
+            seq->delta[i] = __alSeqGetVarLen(seq, i);
         } else {
             seq->ptr[i] = NULL;
         }

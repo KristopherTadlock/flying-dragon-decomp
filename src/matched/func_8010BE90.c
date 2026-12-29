@@ -10,12 +10,12 @@
 
 void __osViInit(void){
 bzero((char*)&D_80134350,0x60);
-D_801343B0=(Struct_D_801343B0*)&D_80134350;
+__osViCurrContext=(Struct_D_801343B0*)&D_80134350;
 D_801343B4=(Struct_D_801343B4*)((char*)&D_80134350+0x30);
 D_801343B4->unk2=1;
-D_801343B0->unk2=1;
+__osViCurrContext->unk2=1;
 D_801343B4->unk4=0x80000000;
-D_801343B0->unk4=0x80000000;
+__osViCurrContext->unk4=0x80000000;
 if(osTvType==0)*(void**)&D_801343B4->unk8=&D_801346E0;
 else if(osTvType==2)*(void**)&D_801343B4->unk8=&D_80134730;
 else *(void**)&D_801343B4->unk8=&D_80134780;

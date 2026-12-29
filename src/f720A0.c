@@ -8,10 +8,10 @@ void osSiGetAccess_func_801074A0();
 s32 osSiRelAccess_func_801074A0(void);
 void __osPfsCheckSum_func_801074A0(char*,u16*,u16*);
 s32 __osPfsRepairId_func_801074A0(char*,char*,char*);
-s32 func_8010E030_func_801074A0(char*,char*);
+s32 __osPfsRestoreId_func_801074A0(char*,char*);
 s32 __osPfsReadRam_func_801074A0(s32, s32, s32, void*);
-s32 func_8010EB70_func_801074A0(char*,u8);
-s32 func_8010EBF0_func_801074A0(void*, void*);
+s32 __osPfsWriteProbe_func_801074A0(char*,u8);
+s32 __osContExchange_func_801074A0(void*, void*);
 s32 __osPfsGetId_func_80107690();
 
 /* Converted wave179 w1 tranche 9: local struct/extern views replaced
@@ -31,7 +31,7 @@ s32 __osPfsGetId_func_80107690();
 int osPfsInitPak(int arg0, char *arg1, int arg2) {
     int result; u16 sp6A; u16 sp68; char sp48[32]; char *sp44; int temp; char sp20[32];
     osSiGetAccess_func_801074A0();
-    result = func_8010EBF0_func_801074A0(arg0, arg2);
+    result = __osContExchange_func_801074A0(arg0, arg2);
     osSiRelAccess_func_801074A0();
     if (result != 0) {
         return result;
@@ -39,7 +39,7 @@ int osPfsInitPak(int arg0, char *arg1, int arg2) {
     (*((s32*)((char*)(arg1)+0x4))) = arg0;
     (*((s32*)((char*)(arg1)+0x8))) = arg2;
     (*((s32*)((char*)(arg1)))) = 0;
-    result = func_8010EB70_func_801074A0(arg1, 0);
+    result = __osPfsWriteProbe_func_801074A0(arg1, 0);
     if (result != 0) {
         return result;
     }
@@ -50,7 +50,7 @@ int osPfsInitPak(int arg0, char *arg1, int arg2) {
     __osPfsCheckSum_func_801074A0(&sp48, &sp6A, &sp68);
     sp44 = &sp48;
     if ((*((u16*)((char*)(&(sp48))+0x1C))) != sp6A || (*((u16*)((char*)(&(sp48))+0x1E))) != sp68) {
-        result = func_8010E030_func_801074A0(arg1, &sp48);
+        result = __osPfsRestoreId_func_801074A0(arg1, &sp48);
         if (result != 0) {
             (*((s32*)((char*)(arg1)))) |= 4;
             return result;

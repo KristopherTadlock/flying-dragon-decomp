@@ -15,12 +15,12 @@ void __osTimerInterrupt(void) {
     Struct_D_801343C0 *node;
     u32 now;
     u32 elapsed;
-    if ((*((Struct_D_801343C0**)((char*)(D_801343C0)))) == D_801343C0) {
+    if ((*((Struct_D_801343C0**)((char*)(__osTimerQueue)))) == __osTimerQueue) {
         return;
     }
     while (1) {
-        node = (*((Struct_D_801343C0**)((char*)(D_801343C0))));
-        if (node == D_801343C0) {
+        node = (*((Struct_D_801343C0**)((char*)(__osTimerQueue))));
+        if (node == __osTimerQueue) {
             __osSetCompare(0);
             D_8020EAB0 = 0;
             return;
@@ -30,7 +30,7 @@ void __osTimerInterrupt(void) {
         D_8020EAB0 = now;
         if (elapsed < (node->unk10)) {
             (node->unk10) -= elapsed;
-            func_8010C1D4((node->unk10));
+            __osSetTimerInterval((node->unk10));
             return;
         }
         (*((Struct_D_801343C0**)((char*)((*((Struct_D_801343C0**)((char*)(node)+0x4))))))) = (*((Struct_D_801343C0**)((char*)(node))));

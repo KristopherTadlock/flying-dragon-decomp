@@ -4,7 +4,7 @@
 #include "prototypes.h"
 void osCreateMesgQueue_func_8010D030(char*,s32,s32);
 s32 osSendMesg_func_8010D030(char*,void*,s32);
-void func_8010D030_func_8010D080(void);
+void __osPiCreateAccessQueue_func_8010D080(void);
 s32 osRecvMesg_func_8010D080(Struct_D_80129F40*,s32*,s32);
 s32 osSendMesg_func_8010D0C4(char*,void*,s32);
 
@@ -74,7 +74,7 @@ s32 osSendMesg_func_8010D0C4(char*,void*,s32);
 
 
 
-void func_8010D030(void) {
+void __osPiCreateAccessQueue(void) {
     D_801343D0 = 1;
     osCreateMesgQueue_func_8010D030(&D_8020EAC8, &D_8020EAC0, 1);
     osSendMesg_func_8010D030(&D_8020EAC8, 0, 0);
@@ -90,7 +90,7 @@ void func_8010D030(void) {
 void osPiGetAccess(void) {
     int x;
     if (D_801343D0 == 0) {
-        func_8010D030_func_8010D080();
+        __osPiCreateAccessQueue_func_8010D080();
     }
     osRecvMesg_func_8010D080(((s32*)&D_8020EAC8), &x, 1);
 }

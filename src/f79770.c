@@ -9,7 +9,7 @@ s32 __osPfsWriteRam_func_8010EB70(s32,s32,u16,char*,s32);
    byte-offset exception views. Local prototypes kept. */
 
 
-int func_8010EB70(char *a0, u8 a1) {
+int __osPfsWriteProbe(char *a0, u8 a1) {
     u8 buf[0x20];
     int i;
     int ret;

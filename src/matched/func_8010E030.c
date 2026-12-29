@@ -10,7 +10,7 @@
 
 
 
-s32 func_8010E030(char *arg0, char *arg1) {
+s32 __osPfsRestoreId(char *arg0, char *arg1) {
     u16 vals[4];
     s32 i;
     u16 sp52;
@@ -18,7 +18,7 @@ s32 func_8010E030(char *arg0, char *arg1) {
     s32 j;
     s32 ret;
     if ((*((u8*)((char*)(arg0)+0x65))) != 0) {
-        ret = func_8010EB70(arg0, 0);
+        ret = __osPfsWriteProbe(arg0, 0);
         if (ret != 0) {
             return ret;
         }

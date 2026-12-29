@@ -10,7 +10,7 @@
 void osSiGetAccess(void) {
     int sp1C;
     if (D_801343E0 == 0) {
-        func_8010DAB0();
+        __osSiCreateAccessQueue();
     }
     osRecvMesg(&D_8020EAE8, &sp1C, 1);
 }

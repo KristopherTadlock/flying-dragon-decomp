@@ -3,7 +3,7 @@
 #include "globals.h"
 #include "prototypes.h"
 s32 osRecvMesg_func_801076F0(Struct_D_80129F40*,s32*,s32);
-void func_80105620_func_801076F0(u8);
+void __osContBuildQueryCmd_func_801076F0(u8);
 s32 __osSiRawStartDma_func_801076F0(s32, void*);
 void osSiGetAccess_func_801076F0();
 s32 osSiRelAccess_func_801076F0(void);
@@ -22,7 +22,7 @@ int osContStartQuery(void *a) {
     int ret = 0;
     osSiGetAccess_func_801076F0();
     if (D_8020E920) {
-        func_80105620_func_801076F0(0);
+        __osContBuildQueryCmd_func_801076F0(0);
         ret = __osSiRawStartDma_func_801076F0(1, ((char*)&D_8020E8E0));
         osRecvMesg_func_801076F0(a, 0, 1);
     }

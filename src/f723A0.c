@@ -9,7 +9,7 @@ s32 osSiRelAccess_func_801077A0(void);
 s32 __osContAddressCrc_func_80107908(s32);
 void func_80107908_func_80107A14(s32, u8*);
 s32 __osPfsReadRam_func_80107A14(s32, s32, s32, void*);
-s32 func_8010EB70_func_80107A14(char*,u8);
+s32 __osPfsWriteProbe_func_80107A14(char*,u8);
 
 /* Converted wave180 w1 tranche 10: local struct/extern views replaced
    by shared headers; unanchored/named fields via canonical unkXX or
@@ -20,7 +20,7 @@ s32 func_8010EB70_func_80107A14(char*,u8);
 
 
 void *memset(void *, int, int);
-int func_801077A0(Struct_D_8012C3C4 *s, int a1) {
+int __osMotorSetState(Struct_D_8012C3C4 *s, int a1) {
     int dummy[2];
     unsigned char *p;
     int ret;
@@ -90,14 +90,14 @@ int osPfsInit(int a0, char *s, int a2) {
     (*((s32*)((char*)(s)+0x8))) = a2;
     (*((u8*)((char*)(s)+0x65))) = 0xFF;
     (*((s32*)((char*)(s)))) = 0;
-    v = func_8010EB70_func_80107A14(s, 0xFE);
-    if (v == 2) v = func_8010EB70_func_80107A14(s, 0x80);
+    v = __osPfsWriteProbe_func_80107A14(s, 0xFE);
+    if (v == 2) v = __osPfsWriteProbe_func_80107A14(s, 0x80);
     if (v != 0) return v;
     v = __osPfsReadRam_func_80107A14(a0, a2, 0x400, buf);
     if (v == 2) v = 4;
     if (v != 0) return v;
     if (buf[0x1F] == 0xFE) return 0xB;
-    v = func_8010EB70_func_80107A14(s, 0x80);
+    v = __osPfsWriteProbe_func_80107A14(s, 0x80);
     if (v == 2) v = 4;
     if (v != 0) return v;
     v = __osPfsReadRam_func_80107A14(a0, a2, 0x400, buf);

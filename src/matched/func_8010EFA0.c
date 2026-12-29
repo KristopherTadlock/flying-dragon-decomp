@@ -12,7 +12,7 @@
 
 void func_8010EFA0(char *s)
 {
-func_80114B10(s,func_80111524,func_801114F0,3);
+__alBusInit(s,func_80111524,func_801114F0,3);
 (*((s32*)((char*)(s)+0x14))) = 0;
 (*((s32*)((char*)(s)+0x18))) = 1;
 }

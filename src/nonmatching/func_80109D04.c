@@ -2,7 +2,7 @@
  *
  * __alSeqGetVarLen [tentative identification,
  * docs/libultra-identification.md]
- * s32 func_80109D04(ALSeqView *seq, s32 track)
+ * s32 __alSeqGetVarLen(ALSeqView *seq, s32 track)
  * (no prototype in include/prototypes.h; ALSeqView is defined by
  * the func_80109C40 candidate in the same piece, tranche 1.)
  *
@@ -21,7 +21,7 @@
 u8 func_80109C40(ALSeqView *seq, s32 track); /* __alSeqGetByte, tentative */
 
 #ifdef NON_MATCHING
-s32 func_80109D04(ALSeqView *seq, s32 track) {
+s32 __alSeqGetVarLen(ALSeqView *seq, s32 track) {
     u8 b = func_80109C40(seq, track);
     s32 value;
     if ((b & 0x80) == 0) {
@@ -35,5 +35,5 @@ s32 func_80109D04(ALSeqView *seq, s32 track) {
     return value;
 }
 #else
-#pragma GLOBAL_ASM("asm/nonmatchings/f74700/func_80109D04.s")
+#pragma GLOBAL_ASM("asm/nonmatchings/f74700/__alSeqGetVarLen.s")
 #endif

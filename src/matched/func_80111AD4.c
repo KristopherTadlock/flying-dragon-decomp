@@ -5,7 +5,7 @@
 #include "structs.h"
 #include "globals.h"
 #include "prototypes.h"  /* wave183 w1: local prototypes dropped */
-int func_80111AD4(Struct_80111AD4A0 *a0, Struct_80111AD4A1 *a1) {
+int __alSeqpVoiceVolume(Struct_80111AD4A0 *a0, Struct_80111AD4A1 *a1) {
     int x;
     int y;
     x = (a0->f36 * a0->f33 * a0->f30) >> 6;

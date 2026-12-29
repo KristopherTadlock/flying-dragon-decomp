@@ -5,7 +5,7 @@
  *
  * __alFxProcess [tentative identification,
  * docs/libultra-identification.md]
- * Acmd *func_80114C90(ALFxView *fx, s16 *in, s32 bufOffset,
+ * Acmd *__alFxProcess(ALFxView *fx, s16 *in, s32 bufOffset,
  *                     s32 nsamp, Acmd *cmd)
  * (no prototype in include/prototypes.h; piece f7F890.c includes
  * only common.h, so osVirtualToPhysical is declared locally.)
@@ -38,7 +38,7 @@ typedef struct {
 u32 osVirtualToPhysical(u32); /* osVirtualToPhysical; not declared in this piece */
 
 #ifdef NON_MATCHING
-AcmdView *func_80114C90(ALFxView *fx, s16 *in, s32 bufOffset,
+AcmdView *__alFxProcess(ALFxView *fx, s16 *in, s32 bufOffset,
                         s32 nsamp, AcmdView *cmd) {
     char *end = (char *)fx->base + fx->len * 2;
     if ((u32)in < (u32)fx->base) {
@@ -73,5 +73,5 @@ AcmdView *func_80114C90(ALFxView *fx, s16 *in, s32 bufOffset,
     return cmd;
 }
 #else
-#pragma GLOBAL_ASM("asm/nonmatchings/f7F890/func_80114C90.s")
+#pragma GLOBAL_ASM("asm/nonmatchings/f7F890/__alFxProcess.s")
 #endif

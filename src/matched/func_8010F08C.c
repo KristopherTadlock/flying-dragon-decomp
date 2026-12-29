@@ -5,13 +5,13 @@
 #include "structs.h"
 #include "globals.h"
 
-extern void func_80114B10();
+extern void __alBusInit();
 extern int alHeapAlloc();
 extern int func_80110480;
-extern int func_8011056C;
+extern int __alSynVoiceProcess;
 
 void func_8010F08C(char *a, int arg1) {
-func_80114B10(a, &func_8011056C, &func_80110480, 1);
+__alBusInit(a, &__alSynVoiceProcess, &func_80110480, 1);
 (*((s32*)((char*)(a)+0x14))) = alHeapAlloc(0, 0, arg1, 1, 0x20);
 (*((s32*)((char*)(a)+0x24))) = 1;
 (*((s32*)((char*)(a)+0x30))) = 0;

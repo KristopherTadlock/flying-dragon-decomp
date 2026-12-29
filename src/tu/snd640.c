@@ -30,17 +30,17 @@ s32 osSetIntMask(s32);
 void __alAddEvent(void *, Struct_D_801224CC *, s32);
 s32 __alEvtqNextEvent(void *, Struct_D_801224CC *);
 void __alEvtqNew(void *, void *, s32);
-void func_80113260(void *, Struct_D_801288C4 *);
-void func_801132B0(void *, void *);
-void func_80113330(void *, void *);
-void func_801133E0(void *, void *, s16, s32);
-void func_80113480(void *, void *, f32);
-void func_801135F8(void *, void *, s16 *);
-void func_80113880(void *, void *, u8);
-void func_80113910(void *, void *, u8);
-void func_801139B0(void *, void *, s32, void *);
+void __alSynAddPlayer(void *, Struct_D_801288C4 *);
+void alSynStopVoice(void *, void *);
+void alSynFreeVoice(void *, void *);
+void alSynSetVol(void *, void *, s16, s32);
+void alSynSetPitch(void *, void *, f32);
+void alSynAllocVoice(void *, void *, s16 *);
+void alSynSetPan(void *, void *, u8);
+void alSynSetFXMix(void *, void *, u8);
+void alSynStartVoice(void *, void *, s32, void *);
 static void func_8010A640(void *, Struct_D_80208FA4 *);
-void func_8010A6CC(Struct_D_801288C4 *);
+void __alSndpHandler(Struct_D_801288C4 *);
 
 static void empty1(void);
 static void empty2(void);
@@ -71,18 +71,18 @@ void caller_a6cc(Struct_D_801288C4 *player) {
                     (*((s16*)((char*)(&(params))))) = (*((s16*)((char*)(voice)+0x20)));
                     (*((s16*)((char*)(&(params))+0x2))) = 0;
                     (*((s8*)((char*)(&(params))+0x4))) = 0;
-                    func_801135F8((*((void**)((char*)(player)+0x38))), voice, &(((s16*)((char*)(&(params))))[0]));
+                    alSynAllocVoice((*((void**)((char*)(player)+0x38))), voice, &(((s16*)((char*)(&(params))))[0]));
                     vol = ((*((u8*)((char*)((*((Struct_D_801224CC**)((char*)(sound)))))+0xC))) * (*((s16*)((char*)(voice)+0x2C)))) / 127;
                     v = (*((u8*)((char*)(voice)+0x2E))) + (*((s16*)((char*)(sound)+0xC))) - 0x40;
                     if (v <= 0) v = 0;
                     pan = 0x7F;
                     if (v < 0x7F) pan = v;
-                    func_801139B0((*((void**)((char*)(player)+0x38))), voice, (*((s32*)((char*)(sound)+0x8))), (*((Struct_D_801224CC**)((char*)(sound)))));
+                    alSynStartVoice((*((void**)((char*)(player)+0x38))), voice, (*((s32*)((char*)(sound)+0x8))), (*((Struct_D_801224CC**)((char*)(sound)))));
                     (*((s32*)((char*)(voice)+0x28))) = 1;
-                    func_80113880((*((void**)((char*)(player)+0x38))), voice, pan);
-                    func_801133E0((*((void**)((char*)(player)+0x38))), voice, vol, (*((s32*)((char*)((*((Struct_D_801224CC**)((char*)(sound)))))))));
-                    func_80113480((*((void**)((char*)(player)+0x38))), voice, (voice->unk24));
-                    func_80113910((*((void**)((char*)(player)+0x38))), voice, (*((u8*)((char*)(voice)+0x2F))));
+                    alSynSetPan((*((void**)((char*)(player)+0x38))), voice, pan);
+                    alSynSetVol((*((void**)((char*)(player)+0x38))), voice, vol, (*((s32*)((char*)((*((Struct_D_801224CC**)((char*)(sound)))))))));
+                    alSynSetPitch((*((void**)((char*)(player)+0x38))), voice, (voice->unk24));
+                    alSynSetFXMix((*((void**)((char*)(player)+0x38))), voice, (*((u8*)((char*)(voice)+0x2F))));
                     (*((s16*)((char*)(&(msg))))) = 6;
                     (*((void**)((char*)(&(msg))+0x4))) = voice;
                     delta = (s32)((f32)(*((s32*)((char*)((*((Struct_D_801224CC**)((char*)(sound)))))))) / (voice->unk24));
@@ -98,15 +98,15 @@ void caller_a6cc(Struct_D_801288C4 *player) {
                     if (D_80137140 < (f64)((f32)(*((s32*)((char*)((*((Struct_D_801224CC**)((char*)(sound)))))+0x8))) / (voice->unk24))) {
                         when = 0x7FFFFFFF;
                     }
-                    func_801133E0((*((void**)((char*)(player)+0x38))), voice, 0, when);
+                    alSynSetVol((*((void**)((char*)(player)+0x38))), voice, 0, when);
                     if (when != 0) {
                         (*((s16*)((char*)(&(msg))))) = 7;
                         (*((void**)((char*)(&(msg))+0x4))) = voice;
                         __alAddEvent(evtq, &msg, when);
                         (*((s32*)((char*)(voice)+0x28))) = 2;
                     } else {
-                        func_801132B0((*((void**)((char*)(player)+0x38))), voice);
-                        func_80113330((*((void**)((char*)(player)+0x38))), voice);
+                        alSynStopVoice((*((void**)((char*)(player)+0x38))), voice);
+                        alSynFreeVoice((*((void**)((char*)(player)+0x38))), voice);
                         empty1(); empty2(); func_8010A640(evtq, voice);
                         (*((s32*)((char*)(voice)+0x28))) = 0;
                     }
@@ -119,7 +119,7 @@ void caller_a6cc(Struct_D_801288C4 *player) {
                     s16 v = (*((u8*)((char*)(nextEvent)+0xC))) + (*((s16*)((char*)(sound)+0xC))) - 0x40;
                     if (v <= 0) v = 0;
                     if (v < 0x7F) pan = v;
-                    func_80113880((*((void**)((char*)(player)+0x38))), voice, pan);
+                    alSynSetPan((*((void**)((char*)(player)+0x38))), voice, pan);
                 }
                 break;
             case 4:
@@ -128,19 +128,19 @@ void caller_a6cc(Struct_D_801288C4 *player) {
                     (voice->unk24) = D_80137178;
                 }
                 if ((*((s32*)((char*)(voice)+0x28))) == 1) {
-                    func_80113480((*((void**)((char*)(player)+0x38))), voice, (voice->unk24));
+                    alSynSetPitch((*((void**)((char*)(player)+0x38))), voice, (voice->unk24));
                 }
                 break;
             case 8:
                 (*((u8*)((char*)(voice)+0x2F))) = (*((u8*)((char*)(nextEvent)+0xC)));
                 if ((*((s32*)((char*)(voice)+0x28))) == 1) {
-                    func_80113910((*((void**)((char*)(player)+0x38))), voice, (*((u8*)((char*)(nextEvent)+0xC))));
+                    alSynSetFXMix((*((void**)((char*)(player)+0x38))), voice, (*((u8*)((char*)(nextEvent)+0xC))));
                 }
                 break;
             case 3:
                 (*((s16*)((char*)(voice)+0x2C))) = (*((s32*)((char*)(nextEvent)+0x8)));
                 if ((*((s32*)((char*)(voice)+0x28))) == 1 && sound != 0) {
-                    func_801133E0((*((void**)((char*)(player)+0x38))), voice,
+                    alSynSetVol((*((void**)((char*)(player)+0x38))), voice,
                                   ((*((u8*)((char*)((*((Struct_D_801224CC**)((char*)(sound)))))+0xD))) * (*((s16*)((char*)(voice)+0x2C)))) / 127, 0x3E8);
                 }
                 break;
@@ -150,7 +150,7 @@ void caller_a6cc(Struct_D_801288C4 *player) {
                     if (D_80137140 < (f64)((f32)(*((s32*)((char*)((*((Struct_D_801224CC**)((char*)(sound)))))+0x4))) / (voice->unk24))) {
                         when = 0x7FFFFFFF;
                     }
-                    func_801133E0((*((void**)((char*)(player)+0x38))), voice,
+                    alSynSetVol((*((void**)((char*)(player)+0x38))), voice,
                                   ((*((u8*)((char*)((*((Struct_D_801224CC**)((char*)(sound)))))+0xD))) * (*((s16*)((char*)(voice)+0x2C)))) / 127, when);
                     (*((s16*)((char*)(&(msg))))) = 1;
                     (*((void**)((char*)(&(msg))+0x4))) = voice;
@@ -158,8 +158,8 @@ void caller_a6cc(Struct_D_801288C4 *player) {
                 }
                 break;
             case 7:
-                func_801132B0((*((void**)((char*)(player)+0x38))), voice);
-                func_80113330((*((void**)((char*)(player)+0x38))), voice);
+                alSynStopVoice((*((void**)((char*)(player)+0x38))), voice);
+                alSynFreeVoice((*((void**)((char*)(player)+0x38))), voice);
                 empty1(); empty2(); func_8010A640(evtq, voice);
                 (*((s32*)((char*)(voice)+0x28))) = 0;
                 break;

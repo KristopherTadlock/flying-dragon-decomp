@@ -10,7 +10,7 @@
  * player is created by alSeqpNew-like alSeqpNew (matched
  * func_800AB7E0) and sequences are started with alSeqNew func_8010A05C
  * (matched func_800AB9B4).  Grammar, from __alSeqNextEvent
- * __alSeqNextEvent / __alSeqGetVarLen func_80109D04 / __alSeqGetByte
+ * __alSeqNextEvent / __alSeqGetVarLen __alSeqGetVarLen / __alSeqGetByte
  * func_80109C40:
  *
  *   track   := (delta_vlq event)*  -- delta precedes every event,

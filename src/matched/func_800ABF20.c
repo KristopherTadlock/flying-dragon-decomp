@@ -10,6 +10,6 @@
 
 
 void func_800ABF20(u8 a0, int a1) {
-    func_8010AE40(((char*)&D_80200A50), D_80200AB8[a0][a1]);
-    func_8010AFF0(((char*)&D_80200A50));
+    alSndpSetSound(((char*)&D_80200A50), D_80200AB8[a0][a1]);
+    alSndpStop(((char*)&D_80200A50));
 }

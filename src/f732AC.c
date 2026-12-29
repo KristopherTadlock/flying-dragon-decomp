@@ -5,12 +5,12 @@
 void* alHeapAlloc_func_801096C0(s32,s32,char*,u32,u32);
 void __alSeqpHandler_func_801096C0(void);
 void __alEvtqNew_func_801096C0(char*,char*,s32);
-void func_80113064_func_801096C0(char*);
-void func_80113260_func_801096C0(char*,char*);
+void __alSeqpResetChannels_func_801096C0(char*);
+void __alSynAddPlayer_func_801096C0(char*,char*);
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f732AC/func_801086AC.s")
+#pragma GLOBAL_ASM("asm/nonmatchings/f732AC/__alSeqpHandleTempo.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f732AC/func_8010887C.s")
+#pragma GLOBAL_ASM("asm/nonmatchings/f732AC/__alSeqpProcessEvent.s")
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f732AC/__alSeqpHandler.s")
 
@@ -30,7 +30,7 @@ void alSeqpNew(char *arg0, char *arg1) {
     sp2C = (*((s32*)((char*)(arg1)+0xC)));
     (*((s32*)((char*)(arg0)+0x20))) = 0;
     (*((s32*)((char*)(arg0)+0x18))) = 0;
-    (*((void**)((char*)(arg0)+0x14))) = (*((void**)&D_801342F0));
+    (*((void**)((char*)(arg0)+0x14))) = (*((void**)&__alSynth));
     (*((s16*)((char*)(arg0)+0x30))) = 0xFF;
     (*((s32*)((char*)(arg0)+0x24))) = 0x1E8;
     (*((s32*)((char*)(arg0)+0x28))) = 0;
@@ -44,7 +44,7 @@ void alSeqpNew(char *arg0, char *arg1) {
     (*((s16*)((char*)(arg0)+0x38))) = 9;
     (*((u8*)((char*)(arg0)+0x34))) = (*((u8*)((char*)(arg1)+0x8)));
     (*((void**)((char*)(arg0)+0x60))) = alHeapAlloc_func_801096C0(0, 0, sp2C, (*((u8*)((char*)(arg1)+0x8))), 0x10);
-    func_80113064_func_801096C0(arg0);
+    __alSeqpResetChannels_func_801096C0(arg0);
     node = alHeapAlloc_func_801096C0(0, 0, sp2C, (*((s32*)((char*)(arg1)))), 0x38);
     (*((char**)((char*)(arg0)+0x6C))) = 0;
     i = 0;
@@ -63,5 +63,5 @@ void alSeqpNew(char *arg0, char *arg1) {
     (*((s32*)((char*)(arg0)))) = 0;
     (*((void**)((char*)(arg0)+0x8))) = __alSeqpHandler_func_801096C0;
     (*((void**)((char*)(arg0)+0x4))) = arg0;
-    func_80113260_func_801096C0((*((void**)&D_801342F0)), arg0);
+    __alSynAddPlayer_func_801096C0((*((void**)&__alSynth)), arg0);
 }

@@ -15,7 +15,7 @@ int osContStartReadData(int a) {
     int r;
     osSiGetAccess(a);
     if (D_8020E920 != 1) {
-        func_801058A0();
+        __osContBuildReadCmd();
         __osSiRawStartDma(1, &D_8020E8E0);
         osRecvMesg(a, 0, 1);
     }

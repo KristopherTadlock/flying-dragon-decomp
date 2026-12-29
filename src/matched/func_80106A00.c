@@ -13,12 +13,12 @@ s32 osPfsFileState(Struct_80106A00Pfs *pfs, s32 fileNo, Struct_80106A00State *st
     if (!(pfs->unk0 & 1)) {
         return 5;
     }
-    ret = func_8010E340(pfs);
+    ret = __osPfsVerifyId(pfs);
     if (ret != 0) {
         return ret;
     }
     if (pfs->unk65 != 0) {
-        ret = func_8010EB70(pfs, 0);
+        ret = __osPfsWriteProbe(pfs, 0);
         if (ret != 0) {
             return ret;
         }
@@ -37,7 +37,7 @@ s32 osPfsFileState(Struct_80106A00Pfs *pfs, s32 fileNo, Struct_80106A00State *st
         if (page.h < pfs->unk60) break;
         if (bank != page.b.hi) {
             bank = page.b.hi;
-            ret = func_8010E414(pfs, table, 0, (u8)bank);
+            ret = __osPfsAccessInodeTable(pfs, table, 0, (u8)bank);
             if (ret != 0) {
                 return ret;
             }

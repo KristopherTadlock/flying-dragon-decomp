@@ -5,7 +5,7 @@
 #include "globals.h"
 #include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
-int func_8010CA20(unsigned int pc) {
+int osSpSetPc(unsigned int pc) {
     register int s;
     s = *(volatile unsigned int *)0xA4040010;
     if ((s & 1) == 0) {

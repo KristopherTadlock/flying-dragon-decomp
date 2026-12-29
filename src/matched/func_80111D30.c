@@ -6,7 +6,7 @@
 #include "globals.h"
 #include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
-void func_80111D30(char *q, char *p) {
+void __alSeqpFreeVoice(char *q, char *p) {
     char *prev;
     char *cur;
     char *node;

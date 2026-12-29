@@ -6,7 +6,7 @@
 #include "globals.h"
 #include "prototypes.h"  /* wave183 w1: local prototypes dropped */
 
-s32 func_801065F4(Struct_801065F4Pfs *pfs, Struct_801065F4U page, Struct_801065F4Bank *arg2) {
+s32 __osPfsCountPageRefs(Struct_801065F4Pfs *pfs, Struct_801065F4U page, Struct_801065F4Bank *arg2) {
     s32 ret; s32 start; u8 i; s32 j; s32 offset; s32 count;
     count = 0;
     offset = (page.b.lo / 4) + ((page.b.hi % 8) << 5);
@@ -14,7 +14,7 @@ s32 func_801065F4(Struct_801065F4Pfs *pfs, Struct_801065F4U page, Struct_801065F
         start = (i > 0) ? 1 : pfs->unk60;
         if (i == page.b.hi || (arg2->banks[offset] & (1 << (i % 8)))) {
             if (i != arg2->unk100) {
-                ret = func_8010E414(pfs, arg2->table, 0, i);
+                ret = __osPfsAccessInodeTable(pfs, arg2->table, 0, i);
                 if (ret != 0 && ret != 3) {
                     return ret;
                 }

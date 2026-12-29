@@ -11,7 +11,7 @@
 
 void func_8010F1BC(char *a0, int a1)
 {
- func_80114B10(a0, func_80110E8C, func_80110894, 4);
+ __alBusInit(a0, __alEnvmixerHandler, func_80110894, 4);
  (*((void**)((char*)(a0)+0x14))) = alHeapAlloc(0, 0, a1, 1, 0x50);
  (*((s32*)((char*)(a0)+0x38)))=1;
  (*((s32*)((char*)(a0)+0x48)))=0;

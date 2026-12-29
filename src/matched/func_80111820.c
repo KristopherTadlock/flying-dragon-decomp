@@ -17,7 +17,7 @@ int __alEvtqNextEvent(char *a0, short *a1) {
     s0 = (char *)(*((void**)((char*)(a0)+0x8)));
     if (s0 != 0) {
         __alUnlink(s0);
-        func_80115780(((char*)((char*)(s0)+0xC)), a1, 0x10);
+        __alCopyBytes(((char*)((char*)(s0)+0xC)), a1, 0x10);
         __alLink(s0, a0);
         ret = (*((s32*)((char*)(s0)+0x8)));
     } else {

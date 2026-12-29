@@ -17,4 +17,4 @@ void func_8010F260(short *a) {
     for (; i < 16; i++) { e *= d; a[i + 4] = (short)(e * 16384.0); }
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f79E60/func_8010F300.s")
+#pragma GLOBAL_ASM("asm/nonmatchings/f79E60/__alFxNew.s")

@@ -12,15 +12,15 @@ typedef struct { int f0; int f4; s16 f8; char pad[2]; int fC; int f10; } Node;
 typedef struct { s16 x; s16 y; } Pair;
 
 
-void func_801133E0(A0 *a0, A1 *a1, Pair a2, int a3) {
+void alSynSetVol(A0 *a0, A1 *a1, Pair a2, int a3) {
     Node *n;
     if (a1->f8 != 0) {
-        n = func_80107F40(a0);
+        n = __alSynAllocEvent(a0);
         if (n != 0) {
             n->f4 = a0->f1C + a1->f8->fD8;
             n->f8 = 11;
             n->fC = a2.y;
-            n->f10 = func_80107E38(a0, a3);
+            n->f10 = __alSynSamplesToUsec(a0, a3);
             n->f0 = 0;
             a1->f8->fC->fn(a1->f8->fC, 3, n);
         }

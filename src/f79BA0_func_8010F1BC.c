@@ -4,8 +4,8 @@
 #include "prototypes.h"
 void* alHeapAlloc_func_8010F1BC(s32,s32,char*,u32,u32);
 s32 func_80110894_func_8010F1BC(char*,s32,void*);
-void func_80110E8C_func_8010F1BC(void);
-void func_80114B10_func_8010F1BC(char*,s32,s32,s32);
+void __alEnvmixerHandler_func_8010F1BC(void);
+void __alBusInit_func_8010F1BC(char*,s32,s32,s32);
 
 /* Converted wave180 w1 tranche 10: local struct/extern views replaced
    by shared headers; unanchored/named fields via canonical unkXX or
@@ -16,7 +16,7 @@ void func_80114B10_func_8010F1BC(char*,s32,s32,s32);
 
 void func_8010F1BC(char *a0, int a1)
 {
- func_80114B10_func_8010F1BC(a0, func_80110E8C_func_8010F1BC, func_80110894_func_8010F1BC, 4);
+ __alBusInit_func_8010F1BC(a0, __alEnvmixerHandler_func_8010F1BC, func_80110894_func_8010F1BC, 4);
  (*((void**)((char*)(a0)+0x14))) = alHeapAlloc_func_8010F1BC(0, 0, a1, 1, 0x50);
  (*((s32*)((char*)(a0)+0x38)))=1;
  (*((s32*)((char*)(a0)+0x48)))=0;

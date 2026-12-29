@@ -212,3 +212,71 @@ and `make verify` byte-identical ROM
 (SHA-1 5472fe1dcaaacaecba8d1bed8eab4a2146e58665). Combined
 unchanged 1430/1862 C-matched (76.8%), 392424/843124 bytes
 (46.5%) + 39 asm-documented + 28 NON_MATCHING.
+
+## Wave188 tranche 4
+
+102 more functions and 4 globals renamed, same mechanism as
+wave184/185/187 (`docs/renames.json` is the map, now 271 functions +
+12 globals; inventory/registries/piece filenames keep address
+names). Selection: canonical libultra public names whose matched
+bodies and game callers prove the semantics, tentative internal
+identifications from `docs/libultra-identification.md` now backed
+by matched/NON_MATCHING/asm-documented bodies, and descriptive
+`__os*`/`__al*` internal names (not claimed original) where the
+matched body proves the operation but no canonical name is certain.
+
+Public: `osSpSetPc` (SP halt check + SP_PC write; its wrapper
+`func_80104C30` is descriptive `__osSpResetPc`), `osPiReadIo`
+(PI status wait, `osRomBase`-relative read), the sound-player set
+`alSndpAllocate`/`alSndpDeallocate`/`alSndpSetSound`/
+`alSndpSetVol`/`alSndpSetPitch`/`alSndpSetPan`/`alSndpPlay`/
+`alSndpStop`/`alSndpGetState` (event types 0 play, 1 stop, 2 pan,
+3 vol, 4 pitch posted to the player queue, game callers on the
+shared player), the synth-voice set `alSynAllocVoice`/
+`alSynFreeVoice`/`alSynStartVoice`/`alSynStopVoice`/
+`alSynSetVol`/`alSynSetPitch`/`alSynSetPan`/`alSynSetFXMix`/
+`alSynSetPriority` (voice event types 0 free, 7 pitch, 11 vol,
+12 pan, 14 start-with-wavetable, 15 stop, 16 fxmix), `alSynAllocFX`
+(allocates and registers an FX bus slot), and `alBnkfNew`
+(0x4231 bank-file magic, in-place relocation; already named as
+such in the asset-directory docs).
+
+Internal/descriptive: SP/PI/SI/VI/timer/TLB helpers
+(`__osSpCopyTask`, `__osPiInitHandles`, `__osPiGetCmdQueue`,
+`__osPiCreateAccessQueue`, `__osSiCreateAccessQueue`,
+`__osSiReadIo`/`__osSiWriteIo`, `__osViGetCurrentContext`,
+`__osTimerInit`, `__osSetTimerInterval`, `__osProbeTLB`,
+`__osInitTLB`, `__osRemoveThread`, `__osSendEventMesg`,
+`__osAiFifoFull`), controller/Pak helpers (`__osContParseQuery`,
+`__osContBuildQueryCmd`, `__osContBuildReadCmd`,
+`__osContBuildPakCmd`, `__osContParsePakStatus`,
+`__osContExchange`, `__osMotorSetState`, `__osPfsFindFreePages`,
+`__osPfsCountPageRefs`, `__osPfsFreeInodeChain`,
+`__osPfsNextInode`, `__osPfsSumBytes`, `__osPfsRestoreId`,
+`__osPfsVerifyId`, `__osPfsAccessInodeTable`,
+`__osPfsWriteProbe`), and audio internals (seq/seqp/cseq/sndp
+handlers, channel/voice helpers, bus/envmixer/FX process and
+handler functions, event-queue flush/remove, synth event
+alloc/free and voice-list helpers, `__alBusInit`, `__alCopyBytes`
+(src,dst order), `__alSemitoneRatio`, `__alSynSamplesToUsec`).
+
+Globals: `D_801330E0` -> `__guRandomSeed`, `D_801342F0` ->
+`__alSynth` (set by alInit, cleared by alClose), `D_801343B0` ->
+`__osViCurrContext`, `D_801343C0` -> `__osTimerQueue`.
+
+Struct fields: `ALEventQueue`/`ALEventNode` (freeList/head,
+next/delta/event), `ALSeqPlayer` (synth/seq/state/vol/
+maxChannels/evtq/chanState/voiceHead/voiceTail/voiceFree),
+`ALSndPlayer` (evtq/synth/sound/voices/frameTime), `ALSndVoice`
+(sound/priority/pitch/state/vol/pan/fxmix, 0x30 bytes) and
+`OSContStatus` (type/status/errno_) added to `include/structs.h`
+with proven offsets; alSeqpGetState and alSndpSetSound use the
+named fields (inline casts, no locals, to keep IDO codegen
+byte-identical; alSndpGetState kept its offset form, the field
+form changed IDO scheduling).
+
+Verification (wave188): gen_src regenerated, `make split` clean,
+and `make verify` byte-identical ROM
+(SHA-1 5472fe1dcaaacaecba8d1bed8eab4a2146e58665). Combined
+unchanged 1430/1862 C-matched (76.8%), 392424/843124 bytes
+(46.5%) + 39 asm-documented + 38 NON_MATCHING.

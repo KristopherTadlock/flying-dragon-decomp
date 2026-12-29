@@ -6,7 +6,7 @@
 #include "globals.h"
 #include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
-int func_80107E38(Struct_D_801342F0 *arg0, int arg1) {
+int __alSynSamplesToUsec(Struct_D_801342F0 *arg0, int arg1) {
     float f;
     f = ((float) arg1 * (float) (arg0->unk44)) / D_80136EE0 + 0.5;
     return (int) f & ~0xF;

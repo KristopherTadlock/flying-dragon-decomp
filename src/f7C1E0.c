@@ -11,15 +11,15 @@ void __alLink_func_8011168C(char*,char**);
 s32 osSetIntMask_func_80111820();
 void __alUnlink_func_80111820(char*);
 void __alLink_func_80111820(char*,char**);
-void func_80115780_func_80111820(u8*, u8*, s32);
+void __alCopyBytes_func_80111820(u8*, u8*, s32);
 void __alLink_func_801118AC(char*,char**);
-void func_80111920_func_801119F4(char*,Struct_D_8012ACC4*,s32);
-void func_80111974_func_801119F4(char*,s32);
+void __alSeqpSetChannelInstrument_func_801119F4(char*,Struct_D_8012ACC4*,s32);
+void __alSeqpResetChannel_func_801119F4(char*,s32);
 void __alUnlink_func_80111B5C(char*);
 void __alLink_func_80111B5C(char*,char**);
 void __alAddEvent_func_80111B5C(void*,s16*,s32);
-void func_801133E0_func_80111B5C(void*,char*,s32,s32);
-void func_80115E20_func_80111B5C(s32,char*,s16);
+void alSynSetVol_func_80111B5C(void*,char*,s32,s32);
+void alSynSetPriority_func_80111B5C(s32,char*,s16);
 
 /* Converted wave180 w1 tranche 10: local struct/extern views replaced
    by shared headers; unanchored/named fields via canonical unkXX or
@@ -29,7 +29,7 @@ void func_80115E20_func_80111B5C(s32,char*,s16);
 
 
 
-void func_801115E0(Struct_D_8012C3C4*a0,short a1){
+void __alEvtqRemoveType(Struct_D_8012C3C4*a0,short a1){
 Struct_D_801224CC*s0;
 Struct_D_801224CC*s1;
 Struct_D_8012C3C4 v;
@@ -55,7 +55,7 @@ osSetIntMask_func_801115E0((v.unk0));
 
 
 
-void func_8011168C(char *a0) {
+void __alEvtqFlush(char *a0) {
     char *node;
     char *next;
     int saved;
@@ -84,7 +84,7 @@ void func_8011168C(char *a0) {
  * restored on every exit): takes a node from the queue's free list
  * (silently drops the event if none), unlinks it
  * (__alUnlink), copies the 16-byte event into node+0xC
- * (func_80115780 is bcopy-order: src, dst, n), then walks the
+ * (__alCopyBytes is bcopy-order: src, dst, n), then walks the
  * sorted list subtracting each node's delta until the insertion
  * point: the new node gets the remaining delta, the following
  * node's delta is reduced by it, and the node is linked in
@@ -94,19 +94,7 @@ void func_8011168C(char *a0) {
  * the tail the node delta becomes 0 instead of 0x7FFFFFFF.
  */
 
-/* Local views; move to include/structs.h on integrate. */
-typedef struct ALEventNode {
-    struct ALEventNode *next; /* +0x00 */
-    s32 unk04;                /* +0x04 */
-    s32 delta;                /* +0x08 delta time to this event */
-    u8 event[16];             /* +0x0C copied event record */
-} ALEventNode;                /* size 0x1C */
-
-typedef struct {
-    ALEventNode *freeList;    /* +0x00 */
-    s32 unk04;                /* +0x04 */
-    ALEventNode *head;        /* +0x08 first queued event */
-} ALEventQueue;
+/* ALEventNode/ALEventQueue: include/structs.h (wave188 tranche4). */
 
 #ifdef NON_MATCHING
 void __alAddEvent(void *queueArg, s16 *evt, s32 delta) {
@@ -122,7 +110,7 @@ void __alAddEvent(void *queueArg, s16 *evt, s32 delta) {
         return;
     }
     __alUnlink((char *)node);
-    func_80115780((u8 *)evt, node->event, 0x10);
+    __alCopyBytes((u8 *)evt, node->event, 0x10);
 
     prevSlot = &queue->head;
     for (;;) {
@@ -162,7 +150,7 @@ int __alEvtqNextEvent(char *a0, short *a1) {
     s0 = (char *)(*((void**)((char*)(a0)+0x8)));
     if (s0 != 0) {
         __alUnlink_func_80111820(s0);
-        func_80115780_func_80111820(((char*)((char*)(s0)+0xC)), a1, 0x10);
+        __alCopyBytes_func_80111820(((char*)((char*)(s0)+0xC)), a1, 0x10);
         __alLink_func_80111820(s0, a0);
         ret = (*((s32*)((char*)(s0)+0x8)));
     } else {
@@ -194,7 +182,7 @@ void __alEvtqNew(char *arg0, char *arg1, int arg2) {
    by shared headers; unanchored/named fields via canonical unkXX or
    byte-offset exception views. Local prototypes kept. */
 
-void func_80111920(char *arg0, Struct_D_8012ACC4 *arg1, int arg2) {
+void __alSeqpSetChannelInstrument(char *arg0, Struct_D_8012ACC4 *arg1, int arg2) {
     (*((Struct_D_8012ACC4**)((char*)(((char*)((*((Struct_D_801224CC**)((char*)(arg0)+0x60))))+(arg2)*16))))) = arg1;
     (*((u8*)((char*)(((char*)((*((Struct_D_801224CC**)((char*)(arg0)+0x60))))+(arg2)*16))+0x7))) = (*((u8*)((char*)(arg1)+0x1)));
     (*((u8*)((char*)(((char*)((*((Struct_D_801224CC**)((char*)(arg0)+0x60))))+(arg2)*16))+0x9))) = (*((u8*)((char*)(arg1))));
@@ -206,7 +194,7 @@ void func_80111920(char *arg0, Struct_D_8012ACC4 *arg1, int arg2) {
    by shared headers; unanchored/named fields via canonical unkXX or
    byte-offset exception views. Local prototypes kept. */
 
-void func_80111974(char *a, int i) {
+void __alSeqpResetChannel(char *a, int i) {
     (*((u8*)((char*)(((char*)((*((Struct_D_801224CC**)((char*)(a)+0x60))))+(i)*16))+0x6))) = 0;
     (*((u8*)((char*)(((char*)((*((Struct_D_801224CC**)((char*)(a)+0x60))))+(i)*16))+0xA))) = 0;
     (*((u8*)((char*)(((char*)((*((Struct_D_801224CC**)((char*)(a)+0x60))))+(i)*16))+0x7))) = 0x40;
@@ -223,7 +211,7 @@ void func_80111974(char *a, int i) {
 
 
 
-void func_801119F4(char *s, char *t) {
+void __alSeqpHandleSetBank(char *s, char *t) {
     void *v;
     int *p;
     int i;
@@ -233,12 +221,12 @@ void func_801119F4(char *s, char *t) {
         p++;
     } while (v == 0);
     for (i = 0; i < (*((u8*)((char*)(s)+0x34))); i++) {
-        func_80111974_func_801119F4(s, i);
-        func_80111920_func_801119F4(s, v, i);
+        __alSeqpResetChannel_func_801119F4(s, i);
+        __alSeqpSetChannelInstrument_func_801119F4(s, v, i);
     }
     if ((*((void**)((char*)(t)+0x8))) != 0) {
-        func_80111974_func_801119F4(s, i);
-        func_80111920_func_801119F4(s, (*((void**)((char*)(t)+0x8))), 9);
+        __alSeqpResetChannel_func_801119F4(s, i);
+        __alSeqpSetChannelInstrument_func_801119F4(s, (*((void**)((char*)(t)+0x8))), 9);
     }
 }
 
@@ -251,12 +239,12 @@ void func_80111AA8(void) {}
    by shared headers; unanchored/named fields via canonical unkXX or
    byte-offset exception views. Local prototypes kept. */
 
-int func_80111AB0(char*a0,int a1){int t=(*((s32*)((char*)(a0)+0x24)))-a1; if(t>=0) return t; return 1000;}
+int __alSeqpReleaseTime(char*a0,int a1){int t=(*((s32*)((char*)(a0)+0x24)))-a1; if(t>=0) return t; return 1000;}
 
 /* Converted wave182 w1 tranche 12: typed reconstruction; local
    struct layouts moved to proposals/structs-additions.diff,
    externs via shared headers. Local prototypes kept. */
-int func_80111AD4(Struct_80111AD4A0 *a0, Struct_80111AD4A1 *a1) {
+int __alSeqpVoiceVolume(Struct_80111AD4A0 *a0, Struct_80111AD4A1 *a1) {
     int x;
     int y;
     x = (a0->f36 * a0->f33 * a0->f30) >> 6;
@@ -275,7 +263,7 @@ int func_80111AD4(Struct_80111AD4A0 *a0, Struct_80111AD4A1 *a1) {
 
 
 
-void func_80111B5C(char *arg0, char *arg1, int a2) {
+void __alSeqpNoteOff(char *arg0, char *arg1, int a2) {
     char *sub = (*((char**)((char*)(arg1)+0x10)));
     char local[12];
     char pad[8];
@@ -297,8 +285,8 @@ void func_80111B5C(char *arg0, char *arg1, int a2) {
     (*((u8*)((char*)(sub)+0x34))) = 3;
     (*((u8*)((char*)(sub)+0x30))) = 0;
     (*((s32*)((char*)(sub)+0x24))) = (*((s32*)((char*)(arg0)+0x1C))) + a2;
-    func_80115E20_func_80111B5C((*((void**)((char*)(arg0)+0x14))), arg1, 0);
-    func_801133E0_func_80111B5C((*((void**)((char*)(arg0)+0x14))), arg1, 0, a2);
+    alSynSetPriority_func_80111B5C((*((void**)((char*)(arg0)+0x14))), arg1, 0);
+    alSynSetVol_func_80111B5C((*((void**)((char*)(arg0)+0x14))), arg1, 0, a2);
     (*((s16*)((char*)(&(local))))) = 5;
     (*((char**)((char*)(&(local))+0x4))) = arg1;
     __alAddEvent_func_80111B5C(((char*)((char*)(arg0)+0x48)), &local, a2);

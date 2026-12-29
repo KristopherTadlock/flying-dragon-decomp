@@ -9,7 +9,7 @@
    by shared headers; unanchored/named fields via canonical unkXX or
    byte-offset exception views. Local prototypes kept. */
 
-s32 func_80105CA4(char *pfs, char *table, s32 pages, s32 *first, u8 bank, s32 *found, s32 *last) {
+s32 __osPfsFindFreePages(char *pfs, char *table, s32 pages, s32 *first, u8 bank, s32 *found, s32 *last) {
     s32 i; s32 next; s32 prev; s32 start;
     if (bank > 0) i = 1; else i = (*((s32*)((char*)(pfs)+0x60)));
     next = i;

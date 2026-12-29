@@ -10,5 +10,5 @@
 u32 osVirtualToPhysical(u32 a0) {
     if (a0 >= 0x80000000 && a0 < 0xA0000000) return a0 & 0x1FFFFFFF;
     if (a0 >= 0xA0000000 && a0 < 0xC0000000) return a0 & 0x1FFFFFFF;
-    return func_8010CB20(a0);
+    return __osProbeTLB(a0);
 }

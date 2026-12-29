@@ -18,7 +18,7 @@ void alCSeqpNew(char *arg0, char *arg1) {
     temp = (*((s32*)((char*)(arg1)+0xC)));
     (*((s32*)((char*)(arg0)+0x20))) = 0;
     (*((s32*)((char*)(arg0)+0x18))) = 0;
-    (*((s32*)((char*)(arg0)+0x14))) = (*((s32*)&D_801342F0));
+    (*((s32*)((char*)(arg0)+0x14))) = (*((s32*)&__alSynth));
     (*((s16*)((char*)(arg0)+0x30))) = 0xFF;
     (*((s32*)((char*)(arg0)+0x24))) = 0x1E8;
     (*((s32*)((char*)(arg0)+0x28))) = 0;
@@ -36,7 +36,7 @@ void alCSeqpNew(char *arg0, char *arg1) {
     (*((s16*)((char*)(arg0)+0x38))) = 9;
     (*((u8*)((char*)(arg0)+0x34))) = (*((u8*)((char*)(arg1)+0x8)));
     (*((s32*)((char*)(arg0)+0x60))) = (int)alHeapAlloc(0, 0, temp, (*((u8*)((char*)(arg1)+0x8))), 0x10);
-    func_80113064(arg0);
+    __alSeqpResetChannels(arg0);
     p = alHeapAlloc(0, 0, temp, (*((s32*)((char*)(arg1)))), 0x38);
     (*((void**)((char*)(arg0)+0x6C))) = 0;
     i = 0;
@@ -53,7 +53,7 @@ void alCSeqpNew(char *arg0, char *arg1) {
     (*((s32*)((char*)(arg0)+0x68))) = 0;
     __alEvtqNew(((char*)((char*)(arg0)+0x48)), alHeapAlloc(0, 0, temp, (*((s32*)((char*)(arg1)+0x4))), 0x1C), (*((s32*)((char*)(arg1)+0x4))));
     (*((s32*)((char*)(arg0)))) = 0;
-    (*((void**)((char*)(arg0)+0x8))) = (void *)func_8011293C;
+    (*((void**)((char*)(arg0)+0x8))) = (void *)__alCSeqpHandler;
     (*((void**)((char*)(arg0)+0x4))) = arg0;
-    func_80113260((*((s32*)&D_801342F0)), arg0);
+    __alSynAddPlayer((*((s32*)&__alSynth)), arg0);
 }

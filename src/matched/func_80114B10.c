@@ -6,7 +6,7 @@
 #include "globals.h"
 #include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
-void func_80114B10(char *arg0, int arg1, int arg2, int arg3) {
+void __alBusInit(char *arg0, int arg1, int arg2, int arg3) {
     (*((s32*)((char*)(arg0)))) = 0;
     (*((s32*)((char*)(arg0)+0x4))) = arg1;
     (*((s32*)((char*)(arg0)+0x8))) = arg2;

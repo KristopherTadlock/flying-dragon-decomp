@@ -6,7 +6,7 @@
 /* Converted wave182 w1 tranche 12: typed reconstruction; local
    struct layouts moved to proposals/structs-additions.diff,
    externs via shared headers. Local prototypes kept. */
-Struct_80112020E *func_80112020(Struct_80112020S *a0, unsigned char a1, unsigned char a2, unsigned char a3) {
+Struct_80112020E *__alSeqpFindSound(Struct_80112020S *a0, unsigned char a1, unsigned char a2, unsigned char a3) {
     Struct_80112020T *t = a0->f60[a3].f0;
     int lo = 1;
     int hi = *(short *)((char *)t + 0xE);

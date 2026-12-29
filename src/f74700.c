@@ -9,7 +9,7 @@ void alSeqNew_func_8010A170(void*, void*);
    by shared headers; unanchored/named fields via canonical unkXX or
    byte-offset exception views. Local prototypes kept. */
 
-void func_80109B00(char *s, char *d) {
+void __alSeqSaveState(char *s, char *d) {
     int i;
     (*((s32*)((char*)(d)))) = (*((s32*)((char*)(s)+0x4)));
     (*((s32*)((char*)(d)+0x4))) = (*((s32*)((char*)(s)+0xC)));
@@ -27,7 +27,7 @@ void func_80109B00(char *s, char *d) {
    by shared headers; unanchored/named fields via canonical unkXX or
    byte-offset exception views. Local prototypes kept. */
 
-void func_80109BA0(char *dst, char *src) {
+void __alSeqRestoreState(char *dst, char *src) {
     int i;
     (*((s32*)((char*)(dst)+0x4))) = (*((s32*)((char*)(src)))); (*((s32*)((char*)(dst)+0xC))) = (*((s32*)((char*)(src)+0x4))); (*((s32*)((char*)(dst)+0x10))) = (*((s32*)((char*)(src)+0x8)));
     for (i = 0; i < 16; i++) {
@@ -42,7 +42,7 @@ void func_80109BA0(char *dst, char *src) {
  * docs/libultra-identification.md]
  * u8 __alSeqGetByte(ALSeqView *seq, s32 track)
  * (no prototype in include/prototypes.h; 11 call sites in the seq
- * event readers func_80109D04/__alSeqNextEvent.)
+ * event readers __alSeqGetVarLen/__alSeqNextEvent.)
  *
  * Returns the next byte of a sequence track. While the track's loop
  * count is nonzero, bytes come from the loop pointer and the count
@@ -57,7 +57,7 @@ void func_80109BA0(char *dst, char *src) {
 
 /* Local view (shared with alSeqNew candidate; move to
  * include/structs.h on integrate). Offsets from asm + the copy
- * routines func_80109B00/func_80109BA0 in src/f74700.c. Field names
+ * routines __alSeqSaveState/__alSeqRestoreState in src/f74700.c. Field names
  * tentative. */
 typedef struct {
     void *base;          /* +0x00 sequence data */
@@ -103,7 +103,7 @@ u8 __alSeqGetByte(ALSeqView *seq, s32 track) {
  *
  * __alSeqGetVarLen [tentative identification,
  * docs/libultra-identification.md]
- * s32 func_80109D04(ALSeqView *seq, s32 track)
+ * s32 __alSeqGetVarLen(ALSeqView *seq, s32 track)
  * (no prototype in include/prototypes.h; ALSeqView is defined by
  * the __alSeqGetByte candidate in the same piece, tranche 1.)
  *
@@ -122,7 +122,7 @@ u8 __alSeqGetByte(ALSeqView *seq, s32 track) {
 u8 __alSeqGetByte(ALSeqView *seq, s32 track); /* __alSeqGetByte, tentative */
 
 #ifdef NON_MATCHING
-s32 func_80109D04(ALSeqView *seq, s32 track) {
+s32 __alSeqGetVarLen(ALSeqView *seq, s32 track) {
     u8 b = __alSeqGetByte(seq, track);
     s32 value;
     if ((b & 0x80) == 0) {
@@ -136,7 +136,7 @@ s32 func_80109D04(ALSeqView *seq, s32 track) {
     return value;
 }
 #else
-#pragma GLOBAL_ASM("asm/nonmatchings/f74700/func_80109D04.s")
+#pragma GLOBAL_ASM("asm/nonmatchings/f74700/__alSeqGetVarLen.s")
 #endif
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f74700/__alSeqNextEvent.s")
@@ -152,12 +152,12 @@ s32 func_80109D04(ALSeqView *seq, s32 track) {
  * then for each of 16 tracks clears loop state and, if the track's
  * offset word in the data header is nonzero, marks the track
  * present, points ptr[] at base+offset and reads the track's first
- * delta time via the variable-length reader func_80109D04.
+ * delta time via the variable-length reader __alSeqGetVarLen.
  * invDivision is 1.0 / (u32)division, division being the word at
  * base+0x40, computed in double then narrowed to f32 (div.d/cvt.s.d
  * in the asm; the unsigned conversion adds 2^32 for negative words).
  *
- * ABI caveat: the original calls func_80109D04 with seq/track in
+ * ABI caveat: the original calls __alSeqGetVarLen with seq/track in
  * $t2/$t3 (static/IPA convention), not $a0/$a1. The clean prototype
  * below is source-level semantics only; a NON_MATCHING build that
  * actually ran would need the callee's NON_MATCHING variant to use
@@ -169,7 +169,7 @@ s32 func_80109D04(ALSeqView *seq, s32 track) {
 
 /* __alSeqGetVarLen (tentative); normal prototype for readability,
  * original ABI is $t2/$t3 -- see caveat above. */
-s32 func_80109D04(ALSeqView *seq, s32 track);
+s32 __alSeqGetVarLen(ALSeqView *seq, s32 track);
 
 #ifdef NON_MATCHING
 void alSeqNew(void *seqArg, void *midi) {
@@ -190,7 +190,7 @@ void alSeqNew(void *seqArg, void *midi) {
         if (offset != 0) {
             seq->trackMask |= 1 << i;
             seq->ptr[i] = (u8 *)midi + offset;
-            seq->delta[i] = func_80109D04(seq, i);
+            seq->delta[i] = __alSeqGetVarLen(seq, i);
         } else {
             seq->ptr[i] = NULL;
         }
@@ -204,7 +204,7 @@ void alSeqNew(void *seqArg, void *midi) {
 /* Converted wave182 w1 tranche 12: typed reconstruction; local
    struct layouts moved to proposals/structs-additions.diff,
    externs via shared headers. Local prototypes kept. */
-void func_8010A170(void **a, Struct_8010A170Dst *b, unsigned int n) {
+void __alSeqSeek(void **a, Struct_8010A170Dst *b, unsigned int n) {
     Struct_8010A170Src local;
     int i;
     alSeqNew_func_8010A170(&local, *a);

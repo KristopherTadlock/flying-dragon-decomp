@@ -20,7 +20,7 @@ void func_800AB6E4_func_800AB7E0(s32);
 s32 func_80096730_func_800AB7E0(s32, s32, s32);
 void* alHeapAlloc_func_800AB7E0(s32,s32,char*,u32,u32);
 void alSeqpNew_func_800AB7E0(char*,char*);
-void func_80109934_func_800AB7E0(void*, s32);
+void alBnkfNew_func_800AB7E0(void*, s32);
 void func_80109A38_func_800AB7E0(char*,s32);
 void alSeqpSetBank_func_800AB7E0(char*,s32);
 void func_800ABA5C_func_800AB910(void);
@@ -35,18 +35,18 @@ void alSeqpStop_func_800ABA5C(char*);
 s32 alSeqpGetState_func_800ABA80(char*);
 void* alHeapAlloc_func_800ABAA4(s32,s32,char*,u32,u32);
 s32 func_8010AC14_func_800ABAA4();
-void func_8010ADF0_func_800ABD30(Struct_8010ADF0S*, short);
-void func_8010AE40_func_800ABF20(char*,s16);
-void func_8010AFF0_func_800ABF20(Struct_D_80208FB4*);
+void alSndpDeallocate_func_800ABD30(Struct_8010ADF0S*, short);
+void alSndpSetSound_func_800ABF20(char*,s16);
+void alSndpStop_func_800ABF20(Struct_D_80208FB4*);
 s32 gameWaitFrames_func_800ABF74();
-void func_8010AE40_func_800ABF74(char*,s16);
-void func_8010AFF0_func_800ABF74(Struct_D_80208FB4*);
+void alSndpSetSound_func_800ABF74(char*,s16);
+void alSndpStop_func_800ABF74(Struct_D_80208FB4*);
 s32 gameWaitFrames_func_800AC05C();
-void func_8010AE40_func_800AC05C(char*,s16);
-void func_8010AFF0_func_800AC05C(Struct_D_80208FB4*);
-void func_8010AE40_func_800AC160(char*,s16);
-s32 func_8010B040_func_800AC160(Struct_D_80208FB4*);
-void func_8010AE40_func_800AC1B4(char*,s16);
+void alSndpSetSound_func_800AC05C(char*,s16);
+void alSndpStop_func_800AC05C(Struct_D_80208FB4*);
+void alSndpSetSound_func_800AC160(char*,s16);
+s32 alSndpGetState_func_800AC160(Struct_D_80208FB4*);
+void alSndpSetSound_func_800AC1B4(char*,s16);
 
 /* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
    shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped).
@@ -201,7 +201,7 @@ void func_800AB7E0(u8 arg0) {
     size = (p->unk4) - (p->unk0);
     (*((char**)&D_801295B4)) = alHeapAlloc_func_800AB7E0(0, 0, ((char*)&D_801841F0), 1, size);
     func_80096730_func_800AB7E0((p->unk0), (*((char**)&D_801295B4)), size);
-    func_80109934_func_800AB7E0((*((char**)&D_801295B4)), (p->unkC));
+    alBnkfNew_func_800AB7E0((*((char**)&D_801295B4)), (p->unkC));
     alSeqpSetBank_func_800AB7E0(((char*)&D_802008D0), (*((s32*)((char*)(D_801295B4)+0x4))));
 }
 
@@ -309,10 +309,10 @@ void func_800ABAA4(void) {
  * D_80129664 + arg1*12 holds {start, end, arg} and the slot at
  * D_801FE340 + arg0*4 holds the destination pointer. Copies/loads
  * via func_80096730(start, slot, end-start), then
- * func_80109934(slot, entry->arg). The sequence object at
+ * alBnkfNew(slot, entry->arg). The sequence object at
  * *(slot+4)+0xC is stored to D_80200AA8[arg0]; its s16 count at
  * +0xE bounds a loop converting each pointer at seq+0x10+i*4 via
- * func_8010AD50(&D_80200A50, ptr) into the s16 buffer
+ * alSndpAllocate(&D_80200A50, ptr) into the s16 buffer
  * D_80200AB8[arg0]. Count and seq are re-read every iteration in
  * the asm (unsigned compare against the sign-extended count).
  * D_80129664 is not in include/globals.h yet -- local extern below.
@@ -329,11 +329,11 @@ void func_800ABC0C(u8 arg0, u8 arg1) {
     char *seq;
     s32 i;
     func_80096730(entry[0], *slot, entry[1] - entry[0]);
-    func_80109934((void *)*slot, entry[2]);
+    alBnkfNew((void *)*slot, entry[2]);
     seq = *(char **)(*(char **)(*slot + 4) + 0xC);
     *seqSlot = seq;
     for (i = 0; (u32)i < (u32)*(s16 *)(seq + 0xE); i++) {
-        (*bufSlot)[i] = (s16)func_8010AD50((char *)&D_80200A50,
+        (*bufSlot)[i] = (s16)alSndpAllocate((char *)&D_80200A50,
                                            *(char **)(seq + 0x10 + i * 4));
         seq = *seqSlot;
     }
@@ -351,7 +351,7 @@ void func_800ABD30(unsigned char arg0) {
     unsigned int i;
     if (((char**)&D_80200AA8)[arg0] != 0) {
         for (i = 0; i < (*((s16*)((char*)(((char**)&D_80200AA8)[arg0])+0xE))); i++) {
-            func_8010ADF0_func_800ABD30(((char*)&D_80200A50), D_80200AB8[arg0][i]);
+            alSndpDeallocate_func_800ABD30(((char*)&D_80200A50), D_80200AB8[arg0][i]);
         }
     }
 }
@@ -366,8 +366,8 @@ void func_800ABD30(unsigned char arg0) {
 
 
 void func_800ABF20(u8 a0, int a1) {
-    func_8010AE40_func_800ABF20(((char*)&D_80200A50), D_80200AB8[a0][a1]);
-    func_8010AFF0_func_800ABF20(((char*)&D_80200A50));
+    alSndpSetSound_func_800ABF20(((char*)&D_80200A50), D_80200AB8[a0][a1]);
+    alSndpStop_func_800ABF20(((char*)&D_80200A50));
 }
 
 /* Converted wave180 w1 tranche 10: local struct/extern views replaced
@@ -382,9 +382,9 @@ void func_800ABF74(u8 arg0) {
     u32 i;
     if (((char**)&D_80200AA8)[arg0] != 0 && (*((s16*)((char*)(((char**)&D_80200AA8)[arg0])+0xE))) != 0) {
         i = 0; do {
-            func_8010AE40_func_800ABF74(((char*)&D_80200A50), D_80200AB8[arg0][i]);
+            alSndpSetSound_func_800ABF74(((char*)&D_80200A50), D_80200AB8[arg0][i]);
             if (func_800AC160(arg0, i) == 1) {
-                func_8010AFF0_func_800ABF74(((char*)&D_80200A50));
+                alSndpStop_func_800ABF74(((char*)&D_80200A50));
                 gameWaitFrames_func_800ABF74(1);
             }
             i++;
@@ -407,9 +407,9 @@ void func_800AC05C(void) {
     for (i = 0; i < 4; i++) {
         if (((char**)&D_80200AA8)[i] != 0) {
             for (j = 0; j < (*((s16*)((char*)(((char**)&D_80200AA8)[i])+0xE))); j++) {
-                func_8010AE40_func_800AC05C(&D_80200A50, D_80200AB8[i][j]);
+                alSndpSetSound_func_800AC05C(&D_80200A50, D_80200AB8[i][j]);
                 if (func_800AC160(i, j) == 1) {
-                    func_8010AFF0_func_800AC05C(&D_80200A50);
+                    alSndpStop_func_800AC05C(&D_80200A50);
                     gameWaitFrames_func_800AC05C(1);
                 }
             }
@@ -425,8 +425,8 @@ void func_800AC05C(void) {
 
 
 s32 func_800AC160(unsigned char a0,int a1){
-func_8010AE40_func_800AC160(((s32*)&D_80200A50),D_80200AB8[a0][a1]);
-func_8010B040_func_800AC160(((s32*)&D_80200A50));
+alSndpSetSound_func_800AC160(((s32*)&D_80200A50),D_80200AB8[a0][a1]);
+alSndpGetState_func_800AC160(((s32*)&D_80200A50));
 }
 
 /* Converted wave180 w1 tranche 10: local struct/extern views replaced
@@ -438,8 +438,8 @@ func_8010B040_func_800AC160(((s32*)&D_80200A50));
 int func_800AC1B4(unsigned char arg0) {
     int i;
     for (i = 0; i < (unsigned int)(*((s16*)((char*)(((char**)&D_80200AA8)[arg0])+0xE))); i++) {
-        func_8010AE40_func_800AC1B4(((char*)&D_80200A50), D_80200AB8[arg0][i]);
-        if (func_8010B040(((char*)&D_80200A50)) == 1) {
+        alSndpSetSound_func_800AC1B4(((char*)&D_80200A50), D_80200AB8[arg0][i]);
+        if (alSndpGetState(((char*)&D_80200A50)) == 1) {
             return i;
         }
     }

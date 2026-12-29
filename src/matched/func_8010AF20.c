@@ -7,7 +7,7 @@
 #include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
 
-void func_8010AF20(Struct_D_80208FB4 *s, unsigned char a) {
+void alSndpSetPan(Struct_D_80208FB4 *s, unsigned char a) {
     Struct_D_801224CC l;
     int pad;
     Struct_D_80208FA4 *en = (*((Struct_D_80208FA4**)((char*)(s)+0x40)));

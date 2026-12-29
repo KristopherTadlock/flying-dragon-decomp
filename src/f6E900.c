@@ -6,7 +6,7 @@
    shared headers; local prototypes kept (prototypes.h not adopted). */
 
 extern void __osViThread_func_80103D00(void);
-void func_8010BFD0_func_80103D00(void);
+void __osTimerInit_func_80103D00(void);
 void osCreateMesgQueue_func_80103D00(void *, void *, int);
 void osSetEventMesg_func_80103D00(int, void *, void *);
 int osGetThreadPri(void *);
@@ -22,7 +22,7 @@ void osCreateViManager(int pri) {
     if (D_801330F0.unk0) {
         return;
     }
-    func_8010BFD0_func_80103D00();
+    __osTimerInit_func_80103D00();
     D_8013310C = 0;
     osCreateMesgQueue_func_80103D00(D_8020D4E0, D_8020D4F8, 5);
     D_8020D510.unk0 = 13;

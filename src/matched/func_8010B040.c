@@ -6,7 +6,7 @@
 #include "globals.h"
 #include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
-int func_8010B040(Struct_D_80208FB4 *arg0) {
+int alSndpGetState(Struct_D_80208FB4 *arg0) {
     Struct_D_80208FA4 *base;
     base = (*((Struct_D_80208FA4**)((char*)(arg0)+0x40)));
     return (*((s32*)((char*)(((char*)(base)+((*((s32*)((char*)(arg0)+0x3C))))*48))+0x28)));

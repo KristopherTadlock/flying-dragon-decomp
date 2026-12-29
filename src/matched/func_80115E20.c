@@ -6,4 +6,4 @@
 #include "globals.h"
 #include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
-void func_80115E20(int arg0, char *arg1, short arg2) { (*((s16*)((char*)(arg1)+0x16))) = arg2; }
+void alSynSetPriority(int arg0, char *arg1, short arg2) { (*((s16*)((char*)(arg1)+0x16))) = arg2; }

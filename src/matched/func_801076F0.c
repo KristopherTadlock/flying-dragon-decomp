@@ -16,7 +16,7 @@ int osContStartQuery(void *a) {
     int ret = 0;
     osSiGetAccess();
     if (D_8020E920) {
-        func_80105620(0);
+        __osContBuildQueryCmd(0);
         ret = __osSiRawStartDma(1, ((char*)&D_8020E8E0));
         osRecvMesg(a, 0, 1);
     }

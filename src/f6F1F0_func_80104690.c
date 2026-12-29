@@ -10,7 +10,7 @@ void bcopy_func_80104690(void*, void*, s32);
 
 
 
-Struct_D_8020D5D0 *func_80104690(void *a0) {
+Struct_D_8020D5D0 *__osSpCopyTask(void *a0) {
     Struct_D_8020D5D0 *p;
     p = &D_8020D5D0;
     bcopy_func_80104690(a0, p, 0x40);

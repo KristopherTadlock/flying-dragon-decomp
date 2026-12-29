@@ -2,7 +2,7 @@
 #include "structs.h"
 #include "globals.h"
 #include "prototypes.h"
-void func_801058A0_func_80105790(void);
+void __osContBuildReadCmd_func_80105790(void);
 s32 osRecvMesg_func_80105790(Struct_D_80129F40*,s32*,s32);
 s32 __osSiRawStartDma_func_80105790(s32, void*);
 void osSiGetAccess_func_80105790();
@@ -21,7 +21,7 @@ int osContStartReadData(int a) {
     int r;
     osSiGetAccess_func_80105790(a);
     if (D_8020E920 != 1) {
-        func_801058A0_func_80105790();
+        __osContBuildReadCmd_func_80105790();
         __osSiRawStartDma_func_80105790(1, &D_8020E8E0);
         osRecvMesg_func_80105790(a, 0, 1);
     }
@@ -52,7 +52,7 @@ if(!(arg0->unk4)){(arg0->unk0)=(*((u16*)((char*)(&(temp))+0x4)));
    by shared headers; unanchored/named fields via canonical unkXX or
    byte-offset exception views. Local prototypes kept. */
 
-void func_801058A0(void) {
+void __osContBuildReadCmd(void) {
     Struct_D_8012AB10 *q = ((Struct_D_8012AB10*)((char*)(&D_8020E8E0)));
     Struct_D_8012AB10 local;
     int i;

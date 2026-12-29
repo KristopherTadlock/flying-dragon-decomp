@@ -40,9 +40,9 @@ void __alLink(char *arg0, char **arg1) {
 
 
 void alClose(s32 arg0) {
-    if (D_801342F0 != 0) {
+    if (__alSynth != 0) {
         func_8010EF90_func_80107DC4(arg0);
-        D_801342F0 = 0;
+        __alSynth = 0;
     }
 }
 
@@ -51,8 +51,8 @@ void alClose(s32 arg0) {
 
 
 void alInit(s32 *arg0, s32 *arg1) {
-    if (D_801342F0 == 0) {
-        D_801342F0 = arg0;
+    if (__alSynth == 0) {
+        __alSynth = arg0;
         __alInitSynth_func_80107DFC(arg0, arg1);
     }
 }
@@ -62,7 +62,7 @@ void func_80107E30(void) {}
    by shared headers; unanchored/named fields via canonical unkXX or
    byte-offset exception views. Local prototypes kept. */
 
-int func_80107E38(Struct_D_801342F0 *arg0, int arg1) {
+int __alSynSamplesToUsec(Struct_D_801342F0 *arg0, int arg1) {
     float f;
     f = ((float) arg1 * (float) (arg0->unk44)) / D_80136EE0 + 0.5;
     return (int) f & ~0xF;
@@ -72,7 +72,7 @@ int func_80107E38(Struct_D_801342F0 *arg0, int arg1) {
    shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
  
-void func_80107E90(int a0,int a1){
+void __alSynLinkFreeVoice(int a0,int a1){
 __alUnlink_func_80107E90(a1);
 __alLink_func_80107E90(a1,a0+0x14);
 }
@@ -83,7 +83,7 @@ __alLink_func_80107E90(a1,a0+0x14);
 
  
 
-void func_80107EC8(char *a0) {
+void __alSynMoveFreeVoices(char *a0) {
     void *node;
     node = (*((void**)((char*)(a0)+0x14)));
     while (node != 0) {
@@ -97,8 +97,8 @@ void func_80107EC8(char *a0) {
    by shared headers; unanchored/named fields via canonical unkXX or
    byte-offset exception views. Local prototypes kept. */
 
-void func_80107F28(char *a0) {
-    Struct_D_801342F0 *head = D_801342F0;
+void __alSynFreeEvent(char *a0) {
+    Struct_D_801342F0 *head = __alSynth;
     (*((char**)((char*)(a0)))) = (*((char**)((char*)(head)+0x2C)));
     (*((char**)((char*)(head)+0x2C))) = a0;
 }
@@ -107,8 +107,8 @@ void func_80107F28(char *a0) {
    by shared headers; unanchored/named fields via canonical unkXX or
    byte-offset exception views. Local prototypes kept. */
 
-char *func_80107F40(void) {
-    Struct_D_801342F0 *head = D_801342F0;
+char *__alSynAllocEvent(void) {
+    Struct_D_801342F0 *head = __alSynth;
     char *ret = 0;
     char *n = (*((char**)((char*)(head)+0x2C)));
     if (n != 0) {

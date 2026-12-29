@@ -10,7 +10,7 @@
 
 
 
-void func_801115E0(Struct_D_8012C3C4*a0,short a1){
+void __alEvtqRemoveType(Struct_D_8012C3C4*a0,short a1){
 Struct_D_801224CC*s0;
 Struct_D_801224CC*s1;
 Struct_D_8012C3C4 v;

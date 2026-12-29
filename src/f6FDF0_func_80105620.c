@@ -7,7 +7,7 @@
    by shared headers; unanchored/named fields via canonical unkXX or
    byte-offset exception views. Local prototypes kept. */
 
-void func_80105620(u8 a) {
+void __osContBuildQueryCmd(u8 a) {
     Struct_D_8020FDB0 *ptr; Struct_D_8020FDB0 temp; int i;
     for (i = 0; i < 15; i++)
         ((int *)((Struct_D_8020FDB0*)&D_8020E8E0))[i] = 0;

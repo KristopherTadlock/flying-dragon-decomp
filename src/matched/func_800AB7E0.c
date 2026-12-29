@@ -32,6 +32,6 @@ void func_800AB7E0(u8 arg0) {
     size = (p->unk4) - (p->unk0);
     (*((char**)&D_801295B4)) = alHeapAlloc(0, 0, ((char*)&D_801841F0), 1, size);
     func_80096730((p->unk0), (*((char**)&D_801295B4)), size);
-    func_80109934((*((char**)&D_801295B4)), (p->unkC));
+    alBnkfNew((*((char**)&D_801295B4)), (p->unkC));
     alSeqpSetBank(((char*)&D_802008D0), (*((s32*)((char*)(D_801295B4)+0x4))));
 }

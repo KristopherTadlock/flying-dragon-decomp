@@ -14,7 +14,7 @@ s32 osPfsFindFile(Struct_80106BE0A *arg0, u16 arg1, s32 arg2, char *arg3, char *
     if (!(arg0->unk0 & 1)) {
         return 5;
     }
-    ret = func_8010E340(arg0);
+    ret = __osPfsVerifyId(arg0);
     if (ret != 0) {
         return ret;
     }

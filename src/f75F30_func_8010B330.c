@@ -7,7 +7,7 @@
    by shared headers; unanchored/named fields via canonical unkXX or
    byte-offset exception views. Local prototypes kept. */
 
-void func_8010B330(char *h, char *n) {
+void __osRemoveThread(char *h, char *n) {
     register char *p = h;
     register char *q = (*((char**)((char*)(p))));
     while (q != 0) {

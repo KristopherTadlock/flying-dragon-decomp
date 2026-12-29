@@ -13,4 +13,4 @@ int func_80115424(int *arg0, int arg1, int arg2) {
     return 0;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f80024/func_8011543C.s")
+#pragma GLOBAL_ASM("asm/nonmatchings/f80024/__alFxHandler.s")

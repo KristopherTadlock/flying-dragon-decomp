@@ -5,7 +5,7 @@
 #include "structs.h"
 #include "globals.h"
 #include "prototypes.h"  /* wave183 w1: local prototypes dropped */
-void func_8010A170(void **a, Struct_8010A170Dst *b, unsigned int n) {
+void __alSeqSeek(void **a, Struct_8010A170Dst *b, unsigned int n) {
     Struct_8010A170Src local;
     int i;
     alSeqNew(&local, *a);

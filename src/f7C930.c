@@ -9,7 +9,7 @@ void func_8011581C_func_80111DA0(char*,char*);
    by shared headers; unanchored/named fields via canonical unkXX or
    byte-offset exception views. Local prototypes kept. */
 
-void func_80111D30(char *q, char *p) {
+void __alSeqpFreeVoice(char *q, char *p) {
     char *prev;
     char *cur;
     char *node;

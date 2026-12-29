@@ -8,7 +8,7 @@
 
 
 
-void func_8010D030(void) {
+void __osPiCreateAccessQueue(void) {
     D_801343D0 = 1;
     osCreateMesgQueue(&D_8020EAC8, &D_8020EAC0, 1);
     osSendMesg(&D_8020EAC8, 0, 0);

@@ -10,7 +10,7 @@
 
 
 
-void func_8011168C(char *a0) {
+void __alEvtqFlush(char *a0) {
     char *node;
     char *next;
     int saved;

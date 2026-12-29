@@ -31,14 +31,14 @@ int osContInit(void *a0, int a1, int a2) {
         osRecvMesg(buf1, &x, 1);
     }
     D_8020E921 = 4;
-    func_80105620(0);
+    __osContBuildQueryCmd(0);
     result = __osSiRawStartDma(1, ((char*)&D_8020E8E0));
     osRecvMesg(a0, &x, 1);
     result = __osSiRawStartDma(0, ((char*)&D_8020E8E0));
     osRecvMesg(a0, &x, 1);
-    func_80105550(a1, a2);
+    __osContParseQuery(a1, a2);
     D_8020E920 = 0;
-    func_8010DAB0();
+    __osSiCreateAccessQueue();
     osCreateMesgQueue(D_8020E948, D_8020E960, 1);
     return result;
 }

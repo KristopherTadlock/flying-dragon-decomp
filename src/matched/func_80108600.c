@@ -8,11 +8,11 @@
 
  
 
-void func_80108600(char *a0) {
+void __alSeqpScheduleNext(char *a0) {
     char msg[16]; s32 count;
     if ((*((s32*)((char*)(a0)+0x2C))) == 1) {
         if ((*((void**)((char*)(a0)+0x18))) != 0) {
-            if (func_8010A44C((*((void**)((char*)(a0)+0x18))), &count)) {
+            if (__alSeqNextDelta((*((void**)((char*)(a0)+0x18))), &count)) {
                 (*((s16*)((char*)(&(msg))))) = 0;
                 __alAddEvent(((char*)((char*)(a0)+0x48)), &msg, (*((s32*)((char*)(a0)+0x24))) * count);
             }

@@ -11,11 +11,11 @@ void osCreateMesgQueue_func_801051F0();
 void osSetEventMesg_func_801051F0();
 void osCreateThread_func_801051F0();
 void osStartThread_func_801051F0();
-void func_8010536C_func_801051F0();
+void __osPiInitHandles_func_801051F0();
 s32 osGetThreadPri_func_801051F0();
 s32 __osDisableInt_func_801051F0();
 void __osRestoreInt_func_801051F0();
-void func_8010D030_func_801051F0();
+void __osPiCreateAccessQueue_func_801051F0();
 void osPiRawStartDma_func_801051F0();
 void osEPiRawStartDma_func_801051F0();
 void func_8010D400_func_801051F0();
@@ -25,11 +25,11 @@ void osCreatePiManager_func_801051F0(s32 arg0, void *arg1, void *arg2, s32 arg3)
     s32 sp28;
     s32 temp_v0;
     if (D_801342B0.unk0 == 0) {
-        func_8010536C_func_801051F0();
+        __osPiInitHandles_func_801051F0();
         osCreateMesgQueue_func_801051F0(arg1, arg2, arg3);
         osCreateMesgQueue_func_801051F0(&D_8020E8C0, &D_8020E8D8, 1);
         if (D_801343D0 == 0) {
-            func_8010D030_func_801051F0();
+            __osPiCreateAccessQueue_func_801051F0();
         }
         osSetEventMesg_func_801051F0(8, &D_8020E8C0, 0x22222222);
         sp28 = -1;
@@ -60,7 +60,7 @@ void osCreatePiManager_func_801051F0(s32 arg0, void *arg1, void *arg2, s32 arg3)
    byte-offset exception views. Local prototypes kept. */
 
 #define IO_READ(a) (*(volatile u32 *)(a))
-void func_8010536C(void) {
+void __osPiInitHandles(void) {
     (*((u8*)((char*)(&D_8020D620)+0x5))) = IO_READ(0xA4600014);
     (*((u8*)((char*)(&D_8020D620)+0x8))) = IO_READ(0xA4600018);
     (*((u8*)((char*)(&D_8020D620)+0x6))) = IO_READ(0xA460001C);

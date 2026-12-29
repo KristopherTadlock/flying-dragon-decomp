@@ -7,8 +7,8 @@
 
 
 void alInit(s32 *arg0, s32 *arg1) {
-    if (D_801342F0 == 0) {
-        D_801342F0 = arg0;
+    if (__alSynth == 0) {
+        __alSynth = arg0;
         __alInitSynth(arg0, arg1);
     }
 }

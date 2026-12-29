@@ -5,7 +5,7 @@
 #include "globals.h"
 #include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
-unsigned short func_8010DB70(u8 *a, int n)
+unsigned short __osPfsSumBytes(u8 *a, int n)
 {
     register int s = 0;
     register u8 *p = a;

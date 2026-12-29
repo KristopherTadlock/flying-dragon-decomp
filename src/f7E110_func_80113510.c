@@ -12,7 +12,7 @@ void __alLink_func_80113510(char*,char**);
 char;
 
  
-int func_80113510(char *arg0, char **arg1, s16 arg2) { char *node; int pad; int ret=0;
+int __alSynFindVoice(char *arg0, char **arg1, s16 arg2) { char *node; int pad; int ret=0;
  node=(*((char**)((char*)(arg0)+0x14))); if(node!=0){*arg1=node; __alUnlink_func_80113510(node); __alLink_func_80113510(node,&(*((char**)((char*)(arg0)+0xC))));}
  else if((node=(*((char**)((char*)(arg0)+0x4))))!=0){*arg1=node; __alUnlink_func_80113510(node); __alLink_func_80113510(node,&(*((char**)((char*)(arg0)+0xC))));}
  else { node=(*((char**)((char*)(arg0)+0xC))); while(node!=0){ if(arg2>=(*((s16*)((char*)((*((char**)((char*)(node)+0x8))))+0x16))) && (*((s32*)((char*)(node)+0xD8)))==0){*arg1=node;ret=1;arg2=(*((s16*)((char*)((*((char**)((char*)(node)+0x8))))+0x16)));} node=(*((char**)((char*)(node)))); } }

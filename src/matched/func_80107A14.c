@@ -17,14 +17,14 @@ int osPfsInit(int a0, char *s, int a2) {
     (*((s32*)((char*)(s)+0x8))) = a2;
     (*((u8*)((char*)(s)+0x65))) = 0xFF;
     (*((s32*)((char*)(s)))) = 0;
-    v = func_8010EB70(s, 0xFE);
-    if (v == 2) v = func_8010EB70(s, 0x80);
+    v = __osPfsWriteProbe(s, 0xFE);
+    if (v == 2) v = __osPfsWriteProbe(s, 0x80);
     if (v != 0) return v;
     v = __osPfsReadRam(a0, a2, 0x400, buf);
     if (v == 2) v = 4;
     if (v != 0) return v;
     if (buf[0x1F] == 0xFE) return 0xB;
-    v = func_8010EB70(s, 0x80);
+    v = __osPfsWriteProbe(s, 0x80);
     if (v == 2) v = 4;
     if (v != 0) return v;
     v = __osPfsReadRam(a0, a2, 0x400, buf);

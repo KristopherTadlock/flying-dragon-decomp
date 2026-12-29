@@ -13,13 +13,13 @@ u64 __osInsertTimer(Struct_D_801343C0 *arg0) {
     u64 val;
     int saved;
     saved = __osDisableInt();
-    node = (*((Struct_D_801343C0**)((char*)(D_801343C0))));
+    node = (*((Struct_D_801343C0**)((char*)(__osTimerQueue))));
     val = (arg0->unk10);
-    for (; node != D_801343C0 && val > (node->unk10); node = (*((Struct_D_801343C0**)((char*)(node))))) {
+    for (; node != __osTimerQueue && val > (node->unk10); node = (*((Struct_D_801343C0**)((char*)(node))))) {
         val -= (node->unk10);
     }
     (arg0->unk10) = val;
-    if (node != D_801343C0) {
+    if (node != __osTimerQueue) {
         (node->unk10) -= val;
     }
     (*((Struct_D_801343C0**)((char*)(arg0)))) = node;

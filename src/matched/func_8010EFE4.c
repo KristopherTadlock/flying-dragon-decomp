@@ -11,7 +11,7 @@
 
 
 void func_8010EFE4(char *s, int x, int y) {
-    func_80114B10(s, func_8010F810, func_8010F7E0, 7);
+    __alBusInit(s, func_8010F810, func_8010F7E0, 7);
     (*((s32*)((char*)(s)+0x14))) = 0;
     (*((s32*)((char*)(s)+0x18))) = y;
     (*((s32*)((char*)(s)+0x1C))) = x;

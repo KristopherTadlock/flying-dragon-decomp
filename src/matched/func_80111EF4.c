@@ -5,7 +5,7 @@
 #include "prototypes.h"
 typedef struct { char pad[0x20]; unsigned char *unk20; char pad2[0xD]; unsigned char unk31; } A;
 typedef struct { char pad[0x60]; unsigned char *unk60; } B;
-unsigned char func_80111EF4(A *a, B *b) {
+unsigned char __alSeqpVoicePan(A *a, B *b) {
     int v;
     v = a->unk20[0xC] + b->unk60[a->unk31 * 16 + 7] - 0x40;
     if (v <= 0) {

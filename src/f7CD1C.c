@@ -4,16 +4,16 @@
 #include "prototypes.h"
 void __alUnlink_func_80112F60(char*);
 void __alLink_func_80112F60(char*,char**);
-void func_80111974_func_80113064(char*,s32);
-void func_80113064_func_801130D4(char*);
+void __alSeqpResetChannel_func_80113064(char*,s32);
+void __alSeqpResetChannels_func_801130D4(char*);
 void* alHeapAlloc_func_801130D4(s32,s32,char*,u32,u32);
 void __alEvtqNew_func_801130D4(char*,char*,s32);
-void func_8011293C_func_801130D4(void);
-void func_80113260_func_801130D4(char*,char*);
+void __alCSeqpHandler_func_801130D4(void);
+void __alSynAddPlayer_func_801130D4(char*,char*);
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f7CD1C/func_8011211C.s")
+#pragma GLOBAL_ASM("asm/nonmatchings/f7CD1C/__alCSeqpProcessEvent.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f7CD1C/func_8011293C.s")
+#pragma GLOBAL_ASM("asm/nonmatchings/f7CD1C/__alCSeqpHandler.s")
 
 /* Converted wave180 w1 tranche 10: local struct/extern views replaced
    by shared headers; unanchored/named fields via canonical unkXX or
@@ -21,7 +21,7 @@ void func_80113260_func_801130D4(char*,char*);
 
 
 
-void func_80112F60(char *a0, char *a1)
+void __alCSeqpFlushEvents(char *a0, char *a1)
 {
     Struct_D_80129F40 *n;
     Struct_D_80129F40 *next;
@@ -50,11 +50,11 @@ void func_80112F60(char *a0, char *a1)
    byte-offset exception views. Local prototypes kept. */
 
 
-void func_80113064(char *arg0) {
+void __alSeqpResetChannels(char *arg0) {
     int i;
     for (i = 0; i < (*((u8*)((char*)(arg0)+0x34))); i++) {
         (*((s32*)((char*)(((char*)((*((Struct_D_801224CC**)((char*)(arg0)+0x60))))+(i)*16))))) = 0;
-        func_80111974_func_80113064(arg0, i);
+        __alSeqpResetChannel_func_80113064(arg0, i);
     }
 }
 
@@ -74,7 +74,7 @@ void alCSeqpNew(char *arg0, char *arg1) {
     temp = (*((s32*)((char*)(arg1)+0xC)));
     (*((s32*)((char*)(arg0)+0x20))) = 0;
     (*((s32*)((char*)(arg0)+0x18))) = 0;
-    (*((s32*)((char*)(arg0)+0x14))) = (*((s32*)&D_801342F0));
+    (*((s32*)((char*)(arg0)+0x14))) = (*((s32*)&__alSynth));
     (*((s16*)((char*)(arg0)+0x30))) = 0xFF;
     (*((s32*)((char*)(arg0)+0x24))) = 0x1E8;
     (*((s32*)((char*)(arg0)+0x28))) = 0;
@@ -92,7 +92,7 @@ void alCSeqpNew(char *arg0, char *arg1) {
     (*((s16*)((char*)(arg0)+0x38))) = 9;
     (*((u8*)((char*)(arg0)+0x34))) = (*((u8*)((char*)(arg1)+0x8)));
     (*((s32*)((char*)(arg0)+0x60))) = (int)alHeapAlloc_func_801130D4(0, 0, temp, (*((u8*)((char*)(arg1)+0x8))), 0x10);
-    func_80113064_func_801130D4(arg0);
+    __alSeqpResetChannels_func_801130D4(arg0);
     p = alHeapAlloc_func_801130D4(0, 0, temp, (*((s32*)((char*)(arg1)))), 0x38);
     (*((void**)((char*)(arg0)+0x6C))) = 0;
     i = 0;
@@ -109,7 +109,7 @@ void alCSeqpNew(char *arg0, char *arg1) {
     (*((s32*)((char*)(arg0)+0x68))) = 0;
     __alEvtqNew_func_801130D4(((char*)((char*)(arg0)+0x48)), alHeapAlloc_func_801130D4(0, 0, temp, (*((s32*)((char*)(arg1)+0x4))), 0x1C), (*((s32*)((char*)(arg1)+0x4))));
     (*((s32*)((char*)(arg0)))) = 0;
-    (*((void**)((char*)(arg0)+0x8))) = (void *)func_8011293C_func_801130D4;
+    (*((void**)((char*)(arg0)+0x8))) = (void *)__alCSeqpHandler_func_801130D4;
     (*((void**)((char*)(arg0)+0x4))) = arg0;
-    func_80113260_func_801130D4((*((s32*)&D_801342F0)), arg0);
+    __alSynAddPlayer_func_801130D4((*((s32*)&__alSynth)), arg0);
 }

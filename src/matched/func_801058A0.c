@@ -6,7 +6,7 @@
 #include "globals.h"
 #include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
-void func_801058A0(void) {
+void __osContBuildReadCmd(void) {
     Struct_D_8012AB10 *q = ((Struct_D_8012AB10*)((char*)(&D_8020E8E0)));
     Struct_D_8012AB10 local;
     int i;

@@ -2,7 +2,7 @@
 #include "structs.h"
 #include "globals.h"
 #include "prototypes.h"
-s32 func_8010E340_func_80106BE0(char*);
+s32 __osPfsVerifyId_func_80106BE0(char*);
 s32 __osPfsReadRam_func_80106BE0(s32, s32, s32, void*);
 
 /* Converted wave182 w1 tranche 12: typed reconstruction; local
@@ -17,7 +17,7 @@ s32 osPfsFindFile(Struct_80106BE0A *arg0, u16 arg1, s32 arg2, char *arg3, char *
     if (!(arg0->unk0 & 1)) {
         return 5;
     }
-    ret = func_8010E340_func_80106BE0(arg0);
+    ret = __osPfsVerifyId_func_80106BE0(arg0);
     if (ret != 0) {
         return ret;
     }

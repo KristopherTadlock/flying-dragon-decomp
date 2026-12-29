@@ -28,16 +28,16 @@ void osInitialize(void){
  temp=__osGetSR();
  __osSetSR(temp|0x20000000);
  __osSetFpcCsr(0x01000800);
- while(func_8010CC10(0x1FC007FC,&sp34)){}
- while(func_8010CC60(0x1FC007FC,sp34|8)){}
+ while(__osSiReadIo(0x1FC007FC,&sp34)){}
+ while(__osSiWriteIo(0x1FC007FC,sp34|8)){}
  *(Struct_80104F60S*)0x80000000=*(Struct_80104F60S*)__osException;
  *(Struct_80104F60S*)0x80000080=*(Struct_80104F60S*)__osException;
  *(Struct_80104F60S*)0x80000100=*(Struct_80104F60S*)__osException;
  *(Struct_80104F60S*)0x80000180=*(Struct_80104F60S*)__osException;
  osWritebackDCache(0x80000000,0x190);
  osInvalICache(0x80000000,0x190);
- func_8010CCB0();
- func_8010CD10(4,&sp30);
+ __osInitTLB();
+ osPiReadIo(4,&sp30);
  sp30&=~0xF;
  if(sp30){ D_80134290.ll=sp30; }
  pair.ll=func_8010CED8(D_80134290.ll,3);
