@@ -1,13 +1,15 @@
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"
+void func_800BE2F8_func_800BE384(s32, s32);
 
 /* Converted wave180 w1 tranche 10: local struct/extern views replaced
    by shared headers; unanchored/named fields via canonical unkXX or
    byte-offset exception views. Local prototypes kept. */
 
-int func_800BE210(int, int);
-void func_800BE2F8(int, int);
+
+
 int func_800BE384(void) {
     int a0;
     a0 = 0xFF;
@@ -30,7 +32,7 @@ int func_800BE384(void) {
         }
         if (a0 != 0xFF) {
             if (func_800BE210(a0, (*((s32*)((char*)(D_80209204)))) - 9) == 0) {
-                func_800BE2F8(a0, (*((s32*)((char*)(D_80209204)))) - 9);
+                func_800BE2F8_func_800BE384(a0, (*((s32*)((char*)(D_80209204)))) - 9);
             }
         }
     }

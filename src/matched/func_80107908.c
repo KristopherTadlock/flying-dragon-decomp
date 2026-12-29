@@ -4,8 +4,9 @@
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
-int func_8010EE20(int);
+
 
 void func_80107908(int count, unsigned char *dst) {
     register unsigned char *p = dst;

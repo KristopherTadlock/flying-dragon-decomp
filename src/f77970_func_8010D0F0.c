@@ -1,20 +1,22 @@
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"
+u32 func_80104C50_func_8010D0F0(u32);
 
 /* Converted wave180 w1 tranche 10: local struct/extern views replaced
    by shared headers; unanchored/named fields via canonical unkXX or
    byte-offset exception views. Local prototypes kept. */
 
 extern unsigned int osRomBase;
-unsigned int func_80104C50();
+
 int func_8010D0F0(int dir, unsigned int dev, void *dram, unsigned int size) {
     register unsigned int st;
     st = (*((volatile u32*)((char*)(((char *)0xA4600000))+0x10)));
     while (st & 3) {
         st = (*((volatile u32*)((char*)(((char *)0xA4600000))+0x10)));
     }
-    (*((volatile u32*)((char*)(((char *)0xA4600000))))) = func_80104C50(dram);
+    (*((volatile u32*)((char*)(((char *)0xA4600000))))) = func_80104C50_func_8010D0F0(dram);
     (*((volatile u32*)((char*)(((char *)0xA4600000))+0x4))) = (osRomBase | dev) & 0x1FFFFFFF;
     switch (dir) {
     case 0:

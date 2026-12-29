@@ -1,12 +1,14 @@
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"
+void func_801116FC_func_8010AF80(void*,s16*,s32);
 
 /* Converted wave180 w1 tranche 10: local struct/extern views replaced
    by shared headers; unanchored/named fields via canonical unkXX or
    byte-offset exception views. Local prototypes kept. */
 
-extern void func_801116FC_func_8010AF80(void *, Struct_D_801224CC *, int);
+
 void func_8010AF80(Struct_D_80208FB4 *arg0) {
     Struct_D_801224CC local;
     Struct_D_80208FA4 *base;

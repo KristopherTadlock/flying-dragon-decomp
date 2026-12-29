@@ -1,5 +1,11 @@
-#include "common.h"
+#include "types.h"
+#include "structs.h"
+#include "prototypes.h"
 
+/* Wave181 w1: prototypes.h adopted (local prototypes dropped);
+   local typedefs/externs remain (not converted to shared
+   headers), so this file is piece-context only: gen_src
+   strips includes/duplicate typedefs and renames local types. */
  
 typedef struct Elem_func_8010F810 {
     char pad0[4];
@@ -11,7 +17,7 @@ typedef struct A_func_8010F810 {
     char pad18[4];
     Elem_func_8010F810 **unk1C;
 } A_func_8010F810;
-u32 *func_8010F810(A_func_8010F810 *arg0, s32 arg1, u32 arg2, s32 arg3, u32 *arg4) {
+u32 *func_8010F810_func_8010F810(A_func_8010F810 *arg0, s32 arg1, u32 arg2, s32 arg3, u32 *arg4) {
     s32 i;
     u32 *ptr;
     u32 *ret;

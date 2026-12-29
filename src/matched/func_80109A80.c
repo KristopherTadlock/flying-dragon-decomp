@@ -4,8 +4,9 @@
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
-void func_801116FC();
+
 
 void func_80109A80(char *a0, int a1) {
     char msg[16];

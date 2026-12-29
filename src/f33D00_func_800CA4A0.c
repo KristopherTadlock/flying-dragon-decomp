@@ -1,5 +1,11 @@
-#include "common.h"
+#include "types.h"
+#include "structs.h"
+#include "prototypes.h"
 
+/* Wave181 w1: prototypes.h adopted (local prototypes dropped);
+   local typedefs/externs remain (not converted to shared
+   headers), so this file is piece-context only: gen_src
+   strips includes/duplicate typedefs and renames local types. */
 typedef struct {
     char pad[0x54];
     int unk54;
@@ -25,7 +31,7 @@ typedef struct {
 extern T_func_800CA4A0 *D_801224C0_func_800CA4A0;
 extern S_func_800CA4A0 D_8020B780_func_800CA4A0;
 extern S_func_800CA4A0 D_8020BBDC_func_800CA4A0;
-int func_800CA4A0(U_func_800CA4A0 *arg0) {
+int func_800CA4A0_func_800CA4A0(U_func_800CA4A0 *arg0) {
     T_func_800CA4A0 *v0;
     S_func_800CA4A0 *v1;
     v0 = arg0->unk70;

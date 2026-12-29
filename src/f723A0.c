@@ -1,15 +1,24 @@
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"
+s32 func_80102070_func_801077A0(Struct_D_80129F40*,s32*,s32);
+s32 func_8010DA00_func_801077A0(s32, void*);
+void func_8010DB00_func_801077A0();
+s32 func_8010DB44_func_801077A0(void);
+s32 func_8010EE20_func_80107908(s32);
+void func_80107908_func_80107A14(s32, u8*);
+s32 func_8010E940_func_80107A14(s32, s32, s32, void*);
+s32 func_8010EB70_func_80107A14(char*,u8);
 
 /* Converted wave180 w1 tranche 10: local struct/extern views replaced
    by shared headers; unanchored/named fields via canonical unkXX or
    byte-offset exception views. Local prototypes kept. */
 
-void func_8010DB00_func_801077A0();
-void func_8010DA00(int, Struct_D_8016B468 *);
-void func_80102070(int, int, int);
-void func_8010DB44_func_801077A0();
+
+
+
+
 void *memset(void *, int, int);
 int func_801077A0(Struct_D_8012C3C4 *s, int a1) {
     int dummy[2];
@@ -26,10 +35,10 @@ int func_801077A0(Struct_D_8012C3C4 *s, int a1) {
         i++;
     }
     D_8020E920 = 0xFE;
-    func_8010DA00(1, ((char*)&D_8020E970 + ((s->unk8)) * 64));
-    func_80102070((s->unk4), 0, 1);
-    func_8010DA00(0, ((char*)&D_8020E970 + ((s->unk8)) * 64));
-    func_80102070((s->unk4), 0, 1);
+    func_8010DA00_func_801077A0(1, ((char*)&D_8020E970 + ((s->unk8)) * 64));
+    func_80102070_func_801077A0((s->unk4), 0, 1);
+    func_8010DA00_func_801077A0(0, ((char*)&D_8020E970 + ((s->unk8)) * 64));
+    func_80102070_func_801077A0((s->unk4), 0, 1);
     ret = p[2] & 0xC0;
     if (ret == 0) {
         if (a1 == 0) {
@@ -46,7 +55,7 @@ int func_801077A0(Struct_D_8012C3C4 *s, int a1) {
    by shared headers; unanchored/named fields via canonical unkXX or
    byte-offset exception views. Local prototypes kept. */
 
-int func_8010EE20(int);
+
 
 void func_80107908(int count, unsigned char *dst) {
     register unsigned char *p = dst;
@@ -57,7 +66,7 @@ void func_80107908(int count, unsigned char *dst) {
     ((u8*)((char*)(&(buf))))[2] = 1;
     ((u8*)((char*)(&(buf))))[3] = 3;
     ((u8*)((char*)(&(buf))))[4] = 0xc0;
-    ((u8*)((char*)(&(buf))))[5] = func_8010EE20(1536) | 0xc000;
+    ((u8*)((char*)(&(buf))))[5] = func_8010EE20_func_80107908(1536) | 0xc000;
     if (count != 0) for (i = 0; i < count; i++) {
         *p++ = 0;
     }
@@ -70,9 +79,9 @@ void func_80107908(int count, unsigned char *dst) {
    by shared headers; unanchored/named fields via canonical unkXX or
    byte-offset exception views. Local prototypes kept. */
 
-int func_8010EB70(char *, int);
-int func_8010E940(int, int, int, unsigned char *);
-void func_80107908_func_80107A14(int, unsigned char *);
+
+
+
 int func_80107A14(int a0, char *s, int a2) {
     int v;
     unsigned char buf[0x20];
@@ -80,17 +89,17 @@ int func_80107A14(int a0, char *s, int a2) {
     (*((s32*)((char*)(s)+0x8))) = a2;
     (*((u8*)((char*)(s)+0x65))) = 0xFF;
     (*((s32*)((char*)(s)))) = 0;
-    v = func_8010EB70(s, 0xFE);
-    if (v == 2) v = func_8010EB70(s, 0x80);
+    v = func_8010EB70_func_80107A14(s, 0xFE);
+    if (v == 2) v = func_8010EB70_func_80107A14(s, 0x80);
     if (v != 0) return v;
-    v = func_8010E940(a0, a2, 0x400, buf);
+    v = func_8010E940_func_80107A14(a0, a2, 0x400, buf);
     if (v == 2) v = 4;
     if (v != 0) return v;
     if (buf[0x1F] == 0xFE) return 0xB;
-    v = func_8010EB70(s, 0x80);
+    v = func_8010EB70_func_80107A14(s, 0x80);
     if (v == 2) v = 4;
     if (v != 0) return v;
-    v = func_8010E940(a0, a2, 0x400, buf);
+    v = func_8010E940_func_80107A14(a0, a2, 0x400, buf);
     if (v == 2) v = 4;
     if (v != 0) return v;
     if (buf[0x1F] != 0x80) return 0xB;

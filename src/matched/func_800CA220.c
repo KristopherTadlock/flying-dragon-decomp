@@ -4,14 +4,15 @@
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
-void func_8009A674(u16, s16, s16);
-void func_8009A904(s16, s16);
-void func_8009AAAC(u16, s16, s16, s16, s16, s16);
-void func_8009AB54(s32, s32);
-void func_8009AB68(s16);
-void func_800AF450(s16, s32, s32);
-void func_800AF820(s16);
+
+
+
+
+
+
+
 void func_800CA220(char *arg0, s32 arg1, Struct_D_80122450 *arg2) {
     if (D_8012A084 != 0) {
         return;

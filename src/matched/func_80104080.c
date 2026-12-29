@@ -4,6 +4,7 @@
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
-int func_8010B2F0(void); void func_8010B310(int);
+ 
 void func_80104080(unsigned char a) { register int s; s = func_8010B2F0(); if (a) (D_801343B4->unk0) |= 0x20; else (D_801343B4->unk0) &= ~0x20; func_8010B310(s); }

@@ -1,3 +1,8 @@
+/* Wave181 w1: prototypes.h adopted (local prototypes dropped);
+   local typedefs/externs remain (not converted to shared
+   headers), so this file is piece-context only: gen_src
+   strips includes/duplicate typedefs and renames local types. */
+#include "prototypes.h"
 typedef struct { unsigned char b0; unsigned char b1; unsigned char b2; unsigned char b3; } R;
 typedef struct { char pad[4]; R *f4; } E;
 typedef struct { char pad[0xC]; E *arr[1]; } T;

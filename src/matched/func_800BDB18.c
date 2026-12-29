@@ -1,8 +1,9 @@
 /* Converted wave179 w1 tranche 9: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted). */
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
-int func_8009B2A4();
+
 int func_800BDB18(int a) { return func_8009B2A4(0, a + 9, a); }

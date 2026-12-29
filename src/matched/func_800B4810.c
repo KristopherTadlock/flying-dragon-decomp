@@ -1,14 +1,15 @@
 /* Converted wave176 w1 tranche 6: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted). */
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
 #define I(p,o) (*(int*)((char*)(p)+(o)))
 #define S(p,o) (*(short*)((char*)(p)+(o)))
 #define B(p,o) (*(unsigned char*)((char*)(p)+(o)))
 
-extern void func_800B7A08(int,int,int,int);
+
 void func_800B4810(void) {
     char pad[16];
     Struct_8020B780 *p;

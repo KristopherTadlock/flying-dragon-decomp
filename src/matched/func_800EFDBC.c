@@ -1,10 +1,11 @@
 /* Converted wave175 w1 tranche 5: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted). */
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
-s32 func_800ED978();
+
 s32 func_800EFDBC(s32 arg0, u16 arg1, u16 arg2, s32 arg3) {
     if (D_8020AD64->unk0 != 0) {
         return 0;

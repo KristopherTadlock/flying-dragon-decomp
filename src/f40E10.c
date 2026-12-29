@@ -1,7 +1,14 @@
-#include "common.h"
+#include "types.h"
+#include "structs.h"
+#include "prototypes.h"
+void func_800A1CF4_func_800D673C();
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f40E10/func_800D6210.s")
 
+/* Wave181 w1: prototypes.h adopted (local prototypes dropped);
+   local typedefs/externs remain (not converted to shared
+   headers), so this file is piece-context only: gen_src
+   strips includes/duplicate typedefs and renames local types. */
 
 
 
@@ -51,9 +58,9 @@ extern u8 D_8020C150_func_800D673C[];
 extern u8 D_8020C158_func_800D673C[];
 extern u8 D_8020C170_func_800D673C[];
 extern u8 D_8020C178_func_800D673C[];
-s32 func_800D69C0();
-void func_800A1CF4_func_800D673C();
-void func_800D673C(A_func_800D673C *arg0, B_func_800D673C *arg1) {
+
+
+void func_800D673C_func_800D673C(A_func_800D673C *arg0, B_func_800D673C *arg1) {
     s32 v;
     C_func_800D673C *c;
     if (D_8020FE80_func_800D673C[0].f54 == 0) {

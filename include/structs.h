@@ -2448,4 +2448,9 @@ typedef struct { s32 unk0; u8 pad[2044]; } Struct_Copy2048_4;
 typedef struct { s32 unk0; s32 unk4; u8 *unk8; s32 unkC; s32 unk10; f32 unk14; s16 unk18; s16 unk1A; } Struct_MidiState;
 typedef struct { s16 unk0; u8 pad_2[2]; s32 unk4; u8 unk8[6]; u8 pad_E[2]; } Struct_MidiOut;
 typedef struct { s32 unk0; s32 unk4; s32 unk8; s16 unkC; u8 pad_E[2]; } Struct_MidiDst;
+/* wave181 w2 proposal: layouts from func_80111EF4 original local structs
+   (A: u8* unk20, u8 unk31; B: u8* unk60). Typed fields restore original
+   addu operand order; byte-offset views and 1208 permuter variants stayed diff1. */
+typedef struct { u8 pad20[0x20]; u8 *unk20; u8 pad28[0xD]; u8 unk31; } Struct_111EF4A;
+typedef struct { u8 pad60[0x60]; u8 *unk60; } Struct_111EF4B;
 #endif

@@ -1,13 +1,15 @@
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"
+void func_800CB6A0_func_800B9C8C(s32, u8*);
 
 /* Converted wave179 w1 tranche 9: local struct/extern views replaced
    by shared headers; unanchored/named fields via canonical unkXX or
    byte-offset exception views. Local prototypes kept. */
 
-void func_800CB6A0_func_800B9C8C(int, char *);
-int func_800B9998(int);
+
+
 void func_800B9C8C(char *arg0, unsigned char arg1, int arg2) {
     char sp[24];
     int i;
@@ -23,7 +25,7 @@ void func_800B9C8C(char *arg0, unsigned char arg1, int arg2) {
 #pragma GLOBAL_ASM("asm/nonmatchings/f2488C/func_800B9D54.s")
 
 /* Converted wave175 w1 tranche 5: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted). */
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
 void func_800B9D90(void) {
     if (D_80209234 & 1) {

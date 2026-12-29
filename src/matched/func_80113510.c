@@ -4,10 +4,11 @@
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
 char;
 
-void func_80107D70(char *); void func_80107DA0(char *, char **);
+ 
 int func_80113510(char *arg0, char **arg1, s16 arg2) { char *node; int pad; int ret=0;
  node=(*((char**)((char*)(arg0)+0x14))); if(node!=0){*arg1=node; func_80107D70(node); func_80107DA0(node,&(*((char**)((char*)(arg0)+0xC))));}
  else if((node=(*((char**)((char*)(arg0)+0x4))))!=0){*arg1=node; func_80107D70(node); func_80107DA0(node,&(*((char**)((char*)(arg0)+0xC))));}

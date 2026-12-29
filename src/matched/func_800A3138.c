@@ -4,11 +4,12 @@
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
-void func_800AFCA0(Struct_801224C0 *, int, int);
-void func_800B06C0(Struct_801224C0 *, int, int);
-void func_800B085C(Struct_801224C0 *);
-void func_800B103C(Struct_801224C0 *);
+
+
+
+
 void func_800A3138(void) {
     Struct_801224C0 *s;
     Struct_D_8012C3C4 temp;

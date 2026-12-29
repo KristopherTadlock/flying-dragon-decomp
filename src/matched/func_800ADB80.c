@@ -4,6 +4,7 @@
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
 short *func_800ADB80(Struct_D_801342CC *s, int a1, int a2, unsigned short a3) {
     Struct_D_80129F40 *inner;

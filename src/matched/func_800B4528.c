@@ -4,22 +4,23 @@
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
-void func_800B7DBC();
-void func_800B8B6C();
-void func_800B6688();
-void func_800B6898();
-void func_800B4C64();
-void func_800B4810();
-void func_800B7DFC();
-void func_800B7A08();
-void func_800B7994();
-void func_800B4ADC();
-void func_800B4BBC();
-void func_800B4FB8();
-void func_800B4F0C();
-void func_800B6460();
-void func_800B51B4();
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 void func_800B4528(void) {
     char *p;
     if (D_8020C038 != 0) p = ((char*)&D_8020BBDC); else p = ((char*)&D_8020B780);

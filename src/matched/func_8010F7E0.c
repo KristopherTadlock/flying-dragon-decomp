@@ -4,6 +4,7 @@
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
 int func_8010F7E0(char *p, int a1, int a2) {
     int *arr = (*((s32**)((char*)(p)+0x1C)));

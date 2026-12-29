@@ -4,6 +4,7 @@
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
 void func_800AAD48(int a0, unsigned short a1, unsigned short a2) {
     if (a0 < 2 && a1 < 0x101 && D_8020FF80[a0] != 0) {

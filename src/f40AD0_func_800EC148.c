@@ -1,12 +1,9 @@
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
-
-/* Converted wave180 w1 tranche 10: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted). */
-
+#include "prototypes.h"
 void func_800DF4B0_func_800EC148(void);
-void func_800E0E28_func_800EC148(void);
+void func_800E0E28_func_800EC148();
 void func_800E14C4_func_800EC148(void);
 void func_800E1630_func_800EC148(void);
 void func_800E1D0C_func_800EC148(void);
@@ -50,23 +47,87 @@ void func_800EA010_func_800EC148(void);
 void func_800EA084_func_800EC148(void);
 void func_800EA224_func_800EC148(void);
 void func_800EA34C_func_800EC148(void);
-void func_800EA444_func_800EC148(void);
+void func_800EA444_func_800EC148();
 void func_800EA528_func_800EC148(void);
 void func_800EA614_func_800EC148(void);
 void func_800EA61C_func_800EC148(void);
-void func_800E2BE4_func_800EC148(void);
 void func_800EABD4_func_800EC148(void);
 void func_800EAC08_func_800EC148(void);
 void func_800EAC10_func_800EC148(void);
-void func_800E2BE4_func_800EC148(void);
 void func_800EAEF8_func_800EC148(void);
+void func_800EB9F8_func_800EC148(void);
 void func_800EBB54_func_800EC148(void);
 void func_800EBB9C_func_800EC148(void);
 void func_800EBBFC_func_800EC148(void);
-void func_800EB9F8_func_800EC148(void);
 void func_800EBC94_func_800EC148(void);
 void func_800EBDF4_func_800EC148(void);
 void func_800EBE64_func_800EC148(void);
+
+/* Converted wave180 w1 tranche 10: local typedefs/externs replaced by
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 void func_800EC148(void) {
     short v1;
     switch (D_8020AD64->unk14) {

@@ -1,17 +1,24 @@
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"
+s32 func_80098E70_func_800A2A18(s32);
+void func_80098E8C_func_800A2A18();
+void func_800A1870_func_800A2A18(void);
+void func_800A1CF4_func_800A2A18();
+void func_800A4F5C_func_800A2A18(void);
+void func_800A5D14_func_800A2A18(void);
 
 /* Converted wave180 w1 tranche 10: local struct/extern views replaced
    by shared headers; unanchored/named fields via canonical unkXX or
    byte-offset exception views. Local prototypes kept. */
 
-void func_80098E8C_func_800A2A18(void);
-void func_800A1870_func_800A2A18(void);
-void func_800A1CF4_func_800A2A18(Struct_8020FE80 *);
-void func_800A4F5C_func_800A2A18(void);
-void func_800A5D14_func_800A2A18(void);
-void func_80098E70_func_800A2A18(int);
+
+
+
+
+
+
 void func_800A2A18(void) {
     int local;
     local = D_8012312C;

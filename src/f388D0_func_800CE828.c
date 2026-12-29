@@ -1,16 +1,23 @@
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"
+s32 func_80098B28_func_800CE828(void);
+u8 func_800CE6C8_func_800CE828(void);
+void func_800CE6F4_func_800CE828(void);
+void func_800CE730_func_800CE828(void);
+void func_800CE7CC_func_800CE828(void);
+void func_800CFC40_func_800CE828(void);
 
 /* Converted wave177 w1 tranche 7: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted). */
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
-void func_800CE6F4_func_800CE828();
-void func_800CE730_func_800CE828();
-void func_800CE7CC_func_800CE828();
-s32 func_800CE6C8_func_800CE828();
-s32 func_80098B28();
-void func_800CFC40_func_800CE828();
+
+
+
+
+
+
 void func_800CE828(void) {
     s32 v;
     switch (D_8020AD60->unk1C0) {
@@ -46,7 +53,7 @@ void func_800CE828(void) {
         break;
     case 7:
         func_800CE6F4_func_800CE828();
-        v = func_80098B28() & 0x3F;
+        v = func_80098B28_func_800CE828() & 0x3F;
         if (v < 8) {
             D_8020AD60->unk1D8 = v + 8;
         } else {

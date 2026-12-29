@@ -1,16 +1,17 @@
 /* Converted wave172 w1 tranche 2: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted). */
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
-void func_800CE624(void);
-void func_800CF1DC(Struct_801224C0 *);
-void func_800CFD68(s16, s32);
-void func_800D2A08(Struct_801224C0 *);
-void func_800D3438(Struct_801224C0 *);
-void func_800D35CC(void);
-void func_800D36D4(void);
+
+
+
+
+
+
+
 void func_800CEF48(void) {
     s32 x = D_8020FED8;
     if (x == 1 && D_8020C104 == 0 && D_8020C080 < 2 && D_8020C0C0 == 2) {

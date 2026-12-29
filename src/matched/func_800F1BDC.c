@@ -1,8 +1,9 @@
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
-int func_800D04A8(void);
-void func_800ED978(int);
+#include "prototypes.h"  /* wave181 w1: local prototypes dropped */
+
+
 
 int func_800F1BDC(void) {
     int a;

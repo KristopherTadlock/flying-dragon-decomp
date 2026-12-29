@@ -1,11 +1,18 @@
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"
+void func_800CD30C_func_800F7304();
+void func_800CD30C_func_800F73C0();
+void func_800D5F2C_func_800F807C(s32);
+void func_800DC480_func_800F807C(void);
+void func_800DE5E0_func_800F807C(void);
+void func_800DED20_func_800F807C();
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f6068C/func_800F5A8C.s")
 
 /* Converted wave173 w1 tranche 3: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted). */
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
 int func_800F7280(void) {
     if (D_8020AD6C->unk126 != 0) {
@@ -24,9 +31,9 @@ int func_800F7280(void) {
 }
 
 /* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted). */
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
-void func_800CD30C_func_800F7304(int);
+
 int func_800F7304(void) {
     unsigned char *p;
     if (D_8020FED4 != 0) {
@@ -52,9 +59,9 @@ int func_800F7304(void) {
 }
 
 /* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted). */
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
-void func_800CD30C_func_800F73C0();
+
 
 int func_800F73C0(void) {
     unsigned char *p;
@@ -83,12 +90,12 @@ int func_800F73C0(void) {
 #pragma GLOBAL_ASM("asm/nonmatchings/f6068C/func_800F747C.s")
 
 /* Converted wave177 w1 tranche 7: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted). */
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
-void func_800DE5E0_func_800F807C();
-void func_800DED20_func_800F807C();
-void func_800DC480_func_800F807C();
-void func_800D5F2C_func_800F807C();
+
+
+
+
 void func_800F807C(unsigned char arg0) {
     D_8020AD74->unk49 |= 4;
     D_8020AE80 = 0;

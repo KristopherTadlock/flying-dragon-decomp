@@ -1056,3 +1056,21 @@ Overlay1 largest plateau (36554 seed type bug fix
 11.74MB data, bin pool 97%, no compression magic,
 asset directory 52.2% decoded, extraction order
 recorded. Candidates wave180-w1..w6.tar.gz.
+
+Wave 181 (2026-12-28): 0 exact (4th consecutive
+zero). Combined unchanged 1429/1862 (76.7%),
+391388/843124 (46.4%) + 39 asm-documented.
+Prototypes adoption piece-aware: v8 header +
+gen_src aliasing, 517/731 adopted (548 tier1 +
+166 tier2 files), ROM byte-identical; 214 stranded
+in 22 excluded pieces. Header tranche 11: 16/16
+diff<=9 exact incl seq670/cseq11e7c TU mul.s typed
+chain = 981 converted, remaining 36. Permuter
+shallower closers invariant, BA004 24->17, C7E20
+21->20. TU param-declaration-order lever: FEB0
+31->24, FFDC 471->443, envmixer gains. Data:
+131 uncarved jump tables mapped/validated
+(docs/jump-tables.md), strings/charset typed,
+asset directory 52.2%->87.2% decoded
+(docs/asset-directory.md). Overlay1 mid gains
+8/12. Candidates wave181-w1..w6.tar.gz.

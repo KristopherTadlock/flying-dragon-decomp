@@ -4,6 +4,7 @@
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
 u32 *func_80111524(char *a0, int a1, int a2, int a3, int a4) {
     u32 *g = (*((u32* (**)())((char*)((*((char**)((char*)(a0)))))+0x4)))((*((char**)((char*)(a0)))), a1, a2, a3, a4);

@@ -1,11 +1,14 @@
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"
+void func_801116FC_func_801085D0(void*,s16*,s32);
+void func_801116FC_func_80108600(void*,s16*,s32);
 
 /* Converted wave179 w1 tranche 9: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted). */
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
-void func_801116FC_func_801085D0(void *, s16 *, s32);
+
 void func_801085D0(char *arg0) {
     s16 sp18[8];
     sp18[0] = 0x11;
@@ -16,7 +19,7 @@ void func_801085D0(char *arg0) {
    by shared headers; unanchored/named fields via canonical unkXX or
    byte-offset exception views. Local prototypes kept. */
 
-s32 func_8010A44C(); void func_801116FC_func_80108600();
+ 
 
 void func_80108600(char *a0) {
     char msg[16]; s32 count;

@@ -4,6 +4,7 @@
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
 void func_800C08E4(char *arg0, s32 arg1, s32 arg2, char *arg3) {
     (*((s16*)((char*)(arg0)+0x4))) = arg1;

@@ -1,11 +1,14 @@
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"
+s32 func_8009B2A4_func_800CA930();
+s32 func_8009B2A4_func_800CA96C();
 
 /* Converted wave176 w1 tranche 6: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted). */
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
-int func_8009B2A4_func_800CA930();
+
 int func_800CA930(void) {
     func_8009B2A4_func_800CA930(1, 0x2F);
     if (D_8020A808 == 0) {
@@ -15,22 +18,22 @@ int func_800CA930(void) {
 }
 
 /* Converted wave179 w1 tranche 9: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted). */
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
-extern int func_8009B2A4_func_800CA96C(int, int);
+
 int func_800CA96C(char a0) {
     return func_8009B2A4_func_800CA96C(1, 0x2E);
 }
 
 /* Converted wave177 w1 tranche 7: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted). */
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
 int func_800CA994(void) {
     return 0;
 }
 
 /* Converted wave174 w1 tranche 4: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted). */
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
 int func_800CA99C(int arg0) {
     int r;
@@ -43,6 +46,6 @@ int func_800CA99C(int arg0) {
 void func_800CA9C4(void) {}
 
 /* Converted wave177 w1 tranche 7: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted). */
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
 void func_800CA9CC(int a) {}

@@ -4,19 +4,20 @@
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
-extern void func_800CEA90();
-extern void func_800CEB18();
-extern void func_800CED3C();
-extern void func_800CEE30();
-extern void func_800CEF48();
-extern void func_800CF1EC();
-extern void func_800CF308();
-extern void func_800CF40C();
-extern void func_800CF7D0();
-extern void func_800CF924();
-extern void func_800CFAC8();
-extern void func_800CFC08();
+
+
+
+
+
+
+
+
+
+
+
+
 void func_800CFC40(void) {
     switch ((D_8020AD60->unk1C0)) {
     case 0: func_800CEA90(); break;

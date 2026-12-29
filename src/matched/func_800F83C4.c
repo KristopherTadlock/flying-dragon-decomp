@@ -1,12 +1,13 @@
 /* Converted wave176 w1 proposal (multi-anchor retype; needs b780 unkA0): local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted). */
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
-s32 func_800D60E8(s32, Struct_801224C0 *, s32 *, Struct_8020B780 **);
-void func_800D6210(s16 *, s8, s8, s32);
-f32 func_801021B0(f32);
+
+
+
 void func_800F83C4(s32 arg0) {
     s32 v0; s32 a0b; Struct_801224C0 *p;
     D_8020AD70->unk76 &= 0xEF;

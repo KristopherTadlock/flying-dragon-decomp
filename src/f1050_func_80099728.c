@@ -1,12 +1,14 @@
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"
+void func_80097A98_func_80099728();
 
 /* Converted wave180 w1 tranche 10: local struct/extern views replaced
    by shared headers; unanchored/named fields via canonical unkXX or
    byte-offset exception views. Local prototypes kept. */
 
-void func_80097A98_func_80099728();
+
 #define MAX(a, b) ((a) < (b) ? (b) : (a))
 void func_80099728(s32 arg0) {
     f32 t;

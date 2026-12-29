@@ -4,9 +4,10 @@
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
-int func_8011CBAC();
-int func_8011CC2C();
+
+
 int func_800B035C(char *arg0) {
     int ret;
     if ((*((s32*)((char*)(arg0)+0x10))) == 0) {

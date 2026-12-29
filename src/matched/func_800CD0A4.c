@@ -4,8 +4,9 @@
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
-void func_800A1CF4(char *);
+
 void func_800CD0A4(s32 arg0, s32 arg1) {
     s32 v;
     if ((*((s32*)((char*)(&D_8020FE80)+0x54))) != 0) {

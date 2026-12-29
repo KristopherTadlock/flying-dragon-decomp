@@ -1,9 +1,10 @@
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"
 
 /* Converted wave180 w1 tranche 10: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted). */
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
 float func_800F5500(float arg0, float arg1) {
     float d;

@@ -1,18 +1,23 @@
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"
+void* func_80107BB0_func_8010F1BC(s32,s32,char*,u32,u32);
+s32 func_80110894_func_8010F1BC(char*,s32,void*);
+void func_80110E8C_func_8010F1BC(void);
+void func_80114B10_func_8010F1BC(char*,s32,s32,s32);
 
 /* Converted wave180 w1 tranche 10: local struct/extern views replaced
    by shared headers; unanchored/named fields via canonical unkXX or
    byte-offset exception views. Local prototypes kept. */
 
-void func_80114B10_func_8010F1BC(void*,void*,void*,int); void *func_80107BB0(int,int,int,int,int);
-extern void func_80110E8C_func_8010F1BC(void); extern void func_80110894_func_8010F1BC(void);
+ 
+ 
 
 void func_8010F1BC(char *a0, int a1)
 {
  func_80114B10_func_8010F1BC(a0, func_80110E8C_func_8010F1BC, func_80110894_func_8010F1BC, 4);
- (*((void**)((char*)(a0)+0x14))) = func_80107BB0(0, 0, a1, 1, 0x50);
+ (*((void**)((char*)(a0)+0x14))) = func_80107BB0_func_8010F1BC(0, 0, a1, 1, 0x50);
  (*((s32*)((char*)(a0)+0x38)))=1;
  (*((s32*)((char*)(a0)+0x48)))=0;
  (*((s16*)((char*)(a0)+0x1A)))=1;

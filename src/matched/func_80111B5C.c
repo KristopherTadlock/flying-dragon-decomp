@@ -4,12 +4,13 @@
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
-extern void func_80107D70(char *n);
-extern void func_80107DA0(char *n, void *p);
-extern void func_80115E20(void *a, char *b, int c);
-extern void func_801133E0(void *a, char *b, int c, int d);
-extern void func_801116FC(void *a, char *b, int c);
+
+
+
+
+
 void func_80111B5C(char *arg0, char *arg1, int a2) {
     char *sub = (*((char**)((char*)(arg1)+0x10)));
     char local[12];

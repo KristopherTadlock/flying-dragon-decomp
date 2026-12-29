@@ -4,12 +4,13 @@
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
-extern int func_8010B2F0(void);
-extern void func_8010B310(int);
-extern void func_8010B99C(void *);
-extern int func_8010BAE4(char *);
-extern void func_80104320(int);
+
+
+
+
+
 int func_8010BC80(char *arg0, int arg1, int arg2) {
     register int saved;
     register int v;

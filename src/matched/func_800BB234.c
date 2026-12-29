@@ -1,10 +1,11 @@
 /* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted). */
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
-int func_800BAEC4(int);
+
 int func_800BB234(void) {
     unsigned char *p; int i; unsigned short sum; int a2;
     if (D_8020C038 == 0) a2 = D_8020FFDC; else a2 = D_8020FFE8; i = 0; sum = 0; p = (unsigned char *)&D_8020FE80 + (D_8020C038 << 5); for (; i != 0x20; i += 4) { sum += p[0x14] + p[0x15] + p[0x16] + p[0x17]; p += 4; }

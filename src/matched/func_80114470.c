@@ -4,6 +4,7 @@
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
 int func_80114470(Struct_D_801342D0 *arg0, int arg1, int *arg2) {
     register int status; register int domain; Struct_D_801342D0 *prev;

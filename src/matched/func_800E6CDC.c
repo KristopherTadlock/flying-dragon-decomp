@@ -1,12 +1,13 @@
 /* Converted wave174 w1 tranche 4: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted). */
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
-int func_800D6020(void);
-int func_800F286C(int);
-void func_800ED978(int);
+
+
+
 int func_800E6CDC(void) {
     if (func_800D6020() == 0) {
         if (D_8020AD5C->unk4 == 255 || D_8020AD5C->unk4 == 8) {

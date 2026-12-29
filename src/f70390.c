@@ -1,15 +1,21 @@
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"
+void func_801058A0_func_80105790(void);
+s32 func_80102070_func_80105790(Struct_D_80129F40*,s32*,s32);
+s32 func_8010DA00_func_80105790(s32, void*);
+void func_8010DB00_func_80105790();
+s32 func_8010DB44_func_80105790(void);
 
 /* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted). */
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
-void func_8010DB00_func_80105790();
-void func_8010DB44_func_80105790(void);
-void func_801058A0_func_80105790(void);
-int func_8010DA00_func_80105790(int, char *);
-void func_80102070_func_80105790();
+
+
+
+
+
 int func_80105790(int a) {
     int r;
     func_8010DB00_func_80105790(a);

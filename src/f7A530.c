@@ -1,5 +1,14 @@
-#include "common.h"
+#include "types.h"
+#include "structs.h"
+#include "prototypes.h"
+void func_8010FB04_func_8010F930(void);
+void func_8010FFDC_func_8010F930(void);
+void func_80115780_func_8010F930(u8*, u8*, s32);
 
+/* Wave181 w1: prototypes.h adopted (local prototypes dropped);
+   local typedefs/externs remain (not converted to shared
+   headers), so this file is piece-context only: gen_src
+   strips includes/duplicate typedefs and renames local types. */
  
 typedef struct C_func_8010F930 {
     s32 unk0;
@@ -31,10 +40,10 @@ typedef struct A_func_8010F930 {
     s32 unk40;
     s32 unk44;
 } A_func_8010F930;
-void func_8010FFDC(void);
-void func_8010FB04(void);
-void func_80115780(void *, s32, s32);
-void func_8010F930(A_func_8010F930 *arg0, s32 arg1, B_func_8010F930 *arg2) {
+
+
+
+void func_8010F930_func_8010F930(A_func_8010F930 *arg0, s32 arg1, B_func_8010F930 *arg2) {
     switch (arg1) {
     case 5:
         arg0->unk28 = arg2;
@@ -42,14 +51,14 @@ void func_8010F930(A_func_8010F930 *arg0, s32 arg1, B_func_8010F930 *arg2) {
         arg0->unk38 = 0;
         switch (arg2->unk8) {
         case 0: {
-            arg0->unk4 = func_8010FFDC;
+            arg0->unk4 = func_8010FFDC_func_8010F930;
             arg0->unk28->unk4 = (arg0->unk28->unk4 / 9) * 9;
             arg0->unk2C = (arg0->unk28->unk10->unk0 << 4) * arg0->unk28->unk10->unk4;
             if (arg0->unk28->unkC != 0) {
                 arg0->unk1C = arg0->unk28->unkC->unk0;
                 arg0->unk20 = arg0->unk28->unkC->unk4;
                 arg0->unk24 = arg0->unk28->unkC->unk8;
-                func_80115780((char *)arg0->unk28->unkC + 0xC, arg0->unk18, 0x20);
+                func_80115780_func_8010F930((char *)arg0->unk28->unkC + 0xC, arg0->unk18, 0x20);
             } else {
                 arg0->unk24 = 0;
                 arg0->unk20 = 0;
@@ -58,7 +67,7 @@ void func_8010F930(A_func_8010F930 *arg0, s32 arg1, B_func_8010F930 *arg2) {
         }
         break;
         case 1: {
-            arg0->unk4 = func_8010FB04;
+            arg0->unk4 = func_8010FB04_func_8010F930;
             if (arg0->unk28->unkC != 0) {
                 arg0->unk1C = arg0->unk28->unkC->unk0;
                 arg0->unk20 = arg0->unk28->unkC->unk4;

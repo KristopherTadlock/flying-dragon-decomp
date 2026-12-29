@@ -1,3 +1,8 @@
+/* Wave181 w1: prototypes.h adopted (local prototypes dropped);
+   local typedefs/externs remain (not converted to shared
+   headers), so this file is piece-context only: gen_src
+   strips includes/duplicate typedefs and renames local types. */
+#include "prototypes.h"
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;
@@ -11,13 +16,13 @@ typedef struct { u16 f0; char pad[2]; void *f4; s32 f8; s32 fC; s32 f10; V *f14;
 typedef struct U { char pad[4]; u16 f4; u16 f6; s32 f8; s32 fC; s32 f10; s32 f14; s32 f18; char pad3[0x10]; u16 f1A; char pad4[0x10]; s32 f2C; } U;
 typedef struct { s32 f0; s32 f4; char pad[4]; s32 fC; } W;
 typedef struct { char pad[8]; void *f8; void *fC; void *f10; s32 (*f14)(s32,s32,s32,s32); s32 (*f18)(void*,s32,s32,s32,s32); } S;
-void func_80102070(void *, void *, s32);
-void func_80114280(s32);
-void func_801142E0(void *, s32, s32);
-void func_80114470(void *, s32, s32 *);
-void func_80114610(s32);
-void func_80104470(void *, void *, s32);
-void func_80114660(void);
+
+
+
+
+
+
+
 void func_8010D400(S *s) {
     T *t; void *y; void *x; s32 result; S *s2; s32 flag; W *w; U *u; s32 tmp;
     flag = 0; t = 0; result = 0; s2 = s;

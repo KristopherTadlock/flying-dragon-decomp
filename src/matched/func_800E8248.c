@@ -4,16 +4,17 @@
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
-void func_800E0E28(void);
-void func_800D2574(void);
-int func_800DF81C(void);
-int func_800DFBE8(void);
-int func_800E0354(void);
-int func_800E043C(void);
-int func_800E04EC(void);
-int func_800E696C(void);
-int func_800EE5F4();
+
+
+
+
+
+
+
+
+
 void func_800E8248(void) {
     func_800E0E28();
     if (((D_8020AD5C->unk4) != 0xFF || (D_8020AD64->unk4) != 0x94) &&

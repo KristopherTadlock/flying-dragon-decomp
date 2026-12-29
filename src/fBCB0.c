@@ -1,16 +1,24 @@
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"
+s32 func_80096450_func_800A1760();
+void func_80098BE4_func_800A1760(s16*, s16*, s16*, s16*);
+void func_80096B24_func_800A1870(Struct_D_801288C4*,s32,Struct_8020FE80*);
+void func_800B28A0_func_800A1C10(char*,s32);
+s32 func_8011D2B8_func_800A1C10(s32, u8, s32, s32);
+s32 func_8011D310_func_800A1C10(s32, u8, s32, s32);
+s32 func_8009B2A4_func_800A1EE4();
 
 #pragma GLOBAL_ASM("asm/nonmatchings/fBCB0/func_800A10B0.s")
 
 /* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted).
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped).
    Exception-view casts where the canonical decl differs from the
    local view this function was matched with. */
 
-void func_80096450_func_800A1760(int);
-void func_80098BE4(void *, void *, void *, void *);
+
+
 
 void func_800A1760(int arg0) {
     int a;
@@ -24,19 +32,19 @@ void func_800A1760(int arg0) {
         (*((s32*)&D_8013F970)) &= 0x33F033F0;
         (*((s32*)&D_8013F974)) &= 0x33F033F0;
         (*((s32*)&D_8013F97C)) &= 0x33F033F0;
-        func_80098BE4(((char*)&D_8020AE88), &D_8020AE8A, ((char*)&D_8020AE8C), &D_8020AE8E);
+        func_80098BE4_func_800A1760(((char*)&D_8020AE88), &D_8020AE8A, ((char*)&D_8020AE8C), &D_8020AE8E);
         (*((s32*)&D_8013F970)) = a;
         (*((s32*)&D_8013F974)) = b;
         (*((s32*)&D_8013F97C)) = c;
         return;
     }
-    func_80098BE4(((char*)&D_8020AE88), &D_8020AE8A, ((char*)&D_8020AE8C), &D_8020AE8E);
+    func_80098BE4_func_800A1760(((char*)&D_8020AE88), &D_8020AE8A, ((char*)&D_8020AE8C), &D_8020AE8E);
 }
 
 /* Converted wave177 w1 tranche 7: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted). */
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
-void func_80096B24_func_800A1870(Struct_D_801288C4 *, int, Struct_8020FE80 *);
+
 void func_800A1870(void) {
     int a1;
     D_802082A4 = D_802082BC = D_8013FA24 = 0;
@@ -63,11 +71,11 @@ void func_800A1870(void) {
 #pragma GLOBAL_ASM("asm/nonmatchings/fBCB0/func_800A19F4.s")
 
 /* Converted wave171 w6 pilot: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted). */
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
-int func_8011D310(int, unsigned char, int, int);
-int func_8011D2B8(int, unsigned char, int, int);
-void func_800B28A0_func_800A1C10(Struct_801224C0 *, int);
+
+
+
 void func_800A1C10(int arg0) {
     Struct_801224C0 *p;
     int i;
@@ -75,9 +83,9 @@ void func_800A1C10(int arg0) {
     for (i = 0, p = D_801224C0; i < 2; i++) {
         if (p->unk0 != -1) {
             if (p->unk2C2 == 0) {
-                p->unkC = func_8011D310(i, p->unk284, p->unk4, D_8013FB3C);
+                p->unkC = func_8011D310_func_800A1C10(i, p->unk284, p->unk4, D_8013FB3C);
             } else {
-                p->unkC = func_8011D2B8(i, p->unk284, p->unk4, D_8013FB3C);
+                p->unkC = func_8011D2B8_func_800A1C10(i, p->unk284, p->unk4, D_8013FB3C);
                 D_8013F868 = 1;
             }
             func_800B28A0_func_800A1C10(p, p->unk4);
@@ -87,7 +95,7 @@ void func_800A1C10(int arg0) {
 }
 
 /* Converted wave179 w1 tranche 9: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted). */
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
 void func_800A1CF4(unsigned char *p) {
     int sum;
@@ -104,9 +112,9 @@ void func_800A1CF4(unsigned char *p) {
 #pragma GLOBAL_ASM("asm/nonmatchings/fBCB0/func_800A1D38.s")
 
 /* Converted wave179 w1 tranche 9: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted). */
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
-extern void func_8009B2A4_func_800A1EE4(int, int);
+
 void func_800A1EE4(void) { func_8009B2A4_func_800A1EE4(0, 3); }
 
 #pragma GLOBAL_ASM("asm/nonmatchings/fBCB0/func_800A1F08.s")

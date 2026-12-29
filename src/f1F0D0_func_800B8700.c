@@ -1,12 +1,15 @@
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"
+void func_800AEA3C_func_800B8700(s32*, s32, s32, u16*);
+void func_800B86C0_func_800B8700();
 
 /* Converted wave180 w1 tranche 10: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted). */
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
-void func_800B86C0_func_800B8700(int);
-void func_800AEA3C_func_800B8700(void *, int, int, void *);
+
+
 
 void func_800B8700(int arg0) {
     int v;

@@ -1,10 +1,11 @@
 /* Converted wave171 w6 pilot: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted). */
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
-void func_800A52B0(); void func_80096450(s32); void func_80098E8C(); void func_80103450(s32, s32);
+   
 void func_800A278C(s32 arg0) {
     D_8016B43E = D_8016B438 & 0xFFF;
     if (D_8012A088 != 0) {

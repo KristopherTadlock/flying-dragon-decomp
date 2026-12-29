@@ -4,6 +4,7 @@
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
 void func_800ADAC4(char *arg0, int arg1, int arg2, int arg3, int arg4, unsigned short arg5) {
     int width;

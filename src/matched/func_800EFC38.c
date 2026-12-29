@@ -1,12 +1,13 @@
 /* Converted wave176 w1 tranche 6: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted). */
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
-int func_800F8990();
-void func_800AC384(); void func_800ED978(); void func_8009AAAC();
-void func_800DC480(); void func_800F9300();
+
+  
+ 
 int func_800EFC38(int arg0, unsigned short arg1, unsigned short arg2, unsigned short arg3) {
     D_8020AD64->unk38 = (unsigned char)arg3;
     if (func_800F8990((unsigned short)arg3) == 1) return 0;

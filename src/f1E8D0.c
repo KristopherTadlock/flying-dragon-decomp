@@ -1,6 +1,12 @@
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"
+void func_800AE038_func_800B424C(char*,s16,s16,s16,s16,s16,s16,s16,s16,s16,s16);
+u8 func_800B40E4_func_800B4304(s32, u8*, u8*, u8*);
+void func_800B424C_func_800B4304(s32,s32,s32,char*,u16);
+u8 func_800B40E4_func_800B43D8(s32, u8*, u8*, u8*);
+void func_800B424C_func_800B43D8(s32,s32,s32,char*,u16);
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f1E8D0/func_800B3CD0.s")
 
@@ -69,7 +75,7 @@ unsigned char func_800B40E4(int arg0, unsigned char *arg1, unsigned char *arg2, 
    by shared headers; unanchored/named fields via canonical unkXX or
    byte-offset exception views. Local prototypes kept. */
 
-void func_800AE038();
+
 void func_800B424C(int arg0, int arg1, int arg2, char *arg3, unsigned short arg4) {
     if (arg1 != 0) {
         if (arg0 < arg2) {
@@ -77,7 +83,7 @@ void func_800B424C(int arg0, int arg1, int arg2, char *arg3, unsigned short arg4
         } else {
             arg2++;
         }
-        func_800AE038(((char*)&D_8016B518), (*((s16*)((char*)(arg3)))), (*((s16*)((char*)(arg3)+0x2))), 0x10, 0x10, (*((u8*)((char*)(((char*)&D_8012A820+(arg1)*2))))), (*((u8*)((char*)(((char*)&D_8012A820+(arg1)*2))+0x1))), D_8012A938[arg2], arg4, 0x400, 0x400);
+        func_800AE038_func_800B424C(((char*)&D_8016B518), (*((s16*)((char*)(arg3)))), (*((s16*)((char*)(arg3)+0x2))), 0x10, 0x10, (*((u8*)((char*)(((char*)&D_8012A820+(arg1)*2))))), (*((u8*)((char*)(((char*)&D_8012A820+(arg1)*2))+0x1))), D_8012A938[arg2], arg4, 0x400, 0x400);
     }
 }
 
@@ -85,8 +91,8 @@ void func_800B424C(int arg0, int arg1, int arg2, char *arg3, unsigned short arg4
    by shared headers; unanchored/named fields via canonical unkXX or
    byte-offset exception views. Local prototypes kept. */
 
-int func_800B40E4_func_800B4304(int, unsigned char *, unsigned char *, unsigned char *);
-void func_800B424C_func_800B4304(int, unsigned char, unsigned char, int *, unsigned short);
+
+
 void func_800B4304(int arg0, unsigned short arg1) {
     unsigned char buf1[16];
     unsigned char buf2[16];
@@ -114,8 +120,8 @@ void func_800B4304(int arg0, unsigned short arg1) {
    by shared headers; unanchored/named fields via canonical unkXX or
    byte-offset exception views. Local prototypes kept. */
 
-void func_800B40E4_func_800B43D8();
-void func_800B424C_func_800B43D8();
+
+
 
 void func_800B43D8(int arg0, unsigned short arg1) {
     unsigned char buf1[0x10];

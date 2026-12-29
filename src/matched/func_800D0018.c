@@ -1,13 +1,14 @@
 /* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted).
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped).
    Exception-view casts where the canonical decl differs from the
    local view this function was matched with. */
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
-void func_800CE624(void);
-void func_800D1CFC(void);
+
+
 void func_800D0018(void) {
     if (D_8020AD6C->unk126 == 3 || D_8020AD6C->unk126 == 0xB) {
         if (D_8020C08C == 1) {

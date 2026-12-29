@@ -1,6 +1,13 @@
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"
+void func_8010EF90_func_80107DC4(s32*);
+s32 func_80108210_func_80107DFC();
+void func_80107D70_func_80107E90(char*);
+void func_80107DA0_func_80107E90(char*,char**);
+void func_80107D70_func_80107EC8(char*);
+void func_80107DA0_func_80107EC8(char*,char**);
 
 /* Converted wave179 w1 tranche 9: local struct/extern views replaced
    by shared headers; unanchored/named fields via canonical unkXX or
@@ -29,9 +36,9 @@ void func_80107DA0(char *arg0, char **arg1) {
 }
 
 /* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted). */
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
-void func_8010EF90_func_80107DC4(s32);
+
 void func_80107DC4(s32 arg0) {
     if (D_801342F0 != 0) {
         func_8010EF90_func_80107DC4(arg0);
@@ -40,9 +47,9 @@ void func_80107DC4(s32 arg0) {
 }
 
 /* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted). */
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
-void func_80108210_func_80107DFC();
+
 void func_80107DFC(s32 *arg0, s32 *arg1) {
     if (D_801342F0 == 0) {
         D_801342F0 = arg0;
@@ -62,9 +69,9 @@ int func_80107E38(Struct_D_801342F0 *arg0, int arg1) {
 }
 
 /* Converted wave179 w1 tranche 9: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted). */
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
-void func_80107D70_func_80107E90(int); void func_80107DA0_func_80107E90(int,int);
+ 
 void func_80107E90(int a0,int a1){
 func_80107D70_func_80107E90(a1);
 func_80107DA0_func_80107E90(a1,a0+0x14);
@@ -74,7 +81,7 @@ func_80107DA0_func_80107E90(a1,a0+0x14);
    by shared headers; unanchored/named fields via canonical unkXX or
    byte-offset exception views. Local prototypes kept. */
 
-void func_80107D70_func_80107EC8(); void func_80107DA0_func_80107EC8();
+ 
 
 void func_80107EC8(char *a0) {
     void *node;
@@ -113,7 +120,7 @@ char *func_80107F40(void) {
 }
 
 /* Converted wave177 w1 tranche 7: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted). */
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
 void func_80107F70(void) {}
 
@@ -122,7 +129,7 @@ void func_80107F70(void) {}
 #pragma GLOBAL_ASM("asm/nonmatchings/f72970/func_80108210.s")
 
 /* Converted wave180 w1 tranche 10: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted). */
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
 int func_80108510(void) {
     return *(volatile u32 *)0xA4500004;

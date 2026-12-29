@@ -13,82 +13,64 @@ void func_800C67E0(void) {
     D_8020A7EC = D_8020A7F0 = D_8020A7F4 = 0;
 }
 
+/* Converted wave181 w2 tranche 11: swap == operands D_8020A7D8 == D_8020A7D4.
+   Shared headers only; local prototypes kept. */
 
-
-
-
-
-
-
-
-struct A_func_800C683C { char pad4[4]; s32 f4; char pad284[0x27C]; u8 f284; char pad2C2[0x3D]; u8 f2C2; };
-struct E_func_800C683C { u16 f0; s16 f2; s32 f4; s32 f8; s32 fC; };
-struct F_func_800C683C { s16 f0; char pad14[0x12]; s32 f14; char pad78[0x60]; };
-extern void *D_8020A7D4_func_800C683C;
-extern struct E_func_800C683C *D_8020A7E0_func_800C683C;
-extern struct E_func_800C683C *D_8020A7E4_func_800C683C;
-extern void *D_8020A7D0_func_800C683C;
-extern struct F_func_800C683C *D_8020A7DC_func_800C683C;
-extern void *D_8020A7EC_func_800C683C;
-extern void *D_8020A7F0_func_800C683C;
-extern void *D_8020A7F4_func_800C683C;
-extern void *D_8020A7D8_func_800C683C;
-extern u8 D_8012DCD8_func_800C683C[];
 void *func_80122324();
 s32 func_8011E048();
 void func_800C8BE8_func_800C683C();
 void func_800C6ABC_func_800C683C();
 void func_800C6C9C_func_800C683C();
 void func_800C6E98_func_800C683C();
-void func_800C683C(struct A_func_800C683C *a0) {
+void func_800C683C(char *a0) {
     s32 i;
     s32 pad;
     s32 a3;
-    struct E_func_800C683C *p;
-    struct F_func_800C683C *q;
-    if (a0 != 0 && (a0->f4 >= 0x15 || a0->f4 == 0xF)) {
+    Struct_D_801224CC *p;
+    Struct_D_8020A7DC *q;
+    if (a0 != 0 && ((((s32*)((char*)(a0)+0x4))[0]) >= 0x15 || (((s32*)((char*)(a0)+0x4))[0]) == 0xF)) {
         return;
     }
-    if (D_8020A7D4_func_800C683C == 0) {
-        D_8020A7D4_func_800C683C = func_80122324(0xAA0);
-        D_8020A7E0_func_800C683C = func_80122324(0x268);
-        D_8020A7E4_func_800C683C = (struct E_func_800C683C *)((char *)D_8020A7E0_func_800C683C + 0x134);
-        D_8020A7D0_func_800C683C = func_80122324(0x270);
-        D_8020A7DC_func_800C683C = func_80122324(0xFF0);
-        p = (struct E_func_800C683C *)D_8020A7D4_func_800C683C;
+    if ((*((void**)&D_8020A7D4)) == 0) {
+        (*((void**)&D_8020A7D4)) = func_80122324(0xAA0);
+        (*((Struct_D_801224CC**)&D_8020A7E0)) = func_80122324(0x268);
+        (*((Struct_D_801224CC**)&D_8020A7E4)) = (Struct_D_801224CC *)((char *)(*((Struct_D_801224CC**)&D_8020A7E0)) + 0x134);
+        (*((void**)&D_8020A7D0)) = func_80122324(0x270);
+        D_8020A7DC = func_80122324(0xFF0);
+        p = (Struct_D_801224CC *)(*((void**)&D_8020A7D4));
         for (i = 0; i < 0xAA; i++, p++) {
-            p->f0 = 0xFFFF;
-            p->f4 = 0;
-            p->f8 = 0;
-            p->fC = 0;
+            (((u16*)((char*)(p)))[0]) = 0xFFFF;
+            (((s32*)((char*)(p)+0x4))[0]) = 0;
+            (((s32*)((char*)(p)+0x8))[0]) = 0;
+            (p->unkC) = 0;
         }
-        for (i = 0, q = D_8020A7DC_func_800C683C; i < 0x22; i++, q++) {
-            q->f14 = func_8011E048();
-            q->f0 = 0;
+        for (i = 0, q = D_8020A7DC; i < 0x22; i++, q++) {
+            (q->unk14) = func_8011E048();
+            (((s16*)((char*)(q)))[0]) = 0;
         }
-        D_8020A7EC_func_800C683C = func_80122324(0x10);
-        D_8020A7F0_func_800C683C = func_80122324(0x10);
-        D_8020A7F4_func_800C683C = func_80122324(0x10);
-        *(s32 *)D_8020A7EC_func_800C683C = *(s32 *)D_8020A7F0_func_800C683C = *(s32 *)D_8020A7F4_func_800C683C = 0;
-        ((s32 *)D_8020A7EC_func_800C683C)[1] = ((s32 *)D_8020A7F0_func_800C683C)[1] = ((s32 *)D_8020A7F4_func_800C683C)[1] = 0;
+        (*((void**)&D_8020A7EC)) = func_80122324(0x10);
+        (*((void**)&D_8020A7F0)) = func_80122324(0x10);
+        (*((void**)&D_8020A7F4)) = func_80122324(0x10);
+        *(s32 *)(*((void**)&D_8020A7EC)) = *(s32 *)(*((void**)&D_8020A7F0)) = *(s32 *)(*((void**)&D_8020A7F4)) = 0;
+        ((s32 *)(*((void**)&D_8020A7EC)))[1] = ((s32 *)(*((void**)&D_8020A7F0)))[1] = ((s32 *)(*((void**)&D_8020A7F4)))[1] = 0;
         func_800C8BE8_func_800C683C();
-        D_8020A7D8_func_800C683C = D_8020A7D4_func_800C683C;
+        (*((void**)&D_8020A7D8)) = (*((void**)&D_8020A7D4));
     }
     if (a0 == 0) {
         func_800C6ABC_func_800C683C(0x20, 0, 0, 1);
         func_800C6C9C_func_800C683C();
         return;
     }
-    a3 = (a0->f4 == 0x14 || a0->f4 < 9) ? 0 : 1;
-    if (D_8020A7D4_func_800C683C == D_8020A7D8_func_800C683C) {
+    a3 = ((((s32*)((char*)(a0)+0x4))[0]) == 0x14 || (((s32*)((char*)(a0)+0x4))[0]) < 9) ? 0 : 1;
+    if ((*((void**)&D_8020A7D8)) == (*((void**)&D_8020A7D4))) {
         func_800C6ABC_func_800C683C(0, 0, 0, a3);
     }
-    func_800C6ABC_func_800C683C(a0->f4 + 1, a0->f284, a0->f2C2, a3);
+    func_800C6ABC_func_800C683C((((s32*)((char*)(a0)+0x4))[0]) + 1, (((u8*)((char*)(a0)+0x284))[0]), (((u8*)((char*)(a0)+0x2C2))[0]), a3);
     if (a3 != 0) {
-        func_800C6ABC_func_800C683C(0x1F, a0->f284, 0, a3);
+        func_800C6ABC_func_800C683C(0x1F, (((u8*)((char*)(a0)+0x284))[0]), 0, a3);
     }
-    if (D_8012DCD8_func_800C683C[a0->f4] != 0 && a0->f2C2 == 0) {
-        func_800C6ABC_func_800C683C(D_8012DCD8_func_800C683C[a0->f4], a0->f284, 0, 2);
+    if (D_8012DCD8[(((s32*)((char*)(a0)+0x4))[0])] != 0 && (((u8*)((char*)(a0)+0x2C2))[0]) == 0) {
+        func_800C6ABC_func_800C683C(D_8012DCD8[(((s32*)((char*)(a0)+0x4))[0])], (((u8*)((char*)(a0)+0x284))[0]), 0, 2);
     }
     func_800C6C9C_func_800C683C();
     func_800C6E98_func_800C683C(a0);
@@ -436,33 +418,24 @@ void func_800C86D0(char *arg0) {
     (*((s32*)((char*)(temp_s1)))) = 0;
 }
 
+/* Converted wave181 w2 tranche 11: swap first ==; arg0/p unk14/unk18 via Struct_D_801342B0 cast canon.
+   Shared headers only; local prototypes kept. */
 
-
-
-
-
-
-
-
-
-typedef struct Inner_func_800C8B40 { char pad4[4]; void *unk4; s32 unk8; } Inner_func_800C8B40;
-typedef struct S_func_800C8B40 { u16 unk0; char pad14[0x12]; Inner_func_800C8B40 *unk14; void *unk18; Inner_func_800C8B40 *unk1C; char pad78[0x58]; } S_func_800C8B40;
-extern S_func_800C8B40 *D_8020A7DC_func_800C8B40;
 void func_8011DDC0_func_800C8B40();
-void func_800C8B40(S_func_800C8B40 *arg0) {
+void func_800C8B40(Struct_D_8020A7DC *arg0) {
     s32 i;
-    S_func_800C8B40 *p;
-    if (arg0->unk1C != 0) {
-        for (i = 0, p = D_8020A7DC_func_800C8B40; i != 0x22; i++, p++) {
-            if ((p->unk0 & 0x8000) && (p->unk14->unk4 == arg0->unk14 || p->unk18 == arg0->unk14)) {
-                p->unk0 = 0;
-                func_8011DDC0_func_800C8B40(p->unk14);
+    Struct_D_8020A7DC *p;
+    if ((*((Struct_D_8012C3C4**)((char*)(arg0)+0x1C))) != 0) {
+        for (i = 0, p = D_8020A7DC; i != 0x22; i++, p++) {
+            if (((p->unk0) & 0x8000) && ((((Struct_D_801342B0*)arg0)->unk14) == (*((void**)((char*)((*((Struct_D_8012C3C4**)((char*)(p)+0x14))))+0x4))) || (((Struct_D_801342B0*)p)->unk18) == (((Struct_D_801342B0*)arg0)->unk14))) {
+                (p->unk0) = 0;
+                func_8011DDC0_func_800C8B40((*((Struct_D_8012C3C4**)((char*)(p)+0x14))));
             }
         }
-        arg0->unk1C->unk8 = 0;
+        (*((s32*)((char*)((*((Struct_D_8012C3C4**)((char*)(arg0)+0x1C))))+0x8))) = 0;
     }
-    arg0->unk0 = 0;
-    func_8011DDC0_func_800C8B40(arg0->unk14);
+    (arg0->unk0) = 0;
+    func_8011DDC0_func_800C8B40((((Struct_D_801342B0*)arg0)->unk14));
 }
 
 /* Converted wave177 w1 tranche 7: local typedefs/externs replaced by

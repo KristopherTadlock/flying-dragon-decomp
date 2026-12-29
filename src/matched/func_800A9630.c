@@ -1,20 +1,21 @@
 /* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted).
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped).
    Exception-view casts where the canonical decl differs from the
    local view this function was matched with. */
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
-void func_8009BB2C(s32, s32, f32, f32);
-s32 func_80098B28();
-void func_80098E8C();
-void func_80098A80();
-void func_800AB910();
-void func_80096450();
-void func_800AB9B4();
-void func_800A2180();
-void func_80098E70();
+
+
+
+
+
+
+
+
+
 void func_800A9630(s32 arg0) {
     Struct_8020B780 *b;
     s32 s0;

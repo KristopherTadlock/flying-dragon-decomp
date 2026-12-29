@@ -1,12 +1,14 @@
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"
+void func_8010F260_func_801151C8(s16*);
 
 /* Converted wave180 w1 tranche 10: local struct/extern views replaced
    by shared headers; unanchored/named fields via canonical unkXX or
    byte-offset exception views. Local prototypes kept. */
 
-extern int func_8010F260_func_801151C8(s16 *);
+
 int func_801151C8(Struct_D_8013FA28 *a0, int a1, int *a2)
 {
     int v = *a2;

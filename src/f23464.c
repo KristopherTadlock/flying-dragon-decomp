@@ -1,19 +1,34 @@
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"
+void func_800ADAC4_func_800B8864(char*,s32,s32,s32,s32,u16);
+void func_800AEA3C_func_800B88A4(s32*, s32, s32, u16*);
+void func_800ADAC4_func_800B8990(char*,s32,s32,s32,s32,u16);
+void func_800B7A08_func_800B8990(s32, s32, s32, s32);
+void func_800B8990_func_800B8A2C(s32, s32, s32, s32);
+void func_800AEA3C_func_800B8A2C(s32*, s32, s32, u16*);
+void func_800B8A2C_func_800B8B6C(void);
+void func_800AEA3C_func_800B8B6C(s32*, s32, s32, u16*);
+s32 func_800AC384_func_800B8BA8();
+void func_800B44D0_func_800B8BA8();
+s32 func_800AC384_func_800B8BE4();
+void func_800B44D0_func_800B8BE4();
+void func_800AEA3C_func_800B8C20(s32*, s32, s32, u16*);
+void func_800ADAC4_func_800B8D08(char*,s32,s32,s32,s32,u16);
 
 /* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted). */
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
-void func_800ADAC4_func_800B8864();
+
 void func_800B8864(void) {
     func_800ADAC4_func_800B8864(&D_80208290, 8, 8, 0x22, 2, 0xFFFF);
 }
 
 /* Converted wave173 w1 tranche 3: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted). */
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
-void func_800AEA3C_func_800B88A4(int *, int, int, int *);
+
 void func_800B88A4(void) {
     if (D_8020C080 == 1) {
         func_800AEA3C_func_800B88A4(&D_80208290, 10, 2, &D_8012AE5C);
@@ -33,10 +48,10 @@ void func_800B88A4(void) {
 }
 
 /* Converted wave171 w6 pilot: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted). */
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
-void func_800ADAC4_func_800B8990();
-void func_800B7A08_func_800B8990();
+
+
 void func_800B8990(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 n;
     func_800ADAC4_func_800B8990(&D_80208290, arg1, arg0, arg2, 2, 0xFFFF);
@@ -54,11 +69,11 @@ void func_800B8990(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 /* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted).
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped).
    Exception-view casts where the canonical decl differs from the
    local view this function was matched with. */
 
-void func_800B8990_func_800B8A2C(); void func_800AEA3C_func_800B8A2C();
+ 
 void func_800B8A2C(void) {
     if (D_8020C090 < D_8020C088) D_8020C090 = D_8020C088;
     func_800B8990_func_800B8A2C(2, 0x13, 2, 0x42 - D_8020C084);
@@ -73,20 +88,20 @@ void func_800B8A2C(void) {
 }
 
 /* Converted wave176 w1 tranche 6: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted). */
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
-void func_800AEA3C_func_800B8B6C();
-void func_800B8A2C_func_800B8B6C();
+
+
 void func_800B8B6C(void) {
     func_800AEA3C_func_800B8B6C(&D_80208290, 4, 2, &D_8012C314);
     func_800B8A2C_func_800B8B6C();
 }
 
 /* Converted wave174 w1 tranche 4: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted). */
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
-extern void func_800B44D0_func_800B8BA8(int);
-extern void func_800AC384_func_800B8BA8(int);
+
+
 void func_800B8BA8(void) {
     func_800B44D0_func_800B8BA8(0);
     D_802082A8.unkA += 0x10;
@@ -94,10 +109,10 @@ void func_800B8BA8(void) {
 }
 
 /* Converted wave173 w1 tranche 3: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted). */
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
-void func_800B44D0_func_800B8BE4(int);
-void func_800AC384_func_800B8BE4(int);
+
+
 void func_800B8BE4(void) {
     func_800B44D0_func_800B8BE4(0);
     D_802082A8.unkA = D_802082A8.unkA - 0x10;
@@ -105,9 +120,9 @@ void func_800B8BE4(void) {
 }
 
 /* Converted wave180 w1 tranche 10: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted). */
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
-void func_800AEA3C_func_800B8C20(char *, int, int, u16 *);
+
 int func_800B8C20(arg0, arg1, arg2)
     u16 arg0;
     int arg1;
@@ -151,9 +166,9 @@ int func_800B8C20(arg0, arg1, arg2)
 }
 
 /* Converted wave180 w1 tranche 10: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted). */
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
-void func_800ADAC4_func_800B8D08(int *, int, int, int, int, int);
+
 void func_800B8D08(arg0, arg1)
 int arg0;
 int arg1;

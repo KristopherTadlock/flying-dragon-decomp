@@ -4,8 +4,9 @@
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
-void *func_80107F40(Struct_D_801343C0 *);
+
 void func_80113910(Struct_D_801343C0 *a0, Struct_D_8012C3C4 *a1, char a2) {
     Struct_D_801224CC *v; void *u;
     if ((*((char**)((char*)(a1)+0x8))) == 0) return;

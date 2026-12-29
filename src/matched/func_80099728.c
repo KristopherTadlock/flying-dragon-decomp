@@ -4,8 +4,9 @@
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
-void func_80097A98();
+
 #define MAX(a, b) ((a) < (b) ? (b) : (a))
 void func_80099728(s32 arg0) {
     f32 t;

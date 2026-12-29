@@ -1,19 +1,28 @@
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"
+s32 func_80102070_func_801053E0(Struct_D_80129F40*,s32*,s32);
+void func_80103990_func_801053E0(char*,s32,s32);
+void func_80105550_func_801053E0(u8*,Struct_D_801295B8*);
+void func_80105620_func_801053E0(u8);
+s64 func_8010D890_func_801053E0(void);
+s32 func_8010D920_func_801053E0(void*, u64, u64, void*, void*);
+s32 func_8010DA00_func_801053E0(s32, void*);
+void func_8010DAB0_func_801053E0(void);
 
 /* Converted wave180 w1 tranche 10: local struct/extern views replaced
    by shared headers; unanchored/named fields via canonical unkXX or
    byte-offset exception views. Local prototypes kept. */
 
-unsigned long long func_8010D890(void);
-void func_80103990_func_801053E0(void *, void *, int);
-void func_8010D920_func_801053E0(void *, unsigned long long, unsigned long long, void *, void *);
-void func_80102070_func_801053E0(void *, void *, int);
-void func_80105620_func_801053E0(int);
-int func_8010DA00(int, void *);
-void func_80105550_func_801053E0(int, int);
-void func_8010DAB0_func_801053E0(void);
+
+
+
+
+
+
+
+
 int func_801053E0(void *a0, int a1, int a2) {
     int x;
     int result;
@@ -23,7 +32,7 @@ int func_801053E0(void *a0, int a1, int a2) {
     result = 0;
     if (D_801342E0 != 0) return 0;
     D_801342E0 = 1;
-    t = func_8010D890();
+    t = func_8010D890_func_801053E0();
     if (t < 0x0165a0bcULL) {
         func_80103990_func_801053E0(buf1, &x, 1);
         func_8010D920_func_801053E0(buf2, 0x0165a0bcULL - t, 0, buf1, &x);
@@ -31,9 +40,9 @@ int func_801053E0(void *a0, int a1, int a2) {
     }
     D_8020E921 = 4;
     func_80105620_func_801053E0(0);
-    result = func_8010DA00(1, ((char*)&D_8020E8E0));
+    result = func_8010DA00_func_801053E0(1, ((char*)&D_8020E8E0));
     func_80102070_func_801053E0(a0, &x, 1);
-    result = func_8010DA00(0, ((char*)&D_8020E8E0));
+    result = func_8010DA00_func_801053E0(0, ((char*)&D_8020E8E0));
     func_80102070_func_801053E0(a0, &x, 1);
     func_80105550_func_801053E0(a1, a2);
     D_8020E920 = 0;

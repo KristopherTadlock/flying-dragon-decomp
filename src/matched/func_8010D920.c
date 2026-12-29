@@ -1,7 +1,12 @@
+/* Wave181 w1: prototypes.h adopted (local prototypes dropped);
+   local typedefs/externs remain (not converted to shared
+   headers), so this file is piece-context only: gen_src
+   strips includes/duplicate typedefs and renames local types. */
+#include "prototypes.h"
 typedef struct { int f0; int f4; unsigned long long f8; unsigned long long f10; void *f18; void *f1C; } S;
 extern S **D_801343C0;
-unsigned long long func_8010C248();
-void func_8010C1D4();
+
+
 int func_8010D920(S *t, unsigned long long interval, unsigned long long value, void *q, void *msg) {
     unsigned long long v;
     t->f0 = 0;

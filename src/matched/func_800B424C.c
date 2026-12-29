@@ -4,8 +4,9 @@
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
-void func_800AE038();
+
 void func_800B424C(int arg0, int arg1, int arg2, char *arg3, unsigned short arg4) {
     if (arg1 != 0) {
         if (arg0 < arg2) {

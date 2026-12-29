@@ -1,19 +1,29 @@
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"
+s32 func_80096450_func_800A59BC();
+void func_80098A80_func_800A59BC();
+void func_80098E8C_func_800A59BC();
+void func_800A2180_func_800A59BC(s32, s32, s32, s32);
+s32 func_800A5BBC_func_800A59BC(s32, s32, s32, s32, s32);
+s32 func_800AB910_func_800A59BC(s32);
+s32 func_800AB9B4_func_800A59BC(void);
+void func_800AE02C_func_800A59BC();
+void func_80122300_func_800A59BC(void);
 
 /* Converted wave180 w1 tranche 10: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted). */
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
-void func_80096450_func_800A59BC(int);
-void func_80098A80_func_800A59BC(int, int);
-void func_80098E8C_func_800A59BC(void);
-void func_800A2180_func_800A59BC(int, int, int, int);
-void func_800A5BBC_func_800A59BC(int, int, int, int, int);
-void func_800AB910_func_800A59BC(int);
-void func_800AB9B4_func_800A59BC(void);
-void func_800AE02C_func_800A59BC(void);
-void func_80122300_func_800A59BC(void);
+
+
+
+
+
+
+
+
+
 int func_800A59BC(int arg0, int arg1, int arg2, int arg3, int arg4, int arg5, int arg6, int arg7, int arg8) {
     D_80129298 = arg0;
     if (arg1 == 0) {

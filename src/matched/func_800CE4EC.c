@@ -4,12 +4,13 @@
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
-extern void func_800CE5B4();
-extern void func_800CE650();
-extern void func_800CFC40();
-extern void func_800CFE04();
-extern void func_800D0130();
+
+
+
+
+
 void func_800CE4EC(void) {
     if ((D_8020AD64->unk35) & 0xC) {
         return;

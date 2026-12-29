@@ -4,8 +4,9 @@
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
-void func_800ACBC8();
+
 void func_800ACBFC(char *arg0, void *arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, s16 arg6, s16 arg7, s16 arg8, s16 arg9) {
     (*((s16*)((char*)(arg0)))) = arg2;
     (*((s16*)((char*)(arg0)+0x2))) = arg3;

@@ -4,6 +4,7 @@
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
 void func_801058A0(void) {
     Struct_D_8012AB10 *q = ((Struct_D_8012AB10*)((char*)(&D_8020E8E0)));

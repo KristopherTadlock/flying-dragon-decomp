@@ -1,17 +1,25 @@
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"
+s32 func_80098E70_func_800A3378(s32);
+void func_80098E8C_func_800A3378();
+void func_800995AC_func_800A3378(s32, s32);
+void func_80099650_func_800A3378(s32);
+void func_800A3F98_func_800A3378(void);
+void func_800A4044_func_800A3378(s32);
+void func_800A5D14_func_800A3378(void);
 
 /* Converted wave177 w1 tranche 7: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted). */
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
-void func_80098E8C_func_800A3378(void);
-void func_80098E70_func_800A3378(int);
-void func_800995AC_func_800A3378(int, int);
-void func_80099650_func_800A3378(int);
-void func_800A3F98_func_800A3378(void);
-void func_800A4044_func_800A3378(int);
-void func_800A5D14_func_800A3378(void);
+
+
+
+
+
+
+
 void func_800A3378(void) {
     int v;
     int a1;

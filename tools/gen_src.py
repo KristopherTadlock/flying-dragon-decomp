@@ -204,6 +204,7 @@ def main():
             # IDO typedef-redeclaration error). Unconverted neighbours
             # survive via the aliasing below.
             uses_shared_headers = False
+            uses_prototypes = False
             for f in piece_funcs:
                 if f["name"] in file_matched:
                     mp = ROOT / "src" / "matched" / f"{f['name']}.c"
@@ -211,9 +212,21 @@ def main():
                         alt = ROOT / "src" / "matched" / f"ov{ovnum}_{f['name']}.c"
                         if alt.exists():
                             mp = alt
-                    if '#include "globals.h"' in mp.read_text():
+                    text = mp.read_text()
+                    if '#include "globals.h"' in text:
                         uses_shared_headers = True
+                    if '#include "prototypes.h"' in text:
+                        uses_prototypes = True
             declared = {f["name"] for f in piece_funcs if f["name"] in file_matched}
+            alias_decls = []
+            proto_entries = {}
+            if uses_prototypes and ovnum is None:
+                for line in (ROOT / "include" / "prototypes.h").read_text().splitlines():
+                    decl = line.split(";")[0] + ";"
+                    m = re.match(r"^(.+?)\b(func_[0-9A-Fa-f]+)\s*(\(.*\))\s*;$",
+                                 decl)
+                    if m:
+                        proto_entries[m.group(2)] = (m.group(1).strip(), m.group(3))
             for f in piece_funcs:
                 if f["name"] in file_matched:
                     mp = ROOT / "src" / "matched" / f"{f['name']}.c"
@@ -225,7 +238,98 @@ def main():
                     if ovnum is not None and ovnum >= 6:
                         code = re.sub(r"\b" + f["name"] + r"\b",
                                       f"ov{ovnum}_{f['name']}", code)
+                    file_has_globals = '#include "globals.h"' in code
+                    file_has_prototypes = '#include "prototypes.h"' in code
                     code = rename_types(code, f["name"])
+                    if uses_prototypes and ovnum is None:
+                        # Whole-piece prototypes.h adoption (wave181 w1).
+                        # Baseline pieces matched with neighbour calls
+                        # renamed to per-caller aliases by the decl
+                        # aliasing below (local prototype present), so
+                        # IDO never saw the neighbour definition in
+                        # the same TU. Dropping local prototypes would
+                        # expose it and IDO optimises intra-piece
+                        # calls (dead args etc.), changing bytes.
+                        # Restore baseline semantics: rename references
+                        # to matched neighbours to per-caller aliases
+                        # (same address via undefined_aliases.txt) and
+                        # declare each alias with the prototypes.h
+                        # signature, unless the file keeps its own
+                        # declaration for that name (renamed with it).
+                        if file_has_prototypes and not file_has_globals:
+                            # Unconverted adopter: definition signature
+                            # uses local struct types (renamed per
+                            # function) and redeclares against
+                            # prototypes.h. Rename the definition (and
+                            # self-references) to an alias; the real
+                            # name is defined by address assignment.
+                            own_alias = f"{f['name']}_{f['name']}"
+                            code = re.sub(r"\b" + f["name"] + r"\b",
+                                          own_alias, code)
+                            aliases[own_alias] = f["off"] + 0x80095400
+                            aliases[f["name"]] = f["off"] + 0x80095400
+                        for nb in piece_funcs:
+                            nbname = nb["name"]
+                            if nbname == f["name"] or nbname not in file_matched:
+                                continue
+                            if not re.search(r"\b" + nbname + r"\b", code):
+                                continue
+                            if re.search(r"\b" + nbname + r"\s*\([^;{}]*\)\s*\{",
+                                         code):
+                                continue  # defined in this file too
+                            has_decl = False
+                            for dm in re.finditer(
+                                    r"(?m)^[ \t]*(?:extern[ \t]+)?"
+                                    r"([A-Za-z_][\w \t\*]*?)\b" + nbname +
+                                    r"[ \t]*\(([^;{}()]*(?:\([^)]*\)[^;{}()]*)*)\)[ \t]*;",
+                                    code):
+                                if dm.group(1).strip() not in (
+                                        "return", "if", "while", "for") and \
+                                        re.match(r"^[\w\s\*,.\[\]]*$",
+                                                 dm.group(2)):
+                                    has_decl = True
+                            if re.search(r"extern[^;]*\b" + nbname + r"\s*;",
+                                         code):
+                                has_decl = True
+                            alias = f"{nbname}_{f['name']}"
+                            code = re.sub(r"\b" + nbname + r"\b", alias, code)
+                            aliases[alias] = nb["off"] + 0x80095400
+                            if not has_decl and nbname in proto_entries:
+                                ret, params = proto_entries[nbname]
+                                alias_decls.append(f"{ret} {alias}{params};")
+                        # External references likewise: baseline decl
+                        # aliasing renamed most called names to
+                        # per-caller aliases, and IDO register
+                        # colouring in a multi-function piece is
+                        # sensitive to the symbol environment.
+                        # Alias every remaining prototypes.h reference
+                        # the same way (header-signature declaration).
+                        for name in sorted(set(re.findall(
+                                r"\b(func_[0-9A-Fa-f]{8})\b", code))):
+                            if name == f["name"] or name not in proto_entries:
+                                continue
+                            if re.search(r"\b" + name + r"\s*\([^;{}]*\)\s*\{",
+                                         code):
+                                continue
+                            has_decl = False
+                            for dm in re.finditer(
+                                    r"(?m)^[ \t]*(?:extern[ \t]+)?"
+                                    r"([A-Za-z_][\w \t\*]*?)\b" + name +
+                                    r"[ \t]*\(([^;{}()]*(?:\([^)]*\)[^;{}()]*)*)\)[ \t]*;",
+                                    code):
+                                if dm.group(1).strip() not in (
+                                        "return", "if", "while", "for") and \
+                                        re.match(r"^[\w\s\*,.\[\]]*$",
+                                                 dm.group(2)):
+                                    has_decl = True
+                            if has_decl or re.search(
+                                    r"extern[^;]*\b" + name + r"\s*;", code):
+                                continue
+                            alias = f"{name}_{f['name']}"
+                            code = re.sub(r"\b" + name + r"\b", alias, code)
+                            aliases[alias] = int(name[5:], 16)
+                            ret, params = proto_entries[name]
+                            alias_decls.append(f"{ret} {alias}{params};")
                     # conflicting extern/prototype for an already-declared
                     # symbol: rename to a per-function alias (linker resolves
                     # it to the same address, see undefined_aliases.txt)
@@ -248,6 +352,8 @@ def main():
                                 # multi-declarator externs: extern s32 A, B, C;
                                 decl_names += re.findall(r"\b(?:D|func)_[0-9A-F]{8}\b", stmt)
                     for name in decl_names:
+                        if name and "_func_" in name:
+                            continue  # already a per-caller alias (above)
                         if name and name in declared and name != f["name"]:
                             addr = re.search(r"_(\w{8})$", name)
                             if addr:
@@ -277,9 +383,20 @@ def main():
                 else:
                     parts.append(f'#pragma GLOBAL_ASM("asm/nonmatchings/{pname}/{f["name"]}.s")')
                 parts.append("")
-            if uses_shared_headers:
-                parts[0:1] = ['#include "types.h"', '#include "structs.h"',
-                              '#include "globals.h"']
+            if uses_shared_headers or uses_prototypes:
+                # prototypes.h adoption is whole-piece (wave181 w1):
+                # a piece gets prototypes.h only when a matched file
+                # in it includes it, and every matched file in such a
+                # piece must have dropped its local prototypes, else
+                # they redeclare against the header.
+                headers = ['#include "types.h"', '#include "structs.h"']
+                if uses_shared_headers:
+                    headers.append('#include "globals.h"')
+                if uses_prototypes:
+                    headers.append('#include "prototypes.h"')
+                parts[0:1] = headers
+                if alias_decls:
+                    parts[len(headers):len(headers)] = alias_decls
             # padding between last function end and piece end is handled by
             # splat/asm-processor alignment; verify catches discrepancies.
             (ROOT / "src" / f"{pname}.c").write_text("\n".join(parts))

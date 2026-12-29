@@ -1,20 +1,24 @@
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"
+Struct_D_8020D5D0* func_80104690_func_801047AC(void*);
+void func_8010B270_func_801047AC(void*, s32);
+s32 func_8010C6F0_func_801047AC(u32);
 
 /* Converted wave180 w1 tranche 10: local struct/extern views replaced
    by shared headers; unanchored/named fields via canonical unkXX or
    byte-offset exception views. Local prototypes kept. */
 
-char *func_80104690(char *);
-void func_8010B270_func_801047AC(char *, int);
-void func_8010C6F0_func_801047AC(int);
-int func_8010CA20(int);
-int func_8010CA60(int, int, void *, int);
-int func_8010CAF0(void);
+
+
+
+
+
+
 void func_801047AC(char *s) {
     char *q;
-    q = func_80104690(s);
+    q = func_80104690_func_801047AC(s);
     if ((*((s32*)((char*)(q)+0x4))) & 1) {
         (*((s32*)((char*)(q)+0x18))) = (*((s32*)((char*)(q)+0x38)));
         (*((s32*)((char*)(q)+0x1C))) = (*((s32*)((char*)(q)+0x3C)));

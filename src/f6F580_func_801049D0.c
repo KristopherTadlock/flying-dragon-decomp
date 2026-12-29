@@ -1,12 +1,15 @@
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"
+s32 func_8010B2F0_func_801049D0(void);
+void func_8010B310_func_801049D0(s32);
 
 /* Converted wave177 w1 tranche 7: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted). */
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
-extern int func_8010B2F0_func_801049D0(void);
-extern void func_8010B310_func_801049D0(int);
+
+
 int func_801049D0(void) {
     register int s0;
     int unk4;

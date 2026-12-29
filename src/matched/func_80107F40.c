@@ -4,6 +4,7 @@
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
 char *func_80107F40(void) {
     Struct_D_801342F0 *head = D_801342F0;

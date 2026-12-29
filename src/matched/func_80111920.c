@@ -4,6 +4,7 @@
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
 void func_80111920(char *arg0, Struct_D_8012ACC4 *arg1, int arg2) {
     (*((Struct_D_8012ACC4**)((char*)(((char*)((*((Struct_D_801224CC**)((char*)(arg0)+0x60))))+(arg2)*16))))) = arg1;

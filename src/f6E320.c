@@ -1,6 +1,9 @@
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"
+s32 func_80103720_func_801038A8(f32 (*)[4],char*);
+s32 func_80103820_func_801038A8(f32 (*)[4]);
 
 /* Converted wave179 w1 tranche 9: local struct/extern views replaced
    by shared headers; unanchored/named fields via canonical unkXX or
@@ -26,7 +29,7 @@ s32 func_80103720(float mf[4][4], char *m) {
 }
 
 /* Converted wave179 w1 tranche 9: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted). */
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
 s32 func_80103820(float m[4][4]) {
     int i;
@@ -39,10 +42,10 @@ s32 func_80103820(float m[4][4]) {
 }
 
 /* Converted wave179 w1 tranche 9: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted). */
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
-int func_80103820_func_801038A8();
-int func_80103720_func_801038A8();
+
+
 int func_801038A8(int a) {
     char buf[0x40];
     func_80103820_func_801038A8(buf);

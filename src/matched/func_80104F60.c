@@ -1,3 +1,8 @@
+/* Wave181 w1: prototypes.h adopted (local prototypes dropped);
+   local typedefs/externs remain (not converted to shared
+   headers), so this file is piece-context only: gen_src
+   strips includes/duplicate typedefs and renames local types. */
+#include "prototypes.h"
 typedef unsigned char u8; typedef signed char s8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef float f32; typedef double f64;
 extern s32 D_8020D610;
 extern s32 D_80134298;
@@ -6,13 +11,13 @@ typedef struct { s32 unk0; s32 unk4; s32 unk8; s32 unkC; } S;
 typedef long long s64;
 typedef union { s64 ll; struct { s32 unk0; s32 unk4; } w; } Pair;
 Pair D_80134290;
-void func_8010B370(void);
-s32 func_8010CBF0(void); void func_8010CBE0(s32); void func_8010CC00(s32);
-s32 func_8010CC10(s32,s32*); s32 func_8010CC60(s32,s32);
-void func_8010B270(s32,s32); void func_80103BE0(s32,s32); void func_8010CCB0(void);
-void func_8010CD10(s32,s32*);
-s64 func_8010CED8(s64,s64); s64 func_8010CDD8(s64,s64);
-void func_80103C60(char*,s32);
+
+ void func_8010CBE0(s32); 
+ 
+  
+
+ s64 func_8010CDD8(s64,s64);
+
 void func_80104F60(void){
  s32 sp34; u32 sp30; register s32 temp; Pair pair;
  sp30=0;

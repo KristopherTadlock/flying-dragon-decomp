@@ -1,14 +1,15 @@
 /* Converted wave177 w1 tranche 7: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted). */
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
-void func_800AC384(int);
-void func_800DE5E0(void);
-void func_800DED20(void);
-void func_80097248(void);
-void func_8009A674(int, int, int);
+
+
+
+
+
 void func_800DB698(int arg0) {
     Struct_8020B780 *p;
     if (D_8020AE9C == (D_8020C038 ^ arg0)) {

@@ -1,13 +1,124 @@
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"
+s32 func_80096450_func_800B44D0();
+void func_800AADA8_func_800B44D0(void);
+void func_800AE02C_func_800B44D0();
+void func_800B4810_func_800B4528(void);
+void func_800B4ADC_func_800B4528(void);
+void func_800B4BBC_func_800B4528(void);
+void func_800B4C64_func_800B4528(void);
+void func_800B4F0C_func_800B4528(void);
+void func_800B4FB8_func_800B4528(s32);
+void func_800B51B4_func_800B4528(s32);
+void func_800B6460_func_800B4528(void);
+void func_800B6688_func_800B4528(void);
+void func_800B7994_func_800B4528(void);
+void func_800B7DBC_func_800B4528(void);
+void func_800B7DFC_func_800B4528(s32);
+void func_800B6898_func_800B4528(s32);
+void func_800B7A08_func_800B4528(s32, s32, s32, s32);
+void func_800B8B6C_func_800B4528(void);
+void func_800B4810_func_800B4750(void);
+void func_800B4ADC_func_800B4750(void);
+void func_800B4FB8_func_800B4750(s32);
+void func_800B51B4_func_800B4750(s32);
+void func_800B6460_func_800B4750(void);
+void func_800B6898_func_800B4750(s32);
+void func_800B8A2C_func_800B4750(void);
+void func_800B7A08_func_800B4810(s32, s32, s32, s32);
+void func_800B6CDC_func_800B4ADC(void);
+void func_800B3CD0_func_800B4ADC(s32, s32, s32, s32, s32);
+void func_800B3F88_func_800B4BBC(s32, s32, s32);
+s32 func_800B4048_func_800B4BBC(s32);
+s16* func_800ADB80_func_800B4C64(Struct_D_801342CC*,s32,s32,u16);
+void func_800ADBC8_func_800B4C64(void*, s32, s32, void*);
+void func_800B3CD0_func_800B4F0C(s32, s32, s32, s32, s32);
+void func_800B3F88_func_800B4F0C(s32, s32, s32);
+s16* func_800ADB80_func_800B4FB8(Struct_D_801342CC*,s32,s32,u16);
+void func_800B3CD0_func_800B4FB8(s32, s32, s32, s32, s32);
+void func_800B44D0_func_800B5A34();
+void func_800B4FB8_func_800B5A34(s32);
+s32 func_80098AF0_func_800B5A34(s32);
+void func_80098E8C_func_800B5A34();
+void func_8009BB2C_func_800B5A34(s32, s32, f32, f32);
+void func_800A9384_func_800B5A34(void);
+void func_800ABA5C_func_800B5A34(void);
+void func_800ACA94_func_800B5A34(void);
+void func_800ADAC4_func_800B5A34(char*,s32,s32,s32,s32,u16);
+void func_800ADBC8_func_800B5A34(void*, s32, s32, void*);
+void func_800AE02C_func_800B5A34();
+void func_800B3F88_func_800B5A34(s32, s32, s32);
+void func_800B405C_func_800B5A34(s32, s32, s32);
+void func_800B4304_func_800B5A34(s32, u16);
+void func_800B51BC_func_800B5A34(s32, s32*);
+void func_800B713C_func_800B5A34(void);
+void func_80115F10_func_800B5A34(void*, s32);
+void func_800B44D0_func_800B5EA4();
+void func_800C0720_func_800B5EA4(s32);
+void func_800C07EC_func_800B5EA4(s32);
+s32* func_800C08AC_func_800B5EA4(void);
+s32 func_800C10D8_func_800B5EA4(char*);
+void func_800B44D0_func_800B5F08();
+void func_800C0720_func_800B5F08(s32);
+void func_800C07EC_func_800B5F08(s32);
+s32* func_800C08AC_func_800B5F08(void);
+s32 func_800C1AF0_func_800B5F08(char*);
+void func_800B44D0_func_800B5F5C();
+void func_800C0720_func_800B5F5C(s32);
+void func_800C07EC_func_800B5F5C(s32);
+s32* func_800C08AC_func_800B5F5C(void);
+void func_800B44D0_func_800B6000();
+void func_800C0720_func_800B6000(s32);
+void func_800C07EC_func_800B6000(s32);
+s32* func_800C08AC_func_800B6000(void);
+void func_800B44D0_func_800B6064();
+void func_800C0720_func_800B6064(s32);
+void func_800C07EC_func_800B6064(s32);
+s32* func_800C08AC_func_800B6064(void);
+void func_800AEA3C_func_800B60D8(s32*, s32, s32, u16*);
+void func_800B44D0_func_800B61A4();
+void func_800B60D8_func_800B61A4(s32);
+s32 func_8009B2A4_func_800B61A4();
+void func_8009BB2C_func_800B61A4(s32, s32, f32, f32);
+void func_800AE8FC_func_800B61A4(void);
+void func_800AE9E4_func_800B61A4(void);
+void func_800C0720_func_800B61A4(s32);
+void func_800C07EC_func_800B61A4(s32);
+s32* func_800C08AC_func_800B61A4(void);
+s32 func_800C1470_func_800B61A4();
+void func_800B3F88_func_800B6460(s32, s32, s32);
+void func_800B405C_func_800B6460(s32, s32, s32);
+s16* func_800ADB80_func_800B6CDC(Struct_D_801342CC*,s32,s32,u16);
+void func_800ADBC8_func_800B6CDC(void*, s32, s32, void*);
+void func_800AE02C_func_800B6CDC();
+void func_800B3CD0_func_800B6CDC(s32, s32, s32, s32, s32);
+void func_800B43D8_func_800B6CDC(s32, u16);
+void func_80103450_func_800B6CDC(void*, s32);
+s32 func_800A70A0_func_800B7010();
+void func_800B6688_func_800B7994(void);
+void func_800AEA3C_func_800B7994(s32*, s32, s32, u16*);
+void func_800B6898_func_800B7994(s32);
+void func_800ADAC4_func_800B7C40(char*,s32,s32,s32,s32,u16);
+void func_800AEA3C_func_800B7C80(s32*, s32, s32, u16*);
+void func_800ADAC4_func_800B7DBC(char*,s32,s32,s32,s32,u16);
+void func_800AEA3C_func_800B7DFC(s32*, s32, s32, u16*);
+void func_800AEA3C_func_800B84AC(s32*, s32, s32, u16*);
+void func_800ADAC4_func_800B8540(char*,s32,s32,s32,s32,u16);
+void func_800ADAC4_func_800B8580(char*,s32,s32,s32,s32,u16);
+void func_800ADAC4_func_800B85C0(char*,s32,s32,s32,s32,u16);
+void func_800ADAC4_func_800B8600(char*,s32,s32,s32,s32,u16);
+void func_800ADAC4_func_800B8640(char*,s32,s32,s32,s32,u16);
+void func_800ADAC4_func_800B8680(char*,s32,s32,s32,s32,u16);
+void func_800ADAC4_func_800B86C0(char*,s32,s32,s32,s32,u16);
 
 /* Converted wave175 w1 tranche 5: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted). */
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
-void func_80096450_func_800B44D0();
-void func_800AE02C_func_800B44D0();
-void func_800AADA8_func_800B44D0();
+
+
+
 void func_800B44D0(void) {
     func_80096450_func_800B44D0();
     func_800AE02C_func_800B44D0();
@@ -22,21 +133,21 @@ void func_800B44D0(void) {
    by shared headers; unanchored/named fields via canonical unkXX or
    byte-offset exception views. Local prototypes kept. */
 
-void func_800B7DBC_func_800B4528();
-void func_800B8B6C_func_800B4528();
-void func_800B6688_func_800B4528();
-void func_800B6898_func_800B4528();
-void func_800B4C64_func_800B4528();
-void func_800B4810_func_800B4528();
-void func_800B7DFC_func_800B4528();
-void func_800B7A08();
-void func_800B7994_func_800B4528();
-void func_800B4ADC_func_800B4528();
-void func_800B4BBC_func_800B4528();
-void func_800B4FB8_func_800B4528();
-void func_800B4F0C_func_800B4528();
-void func_800B6460_func_800B4528();
-void func_800B51B4_func_800B4528();
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 void func_800B4528(void) {
     char *p;
     if (D_8020C038 != 0) p = ((char*)&D_8020BBDC); else p = ((char*)&D_8020B780);
@@ -68,7 +179,7 @@ void func_800B4528(void) {
         (*((s16*)((char*)(((char*)&D_8020B780+(0)*1412))+0x30))) = (*((s16*)((char*)(((char*)&D_8020B780+(0)*1412))+0x48C)));
         func_800B4810_func_800B4528();
         if (D_8020C080 == 1) func_800B7DFC_func_800B4528(D_8020C0C0 + 1);
-        if (D_8020C080 == 2) func_800B7A08(0x1A, 0x10, 2, (*((s32*)((char*)(p)+0x174))));
+        if (D_8020C080 == 2) func_800B7A08_func_800B4528(0x1A, 0x10, 2, (*((s32*)((char*)(p)+0x174))));
         func_800B7994_func_800B4528();
         return;
     }
@@ -87,15 +198,15 @@ other:
 }
 
 /* Converted wave176 w1 tranche 6: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted). */
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
-void func_800B4810_func_800B4750(void);
-void func_800B4ADC_func_800B4750(void);
-void func_800B4FB8_func_800B4750(int);
-void func_800B51B4_func_800B4750(int);
-void func_800B6460_func_800B4750(void);
-void func_800B6898_func_800B4750(int);
-void func_800B8A2C_func_800B4750(void);
+
+
+
+
+
+
+
 void func_800B4750(void) {
     if (D_8020FED8 == 1 && D_8020C104 == 0) {
         if (D_8020C2E4 != 0) {
@@ -119,13 +230,13 @@ void func_800B4750(void) {
 }
 
 /* Converted wave176 w1 tranche 6: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted). */
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
 #define I(p,o) (*(int*)((char*)(p)+(o)))
 #define S(p,o) (*(short*)((char*)(p)+(o)))
 #define B(p,o) (*(unsigned char*)((char*)(p)+(o)))
 
-extern void func_800B7A08_func_800B4810(int,int,int,int);
+
 void func_800B4810(void) {
     char pad[16];
     Struct_8020B780 *p;
@@ -185,16 +296,16 @@ void func_800B4810(void) {
 }
 
 /* Converted wave174 w1 tranche 4: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted). */
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
-extern int func_800F8840_func_800B4ADC(void);
-extern void func_800B3CD0_func_800B4ADC(int, int, int, int, int);
-extern void func_800B6CDC_func_800B4ADC(void);
+
+
+
 
 void func_800B4ADC(void) {
     int v;
     int a;
-    if (func_800F8840_func_800B4ADC() != 0) {
+    if (func_800F8840() != 0) {
         v = 0;
     } else {
         v = D_8020FF74;
@@ -217,10 +328,10 @@ void func_800B4ADC(void) {
 }
 
 /* Converted wave173 w1 tranche 3: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted). */
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
-void func_800B3F88_func_800B4BBC(int, int, int);
-int func_800B4048(u8);
+
+
 void func_800B4BBC(void) {
     int y;
     int a2;
@@ -232,7 +343,7 @@ void func_800B4BBC(void) {
     a2 = D_8020BC18;
     if (a2 == 20) a2 = 8;
     if (a2 < 20) {
-        y = func_800B4048(D_8020BC18);
+        y = func_800B4048_func_800B4BBC(D_8020BC18);
         func_800B3F88_func_800B4BBC(a3, 19 - y, a2);
     }
 }
@@ -241,8 +352,8 @@ void func_800B4BBC(void) {
    by shared headers; unanchored/named fields via canonical unkXX or
    byte-offset exception views. Local prototypes kept. */
 
-void func_800ADB80_func_800B4C64();
-void func_800ADBC8();
+
+
 void func_800B4C64(void) {
     s32 i;
     s32 n;
@@ -266,30 +377,30 @@ void func_800B4C64(void) {
             }
         } else {
             lim = D_8020C27C;
-            func_800ADBC8(&D_8016B500, 5, 2, ((char*)&D_8012A964 + (lim & 0xF) * 8));
+            func_800ADBC8_func_800B4C64(&D_8016B500, 5, 2, ((char*)&D_8012A964 + (lim & 0xF) * 8));
             lim = D_8020C27C;
-            func_800ADBC8(&D_8016B500, 12, 2, ((char*)&D_8012A984 + ((lim >> 4) & 0xF) * 8));
+            func_800ADBC8_func_800B4C64(&D_8016B500, 12, 2, ((char*)&D_8012A984 + ((lim >> 4) & 0xF) * 8));
         }
     } else {
         if (D_8013FA0C == 0) {
             lim = D_8020AAA4 - (D_8020C068.unk4);
-            func_800ADBC8(&D_8016B500, 5, 2, ((char*)&D_8012A9A4 + (lim) * 8));
+            func_800ADBC8_func_800B4C64(&D_8016B500, 5, 2, ((char*)&D_8012A9A4 + (lim) * 8));
             lim = D_8020AAA8 - (D_8020C068.unk0);
-            func_800ADBC8(&D_8016B500, 12, 2, ((char*)&D_8012A9D4 + (lim) * 8));
+            func_800ADBC8_func_800B4C64(&D_8016B500, 12, 2, ((char*)&D_8012A9D4 + (lim) * 8));
         } else {
             lim = D_8020AAA4 - (D_8020C068.unk4);
-            func_800ADBC8(&D_8016B500, 6, 2, ((char*)&D_8012AA04 + (lim) * 8));
+            func_800ADBC8_func_800B4C64(&D_8016B500, 6, 2, ((char*)&D_8012AA04 + (lim) * 8));
             lim = D_8020AAA8 - (D_8020C068.unk0);
-            func_800ADBC8(&D_8016B500, 11, 2, ((char*)&D_8012AA34 + (lim) * 8));
+            func_800ADBC8_func_800B4C64(&D_8016B500, 11, 2, ((char*)&D_8012AA34 + (lim) * 8));
         }
     }
 }
 
 /* Converted wave174 w1 tranche 4: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted). */
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
-void func_800B3CD0_func_800B4F0C();
-void func_800B3F88_func_800B4F0C();
+
+
 
 void func_800B4F0C(void) {
     if (D_8020C104 == 0 && D_8020FED8 == 2) {
@@ -304,12 +415,12 @@ void func_800B4F0C(void) {
 }
 
 /* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted).
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped).
    Exception-view casts where the canonical decl differs from the
    local view this function was matched with. */
 
-void func_800B3CD0_func_800B4FB8(s32, s32, s32, s32, s32);
-void func_800ADB80_func_800B4FB8(char *, s32, s32, u16);
+
+
 void func_800B4FB8(s32 arg0) {
     s32 x;
     s32 y;
@@ -351,7 +462,7 @@ void func_800B4FB8(s32 arg0) {
 }
 
 /* Converted wave177 w1 tranche 7: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted). */
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
 void func_800B51B4(int arg0) {
 }
@@ -362,23 +473,23 @@ void func_800B51B4(int arg0) {
    by shared headers; unanchored/named fields via canonical unkXX or
    byte-offset exception views. Local prototypes kept. */
 
-void func_800B51BC_func_800B5A34(s32, s32 *);
-void func_800B713C_func_800B5A34(void);
-void func_800B3F88_func_800B5A34(s32, s32, s32);
-void func_800B405C_func_800B5A34(s32, s32, s32);
-void func_800B4304_func_800B5A34(s32, s32);
-void func_800B4FB8_func_800B5A34(s32);
-void func_800B44D0_func_800B5A34(s32);
-void func_800ADBC8_func_800B5A34(void *, s32, s32, void *);
-void func_800ADAC4(void *, s32, s32, s32, s32, s32);
-void func_80098AF0_func_800B5A34(s32);
-void func_800A9384_func_800B5A34(void);
-void func_800ACA94_func_800B5A34(void);
-void func_800ABA5C_func_800B5A34(void);
-void func_80098E8C_func_800B5A34(void);
-void func_8009BB2C_func_800B5A34(s32, s32, f32, f32);
-void func_800AE02C_func_800B5A34(void);
-void func_80115F10(void *, s32);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 void func_800B5A34(s32 arg0) {
     s32 var_s3;
@@ -474,7 +585,7 @@ void func_800B5A34(s32 arg0) {
                     var_s3 = 0;
                     goto loop_out;
                     loop_out:
-                    func_800ADAC4(((char*)&D_8016B500), 4, 5, 0xC, 5, 0xFFFF);
+                    func_800ADAC4_func_800B5A34(((char*)&D_8016B500), 4, 5, 0xC, 5, 0xFFFF);
                 }
                 if (var_s3 != 0) {
                     func_80098AF0_func_800B5A34(0);
@@ -489,7 +600,7 @@ void func_800B5A34(s32 arg0) {
                         func_8009BB2C_func_800B5A34(0, 0, 1.0f, 1.0f);
                     }
                     func_800AE02C_func_800B5A34();
-                    func_80115F10(((char*)&D_8016B3D0), -1);
+                    func_80115F10_func_800B5A34(((char*)&D_8016B3D0), -1);
                 }
                 D_8016B514 = sp4C;
                 D_80122488 = sp5C;
@@ -506,47 +617,47 @@ void func_800B5A34(s32 arg0) {
    by shared headers; unanchored/named fields via canonical unkXX or
    byte-offset exception views. Local prototypes kept. */
 
-void func_800C0720_func_800B5EA4();
 
-char *func_800C08AC();
-void func_800B44D0_func_800B5EA4();
-s32 func_800C10D8();
-void func_800C07EC_func_800B5EA4();
+
+
+
+
+
 void func_800B5EA4(void) {
     char *p;
     func_800C0720_func_800B5EA4(1);
-    p = func_800C08AC();
+    p = func_800C08AC_func_800B5EA4();
     (*((s32*)((char*)(p)+0xC))) = 10;
     func_800B44D0_func_800B5EA4(1);
     do {
         func_800B44D0_func_800B5EA4(1);
-    } while (func_800C10D8(p) != 0);
+    } while (func_800C10D8_func_800B5EA4(p) != 0);
     func_800C07EC_func_800B5EA4(1);
 }
 
 /* Converted wave179 w1 tranche 9: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted). */
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
-int func_800C0720_func_800B5F08();
-int func_800C08AC_func_800B5F08();
-int func_800B44D0_func_800B5F08();
-int func_800C1AF0();
-int func_800C07EC_func_800B5F08();
+
+
+
+
+
 void func_800B5F08(void) {
     int s0;
     func_800C0720_func_800B5F08(4);
     s0 = func_800C08AC_func_800B5F08();
     do {
         func_800B44D0_func_800B5F08(1);
-    } while (func_800C1AF0(s0));
+    } while (func_800C1AF0_func_800B5F08(s0));
     func_800C07EC_func_800B5F08(4);
 }
 
 /* Converted wave177 w1 tranche 7: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted). */
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
-void func_800C0720_func_800B5F5C(); void func_800B44D0_func_800B5F5C(); void func_800C07EC_func_800B5F5C();
-s32 func_800C08AC_func_800B5F5C(); s32 func_800C0BB8();
+  
+ s32 func_800C0BB8();
 
   
 void func_800B5F5C(void) {
@@ -565,29 +676,29 @@ void func_800B5F5C(void) {
    by shared headers; unanchored/named fields via canonical unkXX or
    byte-offset exception views. Local prototypes kept. */
 
-extern void func_800C0720_func_800B6000();
-extern s32 func_800C08AC_func_800B6000();
-extern s32 func_800C131C_func_800B6000();
-extern void func_800B44D0_func_800B6000();
-extern void func_800C07EC_func_800B6000();
+
+
+
+
+
 void func_800B6000(void) {
     s32 v;
     func_800C0720_func_800B6000(1);
     v = func_800C08AC_func_800B6000();
-    while (func_800C131C_func_800B6000(v) != 0) {
+    while (func_800C131C(v) != 0) {
         func_800B44D0_func_800B6000(0);
     }
     func_800C07EC_func_800B6000(1);
 }
 
 /* Converted wave179 w1 tranche 9: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted). */
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
-void func_800C0720_func_800B6064();
-void *func_800C08AC_func_800B6064();
-int func_800C1870();
-void func_800B44D0_func_800B6064();
-void func_800C07EC_func_800B6064();
+
+
+
+
+
 void func_800B6064(int a0) {
     void *s0;
     func_800C0720_func_800B6064(1);
@@ -599,9 +710,9 @@ void func_800B6064(int a0) {
 }
 
 /* Converted wave172 w1 tranche 2: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted). */
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
-void func_800AEA3C_func_800B60D8(int *, int, int, Struct_D_8012AAE4 *);
+
 void func_800B60D8(int a) {
     int q;
     D_8012AAE4.unk26 = 0xFFF9;
@@ -621,16 +732,16 @@ void func_800B60D8(int a) {
    by shared headers; unanchored/named fields via canonical unkXX or
    byte-offset exception views. Local prototypes kept. */
 
-void func_8009BB2C_func_800B61A4(s32, s32, f32, f32);
-s32 func_8009B2A4_func_800B61A4(s32, s32);
-void func_800C0720_func_800B61A4();
-s32 func_800AE8FC_func_800B61A4();
-void func_800B60D8_func_800B61A4();
-Struct_D_801224CC *func_800C08AC_func_800B61A4();
-void func_800B44D0_func_800B61A4();
-s32 func_800C1470();
-void func_800AE9E4_func_800B61A4();
-void func_800C07EC_func_800B61A4();
+
+
+
+
+
+
+
+
+
+
 s32 func_800B61A4(s32 a0) {
     s32 t0;
     s32 mask1;
@@ -708,19 +819,19 @@ s32 func_800B61A4(s32 a0) {
                 }
             }
         }
-    } while (func_800C1470(p, s3) != 0);
+    } while (func_800C1470_func_800B61A4(p, s3) != 0);
     func_800AE9E4_func_800B61A4();
     func_800C07EC_func_800B61A4(1);
     return s2;
 }
 
 /* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted).
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped).
    Exception-view casts where the canonical decl differs from the
    local view this function was matched with. */
 
-void func_800B405C_func_800B6460(s32, s32, s32);
-void func_800B3F88_func_800B6460(s32, s32, s32);
+
+
 void func_800B6460(void) {
     s32 a1;
     s32 a3;
@@ -836,8 +947,8 @@ for (i = 8; i < 10; i++) {
    by shared headers; unanchored/named fields via canonical unkXX or
    byte-offset exception views. Local prototypes kept. */
 
-void func_800ADB80_func_800B6CDC(); void func_800ADBC8_func_800B6CDC(); void func_800AE02C_func_800B6CDC();
-void func_800B3CD0_func_800B6CDC(); void func_800B43D8_func_800B6CDC(); void func_80103450_func_800B6CDC();
+  
+  
 void func_800B6CDC(void) {
     s32 a;
     s32 b;
@@ -896,7 +1007,7 @@ void func_800B6CDC(void) {
    by shared headers; unanchored/named fields via canonical unkXX or
    byte-offset exception views. Local prototypes kept. */
 
-int func_800A70A0_func_800B7010();
+
 
 void func_800B7010(void) {
     char *p;
@@ -907,13 +1018,13 @@ do { if (D_8020C2E4 == 3) { D_8020C2E4 = 1; } s1 = (D_8020FE80.unk15C); s2 = (D_
 #pragma GLOBAL_ASM("asm/nonmatchings/f1F0D0/func_800B713C.s")
 
 /* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted).
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped).
    Exception-view casts where the canonical decl differs from the
    local view this function was matched with. */
 
-void func_800AEA3C_func_800B7994(char *, int, int, char *);
-void func_800B6688_func_800B7994(void);
-void func_800B6898_func_800B7994(int);
+
+
+
 void func_800B7994(void) {
     if (D_8020C080 == 1 || D_8020C080 == 2) {
         func_800AEA3C_func_800B7994(((char*)&D_80208290), 4, 0x18, D_8012AE9C);
@@ -930,17 +1041,17 @@ void func_800B7994(void) {
 #pragma GLOBAL_ASM("asm/nonmatchings/f1F0D0/func_800B7B1C.s")
 
 /* Converted wave172 w1 tranche 2: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted). */
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
-void func_800ADAC4_func_800B7C40();
+
 void func_800B7C40(void) {
     func_800ADAC4_func_800B7C40(&D_80208290, 4, 0x16, 0x14, 2, 0xFFFF);
 }
 
 /* Converted wave177 w1 tranche 7: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted). */
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
-void func_800AEA3C_func_800B7C80();
+
 void func_800B7C80(void) {
     s32 i;
     u16 *p;
@@ -979,16 +1090,16 @@ void func_800B7C80(void) {
 }
 
 /* Converted wave171 w6 pilot: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted). */
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
-void func_800ADAC4_func_800B7DBC();
+
 void func_800B7DBC(void) { func_800ADAC4_func_800B7DBC(&D_80208290, 10, 10, 0x16, 0xE, 0xFFFF); }
 
 /* Converted wave179 w1 tranche 9: local struct/extern views replaced
    by shared headers; unanchored/named fields via canonical unkXX or
    byte-offset exception views. Local prototypes kept. */
 
-void func_800AEA3C_func_800B7DFC(int *, int, int, unsigned short *);
+
 void func_800B7DFC(int arg0) {
     int i;
     unsigned short *p;
@@ -1019,14 +1130,14 @@ void func_800B7DFC(int arg0) {
 #pragma GLOBAL_ASM("asm/nonmatchings/f1F0D0/func_800B81E0.s")
 
 /* Converted wave174 w1 tranche 4: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted). */
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
 u16 func_800B845C(s32 a,s32 b){ u16 r; if(D_8020FED4!=0){r=D_8012C0E0[a][b];}else{r=D_8012B9E8[a][b];} return r; }
 
 /* Converted wave176 w1 tranche 6: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted). */
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
-void func_800AEA3C_func_800B84AC(int *, int, int, unsigned short *);
+
 void func_800B84AC(int arg0, int arg1, int arg2) {
     int i;
     unsigned short *p;
@@ -1046,59 +1157,59 @@ void func_800B84AC(int arg0, int arg1, int arg2) {
 }
 
 /* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted).
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped).
    Exception-view casts where the canonical decl differs from the
    local view this function was matched with. */
 
-void func_800ADAC4_func_800B8540(int *, int, int, int, int, int);
+
 void func_800B8540(void) {
     func_800ADAC4_func_800B8540(((s32*)&D_80208290), 2, 10, 20, 2, 0xFFFF);
 }
 
 /* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted). */
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
-void func_800ADAC4_func_800B8580();
+
 void func_800B8580(void) {
     func_800ADAC4_func_800B8580(&D_80208290, 0x10, 0x18, 0x14, 2, 0xFFFF);
 }
 
 /* Converted wave175 w1 tranche 5: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted). */
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
-void func_800ADAC4_func_800B85C0();
+
 void func_800B85C0(void){ func_800ADAC4_func_800B85C0(&D_80208290,0xa,0x1a,0x1a,2,0xffff); }
 
 /* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted).
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped).
    Exception-view casts where the canonical decl differs from the
    local view this function was matched with. */
 
-void func_800ADAC4_func_800B8600();
+
 void func_800B8600(void) {
     func_800ADAC4_func_800B8600(((char*)&D_80208290), 0, 0x18, 0x28, 4, 0xFFFF);
 }
 
 /* Converted wave174 w1 tranche 4: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted). */
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
-void func_800ADAC4_func_800B8640();
+
 void func_800B8640(void) {
     func_800ADAC4_func_800B8640(&D_80208290, 0, 0xE, 0x28, 0xA, 0xFFFF);
 }
 
 /* Converted wave176 w1 tranche 6: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted). */
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
-void func_800ADAC4_func_800B8680();
+
 void func_800B8680(void) { func_800ADAC4_func_800B8680(&D_80208290, 0, 0, 0x28, 0xE, 0xFFFF); }
 
 /* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted).
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped).
    Exception-view casts where the canonical decl differs from the
    local view this function was matched with. */
 
-void func_800ADAC4_func_800B86C0(int *, int, int, int, int, int);
+
 void func_800B86C0(void) {
     func_800ADAC4_func_800B86C0(((s32*)&D_80208290), 3, 8, 36, 2, 0xFFFF);
 }

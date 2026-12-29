@@ -4,12 +4,13 @@
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
-extern void func_800D7EBC(char *);
-extern void func_800F3054(s32, s32);
-extern void func_800F3130(s32);
-extern void func_800F3300(s32, s32);
-extern void func_80115F60(s32, s32);
+
+
+
+
+
 void func_800F344C(void) {
     func_80115F60((*((u8*)((char*)(((char*)&D_8020B780+(0)*1116))+0x3C))), (*((u8*)((char*)(((char*)&D_8020B780+(1)*1116))+0x3C))));
     D_8020C304 = 0;

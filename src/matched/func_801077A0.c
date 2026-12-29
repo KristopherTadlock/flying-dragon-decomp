@@ -4,11 +4,12 @@
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
-void func_8010DB00();
-void func_8010DA00(int, Struct_D_8016B468 *);
-void func_80102070(int, int, int);
-void func_8010DB44();
+
+
+
+
 void *memset(void *, int, int);
 int func_801077A0(Struct_D_8012C3C4 *s, int a1) {
     int dummy[2];

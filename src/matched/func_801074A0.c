@@ -4,17 +4,18 @@
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
-void func_8010DB00(void);
-int func_8010EBF0(int, int);
-void func_8010DB44(void);
-int func_8010EB70(char *, int);
-int func_8010E940(int, int, int, char *);
-void func_8010DBE4(char *, u16 *, u16 *);
-int func_8010E030(char *, char *);
-int func_8010DCE0(char *, char *, char *);
-void func_8010C710(char *, char *, int);
-int func_80105DF0(char *);
+
+
+
+
+
+
+
+
+
+
 int func_801074A0(int arg0, char *arg1, int arg2) {
     int result; u16 sp6A; u16 sp68; char sp48[32]; char *sp44; int temp; char sp20[32];
     func_8010DB00();

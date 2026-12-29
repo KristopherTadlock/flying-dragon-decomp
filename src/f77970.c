@@ -1,6 +1,12 @@
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"
+void func_80103990_func_8010D030(char*,s32,s32);
+s32 func_80104470_func_8010D030(char*,void*,s32);
+void func_8010D030_func_8010D080(void);
+s32 func_80102070_func_8010D080(Struct_D_80129F40*,s32*,s32);
+s32 func_80104470_func_8010D0C4(char*,void*,s32);
 
 /* __ull_rshift [medium-high confidence]
  * u64 func_8010CD70(u64 a, u64 b)
@@ -63,10 +69,10 @@
 #pragma GLOBAL_ASM("asm/nonmatchings/f77970/func_8010D004.s")
 
 /* Converted wave176 w1 tranche 6: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted). */
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
-int func_80103990_func_8010D030();
-int func_80104470_func_8010D030();
+
+
 
 void func_8010D030(void) {
     D_801343D0 = 1;
@@ -75,24 +81,24 @@ void func_8010D030(void) {
 }
 
 /* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted).
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped).
    Exception-view casts where the canonical decl differs from the
    local view this function was matched with. */
 
-void func_8010D030_func_8010D080(void);
-void func_80102070(int *, int *, int);
+
+
 void func_8010D080(void) {
     int x;
     if (D_801343D0 == 0) {
         func_8010D030_func_8010D080();
     }
-    func_80102070(((s32*)&D_8020EAC8), &x, 1);
+    func_80102070_func_8010D080(((s32*)&D_8020EAC8), &x, 1);
 }
 
 /* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted).
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped).
    Exception-view casts where the canonical decl differs from the
    local view this function was matched with. */
 
-void func_80104470_func_8010D0C4();
+
 void func_8010D0C4(void) { func_80104470_func_8010D0C4(((char*)&D_8020EAC8), 0, 0); }

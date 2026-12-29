@@ -1,13 +1,16 @@
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"
+void func_8009746C_func_800A4440(char*,s8*,u8*);
+s32 func_800A4400_func_800A4440(u8, s32);
 
 /* Converted wave180 w1 tranche 10: local struct/extern views replaced
    by shared headers; unanchored/named fields via canonical unkXX or
    byte-offset exception views. Local prototypes kept. */
 
-void func_8009746C(Struct_D_8016B46C *, void *, void *);
-u8 func_800A4400(u8, s32);
+
+
 void func_800A4440(void) {
     Struct_D_8016B470 *a;
     Struct_D_8016B46C *b;
@@ -26,9 +29,9 @@ void func_800A4440(void) {
         (D_8016B470->unk18) += (D_8016B470->unkC);
         z = (D_8016B470->unk18);
         (D_8016B470->unk18) -= z;
-        D_8013F690[0] = func_800A4400((D_8016B46C->unk8), x); (D_8016B46C->unk8) = D_8013F690[0];
-        D_8013F690[1] = func_800A4400((D_8016B46C->unk9), y); (D_8016B46C->unk9) = D_8013F690[1];
-        D_8013F690[2] = func_800A4400((D_8016B46C->unkA), z); (D_8016B46C->unkA) = D_8013F690[2];
+        D_8013F690[0] = func_800A4400_func_800A4440((D_8016B46C->unk8), x); (D_8016B46C->unk8) = D_8013F690[0];
+        D_8013F690[1] = func_800A4400_func_800A4440((D_8016B46C->unk9), y); (D_8016B46C->unk9) = D_8013F690[1];
+        D_8013F690[2] = func_800A4400_func_800A4440((D_8016B46C->unkA), z); (D_8016B46C->unkA) = D_8013F690[2];
     }
     a = (Struct_D_8016B470 *)((char *)D_8016B470 + 0x1C);
     b = D_8016B46C + 1;
@@ -46,9 +49,9 @@ void func_800A4440(void) {
             (a->unk18) += (a->unkC);
             z = (a->unk18);
             (a->unk18) -= z;
-            (local.unk8) = func_800A4400((b->unk8), x); (b->unk8) = (local.unk8);
-            (local.unk9) = func_800A4400((b->unk9), y); (b->unk9) = (local.unk9);
-            (local.unkA) = func_800A4400((b->unkA), z); (b->unkA) = (local.unkA);
+            (local.unk8) = func_800A4400_func_800A4440((b->unk8), x); (b->unk8) = (local.unk8);
+            (local.unk9) = func_800A4400_func_800A4440((b->unk9), y); (b->unk9) = (local.unk9);
+            (local.unkA) = func_800A4400_func_800A4440((b->unkA), z); (b->unkA) = (local.unkA);
             changed = 1;
         }
         if ((a->unk1C) != 0) {
@@ -69,13 +72,13 @@ void func_800A4440(void) {
         }
         if (changed != 0) {
             switch (i) {
-            case 0: func_8009746C(&local, ((char*)&D_8013F698), ((char*)&D_8013F694)); break;
-            case 1: func_8009746C(&local, ((char*)&D_8013F6A0), ((char*)&D_8013F69C)); break;
-            case 2: func_8009746C(&local, ((char*)&D_8013F6A8), ((char*)&D_8013F6A4)); break;
-            case 3: func_8009746C(&local, ((char*)&D_8013F6B0), ((char*)&D_8013F6AC)); break;
-            case 4: func_8009746C(&local, D_8013F6B8, D_8013F6B4); break;
-            case 5: func_8009746C(&local, D_8013F6C0, D_8013F6BC); break;
-            case 6: func_8009746C(&local, D_8013F708, D_8013F6C4); break;
+            case 0: func_8009746C_func_800A4440(&local, ((char*)&D_8013F698), ((char*)&D_8013F694)); break;
+            case 1: func_8009746C_func_800A4440(&local, ((char*)&D_8013F6A0), ((char*)&D_8013F69C)); break;
+            case 2: func_8009746C_func_800A4440(&local, ((char*)&D_8013F6A8), ((char*)&D_8013F6A4)); break;
+            case 3: func_8009746C_func_800A4440(&local, ((char*)&D_8013F6B0), ((char*)&D_8013F6AC)); break;
+            case 4: func_8009746C_func_800A4440(&local, D_8013F6B8, D_8013F6B4); break;
+            case 5: func_8009746C_func_800A4440(&local, D_8013F6C0, D_8013F6BC); break;
+            case 6: func_8009746C_func_800A4440(&local, D_8013F708, D_8013F6C4); break;
             }
         }
         a++;

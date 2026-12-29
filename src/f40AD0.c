@@ -1,9 +1,10 @@
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"
 
 /* Converted wave174 w1 under header proposal P1 (bonus; strict recipe still rejects on unk58 u8-vs-s8, store-only here): local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted). */
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
 void func_800D5ED0(void) {
     D_8020AD6C->unk13C = 0;
@@ -15,7 +16,7 @@ void func_800D5ED0(void) {
 }
 
 /* Converted wave174 w1 under header proposal (see SUMMARY.md); requires the proposed structs.h change: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted). */
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
 void func_800D5F2C(int arg0) {
     short v;
@@ -51,7 +52,7 @@ void func_800D5F2C(int arg0) {
 }
 
 /* Converted wave174 w1 tranche 4: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted). */
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
 int func_800D6020(void) {
     short v;

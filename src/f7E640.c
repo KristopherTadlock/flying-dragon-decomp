@@ -1,13 +1,17 @@
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"
+void func_80114074_func_80113FC0();
+void func_8010BA9C_func_80114074(void*, void*);
+void* func_8010BAE4_func_80114074(void*);
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f7E640/func_80113A40.s")
 
 /* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted). */
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
-void func_80114074_func_80113FC0();
+
 void func_80113FC0(void) {
     Struct_D_8020FE64 *temp_a0;
     s32 st;
@@ -24,10 +28,10 @@ void func_80113FC0(void) {
 }
 
 /* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted). */
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
-int func_8010BAE4();
-void func_8010BA9C_func_80114074();
+
+
 void func_80114074(void) {
     Struct_D_8020D590 *s = D_8020D590;
     if (s != 0 && s->unk8 < s->unk10) {
@@ -35,7 +39,7 @@ void func_80114074(void) {
         s->unk14[idx] = D_8020D594;
         s->unk8++;
         if (*s->unk0 != 0) {
-            int r = func_8010BAE4(s);
+            int r = func_8010BAE4_func_80114074(s);
             func_8010BA9C_func_80114074(&D_80134318, r);
         }
     }

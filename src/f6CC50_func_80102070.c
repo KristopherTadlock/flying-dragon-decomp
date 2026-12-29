@@ -1,16 +1,22 @@
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"
+void func_80104320_func_80102070(void*);
+s32 func_8010B2F0_func_80102070(void);
+void func_8010B310_func_80102070(s32);
+void func_8010B99C_func_80102070(void*);
+void* func_8010BAE4_func_80102070(void*);
 
 /* Converted wave180 w1 tranche 10: local struct/extern views replaced
    by shared headers; unanchored/named fields via canonical unkXX or
    byte-offset exception views. Local prototypes kept. */
 
-extern int func_8010B2F0_func_80102070(void);
-extern void func_8010B310_func_80102070(int);
-extern void func_8010B99C_func_80102070(Struct_D_80129F40 *);
-extern void *func_8010BAE4_func_80102070(void *);
-extern void func_80104320_func_80102070(void *);
+
+
+
+
+
 int func_80102070(Struct_D_80129F40 *a0, int *a1, int a2) {
     register int s0;
     register void *s1;

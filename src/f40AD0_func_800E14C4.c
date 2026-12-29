@@ -1,12 +1,14 @@
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"
+s32 func_800ED978_func_800E14C4();
 
 /* Converted wave180 w1 tranche 10: local struct/extern views replaced
    by shared headers; unanchored/named fields via canonical unkXX or
    byte-offset exception views. Local prototypes kept. */
 
-void func_800ED978_func_800E14C4(short, Struct_8020B780 **);
+
 void func_800E14C4(void) {
     float fv0;
     short a0;

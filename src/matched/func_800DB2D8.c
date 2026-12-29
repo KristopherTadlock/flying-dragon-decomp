@@ -1,11 +1,12 @@
 /* Converted wave176 w1 tranche 6: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted). */
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
-void func_8009AAAC(int, int, int, int, int, int);
-void func_800DAFB8(int);
+
+
 void func_800DB2D8(void) {
     if (D_8020C26C != 0) {
         D_8020C26C--;

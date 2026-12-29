@@ -4,15 +4,16 @@
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
-unsigned long long func_8010D890(void);
-void func_80103990(void *, void *, int);
-void func_8010D920(void *, unsigned long long, unsigned long long, void *, void *);
-void func_80102070(void *, void *, int);
-void func_80105620(int);
-int func_8010DA00(int, void *);
-void func_80105550(int, int);
-void func_8010DAB0(void);
+
+
+
+
+
+
+
+
 int func_801053E0(void *a0, int a1, int a2) {
     int x;
     int result;

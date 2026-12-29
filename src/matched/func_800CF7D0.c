@@ -1,15 +1,16 @@
 /* Converted wave173 w1 tranche 3: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted). */
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
-float func_800CE1E0(float, float);
-void func_800CE624();
-void func_800D1CFC();
-void func_800DE5E0();
-void func_800DED20();
-void func_800CFD68();
+
+
+
+
+
+
 void func_800CF7D0(void) {
     if (D_8020AD64->unk4 == 0 || D_8020AD5C->unk190 + 5 >= D_8020AD5C->unk18C) {
         if (D_80135DE8 < (double)func_800CE1E0(D_8020AD5C->unk28, D_8020AD5C->unk170) && (D_8020FED8 != 1 || D_8020C104 != 0 || D_8020C080 >= 2)) {

@@ -1,12 +1,12 @@
 /* Converted wave177 w1 tranche 7: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted). */
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
-extern float func_80102590(float);
-extern float func_80102420(float);
-extern void func_80103820(float (*)[4]);
+
+
 void func_8010B0B0(float mf[4][4], float r, float p, float y) {
     float sinr, sinp, siny, cosr, cosp, cosy;
     r *= 0.017453292f;

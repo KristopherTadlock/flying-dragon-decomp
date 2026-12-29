@@ -4,6 +4,7 @@
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
 void func_80115F60(int a, int b) {
     (D_8020B4A0[0].unkFC) = D_80137560; (D_8020B4A0[1].unkFC) = D_80137560;

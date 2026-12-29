@@ -1,31 +1,39 @@
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"
+void func_8009A674_func_800CA220(s32, s32, s32);
+void func_8009A904_func_800CA220(s32, s32);
+void func_8009AAAC_func_800CA220(s32, s32, s32, s32, s32, s32);
+void func_8009AB54_func_800CA220(s32, s32);
+void func_8009AB68_func_800CA220(s32);
+void func_800AF450_func_800CA220(s32, s32, s32);
+void func_800AF820_func_800CA220();
 
 /* Converted wave180 w1 tranche 10: local struct/extern views replaced
    by shared headers; unanchored/named fields via canonical unkXX or
    byte-offset exception views. Local prototypes kept. */
 
-void func_8009A674(u16, s16, s16);
-void func_8009A904(s16, s16);
-void func_8009AAAC(u16, s16, s16, s16, s16, s16);
-void func_8009AB54(s32, s32);
-void func_8009AB68(s16);
-void func_800AF450(s16, s32, s32);
-void func_800AF820(s16);
+
+
+
+
+
+
+
 void func_800CA220(char *arg0, s32 arg1, Struct_D_80122450 *arg2) {
     if (D_8012A084 != 0) {
         return;
     }
     switch (arg1 & 0x3FF) {
     case 0:
-        func_8009A674((*((u16*)((char*)(&((*((char (*)[2])((char*)(arg2)+0x8)))))))), (arg2->unk2), (arg2->unk0));
+        func_8009A674_func_800CA220((*((u16*)((char*)(&((*((char (*)[2])((char*)(arg2)+0x8)))))))), (arg2->unk2), (arg2->unk0));
         break;
     case 1:
-        func_8009A904((arg2->unk2), (arg2->unk0));
+        func_8009A904_func_800CA220((arg2->unk2), (arg2->unk0));
         break;
     case 2:
-        func_8009AAAC((*((u16*)((char*)(&((*((char (*)[2])((char*)(arg2)+0x8)))))))), (arg2->unk2), (arg2->unk0), (arg2->unk6), (arg2->unk4), (arg2->unkA));
+        func_8009AAAC_func_800CA220((*((u16*)((char*)(&((*((char (*)[2])((char*)(arg2)+0x8)))))))), (arg2->unk2), (arg2->unk0), (arg2->unk6), (arg2->unk4), (arg2->unkA));
         break;
     case 3:
     case 4:
@@ -61,7 +69,7 @@ void func_800CA220(char *arg0, s32 arg1, Struct_D_80122450 *arg2) {
         (*((f32*)((char*)(arg0)+0x38))) = (f32)(arg2->unk0) / 1000.0;
         break;
     case 11:
-        func_8009AB54((*((s32*)((char*)(arg0)+0x4))), (arg0 == (*((char**)&D_801224C0))) ? 0 : 1);
+        func_8009AB54_func_800CA220((*((s32*)((char*)(arg0)+0x4))), (arg0 == (*((char**)&D_801224C0))) ? 0 : 1);
         break;
     case 12:
         if ((*((s16*)((char*)(&((*((char (*)[2])((char*)(arg2)+0x8)))))))) != 0) {
@@ -73,12 +81,12 @@ void func_800CA220(char *arg0, s32 arg1, Struct_D_80122450 *arg2) {
     case 13:
         if ((arg2->unk2) != 3) {
             if ((*((s16*)((char*)(&((*((char (*)[2])((char*)(arg2)+0x8)))))))) != 0) {
-                func_800AF450((arg2->unk2), 0, 2);
+                func_800AF450_func_800CA220((arg2->unk2), 0, 2);
             } else {
-                func_800AF820((arg2->unk2));
+                func_800AF820_func_800CA220((arg2->unk2));
             }
         } else {
-            func_8009AB68((*((s16*)((char*)(&((*((char (*)[2])((char*)(arg2)+0x8)))))))));
+            func_8009AB68_func_800CA220((*((s16*)((char*)(&((*((char (*)[2])((char*)(arg2)+0x8)))))))));
         }
         break;
     }

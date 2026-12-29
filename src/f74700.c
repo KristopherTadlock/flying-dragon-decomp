@@ -1,6 +1,9 @@
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"
+void func_80109D64_func_8010A170(void*, s16*);
+void func_8010A05C_func_8010A170(void*, void*);
 
 /* Converted wave179 w1 tranche 9: local struct/extern views replaced
    by shared headers; unanchored/named fields via canonical unkXX or
@@ -41,11 +44,15 @@ void func_80109BA0(char *dst, char *src) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f74700/func_8010A05C.s")
 
+/* Wave181 w1: prototypes.h adopted (local prototypes dropped);
+   local typedefs/externs remain (not converted to shared
+   headers), so this file is piece-context only: gen_src
+   strips includes/duplicate typedefs and renames local types. */
 typedef struct { int p0; int a; int p8; int b; unsigned int c; int p14; int x[16]; int y[16]; unsigned char b1[16]; unsigned char b2[16]; int z[16]; short xf; int pad[3]; } Src_func_8010A170;
 typedef struct { int a; int b; unsigned int c; int x[16]; int y[16]; unsigned char b1[16]; unsigned char b2[16]; int z[16]; } Dst_func_8010A170;
-void func_8010A05C_func_8010A170(Src_func_8010A170 *, void *);
-void func_80109D64_func_8010A170(Src_func_8010A170 *, short *);
-void func_8010A170(void **a, Dst_func_8010A170 *b, unsigned int n) {
+
+
+void func_8010A170_func_8010A170(void **a, Dst_func_8010A170 *b, unsigned int n) {
     Src_func_8010A170 local;
     int i;
     func_8010A05C_func_8010A170(&local, *a);
@@ -75,11 +82,15 @@ int func_8010A2DC(char *arg0) {
     return (*((s32*)((char*)(arg0)+0xC)));
 }
 
+/* Wave181 w1: prototypes.h adopted (local prototypes dropped);
+   local typedefs/externs remain (not converted to shared
+   headers), so this file is piece-context only: gen_src
+   strips includes/duplicate typedefs and renames local types. */
        
 extern f64 D_80137130_func_8010A2E4;
 typedef struct { u8 pad[0x40]; u32 unk40; } Inner_func_8010A2E4;
 typedef struct { Inner_func_8010A2E4 *unk0; } S_func_8010A2E4;
-u32 func_8010A2E4(S_func_8010A2E4 *arg0, f32 arg1, u32 arg2) {
+u32 func_8010A2E4_func_8010A2E4(S_func_8010A2E4 *arg0, f32 arg1, u32 arg2) {
     return (u32) ((f64) arg1 * D_80137130_func_8010A2E4 * (f64) arg0->unk0->unk40 / (f64) arg2);
 }
 

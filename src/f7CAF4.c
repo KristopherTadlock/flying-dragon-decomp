@@ -1,10 +1,15 @@
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"
 
+/* Wave181 w1: prototypes.h adopted (local prototypes dropped);
+   local typedefs/externs remain (not converted to shared
+   headers), so this file is piece-context only: gen_src
+   strips includes/duplicate typedefs and renames local types. */
 typedef struct { char pad[0x20]; unsigned char *unk20; char pad2[0xD]; unsigned char unk31; } A_func_80111EF4;
 typedef struct { char pad[0x60]; unsigned char *unk60; } B_func_80111EF4;
-unsigned char func_80111EF4(A_func_80111EF4 *a, B_func_80111EF4 *b) {
+unsigned char func_80111EF4_func_80111EF4(A_func_80111EF4 *a, B_func_80111EF4 *b) {
     int v;
     v = a->unk20[0xC] + b->unk60[a->unk31 * 16 + 7] - 0x40;
     if (v <= 0) {

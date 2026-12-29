@@ -4,9 +4,10 @@
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
-int func_8010B2F0(void);
-void func_8010B310(unsigned int);
+
+
 void func_80104AA0(float x){
 register unsigned int v;
 register int s;

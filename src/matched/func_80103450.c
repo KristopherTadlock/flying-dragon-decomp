@@ -1,4 +1,9 @@
-typedef struct Node{struct Node*next;int f4;void*f8;char pad[4];unsigned short f10;}Node;extern Node*D_80134320;extern Node*D_80134318;int func_8010B2F0(void);void func_8010B330(void*,Node*);void func_8010BA9C(void*,Node*);void func_8010B99C(Node**);void func_8010B310(int);
+/* Wave181 w1: prototypes.h adopted (local prototypes dropped);
+   local typedefs/externs remain (not converted to shared
+   headers), so this file is piece-context only: gen_src
+   strips includes/duplicate typedefs and renames local types. */
+#include "prototypes.h"
+typedef struct Node{struct Node*next;int f4;void*f8;char pad[4];unsigned short f10;}Node;extern Node*D_80134320;extern Node*D_80134318;
 void func_80103450(Node*a0,int a1){
 register int s;
 s=func_8010B2F0();

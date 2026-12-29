@@ -1,16 +1,19 @@
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"
+s32 func_80098B28_func_800CDDB4(void);
+s32 func_800CDD70_func_800CDDB4();
 
 /* Converted wave180 w1 tranche 10: local struct/extern views replaced
    by shared headers; unanchored/named fields via canonical unkXX or
    byte-offset exception views. Local prototypes kept. */
 
-s32 func_800CDD70(); s32 func_80098B28();
+ 
 s32 func_800CDDB4(s32 a0, s32 a1, s32 a2){
   s32 t; s32 v1 = 0;
   s32 a3 = a0 - 9;
-  t = func_800CDD70(a3, a1, a2);
+  t = func_800CDD70_func_800CDDB4(a3, a1, a2);
   switch (t) {
   case 0:
     if (a2 & 1) {
@@ -93,6 +96,6 @@ pos:
   if (v1 < 100) goto call;
   return 0;
 call:
-  v1 = (func_80098B28() % 100 < v1) ? 1 : 0;
+  v1 = (func_80098B28_func_800CDDB4() % 100 < v1) ? 1 : 0;
   return v1;
 }

@@ -1,6 +1,8 @@
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"
+void func_800A1CF4_func_800CD0A4();
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f379F0/func_800CCDF0.s")
 
@@ -18,7 +20,7 @@ void func_800CD058(int arg0) {
    by shared headers; unanchored/named fields via canonical unkXX or
    byte-offset exception views. Local prototypes kept. */
 
-void func_800A1CF4(char *);
+
 void func_800CD0A4(s32 arg0, s32 arg1) {
     s32 v;
     if ((*((s32*)((char*)(&D_8020FE80)+0x54))) != 0) {
@@ -35,7 +37,7 @@ void func_800CD0A4(s32 arg0, s32 arg1) {
         arg1 = 8;
     }
     ((Struct_Copy196_4 (*)[2][9])((char*)(&D_8020FE80)+0x11F0))[arg0][v][arg1] = (*((Struct_Copy196_4*)((char*)(((char*)&D_80215BC0+(arg0)*256)))));
-    func_800A1CF4(((char*)&D_8020FE80));
+    func_800A1CF4_func_800CD0A4(((char*)&D_8020FE80));
 }
 
 /* Converted wave179 w1 tranche 9: local struct/extern views replaced
@@ -53,7 +55,7 @@ void func_800CD198(s32 arg0, s32 arg1) {
 }
 
 /* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted).
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped).
    Exception-view casts where the canonical decl differs from the
    local view this function was matched with. */
 
@@ -71,7 +73,7 @@ void func_800CD208(int a0, int a1, int a2) {
 }
 
 /* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted).
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped).
    Exception-view casts where the canonical decl differs from the
    local view this function was matched with. */
 
@@ -82,7 +84,7 @@ void func_800CD2A8(int a0) {
 }
 
 /* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted).
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped).
    Exception-view casts where the canonical decl differs from the
    local view this function was matched with. */
 
@@ -93,7 +95,7 @@ void func_800CD30C(int a) {
 }
 
 /* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted).
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped).
    Exception-view casts where the canonical decl differs from the
    local view this function was matched with. */
 
@@ -114,7 +116,7 @@ void func_800CD3D4(int a0) {
 }
 
 /* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted).
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped).
    Exception-view casts where the canonical decl differs from the
    local view this function was matched with. */
 
@@ -127,7 +129,7 @@ void func_800CD438(s32 a) {
 #pragma GLOBAL_ASM("asm/nonmatchings/f379F0/func_800CD49C.s")
 
 /* Converted wave175 w1 tranche 5: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted). */
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
 void func_800CDB98(void) {
     if (D_8020FE80.unk54 == 0 && D_8020FE80.unk64 < 2 && D_8020FE80.unk58 == 2) {
@@ -137,7 +139,7 @@ void func_800CDB98(void) {
 }
 
 /* Converted wave172 w1 tranche 2: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted). */
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
 void func_800CDBF0(void) {
     if (D_8020FE80.unk54 == 0 && D_8020FE80.unk64 < 2 && D_8020FE80.unk58 == 2) {
@@ -147,6 +149,6 @@ void func_800CDBF0(void) {
 }
 
 /* Converted wave179 w1 tranche 9: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted). */
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
 void func_800CDC48(int*a0,int*a1,int a2){ (*a0)++; *a1+=a2; if(*a1>999999998||*a1<-999999998){ *a1/=*a0; *a0=1; } }

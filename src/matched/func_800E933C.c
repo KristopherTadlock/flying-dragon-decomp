@@ -4,12 +4,13 @@
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
-extern void func_800DC350();
-extern void func_800E903C(void);
-extern s32 func_800F1F90(void);
-extern void func_800ED978(s32);
-extern void func_800E1628(void);
+
+
+
+
+
 void func_800E933C(void) {
     if (((D_8020AD64->unk4A) & 4) == 0 && (D_8020AD5C->unk8) != 0) {
         (D_8020AD5C->unk258) = (D_8020AD5C->unk28);

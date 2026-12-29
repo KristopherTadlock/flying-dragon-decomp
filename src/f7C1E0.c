@@ -1,40 +1,59 @@
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"
+s32 func_801021C0_func_801115E0();
+void func_80107D70_func_801115E0(char*);
+void func_80107DA0_func_801115E0(char*,char**);
+s32 func_801021C0_func_8011168C();
+void func_80107D70_func_8011168C(char*);
+void func_80107DA0_func_8011168C(char*,char**);
+s32 func_801021C0_func_80111820();
+void func_80107D70_func_80111820(char*);
+void func_80107DA0_func_80111820(char*,char**);
+void func_80115780_func_80111820(u8*, u8*, s32);
+void func_80107DA0_func_801118AC(char*,char**);
+void func_80111920_func_801119F4(char*,Struct_D_8012ACC4*,s32);
+void func_80111974_func_801119F4(char*,s32);
+void func_80107D70_func_80111B5C(char*);
+void func_80107DA0_func_80111B5C(char*,char**);
+void func_801116FC_func_80111B5C(void*,s16*,s32);
+void func_801133E0_func_80111B5C(void*,char*,s32,s32);
+void func_80115E20_func_80111B5C(s32,char*,s16);
 
 /* Converted wave180 w1 tranche 10: local struct/extern views replaced
    by shared headers; unanchored/named fields via canonical unkXX or
    byte-offset exception views. Local prototypes kept. */
 
-int func_801021C0(int);
-void func_80107D70(void*);
-void func_80107DA0(void*,void*);
+
+
+
 
 void func_801115E0(Struct_D_8012C3C4*a0,short a1){
 Struct_D_801224CC*s0;
 Struct_D_801224CC*s1;
 Struct_D_8012C3C4 v;
-(v.unk0)=func_801021C0(1);
+(v.unk0)=func_801021C0_func_801115E0(1);
 s0=(*((Struct_D_801224CC**)((char*)(a0)+0x8)));
 while(s0!=0){
 s1=(*((Struct_D_801224CC**)((char*)(s0))));
 if(a1==(*((s16*)((char*)(s0)+0xC)))){
 if(s1!=0)(*((s32*)((char*)(s1)+0x8)))+=(*((s32*)((char*)(s0)+0x8)));
-func_80107D70(s0);
-func_80107DA0(s0,a0);
+func_80107D70_func_801115E0(s0);
+func_80107DA0_func_801115E0(s0,a0);
 }
 s0=s1;
 }
-func_801021C0((v.unk0));
+func_801021C0_func_801115E0((v.unk0));
 }
 
 /* Converted wave179 w1 tranche 9: local struct/extern views replaced
    by shared headers; unanchored/named fields via canonical unkXX or
    byte-offset exception views. Local prototypes kept. */
 
-int func_801021C0_func_8011168C(int);
-void func_80107D70_func_8011168C(void *);
-void func_80107DA0_func_8011168C(void *, void *);
+
+
+
 
 void func_8011168C(char *a0) {
     char *node;
@@ -57,10 +76,10 @@ void func_8011168C(char *a0) {
    by shared headers; unanchored/named fields via canonical unkXX or
    byte-offset exception views. Local prototypes kept. */
 
-int func_801021C0_func_80111820(int);
-void func_80107D70_func_80111820(void *);
-void func_80107DA0_func_80111820(void *, void *);
-void func_80115780(void *, void *, int);
+
+
+
+
 
 int func_80111820(char *a0, short *a1) {
     char *s0; int ret; int v;
@@ -68,7 +87,7 @@ int func_80111820(char *a0, short *a1) {
     s0 = (char *)(*((void**)((char*)(a0)+0x8)));
     if (s0 != 0) {
         func_80107D70_func_80111820(s0);
-        func_80115780(((char*)((char*)(s0)+0xC)), a1, 0x10);
+        func_80115780_func_80111820(((char*)((char*)(s0)+0xC)), a1, 0x10);
         func_80107DA0_func_80111820(s0, a0);
         ret = (*((s32*)((char*)(s0)+0x8)));
     } else {
@@ -83,7 +102,7 @@ int func_80111820(char *a0, short *a1) {
    by shared headers; unanchored/named fields via canonical unkXX or
    byte-offset exception views. Local prototypes kept. */
 
-extern void func_80107DA0_func_801118AC(char *, char *);
+
 void func_801118AC(char *arg0, char *arg1, int arg2) {
     int i;
     (*((s32*)((char*)(arg0)+0x10))) = 0;
@@ -127,8 +146,8 @@ void func_80111974(char *a, int i) {
    by shared headers; unanchored/named fields via canonical unkXX or
    byte-offset exception views. Local prototypes kept. */
 
-void func_80111974_func_801119F4(char *, int);
-void func_80111920_func_801119F4(char *, void *, int);
+
+
 void func_801119F4(char *s, char *t) {
     void *v;
     int *p;
@@ -149,7 +168,7 @@ void func_801119F4(char *s, char *t) {
 }
 
 /* Converted wave177 w1 tranche 7: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted). */
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
 void func_80111AA8(void) {}
 
@@ -159,11 +178,15 @@ void func_80111AA8(void) {}
 
 int func_80111AB0(char*a0,int a1){int t=(*((s32*)((char*)(a0)+0x24)))-a1; if(t>=0) return t; return 1000;}
 
+/* Wave181 w1: prototypes.h adopted (local prototypes dropped);
+   local typedefs/externs remain (not converted to shared
+   headers), so this file is piece-context only: gen_src
+   strips includes/duplicate typedefs and renames local types. */
 
 
 typedef struct { char pad[0x20]; u8 *f20; char pad2[0xC]; u8 f30; u8 f31; char pad3[1]; u8 f33; char pad4[2]; u8 f36; } A0_func_80111AD4;
 typedef struct { char pad[0x32]; s16 f32; char pad2[0x2C]; u8 *f60; } A1_func_80111AD4;
-int func_80111AD4(A0_func_80111AD4 *a0, A1_func_80111AD4 *a1) {
+int func_80111AD4_func_80111AD4(A0_func_80111AD4 *a0, A1_func_80111AD4 *a1) {
     int x;
     int y;
     x = (a0->f36 * a0->f33 * a0->f30) >> 6;
@@ -177,11 +200,11 @@ int func_80111AD4(A0_func_80111AD4 *a0, A1_func_80111AD4 *a1) {
    by shared headers; unanchored/named fields via canonical unkXX or
    byte-offset exception views. Local prototypes kept. */
 
-extern void func_80107D70_func_80111B5C(char *n);
-extern void func_80107DA0_func_80111B5C(char *n, void *p);
-extern void func_80115E20_func_80111B5C(void *a, char *b, int c);
-extern void func_801133E0_func_80111B5C(void *a, char *b, int c, int d);
-extern void func_801116FC_func_80111B5C(void *a, char *b, int c);
+
+
+
+
+
 void func_80111B5C(char *arg0, char *arg1, int a2) {
     char *sub = (*((char**)((char*)(arg1)+0x10)));
     char local[12];

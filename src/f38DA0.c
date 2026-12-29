@@ -1,17 +1,23 @@
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"
+s32 func_80098BAC_func_800CE1A0(s32);
+f32 func_800F5500_func_800CE1E0(f32, f32);
+void func_800DC350_func_800CE274();
+void func_800CE428_func_800CE32C();
+void func_800CE4EC_func_800CE32C(void);
 
 /* Converted wave179 w1 tranche 9: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted). */
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
-int func_80098BAC(int);
-int func_800CE1A0(int a) { if (a == 0) return 0; if (func_80098BAC(a) == 0) return 1; return 0; }
+
+int func_800CE1A0(int a) { if (a == 0) return 0; if (func_80098BAC_func_800CE1A0(a) == 0) return 1; return 0; }
 
 /* Converted wave172 w1 tranche 2: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted). */
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
-void func_800F5500_func_800CE1E0(float, float);
+
 f32 func_800CE1E0(float arg0, float arg1) {
     float f;
     s16 x;
@@ -30,7 +36,7 @@ f32 func_800CE1E0(float arg0, float arg1) {
    by shared headers; unanchored/named fields via canonical unkXX or
    byte-offset exception views. Local prototypes kept. */
 
-void func_800DC350_func_800CE274(int, int);
+
 void func_800CE274(int arg0, int arg1) {
     func_800DC350_func_800CE274(arg0, arg0 ^ 1);
     (D_8020AD60->unk180) = arg1;
@@ -53,12 +59,12 @@ void func_800CE274(int arg0, int arg1) {
 }
 
 /* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted).
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped).
    Exception-view casts where the canonical decl differs from the
    local view this function was matched with. */
 
-void func_800CE428_func_800CE32C(Struct_8020AEA8 **);
-void func_800CE4EC_func_800CE32C(void);
+
+
 s16 func_800CE32C(void) {
     if (D_8020C050 != 0) {
         *(s16 *)&(*((u8*)&(D_8020AD60->unk1A8))) = 0;
@@ -84,7 +90,7 @@ s16 func_800CE32C(void) {
 }
 
 /* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted). */
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
 void func_800CE428(void) {
     int v[2];

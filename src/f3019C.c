@@ -1,6 +1,9 @@
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"
+void func_800A1CF4_func_800C5B6C();
+void func_800CB6A0_func_800C6244(s32, u8*);
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f3019C/func_800C559C.s")
 
@@ -8,7 +11,7 @@
    by shared headers; unanchored/named fields via canonical unkXX or
    byte-offset exception views. Local prototypes kept. */
 
-void func_800A1CF4(Struct_D_8012E908 *);
+
 void func_800C5B6C(s32 arg0, s32 arg1) {
  s32 i; s32 j; char *p; s32 v = arg1;
  for(i=0;i<4;i++) for(j=0;j<0xB;j++) switch(i) {
@@ -17,13 +20,13 @@ case 1: p = (char *)&(((char (*)[11][6])&D_8020FE80)[arg0][j]); if (v == (*((u8*
 case 2: p = (char *)&(((char (*)[11][6])&D_8020FE80)[arg0][j]); if (v == (*((u8*)((char*)(p)+0x3F90)))) (*((u8*)((char*)(p)+0x3F90))) = 0xFF; break;
 case 3: p = (char *)&(((char (*)[11][6])&D_8020FE80)[arg0][j]); if (v == (*((u8*)((char*)(p)+0x3F91)))) (*((u8*)((char*)(p)+0x3F91))) = 0xFF; break;
  }
- func_800A1CF4((char*)&D_8020FE80);
+ func_800A1CF4_func_800C5B6C((char*)&D_8020FE80);
 }
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f3019C/func_800C5CC8.s")
 
 /* Converted wave175 w1 tranche 5: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted). */
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
 int func_800C6204(int a) {
     int i;
@@ -33,19 +36,19 @@ int func_800C6204(int a) {
 }
 
 /* Converted wave179 w1 tranche 9: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted). */
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
-void func_800CB6A0();
+
 int func_800C6244(int a0){
 u8 buf[0x1c];
 int r;
-func_800CB6A0(a0,buf);
+func_800CB6A0_func_800C6244(a0,buf);
 r=(buf[0]<4 && buf[0x15]<16) ? buf[0x15]+buf[0]*15 : 0x3d;
 return r;
 }
 
 /* Converted wave174 w1 tranche 4: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted). */
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
 void func_800C6290(void) {
     D_8020A7C4.unk2 = 0;
@@ -54,7 +57,7 @@ void func_800C6290(void) {
 }
 
 /* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted).
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped).
    Exception-view casts where the canonical decl differs from the
    local view this function was matched with. */
 

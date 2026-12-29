@@ -1,6 +1,7 @@
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f70570/func_80105970.s")
 

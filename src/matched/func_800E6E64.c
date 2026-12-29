@@ -4,8 +4,9 @@
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
-extern s32 func_800EE5F4();
+
 
 s32 func_800E6E64(void) {
     if ((D_8020AD5C->unk190) + 2 < (D_8020AD5C->unk18C)) return 0;

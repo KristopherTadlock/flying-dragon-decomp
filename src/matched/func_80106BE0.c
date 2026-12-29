@@ -1,3 +1,8 @@
+/* Wave181 w1: prototypes.h adopted (local prototypes dropped);
+   local typedefs/externs remain (not converted to shared
+   headers), so this file is piece-context only: gen_src
+   strips includes/duplicate typedefs and renames local types. */
+#include "prototypes.h"
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;
@@ -22,8 +27,8 @@ typedef struct A {
     char pad54[8];
     s32 unk5C;
 } A;
-s32 func_8010E340(A *);
-s32 func_8010E940(s32, s32, s32, Buf *);
+
+
 s32 func_80106BE0(A *arg0, u16 arg1, s32 arg2, char *arg3, char *arg4, s32 *arg5) {
     s32 i;
     s32 ret;

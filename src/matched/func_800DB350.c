@@ -4,6 +4,7 @@
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
 void func_800DB350(char *a0, int a1, char *a2, char *a3) {
     if ((D_8020FE80.unk58) == 1 && D_8020C104 == 0) {

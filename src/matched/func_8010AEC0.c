@@ -4,7 +4,8 @@
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
-void func_801116FC(void *, void *, s32);
+
 
 void func_8010AEC0(char *a0, f32 a1) { char *q; char msg[12]; char *base; base = (*((char**)((char*)(a0)+0x40))); q = ((char*)((char*)(a0)+0x14)); (*((s16*)((char*)(&(msg))))) = 4; (*((char**)((char*)(&(msg))+0x4))) = base + (*((s32*)((char*)(a0)+0x3C))) * 0x30; (*((f32*)((char*)(&(msg))+0x8))) = a1; func_801116FC(q, &msg, 0); }

@@ -1,3 +1,8 @@
+/* Wave181 w1: prototypes.h adopted (local prototypes dropped);
+   local typedefs/externs remain (not converted to shared
+   headers), so this file is piece-context only: gen_src
+   strips includes/duplicate typedefs and renames local types. */
+#include "prototypes.h"
 typedef struct Node Node;
 typedef struct Inner Inner;
 typedef struct Outer Outer;
@@ -6,7 +11,7 @@ struct Inner { char pad[0xC]; void *unkC; char pad2[0xC8]; int unkD8; };
 struct Outer { char pad[8]; Inner *unk8; char pad2[0xE]; short unk1A; char pad3[2]; };
 typedef struct { char pad[8]; void (*unk8)(void *, int, Node *, Outer *); } Obj;
 typedef struct { char pad[0x1C]; int unk1C; } Arg0;
-Node *func_80107F40(void);
+
 void func_801139B0(Arg0 *arg0, Outer *arg1, int arg2) {
     Node *v;
     Obj *o;

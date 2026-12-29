@@ -1,18 +1,21 @@
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"
+s32 func_8010B2F0_func_8010C248(void);
+void func_8010B310_func_8010C248(s32);
 
 /* Converted wave180 w1 tranche 10: local struct/extern views replaced
    by shared headers; unanchored/named fields via canonical unkXX or
    byte-offset exception views. Local prototypes kept. */
 
-int func_8010B2F0(void);
-void func_8010B310_func_8010C248(int);
+
+
 u64 func_8010C248(Struct_D_801343C0 *arg0) {
     Struct_D_801343C0 *node;
     u64 val;
     int saved;
-    saved = func_8010B2F0();
+    saved = func_8010B2F0_func_8010C248();
     node = (*((Struct_D_801343C0**)((char*)(D_801343C0))));
     val = (arg0->unk10);
     for (; node != D_801343C0 && val > (node->unk10); node = (*((Struct_D_801343C0**)((char*)(node))))) {

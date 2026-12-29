@@ -1,9 +1,10 @@
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"
 
 /* Converted wave180 w1 tranche 10: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted). */
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
 f32 func_80102420(f32 x){
   s32 i; f32 y; f64 t; s32 n; f64 r; f64 r2; f64 p;

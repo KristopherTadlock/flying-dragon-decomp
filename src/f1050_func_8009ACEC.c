@@ -1,15 +1,21 @@
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
-
-/* Converted wave177 w1 tranche 7: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted). */
-
+#include "prototypes.h"
 void func_8009A708_func_8009ACEC(void);
 void func_8009A954_func_8009ACEC(void);
 void func_8009AB24_func_8009ACEC(void);
 void func_8009AB60_func_8009ACEC(void);
 void func_8009AC04_func_8009ACEC(void);
+
+/* Converted wave177 w1 tranche 7: local typedefs/externs replaced by
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
+
+
+
+
+
+
 
 void func_8009ACEC(void) {
     if (D_8012249C == 0) {

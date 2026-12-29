@@ -1,6 +1,16 @@
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"
+void func_800F33E0_func_800D7998(void);
+void func_800D8C18_func_800D7D20(s32, s32);
+void func_800D999C_func_800D7D20(s32);
+void func_800DA21C_func_800D7E44(s32);
+void func_800DA290_func_800D7E44(s32);
+void func_800D80A8_func_800D7EBC();
+void func_800D7EBC_func_800D7FD8(char*);
+s32 func_8009B2A4_func_800D7FD8();
+void func_800D8C18_func_800D7FD8(s32, s32);
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f4186C/func_800D6C6C.s")
 
@@ -27,9 +37,9 @@ void func_800D7104(void) {
 #pragma GLOBAL_ASM("asm/nonmatchings/f4186C/func_800D7224.s")
 
 /* Converted wave175 w1 tranche 5: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted). */
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
-void func_800F33E0_func_800D7998(void);
+
 void func_800D7998(void) {
     if (D_8020AD74->unk14 == 0xA || D_8020AD74->unk14 == 0xB) {
         if (D_8020AD64->unk18C != 0) {
@@ -59,7 +69,7 @@ void func_800D7998(void) {
 }
 
 /* Converted wave176 w1 tranche 6: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted). */
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
 void func_800D7AC0(void)
 {
@@ -89,8 +99,8 @@ void func_800D7AC0(void)
    by shared headers; unanchored/named fields via canonical unkXX or
    byte-offset exception views. Local prototypes kept. */
 
-void func_800D8C18_func_800D7D20(int, int);
-void func_800D999C_func_800D7D20(int);
+
+
 void func_800D7D20(void) {
     if ((*((s32*)((char*)(&D_8020FE80)+0x54))) != 0) {
         if ((D_8020AF4B & 0x40) && (D_8020AF4B & 0xC0) != 0xC0) {
@@ -120,8 +130,8 @@ void func_800D7D20(void) {
    by shared headers; unanchored/named fields via canonical unkXX or
    byte-offset exception views. Local prototypes kept. */
 
-void func_800DA290_func_800D7E44(int);
-void func_800DA21C_func_800D7E44(int);
+
+
 void func_800D7E44(void) {
     if (D_8020FED4 != 0) {
         if ((D_8020AF4B & 0x40) && ((D_8020AF4B & 0xC0) != 0xC0)) {
@@ -136,7 +146,7 @@ void func_800D7E44(void) {
    by shared headers; unanchored/named fields via canonical unkXX or
    byte-offset exception views. Local prototypes kept. */
 
-void func_800D80A8_func_800D7EBC(void);
+
 void func_800D7EBC(char *arg0) {
     (*((s16*)((char*)(arg0)+0x1E4))) = 255;
     (*((s16*)((char*)(arg0)+0x1EE))) = 255;
@@ -203,13 +213,13 @@ void func_800D7EBC(char *arg0) {
    by shared headers; unanchored/named fields via canonical unkXX or
    byte-offset exception views. Local prototypes kept. */
 
-void func_8009B2A4(s32, void *);
-void func_800D7EBC_func_800D7FD8(Struct_8020B780 *);
-void func_800D8C18_func_800D7FD8(s32, s32);
+
+
+
 
 void func_800D7FD8(s32 arg0, s32 arg1, s32 arg2) {
-    func_8009B2A4((*((u8*)((char*)(&D_8020B780)+0x3C))) * 2 + 6, ((char*)&D_8020B4A0));
-    func_8009B2A4((*((u8*)((char*)(&D_8020B780)+0x498))) * 2 + 7, ((char*)&D_8020B610));
+    func_8009B2A4_func_800D7FD8((*((u8*)((char*)(&D_8020B780)+0x3C))) * 2 + 6, ((char*)&D_8020B4A0));
+    func_8009B2A4_func_800D7FD8((*((u8*)((char*)(&D_8020B780)+0x498))) * 2 + 7, ((char*)&D_8020B610));
     if (D_8020FED4 != 0) {
         if (arg2 == 0) {
             func_800D8C18_func_800D7FD8(arg0, arg1);

@@ -1,71 +1,72 @@
 /* Converted wave180 w1 tranche 10: local typedefs/externs replaced by
-   shared headers; local prototypes kept (prototypes.h not adopted). */
+   shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
-void func_800DF4B0(void);
-void func_800E0E28(void);
-void func_800E14C4(void);
-void func_800E1630(void);
-void func_800E1D0C(void);
-void func_800E1EE4(void);
-void func_800E1FA0(void);
-void func_800E2578(void);
-void func_800E2930(void);
-void func_800E2BE4(void);
-void func_800E2FF0(void);
-void func_800E3234(void);
-void func_800E339C(void);
-void func_800E3CDC(void);
-void func_800E3F4C(void);
-void func_800E3F64(void);
-void func_800E3FC0(void);
-void func_800E4380(void);
-void func_800E4808(void);
-void func_800E4E7C(void);
-void func_800E500C(void);
-void func_800E5074(void);
-void func_800E52AC(void);
-void func_800E5674(void);
-void func_800E6D84(void);
-void func_800E6E08(void);
-void func_800E6EC4(void);
-void func_800E78B4(void);
-void func_800E7B64(void);
-void func_800E7FA0(void);
-void func_800E8080(void);
-void func_800E8248(void);
-void func_800E838C(void);
-void func_800E83AC(void);
-void func_800E85CC(void);
-void func_800E86EC(void);
-void func_800E8994(void);
-void func_800E933C(void);
-void func_800E984C(void);
-void func_800E9D74(void);
-void func_800E9ED0(void);
-void func_800EA010(void);
-void func_800EA084(void);
-void func_800EA224(void);
-void func_800EA34C(void);
-void func_800EA444(void);
-void func_800EA528(void);
-void func_800EA614(void);
-void func_800EA61C(void);
-void func_800E2BE4(void);
-void func_800EABD4(void);
-void func_800EAC08(void);
-void func_800EAC10(void);
-void func_800E2BE4(void);
-void func_800EAEF8(void);
-void func_800EBB54(void);
-void func_800EBB9C(void);
-void func_800EBBFC(void);
-void func_800EB9F8(void);
-void func_800EBC94(void);
-void func_800EBDF4(void);
-void func_800EBE64(void);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 void func_800EC148(void) {
     short v1;
     switch (D_8020AD64->unk14) {

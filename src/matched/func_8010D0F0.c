@@ -4,9 +4,10 @@
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
 extern unsigned int osRomBase;
-unsigned int func_80104C50();
+
 int func_8010D0F0(int dir, unsigned int dev, void *dram, unsigned int size) {
     register unsigned int st;
     st = (*((volatile u32*)((char*)(((char *)0xA4600000))+0x10)));

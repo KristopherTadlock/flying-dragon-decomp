@@ -4,6 +4,7 @@
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
 int func_8010AD50(char*s,char*a){char*entries;short i;int count;entries=(*((char**)((char*)(s)+0x40)));i=0;count=(*((s32*)((char*)(s)+0x44)));if(count>0)do{if((*((void**)((char*)(((char*)(entries)+(i)*48))+0x1C)))==0){(*((void**)((char*)(((char*)(entries)+(i)*48))+0x1C)))=a;
 (*((s16*)((char*)(((char*)(entries)+(i)*48))+0x20)))=5;

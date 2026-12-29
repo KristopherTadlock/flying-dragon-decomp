@@ -1,12 +1,14 @@
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"
+void func_800E0E28_func_800E9D74();
 
 /* Converted wave180 w1 tranche 10: local struct/extern views replaced
    by shared headers; unanchored/named fields via canonical unkXX or
    byte-offset exception views. Local prototypes kept. */
 
-void func_800E0E28_func_800E9D74(void);
+
 void func_800E9D74(void) {
     func_800E0E28_func_800E9D74();
     if ((D_8020AD64->unk79) & 8) {
