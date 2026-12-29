@@ -735,3 +735,16 @@ verified), D5DBC 137, F3054 164, 315A8 40, E2930 41.
 9D6C4 w488 parked: macro-helper and TU-decl hypotheses
 both failed; orig has one extra t-web at FB40 setup.
 Candidates wave166-w*.tar.gz.
+
+Wave 167 (2026-12-28): 0 exact (2nd consecutive zero;
+combined unchanged 1421/1862, 386784/843124, 45.9%).
+Near-exact: B33E0 189->9 byte (element-pointer r after
+call; x/y frame offset + one swap remain). Gains: A7708
+w776->709 (zero-chain split), DC524 w993->954 (pp local
+forces &global CSE+reload), E5674 w979->977, ov1 36554
+masked 660->620, 174D8 688->679, 1A564 654->653, D8C18
+w868->813 (true protos + phantom drop), BA130 w576->573,
+FD0E8 w799 emitted-exact, FFA98 w908->907, BD520 80->79,
+315A8 40->38, AF820 109->99, 442F0 94->88. F5A8C frame
+120 both; delta is extra s1 pool. Candidates
+wave167-w*.tar.gz.
