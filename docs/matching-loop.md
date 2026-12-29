@@ -1236,3 +1236,16 @@ NON_MATCHING +10 (total 18). Readability +52
 renames/+3 globals, OSThread/OSPfs/Mtx fields.
 Commits 228c808, 52315f2 + readability; local,
 push pending Michael relay approval.
+
+Wave 186: +1 exact func_800E2BE4 (1036B natural
+form). Combined 1430/1862 C-matched (76.8%),
+392424/843124 bytes (46.5%) +39 asm +28
+NON_MATCHING. Data: asset-directory pair tables
++ ADPCM pool bases proven, 16844B new
+byte-identical (wave184 audio directory was
+misphased). NON_MATCHING +10 (total 28).
+Readability tranche3 (+57 renames) verified in
+scratch but patch lost to /tmp clear before
+integration — redo in wave 187. Frame-exact
+variants for ov1 32BFC/33D80 delivered, seeds
+remain best-full.
