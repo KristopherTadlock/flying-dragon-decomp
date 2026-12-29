@@ -330,7 +330,52 @@ void func_800A8BB8(void) {
     }
 }
 
+/* NON_MATCHING candidate (wave185 w4) -- NOT matched. Piece: src/f11CA0.c.
+ * Best known diff: 3 (docs/near-misses.md waves 119-123, plateau).
+ *
+ * Game code, no canonical name; semantics read from the asm.
+ * void func_800A8DA8(void)   (no prototype in include/prototypes.h)
+ *
+ * State reset: calls func_800F9B34, zeroes a set of globals, clears
+ * bytes +0x25C..+0x27B and +0x578..+0x597 of the two 0x2FC-byte
+ * records at D_8020AEA8, clears ten words at +0x1F4 of each record,
+ * sets byte +0x86 of each record to 0xFF and +0x87 to 0, calls
+ * func_800A98FC (the mode-dependent table fill), then zeroes
+ * D_80122488 and D_8020C05C.
+ */
+
+void func_800A98FC(void); /* no prototype in include/prototypes.h */
+
+#ifdef NON_MATCHING
+void func_800A8DA8(void) {
+    char *base = (char *)D_8020AEA8;
+    s32 e, i;
+    func_800F9B34();
+    D_8020C044 = 0;
+    D_8020C070 = 0;
+    D_801224B0 = 0;
+    D_801224AC = 0;
+    ((s32 *)&D_801224B8)[1] = 0;
+    *(s32 *)&D_801224B8 = 0;
+    D_801224A4 = 0;
+    for (i = 0; i < 32; i++) {
+        base[0x25C + i] = 0;
+        base[0x578 + i] = 0;
+    }
+    for (e = 0; e < 2; e++) {
+        for (i = 0; i < 10; i++) {
+            ((s32 *)(base + e * 0x2FC + 0x1F4))[i] = 0;
+        }
+        base[e * 0x2FC + 0x87] = 0;
+        base[e * 0x2FC + 0x86] = (char)0xFF;
+    }
+    func_800A98FC();
+    D_80122488 = 0;
+    D_8020C05C = 0;
+}
+#else
 #pragma GLOBAL_ASM("asm/nonmatchings/f11CA0/func_800A8DA8.s")
+#endif
 
 /* Converted wave179 w1 tranche 9: local struct/extern views replaced
    by shared headers; unanchored/named fields via canonical unkXX or
@@ -539,7 +584,76 @@ void func_800A9384(void) {
     func_800A1CF4_func_800A9384(((char*)&D_8020FE80));
 }
 
+/* NON_MATCHING candidate (wave185 w4) -- NOT matched. Piece: src/f11CA0.c.
+ * Best known diff: wdiff 2 (docs/near-misses.md waves 133-158, plateau).
+ *
+ * Game code, no canonical name; semantics read from the asm.
+ * void func_800A9470(s32 idx, s16 arg1)
+ * (no prototype in include/prototypes.h)
+ *
+ * Round/fighter reset-and-wait for fighter idx (records of 0x2D8
+ * bytes at D_801224C0): calls func_80098E8C(idx), func_800C8BE8 and
+ * func_800A8830, zeroes the f32s at fighter+0x28/+0x20/+0x18 (the
+ * latter two by copying +0x28, as in the asm), stores arg1 at
+ * D_8020B784 + idx*0x45C, saves and sets -1 in the other fighter's
+ * first word, sets D_8013F96C=1, runs func_800FF440/func_800FFA98/
+ * func_80098E70(0), then loops {func_800FF440; func_800FFA98;
+ * func_800DC350(idx, idx)} until the object at D_8020AD5C reports
+ * done -- its +0x17C word is -1, or equals its +0x188 s16 masked
+ * with 0x7FFF, or (after func_800B5A34(idx)) D_8013F97C has either
+ * 0x10001000 bit -- setting bit 0x20000000 at obj+0x104 on exit.
+ * Finally clears D_8013F96C, restores the other fighter's first
+ * word (base re-read) and calls func_800AC05C. D_8020B784 is not
+ * in include/globals.h yet -- local extern below. The first
+ * func_800FF440 call in the asm carries leftover registers; its
+ * prototype is void(void), so they are not reproduced.
+ */
+
+extern s16 D_8020B784; /* header gap; stride 0x45C per fighter */
+
+#ifdef NON_MATCHING
+void func_800A9470(s32 idx, s16 arg1) {
+    char *fighter = (char *)D_801224C0 + idx * 0x2D8;
+    char *other = (char *)D_801224C0 + (idx ^ 1) * 0x2D8;
+    s32 saved;
+    char *obj;
+    func_80098E8C(idx);
+    func_800C8BE8();
+    func_800A8830();
+    *(f32 *)(fighter + 0x28) = 0.0f;
+    *(f32 *)(fighter + 0x20) = *(f32 *)(fighter + 0x28);
+    *(f32 *)(fighter + 0x18) = *(f32 *)(fighter + 0x28);
+    *(s16 *)((char *)&D_8020B784 + idx * 0x45C) = arg1;
+    saved = *(s32 *)other;
+    *(s32 *)other = -1;
+    D_8013F96C = 1;
+    func_800FF440();
+    func_800FFA98();
+    func_80098E70(0);
+    for (;;) {
+        func_800FF440();
+        func_800FFA98();
+        func_800DC350(idx, idx);
+        obj = (char *)D_8020AD5C;
+        if (*(s32 *)(obj + 0x17C) == -1 ||
+            (*(s16 *)(obj + 0x188) & 0x7FFF) == *(s32 *)(obj + 0x17C)) {
+            *(s32 *)(obj + 0x104) |= 0x20000000;
+            break;
+        }
+        func_800B5A34(idx);
+        if ((D_8013F97C & 0x10001000) != 0) {
+            obj = (char *)D_8020AD5C;
+            *(s32 *)(obj + 0x104) |= 0x20000000;
+            break;
+        }
+    }
+    D_8013F96C = 0;
+    *(s32 *)((char *)D_801224C0 + (idx ^ 1) * 0x2D8) = saved;
+    func_800AC05C();
+}
+#else
 #pragma GLOBAL_ASM("asm/nonmatchings/f11CA0/func_800A9470.s")
+#endif
 
 /* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
    shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped).
@@ -609,7 +723,43 @@ void func_800A9630(s32 arg0) {
 void func_800A985C(void){ int i; for(i=0;i<16;i++){ D_8020C1D0[i]=0; D_8020C190[i]=0; } D_8020C210=0; D_8020C214=0; D_8020C218=0; D_8020C21C=0; D_8020C220=0; D_8020C224=0; D_8020C228=0; D_8020C22C=0; D_8020C230=0; D_8020C25C=0; D_8020C260=0;
 }
 
+/* NON_MATCHING candidate (wave185 w4) -- NOT matched. Piece: src/f11CA0.c.
+ * Best known diff: 6 (docs/near-misses.md waves 119-123, plateau).
+ *
+ * Game code, no canonical name; semantics read from the asm.
+ * void func_800A98FC(void)   (no prototype in include/prototypes.h)
+ *
+ * Unless the low two bits of D_8020C274 are 0 or 3: zero the 16 words
+ * at D_8020C190..D_8020C1D0, fill the 16 words at
+ * D_8020C1D0..D_8020C210 with the byte D_80129470[(D_8020FF70-1)*16]
+ * (zero-extended), and set D_8020C214 to the byte
+ * D_801294EF[D_8020FF70]. The two byte tables are not in
+ * include/globals.h yet -- local externs below.
+ */
+
+extern u8 D_80129470[]; /* header gap */
+extern u8 D_801294EF[]; /* header gap */
+
+#ifdef NON_MATCHING
+void func_800A98FC(void) {
+    s32 mode = D_8020C274 & 3;
+    s32 i;
+    u8 b;
+    if (mode == 0 || mode == 3) {
+        return;
+    }
+    for (i = 0; i < 16; i++) {
+        D_8020C190[i] = 0;
+    }
+    b = D_80129470[(D_8020FF70 - 1) * 16];
+    for (i = 0; i < 16; i++) {
+        D_8020C1D0[i] = b;
+    }
+    D_8020C214 = D_801294EF[D_8020FF70];
+}
+#else
 #pragma GLOBAL_ASM("asm/nonmatchings/f11CA0/func_800A98FC.s")
+#endif
 
 /* Converted wave172 w1 tranche 2: local typedefs/externs replaced by
    shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */

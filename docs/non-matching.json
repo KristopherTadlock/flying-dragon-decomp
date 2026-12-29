@@ -1,38 +1,234 @@
 [
-  {"name": "func_800C082C", "canonical": null, "confidence": "game code, semantics from asm",
-   "piece": "src/f2B320.c", "size": 128, "best_diff": "2 words, plateau (near-misses waves 119-150)",
-   "validation": "IDO 5.3 -O2: compiled 136B, raw diff 27/32 words; jal func_80096450 matches",
-   "caveats": ["globals D_8012248C/D_802092A4 not in include/globals.h"]},
-  {"name": "func_80103530", "canonical": "guRandom", "confidence": "tentative",
-   "piece": "src/f6E130.c", "size": 44, "best_diff": "5 words (near-misses wave 136)",
-   "validation": "IDO 5.3 -O2: compiled 44B (exact size), raw diff 7/11 words; multu/srl seed update present",
-   "caveats": ["global D_801330E0 not in include/globals.h", "original has trailing padding nop"]},
-  {"name": "func_801038D8", "canonical": "guMtxL2F", "confidence": "confident",
-   "piece": "src/f6E320.c", "size": 180, "best_diff": "79 (near-misses wave 129)",
-   "validation": "IDO 5.3 -O1: compiled 148B, raw diff 37/37 words; 2^-16 constant (lui 0x3780), cvt.s.w/mul.s present",
-   "caveats": ["no prototype in include/prototypes.h (no jal caller)", "no Mtx type in include/structs.h; local MtxView",
-               "original walks two elements per word; clean C is element-wise"]},
-  {"name": "func_80109C40", "canonical": "__alSeqGetByte", "confidence": "tentative",
-   "piece": "src/f74700.c", "size": 196, "best_diff": null,
-   "validation": "IDO 5.3 -O3: compiled 188B, raw diff 47/47 words; no calls in either",
-   "caveats": ["no prototype in include/prototypes.h", "ALSeqView local; shared with func_8010A05C, define once in f74700"]},
-  {"name": "func_8010A05C", "canonical": "alSeqNew", "confidence": "confident",
-   "piece": "src/f74700.c", "size": 276, "best_diff": null,
-   "validation": "IDO 5.3 -O3: compiled 280B, raw diff 63/69 words; jal func_80109D04 matches; 1.0/div.d/cvt.s.d present",
-   "caveats": ["ABI: original calls func_80109D04 with seq/track in $t2/$t3 (static/IPA); clean C uses normal prototype, source-level semantics only",
-               "definition kept void(void*,void*) to match include/prototypes.h"]},
-  {"name": "func_8010DBE4", "canonical": "__osPfsCheckSum", "confidence": "tentative",
-   "piece": "src/f786B0.c", "size": 252, "best_diff": "68 (near-misses wave 129)",
-   "validation": "IDO 5.3 -O1: compiled 120B, raw diff 30/30 words; no calls in either",
-   "caveats": ["original is 4x unrolled with through-memory u16 truncation; clean loop is value-identical",
-               "asm zeroes $v0 on return despite void prototype"]},
-  {"name": "func_801116FC", "canonical": "__alAddEvent", "confidence": "tentative",
-   "piece": "src/f7C1E0.c", "size": 292, "best_diff": "~24 words at -O3 (near-misses wave 151)",
-   "validation": "IDO 5.3 -O3: compiled 272B, raw diff 63/68 words; jal sequence identical (801021C0,801021C0,80107D70,80115780,80107DA0,80107DA0,801021C0); 0x7FFFFFFF immediate sentinel present",
-   "caveats": ["evt typed s16* in include/prototypes.h; really 16-byte record"]},
-  {"name": "func_80113790", "canonical": "__alSynStartVoice", "confidence": "tentative",
-   "piece": "src/f7E340.c", "size": 228, "best_diff": "49 (near-misses wave 123)",
-   "validation": "IDO 5.3 -O3: compiled 204B, raw diff 45/51 words; jal func_80107F40, func_80107E38 and jalr handler match",
-   "caveats": ["no prototype in include/prototypes.h; arg types from asm loads",
-               "dead abs() on arg6 in asm (bgez on lbu) preserved as plain store, flagged in candidate"]}
+ {
+  "name": "func_800C082C",
+  "canonical": null,
+  "confidence": "game code, semantics from asm",
+  "piece": "src/f2B320.c",
+  "size": 128,
+  "best_diff": "2 words, plateau (near-misses waves 119-150)",
+  "validation": "IDO 5.3 -O2: compiled 136B, raw diff 27/32 words; jal func_80096450 matches",
+  "caveats": [
+   "globals D_8012248C/D_802092A4 not in include/globals.h"
+  ]
+ },
+ {
+  "name": "func_80103530",
+  "canonical": "guRandom",
+  "confidence": "tentative",
+  "piece": "src/f6E130.c",
+  "size": 44,
+  "best_diff": "5 words (near-misses wave 136)",
+  "validation": "IDO 5.3 -O2: compiled 44B (exact size), raw diff 7/11 words; multu/srl seed update present",
+  "caveats": [
+   "global D_801330E0 not in include/globals.h",
+   "original has trailing padding nop"
+  ]
+ },
+ {
+  "name": "func_801038D8",
+  "canonical": "guMtxL2F",
+  "confidence": "confident",
+  "piece": "src/f6E320.c",
+  "size": 180,
+  "best_diff": "79 (near-misses wave 129)",
+  "validation": "IDO 5.3 -O1: compiled 148B, raw diff 37/37 words; 2^-16 constant (lui 0x3780), cvt.s.w/mul.s present",
+  "caveats": [
+   "no prototype in include/prototypes.h (no jal caller)",
+   "no Mtx type in include/structs.h; local MtxView",
+   "original walks two elements per word; clean C is element-wise"
+  ]
+ },
+ {
+  "name": "func_80109C40",
+  "canonical": "__alSeqGetByte",
+  "confidence": "tentative",
+  "piece": "src/f74700.c",
+  "size": 196,
+  "best_diff": null,
+  "validation": "IDO 5.3 -O3: compiled 188B, raw diff 47/47 words; no calls in either",
+  "caveats": [
+   "no prototype in include/prototypes.h",
+   "ALSeqView local; shared with func_8010A05C, define once in f74700"
+  ]
+ },
+ {
+  "name": "func_8010A05C",
+  "canonical": "alSeqNew",
+  "confidence": "confident",
+  "piece": "src/f74700.c",
+  "size": 276,
+  "best_diff": null,
+  "validation": "IDO 5.3 -O3: compiled 280B, raw diff 63/69 words; jal func_80109D04 matches; 1.0/div.d/cvt.s.d present",
+  "caveats": [
+   "ABI: original calls func_80109D04 with seq/track in $t2/$t3 (static/IPA); clean C uses normal prototype, source-level semantics only",
+   "definition kept void(void*,void*) to match include/prototypes.h"
+  ]
+ },
+ {
+  "name": "func_8010DBE4",
+  "canonical": "__osPfsCheckSum",
+  "confidence": "tentative",
+  "piece": "src/f786B0.c",
+  "size": 252,
+  "best_diff": "68 (near-misses wave 129)",
+  "validation": "IDO 5.3 -O1: compiled 120B, raw diff 30/30 words; no calls in either",
+  "caveats": [
+   "original is 4x unrolled with through-memory u16 truncation; clean loop is value-identical",
+   "asm zeroes $v0 on return despite void prototype"
+  ]
+ },
+ {
+  "name": "func_801116FC",
+  "canonical": "__alAddEvent",
+  "confidence": "tentative",
+  "piece": "src/f7C1E0.c",
+  "size": 292,
+  "best_diff": "~24 words at -O3 (near-misses wave 151)",
+  "validation": "IDO 5.3 -O3: compiled 272B, raw diff 63/68 words; jal sequence identical (801021C0,801021C0,80107D70,80115780,80107DA0,80107DA0,801021C0); 0x7FFFFFFF immediate sentinel present",
+  "caveats": [
+   "evt typed s16* in include/prototypes.h; really 16-byte record"
+  ]
+ },
+ {
+  "name": "func_80113790",
+  "canonical": "__alSynStartVoice",
+  "confidence": "tentative",
+  "piece": "src/f7E340.c",
+  "size": 228,
+  "best_diff": "49 (near-misses wave 123)",
+  "validation": "IDO 5.3 -O3: compiled 204B, raw diff 45/51 words; jal func_80107F40, func_80107E38 and jalr handler match",
+  "caveats": [
+   "no prototype in include/prototypes.h; arg types from asm loads",
+   "dead abs() on arg6 in asm (bgez on lbu) preserved as plain store, flagged in candidate"
+  ]
+ },
+ {
+  "name": "func_800A98FC",
+  "canonical": null,
+  "confidence": "game code, semantics from asm",
+  "piece": "src/f11CA0.c",
+  "size": 156,
+  "best_diff": "6 (near-misses waves 119-123)",
+  "validation": "IDO 5.3 -O2: compiled 160B, raw diff 31/39 words; no calls in either",
+  "caveats": [
+   "globals D_80129470/D_801294EF not in include/globals.h",
+   "no prototype in include/prototypes.h"
+  ]
+ },
+ {
+  "name": "func_800ADBC8",
+  "canonical": null,
+  "confidence": "game code, semantics from asm",
+  "piece": "src/f176C0.c",
+  "size": 168,
+  "best_diff": "wdiff 1 (near-misses wave 150)",
+  "validation": "IDO 5.3 -O2: compiled 160B, raw diff 40/40 words; 0xFFFC/0xFFFD/0xFFFE stream codes present; no calls in either",
+  "caveats": []
+ },
+ {
+  "name": "func_800A8DA8",
+  "canonical": null,
+  "confidence": "game code, semantics from asm",
+  "piece": "src/f11CA0.c",
+  "size": 240,
+  "best_diff": "3 (near-misses waves 119-123)",
+  "validation": "IDO 5.3 -O2: compiled 272B, raw diff 57/60 words; jal sequence identical (800F9B34,800A98FC)",
+  "caveats": [
+   "no prototype in include/prototypes.h (also for callee func_800A98FC)"
+  ]
+ },
+ {
+  "name": "func_800ABC0C",
+  "canonical": null,
+  "confidence": "game code, semantics from asm",
+  "piece": "src/f15A30.c",
+  "size": 292,
+  "best_diff": "6 (near-misses waves 119-123)",
+  "validation": "IDO 5.3 -O2: compiled 304B, raw diff 71/73 words; jal sequence identical (80096730,80109934,8010AD50)",
+  "caveats": [
+   "global D_80129664 not in include/globals.h"
+  ]
+ },
+ {
+  "name": "func_800A4044",
+  "canonical": null,
+  "confidence": "game code, semantics from asm",
+  "piece": "src/fE0E4.c",
+  "size": 308,
+  "best_diff": "4 (near-misses waves 119-123)",
+  "validation": "IDO 5.3 -O2: compiled 320B, raw diff 76/77 words; jal func_80096450 x3 matches",
+  "caveats": [
+   "globals D_8013FB10/D_8013FB40 not in include/globals.h"
+  ]
+ },
+ {
+  "name": "func_800C3114",
+  "canonical": null,
+  "confidence": "game code, semantics from asm",
+  "piece": "src/f2CB70.c",
+  "size": 368,
+  "best_diff": "wdiff 2 (near-misses waves 150-158)",
+  "validation": "IDO 5.3 -O2: compiled 320B, raw diff 78/80 words; jal func_800AEA3C x3 matches; 0xFFF9/0xFFFA/0xFFFC present",
+  "caveats": [
+   "global D_80129B90 not in include/globals.h",
+   "definition s32(s32*,s32,s32) for unspecified prototype; code masked to u16 as asm lhu",
+   "return is leftover code/table entry, caller ignores it"
+  ]
+ },
+ {
+  "name": "func_800A9470",
+  "canonical": null,
+  "confidence": "game code, semantics from asm",
+  "piece": "src/f11CA0.c",
+  "size": 448,
+  "best_diff": "wdiff 2 (near-misses waves 133-158)",
+  "validation": "IDO 5.3 -O2: compiled 432B, raw diff 108/108 words; jal sequence identical (80098E8C,800C8BE8,800A8830,800FF440,800FFA98,80098E70,800FF440,800FFA98,800DC350,800B5A34,800AC05C); 0x10001000/0x20000000 masks present",
+  "caveats": [
+   "no prototype in include/prototypes.h",
+   "global D_8020B784 not in include/globals.h",
+   "first func_800FF440 call carries leftover registers in asm; prototype is void(void), not reproduced"
+  ]
+ },
+ {
+  "name": "func_80109D04",
+  "canonical": "__alSeqGetVarLen",
+  "confidence": "tentative",
+  "piece": "src/f74700.c",
+  "size": 96,
+  "best_diff": null,
+  "validation": "IDO 5.3 -O3: compiled 128B, raw diff 24/24 words; jal func_80109C40 x2 matches",
+  "caveats": [
+   "ABI: original takes seq/track in $t2/$t3 (static/IPA); clean C uses normal prototype, source-level semantics only",
+   "no prototype in include/prototypes.h",
+   "ALSeqView shared with func_80109C40 candidate (same piece)",
+   "original has dead duplicate jr/nop (8B) not reproduced"
+  ]
+ },
+ {
+  "name": "func_80114C90",
+  "canonical": "__alFxProcess",
+  "confidence": "tentative",
+  "piece": "src/f7F890.c",
+  "size": 392,
+  "best_diff": "52 (near-misses wave 123)",
+  "validation": "IDO 5.3 -O3: compiled 336B, raw diff 80/84 words; jal osVirtualToPhysical (80104C50) x3 matches; 0x08000000/0x06000000 Acmd opcodes present",
+  "caveats": [
+   "no prototype in include/prototypes.h",
+   "piece includes only common.h; osVirtualToPhysical declared locally",
+   "local ALFxView/AcmdView; no FX/Acmd types in include/structs.h"
+  ]
+ },
+ {
+  "name": "func_8010E194",
+  "canonical": "__osPfsGetId",
+  "confidence": "tentative",
+  "piece": "src/f786B0.c",
+  "size": 428,
+  "best_diff": null,
+  "validation": "IDO 5.3 -O2 (piece default): compiled 416B, raw diff 79/104 words; jal sequence identical (8010EB70,8010E940,8010DBE4,8010E030,8010DCE0,8010DCE0,8010C710,8010E940)",
+  "caveats": [
+   "local OSPfsView; callee prototypes in include/prototypes.h have char* first args, casts used",
+   "second repair is in-place when ID came from repair buffer, preserved as in asm"
+  ]
+ }
 ]
