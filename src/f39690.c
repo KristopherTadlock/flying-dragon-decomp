@@ -317,6 +317,7 @@ ce:
         }
 }
 
-struct S_func_800CFC08{char pad[0x87];char unk87;char pad2[0x188-0x88];int unk188;char pad3[0x1d4-0x18c];short unk1d4;};
-extern struct S_func_800CFC08*D_8020AD60_func_800CFC08;
-void func_800CFC08(void){int t; D_8020AD60_func_800CFC08->unk87=D_8020AD60_func_800CFC08->unk1d4|0x80; t=D_8020AD60_func_800CFC08->unk188; if(t<9) D_8020AD60_func_800CFC08->unk188=t+1;}
+/* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+
+void func_800CFC08(void){int t; D_8020AD60->unk87=D_8020AD60->unk1D4|0x80; t=D_8020AD60->unk188; if(t<9) D_8020AD60->unk188=t+1;}

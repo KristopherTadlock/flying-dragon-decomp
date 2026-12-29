@@ -2,10 +2,12 @@
 #include "structs.h"
 #include "globals.h"
 
-extern char D_80208290_func_800B8864;
+/* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+
 void func_800ADAC4_func_800B8864();
 void func_800B8864(void) {
-    func_800ADAC4_func_800B8864(&D_80208290_func_800B8864, 8, 8, 0x22, 2, 0xFFFF);
+    func_800ADAC4_func_800B8864(&D_80208290, 8, 8, 0x22, 2, 0xFFFF);
 }
 
 /* Converted wave173 w1 tranche 3: local typedefs/externs replaced by
@@ -51,19 +53,22 @@ void func_800B8990(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     func_800B7A08_func_800B8990(arg0, arg1 + arg2 - n, n, arg3);
 }
 
-extern int D_8020C090_func_800B8A2C; extern int D_8020C088_func_800B8A2C; extern int D_8020C084_func_800B8A2C; extern int D_8020C08C_func_800B8A2C;
-extern char D_80208290_func_800B8A2C[]; extern char D_8012C36C_func_800B8A2C[]; extern char D_8012C378_func_800B8A2C[]; extern char D_8012C384_func_800B8A2C[]; extern char D_8012C390_func_800B8A2C[];
+/* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted).
+   Exception-view casts where the canonical decl differs from the
+   local view this function was matched with. */
+
 void func_800B8990_func_800B8A2C(); void func_800AEA3C_func_800B8A2C();
 void func_800B8A2C(void) {
-    if (D_8020C090_func_800B8A2C < D_8020C088_func_800B8A2C) D_8020C090_func_800B8A2C = D_8020C088_func_800B8A2C;
-    func_800B8990_func_800B8A2C(2, 0x13, 2, 0x42 - D_8020C084_func_800B8A2C);
-    func_800B8990_func_800B8A2C(2, 0x21, 3, D_8020C090_func_800B8A2C);
-    func_800B8990_func_800B8A2C(4, 0x21, 3, D_8020C088_func_800B8A2C);
-    switch (D_8020C08C_func_800B8A2C) {
-    case 0: func_800AEA3C_func_800B8A2C(D_80208290_func_800B8A2C, 6, 6, D_8012C36C_func_800B8A2C); break;
-    case 1: func_800AEA3C_func_800B8A2C(D_80208290_func_800B8A2C, 6, 6, D_8012C378_func_800B8A2C); break;
-    case 2: func_800AEA3C_func_800B8A2C(D_80208290_func_800B8A2C, 6, 6, D_8012C384_func_800B8A2C); break;
-    case 3: func_800AEA3C_func_800B8A2C(D_80208290_func_800B8A2C, 6, 6, D_8012C390_func_800B8A2C); break;
+    if (D_8020C090 < D_8020C088) D_8020C090 = D_8020C088;
+    func_800B8990_func_800B8A2C(2, 0x13, 2, 0x42 - D_8020C084);
+    func_800B8990_func_800B8A2C(2, 0x21, 3, D_8020C090);
+    func_800B8990_func_800B8A2C(4, 0x21, 3, D_8020C088);
+    switch (D_8020C08C) {
+    case 0: func_800AEA3C_func_800B8A2C(((char*)&D_80208290), 6, 6, D_8012C36C); break;
+    case 1: func_800AEA3C_func_800B8A2C(((char*)&D_80208290), 6, 6, D_8012C378); break;
+    case 2: func_800AEA3C_func_800B8A2C(((char*)&D_80208290), 6, 6, D_8012C384); break;
+    case 3: func_800AEA3C_func_800B8A2C(((char*)&D_80208290), 6, 6, D_8012C390); break;
     }
 }
 

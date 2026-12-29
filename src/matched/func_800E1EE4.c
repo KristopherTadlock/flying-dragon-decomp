@@ -1,18 +1,22 @@
-struct S_func_800E1EE4 { char pad[0x104]; unsigned int unk104; char pad2[0x1E]; unsigned short unk126; char pad3[0x68]; int unk190; };
-struct T_func_800E1EE4 { char pad[0x29]; unsigned char unk29; };
-extern struct S_func_800E1EE4 *D_8020AD5C;
-extern struct T_func_800E1EE4 *D_8020AD64;
+/* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted).
+   Exception-view casts where the canonical decl differs from the
+   local view this function was matched with. */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
 void func_800E3234();
-void func_800FCFC4(struct S_func_800E1EE4 **);
+void func_800FCFC4(Struct_801224C0 **);
 void func_800E1EE4(void) {
     func_800E3234();
-    if ((D_8020AD5C->unk104 >> 30) != 0) {
+    if (((*((u32*)&(D_8020AD5C->unk104))) >> 30) != 0) {
         D_8020AD64->unk29 &= 0x77;
-        D_8020AD5C->unk104 &= 0xFFFBFFFF;
+        (*((u32*)&(D_8020AD5C->unk104))) &= 0xFFFBFFFF;
     }
     if (D_8020AD5C->unk190 >= 0x11) {
-        D_8020AD5C->unk104 &= 0xFFFBFFFF;
-        D_8020AD5C->unk104 |= 0x80000;
+        (*((u32*)&(D_8020AD5C->unk104))) &= 0xFFFBFFFF;
+        (*((u32*)&(D_8020AD5C->unk104))) |= 0x80000;
     }
     if (D_8020AD5C->unk126 != 0) {
         func_800FCFC4(&D_8020AD5C);

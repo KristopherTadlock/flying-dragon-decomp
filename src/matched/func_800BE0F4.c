@@ -1,6 +1,11 @@
-extern int D_8012CBF8[];
-extern int D_8020C038;
-extern char D_8020FE80[];
+/* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted).
+   Exception-view casts where the canonical decl differs from the
+   local view this function was matched with. */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
 void func_800A1CF4();
 void func_800BE0F4(int arg0) {
     int idx;
@@ -13,7 +18,7 @@ void func_800BE0F4(int arg0) {
         idx = arg0 / 32;
         v = D_8012CBF8[arg0 % 32];
     }
-    p = (int *)(D_8020FE80 + D_8020C038 * 0x1C + idx * 4);
+    p = (int *)(((char*)&D_8020FE80) + D_8020C038 * 0x1C + idx * 4);
     p[0x5C98 / 4] |= v;
-    func_800A1CF4(D_8020FE80, idx);
+    func_800A1CF4(((char*)&D_8020FE80), idx);
 }

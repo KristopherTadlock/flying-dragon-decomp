@@ -22,22 +22,24 @@ void func_80107DA0(struct Node_func_80107DA0 *arg0, struct Node_func_80107DA0 **
     *arg1 = arg0;
 }
 
+/* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
 
-extern s32 D_801342F0_func_80107DC4;
 void func_8010EF90_func_80107DC4(s32);
 void func_80107DC4(s32 arg0) {
-    if (D_801342F0_func_80107DC4 != 0) {
+    if (D_801342F0 != 0) {
         func_8010EF90_func_80107DC4(arg0);
-        D_801342F0_func_80107DC4 = 0;
+        D_801342F0 = 0;
     }
 }
 
+/* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
 
-extern s32 *D_801342F0_func_80107DFC;
 void func_80108210_func_80107DFC();
 void func_80107DFC(s32 *arg0, s32 *arg1) {
-    if (D_801342F0_func_80107DFC == 0) {
-        D_801342F0_func_80107DFC = arg0;
+    if (D_801342F0 == 0) {
+        D_801342F0 = arg0;
         func_80108210_func_80107DFC(arg0, arg1);
     }
 }

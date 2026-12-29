@@ -1,21 +1,18 @@
-typedef unsigned char u8;
-typedef signed short s16;
-struct A { char pad0[0x2B9]; u8 unk2B9; };
-struct B { char pad0[0x32]; s16 unk32; char pad34[0x2F0-0x34]; int unk2F0; char pad2F4[4]; int unk2F8; char pad2FC[0x400-0x2FC]; u8 unk400; char pad401[0x424-0x401]; int unk424; };
-extern struct A *D_801224C0;
-extern struct B D_8020B780[];
-extern int D_8020C044;
-extern int D_8020C104;
-extern int D_8020FED8;
+/* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
 void func_800AC384(int, int);
-void func_800B21DC(struct A *, int, int, int, int, int, int, int);
+void func_800B21DC(Struct_801224C0 *, int, int, int, int, int, int, int);
 void func_800DAFB8(int arg0) {
-    struct A *s0 = (struct A *)(arg0 * 0x2D8 + (char *)D_801224C0);
-    struct B *t0;
+    Struct_801224C0 *s0 = (Struct_801224C0 *)(arg0 * 0x2D8 + (char *)D_801224C0);
+    Struct_8020B780 *t0;
     if (s0->unk2B9 != 0 && !(D_8020C044 & 0xF)) {
         func_800AC384(0xC2, arg0);
     }
-    t0 = (struct B *)((char *)D_8020B780 + arg0 * 0x45C);
+    t0 = (Struct_8020B780 *)((char *)D_8020B780 + arg0 * 0x45C);
     if (t0->unk2F0 & 1) {
         switch (t0->unk400) {
         case 1:

@@ -1,12 +1,18 @@
-typedef struct { int unk0; int unk4; } Ent;
-extern Ent D_8012CF48[]; extern int D_8013FA0C; extern char D_8016B500; extern void *D_802092A0; extern int D_80209290[];
+/* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted).
+   Exception-view casts where the canonical decl differs from the
+   local view this function was matched with. */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
 int func_80122324(); int func_800967CC(); void func_800ACBFC();
 void func_800C0720(int arg0) {
-    int a1; int buf; int v1; Ent *e; int a0;
-    if (arg0 == 4) { D_802092A0 = &D_8016B500; return; }
+    int a1; int buf; int v1; Struct_D_8012CF48 *e; int a0;
+    if (arg0 == 4) { D_802092A0 = ((char*)&D_8016B500); return; }
     buf = func_80122324(0x14);
     if (D_8013FA0C == 0) { v1 = arg0; } else { v1 = arg0 + 5; }
-    e = &D_8012CF48[v1];
+    e = &(((Struct_D_8012CF48*)&D_8012CF48)[v1]);
     a0 = e->unk0;
     a1 = func_800967CC(a0, 0, e->unk4 - a0);
     D_80209290[arg0] = buf;

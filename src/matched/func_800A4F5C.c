@@ -1,20 +1,16 @@
+/* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
 void func_8009BB2C(int, int, float, float);
 void func_800AE8FC();
 int func_800967CC(int, int, int);
 void func_800ACBFC(char *, int, int, int, int, int, int, int, int, int);
 void func_800A50C8();
 void func_800A51F8();
-extern int D_8012A088;
-extern char D_8C80A0[];
-extern char D_8CB870[];
-extern char D_8016B4A0[];
-extern int D_80122420;
-extern int D_80122424;
-extern int D_8013FA0C;
-extern int D_8016B444;
-extern void *D_8012905C;
-extern int D_8016B4B4;
-extern int D_802082A4;
+
 void func_800A4F5C(void) {
     int n;
     if (D_8012A088 != 0) {

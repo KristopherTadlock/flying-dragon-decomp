@@ -1,7 +1,9 @@
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef float f32; typedef double f64;
-extern int D_8020918C; extern int D_8020C038; extern unsigned char D_8020FE80[];
-extern int D_8020FFDC; extern int D_8020FFE8;
-extern unsigned char D_80212CB0[]; extern unsigned char D_80212CC6[]; extern unsigned char D_80215DC8[][2];
+/* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
 int func_800BAEC4(int);
 int func_800BB234(void) {
     unsigned char *p; int i; unsigned short sum; int a2;

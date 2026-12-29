@@ -1,12 +1,9 @@
-extern int D_80129F34;
-extern int D_80129F38;
-extern int D_80129F3C;
-extern int D_80129F40;
-extern int D_801224C4;
-extern int D_801224C0;
-extern char D_80200D60[];
-extern char D_80207DE0[];
-extern char D_8013EFE0[];
+/* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
 void func_800ACAC0(void) {
     D_80129F34 = 0x4B0;
     D_80129F3C = (int)D_80200D60;

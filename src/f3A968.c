@@ -65,35 +65,33 @@ void func_800CFE04(s32 arg0) {
     }
 }
 
-typedef struct { char pad[0x126]; unsigned short unk126; } A_func_800D0018_func_800D0018;
-typedef struct { char pad[0x36]; unsigned char unk36; } B_func_800D0018_func_800D0018;
-typedef struct { char pad[0x188]; int unk188; char pad2[0x18]; int unk1A4; } C_func_800D0018_func_800D0018;
-extern A_func_800D0018_func_800D0018 *D_8020AD6C_func_800D0018;
-extern B_func_800D0018_func_800D0018 *D_8020AD64_func_800D0018[];
-extern C_func_800D0018_func_800D0018 *D_8020AD60_func_800D0018;
-extern int D_8020C08C_func_800D0018;
+/* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted).
+   Exception-view casts where the canonical decl differs from the
+   local view this function was matched with. */
+
 void func_800CE624_func_800D0018(void);
 void func_800D1CFC_func_800D0018(void);
 void func_800D0018(void) {
-    if (D_8020AD6C_func_800D0018->unk126 == 3 || D_8020AD6C_func_800D0018->unk126 == 0xB) {
-        if (D_8020C08C_func_800D0018 == 1) {
-            D_8020AD64_func_800D0018[0]->unk36 = 0x3D;
-            D_8020AD60_func_800D0018->unk1A4 = D_8020AD64_func_800D0018[0]->unk36;
+    if (D_8020AD6C->unk126 == 3 || D_8020AD6C->unk126 == 0xB) {
+        if (D_8020C08C == 1) {
+            ((Struct_8020B780**)&D_8020AD64)[0]->unk36 = 0x3D;
+            D_8020AD60->unk1A4 = ((Struct_8020B780**)&D_8020AD64)[0]->unk36;
         } else {
-            D_8020AD64_func_800D0018[0]->unk36 = 2;
-            D_8020AD60_func_800D0018->unk1A4 = D_8020AD64_func_800D0018[0]->unk36;
+            ((Struct_8020B780**)&D_8020AD64)[0]->unk36 = 2;
+            D_8020AD60->unk1A4 = ((Struct_8020B780**)&D_8020AD64)[0]->unk36;
         }
     } else {
-        if (D_8020C08C_func_800D0018 == 1) {
-            D_8020AD64_func_800D0018[0]->unk36 = 0x3B;
-            D_8020AD60_func_800D0018->unk1A4 = D_8020AD64_func_800D0018[0]->unk36;
+        if (D_8020C08C == 1) {
+            ((Struct_8020B780**)&D_8020AD64)[0]->unk36 = 0x3B;
+            D_8020AD60->unk1A4 = ((Struct_8020B780**)&D_8020AD64)[0]->unk36;
         } else {
-            D_8020AD64_func_800D0018[0]->unk36 = 0;
-            D_8020AD60_func_800D0018->unk1A4 = D_8020AD64_func_800D0018[0]->unk36;
+            ((Struct_8020B780**)&D_8020AD64)[0]->unk36 = 0;
+            D_8020AD60->unk1A4 = ((Struct_8020B780**)&D_8020AD64)[0]->unk36;
         }
     }
     func_800CE624_func_800D0018();
-    D_8020AD60_func_800D0018->unk188 = 1;
+    D_8020AD60->unk188 = 1;
     func_800D1CFC_func_800D0018();
 }
 
@@ -211,61 +209,50 @@ int func_800D0970(void) {
     return 1;
 }
 
+/* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
 
-
-struct A_func_800D09DC { u8 f0; char pad[0x29-1]; u8 f29; char pad2[0x30-0x2A]; s16 f30; };
-struct B_func_800D09DC { char pad[4]; int f4; char pad2[0x16C-8]; int f16C; };
-struct C_func_800D09DC { char pad[0x87]; u8 f87; };
-extern struct A_func_800D09DC *D_8020AD64_func_800D09DC;
-extern struct B_func_800D09DC *D_8020AD5C_func_800D09DC;
-extern struct C_func_800D09DC *D_8020AD60_func_800D09DC;
-extern int D_8020FED8_func_800D09DC;
-extern int D_8020C104_func_800D09DC;
-extern int D_8020C080_func_800D09DC;
-int func_800D07A0_func_800D09DC(int, struct A_func_800D09DC *);
-void func_800ED978_func_800D09DC(int, struct A_func_800D09DC *);
+int func_800D07A0_func_800D09DC(int, Struct_8020B780 *);
+void func_800ED978_func_800D09DC(int, Struct_8020B780 *);
 int func_800D09DC(int a0) {
-    struct B_func_800D09DC *b;
+    Struct_801224C0 *b;
     int v1;
-    if ((D_8020AD64_func_800D09DC->f29 & 0x80) || D_8020AD64_func_800D09DC->f0 != 0) {
-        return func_800D07A0_func_800D09DC(a0, D_8020AD64_func_800D09DC);
+    if ((D_8020AD64->unk29 & 0x80) || D_8020AD64->unk0 != 0) {
+        return func_800D07A0_func_800D09DC(a0, D_8020AD64);
     }
-    b = D_8020AD5C_func_800D09DC;
-    v1 = b->f4;
-    if (v1 == 3 && a0 == 0x98 && (D_8020FED8_func_800D09DC != 1 || D_8020C104_func_800D09DC != 0 || D_8020C080_func_800D09DC >= 2) && (unsigned int)b->f16C < 0xC8) {
-        return func_800D07A0_func_800D09DC(a0, D_8020AD64_func_800D09DC);
+    b = D_8020AD5C;
+    v1 = b->unk4;
+    if (v1 == 3 && a0 == 0x98 && (D_8020FED8 != 1 || D_8020C104 != 0 || D_8020C080 >= 2) && (unsigned int)b->unk16C < 0xC8) {
+        return func_800D07A0_func_800D09DC(a0, D_8020AD64);
     }
-    if (v1 == 0xD && a0 == 0x79 && (D_8020FED8_func_800D09DC != 1 || D_8020C104_func_800D09DC != 0) && (D_8020AD64_func_800D09DC->f30 >= 0xC9 || D_8020AD64_func_800D09DC->f30 < 6)) {
-        return func_800D07A0_func_800D09DC(a0, D_8020AD64_func_800D09DC);
+    if (v1 == 0xD && a0 == 0x79 && (D_8020FED8 != 1 || D_8020C104 != 0) && (D_8020AD64->unk30 >= 0xC9 || D_8020AD64->unk30 < 6)) {
+        return func_800D07A0_func_800D09DC(a0, D_8020AD64);
     }
-    func_800ED978_func_800D09DC(a0, D_8020AD64_func_800D09DC);
-    D_8020AD60_func_800D09DC->f87 = 0;
+    func_800ED978_func_800D09DC(a0, D_8020AD64);
+    D_8020AD60->unk87 = 0;
     return 1;
 }
 
-struct S_func_800D0B10_func_800D0B10 { char pad[0x36]; char unk36; char pad2[0x119]; int unk150; char pad3[0x2C]; int unk180; };
-struct T_func_800D0B10_func_800D0B10 { char pad[4]; short unk4; };
-struct U_func_800D0B10_func_800D0B10 { char pad[0x87]; char unk87; };
-extern struct S_func_800D0B10_func_800D0B10 *D_8020AD64_func_800D0B10;
-extern struct U_func_800D0B10_func_800D0B10 *D_8020AD60_func_800D0B10;
-extern struct T_func_800D0B10_func_800D0B10 *D_8020AD74_func_800D0B10;
+/* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+
 int func_800D07A0_func_800D0B10();
 void func_800ED978_func_800D0B10();
 int func_800D0B10(void) {
     short t;
-    if (D_8020AD64_func_800D0B10->unk180 == 0) {
+    if (D_8020AD64->unk180 == 0) {
         return func_800D07A0_func_800D0B10();
     }
-    if (D_8020AD64_func_800D0B10->unk150 != 0) {
+    if (D_8020AD64->unk150 != 0) {
         return func_800D07A0_func_800D0B10();
     }
-    t = D_8020AD74_func_800D0B10->unk4;
+    t = D_8020AD74->unk4;
     if (t != 0x43 && t != 0x48) {
         return func_800D07A0_func_800D0B10();
     }
     func_800ED978_func_800D0B10();
-    D_8020AD64_func_800D0B10->unk150 = 0x96;
-    D_8020AD60_func_800D0B10->unk87 = 0;
-    D_8020AD64_func_800D0B10->unk36 = 0;
+    D_8020AD64->unk150 = 0x96;
+    D_8020AD60->unk87 = 0;
+    D_8020AD64->unk36 = 0;
     return 1;
 }

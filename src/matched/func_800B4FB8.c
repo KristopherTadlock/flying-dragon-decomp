@@ -1,5 +1,11 @@
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef float f32; typedef double f64;
-extern s32 D_8013FA0C; extern char D_8016B500[]; extern s32 D_8020C03C; extern s32 D_8020C060; extern s32 D_8020C104; extern s32 D_8020FED8;
+/* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted).
+   Exception-view casts where the canonical decl differs from the
+   local view this function was matched with. */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
 void func_800B3CD0(s32, s32, s32, s32, s32);
 void func_800ADB80(char *, s32, s32, u16);
 void func_800B4FB8(s32 arg0) {
@@ -24,14 +30,14 @@ void func_800B4FB8(s32 arg0) {
         func_800B3CD0(y, x, 2, v, 1);
         x += 2;
         if (arg0 != 0) {
-            func_800ADB80(D_8016B500, x, y, c1);
+            func_800ADB80(((char*)&D_8016B500), x, y, c1);
         }
         x += 1;
         v = (D_8020C060 / 60) % 60;
         func_800B3CD0(y, x, 2, v, 1);
         x += 2;
         if (arg0 != 0) {
-            func_800ADB80(D_8016B500, x, y, c2);
+            func_800ADB80(((char*)&D_8016B500), x, y, c2);
         }
         x += 1;
         v = (D_8020C060 % 60) * 0xA6 / 100;

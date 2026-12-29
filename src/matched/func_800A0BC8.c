@@ -1,16 +1,11 @@
-extern char D_0091EE20[];
-extern char D_00925C40[];
-extern int D_80122420;
-extern int D_80122424;
-extern char D_8016B170[];
-extern char D_8016B188[];
-extern char D_8016B1A0[];
-extern char D_8016B340[];
-extern char D_8016B358[];
-extern unsigned char D_8012246C;
-extern unsigned char D_80122470;
-extern unsigned char D_80122474;
-extern int D_80123134;
+/* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted).
+   Exception-view casts where the canonical decl differs from the
+   local view this function was matched with. */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
 int func_80122300();
 int func_800AE8FC();
 int func_800967CC();
@@ -24,11 +19,11 @@ void func_800A0BC8(void) {
     int v;
     func_80122300();
     func_800AE8FC(); v = func_800967CC(D_0091EE20, 0, D_00925C40 - D_0091EE20);
-    func_800ACBFC(D_8016B170, v, 0, 0, D_80122420, D_80122424, 0, 0, 0x400, 0x400);
-    func_800ACBFC(D_8016B188, v + 0x18, 0, 0, D_80122420, D_80122424, 0, 0, 0x400, 0x400);
-    func_800ACBFC(D_8016B1A0, v + 0x30, 0, 0, D_80122420, D_80122424, 0, 0, 0x400, 0x400);
-    func_800A056C(0x1F, D_8016B340);
-    func_800A056C(0x20, D_8016B358);
+    func_800ACBFC(((char*)&D_8016B170), v, 0, 0, D_80122420, D_80122424, 0, 0, 0x400, 0x400);
+    func_800ACBFC(((char*)&D_8016B188), v + 0x18, 0, 0, D_80122420, D_80122424, 0, 0, 0x400, 0x400);
+    func_800ACBFC(((char*)&D_8016B1A0), v + 0x30, 0, 0, D_80122420, D_80122424, 0, 0, 0x400, 0x400);
+    func_800A056C(0x1F, ((char*)&D_8016B340));
+    func_800A056C(0x20, ((char*)&D_8016B358));
     D_8012246C = D_80122470 = D_80122474 = 0;
     func_800AE02C();
     func_80098A80(func_800A0D60, 0);

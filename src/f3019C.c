@@ -51,8 +51,12 @@ void func_800C6290(void) {
     D_8020C262 = D_8020C263 = D_8020C264 = D_8020C265 = 0;
 }
 
-extern short D_8020A7C4_func_800C62D4[];
-void func_800C62D4(int a0, int a1) { D_8020A7C4_func_800C62D4[a0] += a1; }
+/* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted).
+   Exception-view casts where the canonical decl differs from the
+   local view this function was matched with. */
+
+void func_800C62D4(int a0, int a1) { ((s16*)&D_8020A7C4)[a0] += a1; }
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f3019C/func_800C62F4.s")
 

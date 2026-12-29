@@ -992,3 +992,25 @@ parked frame/home blockers. Bogus pool seed found
 (B8F38 proto file defines B713C). Candidates
 wave177-w1..w6.tar.gz (w4 original errored in
 restart drain, replacement delivered exact).
+
+Wave 178 (2026-12-28): 0 exact (1st zero after
+175-177 exacts). Combined unchanged 1429/1862
+(76.7%), 391388/843124 (46.4%) + 39 asm-documented.
+Header tranche 8: 137/138 loose-not-strict exact
+(exception-view casts) + proposal globals
+D_8013F974/97C/980/984 s32->u32 unlocking 96450
+= 465 converted total; loose pool exhausted bar
+none. Low-address D_0091EE20/D_00925C40 added to
+undefined_syms (converted file lost local extern
+aliasing). Rotation: 14 high-band attempted, 0
+exact, gains 017B0 1536->1241, BF908 1363->1282;
+6 untouched remain (bd1615-2113). Bogus proto seed
+again (F8990). Libultra closers plateau (14C90
+bd29 coloring, 116FC 67, DBE4 68); every tentative
+ID now attempted. TU work: auxbus FEB0 bd31 exact
+len / FFDC 476 in TU; envmixer 10974 299, 10B44
+412, 10E8C 1020, DDC exact-in-TU (already
+integrated); seqp/cseqp typed reconstruction,
+Handler 1053/1118, TU frame/IPA blocker. Closers
+revisit 12: no improvement, no FLAG removal.
+Candidates wave178-w1..w6.tar.gz.

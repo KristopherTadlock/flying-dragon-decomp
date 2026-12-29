@@ -10,10 +10,13 @@ void func_800A34E4(void) {
     func_800AC384_func_800A34E4(D_8016B438);
 }
 
-extern int D_8016B438_func_800A3508;
-extern int (*D_80129060_func_800A3508[])();
+/* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted).
+   Exception-view casts where the canonical decl differs from the
+   local view this function was matched with. */
+
 int func_800A3508(void) {
-    return D_80129060_func_800A3508[D_8016B438_func_800A3508]();
+    return ((s32 (**)())&D_80129060)[D_8016B438]();
 }
 
 #pragma GLOBAL_ASM("asm/nonmatchings/fE0E4/func_800A3540.s")
@@ -34,19 +37,21 @@ void func_800A3E44(void) {
     D_8016B468_func_800A3E44[i].x30 = *D_8016B434_func_800A3E44; D_8016B434_func_800A3E44++;
 }
 
+/* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted).
+   Exception-view casts where the canonical decl differs from the
+   local view this function was matched with. */
 
-typedef struct{int f0;int f4;}E_func_800A3F24;
-extern E_func_800A3F24*D_80129040_func_800A3F24[];
 int func_80122324();
 void func_80096730();
 int func_800A3F24(int a,int b){
 int ret;
 int start;
 int size;
-E_func_800A3F24*e;
-e=&D_80129040_func_800A3F24[a][b];
-start=e->f0;
-size=e->f4-start;
+Struct_D_80129040*e;
+e=&(((Struct_D_80129040**)&D_80129040)[a])[b];
+start=e->unk0;
+size=e->unk4-start;
 if(size!=0){
 ret=func_80122324(size);
 func_80096730(start,ret,size);

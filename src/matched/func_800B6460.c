@@ -1,10 +1,11 @@
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef float f32; typedef double f64;
-extern s32 D_80122488;
-extern s32 D_801224AC;
-extern s32 D_801224B0;
-extern s32 D_801224B8;
-extern s32 D_801224BC;
-extern s32 D_8013FA0C;
+/* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted).
+   Exception-view casts where the canonical decl differs from the
+   local view this function was matched with. */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
 void func_800B405C(s32, s32, s32);
 void func_800B3F88(s32, s32, s32);
 void func_800B6460(void) {
@@ -16,8 +17,8 @@ void func_800B6460(void) {
         sp1C = 4;
         func_800B405C(4, 1, 5);
         func_800B405C(4, 0xE, 5);
-        if (D_801224B8 != 0) {
-            func_800B3F88(4, 1, D_801224B8 + 0x21);
+        if ((*((s32*)&D_801224B8)) != 0) {
+            func_800B3F88(4, 1, (*((s32*)&D_801224B8)) + 0x21);
         }
         if (D_801224BC != 0) {
             func_800B3F88(4, 0xF, D_801224BC + 0x21);
@@ -30,8 +31,8 @@ void func_800B6460(void) {
         func_800B405C(4, 0xF, 4);
         func_800B405C(5, 1, 4);
         func_800B405C(5, 0xF, 4);
-        if (D_801224B8 != 0) {
-            func_800B3F88(5, 1, D_801224B8 + 0x21);
+        if ((*((s32*)&D_801224B8)) != 0) {
+            func_800B3F88(5, 1, (*((s32*)&D_801224B8)) + 0x21);
         }
         if (D_801224BC != 0) {
             func_800B3F88(5, 0xF, D_801224BC + 0x21);

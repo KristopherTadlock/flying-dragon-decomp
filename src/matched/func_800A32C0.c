@@ -1,15 +1,10 @@
-typedef struct {
-    char pad[0x10];
-    int unk10;
-    float unk14;
-    float unk18;
-    float unk1C;
-    char pad2[0x40 - 0x20];
-} Entry;
-
-extern int D_8016B438;
-extern Entry *D_8016B468;
-extern short *D_8016B434;
+/* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted).
+   Exception-view casts where the canonical decl differs from the
+   local view this function was matched with. */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
 
 void func_800A32C0(void)
 {
@@ -17,7 +12,7 @@ void func_800A32C0(void)
 
     i = D_8016B438 >> 6;
     D_8016B468[i].unk10 = D_8016B438 | 0x8000;
-    D_8016B468[i].unk14 = *D_8016B434++;
-    D_8016B468[i].unk18 = *D_8016B434++;
-    D_8016B468[i].unk1C = *D_8016B434++;
+    D_8016B468[i].unk14 = *(*((s16**)&D_8016B434))++;
+    D_8016B468[i].unk18 = *(*((s16**)&D_8016B434))++;
+    D_8016B468[i].unk1C = *(*((s16**)&D_8016B434))++;
 }

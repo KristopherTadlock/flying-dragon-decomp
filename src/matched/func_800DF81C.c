@@ -1,13 +1,11 @@
-typedef unsigned char u8;
-typedef unsigned int u32;
-struct S60 { char pad[0x40]; u8 unk40; char pad41; short unk42; short unk44; char pad46[0x53-0x46]; u8 unk53; char pad54[0xA3-0x54]; u8 unkA3; };
-struct S64 { char pad[4]; short unk4; char pad6[0x26-6]; u8 unk26; char pad27[0x4A-0x27]; u8 unk4A; };
-struct S5C { char pad[0x28]; float unk28; char pad2[0x16C-0x2C]; u32 unk16C; float unk170; };
-extern struct S60 *D_8020AD60;
-extern struct S64 *D_8020AD64;
-extern struct S5C *D_8020AD5C;
-extern int D_8020FED4;
-extern double D_80136418;
+/* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted).
+   Exception-view casts where the canonical decl differs from the
+   local view this function was matched with. */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
 float func_800F5500(float, float);
 void func_800ED978();
 int func_800F286C();
@@ -27,7 +25,7 @@ int func_800DF81C(void) {
             }
             return 1;
         }
-        if ((v == 0x145 || v == 0x5D || v == 0x5E) && !(D_8020AD60->unk44 & 4)) {
+        if ((v == 0x145 || v == 0x5D || v == 0x5E) && !((*((s16*)&(D_8020AD60->unk44))) & 4)) {
             func_800ED978(0x5F);
             return 1;
         }

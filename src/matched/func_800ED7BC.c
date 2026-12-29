@@ -1,7 +1,14 @@
-extern char *D_8020AD64;
+/* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted).
+   Exception-view casts where the canonical decl differs from the
+   local view this function was matched with. */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
 int func_800ED7BC(int a0) {
     if (a0 >= 0x13 && a0 < 0x18) {
-        switch (*(short *)(D_8020AD64 + 4)) {
+        switch (*(short *)((*((char**)&D_8020AD64)) + 4)) {
         case 0x13:
             switch (a0) {
             case 0x14: a0 = 0x10E; break;
@@ -46,7 +53,7 @@ int func_800ED7BC(int a0) {
         }
     }
     if (a0 == 0xAA) {
-        switch ((unsigned char)D_8020AD64[0x4D]) {
+        switch ((unsigned char)((char*)D_8020AD64)[0x4D]) {
         case 1: a0 = 0x111; break;
         case 3: a0 = 0x118; break;
         case 5: a0 = 0x11C; break;

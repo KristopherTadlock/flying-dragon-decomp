@@ -2,27 +2,28 @@
 #include "structs.h"
 #include "globals.h"
 
-extern int D_801343E0_func_8010DAB0;
-extern char D_8020EAE0_func_8010DAB0;
-extern char D_8020EAE8_func_8010DAB0;
+/* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+
 void func_80103990_func_8010DAB0(char *arg0, char *arg1, int arg2);
 void func_80104470_func_8010DAB0(char *arg0, int arg1, int arg2);
 void func_8010DAB0(void) {
-    D_801343E0_func_8010DAB0 = 1;
-    func_80103990_func_8010DAB0(&D_8020EAE8_func_8010DAB0, &D_8020EAE0_func_8010DAB0, 1);
-    func_80104470_func_8010DAB0(&D_8020EAE8_func_8010DAB0, 0, 0);
+    D_801343E0 = 1;
+    func_80103990_func_8010DAB0(&D_8020EAE8, &D_8020EAE0, 1);
+    func_80104470_func_8010DAB0(&D_8020EAE8, 0, 0);
 }
 
-extern int D_801343E0_func_8010DB00;
-extern char D_8020EAE8_func_8010DB00;
+/* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+
 void func_8010DAB0_func_8010DB00();
 void func_80102070_func_8010DB00();
 void func_8010DB00(void) {
     int sp1C;
-    if (D_801343E0_func_8010DB00 == 0) {
+    if (D_801343E0 == 0) {
         func_8010DAB0_func_8010DB00();
     }
-    func_80102070_func_8010DB00(&D_8020EAE8_func_8010DB00, &sp1C, 1);
+    func_80102070_func_8010DB00(&D_8020EAE8, &sp1C, 1);
 }
 
 /* Converted wave176 w1 tranche 6: local typedefs/externs replaced by

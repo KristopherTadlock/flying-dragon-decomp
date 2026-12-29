@@ -1,9 +1,9 @@
-typedef unsigned char u8;
-struct A { char pad[0x190]; int unk190; };
-struct B { char pad[0x2DC]; u8 unk2DC; u8 unk2DD; };
-extern struct A *D_8020AD5C;
-extern struct B *D_8020AD64;
-extern void *D_8020AD74;
+/* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
 void func_800EACC0(void *, int, int, int);
 void func_800E3234(void);
 void func_800EB9F8(void) {

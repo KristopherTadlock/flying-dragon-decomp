@@ -1,5 +1,11 @@
-extern int D_801343D0;
-extern int D_8020EAC8[];
+/* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted).
+   Exception-view casts where the canonical decl differs from the
+   local view this function was matched with. */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
 void func_8010D030(void);
 void func_80102070(int *, int *, int);
 void func_8010D080(void) {
@@ -7,5 +13,5 @@ void func_8010D080(void) {
     if (D_801343D0 == 0) {
         func_8010D030();
     }
-    func_80102070(D_8020EAC8, &x, 1);
+    func_80102070(((s32*)&D_8020EAC8), &x, 1);
 }

@@ -442,13 +442,13 @@ extern s32 D_8013F960;                              /* 1 decls; */
 extern s32 D_8013F968;                              /* 1 decls; */
 extern s32 D_8013F96C;                              /* 3 decls; */
 extern u32 D_8013F970;                              /* 2 decls; conflicts: signedness/type; */
-extern s32 D_8013F974;                              /* 16 decls; conflicts: signedness/type; */
+extern u32 D_8013F974;                              /* 16 decls; conflicts: signedness/type; */
 extern u16 D_8013F976;                              /* 1 decls; */
 extern s32 D_8013F978;                              /* 1 decls; */
-extern s32 D_8013F97C;                              /* 39 decls; conflicts: signedness/type; */
-extern s32 D_8013F980;                              /* 6 decls; conflicts: signedness/type; */
+extern u32 D_8013F97C;                              /* 39 decls; conflicts: signedness/type; */
+extern u32 D_8013F980;                              /* 6 decls; conflicts: signedness/type; */
 extern u16 D_8013F982;                              /* 1 decls; */
-extern s32 D_8013F984;                              /* 27 decls; conflicts: signedness/type; */
+extern u32 D_8013F984;                              /* 27 decls; conflicts: signedness/type; */
 extern s8 D_8013F988;                               /* 1 decls; */
 extern s8 D_8013F989;                               /* 1 decls; */
 extern s8 D_8013F98A;                               /* 1 decls; */

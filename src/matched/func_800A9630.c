@@ -1,18 +1,11 @@
-typedef signed char s8;
-typedef unsigned char u8;
-typedef short s16;
-typedef unsigned short u16;
-typedef int s32;
-typedef unsigned int u32;
-typedef float f32;
-typedef double f64;
-struct B { char pad0[0x30]; s16 unk30; char pad32[8]; u8 unk3A; u8 unk3B; u8 unk3C; char pad3D[0x133]; s32 unk170; char pad174[0x2E8]; };
-extern struct B D_8020B780[];
-extern s32 D_8020FED4;
-extern u8 D_8012945B[];
-extern s32 D_8013F974;
-extern s32 D_8013F980;
-extern s32 D_801224C0;
+/* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted).
+   Exception-view casts where the canonical decl differs from the
+   local view this function was matched with. */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
 void func_8009BB2C(s32, s32, f32, f32);
 s32 func_80098B28();
 void func_80098E8C();
@@ -23,7 +16,7 @@ void func_800AB9B4();
 void func_800A2180();
 void func_80098E70();
 void func_800A9630(s32 arg0) {
-    struct B *b;
+    Struct_8020B780 *b;
     s32 s0;
     s32 v0;
     s32 a2;
@@ -57,7 +50,7 @@ void func_800A9630(s32 arg0) {
         s0 = D_8012945B[b->unk3C];
     }
     s0 = b->unk3A * 0x64 + s0;
-    a2 = (((u8 *) (D_801224C0 + arg0 * 0x2D8))[0x2C2] & 0xF) * 4;
+    a2 = (((u8 *)&D_801224C0[arg0])[0x2C2] & 0xF) * 4;
     func_80098E8C();
     func_80098A80(0, 0);
     func_800AB910(0x32);

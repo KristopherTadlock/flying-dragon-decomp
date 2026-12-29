@@ -1,28 +1,32 @@
-extern char *D_80208FA4;
-extern char *D_80208FA8;
-extern char *D_80208FAC;
-extern char *D_80208FB0;
+/* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted).
+   Exception-view casts where the canonical decl differs from the
+   local view this function was matched with. */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
 char *func_800B2F00(int a) {
     char *p;
     char *q;
-    *(int *)D_80208FB0 = 0;
-    p = D_80208FB0;
+    *(int *)(*((char**)&D_80208FB0)) = 0;
+    p = (*((char**)&D_80208FB0));
     q = p + a;
-    if (q >= D_80208FAC) {
-        if (D_80208FA8 >= p) {
-            D_80208FA8 = D_80208FA4;
+    if (q >= (*((char**)&D_80208FAC))) {
+        if ((*((char**)&D_80208FA8)) >= p) {
+            (*((char**)&D_80208FA8)) = (*((char**)&D_80208FA4));
         }
-        p = D_80208FA4;
+        p = (*((char**)&D_80208FA4));
         q = p + a;
     }
-    while (D_80208FA8 >= p && q >= D_80208FA8) {
-        if (D_80208FA8[1] != 0) {
-            D_80208FA8 += (unsigned char)D_80208FA8[1];
+    while ((*((char**)&D_80208FA8)) >= p && q >= (*((char**)&D_80208FA8))) {
+        if ((*((char**)&D_80208FA8))[1] != 0) {
+            (*((char**)&D_80208FA8)) += (unsigned char)(*((char**)&D_80208FA8))[1];
         } else {
-            D_80208FA8 = D_80208FA4;
+            (*((char**)&D_80208FA8)) = (*((char**)&D_80208FA4));
             break;
         }
     }
-    D_80208FB0 = q;
+    (*((char**)&D_80208FB0)) = q;
     return p;
 }

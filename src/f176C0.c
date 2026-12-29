@@ -2,52 +2,35 @@
 #include "structs.h"
 #include "globals.h"
 
-extern int D_80129F34_func_800ACAC0;
-extern int D_80129F38_func_800ACAC0;
-extern int D_80129F3C_func_800ACAC0;
-extern int D_80129F40_func_800ACAC0;
-extern int D_801224C4_func_800ACAC0;
-extern int D_801224C0_func_800ACAC0;
-extern char D_80200D60_func_800ACAC0[];
-extern char D_80207DE0_func_800ACAC0[];
-extern char D_8013EFE0_func_800ACAC0[];
+/* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+
 void func_800ACAC0(void) {
-    D_80129F34_func_800ACAC0 = 0x4B0;
-    D_80129F3C_func_800ACAC0 = (int)D_80200D60_func_800ACAC0;
-    D_80129F38_func_800ACAC0 = 0x32;
-    D_80129F40_func_800ACAC0 = (int)D_80207DE0_func_800ACAC0;
-    D_801224C4_func_800ACAC0 = 2;
-    D_801224C0_func_800ACAC0 = (int)D_8013EFE0_func_800ACAC0;
+    D_80129F34 = 0x4B0;
+    D_80129F3C = (int)D_80200D60;
+    D_80129F38 = 0x32;
+    D_80129F40 = (int)D_80207DE0;
+    D_801224C4 = 2;
+    D_801224C0 = (int)D_8013EFE0;
 }
 
-
-
-
-
-
-
-
-
+/* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
 
 s32 func_80122324();
-extern s32 D_801224C0_func_800ACB18;
-extern s32 D_801224C4_func_800ACB18;
-extern s32 D_80129F34_func_800ACB18;
-extern s32 D_80129F38_func_800ACB18;
-extern s32 D_80129F3C_func_800ACB18;
-extern s32 D_80129F40_func_800ACB18;
+
 void func_800ACB18(s32 arg0, s32 arg1, s32 arg2) {
     if (arg0 != 0) {
-        D_80129F34_func_800ACB18 = arg0;
-        D_80129F3C_func_800ACB18 = func_80122324(arg0 * 0x18);
+        D_80129F34 = arg0;
+        D_80129F3C = func_80122324(arg0 * 0x18);
     }
     if (arg1 != 0) {
-        D_80129F38_func_800ACB18 = arg1;
-        D_80129F40_func_800ACB18 = func_80122324(arg1 * 0x18);
+        D_80129F38 = arg1;
+        D_80129F40 = func_80122324(arg1 * 0x18);
     }
     if (arg2 != 0) {
-        D_801224C4_func_800ACB18 = arg2;
-        D_801224C0_func_800ACB18 = func_80122324(arg2 * 0x2D8);
+        D_801224C4 = arg2;
+        D_801224C0 = func_80122324(arg2 * 0x2D8);
     }
 }
 
@@ -267,24 +250,18 @@ int func_800AE19C(int arg0, int arg1, int arg2) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f176C0/func_800AE274.s")
 
-extern int D_802082BC_func_800AE8FC;
-extern int D_802082A4_func_800AE8FC;
-extern int D_802082C0_func_800AE8FC;
-extern int D_80122420_func_800AE8FC;
-extern int D_80122424_func_800AE8FC;
-extern char D_80208290_func_800AE8FC;
-extern char D_802082A8_func_800AE8FC;
-extern char D_8B46A0;
-extern char D_8C7DC0;
+/* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+
 int func_800967CC(int, int, int);
 void func_800ACBFC_func_800AE8FC(char *, int, int, int, int, int, int, int, int, int);
 void func_800AE8FC(void) {
     int v;
-    D_802082A4_func_800AE8FC = D_802082BC_func_800AE8FC = 0;
+    D_802082A4 = D_802082BC = 0;
     v = func_800967CC((int)&D_8B46A0, 0, &D_8C7DC0 - &D_8B46A0);
-    func_800ACBFC_func_800AE8FC(&D_80208290_func_800AE8FC, v, 0, 0, D_80122420_func_800AE8FC, D_80122424_func_800AE8FC, 0, 0, 0x400, 0x400);
-    func_800ACBFC_func_800AE8FC(&D_802082A8_func_800AE8FC, v + 0x18, 0, 0, D_80122420_func_800AE8FC, D_80122424_func_800AE8FC, 0, 0, 0x400, 0x400);
-    D_802082C0_func_800AE8FC = 1;
+    func_800ACBFC_func_800AE8FC(&D_80208290, v, 0, 0, D_80122420, D_80122424, 0, 0, 0x400, 0x400);
+    func_800ACBFC_func_800AE8FC(&D_802082A8, v + 0x18, 0, 0, D_80122420, D_80122424, 0, 0, 0x400, 0x400);
+    D_802082C0 = 1;
 }
 
 /* Converted wave172 w1 tranche 2: local typedefs/externs replaced by

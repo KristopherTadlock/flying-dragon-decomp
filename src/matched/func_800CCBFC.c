@@ -1,11 +1,9 @@
-typedef unsigned char u8;
-typedef struct { char pad0[0x15C]; int unk15C; int unk160; int unk164; int unk168; int unk16C; int unk170; } S;
-extern int D_8020C288;
-extern S D_8020FE80;
-extern u8 D_8012E6FC[];
-extern char D_80208290;
-extern int D_802082BC;
-extern int D_802082A4;
+/* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
 void func_800AC92C(void);
 void func_80098E8C(void);
 void func_80098A80(int, int);

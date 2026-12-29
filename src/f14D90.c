@@ -42,16 +42,15 @@ u8 func_800AA280(void) {
     return c;
 }
 
+/* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
 
-extern volatile int D_801295AC_func_800AA2E0;
-struct S_func_800AA2E0 { char pad[4]; u16 f4; char pad2[0x18-6]; u16 f18; };
-extern struct S_func_800AA2E0 D_80182000_func_800AA2E0;
 void func_80105720_func_800AA2E0();
 int func_800AA2E0(int arg0) {
     int r;
-    func_80105720_func_800AA2E0(2); D_801295AC_func_800AA2E0 = arg0 + 1;
-    while (D_801295AC_func_800AA2E0 != 0) {}
-    r = ((D_80182000_func_800AA2E0.f18 << 1) | D_80182000_func_800AA2E0.f4) & 0xFF;
+    func_80105720_func_800AA2E0(2); D_801295AC = arg0 + 1;
+    while (D_801295AC != 0) {}
+    r = ((D_80182000.unk18 << 1) | D_80182000.unk4) & 0xFF;
     return r;
 }
 
@@ -70,26 +69,19 @@ D_801841E8,
 0x73);
 func_80104320_func_800AABF0(D_80182038);}
 
-typedef struct {
-    char pad0[6];
-    unsigned short unk6;
-    unsigned short unk8;
-    unsigned short unkA;
-    unsigned short unkC;
-    unsigned short unkE;
-    unsigned short unk10;
-    unsigned short unk12;
-} S_func_800AAC44;
-extern S_func_800AAC44 D_80182000_func_800AAC44[];
-extern int D_80182028_func_800AAC44[];
+/* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted).
+   Exception-view casts where the canonical decl differs from the
+   local view this function was matched with. */
+
 void func_800AAC44(void) {
     int i;
-    S_func_800AAC44 *s;
-    for (i = 0, s = D_80182000_func_800AAC44; i < 2; i++, s++) {
+    Struct_D_80182000 *s;
+    for (i = 0, s = ((Struct_D_80182000*)&D_80182000); i < 2; i++, s = (Struct_D_80182000*)((char*)s + 20)) {
         if (s->unk8 != 0) {
             continue;
         }
-        if (D_80182028_func_800AAC44[i] == 0) {
+        if (D_80182028[i] == 0) {
             continue;
         }
         if (s->unk6 != 2) {
@@ -129,12 +121,15 @@ void func_800AAD48(int a0, unsigned short a1, unsigned short a2) {
     }
 }
 
-struct S_func_800AADA8_func_800AADA8 { char pad[6]; unsigned short unk6; short unk8; char pad2[0xA]; };
-extern struct S_func_800AADA8_func_800AADA8 D_80182000_func_800AADA8[];
+/* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted).
+   Exception-view casts where the canonical decl differs from the
+   local view this function was matched with. */
+
 void func_800AADA8(void) {
     int i;
     for (i = 0; i < 2; i++) {
-        if (D_80182000_func_800AADA8[i].unk6 == 2) { D_80182000_func_800AADA8[i].unk8 = 3; }
+        if ((*(Struct_D_80182000*)((char*)&D_80182000 + (i)*20)).unk6 == 2) { (*((s16*)&((*(Struct_D_80182000*)((char*)&D_80182000 + (i)*20)).unk8))) = 3; }
     }
 }
 

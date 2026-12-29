@@ -1,10 +1,9 @@
-typedef struct { char pad[0x1C]; float unk1C; char pad2[0x16C-0x20]; int unk16C; } S1;
-typedef struct { char pad[0x1B4]; int unk1B4; int unk1B8; } S2;
-typedef struct { char pad[0x20]; short unk20; char pad2[7]; unsigned char unk29; } S3;
-extern S1 * volatile D_8020AD5C;
-extern S2 * volatile D_8020AD60;
-extern S1 *D_8020AD6C;
-extern S3 *D_8020AD74;
+/* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
 void func_800CE428(void) {
     int v[2];
     if (!(D_8020AD74->unk29 & 0x80)) {

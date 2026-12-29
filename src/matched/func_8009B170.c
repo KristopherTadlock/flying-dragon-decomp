@@ -1,16 +1,11 @@
-typedef int s32;
-struct S { s32 unk0; s32 unk4; };
-extern struct S D_80123120;
-extern s32 D_80122420;
-extern s32 D_80122424;
-extern s32 D_80122428;
-extern s32 D_80122434;
-extern s32 D_80122438;
-extern s32 D_80140C00;
+/* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
 extern s32 osTvType;
-extern char D_80140580;
-extern char D_80181D90;
-extern char D_80181D98;
+
 void func_80103990(char *, char *, s32);
 void func_800AAE30(void);
 void func_800AB7E0(s32);

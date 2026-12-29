@@ -2,26 +2,23 @@
 #include "structs.h"
 #include "globals.h"
 
-extern int D_80209004_func_800B2960;
-extern int D_80208FA0_func_800B2960;
-extern int D_80208FA4_func_800B2960;
+/* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+
 int func_80122324(int);
 void func_800B2960(void) {
-    D_80208FA0_func_800B2960 = D_80209004_func_800B2960 = 0;
-    D_80208FA4_func_800B2960 = func_80122324(0x3E84);
+    D_80208FA0 = D_80209004 = 0;
+    D_80208FA4 = func_80122324(0x3E84);
 }
 
-extern int D_80209004_func_800B2998;
-extern int D_80208FA0_func_800B2998;
-extern int D_80208FA4_func_800B2998;
-extern int D_80208FA8_func_800B2998;
-extern int D_80208FAC_func_800B2998;
-extern int D_80208FB0_func_800B2998;
+/* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+
 void func_800B2998(void) {
-    D_80208FA0_func_800B2998 = D_80209004_func_800B2998 = 0;
-    D_80208FA8_func_800B2998 = D_80208FB0_func_800B2998 = D_80208FA4_func_800B2998;
-    D_80208FAC_func_800B2998 = D_80208FA8_func_800B2998 + 0x3E80;
-    *(int *)D_80208FA8_func_800B2998 = 0;
+    D_80208FA0 = D_80209004 = 0;
+    D_80208FA8 = D_80208FB0 = D_80208FA4;
+    D_80208FAC = D_80208FA8 + 0x3E80;
+    *(int *)D_80208FA8 = 0;
 }
 
       
@@ -101,18 +98,19 @@ dst=(a0==D_801224C0_func_800B2B80)?&D_80209008_func_800B2B80:&D_8020901C_func_80
 dst->a=a0->f28;dst->b=a0->f18;dst->c=a0->f20;dst->d=a0->f100;dst->s=a0->i10;
 }
 
+/* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted).
+   Exception-view casts where the canonical decl differs from the
+   local view this function was matched with. */
 
-struct S_func_800B2BD0 { char pad[8]; u8 f8; char pad2[0x2D8-9]; };
-extern int D_80209004_func_800B2BD0;
-extern struct S_func_800B2BD0 *D_801224C0_func_800B2BD0;
-struct S_func_800B2BD0 *func_800B2F00_func_800B2BD0();
+Struct_801224C0 *func_800B2F00_func_800B2BD0();
 void func_800B2EA8_func_800B2BD0();
-void func_800B2BD0(struct S_func_800B2BD0 *arg0) {
-    struct S_func_800B2BD0 *p;
-    if (D_80209004_func_800B2BD0 == 0) {
+void func_800B2BD0(Struct_801224C0 *arg0) {
+    Struct_801224C0 *p;
+    if (D_80209004 == 0) {
         p = func_800B2F00_func_800B2BD0(0xC);
         func_800B2EA8_func_800B2BD0(p, 4, 0xC);
-        p->f8 = ((unsigned int)arg0 - (unsigned int)D_801224C0_func_800B2BD0) / 0x2D8;
+        (*((u8*)&(p->unk8))) = ((unsigned int)arg0 - (unsigned int)D_801224C0) / 0x2D8;
     }
 }
 
@@ -245,32 +243,33 @@ void func_800B2ED4(S_func_800B2ED4 *a0, u8 *a1, u8 *a2) {
     D_8020904C_func_800B2ED4 = a0->unk4;
 }
 
-extern char *D_80208FA4_func_800B2F00;
-extern char *D_80208FA8_func_800B2F00;
-extern char *D_80208FAC_func_800B2F00;
-extern char *D_80208FB0_func_800B2F00;
+/* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted).
+   Exception-view casts where the canonical decl differs from the
+   local view this function was matched with. */
+
 char *func_800B2F00(int a) {
     char *p;
     char *q;
-    *(int *)D_80208FB0_func_800B2F00 = 0;
-    p = D_80208FB0_func_800B2F00;
+    *(int *)(*((char**)&D_80208FB0)) = 0;
+    p = (*((char**)&D_80208FB0));
     q = p + a;
-    if (q >= D_80208FAC_func_800B2F00) {
-        if (D_80208FA8_func_800B2F00 >= p) {
-            D_80208FA8_func_800B2F00 = D_80208FA4_func_800B2F00;
+    if (q >= (*((char**)&D_80208FAC))) {
+        if ((*((char**)&D_80208FA8)) >= p) {
+            (*((char**)&D_80208FA8)) = (*((char**)&D_80208FA4));
         }
-        p = D_80208FA4_func_800B2F00;
+        p = (*((char**)&D_80208FA4));
         q = p + a;
     }
-    while (D_80208FA8_func_800B2F00 >= p && q >= D_80208FA8_func_800B2F00) {
-        if (D_80208FA8_func_800B2F00[1] != 0) {
-            D_80208FA8_func_800B2F00 += (unsigned char)D_80208FA8_func_800B2F00[1];
+    while ((*((char**)&D_80208FA8)) >= p && q >= (*((char**)&D_80208FA8))) {
+        if ((*((char**)&D_80208FA8))[1] != 0) {
+            (*((char**)&D_80208FA8)) += (unsigned char)(*((char**)&D_80208FA8))[1];
         } else {
-            D_80208FA8_func_800B2F00 = D_80208FA4_func_800B2F00;
+            (*((char**)&D_80208FA8)) = (*((char**)&D_80208FA4));
             break;
         }
     }
-    D_80208FB0_func_800B2F00 = q;
+    (*((char**)&D_80208FB0)) = q;
     return p;
 }
 

@@ -1,16 +1,21 @@
-typedef signed char s8;typedef unsigned char u8;typedef short s16;typedef unsigned short u16;typedef int s32;typedef unsigned int u32;typedef float f32;
-typedef struct{int f0;int f4;}E;
-extern E*D_80129040[];
+/* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted).
+   Exception-view casts where the canonical decl differs from the
+   local view this function was matched with. */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
 int func_80122324();
 void func_80096730();
 int func_800A3F24(int a,int b){
 int ret;
 int start;
 int size;
-E*e;
-e=&D_80129040[a][b];
-start=e->f0;
-size=e->f4-start;
+Struct_D_80129040*e;
+e=&(((Struct_D_80129040**)&D_80129040)[a])[b];
+start=e->unk0;
+size=e->unk4-start;
 if(size!=0){
 ret=func_80122324(size);
 func_80096730(start,ret,size);

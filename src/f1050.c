@@ -2,22 +2,10 @@
 #include "structs.h"
 #include "globals.h"
 
-       
-extern s32 D_80122498_func_80096450;
-extern u32 D_8013F974_func_80096450;
-extern s8 D_8013F988_func_80096450;
-extern s8 D_8013F989_func_80096450;
-extern s8 D_8013F98A_func_80096450;
-extern s8 D_8013F98B_func_80096450;
-extern u32 D_8013F980_func_80096450;
-extern u32 D_8013F970_func_80096450;
-extern u32 D_8013F97C_func_80096450;
-extern u32 D_8013F984_func_80096450;
-extern s32 D_80122488_func_80096450;
-extern void (*D_8012247C_func_80096450)(s32 *);
-extern s32 D_80122460_func_80096450;
-extern s32 D_8013FA24_func_80096450;
-extern char D_8013F9B0_func_80096450[];
+/* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted).
+   Requires proposals/globals-f974-u32.diff (D_8013F974/97C/980/984 u32). */
+
 s32 func_80102070(char *, s32 *, s32);
 s32 func_800965DC_func_80096450(s8, s8);
 s32 func_80098B28_func_80096450(void);
@@ -30,27 +18,27 @@ s32 func_80096450(s32 arg0) {
         arg0 = 1;
     }
     do {
-        v1 = func_80102070(D_8013F9B0_func_80096450, 0, 1);
-        v1 = D_80122498_func_80096450;
+        v1 = func_80102070(D_8013F9B0, 0, 1);
+        v1 = D_80122498;
     } while (v1 < arg0);
-    D_80122498_func_80096450 = 0;
-    D_8013F974_func_80096450 &= 0xFF3FFF3F;
+    D_80122498 = 0;
+    D_8013F974 &= 0xFF3FFF3F;
     arg0 = v1 - arg0;
-    D_8013F974_func_80096450 |= func_800965DC_func_80096450(D_8013F988_func_80096450, D_8013F989_func_80096450);
-    D_8013F974_func_80096450 |= func_800965DC_func_80096450(D_8013F98A_func_80096450, D_8013F98B_func_80096450) << 0x10;
-    D_8013F980_func_80096450 = D_8013F974_func_80096450 >> 0x10;
-    D_8013F97C_func_80096450 = ~D_8013F970_func_80096450 & D_8013F974_func_80096450;
-    D_8013F970_func_80096450 = D_8013F974_func_80096450;
-    D_8013F984_func_80096450 = D_8013F97C_func_80096450 >> 0x10;
+    D_8013F974 |= func_800965DC_func_80096450(D_8013F988, D_8013F989);
+    D_8013F974 |= func_800965DC_func_80096450(D_8013F98A, D_8013F98B) << 0x10;
+    D_8013F980 = D_8013F974 >> 0x10;
+    D_8013F97C = ~D_8013F970 & D_8013F974;
+    D_8013F970 = D_8013F974;
+    D_8013F984 = D_8013F97C >> 0x10;
     func_80098B28_func_80096450();
-    D_80122488_func_80096450++;
-    if (D_8012247C_func_80096450 != 0) {
-        D_8012247C_func_80096450(&D_80122488_func_80096450);
+    D_80122488++;
+    if ((*((void (**)(s32*))&D_8012247C)) != 0) {
+        (*((void (**)(s32*))&D_8012247C))(&D_80122488);
     }
-    if (D_80122460_func_80096450 != 0) {
+    if (D_80122460 != 0) {
         func_8009ACEC_func_80096450();
     }
-    if (D_8013FA24_func_80096450 != 0 && D_8013FA24_func_80096450 < 0xE) {
+    if (D_8013FA24 != 0 && D_8013FA24 < 0xE) {
         func_8009732C_func_80096450();
     }
     return arg0;
@@ -149,21 +137,17 @@ void func_8009732C(void) {
     }
 }
 
-extern char D_8CD050[];
-extern char D_8D1210[];
-extern char D_8D1BD0[];
-extern char D_8D1E20[];
-extern int D_80122420_func_800973C4;
-extern int D_80122424_func_800973C4;
-extern char D_8013FA10_func_800973C4[];
-extern int *D_8013FA20_func_800973C4;
-extern int D_8013FA24_func_800973C4;
-int func_800967CC_func_800973C4(char *, int, int);
+/* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted).
+   Exception-view casts where the canonical decl differs from the
+   local view this function was matched with. */
+
+int func_800967CC(char *, int, int);
 void func_800ACBFC_func_800973C4(char *, int, int, int, int, int, int, int, int, int);
 void func_800973C4(void) {
     int v;
-    if (&D_8013FA10_func_800973C4) {} v = func_800967CC_func_800973C4(D_8CD050, 0, D_8D1210 - D_8CD050); func_800ACBFC_func_800973C4(D_8013FA10_func_800973C4, v, 0, 0, D_80122420_func_800973C4, D_80122424_func_800973C4, 0, 0, 0x400, 0x400); func_800967CC_func_800973C4(D_8D1BD0, *D_8013FA20_func_800973C4, D_8D1E20 - D_8D1BD0);
-    D_8013FA24_func_800973C4 = 1;
+    if (&D_8013FA10) {} v = func_800967CC(D_8CD050, 0, D_8D1210 - D_8CD050); func_800ACBFC_func_800973C4(D_8013FA10, v, 0, 0, D_80122420, D_80122424, 0, 0, 0x400, 0x400); func_800967CC(D_8D1BD0, *(*((s32**)&D_8013FA20)), D_8D1E20 - D_8D1BD0);
+    D_8013FA24 = 1;
 }
 
 typedef struct { float unk0; float unk4; unsigned char unk8; unsigned char unk9; unsigned char unkA; } S_func_8009746C;
@@ -451,32 +435,32 @@ void func_80098EDC(void) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f1050/func_800993A8.s")
 
-struct S_func_800995AC_func_800995AC { unsigned short unk0; short unk2; short unk4; short unk6; short unk8; short unkA; char unkC; char unkD; char unkE; unsigned char unkF; };
-extern struct S_func_800995AC_func_800995AC D_80122450_func_800995AC;
-extern int D_80122420_func_800995AC;
-extern int D_80122424_func_800995AC;
-extern int D_8012312C_func_800995AC;
+/* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted).
+   Exception-view casts where the canonical decl differs from the
+   local view this function was matched with. */
+
 void func_80096450_func_800995AC(int);
 void func_800995AC(int arg0, int arg1) {
     int i;
-    D_80122450_func_800995AC.unk2 = 0;
-    D_80122450_func_800995AC.unk4 = 0;
-    D_80122450_func_800995AC.unk6 = 0;
-    D_80122450_func_800995AC.unk8 = D_80122420_func_800995AC;
-    D_80122450_func_800995AC.unkA = D_80122424_func_800995AC;
-    D_80122450_func_800995AC.unkC = 0;
-    D_80122450_func_800995AC.unkD = 0;
-    D_80122450_func_800995AC.unkE = 0;
-    D_80122450_func_800995AC.unkF = 0xFF;
-    D_80122450_func_800995AC.unk0 = 0xFF;
-    D_8012312C_func_800995AC = arg0;
+    D_80122450.unk2 = 0;
+    D_80122450.unk4 = 0;
+    D_80122450.unk6 = 0;
+    D_80122450.unk8 = D_80122420;
+    D_80122450.unkA = D_80122424;
+    (*((char*)&(D_80122450.unkC))) = 0;
+    (*((char*)&(D_80122450.unkD))) = 0;
+    (*((char*)&(D_80122450.unkE))) = 0;
+    D_80122450.unkF = 0xFF;
+    (*((u16*)&(D_80122450.unk0))) = 0xFF;
+    D_8012312C = arg0;
     i = 0xFF;
     do {
-        D_80122450_func_800995AC.unkF = i;
+        D_80122450.unkF = i;
         func_80096450_func_800995AC(1);
         i -= arg1;
     } while (i > 0);
-    D_80122450_func_800995AC.unk0 = 0;
+    (*((u16*)&(D_80122450.unk0))) = 0;
     func_80096450_func_800995AC(1);
 }
 

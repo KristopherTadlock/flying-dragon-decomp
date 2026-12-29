@@ -1,19 +1,15 @@
-typedef struct {
-    char pad0[6];
-    unsigned short unk6;
-    unsigned short unk8;
-    unsigned short unkA;
-    unsigned short unkC;
-    unsigned short unkE;
-    unsigned short unk10;
-    unsigned short unk12;
-} S;
-extern S D_80182000[];
-extern int D_80182028[];
+/* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted).
+   Exception-view casts where the canonical decl differs from the
+   local view this function was matched with. */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
 void func_800AAC44(void) {
     int i;
-    S *s;
-    for (i = 0, s = D_80182000; i < 2; i++, s++) {
+    Struct_D_80182000 *s;
+    for (i = 0, s = ((Struct_D_80182000*)&D_80182000); i < 2; i++, s = (Struct_D_80182000*)((char*)s + 20)) {
         if (s->unk8 != 0) {
             continue;
         }

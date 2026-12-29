@@ -193,8 +193,12 @@ D_80122450.unkF=0xFF;
 }
 }
 
-extern int D_8013F594_func_8009AB24; extern short D_80122450_func_8009AB24; extern int D_80122460_func_8009AB24;
-void func_8009AB24(void){if(--D_8013F594_func_8009AB24==0){D_80122450_func_8009AB24=0; D_80122460_func_8009AB24=0;}}
+/* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted).
+   Exception-view casts where the canonical decl differs from the
+   local view this function was matched with. */
+
+void func_8009AB24(void){if(--D_8013F594==0){(*((s16*)&D_80122450))=0; D_80122460=0;}}
 
 /* Converted wave177 w1 tranche 7: local typedefs/externs replaced by
    shared headers; local prototypes kept (prototypes.h not adopted). */
@@ -236,26 +240,33 @@ void func_8009AB68(int arg0)
     }
 }
 
-struct S_func_8009AC04 { char pad[2]; unsigned short f2; short f4; short f6; short f8; short fA; unsigned char fC; unsigned char fD; unsigned char fE; unsigned char fF; };
-extern struct S_func_8009AC04 D_80122450_func_8009AC04;
+/* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted).
+   Exception-view casts where the canonical decl differs from the
+   local view this function was matched with. */
+
 void func_8009AD84_func_8009AC04(short, short, int, unsigned char, unsigned char, unsigned char, unsigned char);
 void func_800AF450_func_8009AC04(int, int, int);
 void func_8009AC04(void) {
-    if (D_80122450_func_8009AC04.f2 & 1) {
-        if (D_80122450_func_8009AC04.f8 >= 0xC8) {
-            func_8009AD84_func_8009AC04(D_80122450_func_8009AC04.f4, D_80122450_func_8009AC04.f6, 0, D_80122450_func_8009AC04.fC, D_80122450_func_8009AC04.fD, D_80122450_func_8009AC04.fE, D_80122450_func_8009AC04.fF);
-            D_80122450_func_8009AC04.f2 = 0;
-            D_80122450_func_8009AC04.f4 = 0;
-            D_80122450_func_8009AC04.f6 = 0;
-            D_80122450_func_8009AC04.f8 = 0x140;
-            D_80122450_func_8009AC04.fA = 0xF0;
+    if ((*((u16*)&(D_80122450.unk2))) & 1) {
+        if (D_80122450.unk8 >= 0xC8) {
+            func_8009AD84_func_8009AC04(D_80122450.unk4, D_80122450.unk6, 0, D_80122450.unkC, D_80122450.unkD, D_80122450.unkE, D_80122450.unkF);
+            (*((u16*)&(D_80122450.unk2))) = 0;
+            D_80122450.unk4 = 0;
+            D_80122450.unk6 = 0;
+            D_80122450.unk8 = 0x140;
+            D_80122450.unkA = 0xF0;
             func_800AF450_func_8009AC04(3, 0, 2);
         } else {
-            D_80122450_func_8009AC04.f8 += 0xA;
-            D_80122450_func_8009AC04.fA = D_80122450_func_8009AC04.f8;
+            D_80122450.unk8 += 0xA;
+            D_80122450.unkA = D_80122450.unk8;
         }
     }
 }
 
-typedef struct{u16 unk0;u16 unk2;}S_func_8009ACB8;extern S_func_8009ACB8 D_80122450_func_8009ACB8;extern int D_80122460_func_8009ACB8;
-int func_8009ACB8(void){if(D_80122450_func_8009ACB8.unk2&1){D_80122450_func_8009ACB8.unk2=0;D_80122450_func_8009ACB8.unk0=0;}return D_80122460_func_8009ACB8=0;}
+/* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted).
+   Exception-view casts where the canonical decl differs from the
+   local view this function was matched with. */
+
+int func_8009ACB8(void){if((*((u16*)&(D_80122450.unk2)))&1){(*((u16*)&(D_80122450.unk2)))=0;(*((u16*)&(D_80122450.unk0)))=0;}return D_80122460=0;}

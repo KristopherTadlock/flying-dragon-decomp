@@ -1,9 +1,9 @@
-struct S_func_800D0B10 { char pad[0x36]; char unk36; char pad2[0x119]; int unk150; char pad3[0x2C]; int unk180; };
-struct T_func_800D0B10 { char pad[4]; short unk4; };
-struct U_func_800D0B10 { char pad[0x87]; char unk87; };
-extern struct S_func_800D0B10 *D_8020AD64;
-extern struct U_func_800D0B10 *D_8020AD60;
-extern struct T_func_800D0B10 *D_8020AD74;
+/* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
 int func_800D07A0();
 void func_800ED978();
 int func_800D0B10(void) {

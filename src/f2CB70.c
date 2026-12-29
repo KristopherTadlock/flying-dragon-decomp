@@ -67,33 +67,35 @@ int func_800C21BC(int a0, int a1) {
     return buf;
 }
 
+/* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
 
-extern int D_8012D144_func_800C2270[];extern int D_802092B0_func_800C2270;extern int D_802092B4_func_800C2270;extern int D_802092B8_func_800C2270;extern int D_802092E0_func_800C2270;extern int D_802092E4_func_800C2270;extern int D_802092E8_func_800C2270;extern int D_802092EC_func_800C2270;
 int func_800C21BC_func_800C2270();void func_800C2F50_func_800C2270();
 void func_800C2270(int a,int b,int c,int d,int e){
 int v;
-v=func_800C21BC_func_800C2270(D_8012D144_func_800C2270[e],d&0x3FFF);
-D_802092B0_func_800C2270=D_802092B4_func_800C2270=v;
-D_802092E0_func_800C2270=b;
-D_802092E4_func_800C2270=c;
-D_802092E8_func_800C2270=0;
-D_802092EC_func_800C2270=0;
-D_802092B8_func_800C2270=0;
+v=func_800C21BC_func_800C2270(D_8012D144[e],d&0x3FFF);
+D_802092B0=D_802092B4=v;
+D_802092E0=b;
+D_802092E4=c;
+D_802092E8=0;
+D_802092EC=0;
+D_802092B8=0;
 func_800C2F50_func_800C2270(a,b,c,e);
 }
 
+/* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
 
-extern void *D_802092B4_func_800C2300;
 int func_800C2360_func_800C2300(int, int, int, int, int, int);
 void func_801223E8_func_800C2300(void *);
 int func_800C2300(int a, int b, int c, int d, int e, int f) {
     int v;
-    if (!D_802092B4_func_800C2300) {
+    if (!D_802092B4) {
         return 1;
     }
     v = func_800C2360_func_800C2300(a, b, c, d, e, f);
     if (v) {
-        func_801223E8_func_800C2300(D_802092B4_func_800C2300);
+        func_801223E8_func_800C2300(D_802092B4);
     }
     return v;
 }
@@ -121,9 +123,13 @@ return i;}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f2CB70/func_800C2BA0.s")
 
+/* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted).
+   Exception-view casts where the canonical decl differs from the
+   local view this function was matched with. */
 
-typedef struct{int f0;int f4;char pad[8];} S_func_800C2F50; extern S_func_800C2F50 D_8012CF90_func_800C2F50[]; void func_800ADAC4(int,int,int,int,int,int);
-void func_800C2F50(int a,int b,int c,int d){if(d>=0){S_func_800C2F50*e=&D_8012CF90_func_800C2F50[d];int x=e->f0;int y=e->f4;if(x)func_800ADAC4(a,b,c,x,y,0xFFFF);}}
+void func_800ADAC4(int,int,int,int,int,int);
+void func_800C2F50(int a,int b,int c,int d){if(d>=0){Struct_D_8012CF90*e=&(((Struct_D_8012CF90*)&D_8012CF90)[d]);int x=e->unk0;int y=e->unk4;if(x)func_800ADAC4(a,b,c,x,y,0xFFFF);}}
 
       
 typedef struct { char pad[8]; s32 unk8; s32 unkC; } S_func_800C2FA0;

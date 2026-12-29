@@ -1,10 +1,11 @@
+/* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
 void func_800CD30C();
-typedef struct { char pad[0x160]; int unk160; } S64;
-typedef struct { char pad[0x114]; int unk114; char pad2[0x138-0x118]; unsigned char *unk138; int unk13C; } S6C;
-extern S64 *D_8020AD64;
-extern S6C *D_8020AD6C;
-extern int D_8020AE9C;
-extern int D_8020FED4;
+
 int func_800F73C0(void) {
     unsigned char *p;
     if (D_8020FED4 != 0) {

@@ -178,66 +178,52 @@ void func_800D1A1C(void) {
     }
 }
 
+/* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
 
-
-
-
-
-
-
-
-struct A_func_800D1ACC { char pad174[0x174]; s32 f174; char pad3FC[0x284]; s32 f3FC; };
-struct B_func_800D1ACC { char pad14[0x14]; s16 f14; char pad190[0x17A]; s32 f190; char pad2F0[0x15C]; s32 f2F0; };
-struct C_func_800D1ACC { char pad3[3]; u8 f3; u8 f4; char pad188[0x183]; s32 f188; char pad1D0[0x44]; s32 f1D0; };
-extern struct A_func_800D1ACC *D_8020AD74_func_800D1ACC;
-extern struct B_func_800D1ACC *D_8020AD64_func_800D1ACC;
-extern struct C_func_800D1ACC *D_8020AD60_func_800D1ACC;
-extern s32 D_80122488_func_800D1ACC;
-extern u8 D_8012F688_func_800D1ACC[];
-extern s32 D_8020FED4_func_800D1ACC;
 s32 func_80098B58();
 void func_800D1ACC(void) {
     s32 d0;
     s32 a1;
     s32 idx;
-    idx = ((D_8020AD74_func_800D1ACC->f174 << 3) & 0xF8) + (D_80122488_func_800D1ACC & 7);
-    a1 = D_8012F688_func_800D1ACC[idx] / 2 - 1;
+    idx = ((D_8020AD74->unk174 << 3) & 0xF8) + (D_80122488 & 7);
+    a1 = D_8012F688[idx] / 2 - 1;
     if (a1 < 0) {
         a1 = 0;
     }
-    if (D_8020AD64_func_800D1ACC->f2F0 & 0x1000000) {
-        a1 += D_8020AD74_func_800D1ACC->f3FC + 5;
+    if (D_8020AD64->unk2F0 & 0x1000000) {
+        a1 += D_8020AD74->unk3FC + 5;
     }
-    if (D_8020AD64_func_800D1ACC->f2F0 & 0x2000000) {
-        a1 += D_8020AD74_func_800D1ACC->f3FC * 2 + 5;
+    if (D_8020AD64->unk2F0 & 0x2000000) {
+        a1 += D_8020AD74->unk3FC * 2 + 5;
     }
-    if (D_8020AD64_func_800D1ACC->f190 == 2 || (D_8020AD64_func_800D1ACC->f190 == 4 && (D_8020AD60_func_800D1ACC->f1D0 & 0x8000))) {
+    if (D_8020AD64->unk190 == 2 || (D_8020AD64->unk190 == 4 && (D_8020AD60->unk1D0 & 0x8000))) {
         a1 -= func_80098B58(10) * 4;
         if (a1 < 0) {
             a1 = 0;
         }
     }
-    if (D_8020AD64_func_800D1ACC->f190 == 3 || (D_8020AD64_func_800D1ACC->f190 == 4 && (D_8020AD60_func_800D1ACC->f1D0 & 0x4000))) {
+    if (D_8020AD64->unk190 == 3 || (D_8020AD64->unk190 == 4 && (D_8020AD60->unk1D0 & 0x4000))) {
         a1 += func_80098B58(10) * 4;
     }
-    D_8020AD60_func_800D1ACC->f4 = a1;
-    if (D_8020FED4_func_800D1ACC == 0) {
-        D_8020AD60_func_800D1ACC->f4 <<= 1;
+    D_8020AD60->unk4 = a1;
+    if (D_8020FED4 == 0) {
+        D_8020AD60->unk4 <<= 1;
     }
-    if (D_8020AD64_func_800D1ACC->f14 == 3 || D_8020AD64_func_800D1ACC->f14 == 10 || D_8020AD64_func_800D1ACC->f14 == 0x3B) {
-        D_8020AD60_func_800D1ACC->f4 = 0;
+    if (D_8020AD64->unk14 == 3 || D_8020AD64->unk14 == 10 || D_8020AD64->unk14 == 0x3B) {
+        D_8020AD60->unk4 = 0;
     }
-    if (D_8020AD60_func_800D1ACC->f4 != 0) {
-        D_8020AD60_func_800D1ACC->f3 = 1;
-        D_8020AD60_func_800D1ACC->f4 /= 2;
-        if (D_8020AD60_func_800D1ACC->f4 == 0) {
-            D_8020AD60_func_800D1ACC->f3 = 0;
+    if (D_8020AD60->unk4 != 0) {
+        D_8020AD60->unk3 = 1;
+        D_8020AD60->unk4 /= 2;
+        if (D_8020AD60->unk4 == 0) {
+            D_8020AD60->unk3 = 0;
         }
     } else {
-        D_8020AD60_func_800D1ACC->f3 = 0;
+        D_8020AD60->unk3 = 0;
     }
-    if (D_8020AD60_func_800D1ACC->f4 != 0 || D_8020AD60_func_800D1ACC->f3 != 0) {
-        D_8020AD60_func_800D1ACC->f188 = 9;
+    if (D_8020AD60->unk4 != 0 || D_8020AD60->unk3 != 0) {
+        D_8020AD60->unk188 = 9;
     }
 }
 
@@ -251,20 +237,16 @@ void func_800D1CFC(void) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f3B9F0/func_800D1D1C.s")
 
-  
-struct A_func_800D1F74 { char pad[0xC]; s16 *fC; };
-struct B_func_800D1F74 { char pad[0x16C]; s32 f16C; };
-struct C_func_800D1F74 { char pad[0x28]; u8 f28; };
-extern struct A_func_800D1F74 *D_8020AD68_func_800D1F74;
-extern struct B_func_800D1F74 *D_8020AD5C_func_800D1F74;
-extern struct C_func_800D1F74 *D_8020AD64_func_800D1F74;
+/* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+
 void func_800D1F74(void) {
     s16 *arr; s32 val; u8 i;
-    arr = D_8020AD68_func_800D1F74->fC;
-    val = D_8020AD5C_func_800D1F74->f16C;
+    arr = D_8020AD68->unkC;
+    val = D_8020AD5C->unk16C;
     i = 3;
     do { i--; if (i <= 0) break; if (val < arr[i]) break; } while (1);
-    D_8020AD64_func_800D1F74->f28 = i;
+    D_8020AD64->unk28 = i;
 }
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f3B9F0/func_800D1FC8.s")

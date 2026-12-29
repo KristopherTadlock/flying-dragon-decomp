@@ -1,49 +1,49 @@
-typedef unsigned char u8; typedef short s16; typedef int s32; typedef float f32;
-struct Src { char pad[8]; f32 f8; f32 fC; f32 f10; f32 f14; char pad2[2]; s16 f1A; u8 f1C; char pad3[3]; f32 f20; f32 f24; f32 f28; f32 f2C; char pad4[2]; s16 f32; u8 f34; char pad5[3]; f32 f38; f32 f3C; f32 f40; };
-struct Dst { char pad[0x10]; s32 f10; char pad2[4]; f32 f18; char pad3[4]; f32 f20; f32 f24; f32 f28; f32 f2C; char pad4[0x100-0x30]; f32 f100; char pad5[0x2B9-0x104]; u8 f2B9; char pad6[0x2D8-0x2BA]; };
-struct Mid { char pad[8]; f32 f8; f32 fC; f32 f10; f32 f14; char pad2[8]; f32 f20; f32 f24; f32 f28; f32 f2C; };
-extern struct Src *D_80208FB4;
-extern struct Dst *D_801224C0;
-extern struct Mid D_80208FC0;
-extern f32 D_8020C2AC; extern f32 D_8020C2B0; extern f32 D_8020C2B4;
-void func_800B2ED4(struct Src *, u8 *, u8 *);
+/* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted).
+   Exception-view casts where the canonical decl differs from the
+   local view this function was matched with. */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
+void func_800B2ED4(Struct_D_80208FB4 *, u8 *, u8 *);
 void func_800B3A0C(u8);
 void func_800B33E0(void) {
-    struct Dst *q;
-    struct Dst *r;
+    Struct_801224C0 *q;
+    Struct_801224C0 *r;
     u8 x;
     u8 y;
-    struct Src *p;
+    Struct_D_80208FB4 *p;
     p = D_80208FB4;
     func_800B2ED4(p, &x, &y);
     r = D_801224C0 + 1;
     q = D_801224C0;
-    q->f24 = 0.0f;
-    q->f28 = p->f8;
-    q->f2C = 0.0f;
-    q->f18 = p->fC;
-    q->f20 = p->f10;
-    q->f100 = p->f14;
-    q->f10 = p->f1A;
-    q->f2B9 = p->f1C;
-    r->f24 = 0.0f;
-    r->f28 = p->f20;
-    r->f2C = 0.0f;
-    r->f18 = p->f24;
-    r->f20 = p->f28;
-    r->f100 = p->f2C;
-    r->f10 = p->f32;
-    r->f2B9 = p->f34;
-    D_8020C2B4 = p->f38;
-    D_8020C2AC = p->f3C;
-    D_8020C2B0 = p->f40;
-    D_80208FC0.f8 = p->f8;
-    D_80208FC0.fC = p->fC;
-    D_80208FC0.f10 = p->f10;
-    D_80208FC0.f14 = p->f14;
-    D_80208FC0.f20 = p->f20;
-    D_80208FC0.f24 = p->f24;
-    D_80208FC0.f28 = p->f28;
-    D_80208FC0.f2C = p->f2C;
+    (*((f32*)((char*)(q)+0x24))) = 0.0f;
+    q->unk28 = (*((f32*)&(p->unk8)));
+    q->unk2C = 0.0f;
+    q->unk18 = (*((f32*)&(p->unkC)));
+    q->unk20 = p->unk10;
+    q->unk100 = p->unk14;
+    q->unk10 = p->unk1A;
+    q->unk2B9 = p->unk1C;
+    (*((f32*)((char*)(r)+0x24))) = 0.0f;
+    r->unk28 = p->unk20;
+    r->unk2C = 0.0f;
+    r->unk18 = p->unk24;
+    r->unk20 = p->unk28;
+    r->unk100 = p->unk2C;
+    r->unk10 = p->unk32;
+    r->unk2B9 = p->unk34;
+    D_8020C2B4 = p->unk38;
+    D_8020C2AC = p->unk3C;
+    D_8020C2B0 = p->unk40;
+    (*((f32*)&(D_80208FC0.unk8))) = (*((f32*)&(p->unk8)));
+    (*((f32*)&(D_80208FC0.unkC))) = (*((f32*)&(p->unkC)));
+    D_80208FC0.unk10 = p->unk10;
+    D_80208FC0.unk14 = p->unk14;
+    D_80208FC0.unk20 = p->unk20;
+    D_80208FC0.unk24 = p->unk24;
+    D_80208FC0.unk28 = p->unk28;
+    D_80208FC0.unk2C = p->unk2C;
     func_800B3A0C(y);
 }

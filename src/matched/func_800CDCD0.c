@@ -1,13 +1,17 @@
-typedef unsigned short u16; typedef unsigned char u8;
-struct Entry{u16 unk0;u16 unk2;u8 unk4;u8 unk5;};
-struct Entry2{u16 unk0;u16 unk2;u8 unk4;u8 unk5;u8 unk6;u8 unk7;};
-extern struct Entry *D_8012E908[]; extern struct Entry2 D_8012E720[];
-void func_800CDCD0(u16 *arg0){struct Entry *e;struct Entry2 *t;u8 x;
-e = &D_8012E908[arg0[0]][arg0[1]];
+/* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted).
+   Exception-view casts where the canonical decl differs from the
+   local view this function was matched with. */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
+void func_800CDCD0(u16 *arg0){Struct_D_8012E908 *e;Struct_D_8012E720 *t;u8 x;
+e = &(((Struct_D_8012E908**)&D_8012E908)[arg0[0]])[arg0[1]];
 x = e->unk4;
 if (x != 0x63) {
 arg0[0] = e->unk0;
-t = &D_8012E720[x];
+t = &(((Struct_D_8012E720*)&D_8012E720)[x]);
 arg0[1] = e->unk2;
 arg0[2] = t->unk4;
 arg0[3] = t->unk5;

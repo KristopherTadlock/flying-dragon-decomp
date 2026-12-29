@@ -25,14 +25,11 @@ void func_800CAD3C(void) {
 
 void func_800CB1D8(void) {}
 
-typedef struct { char pad[0xF8]; int unkF8; } S_func_800CB1E0;
-extern S_func_800CB1E0 D_8020FE80_func_800CB1E0;
-extern int D_8020AAA0_func_800CB1E0;
-extern int D_8020ABB4_func_800CB1E0;
-extern int D_8020ABB8_func_800CB1E0;
-extern int D_802082BC_func_800CB1E0;
-extern int D_802082A4_func_800CB1E0;
-extern short D_80122450_func_800CB1E0;
+/* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted).
+   Exception-view casts where the canonical decl differs from the
+   local view this function was matched with. */
+
 void func_8009B2A4_func_800CB1E0();
 void func_800A1CF4_func_800CB1E0();
 void func_800CB2D8_func_800CB1E0();
@@ -42,30 +39,30 @@ void func_800AE9E4_func_800CB1E0();
 void func_80098A80_func_800CB1E0();
 void func_80096450_func_800CB1E0();
 void func_800CB1E0(void) {
-    D_8020AAA0_func_800CB1E0 = D_8020FE80_func_800CB1E0.unkF8;
+    D_8020AAA0 = D_8020FE80.unkF8;
     while (1) {
-        D_8020ABB8_func_800CB1E0 = 1;
+        D_8020ABB8 = 1;
         func_8009B2A4_func_800CB1E0(1, 0x28);
-        if (D_8020ABB4_func_800CB1E0 != 0) {
+        if (D_8020ABB4 != 0) {
             break;
         }
-        D_8020FE80_func_800CB1E0.unkF8 = 1;
-        func_800A1CF4_func_800CB1E0(&D_8020FE80_func_800CB1E0);
+        D_8020FE80.unkF8 = 1;
+        func_800A1CF4_func_800CB1E0(&D_8020FE80);
         func_800CB2D8_func_800CB1E0();
         func_8009B2A4_func_800CB1E0(1, 0x29);
-        if (D_8020ABB4_func_800CB1E0 == 0) {
+        if (D_8020ABB4 == 0) {
             break;
         }
     }
-    D_802082A4_func_800CB1E0 = D_802082BC_func_800CB1E0 = 0;
+    D_802082A4 = D_802082BC = 0;
     func_800AE02C_func_800CB1E0();
     func_80099650_func_800CB1E0(0xC);
-    D_80122450_func_800CB1E0 = 0;
+    (*((s16*)&D_80122450)) = 0;
     func_800AE9E4_func_800CB1E0();
     func_80098A80_func_800CB1E0(0, 0);
     func_80096450_func_800CB1E0(0);
-    D_8020FE80_func_800CB1E0.unkF8 = D_8020AAA0_func_800CB1E0;
-    func_800A1CF4_func_800CB1E0(&D_8020FE80_func_800CB1E0);
+    D_8020FE80.unkF8 = D_8020AAA0;
+    func_800A1CF4_func_800CB1E0(&D_8020FE80);
 }
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f355E0/func_800CB2D8.s")

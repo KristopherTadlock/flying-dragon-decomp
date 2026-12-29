@@ -4,36 +4,33 @@
 
 #pragma GLOBAL_ASM("asm/nonmatchings/fBCB0/func_800A10B0.s")
 
+/* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted).
+   Exception-view casts where the canonical decl differs from the
+   local view this function was matched with. */
+
 void func_80096450_func_800A1760(int);
-void func_80098BE4_func_800A1760(void *, void *, void *, void *);
-extern int D_8020FED8_func_800A1760;
-extern int D_8020C104_func_800A1760;
-extern int D_8013F970_func_800A1760;
-extern int D_8013F974_func_800A1760;
-extern int D_8013F97C_func_800A1760;
-extern char D_8020AE88_func_800A1760;
-extern char D_8020AE8A_func_800A1760;
-extern char D_8020AE8C_func_800A1760;
-extern char D_8020AE8E_func_800A1760;
+void func_80098BE4(void *, void *, void *, void *);
+
 void func_800A1760(int arg0) {
     int a;
     int b;
     int c;
     func_80096450_func_800A1760(arg0);
-    if (D_8020FED8_func_800A1760 == 1 && D_8020C104_func_800A1760 == 0 && (D_8013F974_func_800A1760 & 0x10001000)) {
-        a = D_8013F970_func_800A1760;
-        b = D_8013F974_func_800A1760;
-        c = D_8013F97C_func_800A1760;
-        D_8013F970_func_800A1760 &= 0x33F033F0;
-        D_8013F974_func_800A1760 &= 0x33F033F0;
-        D_8013F97C_func_800A1760 &= 0x33F033F0;
-        func_80098BE4_func_800A1760(&D_8020AE88_func_800A1760, &D_8020AE8A_func_800A1760, &D_8020AE8C_func_800A1760, &D_8020AE8E_func_800A1760);
-        D_8013F970_func_800A1760 = a;
-        D_8013F974_func_800A1760 = b;
-        D_8013F97C_func_800A1760 = c;
+    if (D_8020FED8 == 1 && D_8020C104 == 0 && ((*((s32*)&D_8013F974)) & 0x10001000)) {
+        a = (*((s32*)&D_8013F970));
+        b = (*((s32*)&D_8013F974));
+        c = (*((s32*)&D_8013F97C));
+        (*((s32*)&D_8013F970)) &= 0x33F033F0;
+        (*((s32*)&D_8013F974)) &= 0x33F033F0;
+        (*((s32*)&D_8013F97C)) &= 0x33F033F0;
+        func_80098BE4(((char*)&D_8020AE88), &D_8020AE8A, ((char*)&D_8020AE8C), &D_8020AE8E);
+        (*((s32*)&D_8013F970)) = a;
+        (*((s32*)&D_8013F974)) = b;
+        (*((s32*)&D_8013F97C)) = c;
         return;
     }
-    func_80098BE4_func_800A1760(&D_8020AE88_func_800A1760, &D_8020AE8A_func_800A1760, &D_8020AE8C_func_800A1760, &D_8020AE8E_func_800A1760);
+    func_80098BE4(((char*)&D_8020AE88), &D_8020AE8A, ((char*)&D_8020AE8C), &D_8020AE8E);
 }
 
 /* Converted wave177 w1 tranche 7: local typedefs/externs replaced by

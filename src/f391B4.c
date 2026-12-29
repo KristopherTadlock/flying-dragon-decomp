@@ -62,14 +62,20 @@ void func_800CE650(void) {
     }
 }
 
-struct S_func_800CE6C8{char pad[0x1bc];unsigned char*unk1bc;};
-extern struct S_func_800CE6C8*D_8020AD60_func_800CE6C8;
-unsigned char func_800CE6C8(void){if(D_8020AD60_func_800CE6C8->unk1bc==0) return 0; return *D_8020AD60_func_800CE6C8->unk1bc++;}
+/* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted).
+   Exception-view casts where the canonical decl differs from the
+   local view this function was matched with. */
 
-struct S_func_800CE6F4 { char pad[0x1d4]; unsigned char unk1d4; unsigned char unk1d5; };
-extern struct S_func_800CE6F4 *D_8020AD60_func_800CE6F4;
+unsigned char func_800CE6C8(void){if((*((u8**)&(D_8020AD60->unk1BC)))==0) return 0; return *(*((u8**)&(D_8020AD60->unk1BC)))++;}
+
+/* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted).
+   Exception-view casts where the canonical decl differs from the
+   local view this function was matched with. */
+
 int func_800CE6C8_func_800CE6F4(void);
-void func_800CE6F4(void) { D_8020AD60_func_800CE6F4->unk1d5 = func_800CE6C8_func_800CE6F4(); D_8020AD60_func_800CE6F4->unk1d4 = func_800CE6C8_func_800CE6F4(); }
+void func_800CE6F4(void) { D_8020AD60->s_unk1D5.unk1D5 = func_800CE6C8_func_800CE6F4(); (*((u8*)&(D_8020AD60->unk1D4))) = func_800CE6C8_func_800CE6F4(); }
 
 /* Converted wave174 w1 tranche 4: local typedefs/externs replaced by
    shared headers; local prototypes kept (prototypes.h not adopted). */
