@@ -3,7 +3,7 @@ baserom.z64
 *.z64
 *.n64
 *.v64
-asm/
+/asm/
 assets/
 build/
 .venv/

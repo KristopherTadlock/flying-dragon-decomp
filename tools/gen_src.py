@@ -83,6 +83,15 @@ def main():
     # trim_sections.py zero-pads the object .text to the exact size.
     pad_path = ROOT / "docs" / "pad.json"
     pad = set(json.loads(pad_path.read_text())) if pad_path.exists() else set()
+    # Handwritten asm-only functions documented as GLOBAL_ASM with
+    # canonical-name comments in src/asm/<name>.c (registry
+    # docs/asm-documented.json; counts kept distinct from C-matched).
+    asm_path = ROOT / "docs" / "asm-documented.json"
+    asm_doc = {e["name"] for e in json.loads(asm_path.read_text())} if asm_path.exists() else set()
+    assert not (asm_doc & matched), "asm-documented overlaps matched"
+    for name in asm_doc:
+        if name != "entrypoint":
+            assert (ROOT / "src" / "asm" / f"{name}.c").exists(), name
     # Multi-function TU groups (docs/tu_groups.json): functions that
     # only match compiled together (IDO -O3 interprocedural register
     # allocation with static callees: $t6-$t9 temps, $a2/$a3 preserved
@@ -231,6 +240,8 @@ def main():
                         elif name:
                             declared.add(name)
                     parts.append(code.rstrip())
+                elif f["name"] in asm_doc:
+                    parts.append((ROOT / "src" / "asm" / f"{f['name']}.c").read_text().rstrip())
                 else:
                     parts.append(f'#pragma GLOBAL_ASM("asm/nonmatchings/{pname}/{f["name"]}.s")')
                 parts.append("")

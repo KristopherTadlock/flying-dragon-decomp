@@ -1,0 +1,282 @@
+[
+ {
+  "name": "entrypoint",
+  "off": 4096,
+  "size": 56,
+  "canonical": "boot entry (crt0, not libultra)",
+  "confidence": "high"
+ },
+ {
+  "name": "func_801021C0",
+  "off": 445888,
+  "size": 160,
+  "canonical": "osSetIntMask (alt: __osSetGlobalIntMask)",
+  "confidence": "medium"
+ },
+ {
+  "name": "func_80102260",
+  "off": 446048,
+  "size": 172,
+  "canonical": "osInvalDCache",
+  "confidence": "high"
+ },
+ {
+  "name": "func_80103BE0",
+  "off": 452576,
+  "size": 116,
+  "canonical": "osInvalICache",
+  "confidence": "high"
+ },
+ {
+  "name": "func_80103C60",
+  "off": 452704,
+  "size": 156,
+  "canonical": "bzero",
+  "confidence": "high"
+ },
+ {
+  "name": "func_801045C0",
+  "off": 455104,
+  "size": 40,
+  "canonical": "osWritebackDCacheAll",
+  "confidence": "high"
+ },
+ {
+  "name": "func_8010B270",
+  "off": 482928,
+  "size": 116,
+  "canonical": "osWritebackDCache",
+  "confidence": "high"
+ },
+ {
+  "name": "func_8010B2F0",
+  "off": 483056,
+  "size": 32,
+  "canonical": "__osDisableInt",
+  "confidence": "high"
+ },
+ {
+  "name": "func_8010B310",
+  "off": 483088,
+  "size": 28,
+  "canonical": "__osRestoreInt",
+  "confidence": "high"
+ },
+ {
+  "name": "func_8010B370",
+  "off": 483184,
+  "size": 1348,
+  "canonical": "__osException",
+  "confidence": "high"
+ },
+ {
+  "name": "func_8010B8B4",
+  "off": 484532,
+  "size": 232,
+  "canonical": "__osPostEvent (probable)",
+  "confidence": "medium"
+ },
+ {
+  "name": "func_8010B99C",
+  "off": 484764,
+  "size": 256,
+  "canonical": "__osEnqueueAndYield",
+  "confidence": "high"
+ },
+ {
+  "name": "func_8010BA9C",
+  "off": 485020,
+  "size": 72,
+  "canonical": "__osEnqueueThread",
+  "confidence": "high"
+ },
+ {
+  "name": "func_8010BAE4",
+  "off": 485092,
+  "size": 16,
+  "canonical": "__osPopThread",
+  "confidence": "high"
+ },
+ {
+  "name": "func_8010BAF4",
+  "off": 485108,
+  "size": 388,
+  "canonical": "__osDispatchThread",
+  "confidence": "high"
+ },
+ {
+  "name": "func_8010C6E0",
+  "off": 488160,
+  "size": 12,
+  "canonical": "osGetCount",
+  "confidence": "high"
+ },
+ {
+  "name": "func_8010C710",
+  "off": 488208,
+  "size": 772,
+  "canonical": "bcopy",
+  "confidence": "medium-high"
+ },
+ {
+  "name": "func_8010CB20",
+  "off": 489248,
+  "size": 184,
+  "canonical": "__osProbeTLB (probable)",
+  "confidence": "medium"
+ },
+ {
+  "name": "func_8010CBE0",
+  "off": 489440,
+  "size": 16,
+  "canonical": "__osSetSR",
+  "confidence": "high"
+ },
+ {
+  "name": "func_8010CBF0",
+  "off": 489456,
+  "size": 12,
+  "canonical": "__osGetSR",
+  "confidence": "high"
+ },
+ {
+  "name": "func_8010CC00",
+  "off": 489472,
+  "size": 16,
+  "canonical": "__osSetFpcCsr",
+  "confidence": "high"
+ },
+ {
+  "name": "func_8010CCB0",
+  "off": 489648,
+  "size": 88,
+  "canonical": "unknown (TLB setup helper)",
+  "confidence": "low"
+ },
+ {
+  "name": "func_8010CD70",
+  "off": 489840,
+  "size": 44,
+  "canonical": "__ull_rshift",
+  "confidence": "medium-high"
+ },
+ {
+  "name": "func_8010CD9C",
+  "off": 489884,
+  "size": 60,
+  "canonical": "__ull_rem",
+  "confidence": "medium"
+ },
+ {
+  "name": "func_8010CDD8",
+  "off": 489944,
+  "size": 60,
+  "canonical": "__ull_div",
+  "confidence": "medium-high"
+ },
+ {
+  "name": "func_8010CE14",
+  "off": 490004,
+  "size": 44,
+  "canonical": "__ll_lshift",
+  "confidence": "medium-high"
+ },
+ {
+  "name": "func_8010CE40",
+  "off": 490048,
+  "size": 60,
+  "canonical": "__ull_mod (probable)",
+  "confidence": "medium"
+ },
+ {
+  "name": "func_8010CE7C",
+  "off": 490108,
+  "size": 92,
+  "canonical": "__ll_div",
+  "confidence": "medium-high"
+ },
+ {
+  "name": "func_8010CED8",
+  "off": 490200,
+  "size": 48,
+  "canonical": "__ull_mul / __ll_mul",
+  "confidence": "medium-high"
+ },
+ {
+  "name": "func_8010CF08",
+  "off": 490248,
+  "size": 96,
+  "canonical": "unknown (u64 divrem by u16)",
+  "confidence": "low"
+ },
+ {
+  "name": "func_8010CF68",
+  "off": 490344,
+  "size": 156,
+  "canonical": "__ll_mod",
+  "confidence": "medium-high"
+ },
+ {
+  "name": "func_8010D004",
+  "off": 490500,
+  "size": 44,
+  "canonical": "__ll_rshift",
+  "confidence": "medium-high"
+ },
+ {
+  "name": "func_80114240",
+  "off": 519744,
+  "size": 12,
+  "canonical": "__osSetCompare",
+  "confidence": "high"
+ },
+ {
+  "name": "func_801146B0",
+  "off": 520880,
+  "size": 284,
+  "canonical": "bcmp",
+  "confidence": "high"
+ },
+ {
+  "name": "func_80115ED0",
+  "off": 527056,
+  "size": 52,
+  "canonical": "setjmp",
+  "confidence": "high"
+ },
+ {
+  "name": "func_80115F10",
+  "off": 527120,
+  "size": 68,
+  "canonical": "longjmp",
+  "confidence": "high"
+ },
+ {
+  "name": "func_80115FD0",
+  "off": 527312,
+  "size": 8,
+  "canonical": "rspboot (RSP microcode blob, extent 1/4)",
+  "confidence": "medium-high"
+ },
+ {
+  "name": "func_80115FD8",
+  "off": 527320,
+  "size": 196,
+  "canonical": "rspboot (extent 2/4)",
+  "confidence": "medium-high"
+ },
+ {
+  "name": "func_801160A0",
+  "off": 527520,
+  "size": 304,
+  "canonical": "rspboot (extent 3/4)",
+  "confidence": "medium-high"
+ },
+ {
+  "name": "func_801161D0",
+  "off": 527824,
+  "size": 48,
+  "canonical": "rspboot (extent 4/4) \u2014 already GLOBAL_ASM, currently counted as C-matched",
+  "confidence": "medium-high"
+ }
+]

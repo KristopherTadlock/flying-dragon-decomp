@@ -765,3 +765,25 @@ identification, common-library-first / hardest-deferred
 reconstruction, asm-only documented as GLOBAL_ASM with
 canonical names/comments (C vs asm counts distinct).
 Candidates wave168-w*.tar.gz.
+
+Wave 169 (2026-12-28): 0 exact; strategy wave per
+Michael steering (libultra ID, rotation, headers,
+asm-only documentation). Combined C-matched 1422/1862
+(76.4%), 387388/843124 (46.0%) + 39 asm-documented
+(5908B) + entrypoint. Headline correction: func_801161D0
+(rspboot tail, GLOBAL_ASM) removed from matched.json
+(-1 func / -48B vs wave168 headline). Libultra region
+8010xxxx-8011xxxx: 82 unmatched / 41892B identified 31
+confident / 49 tentative / 2 unknown (both game code);
+docs/libultra-identification.md. Asm-only reconciled:
+35 truly asm-only + 3 rspboot extents + 161D0 documented
+in src/asm/ with canonical names (docs/asm-documented.
+json); FEB0/10B44 reclassified to C pool (audio TU
+fragments, need re-split). Headers: 164 merged structs,
+2528 globals, 1690 prototypes consolidated into include/
+(draft, gcc-validated, IDO/byte-match adoption pending);
+docs/header-reconstruction.md. Gains: A0374 37->13
+(reverse zero-chain), libultra 10974 masked 179->142,
+1056C 152->143, 07F78 honest 322->297, AAFF0 215->173,
+E194 121->109. B8D90 seed mapping semantically wrong
+(flagged, honest 61). Candidates wave169-w*.tar.gz.
