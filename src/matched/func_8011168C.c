@@ -18,8 +18,8 @@ void func_8011168C(char *a0) {
     node = (*((char**)((char*)(a0)+0x8)));
     while (node != 0) {
         next = (*((char**)((char*)(node))));
-        func_80107D70(node);
-        func_80107DA0(node, a0);
+        __alUnlink(node);
+        __alLink(node, a0);
         node = next;
     }
     osSetIntMask(saved);

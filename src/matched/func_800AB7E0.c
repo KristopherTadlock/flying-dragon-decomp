@@ -25,7 +25,7 @@ void func_800AB7E0(u8 arg0) {
     (D_802008B0.unk14) = 0;
     (D_802008B0.unk18) = 0;
     (D_802008B0.unk9) = 0;
-    func_801096C0(((char*)&D_802008D0), &D_802008B0);
+    alSeqpNew(((char*)&D_802008D0), &D_802008B0);
     p = &(((Struct_D_801297E4*)&D_801297E4)[arg0]);
     func_800AB6E4((p->unk8));
     func_80109A38((*((s32*)&D_801295B8)), (p->unk8));
@@ -33,5 +33,5 @@ void func_800AB7E0(u8 arg0) {
     (*((char**)&D_801295B4)) = alHeapAlloc(0, 0, ((char*)&D_801841F0), 1, size);
     func_80096730((p->unk0), (*((char**)&D_801295B4)), size);
     func_80109934((*((char**)&D_801295B4)), (p->unkC));
-    func_80109A80(((char*)&D_802008D0), (*((s32*)((char*)(D_801295B4)+0x4))));
+    alSeqpSetBank(((char*)&D_802008D0), (*((s32*)((char*)(D_801295B4)+0x4))));
 }

@@ -9,7 +9,7 @@ u32 osVirtualToPhysical_func_8010D1D0(u32);
    byte-offset exception views. Local prototypes kept. */
 
 
-int func_8010D1D0(Struct_D_801342D0 *handle, int direction, u32 devAddr, void *dramAddr, u32 size)
+int osEPiRawStartDma(Struct_D_801342D0 *handle, int direction, u32 devAddr, void *dramAddr, u32 size)
 {
     int status;
     int domain;

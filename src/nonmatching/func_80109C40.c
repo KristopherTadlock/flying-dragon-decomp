@@ -4,7 +4,7 @@
  * docs/libultra-identification.md]
  * u8 __alSeqGetByte(ALSeqView *seq, s32 track)
  * (no prototype in include/prototypes.h; 11 call sites in the seq
- * event readers func_80109D04/func_80109D64.)
+ * event readers func_80109D04/__alSeqNextEvent.)
  *
  * Returns the next byte of a sequence track. While the track's loop
  * count is nonzero, bytes come from the loop pointer and the count

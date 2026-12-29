@@ -2,7 +2,7 @@
 #include "structs.h"
 #include "globals.h"
 #include "prototypes.h"
-void func_80109D64_func_8010A170(void*, s16*);
+void __alSeqNextEvent_func_8010A170(void*, s16*);
 void alSeqNew_func_8010A170(void*, void*);
 
 /* Converted wave179 w1 tranche 9: local struct/extern views replaced
@@ -42,7 +42,7 @@ void func_80109BA0(char *dst, char *src) {
  * docs/libultra-identification.md]
  * u8 __alSeqGetByte(ALSeqView *seq, s32 track)
  * (no prototype in include/prototypes.h; 11 call sites in the seq
- * event readers func_80109D04/func_80109D64.)
+ * event readers func_80109D04/__alSeqNextEvent.)
  *
  * Returns the next byte of a sequence track. While the track's loop
  * count is nonzero, bytes come from the loop pointer and the count
@@ -113,7 +113,7 @@ u8 __alSeqGetByte(ALSeqView *seq, s32 track) {
  *
  * ABI caveat: the original takes seq/track in $t2/$t3 (static/IPA
  * convention), not $a0/$a1 -- the same convention its callers
- * func_80109D64 and the alSeqNew candidate note. The clean
+ * __alSeqNextEvent and the alSeqNew candidate note. The clean
  * prototype below is source-level semantics only. The original
  * also has a dead duplicate jr/nop after its return (8 of its
  * 96 bytes), not reproduced.
@@ -139,7 +139,7 @@ s32 func_80109D04(ALSeqView *seq, s32 track) {
 #pragma GLOBAL_ASM("asm/nonmatchings/f74700/func_80109D04.s")
 #endif
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f74700/func_80109D64.s")
+#pragma GLOBAL_ASM("asm/nonmatchings/f74700/__alSeqNextEvent.s")
 
 /* NON_MATCHING candidate (wave184 w5) -- NOT matched. Piece: src/f74700.c.
  *
@@ -219,7 +219,7 @@ void func_8010A170(void **a, Struct_8010A170Dst *b, unsigned int n) {
             b->b2[i] = local.b2[i];
             b->z[i] = local.z[i];
         }
-        func_80109D64_func_8010A170(&local, &local.xf);
+        __alSeqNextEvent_func_8010A170(&local, &local.xf);
         if (local.xf == 4) {
             break;
         }

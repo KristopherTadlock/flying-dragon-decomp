@@ -20,7 +20,7 @@ void func_8010A170(void **a, Struct_8010A170Dst *b, unsigned int n) {
             b->b2[i] = local.b2[i];
             b->z[i] = local.z[i];
         }
-        func_80109D64(&local, &local.xf);
+        __alSeqNextEvent(&local, &local.xf);
         if (local.xf == 4) {
             break;
         }

@@ -5,7 +5,7 @@
 #include "globals.h"
 #include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
-double func_801107A8(double x, int *e) {
+double frexp(double x, int *e) {
     double y;
     *e = 0;
     if (x == 0.0) return x;

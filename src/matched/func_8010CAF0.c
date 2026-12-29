@@ -5,7 +5,7 @@
 #include "globals.h"
 #include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
-int func_8010CAF0(void) {
+int osSpDmaBusy(void) {
     register int s;
     s = *(volatile int *) 0xA4040010;
     if (s & 0x1C) {

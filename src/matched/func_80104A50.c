@@ -7,9 +7,9 @@
 
 
 
-int func_80104A50(void) {
+int osViGetCurrentMode(void) {
     register int mask = __osDisableInt();
-    register int ret = *D_801343B0->unk8;
+    register int ret = *((u8 *)((OSViContext *)D_801343B0)->mode);
     __osRestoreInt(mask);
     return ret;
 }

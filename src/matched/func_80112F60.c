@@ -18,10 +18,10 @@ void func_80112F60(char *a0, char *a1)
         next = (*((Struct_D_80129F40**)((char*)(n))));
         if ((type == 0x16 || type == 0x17) && a1 == (*((void**)((char*)(n)+0x10)))) {
             (*((void (**)(void *))((char*)(a0)+0x78)))((*((void**)((char*)(n)+0x14))));
-            func_80107D70(n);
+            __alUnlink(n);
             if (next != 0)
                 (*((s32*)((char*)(next)+0x8))) += (*((s32*)((char*)(n)+0x8)));
-            func_80107DA0(n, &(((char*)((char*)(a0)+0x48))[0]));
+            __alLink(n, &(((char*)((char*)(a0)+0x48))[0]));
             if (type == 0x16)
                 (*((u8*)((char*)(a1)+0x37))) &= 0xFE;
             else

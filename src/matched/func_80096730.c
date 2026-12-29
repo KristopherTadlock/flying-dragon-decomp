@@ -18,7 +18,7 @@ int func_80096730(int a0, int a1, int a2) {
             a2++;
         }
         osInvalDCache(a1, a2);
-        func_80102310(buf, 0, 0, a0, a1, a2, &D_80181D98);
+        osPiStartDma(buf, 0, 0, a0, a1, a2, &D_80181D98);
         osRecvMesg(&D_80181D98, 0, 1);
     }
     return osSetIntMask(v);

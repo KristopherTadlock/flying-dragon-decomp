@@ -7,7 +7,7 @@
 
 s32 func_8010E340(char *);
 s32 func_8010E414(char *, u16 *, s32, s32);
-s32 func_80106D90(char *arg0, s32 *arg1) {
+s32 osPfsFreeBlocks(char *arg0, s32 *arg1) {
     s32 count;
     s32 i;
     u16 buf[128];

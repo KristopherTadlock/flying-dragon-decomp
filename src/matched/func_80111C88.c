@@ -24,8 +24,8 @@ if((*((s16*)((char*)(n)+0xC)))==5&&p==(*((void**)((char*)(n)+0x10)))){
 if(sz<total){
 if(next!=0)
 (*((s32*)((char*)(next)+0x8)))+=(*((s32*)((char*)(n)+0x8)));
-func_80107D70(n);
-func_80107DA0(n,((char*)((char*)(s)+0x48)));
+__alUnlink(n);
+__alLink(n,((char*)((char*)(s)+0x48)));
 }else{
 ret=0;
 }

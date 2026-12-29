@@ -4,7 +4,7 @@
 #include "structs.h"
 #include "globals.h"
 
-extern void func_80103E80(void);
+extern void __osViThread(void);
 void func_8010BFD0(void);
 void osCreateMesgQueue(void *, void *, int);
 void osSetEventMesg(int, void *, void *);
@@ -12,7 +12,7 @@ int osGetThreadPri(void *);
 void osSetThreadPri(void *, int);
 int __osDisableInt(void);
 void osCreateThread(void *, int, void *, void *, void *, int);
-void func_8010BE90(void);
+void __osViInit(void);
 void osStartThread(void *);
 void __osRestoreInt(int);
 /* osCreateViManager (func_80103D00): Create the VI manager thread and its event queue. */
@@ -46,8 +46,8 @@ void osCreateViManager(int pri) {
     D_801330F0.unk10 = 0;
     D_801330F0.unk14 = 0;
     D_801330F0.unk18 = 0;
-    osCreateThread(D_8020C330, 0, func_80103E80, &D_801330F0, D_8020D4E0B, pri);
-    func_8010BE90();
+    osCreateThread(D_8020C330, 0, __osViThread, &D_801330F0, D_8020D4E0B, pri);
+    __osViInit();
     osStartThread(D_8020C330);
     __osRestoreInt(s);
     if (saved != -1) {

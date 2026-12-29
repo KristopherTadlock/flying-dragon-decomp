@@ -6,4 +6,4 @@
 #include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
 
-int func_801045F0(void) { return osSpSetStatus(0x400); }
+int osSpTaskYield(void) { return osSpSetStatus(0x400); }

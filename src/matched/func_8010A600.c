@@ -8,4 +8,4 @@
 
 
 
-s32 func_8010A600(char*a0){short s[8]; s[0]=15; __alAddEvent(&(*((char*)((char*)(a0)+0x48))),s,0);}
+s32 alSeqpPlay(char*a0){short s[8]; s[0]=15; __alAddEvent(&(*((char*)((char*)(a0)+0x48))),s,0);}

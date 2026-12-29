@@ -5,7 +5,7 @@
 #include "globals.h"
 #include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
-int func_8010EEF0(unsigned char *p) {
+int __osContDataCrc(unsigned char *p) {
     int crc = 0;
     unsigned int i;
     unsigned int mask;

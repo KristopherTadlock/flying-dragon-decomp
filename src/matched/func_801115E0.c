@@ -20,8 +20,8 @@ while(s0!=0){
 s1=(*((Struct_D_801224CC**)((char*)(s0))));
 if(a1==(*((s16*)((char*)(s0)+0xC)))){
 if(s1!=0)(*((s32*)((char*)(s1)+0x8)))+=(*((s32*)((char*)(s0)+0x8)));
-func_80107D70(s0);
-func_80107DA0(s0,a0);
+__alUnlink(s0);
+__alLink(s0,a0);
 }
 s0=s1;
 }

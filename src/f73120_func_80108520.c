@@ -10,7 +10,7 @@ s32 func_801115B0_func_80108520(void);
 
 
 
-int func_80108520(void *a0, int a1) {
+int osAiSetNextBuffer(void *a0, int a1) {
     void *p;
     p = a0;
     if (D_80134300) p = (char*)a0 - 0x2000;

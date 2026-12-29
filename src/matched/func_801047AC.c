@@ -12,7 +12,7 @@
 
 
 
-void func_801047AC(char *s) {
+void osSpTaskLoad(char *s) {
     char *q;
     q = func_80104690(s);
     if ((*((s32*)((char*)(q)+0x4))) & 1) {
@@ -27,10 +27,10 @@ void func_801047AC(char *s) {
     osSpSetStatus(0x2B00);
     while (func_8010CA20(0x4001000) == -1) {
     }
-    while (func_8010CA60(1, 0x4000FC0, q, 0x40) == -1) {
+    while (__osSpRawStartDma(1, 0x4000FC0, q, 0x40) == -1) {
     }
-    while (func_8010CAF0() != 0) {
+    while (osSpDmaBusy() != 0) {
     }
-    while (func_8010CA60(1, 0x4001000, (void *)(*((s32*)((char*)(q)+0x8))), (*((s32*)((char*)(q)+0xC)))) == -1) {
+    while (__osSpRawStartDma(1, 0x4001000, (void *)(*((s32*)((char*)(q)+0x8))), (*((s32*)((char*)(q)+0xC)))) == -1) {
     }
 }

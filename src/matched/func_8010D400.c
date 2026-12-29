@@ -36,21 +36,21 @@ void func_8010D400(S *s) {
             if (u->f4 != 3) w->f4 = w->f4 - w->fC;
             flag = (u->f4 == 2 && t->f14->f14 == 0) ? 1 : 0;
             osRecvMesg(s2->f10, &x, 1);
-            func_80114280(0x00100401);
-            func_801142E0(t->f14, 0x05000510, u->f10 | 0x80000000);
+            __osResetGlobalIntMask(0x00100401);
+            osEPiWriteIo(t->f14, 0x05000510, u->f10 | 0x80000000);
             do {
                 osRecvMesg(s2->fC, &y, 1);
                 u = (U *)((char *)t->f14 + 20);
                 w = (W *)((char *)u + u->f6 * 36 + 24);
                 if (w->f0 == 29) {
-                    func_801142E0(t->f14, 0x05000510, u->f10 | 0x10000000);
-                    func_801142E0(t->f14, 0x05000510, u->f10);
-                    func_80114470(t->f14, 0x05000508, &tmp);
+                    osEPiWriteIo(t->f14, 0x05000510, u->f10 | 0x10000000);
+                    osEPiWriteIo(t->f14, 0x05000510, u->f10);
+                    osEPiReadIo(t->f14, 0x05000508, &tmp);
                     if (tmp & 0x02000000)
-                        func_801142E0(t->f14, 0x05000510, u->f10 | 0x01000000);
+                        osEPiWriteIo(t->f14, 0x05000510, u->f10 | 0x01000000);
                     w->f0 = 4;
                     *(s32 *)0xa4600010 = 2;
-                    func_80114610(0x00100c01);
+                    __osSetGlobalIntMask(0x00100c01);
                 }
                 osSendMesg(t->f4, t, 0);
             } while (flag == 1 && t->f14->f2C == 0 && (flag = 0, 1));

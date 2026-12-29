@@ -17,7 +17,7 @@ void func_80107908(int count, unsigned char *dst) {
     ((u8*)((char*)(&(buf))))[2] = 1;
     ((u8*)((char*)(&(buf))))[3] = 3;
     ((u8*)((char*)(&(buf))))[4] = 0xc0;
-    ((u8*)((char*)(&(buf))))[5] = func_8010EE20(1536) | 0xc000;
+    ((u8*)((char*)(&(buf))))[5] = __osContAddressCrc(1536) | 0xc000;
     if (count != 0) for (i = 0; i < count; i++) {
         *p++ = 0;
     }

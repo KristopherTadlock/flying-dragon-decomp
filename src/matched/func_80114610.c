@@ -8,7 +8,7 @@
 
 
 
-void func_80114610(int a0) {
+void __osSetGlobalIntMask(int a0) {
     register int s = __osDisableInt();
     __osGlobalIntMask |= a0;
     __osRestoreInt(s);

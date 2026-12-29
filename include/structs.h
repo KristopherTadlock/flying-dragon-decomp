@@ -73,6 +73,50 @@ typedef struct Mtx {
     u16 fracPart[4][4];               /* +0x20 */
 } Mtx;
 
+/* libultra RSP task (wave187 tranche3): 0x40 bytes, offsets proven by
+   osSpTaskLoad (copies the whole struct, virtual-to-physical on
+   ucode_boot/ucode/ucode_data/dram_stack/output_buff/data_ptr/
+   yield_data_ptr, yield resume from yield_data_ptr/yield_data_size)
+   and osSpTaskYielded (flags). */
+typedef struct OSTask {
+    u32 type;                         /* +0x0 */
+    u32 flags;                        /* +0x4 */
+    void *ucode_boot;                 /* +0x8 */
+    u32 ucode_boot_size;              /* +0xC */
+    void *ucode;                      /* +0x10 */
+    u32 ucode_size;                   /* +0x14 */
+    void *ucode_data;                 /* +0x18 */
+    u32 ucode_data_size;              /* +0x1C */
+    void *dram_stack;                 /* +0x20 */
+    u32 dram_stack_size;              /* +0x24 */
+    void *output_buff;                /* +0x28 */
+    void *output_buff_size;           /* +0x2C */
+    void *data_ptr;                   /* +0x30 */
+    u32 data_size;                    /* +0x34 */
+    void *yield_data_ptr;             /* +0x38 */
+    u32 yield_data_size;              /* +0x3C */
+} OSTask;
+
+/* libultra VI context (wave187 tranche3): two 0x30-byte contexts
+   (current/next) proven by __osViInit (state/retraceCount/
+   framebuffer/mode/control initialisation), osViSetMode,
+   osViSwapBuffer, osViBlack, osViSetEvent, osViSetSpecialFeatures,
+   osViSetXScale/osViSetYScale and osViGetCurrentMode. */
+typedef struct OSViContext {
+    u16 state;                        /* +0x0 pending-update flag bits */
+    s16 retraceCount;                 /* +0x2 retraces per event */
+    void *framebuffer;                /* +0x4 */
+    void *mode;                       /* +0x8 OSViMode table */
+    u32 control;                      /* +0xC VI control register value */
+    void *mq;                         /* +0x10 retrace message queue */
+    void *msg;                        /* +0x14 retrace message */
+    f32 xScale;                       /* +0x18 */
+    u8 pad_1C[0x4];
+    u32 xScaleReg;                    /* +0x20 computed VI_X_SCALE value */
+    f32 yScale;                       /* +0x24 */
+    u8 pad_28[0x8];
+} OSViContext;
+
 /* ==== Struct_801224C0: D_801224C0 (pointer variable, heap) ====
    D_801224C0 is a pointer to 2 heap elements (func_800DC350: AD5C=base+arg0, AD6C=base+arg1; stride 0x2D8 from /0x2D8 index math and +0x2D8 second-element access)
    anchors ['D_801224C0', 'D_8020AD5C', 'D_8020AD6C'], 565 field obs (375 accessed), 25 folded from 2nd element, 97 fields kept, 8 demoted overlaps, 22 offset conflicts */

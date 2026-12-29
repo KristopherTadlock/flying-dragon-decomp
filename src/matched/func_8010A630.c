@@ -6,6 +6,6 @@
 #include "globals.h"
 #include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
-int func_8010A630(char *arg0) {
+int alSeqpGetState(char *arg0) {
     return (*((s32*)((char*)(arg0)+0x2C)));
 }

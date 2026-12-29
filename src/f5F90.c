@@ -22,8 +22,8 @@ void func_8009BA34_func_8009B8E0(char*,char*);
 s32 osRecvMesg_func_8009B8E0(Struct_D_80129F40*,s32*,s32);
 void osViBlack_func_8009B8E0(u8);
 s32 osSendMesg_func_8009B8E0(char*,void*,s32);
-void func_801047AC_func_8009B8E0(char*);
-void func_8010493C_func_8009B8E0(s32);
+void osSpTaskLoad_func_8009B8E0(char*);
+void osSpTaskStartGo_func_8009B8E0(s32);
 void osViSwapBuffer_func_8009B8E0(s32);
 s32 func_8009B634_func_8009BA34(char*,Gfx*,s32);
 void func_8009B684_func_8009BA34(char*,char*);
@@ -175,10 +175,10 @@ void func_8009B70C(char *a0, int a1) {
 void osRecvMesg_func_8009B75C(void *, char **, u8);
 void osSendMesg_func_8009B75C(void *, void *, u8);
 void osWritebackDCacheAll_func_8009B75C(void);
-void func_801045F0_func_8009B75C(void);
-s32 func_80104610_func_8009B75C(void *);
-void func_801047AC_func_8009B75C(void *);
-void func_8010493C_func_8009B75C(void *);
+void osSpTaskYield_func_8009B75C(void);
+s32 osSpTaskYielded_func_8009B75C(void *);
+void osSpTaskLoad_func_8009B75C(void *);
+void osSpTaskStartGo_func_8009B75C(void *);
 void func_8009B75C_func_8009B75C(char *obj) {
     char *sp54;
     char *sp50;
@@ -192,25 +192,25 @@ void func_8009B75C_func_8009B75C(char *obj) {
         osWritebackDCacheAll_func_8009B75C();
         unk = (*((char**)((char*)(obj)+0x66C)));
         if (unk != 0) {
-            func_801045F0_func_8009B75C();
+            osSpTaskYield_func_8009B75C();
             osRecvMesg_func_8009B75C(((u8*)((char*)(obj)+0xAC)), &sp54, 1);
-            if (func_80104610_func_8009B75C((u8 *)unk + 0x10) != 0) {
+            if (osSpTaskYielded_func_8009B75C((u8 *)unk + 0x10) != 0) {
                 state = 1;
             } else {
                 state = 2;
             }
         }
         (*((char**)((char*)(obj)+0x670))) = sp50;
-        func_801047AC_func_8009B75C((u8 *)sp50 + 0x10);
-        func_8010493C_func_8009B75C((u8 *)sp50 + 0x10);
+        osSpTaskLoad_func_8009B75C((u8 *)sp50 + 0x10);
+        osSpTaskStartGo_func_8009B75C((u8 *)sp50 + 0x10);
         osRecvMesg_func_8009B75C(((u8*)((char*)(obj)+0xAC)), &sp54, 1);
         (*((char**)((char*)(obj)+0x670))) = 0;
         if ((*((s32*)((char*)(obj)+0x674))) != 0) {
             osSendMesg_func_8009B75C((u8 *)obj + 0x11C, &sp54, 1);
         }
         if (state == 1) {
-            func_801047AC_func_8009B75C((u8 *)unk + 0x10);
-            func_8010493C_func_8009B75C((u8 *)unk + 0x10);
+            osSpTaskLoad_func_8009B75C((u8 *)unk + 0x10);
+            osSpTaskStartGo_func_8009B75C((u8 *)unk + 0x10);
         } else if (state == 2) {
             osSendMesg_func_8009B75C(((u8*)((char*)(obj)+0xAC)), &sp54, 1);
         }
@@ -238,8 +238,8 @@ void func_8009B8E0(char *arg0) {
             (*((char**)((char*)(arg0)+0x674))) = 0;
         }
         (*((s32*)((char*)(arg0)+0x66C))) = (s32)sp40;
-        func_801047AC_func_8009B8E0((char *)sp40 + 0x10);
-        func_8010493C_func_8009B8E0((char *)sp40 + 0x10);
+        osSpTaskLoad_func_8009B8E0((char *)sp40 + 0x10);
+        osSpTaskStartGo_func_8009B8E0((char *)sp40 + 0x10);
         osRecvMesg_func_8009B8E0(((char*)((char*)(arg0)+0xAC)), (char **)&sp44, 1);
         (*((s32*)((char*)(arg0)+0x66C))) = 0;
         osRecvMesg_func_8009B8E0(((char*)((char*)(arg0)+0xE4)), (char **)&sp44, 1);
@@ -299,7 +299,7 @@ extern int osTvType_func_8009BB2C;
 void func_8009BB2C(int arg0, int arg1, float arg2, float arg3) {
     (*((s32*)&D_8012242C)) = ((s32*)&D_80122430)[0] = 0;
     if (arg0 != 0) {
-        if (func_80104A50() != 11) {
+        if (osViGetCurrentMode() != 11) {
             D_80122428 = 1;
             ((s32*)&D_80123120)[0] = 0x802D4000;
             ((s32*)&D_80123120)[1] = 0x8036A000;
@@ -313,7 +313,7 @@ void func_8009BB2C(int arg0, int arg1, float arg2, float arg3) {
             osViSetSpecialFeatures_func_8009BB2C(0x5A);
         }
     } else {
-        if (func_80104A50() != 2) {
+        if (osViGetCurrentMode() != 2) {
             D_80122428 = 0;
             ((s32*)&D_80123120)[0] = 0x803B5000;
             ((s32*)&D_80123120)[1] = 0x803DA800;

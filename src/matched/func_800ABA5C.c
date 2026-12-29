@@ -7,5 +7,5 @@
 
 
 void func_800ABA5C(void) {
-    func_801085D0(&D_802008D0);
+    alSeqpStop(&D_802008D0);
 }

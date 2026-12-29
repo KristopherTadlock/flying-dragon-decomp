@@ -16,8 +16,8 @@ s32 osGetThreadPri_func_801051F0();
 s32 __osDisableInt_func_801051F0();
 void __osRestoreInt_func_801051F0();
 void func_8010D030_func_801051F0();
-void func_8010D0F0_func_801051F0();
-void func_8010D1D0_func_801051F0();
+void osPiRawStartDma_func_801051F0();
+void osEPiRawStartDma_func_801051F0();
 void func_8010D400_func_801051F0();
 /* osCreatePiManager_func_801051F0 (osCreatePiManager_func_801051F0): Create the PI manager thread and command queue. */
 void osCreatePiManager_func_801051F0(s32 arg0, void *arg1, void *arg2, s32 arg3) {
@@ -44,8 +44,8 @@ void osCreatePiManager_func_801051F0(s32 arg0, void *arg1, void *arg2, s32 arg3)
         D_801342B0.unk8 = arg1;
         D_801342B0.unkC = &D_8020E8C0;
         D_801342B0.unk10 = &D_8020EAC8;
-        D_801342B0.unk14 = func_8010D0F0_func_801051F0;
-        D_801342B0.unk18 = func_8010D1D0_func_801051F0;
+        D_801342B0.unk14 = osPiRawStartDma_func_801051F0;
+        D_801342B0.unk18 = osEPiRawStartDma_func_801051F0;
         osCreateThread_func_801051F0(&D_8020D710, 0, func_8010D400_func_801051F0, &D_801342B0, &D_8020E8C0, arg0);
         osStartThread_func_801051F0(&D_8020D710);
         __osRestoreInt_func_801051F0(sp2C);

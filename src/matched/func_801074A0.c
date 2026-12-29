@@ -16,11 +16,11 @@
 
 
 
-int func_801074A0(int arg0, char *arg1, int arg2) {
+int osPfsInitPak(int arg0, char *arg1, int arg2) {
     int result; u16 sp6A; u16 sp68; char sp48[32]; char *sp44; int temp; char sp20[32];
-    func_8010DB00();
+    osSiGetAccess();
     result = func_8010EBF0(arg0, arg2);
-    func_8010DB44();
+    osSiRelAccess();
     if (result != 0) {
         return result;
     }
@@ -45,7 +45,7 @@ int func_801074A0(int arg0, char *arg1, int arg2) {
         }
     }
     if (((*((u16*)((char*)(&(sp48))+0x18))) & 1) == 0) {
-        result = func_8010DCE0(arg1, &sp48, &sp20);
+        result = __osPfsRepairId(arg1, &sp48, &sp20);
         if (result != 0) {
             if (result == 0xA) {
                 (*((s32*)((char*)(arg1)))) |= 4;

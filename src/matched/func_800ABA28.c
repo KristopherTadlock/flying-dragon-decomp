@@ -10,6 +10,6 @@
 
 
 int func_800ABA28(void) {
-    func_80109AC0(((s32*)&D_802008D0), 0x6590);
-    return func_8010A600(((s32*)&D_802008D0));
+    alSeqpSetVol(((s32*)&D_802008D0), 0x6590);
+    return alSeqpPlay(((s32*)&D_802008D0));
 }

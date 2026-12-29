@@ -8,7 +8,7 @@
 #include "prototypes.h"  /* wave183 w1: local prototypes dropped */
 
 
-void func_8010BE90(void){
+void __osViInit(void){
 bzero((char*)&D_80134350,0x60);
 D_801343B0=(Struct_D_801343B0*)&D_80134350;
 D_801343B4=(Struct_D_801343B4*)((char*)&D_80134350+0x30);

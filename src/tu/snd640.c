@@ -24,12 +24,12 @@
  
 
 void *alHeapAlloc(s32, s32, s32, s32, s32);
-void func_80107D70(void *);
-void func_80107DA0(void *, void *);
+void __alUnlink(void *);
+void __alLink(void *, void *);
 s32 osSetIntMask(s32);
 void __alAddEvent(void *, Struct_D_801224CC *, s32);
-s32 func_80111820(void *, Struct_D_801224CC *);
-void func_801118AC(void *, void *, s32);
+s32 __alEvtqNextEvent(void *, Struct_D_801224CC *);
+void __alEvtqNew(void *, void *, s32);
 void func_80113260(void *, Struct_D_801288C4 *);
 void func_801132B0(void *, void *);
 void func_80113330(void *, void *);
@@ -165,7 +165,7 @@ void caller_a6cc(Struct_D_801288C4 *player) {
                 break;
             }
         }
-        delta = func_80111820(evtq, nextEvent);
+        delta = __alEvtqNextEvent(evtq, nextEvent);
         (*((s32*)((char*)(player)+0x4C))) = delta;
     } while (delta == 0);
     (player->unk50) += delta;
@@ -187,8 +187,8 @@ static void func_8010A640(void *evtq, Struct_D_80208FA4 *voice) {
             if (next != 0) {
                 (*((s32*)((char*)(next)+0x8))) += (*((s32*)((char*)(node)+0x8)));
             }
-            func_80107D70(node);
-            func_80107DA0(node, evtq);
+            __alUnlink(node);
+            __alLink(node, evtq);
         }
         node = next;
     }

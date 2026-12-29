@@ -4,7 +4,7 @@
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
-s32 func_80106BE0(Struct_80106790Pfs *, u16, s32, char *, char *, s32 *);
+s32 osPfsFindFile(Struct_80106790Pfs *, u16, s32, char *, char *, s32 *);
 s32 func_80106968(Struct_80106790Pfs *, Struct_80106790U *, u8, u8, Struct_80106790U *);
 s32 func_8010E414(Struct_80106790Pfs *, Struct_80106790U *, u8, u8);
 s32 __osPfsReadRam();
@@ -22,7 +22,7 @@ s32 osPfsDeleteFile(Struct_80106790Pfs *pfs, u16 arg1, s32 arg2, char *arg3, cha
     if (arg1 == 0 || arg2 == 0) {
         return 5;
     }
-    ret = func_80106BE0(pfs, arg1, arg2, arg3, arg4, &fileNo);
+    ret = osPfsFindFile(pfs, arg1, arg2, arg3, arg4, &fileNo);
     if (ret != 0) {
         return ret;
     }

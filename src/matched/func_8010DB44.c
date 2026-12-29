@@ -6,4 +6,4 @@
 #include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
 
-int func_8010DB44(void) { return osSendMesg(D_8020EAE8, 0, 0); }
+int osSiRelAccess(void) { return osSendMesg(D_8020EAE8, 0, 0); }

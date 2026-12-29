@@ -7,4 +7,4 @@
 #include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
 
-void func_80107774(Struct_Copy4_4 a0){char c; func_80105550(&c,(*((s32*)((char*)(&(a0))))));}
+void osContGetQuery(Struct_Copy4_4 a0){char c; func_80105550(&c,(*((s32*)((char*)(&(a0))))));}

@@ -8,7 +8,7 @@ s32 __osPfsReadRam_func_80106BE0(s32, s32, s32, void*);
 /* Converted wave182 w1 tranche 12: typed reconstruction; local
    struct layouts moved to proposals/structs-additions.diff,
    externs via shared headers. Local prototypes kept. */
-s32 func_80106BE0(Struct_80106BE0A *arg0, u16 arg1, s32 arg2, char *arg3, char *arg4, s32 *arg5) {
+s32 osPfsFindFile(Struct_80106BE0A *arg0, u16 arg1, s32 arg2, char *arg3, char *arg4, s32 *arg5) {
     s32 i;
     s32 ret;
     Struct_80106BE0Buf buf;

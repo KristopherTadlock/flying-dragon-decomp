@@ -4,7 +4,7 @@
 #include "structs.h"
 #include "globals.h"
 
-int func_8010EE20(struct{int x;} a) {
+int __osContAddressCrc(struct{int x;} a) {
     int v;
     unsigned int mask;
     int i;

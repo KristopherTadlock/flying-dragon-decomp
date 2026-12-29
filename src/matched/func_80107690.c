@@ -7,10 +7,10 @@
 #include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
 
-int func_80107690(char *a0) {
+int osPfsIsPlug(char *a0) {
     int ret;
     if ((*((s32*)((char*)(a0)))) & 5) {
-        ret = func_8010E194(a0);
+        ret = __osPfsGetId(a0);
         if (ret == 0) {
             (*((s32*)((char*)(a0)))) &= ~4;
         }

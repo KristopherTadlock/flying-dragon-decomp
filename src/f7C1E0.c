@@ -3,20 +3,20 @@
 #include "globals.h"
 #include "prototypes.h"
 s32 osSetIntMask_func_801115E0();
-void func_80107D70_func_801115E0(char*);
-void func_80107DA0_func_801115E0(char*,char**);
+void __alUnlink_func_801115E0(char*);
+void __alLink_func_801115E0(char*,char**);
 s32 osSetIntMask_func_8011168C();
-void func_80107D70_func_8011168C(char*);
-void func_80107DA0_func_8011168C(char*,char**);
+void __alUnlink_func_8011168C(char*);
+void __alLink_func_8011168C(char*,char**);
 s32 osSetIntMask_func_80111820();
-void func_80107D70_func_80111820(char*);
-void func_80107DA0_func_80111820(char*,char**);
+void __alUnlink_func_80111820(char*);
+void __alLink_func_80111820(char*,char**);
 void func_80115780_func_80111820(u8*, u8*, s32);
-void func_80107DA0_func_801118AC(char*,char**);
+void __alLink_func_801118AC(char*,char**);
 void func_80111920_func_801119F4(char*,Struct_D_8012ACC4*,s32);
 void func_80111974_func_801119F4(char*,s32);
-void func_80107D70_func_80111B5C(char*);
-void func_80107DA0_func_80111B5C(char*,char**);
+void __alUnlink_func_80111B5C(char*);
+void __alLink_func_80111B5C(char*,char**);
 void __alAddEvent_func_80111B5C(void*,s16*,s32);
 void func_801133E0_func_80111B5C(void*,char*,s32,s32);
 void func_80115E20_func_80111B5C(s32,char*,s16);
@@ -39,8 +39,8 @@ while(s0!=0){
 s1=(*((Struct_D_801224CC**)((char*)(s0))));
 if(a1==(*((s16*)((char*)(s0)+0xC)))){
 if(s1!=0)(*((s32*)((char*)(s1)+0x8)))+=(*((s32*)((char*)(s0)+0x8)));
-func_80107D70_func_801115E0(s0);
-func_80107DA0_func_801115E0(s0,a0);
+__alUnlink_func_801115E0(s0);
+__alLink_func_801115E0(s0,a0);
 }
 s0=s1;
 }
@@ -63,8 +63,8 @@ void func_8011168C(char *a0) {
     node = (*((char**)((char*)(a0)+0x8)));
     while (node != 0) {
         next = (*((char**)((char*)(node))));
-        func_80107D70_func_8011168C(node);
-        func_80107DA0_func_8011168C(node, a0);
+        __alUnlink_func_8011168C(node);
+        __alLink_func_8011168C(node, a0);
         node = next;
     }
     osSetIntMask_func_8011168C(saved);
@@ -83,12 +83,12 @@ void func_8011168C(char *a0) {
  * across the audio code). Under interrupt mask (osSetIntMask(1),
  * restored on every exit): takes a node from the queue's free list
  * (silently drops the event if none), unlinks it
- * (func_80107D70), copies the 16-byte event into node+0xC
+ * (__alUnlink), copies the 16-byte event into node+0xC
  * (func_80115780 is bcopy-order: src, dst, n), then walks the
  * sorted list subtracting each node's delta until the insertion
  * point: the new node gets the remaining delta, the following
  * node's delta is reduced by it, and the node is linked in
- * (func_80107DA0(node, prevSlot), where prevSlot is &queue->head
+ * (__alLink(node, prevSlot), where prevSlot is &queue->head
  * for the first node and &prev->next afterwards -- hence the two
  * different offsets). delta == 0x7FFFFFFF means "immediate": at
  * the tail the node delta becomes 0 instead of 0x7FFFFFFF.
@@ -121,7 +121,7 @@ void __alAddEvent(void *queueArg, s16 *evt, s32 delta) {
         osSetIntMask(oldMask);
         return;
     }
-    func_80107D70((char *)node);
+    __alUnlink((char *)node);
     func_80115780((u8 *)evt, node->event, 0x10);
 
     prevSlot = &queue->head;
@@ -129,13 +129,13 @@ void __alAddEvent(void *queueArg, s16 *evt, s32 delta) {
         ALEventNode *cur = *prevSlot;
         if (cur == NULL) {
             node->delta = immediate ? 0 : delta;
-            func_80107DA0((char *)node, (char **)prevSlot);
+            __alLink((char *)node, (char **)prevSlot);
             break;
         }
         if (delta < cur->delta) {
             node->delta = delta;
             cur->delta -= delta;
-            func_80107DA0((char *)node, (char **)prevSlot);
+            __alLink((char *)node, (char **)prevSlot);
             break;
         }
         delta -= cur->delta;
@@ -156,14 +156,14 @@ void __alAddEvent(void *queueArg, s16 *evt, s32 delta) {
 
 
 
-int func_80111820(char *a0, short *a1) {
+int __alEvtqNextEvent(char *a0, short *a1) {
     char *s0; int ret; int v;
     v = osSetIntMask_func_80111820(1);
     s0 = (char *)(*((void**)((char*)(a0)+0x8)));
     if (s0 != 0) {
-        func_80107D70_func_80111820(s0);
+        __alUnlink_func_80111820(s0);
         func_80115780_func_80111820(((char*)((char*)(s0)+0xC)), a1, 0x10);
-        func_80107DA0_func_80111820(s0, a0);
+        __alLink_func_80111820(s0, a0);
         ret = (*((s32*)((char*)(s0)+0x8)));
     } else {
         *a1 = -1;
@@ -178,7 +178,7 @@ int func_80111820(char *a0, short *a1) {
    byte-offset exception views. Local prototypes kept. */
 
 
-void func_801118AC(char *arg0, char *arg1, int arg2) {
+void __alEvtqNew(char *arg0, char *arg1, int arg2) {
     int i;
     (*((s32*)((char*)(arg0)+0x10))) = 0;
     (*((s32*)((char*)(arg0)+0x8))) = 0;
@@ -186,7 +186,7 @@ void func_801118AC(char *arg0, char *arg1, int arg2) {
     (*((s32*)((char*)(arg0)))) = 0;
     (*((s32*)((char*)(arg0)+0x4))) = 0;
     for (i = 0; i < arg2; i++) {
-        func_80107DA0_func_801118AC(((char*)arg1 + (i) * 28), arg0);
+        __alLink_func_801118AC(((char*)arg1 + (i) * 28), arg0);
     }
 }
 
@@ -287,8 +287,8 @@ void func_80111B5C(char *arg0, char *arg1, int a2) {
                 if (next != 0) {
                     (*((s32*)((char*)(next)+0x8))) += (*((s32*)((char*)(node)+0x8)));
                 }
-                func_80107D70_func_80111B5C(node);
-                func_80107DA0_func_80111B5C(node, ((char*)((char*)(arg0)+0x48)));
+                __alUnlink_func_80111B5C(node);
+                __alLink_func_80111B5C(node, ((char*)((char*)(arg0)+0x48)));
             }
             node = next;
         }

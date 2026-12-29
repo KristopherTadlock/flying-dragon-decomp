@@ -11,7 +11,7 @@ void __osRestoreInt_func_80114610(s32);
 
 
 
-void func_80114610(int a0) {
+void __osSetGlobalIntMask(int a0) {
     register int s = __osDisableInt_func_80114610();
     __osGlobalIntMask |= a0;
     __osRestoreInt_func_80114610(s);

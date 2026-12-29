@@ -8,7 +8,7 @@
 
 
 
-u64 func_8010C248(Struct_D_801343C0 *arg0) {
+u64 __osInsertTimer(Struct_D_801343C0 *arg0) {
     Struct_D_801343C0 *node;
     u64 val;
     int saved;

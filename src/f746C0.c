@@ -10,4 +10,4 @@ void __alAddEvent_func_80109AC0(void*,s16*,s32);
 
 
 
-void func_80109AC0(char *a0, s16 a1) { char msg[16]; a0 = (char *)((char*)((char*)(a0)+0x48)); (*((s16*)((char*)(&(msg))))) = 10; (*((s16*)((char*)(&(msg))+0x4))) = a1; __alAddEvent_func_80109AC0(a0, &msg, 0); }
+void alSeqpSetVol(char *a0, s16 a1) { char msg[16]; a0 = (char *)((char*)((char*)(a0)+0x48)); (*((s16*)((char*)(&(msg))))) = 10; (*((s16*)((char*)(&(msg))+0x4))) = a1; __alAddEvent_func_80109AC0(a0, &msg, 0); }

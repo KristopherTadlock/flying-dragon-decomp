@@ -7,7 +7,7 @@
    by shared headers; unanchored/named fields via canonical unkXX or
    byte-offset exception views. Local prototypes kept. */
 
-int func_80114470(Struct_D_801342D0 *arg0, int arg1, int *arg2) {
+int osEPiReadIo(Struct_D_801342D0 *arg0, int arg1, int *arg2) {
     register int status; register int domain; Struct_D_801342D0 *prev;
     while ((status = *(volatile int *)0xA4600010) & 3) {
     }

@@ -14,9 +14,9 @@ s32 func_800AB9B4(void) {
     if ((*((s32*)((char*)(&D_802008D0)+0x2C))) != 0) {
         return 0;
     }
-    func_80109AC0(((char*)&D_802008D0), 0x6590);
+    alSeqpSetVol(((char*)&D_802008D0), 0x6590);
     alSeqNew(&D_80200950, D_80200A48);
-    func_8010A5C0(((char*)&D_802008D0), &D_80200950);
-    func_8010A600(((char*)&D_802008D0));
+    alSeqpSetSeq(((char*)&D_802008D0), &D_80200950);
+    alSeqpPlay(((char*)&D_802008D0));
     return 1;
 }

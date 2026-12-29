@@ -21,7 +21,7 @@ int osSetTimer(Struct_D_801343C0 *t, unsigned long long interval, unsigned long 
     }
     t->unk18 = q;
     t->unk1C = msg;
-    v = func_8010C248(t);
+    v = __osInsertTimer(t);
     if (*(Struct_D_801343C0**)D_801343C0 == t) {
         func_8010C1D4(v);
     }

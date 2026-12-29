@@ -11,7 +11,7 @@
 
 
 
-void func_8010C05C(void) {
+void __osTimerInterrupt(void) {
     Struct_D_801343C0 *node;
     u32 now;
     u32 elapsed;
@@ -42,7 +42,7 @@ void func_8010C05C(void) {
         }
         if ((node->unk8) != 0) {
             (node->unk10) = (node->unk8);
-            func_8010C248(node);
+            __osInsertTimer(node);
         }
     }
 }

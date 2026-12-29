@@ -23,8 +23,8 @@ void func_80111B5C(char *arg0, char *arg1, int a2) {
                 if (next != 0) {
                     (*((s32*)((char*)(next)+0x8))) += (*((s32*)((char*)(node)+0x8)));
                 }
-                func_80107D70(node);
-                func_80107DA0(node, ((char*)((char*)(arg0)+0x48)));
+                __alUnlink(node);
+                __alLink(node, ((char*)((char*)(arg0)+0x48)));
             }
             node = next;
         }

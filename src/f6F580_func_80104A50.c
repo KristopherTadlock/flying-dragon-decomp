@@ -10,9 +10,9 @@ void __osRestoreInt_func_80104A50(s32);
 
 
 
-int func_80104A50(void) {
+int osViGetCurrentMode(void) {
     register int mask = __osDisableInt_func_80104A50();
-    register int ret = *D_801343B0->unk8;
+    register int ret = *((u8 *)((OSViContext *)D_801343B0)->mode);
     __osRestoreInt_func_80104A50(mask);
     return ret;
 }

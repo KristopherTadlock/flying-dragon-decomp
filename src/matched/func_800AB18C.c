@@ -20,7 +20,7 @@ void *func_800AB18C(Struct_D_80200AD8 **arg0) {
         (*((s32*)((char*)(((char*)&D_80200AE8+(0)*20))))) = 0;
         for (i = 0; i < 30; i++) {
             q = ((char*)&D_80200AE8 + (i) * 20);
-            func_80107DA0(((char*)&D_80200AFC + (i) * 20), q);
+            __alLink(((char*)&D_80200AFC + (i) * 20), q);
             (*((s32*)((char*)(((char*)&D_80200AE8+(i)*20))+0x10))) = alHeapAlloc(0, 0, ((char*)&D_801841F0), 1, 0x1000);
         }
         (*((s32*)((char*)(((char*)&D_80200AE8+(i)*20))+0x10))) = alHeapAlloc(0, 0, ((char*)&D_801841F0), 1, 0x1000);

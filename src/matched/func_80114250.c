@@ -5,7 +5,7 @@
 #include "globals.h"
 #include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
-int func_80114250(void) {
+int osSiDmaBusy(void) {
     register int s;
     s = *(volatile unsigned int *)0xA4800018;
     if (s & 3) {

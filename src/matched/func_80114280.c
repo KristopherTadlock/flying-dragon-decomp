@@ -8,7 +8,7 @@
 
 
 
-void func_80114280(unsigned int mask) {
+void __osResetGlobalIntMask(unsigned int mask) {
     register int s;
     s = __osDisableInt();
     __osGlobalIntMask &= ~(mask & ~0x401);

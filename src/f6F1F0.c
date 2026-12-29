@@ -8,4 +8,4 @@ s32 osSpSetStatus_func_801045F0(u32);
    shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
 
-int func_801045F0(void) { return osSpSetStatus_func_801045F0(0x400); }
+int osSpTaskYield(void) { return osSpSetStatus_func_801045F0(0x400); }

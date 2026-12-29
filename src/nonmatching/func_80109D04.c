@@ -12,7 +12,7 @@
  *
  * ABI caveat: the original takes seq/track in $t2/$t3 (static/IPA
  * convention), not $a0/$a1 -- the same convention its callers
- * func_80109D64 and the func_8010A05C candidate note. The clean
+ * __alSeqNextEvent and the func_8010A05C candidate note. The clean
  * prototype below is source-level semantics only. The original
  * also has a dead duplicate jr/nop after its return (8 of its
  * 96 bytes), not reproduced.

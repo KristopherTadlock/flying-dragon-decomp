@@ -21,8 +21,8 @@ void func_8009B8E0(char *arg0) {
             (*((char**)((char*)(arg0)+0x674))) = 0;
         }
         (*((s32*)((char*)(arg0)+0x66C))) = (s32)sp40;
-        func_801047AC((char *)sp40 + 0x10);
-        func_8010493C((char *)sp40 + 0x10);
+        osSpTaskLoad((char *)sp40 + 0x10);
+        osSpTaskStartGo((char *)sp40 + 0x10);
         osRecvMesg(((char*)((char*)(arg0)+0xAC)), (char **)&sp44, 1);
         (*((s32*)((char*)(arg0)+0x66C))) = 0;
         osRecvMesg(((char*)((char*)(arg0)+0xE4)), (char **)&sp44, 1);

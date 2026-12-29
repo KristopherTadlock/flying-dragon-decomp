@@ -7,7 +7,7 @@
 #include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
 
-int func_80104610(char *arg0) {
+int osSpTaskYielded(char *arg0) {
     int v;
     int r;
     v = osSpGetStatus();
@@ -17,8 +17,8 @@ int func_80104610(char *arg0) {
         r = 0;
     }
     if (v & 0x80) {
-        (*((s32*)((char*)(arg0)+0x4))) |= r;
-        (*((s32*)((char*)(arg0)+0x4))) &= ~2;
+        ((OSTask *)arg0)->flags |= r;
+        ((OSTask *)arg0)->flags &= ~2;
     }
     return r;
 }

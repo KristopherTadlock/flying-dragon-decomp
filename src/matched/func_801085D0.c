@@ -6,7 +6,7 @@
 #include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
 
-void func_801085D0(char *arg0) {
+void alSeqpStop(char *arg0) {
     s16 sp18[8];
     sp18[0] = 0x11;
     __alAddEvent(arg0 + 0x48, sp18, 0);

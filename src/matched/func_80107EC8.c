@@ -12,8 +12,8 @@ void func_80107EC8(char *a0) {
     void *node;
     node = (*((void**)((char*)(a0)+0x14)));
     while (node != 0) {
-        func_80107D70(node);
-        func_80107DA0(node, ((char*)((char*)(a0)+0x4)));
+        __alUnlink(node);
+        __alLink(node, ((char*)((char*)(a0)+0x4)));
         node = (*((void**)((char*)(a0)+0x14)));
     }
 }

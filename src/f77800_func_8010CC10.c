@@ -8,7 +8,7 @@
 
 
 int func_8010CC10(int a0, int *a1) {
-    if (func_80114250() != 0) {
+    if (osSiDmaBusy() != 0) {
         return -1;
     }
     *a1 = *(int *)(a0 | 0xA0000000);

@@ -8,4 +8,4 @@
 #include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
 
-void func_8010D0C4(void) { osSendMesg(((char*)&D_8020EAC8), 0, 0); }
+void osPiRelAccess(void) { osSendMesg(((char*)&D_8020EAC8), 0, 0); }

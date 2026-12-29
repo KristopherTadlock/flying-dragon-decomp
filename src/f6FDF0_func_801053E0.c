@@ -8,7 +8,7 @@ void func_80105550_func_801053E0(u8*,Struct_D_801295B8*);
 void func_80105620_func_801053E0(u8);
 s64 osGetTime_func_801053E0(void);
 int osSetTimer_func_801053E0(Struct_D_801343C0*, unsigned long long, unsigned long long, void*, void*);
-s32 func_8010DA00_func_801053E0(s32, void*);
+s32 __osSiRawStartDma_func_801053E0(s32, void*);
 void func_8010DAB0_func_801053E0(void);
 
 /* Converted wave180 w1 tranche 10: local struct/extern views replaced
@@ -41,9 +41,9 @@ int osContInit(void *a0, int a1, int a2) {
     }
     D_8020E921 = 4;
     func_80105620_func_801053E0(0);
-    result = func_8010DA00_func_801053E0(1, ((char*)&D_8020E8E0));
+    result = __osSiRawStartDma_func_801053E0(1, ((char*)&D_8020E8E0));
     osRecvMesg_func_801053E0(a0, &x, 1);
-    result = func_8010DA00_func_801053E0(0, ((char*)&D_8020E8E0));
+    result = __osSiRawStartDma_func_801053E0(0, ((char*)&D_8020E8E0));
     osRecvMesg_func_801053E0(a0, &x, 1);
     func_80105550_func_801053E0(a1, a2);
     D_8020E920 = 0;

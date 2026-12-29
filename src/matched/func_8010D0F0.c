@@ -8,7 +8,7 @@
 
 extern unsigned int osRomBase;
 
-int func_8010D0F0(int dir, unsigned int dev, void *dram, unsigned int size) {
+int osPiRawStartDma(int dir, unsigned int dev, void *dram, unsigned int size) {
     register unsigned int st;
     st = (*((volatile u32*)((char*)(((char *)0xA4600000))+0x10)));
     while (st & 3) {

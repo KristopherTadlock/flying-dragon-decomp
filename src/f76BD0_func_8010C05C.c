@@ -4,7 +4,7 @@
 #include "prototypes.h"
 s32 osSendMesg_func_8010C05C(char*,void*,s32);
 void func_8010C1D4_func_8010C05C(s64);
-u64 func_8010C248_func_8010C05C(Struct_D_801343C0*);
+u64 __osInsertTimer_func_8010C05C(Struct_D_801343C0*);
 u32 osGetCount_func_8010C05C(void);
 void __osSetCompare_func_8010C05C(s32);
 
@@ -17,7 +17,7 @@ void __osSetCompare_func_8010C05C(s32);
 
 
 
-void func_8010C05C(void) {
+void __osTimerInterrupt(void) {
     Struct_D_801343C0 *node;
     u32 now;
     u32 elapsed;
@@ -48,7 +48,7 @@ void func_8010C05C(void) {
         }
         if ((node->unk8) != 0) {
             (node->unk10) = (node->unk8);
-            func_8010C248_func_8010C05C(node);
+            __osInsertTimer_func_8010C05C(node);
         }
     }
 }

@@ -8,7 +8,7 @@
 
 
 
-int func_8010DA00(int a0, void *a1) {
+int __osSiRawStartDma(int a0, void *a1) {
     if (*(volatile int*)0xA4800018 & 3) return -1;
     if (a0 == 1) osWritebackDCache(a1, 0x40);
     *(volatile int*)0xA4800000 = osVirtualToPhysical(a1);

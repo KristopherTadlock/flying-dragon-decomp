@@ -9,7 +9,7 @@
 
 
 
-int func_80102310(Struct_80102310S*s,int type,int a2,int a3,int a4,int a5,int a6){
+int osPiStartDma(Struct_80102310S*s,int type,int a2,int a3,int a4,int a5,int a6){
 register int r;register int h;
 if(!D_801342B0.unk0)return -1;
 if(a2==0)s->f0=11;else s->f0=12;

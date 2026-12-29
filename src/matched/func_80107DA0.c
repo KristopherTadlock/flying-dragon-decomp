@@ -6,7 +6,7 @@
 #include "globals.h"
 #include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
-void func_80107DA0(char *arg0, char **arg1) {
+void __alLink(char *arg0, char **arg1) {
     (*((char**)((char*)(arg0)))) = *arg1;
     (*((char**)((char*)(arg0)+0x4))) = (char *) arg1;
     if (*arg1 != 0) {

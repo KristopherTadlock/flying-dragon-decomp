@@ -6,7 +6,7 @@
 #include "globals.h"
 #include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
-int func_801142E0(Struct_D_801342D0 *arg0, int arg1, int arg2) {
+int osEPiWriteIo(Struct_D_801342D0 *arg0, int arg1, int arg2) {
     register int status;
     register int domain;
     Struct_D_801342D0 *old;

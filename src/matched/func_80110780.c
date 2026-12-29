@@ -5,7 +5,7 @@
 #include "globals.h"
 #include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
-f64 func_80110780(f64 x, int n) {
+f64 ldexp(f64 x, int n) {
     if (n) {
         x *= (f64)(1 << n);
     }

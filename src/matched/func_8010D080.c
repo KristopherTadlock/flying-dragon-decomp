@@ -9,7 +9,7 @@
 
 
 
-void func_8010D080(void) {
+void osPiGetAccess(void) {
     int x;
     if (D_801343D0 == 0) {
         func_8010D030();

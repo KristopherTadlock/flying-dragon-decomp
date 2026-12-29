@@ -18,7 +18,7 @@ int func_801077A0(Struct_D_8012C3C4 *s, int a1) {
     int i;
     p = (unsigned char *)&(*((char (*)[64])((char*)&D_8020E970 + ((s->unk8)) * 64)));
     if (!((s->unk0) & 8)) return 5;
-    func_8010DB00();
+    osSiGetAccess();
     (*((s32*)((char*)(((char*)&D_8020E970+((s->unk8))*64))+0x3C))) = 1;
     p += (s->unk8);
     for (i = 0; i < 0x20; ) {
@@ -26,9 +26,9 @@ int func_801077A0(Struct_D_8012C3C4 *s, int a1) {
         i++;
     }
     D_8020E920 = 0xFE;
-    func_8010DA00(1, ((char*)&D_8020E970 + ((s->unk8)) * 64));
+    __osSiRawStartDma(1, ((char*)&D_8020E970 + ((s->unk8)) * 64));
     osRecvMesg((s->unk4), 0, 1);
-    func_8010DA00(0, ((char*)&D_8020E970 + ((s->unk8)) * 64));
+    __osSiRawStartDma(0, ((char*)&D_8020E970 + ((s->unk8)) * 64));
     osRecvMesg((s->unk4), 0, 1);
     ret = p[2] & 0xC0;
     if (ret == 0) {
@@ -38,6 +38,6 @@ int func_801077A0(Struct_D_8012C3C4 *s, int a1) {
             if (p[0x26] != 0xEB) ret = 4;
         }
     }
-    func_8010DB44();
+    osSiRelAccess();
     return ret;
 }

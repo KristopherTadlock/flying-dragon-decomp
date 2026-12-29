@@ -8,7 +8,7 @@
 
 void osInvalICache(int, int);
 void osInvalDCache(int, int);
-void func_80102310(char *, int, int, int, int, int, char *);
+void osPiStartDma(char *, int, int, int, int, int, char *);
 void bzero(int, int);
 void osRecvMesg(char *, int, int);
 int func_8009B2A4(int arg0, int arg1) {
@@ -17,7 +17,7 @@ int func_8009B2A4(int arg0, int arg1) {
     if (s->unk0 != 0) {
     osInvalICache(s->unk4, s->unk8 - s->unk4);
     osInvalDCache(s->unkC, s->unk10 - s->unkC);
-    func_80102310(D_80181DB0, 0, 0, s->unk1C, s->unk0, s->unk20 - s->unk1C, ((char*)&D_80181D98));
+    osPiStartDma(D_80181DB0, 0, 0, s->unk1C, s->unk0, s->unk20 - s->unk1C, ((char*)&D_80181D98));
     if (s->unk14 != 0) {
         bzero(s->unk14, s->unk18 - s->unk14);
     }

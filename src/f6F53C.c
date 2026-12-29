@@ -9,7 +9,7 @@ s32 osSpSetStatus_func_8010493C(u32);
 
 
 
-void func_8010493C(int arg0) {
- if (func_8010CAF0() != 0) { do { } while (func_8010CAF0() != 0); }
+void osSpTaskStartGo(int arg0) {
+ if (osSpDmaBusy() != 0) { do { } while (osSpDmaBusy() != 0); }
  osSpSetStatus_func_8010493C(0x125);
 }

@@ -8,7 +8,7 @@
 
 
 
-void func_80109A80(char *a0, int a1) {
+void alSeqpSetBank(char *a0, int a1) {
     char msg[16];
     (*((s16*)((char*)(&(msg))))) = 14;
     (*((s32*)((char*)(&(msg))+0x4))) = a1;

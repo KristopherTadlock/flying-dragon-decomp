@@ -903,7 +903,7 @@ s32 osRecvMesg(Struct_D_80129F40*,s32*,s32);  /* wave181w1 v8: definition-litera
 f32 sqrtf(f32); /* wave180w3 v6: specified restored - f32 param/return register class */
 s32 osSetIntMask(); /* wave180w3 v5: unspecified - dead-arg caller(s) x1 in converted set; was s32 osSetIntMask(s32); */
 void osInvalDCache(s32, s32);                                   /* modal-prototype, 3 protos (1 unspecified); conflicts: arg-types; */
-int func_80102310(Struct_80102310S*, int, int, int, int, int, int);  /* wave183 w1 v10: definition-literal */
+int osPiStartDma(Struct_80102310S*, int, int, int, int, int, int);  /* wave183 w1 v10: definition-literal */
 f32 cosf(f32);                                         /* definition, 9 protos (0 unspecified); conflicts: arg-count; */
 f32 sinf(f32);                                         /* definition, 6 protos (0 unspecified); */
 void guRotateF(f32 (*)[4],f32,f32,f32,f32); /* wave180w3 v5: literal array/fnptr arg from definition guRotateF.c */
@@ -930,7 +930,7 @@ void osViSetSpecialFeatures(s32);                                        /* defi
 void osInvalICache(s32, s32);                                   /* modal-prototype, 1 protos (0 unspecified); */
 void bzero(char*, s32);                                 /* modal-prototype, 4 protos (0 unspecified); conflicts: arg-types; */
 void osCreateViManager(s32);                                        /* definition, 1 protos (1 unspecified); */
-void func_80103E80(void);                                       /* modal-prototype, 1 protos (0 unspecified); */
+void __osViThread(void);                                       /* modal-prototype, 1 protos (0 unspecified); */
 void osViSetMode(char*);  /* wave181w1 v8: definition-literal (tranche-10 definition) */
 void osViBlack(u8);                                         /* definition, 2 protos (1 unspecified); conflicts: arg-types; */
 void osViSetEvent(s32, s32, s32);                              /* definition, 2 protos (2 unspecified); */
@@ -939,15 +939,15 @@ void osCreateThread(Struct_D_8013431C*,s32,s32,s32,s32,s32);  /* wave181w1 v8: d
 void osStartThread(Struct_D_80134320*);  /* wave183 w1 v10: definition-literal */
 s32 osSendMesg(char*,void*,s32);  /* wave181w1 v8: definition-literal (tranche-10 definition) */
 void osWritebackDCacheAll(void);                                       /* modal-prototype, 7 protos (2 unspecified); */
-s32 func_801045F0(void);                                        /* definition, 1 protos (0 unspecified); conflicts: return-type,arg-types; */
-s32 func_80104610(char*);  /* wave181w1 v8: definition-literal (tranche-10 definition) */
+s32 osSpTaskYield(void);                                        /* definition, 1 protos (0 unspecified); conflicts: return-type,arg-types; */
+s32 osSpTaskYielded(char*);  /* wave181w1 v8: definition-literal (tranche-10 definition) */
 Struct_D_8020D5D0* func_80104690(void*);  /* wave180w3 v2: definition-literal(converted); was void*(void*) */
-void func_801047AC(char*);  /* wave181w1 v8: definition-literal (tranche-10 definition) */
-void func_8010493C(s32);                                        /* definition, 1 protos (0 unspecified); conflicts: arg-types; */
+void osSpTaskLoad(char*);  /* wave181w1 v8: definition-literal (tranche-10 definition) */
+void osSpTaskStartGo(s32);                                        /* definition, 1 protos (0 unspecified); conflicts: arg-types; */
 void osViSwapBuffer(s32);                                        /* definition, 1 protos (0 unspecified); */
 s32 osViGetCurrentFramebuffer(void);                                        /* definition, 1 protos (1 unspecified); */
 s32 osViGetNextFramebuffer(void);                                        /* definition, 1 protos (1 unspecified); */
-s32 func_80104A50(void);                                        /* definition, 1 protos (1 unspecified); */
+s32 osViGetCurrentMode(void);                                        /* definition, 1 protos (1 unspecified); */
 void osViSetXScale(f32);                                        /* definition, 1 protos (0 unspecified); */
 void osViSetYScale(f32);                                        /* definition, 1 protos (0 unspecified); */
 s32 func_80104C30(void);                                        /* definition, 0 protos (0 unspecified); */
@@ -968,25 +968,25 @@ s32 func_80105CA4(char*,char*,s32,s32*,u8,s32*,s32*);  /* wave180w3 v2: definiti
 s32 osPfsChecker(char*);  /* wave180w3 v2: modal-literal(converted decls x1); was s32(void*) */
 s32 func_801065F4(Struct_801065F4Pfs*, Struct_801065F4U, Struct_801065F4Bank*);  /* wave183 w1 v10: definition-literal */
 s32 func_80106968(Struct_80106968S*, Struct_80106968U*, u8, u8, Struct_80106968U*);  /* wave183 w1 v10: definition-literal */
-s32 func_80106A00(Struct_80106A00Pfs*, s32, Struct_80106A00State*);  /* wave183 w1 v10: definition-literal */
-s32 func_80106BE0(Struct_80106BE0A*, u16, s32, char*, char*, s32*);  /* wave183 w1 v10: definition-literal */
-s32 func_80106D90(char*,s32*);  /* wave180w3 v2: definition-literal(converted); was s32(void*,s32*) */
-s32 func_80106F30(char*,s32*,s32*);  /* wave180w3 v2: definition-literal(converted); was s32(void*,s32*,s32*) */
+s32 osPfsFileState(Struct_80106A00Pfs*, s32, Struct_80106A00State*);  /* wave183 w1 v10: definition-literal */
+s32 osPfsFindFile(Struct_80106BE0A*, u16, s32, char*, char*, s32*);  /* wave183 w1 v10: definition-literal */
+s32 osPfsFreeBlocks(char*,s32*);  /* wave180w3 v2: definition-literal(converted); was s32(void*,s32*) */
+s32 osPfsNumFiles(char*,s32*,s32*);  /* wave180w3 v2: definition-literal(converted); was s32(void*,s32*,s32*) */
 s32 func_80107050(Struct_Copy104_4*,u8*,Struct_Copy2_2*,Struct_Copy2_2*);  /* wave181w1 v8: definition-literal (tranche-10 definition) */
-s32 func_801074A0(s32,char*,s32);  /* wave180w3 v2: definition-literal(converted); was s32(s32,void*,s32) */
-s32 func_80107690(char*);  /* wave180w3 v2: definition-literal(converted); was s32(void*) */
+s32 osPfsInitPak(s32,char*,s32);  /* wave180w3 v2: definition-literal(converted); was s32(s32,void*,s32) */
+s32 osPfsIsPlug(char*);  /* wave180w3 v2: definition-literal(converted); was s32(void*) */
 s32 osContStartQuery(void*);                                       /* definition, 0 protos (0 unspecified); */
-void func_80107774(Struct_Copy4_4);  /* wave181w1 v8: definition-literal (tranche-10 definition) */
+void osContGetQuery(Struct_Copy4_4);  /* wave181w1 v8: definition-literal (tranche-10 definition) */
 s32 func_801077A0(Struct_D_8012C3C4*,s32);  /* wave181w1 v8: definition-literal (tranche-10 definition) */
 void func_80107908(s32, u8*);                                   /* definition, 1 protos (0 unspecified); */
 s32 osPfsInit(s32,char*,s32);  /* wave180w3 v2: definition-literal(converted); was s32(s32,void*,s32) */
 void alHeapInit(char*,s32,s32);  /* wave180w3 v2: definition-literal(converted); was void(void*,s32,s32) */
 void* alHeapAlloc(s32,s32,char*,u32,u32);  /* wave180w3 v2: definition-literal(converted); was void*(s32,s32,void*,u32,u32) */
 s32 osAiSetFrequency(u32);                                         /* definition, 1 protos (1 unspecified); */
-void func_80107D70(char*);  /* wave180w3 v2: definition-literal(converted); was void(void*) */
-void func_80107DA0(char*,char**);  /* wave180w3 v2: definition-literal(converted); was void(void*,void**) */
-void func_80107DC4(s32);                                        /* definition, 0 protos (0 unspecified); */
-void func_80107DFC(s32*, s32*);                                 /* definition, 1 protos (1 unspecified); */
+void __alUnlink(char*);  /* wave180w3 v2: definition-literal(converted); was void(void*) */
+void __alLink(char*,char**);  /* wave180w3 v2: definition-literal(converted); was void(void*,void**) */
+void alClose(s32);                                        /* definition, 0 protos (0 unspecified); */
+void alInit(s32*, s32*);                                 /* definition, 1 protos (1 unspecified); */
 void func_80107E30(void);                                       /* definition, 0 protos (0 unspecified); */
 s32 func_80107E38(Struct_D_801342F0*,s32);  /* wave181w1 v8: definition-literal (tranche-10 definition) */
 void func_80107E90(s32, s32);                                   /* definition, 1 protos (1 unspecified); */
@@ -994,33 +994,33 @@ void func_80107EC8(char*);  /* wave180w3 v2: definition-literal(converted); was 
 void func_80107F28(char*);  /* wave181w1 v8: definition-literal (tranche-10 definition) */
 char* func_80107F40();  /* wave181w1 v8: unspecified - dead-arg caller func_80113910 (1>0); definition char*(void) */
 void func_80107F70(void);                                       /* definition, 0 protos (0 unspecified); */
-s32 func_80108210();                                            /* unspecified-only, 1 protos (1 unspecified); */
-s32 func_80108510(void);                                        /* definition, 0 protos (0 unspecified); */
-s32 func_80108520(void*, s32);                                  /* definition, 0 protos (0 unspecified); */
-void func_801085D0(char*);                                      /* definition, 1 protos (0 unspecified); conflicts: arg-types; */
+s32 __alInitSynth();                                            /* unspecified-only, 1 protos (1 unspecified); */
+s32 osAiGetLength(void);                                        /* definition, 0 protos (0 unspecified); */
+s32 osAiSetNextBuffer(void*, s32);                                  /* definition, 0 protos (0 unspecified); */
+void alSeqpStop(char*);                                      /* definition, 1 protos (0 unspecified); conflicts: arg-types; */
 void func_80108600(char*);  /* wave180w3 v2: definition-literal(converted); was void(void*) */
-void func_801090AC(void);                                       /* modal-prototype, 1 protos (0 unspecified); */
-void func_801096C0(char*,char*);  /* wave180w3 v2: definition-literal(converted); was void(void*,void*) */
+void __alSeqpHandler(void);                                       /* modal-prototype, 1 protos (0 unspecified); */
+void alSeqpNew(char*,char*);  /* wave180w3 v2: definition-literal(converted); was void(void*,void*) */
 void func_80109830(void);                                       /* definition, 0 protos (0 unspecified); */
 void func_80109838(void);                                       /* definition, 1 protos (0 unspecified); conflicts: arg-count; */
 void func_80109840(void*, s32, s32);                            /* definition, 0 protos (0 unspecified); */
 void func_8010992C(void*, void*, s32);                          /* modal-prototype, 1 protos (0 unspecified); */
 void func_80109934(void*, s32);                                 /* definition, 1 protos (1 unspecified); */
 void func_80109A38(char*,s32);  /* wave180w3 v2: definition-literal(converted); was void(void*,s32) */
-void func_80109A80(char*,s32);  /* wave180w3 v2: definition-literal(converted); was void(void*,s32) */
-void func_80109AC0(char*,s16);  /* wave180w3 v2: definition-literal(converted); was void(void*,s16) */
+void alSeqpSetBank(char*,s32);  /* wave180w3 v2: definition-literal(converted); was void(void*,s32) */
+void alSeqpSetVol(char*,s16);  /* wave180w3 v2: definition-literal(converted); was void(void*,s16) */
 void func_80109B00(char*,char*);  /* wave180w3 v2: definition-literal(converted); was void(void*,void*) */
 void func_80109BA0(char*,char*);  /* wave180w3 v2: definition-literal(converted); was void(void*,void*) */
-void func_80109D64(void*, s16*);                                /* modal-prototype, 1 protos (0 unspecified); */
+void __alSeqNextEvent(void*, s16*);                                /* modal-prototype, 1 protos (0 unspecified); */
 void alSeqNew(void*, void*);                               /* modal-prototype, 2 protos (1 unspecified); */
 void func_8010A170(void**, Struct_8010A170Dst*, unsigned int);  /* wave183 w1 v10: definition-literal */
 s32 func_8010A2DC(char*);  /* wave181w1 v8: definition-literal (tranche-10 definition) */
 u32 func_8010A2E4(Struct_8010A2E4S*, f32, u32);  /* wave183 w1 v10: definition-literal */
 f32 func_8010A3E0(char**,s32,u32);  /* wave180w3 v2: definition-literal(converted); was f32(void**,s32,u32) */
 s32 func_8010A44C(char*,s32*);  /* wave181w1 v8: definition-literal (tranche-10 definition) */
-void func_8010A5C0(char*, s32);                                 /* definition, 1 protos (1 unspecified); */
-s32 func_8010A600(char*); /* wave180w3: return value used by func_800ABA28; definition return void->s32 exact */
-s32 func_8010A630(char*);  /* wave181w1 v8: definition-literal (tranche-10 definition) */
+void alSeqpSetSeq(char*, s32);                                 /* definition, 1 protos (1 unspecified); */
+s32 alSeqpPlay(char*); /* wave180w3: return value used by func_800ABA28; definition return void->s32 exact */
+s32 alSeqpGetState(char*);  /* wave181w1 v8: definition-literal (tranche-10 definition) */
 s32 func_8010AC14();                                            /* unspecified-only, 1 protos (1 unspecified); */
 s32 func_8010AD50(char*,char*);  /* wave180w3 v2: definition-literal(converted); was s32(void*,void*) */
 void func_8010ADF0(Struct_8010ADF0S*, short);  /* wave183 w1 v10: definition-literal */
@@ -1047,11 +1047,11 @@ void __osDispatchThread(void);                                       /* modal-pr
 s32 osJamMesg(char*,s32,s32);  /* wave181w1 v8: definition-literal (tranche-10 definition) */
 s32 func_8010BDD0(void);                                        /* definition, 1 protos (0 unspecified); */
 void guNormalize(f32*, f32*, f32*);                           /* definition, 1 protos (0 unspecified); */
-void func_8010BE90(void);                                       /* definition, 1 protos (0 unspecified); */
+void __osViInit(void);                                       /* definition, 1 protos (0 unspecified); */
 void func_8010BFD0(void);                                       /* definition, 1 protos (0 unspecified); */
-void func_8010C05C(void);                                       /* definition, 0 protos (0 unspecified); */
+void __osTimerInterrupt(void);                                       /* definition, 0 protos (0 unspecified); */
 void func_8010C1D4(s64);                                        /* definition, 2 protos (1 unspecified); conflicts: arg-types; */
-u64 func_8010C248(Struct_D_801343C0*);  /* wave181w1 v8: definition-literal (tranche-10 definition) */
+u64 __osInsertTimer(Struct_D_801343C0*);  /* wave181w1 v8: definition-literal (tranche-10 definition) */
 s32 func_8010C3D0(void);                                        /* definition, 0 protos (0 unspecified); */
 void __osViSwapContext(void);                                       /* modal-prototype, 1 protos (0 unspecified); */
 u32 osGetCount(void);                                        /* modal-prototype, 3 protos (0 unspecified); */
@@ -1059,8 +1059,8 @@ s32 osSpSetStatus(u32); /* wave180w3 v6: return value used by caller(s); definit
 s32 osSpGetStatus(void);                                        /* definition, 1 protos (0 unspecified); */
 void bcopy(void*, void*, s32);                          /* modal-prototype, 4 protos (0 unspecified); conflicts: arg-types; */
 s32 func_8010CA20(u32);                                         /* definition, 2 protos (0 unspecified); conflicts: arg-types; */
-s32 func_8010CA60(s32, s32, s32, s32);                          /* definition, 1 protos (0 unspecified); conflicts: arg-types; */
-s32 func_8010CAF0(void);                                        /* definition, 3 protos (1 unspecified); */
+s32 __osSpRawStartDma(s32, s32, s32, s32);                          /* definition, 1 protos (0 unspecified); conflicts: arg-types; */
+s32 osSpDmaBusy(void);                                        /* definition, 3 protos (1 unspecified); */
 s32 func_8010CB20();                                            /* unspecified-only, 1 protos (1 unspecified); */
 s32 __osGetSR(void);                                        /* modal-prototype, 1 protos (0 unspecified); */
 void __osSetFpcCsr(s32);                                        /* modal-prototype, 1 protos (0 unspecified); */
@@ -1070,22 +1070,22 @@ void func_8010CCB0(void);                                       /* modal-prototy
 s32 func_8010CD10(s32, s32*);                                   /* definition, 1 protos (0 unspecified); conflicts: return-type,arg-types; */
 s64 func_8010CED8(s64, s64);                                    /* modal-prototype, 1 protos (0 unspecified); */
 void func_8010D030(void);                                       /* definition, 2 protos (1 unspecified); */
-void func_8010D080(void);                                       /* definition, 0 protos (0 unspecified); */
-void func_8010D0C4(void);                                       /* definition, 0 protos (0 unspecified); */
-s32 func_8010D0F0(s32, u32, void*, u32);                        /* definition, 1 protos (1 unspecified); */
-s32 func_8010D1D0(Struct_D_801342D0*,s32,u32,void*,u32);  /* wave181w1 v8: definition-literal (tranche-10 definition) */
+void osPiGetAccess(void);                                       /* definition, 0 protos (0 unspecified); */
+void osPiRelAccess(void);                                       /* definition, 0 protos (0 unspecified); */
+s32 osPiRawStartDma(s32, u32, void*, u32);                        /* definition, 1 protos (1 unspecified); */
+s32 osEPiRawStartDma(Struct_D_801342D0*,s32,u32,void*,u32);  /* wave181w1 v8: definition-literal (tranche-10 definition) */
 void func_8010D400(void*);                                      /* definition, 1 protos (1 unspecified); */
 s64 osGetTime(void);                                        /* definition, 1 protos (0 unspecified); conflicts: return-type,arg-types; */
 int osSetTimer(Struct_D_801343C0*, unsigned long long, unsigned long long, void*, void*);  /* wave183 w1 v10: definition-literal */
-s32 func_8010DA00(s32, void*);                                  /* definition, 6 protos (0 unspecified); conflicts: return-type,arg-types; */
+s32 __osSiRawStartDma(s32, void*);                                  /* definition, 6 protos (0 unspecified); conflicts: return-type,arg-types; */
 void func_8010DAB0(void);                                       /* definition, 2 protos (1 unspecified); */
-void func_8010DB00(); /* wave180w3 v7: unspecified - dead-arg caller osContStartReadData */
-s32 func_8010DB44(void);                                        /* definition, 6 protos (2 unspecified); conflicts: return-type,arg-types; */
+void osSiGetAccess(); /* wave180w3 v7: unspecified - dead-arg caller osContStartReadData */
+s32 osSiRelAccess(void);                                        /* definition, 6 protos (2 unspecified); conflicts: return-type,arg-types; */
 u16 func_8010DB70(u8*, s32);                                    /* definition, 1 protos (0 unspecified); conflicts: return-type,arg-types; */
 void __osPfsCheckSum(char*,u16*,u16*);  /* wave180w3 v2: modal-literal(converted decls x2); was void(void*,u16*,u16*) */
-s32 func_8010DCE0(char*,char*,char*);  /* wave180w3 v2: modal-literal(converted decls x1); was s32(void*,void*,void*) */
+s32 __osPfsRepairId(char*,char*,char*);  /* wave180w3 v2: modal-literal(converted decls x1); was s32(void*,void*,void*) */
 s32 func_8010E030(char*,char*);  /* wave180w3 v2: definition-literal(converted); was s32(void*,void*) */
-s32 func_8010E194();                                            /* unspecified-only, 1 protos (1 unspecified); */
+s32 __osPfsGetId();                                            /* unspecified-only, 1 protos (1 unspecified); */
 s32 func_8010E340(char*);  /* wave180w3 v2: definition-literal(converted); was s32(void*) */
 s32 func_8010E414(char*,u16*,u8,u8);  /* wave180w3 v2: definition-literal(converted); was s32(void*,u16*,u8,u8) */
 s32 __osPfsWriteRam(s32,s32,u16,char*,s32);  /* wave180w3 v2: modal-literal(converted decls x1); was s32(s32,s32,u16,void*,s32) */
@@ -1094,8 +1094,8 @@ s32 func_8010EB70(char*,u8);  /* wave180w3 v2: definition-literal(converted); wa
 s32 func_8010EBF0(void*, void*);                                /* definition, 1 protos (0 unspecified); conflicts: arg-types; */
 void func_8010ECC0(s32, u8);                                    /* definition, 1 protos (0 unspecified); conflicts: arg-types; */
 void func_8010ED84(int, Struct_8010ED84O*);  /* wave183 w1 v10: definition-literal */
-s32 func_8010EE20(s32);                                         /* modal-prototype, 1 protos (0 unspecified); */
-s32 func_8010EEF0(u8*);                                         /* definition, 0 protos (0 unspecified); */
+s32 __osContAddressCrc(s32);                                         /* modal-prototype, 1 protos (0 unspecified); */
+s32 __osContDataCrc(u8*);                                         /* definition, 0 protos (0 unspecified); */
 void func_8010EF90(s32*);                                       /* definition, 1 protos (0 unspecified); conflicts: arg-types; */
 void func_8010EFA0(char*); /* wave180w3 v7: definition-literal */
 void func_8010EFE4(char*,s32,s32);  /* wave180w3 v2: definition-literal(converted); was void(void*,s32,s32) */
@@ -1112,8 +1112,8 @@ void func_8010F930(void*, s32, void*);                          /* definition, 1
 void func_8010FB04(void);                                       /* modal-prototype, 1 protos (0 unspecified); */
 void func_8010FFDC(void);                                       /* modal-prototype, 2 protos (0 unspecified); */
 s32 func_80110480(char*,s32,void*);  /* wave181w1 v8: definition-literal (tranche-10 definition) */
-f64 func_80110780(f64, s32);                                    /* definition, 0 protos (0 unspecified); */
-f64 func_801107A8(f64, s32*);                                   /* definition, 0 protos (0 unspecified); */
+f64 ldexp(f64, s32);                                    /* definition, 0 protos (0 unspecified); */
+f64 frexp(f64, s32*);                                   /* definition, 0 protos (0 unspecified); */
 s32 func_80110894(char*,s32,void*);  /* wave180w3 v2: definition-literal(converted); was s32(void*,s32,void*) */
 void func_80110E8C(void);                                       /* modal-prototype, 1 protos (0 unspecified); */
 s32 func_801113E0(char*,s32,s32);  /* wave180w3 v2: definition-literal(converted); was s32(void*,s32,s32) */
@@ -1124,8 +1124,8 @@ s32 func_801115B0(void);                                        /* definition, 1
 void func_801115E0(Struct_D_8012C3C4*,s16);  /* wave181w1 v8: definition-literal (tranche-10 definition) */
 void func_8011168C(char*);  /* wave180w3 v2: definition-literal(converted); was void(void*) */
 void __alAddEvent(void*,s16*,s32);  /* wave180w3 v2: modal-literal(converted decls x2); was void(void*,void*,s32) */
-s32 func_80111820(char*,s16*);  /* wave180w3 v2: definition-literal(converted); was s32(void*,s16*) */
-void func_801118AC(char*,char*,s32);  /* wave180w3 v2: definition-literal(converted); was void(void*,void*,s32) */
+s32 __alEvtqNextEvent(char*,s16*);  /* wave180w3 v2: definition-literal(converted); was s32(void*,s16*) */
+void __alEvtqNew(char*,char*,s32);  /* wave180w3 v2: definition-literal(converted); was void(void*,void*,s32) */
 void func_80111920(char*,Struct_D_8012ACC4*,s32);  /* wave181w1 v8: definition-literal (tranche-10 definition) */
 void func_80111974(char*,s32);  /* wave180w3 v2: modal-literal(converted decls x1); was void(void*,s32) */
 void func_801119F4(char*,char*);  /* wave180w3 v2: definition-literal(converted); was void(void*,void*) */
@@ -1143,7 +1143,7 @@ Struct_80112020E *func_80112020(Struct_80112020S*, unsigned char, unsigned char,
 void func_8011293C(void);                                       /* modal-prototype, 1 protos (0 unspecified); */
 void func_80112F60(char*,char*);  /* wave181w1 v8: definition-literal (tranche-10 definition) */
 void func_80113064(char*);  /* wave180w3 v2: modal-literal(converted decls x2); was void(void*) */
-void func_801130D4(char*,char*);  /* wave180w3 v2: definition-literal(converted); was void(void*,void*) */
+void alCSeqpNew(char*,char*);  /* wave180w3 v2: definition-literal(converted); was void(void*,void*) */
 void func_80113260(char*,char*);  /* wave180w3 v2: definition-literal(converted); was void(void*,void*) */
 void func_801132B0(Struct_D_801343C0*,Struct_D_8012C3C4*);  /* wave181w1 v8: definition-literal (tranche-10 definition) */
 void func_80113330(Struct_D_801343C0*,Struct_D_8012C3C4*);  /* wave181w1 v8: definition-literal (tranche-10 definition) */
@@ -1159,11 +1159,11 @@ void func_80113FC0(void);                                       /* definition, 0
 void func_80114074(); /* wave180w3: unspecified - dead-arg caller func_80113FC0 passes 2, definition void */
 void osDestroyThread(Struct_D_80134320*);  /* wave183 w1 v10: definition-literal */
 void __osSetCompare(s32);                                        /* modal-prototype, 2 protos (0 unspecified); conflicts: arg-types; */
-s32 func_80114250(void);                                        /* definition, 2 protos (1 unspecified); */
-void func_80114280(u32);                                        /* definition, 1 protos (0 unspecified); conflicts: arg-types; */
-s32 func_801142E0(Struct_D_801342D0*,s32,s32);  /* wave181w1 v8: definition-literal (tranche-10 definition) */
-s32 func_80114470(Struct_D_801342D0*,s32,s32*);  /* wave181w1 v8: definition-literal (tranche-10 definition) */
-void func_80114610(s32);                                        /* definition, 1 protos (0 unspecified); */
+s32 osSiDmaBusy(void);                                        /* definition, 2 protos (1 unspecified); */
+void __osResetGlobalIntMask(u32);                                        /* definition, 1 protos (0 unspecified); conflicts: arg-types; */
+s32 osEPiWriteIo(Struct_D_801342D0*,s32,s32);  /* wave181w1 v8: definition-literal (tranche-10 definition) */
+s32 osEPiReadIo(Struct_D_801342D0*,s32,s32*);  /* wave181w1 v8: definition-literal (tranche-10 definition) */
+void __osSetGlobalIntMask(s32);                                        /* definition, 1 protos (0 unspecified); */
 void osYieldThread(void);                                       /* definition, 1 protos (0 unspecified); */
 s32 bcmp(void*, void*, s32);                           /* modal-prototype, 1 protos (0 unspecified); */
 s32 func_801147D0(void*, u8*);                                  /* definition, 0 protos (0 unspecified); */

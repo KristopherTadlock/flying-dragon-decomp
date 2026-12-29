@@ -18,7 +18,7 @@ extern int osTvType;
 void func_8009BB2C(int arg0, int arg1, float arg2, float arg3) {
     (*((s32*)&D_8012242C)) = ((s32*)&D_80122430)[0] = 0;
     if (arg0 != 0) {
-        if (func_80104A50() != 11) {
+        if (osViGetCurrentMode() != 11) {
             D_80122428 = 1;
             ((s32*)&D_80123120)[0] = 0x802D4000;
             ((s32*)&D_80123120)[1] = 0x8036A000;
@@ -32,7 +32,7 @@ void func_8009BB2C(int arg0, int arg1, float arg2, float arg3) {
             osViSetSpecialFeatures(0x5A);
         }
     } else {
-        if (func_80104A50() != 2) {
+        if (osViGetCurrentMode() != 2) {
             D_80122428 = 0;
             ((s32*)&D_80123120)[0] = 0x803B5000;
             ((s32*)&D_80123120)[1] = 0x803DA800;

@@ -11,7 +11,7 @@
 
 
 
-void func_801130D4(char *arg0, char *arg1) {
+void alCSeqpNew(char *arg0, char *arg1) {
     char pad[16]; int temp;
     void *p;
     int i;
@@ -51,7 +51,7 @@ void func_801130D4(char *arg0, char *arg1) {
     }
     (*((s32*)((char*)(arg0)+0x64))) = 0;
     (*((s32*)((char*)(arg0)+0x68))) = 0;
-    func_801118AC(((char*)((char*)(arg0)+0x48)), alHeapAlloc(0, 0, temp, (*((s32*)((char*)(arg1)+0x4))), 0x1C), (*((s32*)((char*)(arg1)+0x4))));
+    __alEvtqNew(((char*)((char*)(arg0)+0x48)), alHeapAlloc(0, 0, temp, (*((s32*)((char*)(arg1)+0x4))), 0x1C), (*((s32*)((char*)(arg1)+0x4))));
     (*((s32*)((char*)(arg0)))) = 0;
     (*((void**)((char*)(arg0)+0x8))) = (void *)func_8011293C;
     (*((void**)((char*)(arg0)+0x4))) = arg0;

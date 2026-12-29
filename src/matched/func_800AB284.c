@@ -20,9 +20,9 @@ void func_800AB284(void) {
                 if (node == (*((char**)((char*)(&D_80200AD8)+0x4)))) {
                     (*((char**)((char*)(&D_80200AD8)+0x4))) = (*((char**)((char*)(node))));
                 }
-                func_80107D70(node);
+                __alUnlink(node);
                 if ((*((char**)((char*)(&D_80200AD8)+0x8))) != 0) {
-                    func_80107DA0(node, (*((char**)((char*)(&D_80200AD8)+0x8))));
+                    __alLink(node, (*((char**)((char*)(&D_80200AD8)+0x8))));
                 } else {
                     (*((char**)((char*)(&D_80200AD8)+0x8))) = node;
                     (*((char**)((char*)(node)))) = 0;

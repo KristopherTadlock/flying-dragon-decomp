@@ -87,7 +87,7 @@ void func_8010D030(void) {
 
 
 
-void func_8010D080(void) {
+void osPiGetAccess(void) {
     int x;
     if (D_801343D0 == 0) {
         func_8010D030_func_8010D080();
@@ -101,4 +101,4 @@ void func_8010D080(void) {
    local view this function was matched with. */
 
 
-void func_8010D0C4(void) { osSendMesg_func_8010D0C4(((char*)&D_8020EAC8), 0, 0); }
+void osPiRelAccess(void) { osSendMesg_func_8010D0C4(((char*)&D_8020EAC8), 0, 0); }

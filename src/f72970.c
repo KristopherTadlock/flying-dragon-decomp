@@ -3,17 +3,17 @@
 #include "globals.h"
 #include "prototypes.h"
 void func_8010EF90_func_80107DC4(s32*);
-s32 func_80108210_func_80107DFC();
-void func_80107D70_func_80107E90(char*);
-void func_80107DA0_func_80107E90(char*,char**);
-void func_80107D70_func_80107EC8(char*);
-void func_80107DA0_func_80107EC8(char*,char**);
+s32 __alInitSynth_func_80107DFC();
+void __alUnlink_func_80107E90(char*);
+void __alLink_func_80107E90(char*,char**);
+void __alUnlink_func_80107EC8(char*);
+void __alLink_func_80107EC8(char*,char**);
 
 /* Converted wave179 w1 tranche 9: local struct/extern views replaced
    by shared headers; unanchored/named fields via canonical unkXX or
    byte-offset exception views. Local prototypes kept. */
 
-void func_80107D70(char *arg0) {
+void __alUnlink(char *arg0) {
     if ((*((char**)((char*)(arg0)))) != 0) {
         (*((char**)((char*)((*((char**)((char*)(arg0)))))+0x4))) = (*((char**)((char*)(arg0)+0x4)));
     }
@@ -26,7 +26,7 @@ void func_80107D70(char *arg0) {
    by shared headers; unanchored/named fields via canonical unkXX or
    byte-offset exception views. Local prototypes kept. */
 
-void func_80107DA0(char *arg0, char **arg1) {
+void __alLink(char *arg0, char **arg1) {
     (*((char**)((char*)(arg0)))) = *arg1;
     (*((char**)((char*)(arg0)+0x4))) = (char *) arg1;
     if (*arg1 != 0) {
@@ -39,7 +39,7 @@ void func_80107DA0(char *arg0, char **arg1) {
    shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
 
-void func_80107DC4(s32 arg0) {
+void alClose(s32 arg0) {
     if (D_801342F0 != 0) {
         func_8010EF90_func_80107DC4(arg0);
         D_801342F0 = 0;
@@ -50,10 +50,10 @@ void func_80107DC4(s32 arg0) {
    shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
 
-void func_80107DFC(s32 *arg0, s32 *arg1) {
+void alInit(s32 *arg0, s32 *arg1) {
     if (D_801342F0 == 0) {
         D_801342F0 = arg0;
-        func_80108210_func_80107DFC(arg0, arg1);
+        __alInitSynth_func_80107DFC(arg0, arg1);
     }
 }
 void func_80107E30(void) {}
@@ -73,8 +73,8 @@ int func_80107E38(Struct_D_801342F0 *arg0, int arg1) {
 
  
 void func_80107E90(int a0,int a1){
-func_80107D70_func_80107E90(a1);
-func_80107DA0_func_80107E90(a1,a0+0x14);
+__alUnlink_func_80107E90(a1);
+__alLink_func_80107E90(a1,a0+0x14);
 }
 
 /* Converted wave179 w1 tranche 9: local struct/extern views replaced
@@ -87,8 +87,8 @@ void func_80107EC8(char *a0) {
     void *node;
     node = (*((void**)((char*)(a0)+0x14)));
     while (node != 0) {
-        func_80107D70_func_80107EC8(node);
-        func_80107DA0_func_80107EC8(node, ((char*)((char*)(a0)+0x4)));
+        __alUnlink_func_80107EC8(node);
+        __alLink_func_80107EC8(node, ((char*)((char*)(a0)+0x4)));
         node = (*((void**)((char*)(a0)+0x14)));
     }
 }
@@ -126,11 +126,11 @@ void func_80107F70(void) {}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f72970/alAudioFrame.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f72970/func_80108210.s")
+#pragma GLOBAL_ASM("asm/nonmatchings/f72970/__alInitSynth.s")
 
 /* Converted wave180 w1 tranche 10: local typedefs/externs replaced by
    shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
-int func_80108510(void) {
+int osAiGetLength(void) {
     return *(volatile u32 *)0xA4500004;
 }

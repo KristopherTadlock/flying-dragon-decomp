@@ -6,7 +6,7 @@ s32 func_8010E414_func_801065F4(char*,u16*,u8,u8);
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f709F0/osPfsChecker.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f709F0/func_80106328.s")
+#pragma GLOBAL_ASM("asm/nonmatchings/f709F0/__osPfsCheckInode.s")
 
 /* Converted wave182 w1 tranche 12: typed reconstruction; local
    struct layouts moved to proposals/structs-additions.diff,
@@ -38,7 +38,7 @@ s32 func_801065F4(Struct_801065F4Pfs *pfs, Struct_801065F4U page, Struct_801065F
 /* Converted wave182 w1 tranche 12: typed reconstruction; local
    struct layouts moved to proposals/structs-additions.diff,
    externs via shared headers. Local prototypes kept. */
-s32 func_80106BE0_func_80106790(Struct_80106790Pfs *, u16, s32, char *, char *, s32 *);
+s32 osPfsFindFile_func_80106790(Struct_80106790Pfs *, u16, s32, char *, char *, s32 *);
 s32 func_80106968_func_80106790(Struct_80106790Pfs *, Struct_80106790U *, u8, u8, Struct_80106790U *);
 s32 func_8010E414_func_80106790(Struct_80106790Pfs *, Struct_80106790U *, u8, u8);
 s32 __osPfsReadRam_func_80106790();
@@ -56,7 +56,7 @@ s32 osPfsDeleteFile(Struct_80106790Pfs *pfs, u16 arg1, s32 arg2, char *arg3, cha
     if (arg1 == 0 || arg2 == 0) {
         return 5;
     }
-    ret = func_80106BE0_func_80106790(pfs, arg1, arg2, arg3, arg4, &fileNo);
+    ret = osPfsFindFile_func_80106790(pfs, arg1, arg2, arg3, arg4, &fileNo);
     if (ret != 0) {
         return ret;
     }

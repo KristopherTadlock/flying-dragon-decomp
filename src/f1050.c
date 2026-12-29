@@ -12,7 +12,7 @@ s32 osRecvMesg_func_800966C8(Struct_D_80129F40*,s32*,s32);
 s32 osRecvMesg_func_80096730(Struct_D_80129F40*,s32*,s32);
 s32 osSetIntMask_func_80096730();
 void osInvalDCache_func_80096730(s32, s32);
-int func_80102310_func_80096730(Struct_80102310S*, int, int, int, int, int, int);
+int osPiStartDma_func_80096730(Struct_80102310S*, int, int, int, int, int, int);
 void func_801223E8_func_800972F4(s32);
 f32 sqrtf_func_8009746C(f32);
 f32 cosf_func_8009746C(f32);
@@ -128,7 +128,7 @@ int func_80096730(int a0, int a1, int a2) {
             a2++;
         }
         osInvalDCache_func_80096730(a1, a2);
-        func_80102310_func_80096730(buf, 0, 0, a0, a1, a2, &D_80181D98);
+        osPiStartDma_func_80096730(buf, 0, 0, a0, a1, a2, &D_80181D98);
         osRecvMesg_func_80096730(&D_80181D98, 0, 1);
     }
     return osSetIntMask_func_80096730(v);

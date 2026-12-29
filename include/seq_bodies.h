@@ -7,10 +7,10 @@
  * data_segments.h (wave 184); this header types what follows them.
  *
  * Correction to earlier docs: the format is ALSeq, not ALCSeq.  The
- * player is created by alSeqpNew-like func_801096C0 (matched
+ * player is created by alSeqpNew-like alSeqpNew (matched
  * func_800AB7E0) and sequences are started with alSeqNew func_8010A05C
  * (matched func_800AB9B4).  Grammar, from __alSeqNextEvent
- * func_80109D64 / __alSeqGetVarLen func_80109D04 / __alSeqGetByte
+ * __alSeqNextEvent / __alSeqGetVarLen func_80109D04 / __alSeqGetByte
  * func_80109C40:
  *
  *   track   := (delta_vlq event)*  -- delta precedes every event,

@@ -5,7 +5,7 @@
 void func_8010ECC0_func_8010EBF0(s32, u8);
 void func_8010ED84_func_8010EBF0(int, Struct_8010ED84O*);
 s32 osRecvMesg_func_8010EBF0(Struct_D_80129F40*,s32*,s32);
-s32 func_8010DA00_func_8010EBF0(s32, void*);
+s32 __osSiRawStartDma_func_8010EBF0(s32, void*);
 
 /* Converted wave179 w1 tranche 9: local struct/extern views replaced
    by shared headers; unanchored/named fields via canonical unkXX or
@@ -22,9 +22,9 @@ int local;
 char s[4];
 D_801343F4=250;
 func_8010ECC0_func_8010EBF0(a1,0);
-func_8010DA00_func_8010EBF0(1,((char*)&D_8020FDB0));
+__osSiRawStartDma_func_8010EBF0(1,((char*)&D_8020FDB0));
 osRecvMesg_func_8010EBF0(a0,&local,1);
-saved=func_8010DA00_func_8010EBF0(0,((char*)&D_8020FDB0));
+saved=__osSiRawStartDma_func_8010EBF0(0,((char*)&D_8020FDB0));
 osRecvMesg_func_8010EBF0(a0,&local,1);
 func_8010ED84_func_8010EBF0(a1,&s);
 if(((*((u8*)((char*)(&(s))+0x2)))&1)&&((*((u8*)((char*)(&(s))+0x2)))&2))return 2;

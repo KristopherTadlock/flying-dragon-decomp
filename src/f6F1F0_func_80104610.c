@@ -9,7 +9,7 @@ s32 osSpGetStatus_func_80104610(void);
    byte-offset exception views. Local prototypes kept. */
 
 
-int func_80104610(char *arg0) {
+int osSpTaskYielded(char *arg0) {
     int v;
     int r;
     v = osSpGetStatus_func_80104610();
@@ -19,8 +19,8 @@ int func_80104610(char *arg0) {
         r = 0;
     }
     if (v & 0x80) {
-        (*((s32*)((char*)(arg0)+0x4))) |= r;
-        (*((s32*)((char*)(arg0)+0x4))) &= ~2;
+        ((OSTask *)arg0)->flags |= r;
+        ((OSTask *)arg0)->flags &= ~2;
     }
     return r;
 }

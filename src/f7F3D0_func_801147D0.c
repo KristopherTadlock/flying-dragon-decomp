@@ -3,9 +3,9 @@
 #include "globals.h"
 #include "prototypes.h"
 s32 osRecvMesg_func_801147D0(Struct_D_80129F40*,s32*,s32);
-s32 func_8010DA00_func_801147D0(s32, void*);
-void func_8010DB00_func_801147D0();
-s32 func_8010DB44_func_801147D0(void);
+s32 __osSiRawStartDma_func_801147D0(s32, void*);
+void osSiGetAccess_func_801147D0();
+s32 osSiRelAccess_func_801147D0(void);
 void func_80114970_func_801147D0(u8);
 void func_80114A40_func_801147D0(u8*,Struct_D_801295B8*);
 
@@ -30,12 +30,12 @@ int func_801147D0(void *a0, u8 *out) {
     result = 0;
     mask = 0;
     retries = 3;
-    func_8010DB00_func_801147D0();
+    osSiGetAccess_func_801147D0();
     do {
         func_80114970_func_801147D0(0);
-        result = func_8010DA00_func_801147D0(1, ((char*)&D_8020FDB0));
+        result = __osSiRawStartDma_func_801147D0(1, ((char*)&D_8020FDB0));
         osRecvMesg_func_801147D0(a0, &local38, 1);
-        result = func_8010DA00_func_801147D0(0, ((char*)&D_8020FDB0));
+        result = __osSiRawStartDma_func_801147D0(0, ((char*)&D_8020FDB0));
         osRecvMesg_func_801147D0(a0, &local38, 1);
         func_80114A40_func_801147D0(&var37, buf);
         for (i = 0; i < D_8020E921; i++) {
@@ -53,7 +53,7 @@ int func_801147D0(void *a0, u8 *out) {
             mask |= 1 << i;
         }
     }
-    func_8010DB44_func_801147D0();
+    osSiRelAccess_func_801147D0();
     *out = mask;
     return result;
 }

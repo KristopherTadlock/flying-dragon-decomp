@@ -11,7 +11,7 @@
 
 
 
-void func_801096C0(char *arg0, char *arg1) {
+void alSeqpNew(char *arg0, char *arg1) {
     char buf[16]; s32 sp2C;
     char *node;
     s32 pad1; s32 pad2; s32 i;
@@ -47,9 +47,9 @@ void func_801096C0(char *arg0, char *arg1) {
     }
     (*((s32*)((char*)(arg0)+0x64))) = 0;
     (*((s32*)((char*)(arg0)+0x68))) = 0;
-    func_801118AC(((char*)((char*)(arg0)+0x48)), alHeapAlloc(0, 0, sp2C, (*((s32*)((char*)(arg1)+0x4))), 0x1C), (*((s32*)((char*)(arg1)+0x4))));
+    __alEvtqNew(((char*)((char*)(arg0)+0x48)), alHeapAlloc(0, 0, sp2C, (*((s32*)((char*)(arg1)+0x4))), 0x1C), (*((s32*)((char*)(arg1)+0x4))));
     (*((s32*)((char*)(arg0)))) = 0;
-    (*((void**)((char*)(arg0)+0x8))) = func_801090AC;
+    (*((void**)((char*)(arg0)+0x8))) = __alSeqpHandler;
     (*((void**)((char*)(arg0)+0x4))) = arg0;
     func_80113260((*((void**)&D_801342F0)), arg0);
 }

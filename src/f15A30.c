@@ -7,32 +7,32 @@ void osCreateMesgQueue_func_800AAE30(char*,s32,s32);
 void alHeapInit_func_800AAE30(char*,s32,s32);
 void* alHeapAlloc_func_800AAE30(s32,s32,char*,u32,u32);
 s32 osAiSetFrequency_func_800AAE30(u32);
-void func_80107DFC_func_800AAE30(s32*, s32*);
+void alInit_func_800AAE30(s32*, s32*);
 void func_800AAFF0_func_800AB18C(void);
 void* alHeapAlloc_func_800AB18C(s32,s32,char*,u32,u32);
-void func_80107DA0_func_800AB18C(char*,char**);
-void func_80107D70_func_800AB284(char*);
-void func_80107DA0_func_800AB284(char*,char**);
+void __alLink_func_800AB18C(char*,char**);
+void __alUnlink_func_800AB284(char*);
+void __alLink_func_800AB284(char*,char**);
 void func_800AB350_func_800AB78C(void);
 void osCreateThread_func_800AB78C(Struct_D_8013431C*,s32,s32,s32,s32,s32);
 void osStartThread_func_800AB78C(Struct_D_80134320*);
 void func_800AB6E4_func_800AB7E0(s32);
 s32 func_80096730_func_800AB7E0(s32, s32, s32);
 void* alHeapAlloc_func_800AB7E0(s32,s32,char*,u32,u32);
-void func_801096C0_func_800AB7E0(char*,char*);
+void alSeqpNew_func_800AB7E0(char*,char*);
 void func_80109934_func_800AB7E0(void*, s32);
 void func_80109A38_func_800AB7E0(char*,s32);
-void func_80109A80_func_800AB7E0(char*,s32);
+void alSeqpSetBank_func_800AB7E0(char*,s32);
 void func_800ABA5C_func_800AB910(void);
 s32 func_80096730_func_800AB910(s32, s32, s32);
-void func_80109AC0_func_800AB9B4(char*,s16);
+void alSeqpSetVol_func_800AB9B4(char*,s16);
 void alSeqNew_func_800AB9B4(void*, void*);
-void func_8010A5C0_func_800AB9B4(char*, s32);
-s32 func_8010A600_func_800AB9B4(char*);
-void func_80109AC0_func_800ABA28(char*,s16);
-s32 func_8010A600_func_800ABA28(char*);
-void func_801085D0_func_800ABA5C(char*);
-s32 func_8010A630_func_800ABA80(char*);
+void alSeqpSetSeq_func_800AB9B4(char*, s32);
+s32 alSeqpPlay_func_800AB9B4(char*);
+void alSeqpSetVol_func_800ABA28(char*,s16);
+s32 alSeqpPlay_func_800ABA28(char*);
+void alSeqpStop_func_800ABA5C(char*);
+s32 alSeqpGetState_func_800ABA80(char*);
 void* alHeapAlloc_func_800ABAA4(s32,s32,char*,u32,u32);
 s32 func_8010AC14_func_800ABAA4();
 void func_8010ADF0_func_800ABD30(Struct_8010ADF0S*, short);
@@ -78,7 +78,7 @@ void func_800AAE30(void) {
     D_80200888.unk1C = 1;
     D_80200888.unk14 = ((char*)&D_801841F0);
     D_80200888.unk20 = 0;
-    func_80107DFC_func_800AAE30(&D_80200838, &D_80200888);
+    alInit_func_800AAE30(&D_80200838, &D_80200888);
     (*((u8*)&D_80200AD8)) = 0;
 }
 
@@ -102,7 +102,7 @@ void *func_800AB18C(Struct_D_80200AD8 **arg0) {
         (*((s32*)((char*)(((char*)&D_80200AE8+(0)*20))))) = 0;
         for (i = 0; i < 30; i++) {
             q = ((char*)&D_80200AE8 + (i) * 20);
-            func_80107DA0_func_800AB18C(((char*)&D_80200AFC + (i) * 20), q);
+            __alLink_func_800AB18C(((char*)&D_80200AFC + (i) * 20), q);
             (*((s32*)((char*)(((char*)&D_80200AE8+(i)*20))+0x10))) = alHeapAlloc_func_800AB18C(0, 0, ((char*)&D_801841F0), 1, 0x1000);
         }
         (*((s32*)((char*)(((char*)&D_80200AE8+(i)*20))+0x10))) = alHeapAlloc_func_800AB18C(0, 0, ((char*)&D_801841F0), 1, 0x1000);
@@ -129,9 +129,9 @@ void func_800AB284(void) {
                 if (node == (*((char**)((char*)(&D_80200AD8)+0x4)))) {
                     (*((char**)((char*)(&D_80200AD8)+0x4))) = (*((char**)((char*)(node))));
                 }
-                func_80107D70_func_800AB284(node);
+                __alUnlink_func_800AB284(node);
                 if ((*((char**)((char*)(&D_80200AD8)+0x8))) != 0) {
-                    func_80107DA0_func_800AB284(node, (*((char**)((char*)(&D_80200AD8)+0x8))));
+                    __alLink_func_800AB284(node, (*((char**)((char*)(&D_80200AD8)+0x8))));
                 } else {
                     (*((char**)((char*)(&D_80200AD8)+0x8))) = node;
                     (*((char**)((char*)(node)))) = 0;
@@ -194,7 +194,7 @@ void func_800AB7E0(u8 arg0) {
     (D_802008B0.unk14) = 0;
     (D_802008B0.unk18) = 0;
     (D_802008B0.unk9) = 0;
-    func_801096C0_func_800AB7E0(((char*)&D_802008D0), &D_802008B0);
+    alSeqpNew_func_800AB7E0(((char*)&D_802008D0), &D_802008B0);
     p = &(((Struct_D_801297E4*)&D_801297E4)[arg0]);
     func_800AB6E4_func_800AB7E0((p->unk8));
     func_80109A38_func_800AB7E0((*((s32*)&D_801295B8)), (p->unk8));
@@ -202,7 +202,7 @@ void func_800AB7E0(u8 arg0) {
     (*((char**)&D_801295B4)) = alHeapAlloc_func_800AB7E0(0, 0, ((char*)&D_801841F0), 1, size);
     func_80096730_func_800AB7E0((p->unk0), (*((char**)&D_801295B4)), size);
     func_80109934_func_800AB7E0((*((char**)&D_801295B4)), (p->unkC));
-    func_80109A80_func_800AB7E0(((char*)&D_802008D0), (*((s32*)((char*)(D_801295B4)+0x4))));
+    alSeqpSetBank_func_800AB7E0(((char*)&D_802008D0), (*((s32*)((char*)(D_801295B4)+0x4))));
 }
 
 /* Converted wave179 w1 tranche 9: local struct/extern views replaced
@@ -241,10 +241,10 @@ s32 func_800AB9B4(void) {
     if ((*((s32*)((char*)(&D_802008D0)+0x2C))) != 0) {
         return 0;
     }
-    func_80109AC0_func_800AB9B4(((char*)&D_802008D0), 0x6590);
+    alSeqpSetVol_func_800AB9B4(((char*)&D_802008D0), 0x6590);
     alSeqNew_func_800AB9B4(&D_80200950, D_80200A48);
-    func_8010A5C0_func_800AB9B4(((char*)&D_802008D0), &D_80200950);
-    func_8010A600_func_800AB9B4(((char*)&D_802008D0));
+    alSeqpSetSeq_func_800AB9B4(((char*)&D_802008D0), &D_80200950);
+    alSeqpPlay_func_800AB9B4(((char*)&D_802008D0));
     return 1;
 }
 
@@ -256,8 +256,8 @@ s32 func_800AB9B4(void) {
 
 
 int func_800ABA28(void) {
-    func_80109AC0_func_800ABA28(((s32*)&D_802008D0), 0x6590);
-    return func_8010A600_func_800ABA28(((s32*)&D_802008D0));
+    alSeqpSetVol_func_800ABA28(((s32*)&D_802008D0), 0x6590);
+    return alSeqpPlay_func_800ABA28(((s32*)&D_802008D0));
 }
 
 /* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
@@ -265,7 +265,7 @@ int func_800ABA28(void) {
 
 
 void func_800ABA5C(void) {
-    func_801085D0_func_800ABA5C(&D_802008D0);
+    alSeqpStop_func_800ABA5C(&D_802008D0);
 }
 
 /* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
@@ -273,7 +273,7 @@ void func_800ABA5C(void) {
 
 
 int func_800ABA80(void) {
-    return func_8010A630_func_800ABA80(&D_802008D0);
+    return alSeqpGetState_func_800ABA80(&D_802008D0);
 }
 
 /* Converted wave178 w1 tranche 8: local typedefs/externs replaced by

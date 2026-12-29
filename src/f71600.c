@@ -11,7 +11,7 @@ s32 func_8010EB70_func_80106A00(char*,u8);
 /* Converted wave182 w1 tranche 12: typed reconstruction; local
    struct layouts moved to proposals/structs-additions.diff,
    externs via shared headers. Local prototypes kept. */
-s32 func_80106A00(Struct_80106A00Pfs *pfs, s32 fileNo, Struct_80106A00State *state) {
+s32 osPfsFileState(Struct_80106A00Pfs *pfs, s32 fileNo, Struct_80106A00State *state) {
      s32 ret; s32 count; Struct_80106A00U table[128]; Struct_80106A00Dir dir; Struct_80106A00U page; s32 bank;
     if (fileNo >= pfs->unk50 || fileNo < 0) {
         return 5;

@@ -7,5 +7,5 @@
 
 
 int func_800ABA80(void) {
-    return func_8010A630(&D_802008D0);
+    return alSeqpGetState(&D_802008D0);
 }

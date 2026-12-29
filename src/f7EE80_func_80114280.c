@@ -11,7 +11,7 @@ void __osRestoreInt_func_80114280(s32);
 
 
 
-void func_80114280(unsigned int mask) {
+void __osResetGlobalIntMask(unsigned int mask) {
     register int s;
     s = __osDisableInt_func_80114280();
     __osGlobalIntMask &= ~(mask & ~0x401);

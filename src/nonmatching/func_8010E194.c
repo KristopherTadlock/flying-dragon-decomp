@@ -2,7 +2,7 @@
  *
  * __osPfsGetId [tentative identification,
  * docs/libultra-identification.md]
- * s32 func_8010E194(OSPfsView *pfs)
+ * s32 __osPfsGetId(OSPfsView *pfs)
  * (prototype: include/prototypes.h, unspecified.)
  *
  * Reads and validates a controller-pak ID page. If pfs->unk65 is
@@ -10,7 +10,7 @@
  * via func_8010E940 (ram read) and verifies its checksums with
  * func_8010DBE4 (__osPfsCheckSum) against the stored sums at
  * id+0x1C/+0x1E. On mismatch, func_8010E030(pfs, id) decides:
- * error 10 rebuilds the ID via func_8010DCE0 (repair) into a
+ * error 10 rebuilds the ID via __osPfsRepairId (repair) into a
  * second buffer, other errors return, 0 keeps the read ID. If bit
  * 0 of the u16 at id+0x18 is clear the ID is repaired again
  * (in place if it came from the repair buffer, as in the asm) and
@@ -40,7 +40,7 @@ typedef struct {
 } OSPfsView;
 
 #ifdef NON_MATCHING
-s32 func_8010E194(OSPfsView *pfs) {
+s32 __osPfsGetId(OSPfsView *pfs) {
     u8 id[0x20];
     u8 repaired[0x20];
     u8 *cur = id;
@@ -61,7 +61,7 @@ s32 func_8010E194(OSPfsView *pfs) {
     if (sum != *(u16 *)(id + 0x1C) || invSum != *(u16 *)(id + 0x1E)) {
         ret = func_8010E030((char *)pfs, (char *)id);
         if (ret == 10) {
-            ret = func_8010DCE0((char *)pfs, (char *)id, (char *)repaired);
+            ret = __osPfsRepairId((char *)pfs, (char *)id, (char *)repaired);
             if (ret != 0) {
                 return ret;
             }
@@ -71,7 +71,7 @@ s32 func_8010E194(OSPfsView *pfs) {
         }
     }
     if ((*(u16 *)(cur + 0x18) & 1) == 0) {
-        ret = func_8010DCE0((char *)pfs, (char *)cur, (char *)repaired);
+        ret = __osPfsRepairId((char *)pfs, (char *)cur, (char *)repaired);
         if (ret != 0) {
             return ret;
         }
@@ -92,5 +92,5 @@ s32 func_8010E194(OSPfsView *pfs) {
     return func_8010E940(pfs->chan, pfs->bank, 7, pfs->label);
 }
 #else
-#pragma GLOBAL_ASM("asm/nonmatchings/f786B0/func_8010E194.s")
+#pragma GLOBAL_ASM("asm/nonmatchings/f786B0/__osPfsGetId.s")
 #endif

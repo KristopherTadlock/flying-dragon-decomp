@@ -5,6 +5,6 @@
 #include "globals.h"
 #include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
-int func_80108510(void) {
+int osAiGetLength(void) {
     return *(volatile u32 *)0xA4500004;
 }

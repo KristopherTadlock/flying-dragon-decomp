@@ -7,7 +7,7 @@
 
 
 
-void func_8010DB00(void) {
+void osSiGetAccess(void) {
     int sp1C;
     if (D_801343E0 == 0) {
         func_8010DAB0();

@@ -6,7 +6,7 @@
 /* Converted wave179 w1 tranche 9: local typedefs/externs replaced by
    shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
-f64 func_80110780(f64 x, int n) {
+f64 ldexp(f64 x, int n) {
     if (n) {
         x *= (f64)(1 << n);
     }
@@ -16,7 +16,7 @@ f64 func_80110780(f64 x, int n) {
 /* Converted wave179 w1 tranche 9: local typedefs/externs replaced by
    shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
-double func_801107A8(double x, int *e) {
+double frexp(double x, int *e) {
     double y;
     *e = 0;
     if (x == 0.0) return x;

@@ -2,12 +2,12 @@
 #include "structs.h"
 #include "globals.h"
 #include "prototypes.h"
-void func_80107D70_func_80112F60(char*);
-void func_80107DA0_func_80112F60(char*,char**);
+void __alUnlink_func_80112F60(char*);
+void __alLink_func_80112F60(char*,char**);
 void func_80111974_func_80113064(char*,s32);
 void func_80113064_func_801130D4(char*);
 void* alHeapAlloc_func_801130D4(s32,s32,char*,u32,u32);
-void func_801118AC_func_801130D4(char*,char*,s32);
+void __alEvtqNew_func_801130D4(char*,char*,s32);
 void func_8011293C_func_801130D4(void);
 void func_80113260_func_801130D4(char*,char*);
 
@@ -31,10 +31,10 @@ void func_80112F60(char *a0, char *a1)
         next = (*((Struct_D_80129F40**)((char*)(n))));
         if ((type == 0x16 || type == 0x17) && a1 == (*((void**)((char*)(n)+0x10)))) {
             (*((void (**)(void *))((char*)(a0)+0x78)))((*((void**)((char*)(n)+0x14))));
-            func_80107D70_func_80112F60(n);
+            __alUnlink_func_80112F60(n);
             if (next != 0)
                 (*((s32*)((char*)(next)+0x8))) += (*((s32*)((char*)(n)+0x8)));
-            func_80107DA0_func_80112F60(n, &(((char*)((char*)(a0)+0x48))[0]));
+            __alLink_func_80112F60(n, &(((char*)((char*)(a0)+0x48))[0]));
             if (type == 0x16)
                 (*((u8*)((char*)(a1)+0x37))) &= 0xFE;
             else
@@ -67,7 +67,7 @@ void func_80113064(char *arg0) {
 
 
 
-void func_801130D4(char *arg0, char *arg1) {
+void alCSeqpNew(char *arg0, char *arg1) {
     char pad[16]; int temp;
     void *p;
     int i;
@@ -107,7 +107,7 @@ void func_801130D4(char *arg0, char *arg1) {
     }
     (*((s32*)((char*)(arg0)+0x64))) = 0;
     (*((s32*)((char*)(arg0)+0x68))) = 0;
-    func_801118AC_func_801130D4(((char*)((char*)(arg0)+0x48)), alHeapAlloc_func_801130D4(0, 0, temp, (*((s32*)((char*)(arg1)+0x4))), 0x1C), (*((s32*)((char*)(arg1)+0x4))));
+    __alEvtqNew_func_801130D4(((char*)((char*)(arg0)+0x48)), alHeapAlloc_func_801130D4(0, 0, temp, (*((s32*)((char*)(arg1)+0x4))), 0x1C), (*((s32*)((char*)(arg1)+0x4))));
     (*((s32*)((char*)(arg0)))) = 0;
     (*((void**)((char*)(arg0)+0x8))) = (void *)func_8011293C_func_801130D4;
     (*((void**)((char*)(arg0)+0x4))) = arg0;

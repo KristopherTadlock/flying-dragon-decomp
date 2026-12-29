@@ -160,3 +160,55 @@ byte-identical ROM (SHA-1 5472fe1dcaaacaecba8d1bed8eab4a2146e58665).
 Asm-only renames were verified against locally renamed split-asm
 files (the form `make split` will emit from symbol_addrs.txt);
 split itself was not re-run in the scratch copy.
+
+## Wave187 tranche 3 (redo of the wave186 tranche lost to a /tmp clear)
+
+57 more functions renamed, same mechanism as wave184/185
+(`docs/renames.json` is the map, now 169 functions + 8 globals;
+inventory/registries/piece filenames keep address names).
+Selection: canonical libultra/libc names whose matched,
+NON_MATCHING or asm-documented bodies in this repo prove the
+semantics (hardware registers, message/event types, callers),
+plus tentative internal identifications from
+`docs/libultra-identification.md` now backed by matched bodies.
+
+Public: `osPiStartDma`, `osPiRawStartDma`, `osPiGetAccess`,
+`osPiRelAccess`, `osEPiRawStartDma`, `osEPiReadIo`, `osEPiWriteIo`,
+`osSiGetAccess`, `osSiRelAccess`, `osSiDmaBusy`, `osSpTaskYield`,
+`osSpTaskYielded`, `osSpTaskLoad`, `osSpTaskStartGo`, `osSpDmaBusy`,
+`osViGetCurrentMode`, `osContGetQuery`, `osPfsFileState`,
+`osPfsFindFile`, `osPfsFreeBlocks`, `osPfsNumFiles`, `osPfsInitPak`,
+`osPfsIsPlug`, `osAiGetLength`, `osAiSetNextBuffer`, `alInit`,
+`alClose`, `alSeqpNew`, `alCSeqpNew`, `alSeqpSetBank`,
+`alSeqpSetVol`, `alSeqpSetSeq`, `alSeqpPlay`, `alSeqpStop`,
+`alSeqpGetState`, and libc `frexp`/`ldexp` (matched bodies are
+the textbook mantissa/exponent split and rescale). The alSeqp
+setters/play/stop are identified by the event types they post to
+the player queue (13 set-seq, 14 set-bank, 15 play, 17 stop,
+10 set-volume) and their game callers; `osContGetQuery` is the
+wrapper that discards the connected-mask out-parameter of its
+internal helper.
+
+Internal: `__osViThread`, `__osViInit`, `__osTimerInterrupt`,
+`__osInsertTimer`, `__osSpRawStartDma`, `__osSiRawStartDma`,
+`__osContAddressCrc`, `__osContDataCrc`, `__osPfsCheckInode`,
+`__osPfsRepairId`, `__osPfsGetId`, `__osSetGlobalIntMask`,
+`__osResetGlobalIntMask`, `__alLink`, `__alUnlink`,
+`__alInitSynth`, `__alSeqpHandler`, `__alSeqNextEvent`,
+`__alEvtqNew`, `__alEvtqNextEvent`.
+
+Struct fields: `OSTask` (type/flags/ucode_boot/ucode_boot_size/
+ucode/ucode_size/ucode_data/ucode_data_size/dram_stack/
+dram_stack_size/output_buff/output_buff_size/data_ptr/data_size/
+yield_data_ptr/yield_data_size, 0x40 bytes) and `OSViContext`
+(state/retraceCount/framebuffer/mode/control/mq/msg/xScale/
+xScaleReg/yScale, 0x30 bytes) added to `include/structs.h` with
+proven offsets; osSpTaskYielded and osViGetCurrentMode use the
+named fields (inline casts, no locals, to keep IDO codegen
+byte-identical).
+
+Verification (wave187): gen_src regenerated, `make split` clean,
+and `make verify` byte-identical ROM
+(SHA-1 5472fe1dcaaacaecba8d1bed8eab4a2146e58665). Combined
+unchanged 1430/1862 C-matched (76.8%), 392424/843124 bytes
+(46.5%) + 39 asm-documented + 28 NON_MATCHING.

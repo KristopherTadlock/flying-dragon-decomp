@@ -7,7 +7,7 @@
 #include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
   
-s32 func_80106F30(char *arg0, s32 *arg1, s32 *arg2) {
+s32 osPfsNumFiles(char *arg0, s32 *arg1, s32 *arg2) {
     s32 i; s32 count; char local[32]; s32 ret;
     count = 0;
     if (((*((s32*)((char*)(arg0)))) & 1) == 0) return 5;
