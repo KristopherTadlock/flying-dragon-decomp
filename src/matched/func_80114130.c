@@ -1,38 +1,38 @@
-/* Wave181 w1: prototypes.h adopted (local prototypes dropped);
-   local typedefs/externs remain (not converted to shared
-   headers), so this file is piece-context only: gen_src
-   strips includes/duplicate typedefs and renames local types. */
-#include "prototypes.h"
-typedef struct Node { char pad[4]; int f4; void *f8; struct Node *fC; unsigned short f10; } Node;
-extern Node *D_80134320;
-extern Node *D_8013431C;
+/* Converted wave183 w1: typed reconstruction; canon struct/global
+   types and field accesses, local layouts in
+   proposals/structs-additions.diff, externs via shared headers.
+   Local prototypes kept. */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+#include "prototypes.h"  /* wave183 w1: local prototypes dropped */
 
 
 
 
-void func_80114130(Node *a0) {
+void func_80114130(Struct_D_80134320 *a0) {
     register int s;
-    register Node *cur;
-    register Node *next;
+    register Struct_D_80134320 *cur;
+    register Struct_D_80134320 *next;
     s = func_8010B2F0();
     if (!a0) {
         a0 = D_80134320;
-    } else if (a0->f10 != 1) {
-        func_8010B330(a0->f8, a0);
+    } else if (a0->unk10 != 1) {
+        func_8010B330(a0->unk8, a0);
     }
-    if (D_8013431C == a0) {
-        D_8013431C = D_8013431C->fC;
+    if ((Struct_D_80134320*)D_8013431C == a0) {
+        D_8013431C = *(void**)&((Struct_D_80134320*)D_8013431C)->unkC;
     } else {
-        cur = D_8013431C;
-        if (cur->f4 != -1) {
+        cur = (Struct_D_80134320*)D_8013431C;
+        if (cur->unk4 != -1) {
             do {
-                next = cur->fC;
+                next = *(Struct_D_80134320**)&cur->unkC;
                 if (next == a0) {
-                    cur->fC = a0->fC;
+                    *(void**)&cur->unkC = *(void**)&a0->unkC;
                     break;
                 }
                 cur = next;
-            } while (cur->f4 != -1);
+            } while (cur->unk4 != -1);
         }
     }
     if (a0 == D_80134320) {

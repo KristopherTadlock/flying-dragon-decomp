@@ -864,24 +864,21 @@ void func_800DED84(void) {
     ((u8*)((char*)(D_8020AD60)+0x2BC))[0] = x;
 }
 
-/* Wave181 w1: prototypes.h adopted (local prototypes dropped);
-   local typedefs/externs remain (not converted to shared
-   headers), so this file is piece-context only: gen_src
-   strips includes/duplicate typedefs and renames local types. */
-       
-struct S_func_800DEDE8 { s8 pad0[4]; s16 f4; s8 pad1[0x26-6]; u8 f26; s8 pad2[0x35-0x27]; u8 f35; s8 pad3[0xEC-0x36]; s32 fEC; };
-extern struct S_func_800DEDE8 * volatile D_8020AD64_func_800DEDE8; extern s32 D_8020AD5C_func_800DEDE8; extern struct S_func_800DEDE8 *D_8020AD68_func_800DEDE8;
-extern struct S_func_800DEDE8 *D_8020AD78_func_800DEDE8; extern struct S_func_800DEDE8 *D_8020AD74_func_800DEDE8;
- 
-void func_800DEDE8_func_800DEDE8(void){u8 b[2]; u8 *a[2]; struct S_func_800DEDE8 *s; s16 v0;
- func_800F53E0_func_800DEDE8(D_8020AD5C_func_800DEDE8,D_8020AD64_func_800DEDE8,&D_8020AD64_func_800DEDE8);
- s=D_8020AD64_func_800DEDE8; if(s->f35&0xC)return; v0=s->f4;
+/* Converted wave183 w1: typed reconstruction; canon struct/global
+   types and field accesses, local layouts in
+   proposals/structs-additions.diff, externs via shared headers.
+   Local prototypes kept. */
+
+
+void func_800DEDE8(void){u8 b[2]; u8 *a[2]; Struct_8020B780 *s; s16 v0;
+ func_800F53E0_func_800DEDE8((s32)D_8020AD5C,(*(Struct_8020B780*volatile*)&D_8020AD64),&D_8020AD64);
+ s=(*(Struct_8020B780*volatile*)&D_8020AD64); if(s->unk35&0xC)return; v0=s->unk4;
  if(v0>=0x20&&v0<0x5E)return;
  if(!(v0==0x145||v0==0x106||v0<0xC0||v0<0x100))return;
- a[0]=(u8*)D_8020AD68_func_800DEDE8->fEC+v0; a[1]=(u8*)D_8020AD78_func_800DEDE8->fEC+D_8020AD74_func_800DEDE8->f4;
+ a[0]=(u8*)D_8020AD68->unkEC+v0; a[1]=(u8*)D_8020AD78->unkEC+D_8020AD74->unk4;
  if(*a[0]&2)return; if(*a[1]&4)return;
- b[0]=D_8020AD64_func_800DEDE8->f26; b[1]=D_8020AD64_func_800DEDE8->f35; func_800F558C_func_800DEDE8();
- D_8020AD64_func_800DEDE8->f26=b[0]; D_8020AD64_func_800DEDE8->f35=b[1];}
+ b[0]=(*(Struct_8020B780*volatile*)&D_8020AD64)->unk26; b[1]=(*(Struct_8020B780*volatile*)&D_8020AD64)->unk35; func_800F558C_func_800DEDE8();
+ (*(Struct_8020B780*volatile*)&D_8020AD64)->unk26=b[0]; (*(Struct_8020B780*volatile*)&D_8020AD64)->unk35=b[1];}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f436B0/func_800DEEFC.s")
 

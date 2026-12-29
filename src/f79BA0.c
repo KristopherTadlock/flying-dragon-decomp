@@ -6,7 +6,7 @@ s32 func_801114F0_func_8010EFA0(char*,s32,s32);
 u32* func_80111524_func_8010EFA0(char*,s32,s32,s32,s32);
 void func_80114B10_func_8010EFA0(char*,s32,s32,s32);
 s32 func_8010F7E0_func_8010EFE4(char*,s32,s32);
-u32* func_8010F810_func_8010EFE4(void*, s32, u32, s32, u32*);
+u32 * func_8010F810_func_8010EFE4(Struct_8010F810A*, s32, u32, s32, u32*);
 void func_80114B10_func_8010EFE4(char*,s32,s32,s32);
 s32 func_801113E0_func_8010F038(char*,s32,s32);
 s32* func_80111410_func_8010F038(Struct_D_801343C0*,s32,s32,s32,s32*);

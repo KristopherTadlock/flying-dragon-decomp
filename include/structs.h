@@ -2571,4 +2571,12 @@ typedef struct Struct_80112020S { char pad[0x60]; Struct_80112020Entry *f60; } S
 typedef struct Struct_80114BD8Acmd { u32 w0; u32 w1; } Struct_80114BD8Acmd;
 typedef struct Struct_80114BD8Fx { s16 f0; s16 f2; char pad[0x24]; void *f28; s32 f2C; } Struct_80114BD8Fx;
 typedef struct Struct_80114E18A { char pad[0x14]; s32 unk14; s32 unk18; s32 unk1C; } Struct_80114E18A;
+typedef struct Struct_800C8CD8B { char pad8[8]; f32 f8; f32 fC; f32 f10; char pad14[8]; u16 f1C; u16 f1E; u16 f20; u16 f22; } Struct_800C8CD8B;
+typedef struct Struct_800C8CD8A { char pad14[0x14]; s32 f14; char pad20[8]; f32 f20; char pad34[0x10]; f32 f34; f32 f38; f32 f3C; char pad70[0x30]; s32 f70; struct Struct_800C8CD8B *f74; } Struct_800C8CD8A;
+typedef struct Struct_800C8CD8S16 { s16 x; s16 y; s16 z; } Struct_800C8CD8S16;
+typedef struct Struct_800C8CD8V { f32 x; f32 y; f32 z; s32 w; } Struct_800C8CD8V;
+typedef struct Struct_800F13E8S { f32 d; u8 *p; u8 a; u8 b; u8 c; } Struct_800F13E8S;
+typedef struct Struct_80104F60S { s32 unk0; s32 unk4; s32 unk8; s32 unkC; } Struct_80104F60S;
+typedef union Struct_80104F60Pair { s64 ll; struct { s32 unk0; s32 unk4; } w; } Struct_80104F60Pair;
+typedef struct Struct_80102310S { short f0;char f2;char pad;int f4;int f8;int fC;int f10;int f14; } Struct_80102310S;
 #endif

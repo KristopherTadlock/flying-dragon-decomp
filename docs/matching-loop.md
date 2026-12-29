@@ -1091,3 +1091,101 @@ main bulk 0x80e00-0x8d020 is RSP microcode text.
 Mid-band/overlay0/libultra-confident permuter
 mostly invariant, small gains. Candidates
 wave182-w1..w6.tar.gz.
+
+Wave 183 (2026-12-28/29): 0 exact (6th consecutive
+zero — STOP RULE TRIGGERED, see blocker analysis
+below). Combined unchanged 1429/1862 C-matched
+(76.7%), 391388/843124 bytes (46.4%) + 39
+asm-documented (5908B). Header conversion
+COMPLETE: final pool 10/10 exact (canon struct
+forms collapsed diffs 46..241 to 0), 1017/1017
+converted, pool 0; prototypes.h v10 (21
+definition-literal entries), adoption 794, 41
+exceptions (40 known + func_80106790); structs
++8, undefined_syms D_80000300/30C/31C added;
+ROM byte-identical. Data step 3: jump-table carve
+validated (131 tables, simulated split
+reassembles byte-identical, classes A56/B3/C8/D18,
+tables-only carve except B), credits descriptor
+typed (spawn tick, not y), audio S1 53 sequences
++ 32 B1 banks/579 ADPCM sounds decoded
+(docs/jump-table-carve-validation.md,
+credits-descriptor.md, audio-b1-s1-headers.md;
+note wave181 jump-tables.md/strings-charset.md/
+asset-directory.md live only in wave181 archives,
+superseded by carve-validation doc). Switch-heavy
+jump-table owners: 0 exact, gains A5460 109->104,
+ov1 4D404 202->137 (case3 break ret=0), D7B60
+223->213; D055C masked2 invariant (a2 live across
+calls, TU/IPA suspected); ov1 68E74 seed semantics
+corrected (jt-exact form bd70). Overlay4
+func_803B1C00 bd101/masked45 plateau stands.
+TU permuter: auxbus FEB0 24 stands, FFDC
+439->410 honest/406 flagged; envmixer run cut
+short by infrastructure error (archive checkpoint
+only). Closers-in-TU-context workstream BLOCKED
+(execution-risk refusal, no work done) — untested,
+not exhausted. Candidates wave183-w1..w6.tar.gz
+(w2 BLOCKED placeholders, w4 checkpoint).
+
+## Phase-3 blocker analysis (stop rule, 2026-12-29)
+
+Six consecutive zero-exact waves (178-183) with
+every unmatched function in every segment having
+had a dedicated pass (untouched pools exhausted
+waves 176/179) triggers the phase-3 stop rule.
+Loop stopped pending Michael's direction; no
+wave 184 dispatched.
+
+State: 1429/1862 C-matched (76.7%), 391388/843124
+bytes (46.4%) + 39 asm-documented (5908B, GLOBAL_ASM,
+permanent, counted separately). Per segment: main
+1017/1322 (225928B), overlay1 292/394 (115452B),
+overlay0 90/115 (27368B), overlay5 14/14,
+character 16/16, overlay4 0/1. Remaining 433 not
+C-matched, ~394 C-matchable after asm-documented.
+Phase 3 (waves 159-183) added 16 exact functions /
+10508 bytes over the wave-158 state, plus libultra
+identification (82 region functions: 31 confident /
+49 tentative / 2 game code), asm-documented
+integration, complete shared-header conversion
+(1017/1017) + prototypes adoption (794, 41
+exceptions), and data decoding (~90% asset
+directory, jump tables/credits/audio typed).
+
+IDO version verdict (wave 159, decisive negative):
+~32 plateaus x 5.3/6.2/7.1, 0 exact, 6.2/7.1 never
+beat 5.3; re-fingerprint 144 matched: 115/144
+exact under 6.2, 116/144 under 7.1. IDO 5.3 all
+segments; do not re-run version sweeps.
+
+Why the tail resists: (1) coloring plateaus
+(<=40 diffs, ~30 functions) invariant under flag
+sweeps, pragmas, decl/case order, permuter at
+5-9k variants/function (~10x prior hill budgets),
+and IDO version change — original source structure
+or TU/IPA context differs from any candidate form
+tried. (2) TU/IPA-bound audio code (audiocore
+masked6, auxbus FEB0 24/FFDC 410, envmixer,
+seqplayer/cseq handlers): static-callee IPA
+coloring depends on whole-TU definition order and
+param declaration order; exhaustive param-order
+search (~31k compiles) closed that lever.
+(3) Large structural functions (9D6C4 8424B,
+F5A8C 6132B, FFA98 4456B, A7708 4392B bd1619,
+ov1 4D9B0 masked103, 36554 masked600): seeds are
+semantically approximate; exact needs true
+original structure, not local search. (4) Closers
+in TU context — the one lever not yet tested —
+was blocked by an execution-risk refusal in
+wave 183, not by evidence.
+
+Options for Michael: (a) authorize closers-in-TU-
+context redo (needs the execution-risk approval
+path resolved); (b) targeted TU-closure pushes
+(audiocore closure nets +5 funcs/1328B if masked6
+falls); (c) accept NON_MATCHING/readability phase
+for the tail; (d) data-extraction phase (jump-
+table carve into build, graphics/model format);
+(e) publish decision (repo/visibility) — still
+gated on full C recompile per his 2026-12-25 rule.

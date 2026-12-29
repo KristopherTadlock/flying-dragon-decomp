@@ -38,7 +38,6 @@ s32 func_800D04A8_func_800F1BDC(void);
 s32 func_800ED978_func_800F1BDC();
 s32 func_800D04A8_func_800F1DD8(void);
 s32 func_800ED978_func_800F1DD8();
-s32 func_80098BAC_func_800F2DB0(s32);
 
 /* Converted wave180 w1 tranche 10: local struct/extern views replaced
    by shared headers; unanchored/named fields via canonical unkXX or
@@ -554,58 +553,47 @@ s32 func_800F12B0(void) {
     return 1;
 }
 
-/* Wave181 w1: prototypes.h adopted (local prototypes dropped);
-   local typedefs/externs remain (not converted to shared
-   headers), so this file is piece-context only: gen_src
-   strips includes/duplicate typedefs and renames local types. */
-   
-struct A_func_800F13E8 { char pad[6]; u8 f6; char pad2[0x42-7]; u8 f42; };
-struct A2_func_800F13E8 { char pad[0x42]; s16 f42; };
-struct B_func_800F13E8 { char pad[0x28]; f32 f28; char pad2[0x170-0x2C]; f32 f170; };
-struct C_func_800F13E8 { char pad[0xA4]; u8 *fA4; };
-extern struct A_func_800F13E8 *D_8020AD60_func_800F13E8;
-extern struct B_func_800F13E8 *D_8020AD5C_func_800F13E8;
-extern struct C_func_800F13E8 *D_8020AD68_func_800F13E8;
-extern s32 D_8020FED4_func_800F13E8;
-extern double D_801369E0_func_800F13E8;
+/* Converted wave183 w1: typed reconstruction; canon struct/global
+   types and field accesses, local layouts in
+   proposals/structs-additions.diff, externs via shared headers.
+   Local prototypes kept. */
 
 
 
 
-struct S_func_800F13E8 { f32 d; u8 *p; u8 a; u8 b; u8 c; };
-s32 func_800F13E8_func_800F13E8(void) {
-    struct S_func_800F13E8 s;
-    struct S_func_800F13E8 *q;
+s32 func_800F13E8(void) {
+    Struct_800F13E8S s;
+    Struct_800F13E8S *q;
     u8 c;
     q = &s;
     if (func_800D6020() != 0) {
         return 0;
     }
-    if (((struct A2_func_800F13E8 *)D_8020AD60_func_800F13E8)->f42 & 0x100) {
+    if (D_8020AD60->unk42 & 0x100) {
         q->b = 0;
-    } else if (D_8020AD60_func_800F13E8->f42 & 2) {
+    } else if (*(u8*)&D_8020AD60->unk42 & 2) {
         q->b = 2;
     } else {
         q->b = 1;
     }
-    q->d = func_800F5500_func_800F13E8(D_8020AD5C_func_800F13E8->f28, D_8020AD5C_func_800F13E8->f170);
-    if (D_801369E0_func_800F13E8 < q->d) {
+    q->d = func_800F5500_func_800F13E8(D_8020AD5C->unk28, D_8020AD5C->unk170);
+    if (D_801369E0 < q->d) {
         q->a = 1;
     } else {
         q->a = 0;
     }
-    q->p = D_8020AD68_func_800F13E8->fA4 + q->b * 2 + q->a;
+    q->p = D_8020AD68->unkA4 + q->b * 2 + q->a;
     q->c = *q->p;
     c = q->c;
     if (c == 0xFF) {
         return 0;
     }
-    if (D_8020FED4_func_800F13E8 != 0 && q->a != 0) {
+    if (D_8020FED4 != 0 && q->a != 0) {
         func_800F1B94_func_800F13E8(c, 0);
         return 1;
     }
     func_800ED978_func_800F13E8(c);
-    D_8020AD60_func_800F13E8->f6 &= 0xFFFD;
+    D_8020AD60->unk6 &= 0xFFFD;
     return 1;
 }
 
@@ -884,7 +872,7 @@ int func_800F27F4(int a0, int *a1) {
 /* Converted wave182 w1 tranche 12: typed reconstruction; local
    struct layouts moved to proposals/structs-additions.diff,
    externs via shared headers. Local prototypes kept. */
-s32 func_800F286C_func_800F286C(s32 arg0) {
+s32 func_800F286C(s32 arg0) {
     Struct_800F286CS s;
     Struct_800F286CS *q;
     q = &s;
@@ -927,7 +915,7 @@ s32 func_800F286C_func_800F286C(s32 arg0) {
 /* Converted wave182 w1 tranche 12: typed reconstruction; local
    struct layouts moved to proposals/structs-additions.diff,
    externs via shared headers. Local prototypes kept. */
-int func_800F2990_func_800F2990(void) {
+int func_800F2990(void) {
     Struct_800F2990S s;
     Struct_800F2990S *p;
     p = &s;
@@ -1000,9 +988,9 @@ void func_800F2D5C(void) {
 /* Converted wave182 w1 tranche 12: typed reconstruction; local
    struct layouts moved to proposals/structs-additions.diff,
    externs via shared headers. Local prototypes kept. */
-int func_800F2DB0_func_800F2DB0(Struct_800F2DB0S *arg0) {
+int func_800F2DB0(Struct_800F2DB0S *arg0) {
     int var;
-    if (func_80098BAC_func_800F2DB0(D_801301E4[arg0->fE4 * 8 + (arg0->fE8 & 7)]) != 0) {
+    if (func_80098BAC(D_801301E4[arg0->fE4 * 8 + (arg0->fE8 & 7)]) != 0) {
         var = 0;
     } else {
         var = 1;

@@ -1,6 +1,12 @@
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"
+void func_8010C710_func_80106A00(void*, void*, s32);
+s32 func_8010E340_func_80106A00(char*);
+s32 func_8010E414_func_80106A00(char*,u16*,u8,u8);
+s32 func_8010E940_func_80106A00(s32, s32, s32, void*);
+s32 func_8010EB70_func_80106A00(char*,u8);
 
 /* Converted wave182 w1 tranche 12: typed reconstruction; local
    struct layouts moved to proposals/structs-additions.diff,
@@ -13,17 +19,17 @@ s32 func_80106A00(Struct_80106A00Pfs *pfs, s32 fileNo, Struct_80106A00State *sta
     if (!(pfs->unk0 & 1)) {
         return 5;
     }
-    ret = func_8010E340(pfs);
+    ret = func_8010E340_func_80106A00(pfs);
     if (ret != 0) {
         return ret;
     }
     if (pfs->unk65 != 0) {
-        ret = func_8010EB70(pfs, 0);
+        ret = func_8010EB70_func_80106A00(pfs, 0);
         if (ret != 0) {
             return ret;
         }
     }
-    ret = func_8010E940(pfs->unk4, pfs->unk8, (pfs->unk5C + fileNo) & 0xFFFF, &dir);
+    ret = func_8010E940_func_80106A00(pfs->unk4, pfs->unk8, (pfs->unk5C + fileNo) & 0xFFFF, &dir);
     if (ret != 0) {
         return ret;
     }
@@ -37,7 +43,7 @@ s32 func_80106A00(Struct_80106A00Pfs *pfs, s32 fileNo, Struct_80106A00State *sta
         if (page.h < pfs->unk60) break;
         if (bank != page.b.hi) {
             bank = page.b.hi;
-            ret = func_8010E414(pfs, table, 0, (u8)bank);
+            ret = func_8010E414_func_80106A00(pfs, table, 0, (u8)bank);
             if (ret != 0) {
                 return ret;
             }

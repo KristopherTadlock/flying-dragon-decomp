@@ -181,7 +181,7 @@ int func_80111AB0(char*a0,int a1){int t=(*((s32*)((char*)(a0)+0x24)))-a1; if(t>=
 /* Converted wave182 w1 tranche 12: typed reconstruction; local
    struct layouts moved to proposals/structs-additions.diff,
    externs via shared headers. Local prototypes kept. */
-int func_80111AD4_func_80111AD4(Struct_80111AD4A0 *a0, Struct_80111AD4A1 *a1) {
+int func_80111AD4(Struct_80111AD4A0 *a0, Struct_80111AD4A1 *a1) {
     int x;
     int y;
     x = (a0->f36 * a0->f33 * a0->f30) >> 6;

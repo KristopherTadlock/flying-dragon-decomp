@@ -28,7 +28,7 @@ void func_800B0E40_func_800A52B0(char*);
 void func_800B1004_func_800A52B0(char*);
 void func_800B1184_func_800A52B0(Struct_801224C0*);
 void func_800C7D1C_func_800A52B0(void);
-void func_80103450_func_800A52B0(void*, s32);
+void func_80103450_func_800A52B0(Struct_D_80134320*, int);
 Struct_D_8013F790* func_80120B60_func_800A52B0(s32);
 void func_800A52B0_func_800A561C(void);
 void func_800A4044_func_800A56BC(s32);

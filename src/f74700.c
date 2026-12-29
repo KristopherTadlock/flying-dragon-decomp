@@ -47,7 +47,7 @@ void func_80109BA0(char *dst, char *src) {
 /* Converted wave182 w1 tranche 12: typed reconstruction; local
    struct layouts moved to proposals/structs-additions.diff,
    externs via shared headers. Local prototypes kept. */
-void func_8010A170_func_8010A170(void **a, Struct_8010A170Dst *b, unsigned int n) {
+void func_8010A170(void **a, Struct_8010A170Dst *b, unsigned int n) {
     Struct_8010A170Src local;
     int i;
     func_8010A05C_func_8010A170(&local, *a);
@@ -80,7 +80,7 @@ int func_8010A2DC(char *arg0) {
 /* Converted wave182 w1 tranche 12: typed reconstruction; local
    struct layouts moved to proposals/structs-additions.diff,
    externs via shared headers. Local prototypes kept. */
-u32 func_8010A2E4_func_8010A2E4(Struct_8010A2E4S *arg0, f32 arg1, u32 arg2) {
+u32 func_8010A2E4(Struct_8010A2E4S *arg0, f32 arg1, u32 arg2) {
     return (u32) ((f64) arg1 * D_80137130 * (f64) arg0->unk0->unk40 / (f64) arg2);
 }
 

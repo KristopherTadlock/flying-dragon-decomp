@@ -4,6 +4,7 @@
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"  /* wave183 w1: local prototypes dropped */
 void func_8010ADF0(Struct_8010ADF0S *a, short i) {
     Struct_8010ADF0Elem *b = a->unk40;
     Struct_8010ADF0Elem *e = &b[i];

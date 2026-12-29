@@ -1,40 +1,40 @@
-/* Wave181 w1: prototypes.h adopted (local prototypes dropped);
-   local typedefs/externs remain (not converted to shared
-   headers), so this file is piece-context only: gen_src
-   strips includes/duplicate typedefs and renames local types. */
-#include "prototypes.h"
-typedef struct Node { struct Node *next; int pri; struct Node *q; char pad[4]; unsigned short state; } Node;
-extern Node D_80134318;
-extern Node *D_80134320;
+/* Converted wave183 w1: typed reconstruction; canon struct/global
+   types and field accesses, local layouts in
+   proposals/structs-additions.diff, externs via shared headers.
+   Local prototypes kept. */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+#include "prototypes.h"  /* wave183 w1: local prototypes dropped */
 
 
 
 
 
 
-void func_80104320(Node *t) {
+void func_80104320(Struct_D_80134320 *t) {
     register int s;
     s = func_8010B2F0();
-    switch (t->state) {
+    switch (t->unk10) {
     case 8:
-        t->state = 2;
+        t->unk10 = 2;
         func_8010BA9C(&D_80134318, t);
         break;
     case 1:
-        if (t->q == 0 || t->q == &D_80134318) {
-            t->state = 2;
+        if (t->unk8 == 0 || t->unk8 == &D_80134318) {
+            t->unk10 = 2;
             func_8010BA9C(&D_80134318, t);
         } else {
-            t->state = 8;
-            func_8010BA9C(t->q, t);
-            func_8010BA9C(&D_80134318, func_8010BAE4(t->q));
+            t->unk10 = 8;
+            func_8010BA9C(t->unk8, t);
+            func_8010BA9C(&D_80134318, func_8010BAE4(t->unk8));
         }
         break;
     }
     if (D_80134320 == 0) {
         func_8010BAF4();
-    } else if (D_80134320->pri < D_80134318.next->pri) {
-        D_80134320->state = 2;
+    } else if (D_80134320->unk4 < D_80134318->unk4) {
+        D_80134320->unk10 = 2;
         func_8010B99C(&D_80134318);
     }
     func_8010B310(s);

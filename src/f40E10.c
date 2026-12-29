@@ -1,6 +1,8 @@
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"
+void func_800A1CF4_func_800D673C();
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f40E10/func_800D6210.s")
 
@@ -31,7 +33,7 @@ void func_800D673C(Struct_800D673CA *arg0, Struct_800D673CB *arg1) {
                     D_8020C264++;
                 }
             }
-            func_800A1CF4(&((Struct_800D673CE*)((Struct_800D673CE*)&D_8020FE80))[0]);
+            func_800A1CF4_func_800D673C(&((Struct_800D673CE*)((Struct_800D673CE*)&D_8020FE80))[0]);
             return;
         }
     }
@@ -51,7 +53,7 @@ void func_800D673C(Struct_800D673CA *arg0, Struct_800D673CB *arg1) {
                 D_8020C265++;
             }
         }
-        func_800A1CF4(&((Struct_800D673CE*)((Struct_800D673CE*)&D_8020FE80))[0]);
+        func_800A1CF4_func_800D673C(&((Struct_800D673CE*)((Struct_800D673CE*)&D_8020FE80))[0]);
     }
 }
 

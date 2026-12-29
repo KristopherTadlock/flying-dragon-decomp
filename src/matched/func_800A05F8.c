@@ -4,19 +4,20 @@
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
-void func_8009C1A8(void *, void *, s32, s32, s32);
-void func_8009C314(s32);
-void func_8009CB00(s32);
-void func_8009D438(int *, s32);
-Gfx *func_800ACC84(Gfx *, void *);
-Gfx *func_800AE19C(Gfx *, s32);
-Gfx *func_800AE274(Gfx *, void *);
-void func_800C7E20(Gfx **);
-void func_80103298(void *, f32, f32, f32, f32, f32, f32, f32, f32, f32);
-void func_80103450(s32, s32);
-void func_801036B4(void *, f32, f32, f32, f32, f32, f32, f32);
-void func_801038A8(void *);
-void func_801045C0(void);
+#include "prototypes.h"  /* wave183 w1: local prototypes dropped */
+
+
+
+
+
+
+
+
+
+
+
+
+
 #define GFXW(a,b) { Gfx *_g = D_801696C8++; _g->w0 = (a); _g->w1 = (b); }
 void func_800A05F8(void) {
     void *p;

@@ -3,7 +3,7 @@
 #include "globals.h"
 #include "prototypes.h"
 void func_8010ECC0_func_8010EBF0(s32, u8);
-void func_8010ED84_func_8010EBF0(s32, void*);
+void func_8010ED84_func_8010EBF0(int, Struct_8010ED84O*);
 s32 func_80102070_func_8010EBF0(Struct_D_80129F40*,s32*,s32);
 s32 func_8010DA00_func_8010EBF0(s32, void*);
 
@@ -36,7 +36,7 @@ return saved;
 /* Converted wave182 w1 tranche 12: typed reconstruction; local
    struct layouts moved to proposals/structs-additions.diff,
    externs via shared headers. Local prototypes kept. */
-void func_8010ECC0_func_8010ECC0(int n, unsigned char a1) {
+void func_8010ECC0(int n, unsigned char a1) {
     int i;
     Struct_8010ECC0Tmp tmp;
     unsigned char *p;
@@ -59,7 +59,7 @@ void func_8010ECC0_func_8010ECC0(int n, unsigned char a1) {
 /* Converted wave182 w1 tranche 12: typed reconstruction; local
    struct layouts moved to proposals/structs-additions.diff,
    externs via shared headers. Local prototypes kept. */
-void func_8010ED84_func_8010ED84(int a0, Struct_8010ED84O *a1) {
+void func_8010ED84(int a0, Struct_8010ED84O *a1) {
  u8 *p;
  Struct_8010ED84E e;
  int i;

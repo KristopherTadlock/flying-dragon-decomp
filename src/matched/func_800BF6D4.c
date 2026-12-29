@@ -4,8 +4,9 @@
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
-extern void func_800A1CF4(Struct_800BF6D4Big *);
-extern void func_8009B2A4(int, int);
+#include "prototypes.h"  /* wave183 w1: local prototypes dropped */
+
+
 int func_800BF6D4(void) {
     int v = (*((Struct_800BF6D4Big*)&D_8020FE80)).elems[D_8020C038].v;
     int i;

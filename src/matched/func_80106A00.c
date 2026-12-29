@@ -4,6 +4,7 @@
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"  /* wave183 w1: local prototypes dropped */
 s32 func_80106A00(Struct_80106A00Pfs *pfs, s32 fileNo, Struct_80106A00State *state) {
      s32 ret; s32 count; Struct_80106A00U table[128]; Struct_80106A00Dir dir; Struct_80106A00U page; s32 bank;
     if (fileNo >= pfs->unk50 || fileNo < 0) {

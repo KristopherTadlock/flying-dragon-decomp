@@ -698,7 +698,7 @@ s32 func_800A9DE8(void) {
 /* Converted wave182 w1 tranche 12: typed reconstruction; local
    struct layouts moved to proposals/structs-additions.diff,
    externs via shared headers. Local prototypes kept. */
-void func_800A9F58_func_800A9F58(s32 idx) {
+void func_800A9F58(s32 idx) {
     s32 i;
     Struct_800A9F58B *b;
     Struct_800A9F58E *e;

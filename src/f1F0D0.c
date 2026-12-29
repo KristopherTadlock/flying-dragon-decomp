@@ -95,7 +95,7 @@ void func_800ADBC8_func_800B6CDC(void*, s32, s32, void*);
 void func_800AE02C_func_800B6CDC();
 void func_800B3CD0_func_800B6CDC(s32, s32, s32, s32, s32);
 void func_800B43D8_func_800B6CDC(s32, u16);
-void func_80103450_func_800B6CDC(void*, s32);
+void func_80103450_func_800B6CDC(Struct_D_80134320*, int);
 s32 func_800A70A0_func_800B7010();
 void func_800B6688_func_800B7994(void);
 void func_800AEA3C_func_800B7994(s32*, s32, s32, u16*);

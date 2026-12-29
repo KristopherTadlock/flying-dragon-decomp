@@ -4,7 +4,8 @@
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
-s32 func_8010E414(Struct_801065F4Pfs *, Struct_801065F4U *, s32, u8);
+#include "prototypes.h"  /* wave183 w1: local prototypes dropped */
+
 s32 func_801065F4(Struct_801065F4Pfs *pfs, Struct_801065F4U page, Struct_801065F4Bank *arg2) {
     s32 ret; s32 start; u8 i; s32 j; s32 offset; s32 count;
     count = 0;

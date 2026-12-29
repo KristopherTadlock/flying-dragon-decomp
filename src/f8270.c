@@ -17,13 +17,26 @@ s32 func_801036B4_func_8009FB30(void*, f32, f32, f32, f32, f32, f32, f32);
 s32 func_801038A8_func_8009FB30(s32);
 s32 func_800967CC_func_800A056C(s32, s32, s32);
 void func_800ACBFC_func_800A056C(char*,void*,s16,s16,s16,s16,s16,s16,s16,s16);
+void func_8009C1A8_func_800A05F8(void*, void*, s32, s32, s32);
+void func_8009C314_func_800A05F8(s32);
+void func_8009CB00_func_800A05F8(s32);
+void func_8009D438_func_800A05F8(void*, s32);
+Gfx* func_800ACC84_func_800A05F8(Gfx*, void*);
+Gfx* func_800AE19C_func_800A05F8(Gfx*,s32);
+Gfx* func_800AE274_func_800A05F8(Gfx*, void*);
+void func_800C7E20_func_800A05F8(Gfx**);
+void func_80103298_func_800A05F8(void*,f32,f32,f32,f32,f32,f32,f32,f32,f32);
+void func_80103450_func_800A05F8(Struct_D_80134320*, int);
+s32 func_801036B4_func_800A05F8(void*, f32, f32, f32, f32, f32, f32, f32);
+s32 func_801038A8_func_800A05F8(s32);
+void func_801045C0_func_800A05F8(void);
 void func_8009C1A8_func_800A0D60(void*, void*, s32, s32, s32);
 void func_8009CB00_func_800A0D60(s32);
 void func_8009D438_func_800A0D60(void*, s32);
 Gfx* func_800ACC84_func_800A0D60(Gfx*, void*);
 Gfx* func_800AE19C_func_800A0D60(Gfx*,s32);
 Gfx* func_800AE274_func_800A0D60(Gfx*, void*);
-void func_80103450_func_800A0D60(void*, s32);
+void func_80103450_func_800A0D60(Struct_D_80134320*, int);
 void func_801045C0_func_800A0D60(void);
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f8270/func_8009D670.s")
@@ -313,21 +326,21 @@ int func_800A056C(int a0, int a1) {
 /* Converted wave182 w1 tranche 12: typed reconstruction; local
    struct layouts moved to proposals/structs-additions.diff,
    externs via shared headers. Local prototypes kept. */
-void func_8009C1A8_func_800A05F8(void *, void *, s32, s32, s32);
-void func_8009C314_func_800A05F8(s32);
-void func_8009CB00_func_800A05F8(s32);
-void func_8009D438_func_800A05F8(int *, s32);
-Gfx *func_800ACC84_func_800A05F8(Gfx *, void *);
-Gfx *func_800AE19C_func_800A05F8(Gfx *, s32);
-Gfx *func_800AE274_func_800A05F8(Gfx *, void *);
-void func_800C7E20_func_800A05F8(Gfx **);
-void func_80103298_func_800A05F8(void *, f32, f32, f32, f32, f32, f32, f32, f32, f32);
-void func_80103450_func_800A05F8(s32, s32);
-void func_801036B4_func_800A05F8(void *, f32, f32, f32, f32, f32, f32, f32);
-void func_801038A8_func_800A05F8(void *);
-void func_801045C0_func_800A05F8(void);
+
+
+
+
+
+
+
+
+
+
+
+
+
 #define GFXW(a,b) { Gfx *_g = D_801696C8++; _g->w0 = (a); _g->w1 = (b); }
-void func_800A05F8_func_800A05F8(void) {
+void func_800A05F8(void) {
     void *p;
     Gfx *q;
     func_80103450_func_800A05F8(0, 0xA);

@@ -4,11 +4,11 @@
 #include "prototypes.h"
 void func_800AA1EC_main(s32);
 void func_801041D0_main(Struct_D_8013431C*,s32,s32,s32,s32,s32);
-void func_80104320_main(void*);
+void func_80104320_main(Struct_D_80134320*);
 void func_80104F60_main(void);
 void func_8009B170_func_800AA1EC(s32);
 void func_801041D0_func_800AA1EC(Struct_D_8013431C*,s32,s32,s32,s32,s32);
-void func_80104320_func_800AA1EC(void*);
+void func_80104320_func_800AA1EC(Struct_D_80134320*);
 void func_801051F0_func_800AA1EC(s32, void*, void*, s32);
 void func_80103990_func_800AA280(char*,s32,s32);
 void func_80104160_func_800AA280(s32, s32, s32);
@@ -16,7 +16,7 @@ s32 func_801053E0_func_800AA280(void*, s32, s32);
 s32 func_80105720_func_800AA2E0(u8);
 void func_800AA344_func_800AABF0(void);
 void func_801041D0_func_800AABF0(Struct_D_8013431C*,s32,s32,s32,s32,s32);
-void func_80104320_func_800AABF0(void*);
+void func_80104320_func_800AABF0(Struct_D_80134320*);
 
 /* Converted wave173 w1 tranche 3: local typedefs/externs replaced by
    shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */

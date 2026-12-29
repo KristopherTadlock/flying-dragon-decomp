@@ -90,7 +90,7 @@ tail:
 /* Converted wave182 w1 tranche 12: typed reconstruction; local
    struct layouts moved to proposals/structs-additions.diff,
    externs via shared headers. Local prototypes kept. */
-void func_800F3130_func_800F3130(s32 arg0) {
+void func_800F3130(s32 arg0) {
     Struct_800F3130S_B780 *p;
     s32 i;
     switch (D_8020C298) {

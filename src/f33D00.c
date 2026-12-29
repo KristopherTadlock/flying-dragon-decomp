@@ -23,7 +23,7 @@ s32 func_800C9490_func_800C9A88(char*,s32,s32,s32,s32);
 s32 func_800C9490_func_800C9AB8(char*,s32,s32,s32,s32);
 s32 func_800AC384_func_800C9AE8();
 void func_800B3A40_func_800C9AE8(u16,u16,u16,char*,s32,s32,s32,f32,s32,s32);
-void func_800C8CD8_func_800C9AE8(void*, s32, u16, s16, s16, s16, void*);
+void func_800C8CD8_func_800C9AE8(Struct_800C8CD8A*, s32, u16, s16, s16, s16, Struct_800C8CD8S16*);
 s32 func_800C9730_func_800C9C28(char*,s32);
 s32 func_800C9700_func_800C9C48(char*);
 s32 func_800C9654_func_800C9C68();
@@ -31,7 +31,7 @@ s32 func_800C9490_func_800C9D5C(char*,s32,s32,s32,s32);
 s32 func_800C9730_func_800C9DE4(char*,s32);
 s32 func_800C9490_func_800C9E04(char*,s32,s32,s32,s32);
 s32 func_800C9730_func_800C9E34(char*,s32);
-void func_800C8CD8_func_800C9E34(void*, s32, u16, s16, s16, s16, void*);
+void func_800C8CD8_func_800C9E34(Struct_800C8CD8A*, s32, u16, s16, s16, s16, Struct_800C8CD8S16*);
 
 /* Converted wave179 w1 tranche 9: local struct/extern views replaced
    by shared headers; unanchored/named fields via canonical unkXX or

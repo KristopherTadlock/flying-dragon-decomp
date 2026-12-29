@@ -7,7 +7,7 @@ void func_80103990_func_801053E0(char*,s32,s32);
 void func_80105550_func_801053E0(u8*,Struct_D_801295B8*);
 void func_80105620_func_801053E0(u8);
 s64 func_8010D890_func_801053E0(void);
-s32 func_8010D920_func_801053E0(void*, u64, u64, void*, void*);
+int func_8010D920_func_801053E0(Struct_D_801343C0*, unsigned long long, unsigned long long, void*, void*);
 s32 func_8010DA00_func_801053E0(s32, void*);
 void func_8010DAB0_func_801053E0(void);
 

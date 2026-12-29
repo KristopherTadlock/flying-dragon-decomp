@@ -140,7 +140,7 @@ int func_800C2A1C(unsigned short *arg0, int arg1, int arg2) {
 /* Converted wave182 w1 tranche 12: typed reconstruction; local
    struct layouts moved to proposals/structs-additions.diff,
    externs via shared headers. Local prototypes kept. */
-int func_800C2AB8_func_800C2AB8(u16 *a0){int i;for(i=0;i<6;i++)
+int func_800C2AB8(u16 *a0){int i;for(i=0;i<6;i++)
 a0[i]=(*((Struct_800C2AB8S*)&D_8020FE80)).arr[D_8020C038].f[i];
 a0[i]=0xFF80;
 return i;}

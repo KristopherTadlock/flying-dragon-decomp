@@ -4,6 +4,7 @@
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"  /* wave183 w1: local prototypes dropped */
 int func_800F2990(void) {
     Struct_800F2990S s;
     Struct_800F2990S *p;

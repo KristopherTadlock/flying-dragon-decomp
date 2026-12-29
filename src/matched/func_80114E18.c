@@ -4,6 +4,7 @@
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"  /* wave183 w1: local prototypes dropped */
 Gfx *func_80114E18(Struct_80114E18A *arg0, u32 arg1, s32 arg2, s32 arg3, Gfx *arg4) {
     Gfx *out; s32 end2; s32 len1; s32 len; s32 end;
     out = arg4;

@@ -12,6 +12,8 @@ s32 func_800BF63C_func_800BF550();
 s32 func_8009B2A4_func_800BF550();
 s32 func_800BE210_func_800BF550(s32, s32);
 void func_800BE2F8_func_800BF550(s32, s32);
+s32 func_8009B2A4_func_800BF6D4();
+void func_800A1CF4_func_800BF6D4();
 s32 func_80096450_func_800BF7A8();
 s32 func_800AB910_func_800BF7A8(s32);
 s32 func_800AB9B4_func_800BF7A8(void);
@@ -293,9 +295,9 @@ int func_800BF63C(int arg0, int arg1, unsigned short *arg2) {
 /* Converted wave182 w1 tranche 12: typed reconstruction; local
    struct layouts moved to proposals/structs-additions.diff,
    externs via shared headers. Local prototypes kept. */
-extern void func_800A1CF4_func_800BF6D4(Struct_800BF6D4Big *);
-extern void func_8009B2A4_func_800BF6D4(int, int);
-int func_800BF6D4_func_800BF6D4(void) {
+
+
+int func_800BF6D4(void) {
     int v = (*((Struct_800BF6D4Big*)&D_8020FE80)).elems[D_8020C038].v;
     int i;
     if (v & 0x80000000) {

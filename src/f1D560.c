@@ -26,7 +26,7 @@ char* func_800C0A68_func_800B2C98(s32);
 void func_800C1A64_func_800B2C98(char*);
 void func_800C7D1C_func_800B2C98(void);
 void func_800FFA98_func_800B2C98(void);
-void func_80103450_func_800B2C98(void*, s32);
+void func_80103450_func_800B2C98(Struct_D_80134320*, int);
 
 /* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
    shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */

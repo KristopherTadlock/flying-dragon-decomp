@@ -4,7 +4,7 @@
 #include "prototypes.h"
 s32 func_8009BD00_func_8009C120();
 void func_801041D0_func_8009C120(Struct_D_8013431C*,s32,s32,s32,s32,s32);
-void func_80104320_func_8009C120(void*);
+void func_80104320_func_8009C120(Struct_D_80134320*);
 s32 func_80102070_func_8009C174(Struct_D_80129F40*,s32*,s32);
 
 /* Converted wave176 w1 tranche 6: local typedefs/externs replaced by

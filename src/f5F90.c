@@ -12,7 +12,7 @@ void func_80104080_func_8009B390(u8);
 void func_801040F0_func_8009B390(s32, s32, s32);
 void func_80104160_func_8009B390(s32, s32, s32);
 void func_801041D0_func_8009B390(Struct_D_8013431C*,s32,s32,s32,s32,s32);
-void func_80104320_func_8009B390(void*);
+void func_80104320_func_8009B390(Struct_D_80134320*);
 void func_8009B70C_func_8009B578(char*,s32);
 s32 func_80102070_func_8009B578(Struct_D_80129F40*,s32*,s32);
 s32 func_801021C0_func_8009B634();

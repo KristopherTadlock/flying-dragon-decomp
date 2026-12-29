@@ -1,6 +1,8 @@
 #include "types.h"
 #include "structs.h"
 #include "globals.h"
+#include "prototypes.h"
+s32 func_8010E414_func_801065F4(char*,u16*,u8,u8);
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f709F0/func_80105DF0.s")
 
@@ -9,7 +11,7 @@
 /* Converted wave182 w1 tranche 12: typed reconstruction; local
    struct layouts moved to proposals/structs-additions.diff,
    externs via shared headers. Local prototypes kept. */
-s32 func_8010E414(Struct_801065F4Pfs *, Struct_801065F4U *, s32, u8);
+
 s32 func_801065F4(Struct_801065F4Pfs *pfs, Struct_801065F4U page, Struct_801065F4Bank *arg2) {
     s32 ret; s32 start; u8 i; s32 j; s32 offset; s32 count;
     count = 0;
@@ -18,7 +20,7 @@ s32 func_801065F4(Struct_801065F4Pfs *pfs, Struct_801065F4U page, Struct_801065F
         start = (i > 0) ? 1 : pfs->unk60;
         if (i == page.b.hi || (arg2->banks[offset] & (1 << (i % 8)))) {
             if (i != arg2->unk100) {
-                ret = func_8010E414(pfs, arg2->table, 0, i);
+                ret = func_8010E414_func_801065F4(pfs, arg2->table, 0, i);
                 if (ret != 0 && ret != 3) {
                     return ret;
                 }
@@ -36,12 +38,12 @@ s32 func_801065F4(Struct_801065F4Pfs *pfs, Struct_801065F4U page, Struct_801065F
 /* Converted wave182 w1 tranche 12: typed reconstruction; local
    struct layouts moved to proposals/structs-additions.diff,
    externs via shared headers. Local prototypes kept. */
-s32 func_80106BE0(Struct_80106790Pfs *, u16, s32, char *, char *, s32 *);
+s32 func_80106BE0_func_80106790(Struct_80106790Pfs *, u16, s32, char *, char *, s32 *);
 s32 func_80106968_func_80106790(Struct_80106790Pfs *, Struct_80106790U *, u8, u8, Struct_80106790U *);
 s32 func_8010E414_func_80106790(Struct_80106790Pfs *, Struct_80106790U *, u8, u8);
-s32 func_8010E940();
-s32 func_8010EB70(Struct_80106790Pfs *, s32);
-s32 func_8010E6F0();
+s32 func_8010E940_func_80106790();
+s32 func_8010EB70_func_80106790(Struct_80106790Pfs *, s32);
+s32 func_8010E6F0_func_80106790();
 void func_80103C60_func_80106790(void *, s32);
 s32 func_80106790(Struct_80106790Pfs *pfs, u16 arg1, s32 arg2, char *arg3, char *arg4) {
     s32 fileNo;
@@ -54,17 +56,17 @@ s32 func_80106790(Struct_80106790Pfs *pfs, u16 arg1, s32 arg2, char *arg3, char 
     if (arg1 == 0 || arg2 == 0) {
         return 5;
     }
-    ret = func_80106BE0(pfs, arg1, arg2, arg3, arg4, &fileNo);
+    ret = func_80106BE0_func_80106790(pfs, arg1, arg2, arg3, arg4, &fileNo);
     if (ret != 0) {
         return ret;
     }
     if (pfs->unk65 != 0) {
-        ret = func_8010EB70(pfs, 0);
+        ret = func_8010EB70_func_80106790(pfs, 0);
         if (ret != 0) {
             return ret;
         }
     }
-    ret = func_8010E940(pfs->unk4, pfs->unk8, (pfs->unk5C + fileNo) & 0xFFFF, &dir);
+    ret = func_8010E940_func_80106790(pfs->unk4, pfs->unk8, (pfs->unk5C + fileNo) & 0xFFFF, &dir);
     if (ret != 0) {
         return ret;
     }
@@ -91,7 +93,7 @@ s32 func_80106790(Struct_80106790Pfs *pfs, u16 arg1, s32 arg2, char *arg3, char 
         return 3;
     }
     func_80103C60_func_80106790(&dir, 0x20);
-    return func_8010E6F0(pfs->unk4, pfs->unk8, (pfs->unk5C + fileNo) & 0xFFFF, &dir, 0);
+    return func_8010E6F0_func_80106790(pfs->unk4, pfs->unk8, (pfs->unk5C + fileNo) & 0xFFFF, &dir, 0);
 }
 
 /* Converted wave182 w1 tranche 12: typed reconstruction; local

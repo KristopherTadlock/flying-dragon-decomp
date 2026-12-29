@@ -5,7 +5,7 @@
 s32 func_80096450_func_800A278C();
 void func_80098E8C_func_800A278C();
 void func_800A52B0_func_800A278C(void);
-void func_80103450_func_800A278C(void*, s32);
+void func_80103450_func_800A278C(Struct_D_80134320*, int);
 
 #pragma GLOBAL_ASM("asm/nonmatchings/fCD80/func_800A2180.s")
 

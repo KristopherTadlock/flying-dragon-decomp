@@ -6,7 +6,7 @@
 /* Converted wave182 w1 tranche 12: typed reconstruction; local
    struct layouts moved to proposals/structs-additions.diff,
    externs via shared headers. Local prototypes kept. */
-void func_8010ADF0_func_8010ADF0(Struct_8010ADF0S *a, short i) {
+void func_8010ADF0(Struct_8010ADF0S *a, short i) {
     Struct_8010ADF0Elem *b = a->unk40;
     Struct_8010ADF0Elem *e = &b[i];
     if (e->unk28 == 0) {

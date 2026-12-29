@@ -2,7 +2,7 @@
 #include "structs.h"
 #include "globals.h"
 #include "prototypes.h"
-void func_80104320_func_80104470(void*);
+void func_80104320_func_80104470(Struct_D_80134320*);
 s32 func_8010B2F0_func_80104470(void);
 void func_8010B310_func_80104470(s32);
 void func_8010B99C_func_80104470(void*);
