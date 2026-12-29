@@ -1,21 +1,25 @@
-typedef unsigned char u8;
-typedef struct Node { struct Node *next; char pad[0x10]; struct Node *f14; char pad2[0x19]; u8 f31; u8 f32; u8 f33; } Node;
-typedef struct { char pad[0x64]; Node *f64; Node *f68; Node *f6C; } S;
-Node *func_80111FB0(S *a0, u8 a1, u8 a2, u8 a3) {
-    Node *node = a0->f6C;
+/* Converted wave179 w1 tranche 9: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
+char *func_80111FB0(char *a0, u8 a1, u8 a2, u8 a3) {
+    char *node = (*((char**)((char*)(a0)+0x6C)));
     if (node != 0) {
-        a0->f6C = node->next;
-        node->next = 0;
-        if (a0->f64 == 0) {
-            a0->f64 = node;
+        (*((char**)((char*)(a0)+0x6C))) = (*((char**)((char*)(node))));
+        (*((char**)((char*)(node)))) = 0;
+        if ((*((char**)((char*)(a0)+0x64))) == 0) {
+            (*((char**)((char*)(a0)+0x64))) = node;
         } else {
-            a0->f68->next = node;
+            (*((char**)((char*)((*((char**)((char*)(a0)+0x68))))))) = node;
         }
-        a0->f68 = node;
-        node->f31 = a3;
-        node->f32 = a1;
-        node->f33 = a2;
-        node->f14 = node;
+        (*((char**)((char*)(a0)+0x68))) = node;
+        (*((u8*)((char*)(node)+0x31))) = a3;
+        (*((u8*)((char*)(node)+0x32))) = a1;
+        (*((u8*)((char*)(node)+0x33))) = a2;
+        (*((char**)((char*)(node)+0x14))) = node;
     }
     return node;
 }

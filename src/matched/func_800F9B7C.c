@@ -1,4 +1,8 @@
-typedef signed char s8;typedef unsigned char u8;typedef short s16;typedef unsigned short u16;typedef int s32;typedef unsigned int u32;typedef float f32;
+/* Converted wave179 w1 tranche 9: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
 
-typedef struct{char pad[0x180];int f180;int f184;int f188;int f18C;int f190;int f194;int f198;int f19C;int f1A0;int f1A4;short f1A8;short f1AA;int f1AC;int f1B0;int f1B4;int f1B8;int f1BC;int f1C0;int f1C4;int f1C8;int f1CC;int f1D0;short f1D4;short f1D6;int f1D8;int f1DC;int f1E0;int f1E4;int f1E8;int f1EC;int f1F0;}S;
-void func_800F9B7C(S*a){a->f180=0;a->f184=0;a->f188=0;a->f18C=0;a->f190=0;a->f194=0;a->f198=0;a->f19C=0;a->f1A0=0;a->f1A4=0;a->f1A8=0;a->f1AA=0;a->f1AC=0;a->f1B0=0;a->f1B4=0;a->f1B8=0;a->f1BC=0;a->f1C0=0;a->f1C4=0;a->f1C8=0;a->f1CC=0;a->f1D0=0;a->f1D4=0;a->f1D6=0;a->f1D8=0;a->f1DC=0;a->f1E0=0;a->f1E4=0;a->f1E8=0;a->f1EC=0;a->f1F0=0;}
+void func_800F9B7C(char*a){(*((s32*)((char*)(a)+0x180)))=0;(*((s32*)((char*)(a)+0x184)))=0;(*((s32*)((char*)(a)+0x188)))=0;(*((s32*)((char*)(a)+0x18C)))=0;(*((s32*)((char*)(a)+0x190)))=0;(*((s32*)((char*)(a)+0x194)))=0;(*((s32*)((char*)(a)+0x198)))=0;(*((s32*)((char*)(a)+0x19C)))=0;(*((s32*)((char*)(a)+0x1A0)))=0;(*((s32*)((char*)(a)+0x1A4)))=0;(*((s16*)((char*)(a)+0x1A8)))=0;(*((s16*)((char*)(a)+0x1AA)))=0;(*((s32*)((char*)(a)+0x1AC)))=0;(*((s32*)((char*)(a)+0x1B0)))=0;(*((s32*)((char*)(a)+0x1B4)))=0;(*((s32*)((char*)(a)+0x1B8)))=0;(*((s32*)((char*)(a)+0x1BC)))=0;(*((s32*)((char*)(a)+0x1C0)))=0;(*((s32*)((char*)(a)+0x1C4)))=0;(*((s32*)((char*)(a)+0x1C8)))=0;(*((s32*)((char*)(a)+0x1CC)))=0;(*((s32*)((char*)(a)+0x1D0)))=0;(*((s16*)((char*)(a)+0x1D4)))=0;(*((s16*)((char*)(a)+0x1D6)))=0;(*((s32*)((char*)(a)+0x1D8)))=0;(*((s32*)((char*)(a)+0x1DC)))=0;(*((s32*)((char*)(a)+0x1E0)))=0;(*((s32*)((char*)(a)+0x1E4)))=0;(*((s32*)((char*)(a)+0x1E8)))=0;(*((s32*)((char*)(a)+0x1EC)))=0;(*((s32*)((char*)(a)+0x1F0)))=0;}

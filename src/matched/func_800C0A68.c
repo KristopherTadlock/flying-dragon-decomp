@@ -1,17 +1,18 @@
-typedef struct Node {
-    char pad[0x10];
-    struct Node *unk10;
-    struct Node *unk14;
-} Node;
+/* Converted wave179 w1 tranche 9: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
 
 void *func_80122324(int);
-void func_800C0A10(Node *, int, int, int, int);
+void func_800C0A10(char *, int, int, int, int);
 
-Node *func_800C0A68(int arg0)
+char *func_800C0A68(int arg0)
 {
-    Node *head;
-    Node *prev;
-    Node *cur;
+    char *head;
+    char *prev;
+    char *cur;
 
     prev = 0;
     head = 0;
@@ -21,10 +22,10 @@ Node *func_800C0A68(int arg0)
             if (prev == 0) {
                 head = cur;
             } else {
-                prev->unk14 = cur;
+                (*((char**)((char*)(prev)+0x14))) = cur;
             }
-            cur->unk10 = func_80122324(0x18);
-            cur->unk14 = 0;
+            (*((char**)((char*)(cur)+0x10))) = func_80122324(0x18);
+            (*((char**)((char*)(cur)+0x14))) = 0;
             func_800C0A10(cur, 0, 0, 0, 0);
             arg0--;
             prev = cur;

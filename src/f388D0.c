@@ -25,8 +25,10 @@ return;
 arg0[0] = 0x8000;
 }
 
-typedef struct { int x[11]; } S_func_800CDD70;
-extern S_func_800CDD70 D_8012E920_func_800CDD70[];
+/* Converted wave179 w1 tranche 9: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+
 int func_800CDD70(int a, int b) {
-    return (b >= 0 && b < 0x2C) ? D_8012E920_func_800CDD70[b].x[a] : 0xB;
+    return (b >= 0 && b < 0x2C) ? ((s32*)((char*)(((char*)&D_8012E920+(b)*44))))[a] : 0xB;
 }

@@ -32,6 +32,8 @@ int func_800C6204(int a) {
     return 10 - i;
 }
 
+/* Converted wave179 w1 tranche 9: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
 
 void func_800CB6A0();
 int func_800C6244(int a0){

@@ -1,34 +1,47 @@
-#include "common.h"
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
+/* Converted wave179 w1 tranche 9: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
 
 void func_80114B10();
 void func_80111524();
 void func_801114F0();
-struct S_func_8010EFA0{char pad[0x14];int a;int b;};
-void func_8010EFA0(struct S_func_8010EFA0 *s)
+
+void func_8010EFA0(char *s)
 {
 func_80114B10(s,func_80111524,func_801114F0,3);
-s->a = 0;
-s->b = 1;
+(*((s32*)((char*)(s)+0x14))) = 0;
+(*((s32*)((char*)(s)+0x18))) = 1;
 }
+
+/* Converted wave179 w1 tranche 9: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
 
 void func_80114B10_func_8010EFE4();
 void func_8010F810();
 void func_8010F7E0();
-struct S_func_8010EFE4 { char pad[0x14]; int a; int b; int c; };
-void func_8010EFE4(struct S_func_8010EFE4 *s, int x, int y) {
+
+void func_8010EFE4(char *s, int x, int y) {
     func_80114B10_func_8010EFE4(s, func_8010F810, func_8010F7E0, 7);
-    s->a = 0;
-    s->b = y;
-    s->c = x;
+    (*((s32*)((char*)(s)+0x14))) = 0;
+    (*((s32*)((char*)(s)+0x18))) = y;
+    (*((s32*)((char*)(s)+0x1C))) = x;
 }
 
-typedef struct { char pad[0x14]; int f14; int f18; int f1C; } S_func_8010F038;
+/* Converted wave179 w1 tranche 9: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+
 void func_80114B10_func_8010F038();
 int func_801113E0();
 int func_80111410();
-void func_8010F038(S_func_8010F038 *a0, int a1, int a2) {
+void func_8010F038(char *a0, int a1, int a2) {
     func_80114B10_func_8010F038(a0, func_80111410, func_801113E0, 6);
-    a0->f14 = 0;
-    a0->f18 = a2;
-    a0->f1C = a1;
+    (*((s32*)((char*)(a0)+0x14))) = 0;
+    (*((s32*)((char*)(a0)+0x18))) = a2;
+    (*((s32*)((char*)(a0)+0x1C))) = a1;
 }

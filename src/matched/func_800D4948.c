@@ -1,47 +1,49 @@
-typedef int s32;
-typedef unsigned char u8;
-typedef struct { char pad0[0x26]; u8 unk26; char pad27[0x2D]; s32 unk54; u8 unk58; char pad59[3]; u8 *unk5C; char pad60[0xE5]; u8 unk145; } A;
-typedef struct { char pad0[0x104]; s32 unk104; char pad108[0x30]; u8 *unk138; s32 unk13C; } B;
-typedef struct { char pad0[0x60]; u8 *unk60; u8 *unk64; u8 *unk68; } C;
-void func_800D4948(A *arg0, B *arg1, C *arg2, s32 arg3) {
+/* Converted wave179 w1 tranche 9: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
+void func_800D4948(char *arg0, char *arg1, char *arg2, s32 arg3) {
     u8 *p;
     switch (arg3) {
     case 0:
-        p = arg2->unk60;
-        arg1->unk138 = p;
-        arg0->unk5C = p;
-        if (arg0->unk26 & 0x80) {
-            *arg2->unk60 = 9;
+        p = (*((u8**)((char*)(arg2)+0x60)));
+        (*((u8**)((char*)(arg1)+0x138))) = p;
+        (*((u8**)((char*)(arg0)+0x5C))) = p;
+        if ((*((u8*)((char*)(arg0)+0x26))) & 0x80) {
+            *(*((u8**)((char*)(arg2)+0x60))) = 9;
         } else {
-            *arg2->unk60 = 8;
+            *(*((u8**)((char*)(arg2)+0x60))) = 8;
         }
-        arg0->unk145 = 1;
+        (*((u8*)((char*)(arg0)+0x145))) = 1;
         break;
     case 1:
-        p = arg2->unk64;
-        arg1->unk138 = p;
-        arg0->unk5C = p;
-        if (arg0->unk26 & 0x80) {
-            *arg2->unk64 = 4;
+        p = (*((u8**)((char*)(arg2)+0x64)));
+        (*((u8**)((char*)(arg1)+0x138))) = p;
+        (*((u8**)((char*)(arg0)+0x5C))) = p;
+        if ((*((u8*)((char*)(arg0)+0x26))) & 0x80) {
+            *(*((u8**)((char*)(arg2)+0x64))) = 4;
         } else {
-            *arg2->unk64 = 3;
+            *(*((u8**)((char*)(arg2)+0x64))) = 3;
         }
-        arg0->unk145 = 2;
+        (*((u8*)((char*)(arg0)+0x145))) = 2;
         break;
     case 2:
-        p = arg2->unk68;
-        arg1->unk138 = p;
-        arg0->unk5C = p;
-        if (arg0->unk26 & 0x80) {
-            *arg2->unk68 = 0xE;
+        p = (*((u8**)((char*)(arg2)+0x68)));
+        (*((u8**)((char*)(arg1)+0x138))) = p;
+        (*((u8**)((char*)(arg0)+0x5C))) = p;
+        if ((*((u8*)((char*)(arg0)+0x26))) & 0x80) {
+            *(*((u8**)((char*)(arg2)+0x68))) = 0xE;
         } else {
-            *arg2->unk68 = 0xF;
+            *(*((u8**)((char*)(arg2)+0x68))) = 0xF;
         }
-        arg0->unk145 = 3;
+        (*((u8*)((char*)(arg0)+0x145))) = 3;
         break;
     }
-    arg0->unk54 = 0x80;
-    arg1->unk13C = 3;
-    arg0->unk58 = 3;
-    arg1->unk104 &= 0xFFFDFFFF;
+    (*((s32*)((char*)(arg0)+0x54))) = 0x80;
+    (*((s32*)((char*)(arg1)+0x13C))) = 3;
+    (*((u8*)((char*)(arg0)+0x58))) = 3;
+    (*((s32*)((char*)(arg1)+0x104))) &= 0xFFFDFFFF;
 }

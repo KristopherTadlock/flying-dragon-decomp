@@ -110,14 +110,15 @@ s->unk10 += s->unkE;
     }
 }
 
-typedef struct { char pad[0xE]; unsigned short a; unsigned short b; unsigned short c; } S_func_800AAD48;
-extern int D_8020FF80_func_800AAD48[];
-extern S_func_800AAD48 D_80182000_func_800AAD48[];
+/* Converted wave179 w1 tranche 9: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+
 void func_800AAD48(int a0, unsigned short a1, unsigned short a2) {
-    if (a0 < 2 && a1 < 0x101 && D_8020FF80_func_800AAD48[a0] != 0) {
-        D_80182000_func_800AAD48[a0].a = a1;
-        D_80182000_func_800AAD48[a0].b = 0;
-        D_80182000_func_800AAD48[a0].c = a2;
+    if (a0 < 2 && a1 < 0x101 && D_8020FF80[a0] != 0) {
+        (*((u16*)((char*)(((char*)&D_80182000+(a0)*20))+0xE))) = a1;
+        (*((u16*)((char*)(((char*)&D_80182000+(a0)*20))+0x10))) = 0;
+        (*((u16*)((char*)(((char*)&D_80182000+(a0)*20))+0x12))) = a2;
     }
 }
 
@@ -133,15 +134,15 @@ void func_800AADA8(void) {
     }
 }
 
-struct S_func_800AADE4 { char pad[4]; int unk4; };
-struct T_func_800AADE4 { char pad[0x30]; int unk30; };
-extern volatile int D_801295A8_func_800AADE4;
-extern struct T_func_800AADE4 *D_801295A4_func_800AADE4;
-int func_800AADE4(int arg0, struct S_func_800AADE4 *arg1) {
-    arg1->unk4 = arg0;
-    D_801295A8_func_800AADE4 = 1;
-    D_801295A4_func_800AADE4 = (struct T_func_800AADE4 *)arg1;
-    while (D_801295A8_func_800AADE4 != 0) {
+/* Converted wave179 w1 tranche 9: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+
+int func_800AADE4(int arg0, char *arg1) {
+    (*((s32*)((char*)(arg1)+0x4))) = arg0;
+    (*((volatile int*)&D_801295A8)) = 1;
+    (*((char**)&D_801295A4)) = (char *)arg1;
+    while ((*((volatile int*)&D_801295A8)) != 0) {
     }
-    return D_801295A4_func_800AADE4->unk30;
+    return (*((s32*)((char*)(D_801295A4)+0x30)));
 }

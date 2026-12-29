@@ -1,11 +1,16 @@
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef float f32;
+/* Converted wave179 w1 tranche 9: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
 
 void func_800C08E4();
-struct S { s32 unk0; s32 unk4; s32 unk8; s32 unkC; s32 unk10; };
-void func_800C0A10(struct S *a, s32 b, s32 c1, s32 d, s32 e) {
-    func_800C08E4(a->unk10, c1, d, e);
-    a->unk0 = b;
-a->unk4 = 0;
-a->unk8 = 0;
-a->unkC = 0;
+
+void func_800C0A10(char *a, s32 b, s32 c1, s32 d, s32 e) {
+    func_800C08E4((*((s32*)((char*)(a)+0x10))), c1, d, e);
+    (*((s32*)((char*)(a)))) = b;
+(*((s32*)((char*)(a)+0x4))) = 0;
+(*((s32*)((char*)(a)+0x8))) = 0;
+(*((s32*)((char*)(a)+0xC))) = 0;
 }

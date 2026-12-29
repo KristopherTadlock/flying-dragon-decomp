@@ -1,15 +1,20 @@
-#include "common.h"
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
 
-typedef struct { int m[4][4]; } Mtx_func_80103720;
-void func_80103720(float mf[4][4], Mtx_func_80103720 *m) {
+/* Converted wave179 w1 tranche 9: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+
+void func_80103720(float mf[4][4], char *m) {
     int *ip;
     int *fp;
     int i;
     int j;
     int tmp0;
     int tmp1;
-    ip = &m->m[0][0];
-    fp = &m->m[2][0];
+    ip = &((s32 (*)[4])((char*)(m)))[0][0];
+    fp = &((s32 (*)[4])((char*)(m)))[2][0];
     for (i = 0; i < 4; i++) {
         for (j = 0; j < 2; j++) {
             tmp0 = (int)(mf[i][j*2] * 65536.0f);
@@ -20,6 +25,9 @@ void func_80103720(float mf[4][4], Mtx_func_80103720 *m) {
     }
 }
 
+/* Converted wave179 w1 tranche 9: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+
 void func_80103820(float m[4][4]) {
     int i;
     int j;
@@ -29,6 +37,9 @@ void func_80103820(float m[4][4]) {
         }
     }
 }
+
+/* Converted wave179 w1 tranche 9: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
 
 int func_80103820_func_801038A8();
 int func_80103720_func_801038A8();

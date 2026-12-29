@@ -1,8 +1,10 @@
-typedef unsigned char u8;
-typedef struct { char pad[0x2EC]; u8 unk2EC; char pad2[0x748-0x2ED]; u8 unk748; } S;
-extern int D_8020FED4;
-extern u8 D_8020AF4B;
-extern S D_8020B780;
+/* Converted wave179 w1 tranche 9: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
 void func_800DA290(int);
 void func_800DA21C(int);
 void func_800D7E44(void) {
@@ -12,5 +14,5 @@ void func_800D7E44(void) {
         } else {
             func_800DA21C(1);
         }
-    } else { D_8020B780.unk2EC = D_8020B780.unk748 = 7; }
+    } else { (*((u8*)((char*)(&D_8020B780)+0x2EC))) = (*((u8*)((char*)(&D_8020B780)+0x748))) = 7; }
 }

@@ -1,4 +1,6 @@
-#include "common.h"
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
 
 int func_8010EE20(struct{int x;} a) {
     int v;
@@ -23,6 +25,9 @@ int func_8010EE20(struct{int x;} a) {
     }
     return (unsigned char)v & 0x1F;
 }
+
+/* Converted wave179 w1 tranche 9: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
 
 int func_8010EEF0(unsigned char *p) {
     int crc = 0;

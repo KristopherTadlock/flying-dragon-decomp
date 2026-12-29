@@ -1,24 +1,19 @@
-typedef struct {
-    short x;
-    short y;
-    short z;
-    short a;
-    short b;
-    short c;
-    unsigned char d;
-    unsigned char e;
-    unsigned char f;
-    unsigned char g;
-} S;
-void func_8009F958(S *s, short x, short y, short z, unsigned char d, unsigned char e, unsigned char f, unsigned char g) {
-    s->x = x;
-    s->y = y;
-    s->z = z;
-    s->a = 0;
-    s->b = 0;
-    s->c = 0;
-    s->d = d;
-    s->e = e;
-    s->f = f;
-    s->g = g;
+/* Converted wave179 w1 tranche 9: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
+void func_8009F958(char *s, short x, short y, short z, unsigned char d, unsigned char e, unsigned char f, unsigned char g) {
+    (*((s16*)((char*)(s)))) = x;
+    (*((s16*)((char*)(s)+0x2))) = y;
+    (*((s16*)((char*)(s)+0x4))) = z;
+    (*((s16*)((char*)(s)+0x6))) = 0;
+    (*((s16*)((char*)(s)+0x8))) = 0;
+    (*((s16*)((char*)(s)+0xA))) = 0;
+    (*((u8*)((char*)(s)+0xC))) = d;
+    (*((u8*)((char*)(s)+0xD))) = e;
+    (*((u8*)((char*)(s)+0xE))) = f;
+    (*((u8*)((char*)(s)+0xF))) = g;
 }

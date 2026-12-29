@@ -1,30 +1,21 @@
-typedef struct {
-    char pad[0x1E6];
-    signed char a;
-    signed char b;
-    signed char c;
-    signed char d;
-    signed char e;
-    signed char f;
-    char pad2[4];
-    signed char g;
-    signed char h;
-    signed char i;
-    signed char j;
-    signed char k;
-    signed char l;
-} S;
-void func_800D80A8(S *s, int x) {
-    s->l = 0;
-    x = s->l;
-    s->e = s->k = -1;
-    s->i = x;
-    s->j = x;
-    s->h = x;
-    s->g = x;
-    s->f = x;
-    s->c = x;
-    s->d = x;
-    s->b = x;
-    s->a = x;
+/* Converted wave179 w1 tranche 9: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
+void func_800D80A8(char *s, int x) {
+    (*((s8*)((char*)(s)+0x1F5))) = 0;
+    x = (*((s8*)((char*)(s)+0x1F5)));
+    (*((s8*)((char*)(s)+0x1EA))) = (*((s8*)((char*)(s)+0x1F4))) = -1;
+    (*((s8*)((char*)(s)+0x1F2))) = x;
+    (*((s8*)((char*)(s)+0x1F3))) = x;
+    (*((s8*)((char*)(s)+0x1F1))) = x;
+    (*((s8*)((char*)(s)+0x1F0))) = x;
+    (*((s8*)((char*)(s)+0x1EB))) = x;
+    (*((s8*)((char*)(s)+0x1E8))) = x;
+    (*((s8*)((char*)(s)+0x1E9))) = x;
+    (*((s8*)((char*)(s)+0x1E7))) = x;
+    (*((s8*)((char*)(s)+0x1E6))) = x;
 }

@@ -218,6 +218,9 @@ void func_800AC92C(void) {
 }
 void func_800AC92C_stub(void) {}
 
+/* Converted wave179 w1 tranche 9: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+
 extern void func_800AC05C_func_800ACA94(void);
 void func_800ACA94(void) {
     func_800AC05C_func_800ACA94();

@@ -1,14 +1,10 @@
-typedef struct { int a; int b; int c; int d; } E;
-extern int D_80209190;
-extern int D_8020919C;
-extern int D_8020C038;
-extern int D_80209168;
-extern char D_8020FE80[];
-extern E D_8012CBC8[];
-extern int D_802091D8;
-extern int D_802091D4;
-extern int D_802091D0;
-extern int D_802091CC;
+/* Converted wave179 w1 tranche 9: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
 int func_800BDAB8(void);
 void func_800A1CF4(char *);
 void func_800BD9B8(int arg0) {
@@ -24,10 +20,10 @@ void func_800BD9B8(int arg0) {
         }
         D_80209190 = v;
     }
-    (D_8020FE80 + D_8020C038 * 0x58 + D_80209168 * 8)[0x2D39] = D_80209190;
-    func_800A1CF4(D_8020FE80);
-    D_802091D8 = D_8012CBC8[arg0].a;
-    D_802091D4 = D_8012CBC8[arg0].b;
-    D_802091D0 = D_8012CBC8[arg0].c;
-    D_802091CC = D_8012CBC8[arg0].d;
+    (((char*)&D_8020FE80) + D_8020C038 * 0x58 + D_80209168 * 8)[0x2D39] = D_80209190;
+    func_800A1CF4(((char*)&D_8020FE80));
+    D_802091D8 = (*((s32*)((char*)(((char*)&D_8012CBC8+(arg0)*16)))));
+    D_802091D4 = (*((s32*)((char*)(((char*)&D_8012CBC8+(arg0)*16))+0x4)));
+    D_802091D0 = (*((s32*)((char*)(((char*)&D_8012CBC8+(arg0)*16))+0x8)));
+    D_802091CC = (*((s32*)((char*)(((char*)&D_8012CBC8+(arg0)*16))+0xC)));
 }

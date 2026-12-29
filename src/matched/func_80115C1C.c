@@ -1,3 +1,8 @@
-typedef struct { char pad[0x18]; short x; } S;
-extern double D_80137558;
-float func_80115C1C(S *s, int b, unsigned int c) { return (float)b * (float)c / ((float)s->x * D_80137558); }
+/* Converted wave179 w1 tranche 9: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
+float func_80115C1C(char *s, int b, unsigned int c) { return (float)b * (float)c / ((float)(*((s16*)((char*)(s)+0x18))) * D_80137558); }

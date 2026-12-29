@@ -49,17 +49,19 @@ void func_800C1F70(s32 a0, s32 a1, s32 a2, s32 a3, s32 arg4, s32 arg5, s32 *arg6
     }
 }
 
-typedef struct { int a; int b; } S_func_800C21BC;
-extern S_func_800C21BC D_8012D0E4_func_800C21BC[];
+/* Converted wave179 w1 tranche 9: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+
 int func_80122324(int); void func_80096730_func_800C21BC(int, int, int); void func_801223E8_func_800C21BC(int); int func_800967CC(int, int, int);
 int func_800C21BC(int a0, int a1) {
-    int buf; S_func_800C21BC *e; int start; int size;
-    e = &D_8012D0E4_func_800C21BC[a0]; start = e->a; size = e->b - start; buf = 0;
+    int buf; Struct_D_8012D0E4 *e; int start; int size;
+    e = &(((Struct_D_8012D0E4*)&D_8012D0E4)[a0]); start = (e->unk0); size = (e->unk4) - start; buf = 0;
     if (size != 0) {
         buf = func_80122324(size);
         func_80096730_func_800C21BC(start, buf, size);
-        start = ((S_func_800C21BC *)(buf + a1 * 8))->a + e->a;
-        size = ((S_func_800C21BC *)(buf + a1 * 8))->b;
+        start = (*((s32*)((char*)(((Struct_D_8012D0E4 *)(buf + a1 * 8)))))) + (e->unk0);
+        size = (*((s32*)((char*)(((Struct_D_8012D0E4 *)(buf + a1 * 8)))+0x4)));
         func_801223E8_func_800C21BC(buf);
         
         if (size != 0) buf = func_800967CC(start, 0, size);
@@ -101,6 +103,9 @@ int func_800C2300(int a, int b, int c, int d, int e, int f) {
 }
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f2CB70/func_800C2360.s")
+
+/* Converted wave179 w1 tranche 9: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
 
 unsigned short *func_800C21BC_func_800C2A1C(int, int);
 void func_801223E8_func_800C2A1C(unsigned short *);

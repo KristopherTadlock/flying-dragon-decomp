@@ -1,11 +1,15 @@
-typedef struct { char pad[8]; unsigned short *unk8; } S;
-extern S *D_8013FA20;
-extern int D_8013FA24;
+/* Converted wave179 w1 tranche 9: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
 void func_8009732C(void) {
     unsigned short *a;
     unsigned short *b;
     int i;
-    a = D_8013FA20->unk8;
+    a = (*((u16**)((char*)((*((char**)&D_8013FA20)))+0x8)));
     b = a + D_8013FA24 * 16;
     D_8013FA24++;
     if (D_8013FA24 >= 0xE) {

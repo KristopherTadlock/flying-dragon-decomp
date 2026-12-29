@@ -1,9 +1,11 @@
-typedef struct { float a; float b; float c; float d; float e; float f; } S;
-extern S D_8013F790;
-extern double D_80135BC0;
-extern double D_80135BC8;
-extern float D_8020A7E8;
+/* Converted wave179 w1 tranche 9: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
 float func_800AF910(float, float);
 void func_800C8FB0(void) {
-    D_8020A7E8 = func_800AF910(D_8013F790.a - D_8013F790.d, D_8013F790.c - D_8013F790.f) * D_80135BC0 - D_80135BC8;
+    D_8020A7E8 = func_800AF910((D_8013F790.unk0) - (D_8013F790.unkC), (D_8013F790.unk8) - (D_8013F790.unk14)) * D_80135BC0 - D_80135BC8;
 }

@@ -1,52 +1,15 @@
-typedef signed char s8;
-typedef unsigned char u8;
-typedef short s16;
-typedef unsigned short u16;
-typedef int s32;
-typedef unsigned int u32;
-typedef float f32;
-typedef double f64;
-typedef struct {
-    f32 x;
-    f32 y;
-    u8 c[3];
-} S;
-extern s32 D_8013FB3C;
-extern s32 D_8013FA00;
-extern s32 D_80122460;
-extern s32 D_8013FA24;
-extern s32 D_8016B514;
-extern s32 D_8013FA0C;
-extern s32 D_8013FCD4;
-extern s32 D_8013FD14;
-extern s32 D_8013F960;
-extern s32 D_8013F968;
-extern u8 D_8012246C;
-extern u8 D_80122470;
-extern u8 D_80122474;
-extern u8 D_8013F690[];
-extern s32 D_8013F694;
-extern s32 D_8013F698;
-extern s32 D_8013F69C;
-extern s32 D_8013F6A0;
-extern s32 D_8013F6A4;
-extern s32 D_8013F6A8;
-extern u8 D_8013F6AC[];
-extern s8 D_8013F6B0[];
-extern s32 D_8013FB6C;
-extern s32 D_8013FB70;
-extern s32 D_8013FB74;
-extern s32 D_8013FB78;
-extern s32 D_8013FB7C;
-extern s32 D_8013FB80;
-extern s32 D_8013FB84;
-extern f32 D_8013F870;
-extern f32 D_8013F874;
+/* Converted wave179 w1 tranche 9: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
 void func_8009746C();
 void func_80097880();
 void func_80097A98();
 void func_800A4CD4(void) {
-    S s;
+    char s[12];
     D_8013FB3C = 0;
     D_8013FA00 = 0;
     D_80122460 = 0;
@@ -63,23 +26,23 @@ void func_800A4CD4(void) {
     D_8013F690[0] = 0xFF;
     D_8013F690[1] = 0xFF;
     D_8013F690[2] = 0xFF;
-    s.x = 0.0f;
-    s.y = 0.0f;
-    s.c[0] = 0xFF;
-    s.c[1] = 0xFF;
-    s.c[2] = 0xFF;
+    (*((f32*)((char*)(&(s))))) = 0.0f;
+    (*((f32*)((char*)(&(s))+0x4))) = 0.0f;
+    ((u8*)((char*)(&(s))+0x8))[0] = 0xFF;
+    ((u8*)((char*)(&(s))+0x8))[1] = 0xFF;
+    ((u8*)((char*)(&(s))+0x8))[2] = 0xFF;
     func_8009746C(&s, &D_8013F698, &D_8013F694);
-    s.x = 90.0f;
-    s.y = 0.0f;
-    s.c[0] = 0xFF;
-    s.c[1] = 0xFF;
-    s.c[2] = 0xFF;
+    (*((f32*)((char*)(&(s))))) = 90.0f;
+    (*((f32*)((char*)(&(s))+0x4))) = 0.0f;
+    ((u8*)((char*)(&(s))+0x8))[0] = 0xFF;
+    ((u8*)((char*)(&(s))+0x8))[1] = 0xFF;
+    ((u8*)((char*)(&(s))+0x8))[2] = 0xFF;
     func_8009746C(&s, &D_8013F6A0, &D_8013F69C);
-    s.x = 180.0f;
-    s.y = 0.0f;
-    s.c[0] = 0xFF;
-    s.c[1] = 0xFF;
-    s.c[2] = 0xFF;
+    (*((f32*)((char*)(&(s))))) = 180.0f;
+    (*((f32*)((char*)(&(s))+0x4))) = 0.0f;
+    ((u8*)((char*)(&(s))+0x8))[0] = 0xFF;
+    ((u8*)((char*)(&(s))+0x8))[1] = 0xFF;
+    ((u8*)((char*)(&(s))+0x8))[2] = 0xFF;
     func_8009746C(&s, &D_8013F6A8, &D_8013F6A4);
     D_8013F6B0[2] = 0;
     D_8013F6B0[1] = D_8013F6B0[2];

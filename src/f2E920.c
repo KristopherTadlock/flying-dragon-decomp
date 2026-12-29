@@ -12,17 +12,15 @@ void func_800C3D20(s32 a) {
     }
 }
 
+/* Converted wave179 w1 tranche 9: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
 
-extern s32 D_8020C038_func_800C3D94;
-extern u8 D_802103B1_func_800C3D94[];
-extern s32 D_8020A71C_func_800C3D94;
-extern s32 D_8020A710_func_800C3D94;
-extern s32 D_8020A714_func_800C3D94;
 void func_800C3D94(s32 arg0) {
     if (arg0 != 4) return;
-    if (D_802103B1_func_800C3D94[D_8020C038_func_800C3D94 * 1932 + arg0] >= 5 || D_8020A71C_func_800C3D94 != 0) {
-        D_8020A710_func_800C3D94 = 0xC0F6;
-        D_8020A714_func_800C3D94 = 0xC0F7;
+    if (D_802103B1[D_8020C038 * 1932 + arg0] >= 5 || D_8020A71C != 0) {
+        D_8020A710 = 0xC0F6;
+        D_8020A714 = 0xC0F7;
     }
 }
 
@@ -61,24 +59,20 @@ void func_800C3F60(s32 a) {
     }
 }
 
-      
-typedef struct { char pad[0x78C]; } S_func_800C3FD0;
-extern s32 D_8020C038_func_800C3FD0;
-extern S_func_800C3FD0 D_802105D9_func_800C3FD0[];
-extern s32 D_8020A710_func_800C3FD0;
-extern s32 D_8020A714_func_800C3FD0;
-extern s32 D_8020A71C_func_800C3FD0;
-extern s32 D_8020A720_func_800C3FD0;
+/* Converted wave179 w1 tranche 9: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+
 void func_800C3FD0(s32 arg0) {
     if (arg0 == 9) {
-        if (((u8 *)D_802105D9_func_800C3FD0)[D_8020C038_func_800C3FD0 * 0x78C + arg0] >= 5 || D_8020A71C_func_800C3FD0 != 0) {
-            D_8020A710_func_800C3FD0 = 0xC102;
-            D_8020A714_func_800C3FD0 = 0xC103;
+        if (((u8 *)((char*)&D_802105D9))[D_8020C038 * 0x78C + arg0] >= 5 || D_8020A71C != 0) {
+            D_8020A710 = 0xC102;
+            D_8020A714 = 0xC103;
         }
     } else if (arg0 == 4) {
-        if (((u8 *)D_802105D9_func_800C3FD0)[D_8020C038_func_800C3FD0 * 0x78C + arg0] >= 0xC || D_8020A720_func_800C3FD0 != 0) {
-            D_8020A710_func_800C3FD0 = 0xC10C;
-            D_8020A714_func_800C3FD0 = 0xC10D;
+        if (((u8 *)((char*)&D_802105D9))[D_8020C038 * 0x78C + arg0] >= 0xC || D_8020A720 != 0) {
+            D_8020A710 = 0xC10C;
+            D_8020A714 = 0xC10D;
         }
     }
 }

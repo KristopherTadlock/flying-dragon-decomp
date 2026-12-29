@@ -2,22 +2,28 @@
 #include "structs.h"
 #include "globals.h"
 
-typedef struct Node_func_80107D70 { struct Node_func_80107D70 *unk0; struct Node_func_80107D70 *unk4; } Node_func_80107D70;
-void func_80107D70(Node_func_80107D70 *arg0) {
-    if (arg0->unk0 != 0) {
-        arg0->unk0->unk4 = arg0->unk4;
+/* Converted wave179 w1 tranche 9: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+
+void func_80107D70(char *arg0) {
+    if ((*((char**)((char*)(arg0)))) != 0) {
+        (*((char**)((char*)((*((char**)((char*)(arg0)))))+0x4))) = (*((char**)((char*)(arg0)+0x4)));
     }
-    if (arg0->unk4 != 0) {
-        arg0->unk4->unk0 = arg0->unk0;
+    if ((*((char**)((char*)(arg0)+0x4))) != 0) {
+        (*((char**)((char*)((*((char**)((char*)(arg0)+0x4))))))) = (*((char**)((char*)(arg0))));
     }
 }
 
-struct Node_func_80107DA0 { struct Node_func_80107DA0 *unk0; struct Node_func_80107DA0 *unk4; };
-void func_80107DA0(struct Node_func_80107DA0 *arg0, struct Node_func_80107DA0 **arg1) {
-    arg0->unk0 = *arg1;
-    arg0->unk4 = (struct Node_func_80107DA0 *) arg1;
+/* Converted wave179 w1 tranche 9: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+
+void func_80107DA0(char *arg0, char **arg1) {
+    (*((char**)((char*)(arg0)))) = *arg1;
+    (*((char**)((char*)(arg0)+0x4))) = (char *) arg1;
     if (*arg1 != 0) {
-        (*arg1)->unk4 = arg0;
+        (*((char**)((char*)((*arg1))+0x4))) = arg0;
     }
     *arg1 = arg0;
 }
@@ -53,23 +59,28 @@ int func_80107E38(struct A0_func_80107E38 *arg0, int arg1) {
     return (int) f & ~0xF;
 }
 
+/* Converted wave179 w1 tranche 9: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+
 void func_80107D70_func_80107E90(int); void func_80107DA0_func_80107E90(int,int);
 void func_80107E90(int a0,int a1){
 func_80107D70_func_80107E90(a1);
 func_80107DA0_func_80107E90(a1,a0+0x14);
 }
 
-      
+/* Converted wave179 w1 tranche 9: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
 
 void func_80107D70_func_80107EC8(); void func_80107DA0_func_80107EC8();
-typedef struct { char pad[4]; char q[4]; char pad2[0x14-8]; void *f14; } S_func_80107EC8;
-void func_80107EC8(S_func_80107EC8 *a0) {
+
+void func_80107EC8(char *a0) {
     void *node;
-    node = a0->f14;
+    node = (*((void**)((char*)(a0)+0x14)));
     while (node != 0) {
         func_80107D70_func_80107EC8(node);
-        func_80107DA0_func_80107EC8(node, a0->q);
-        node = a0->f14;
+        func_80107DA0_func_80107EC8(node, ((char*)((char*)(a0)+0x4)));
+        node = (*((void**)((char*)(a0)+0x14)));
     }
 }
 
@@ -82,17 +93,18 @@ void func_80107F28(struct Node_func_80107F28 *a0) {
     head->next = a0;
 }
 
-struct Node_func_80107F40 { struct Node_func_80107F40 *next; };
-struct Head_func_80107F40 { char pad[0x2C]; struct Node_func_80107F40 *next; };
-extern struct Head_func_80107F40 *D_801342F0_func_80107F40;
-struct Node_func_80107F40 *func_80107F40(void) {
-    struct Head_func_80107F40 *head = D_801342F0_func_80107F40;
-    struct Node_func_80107F40 *ret = 0;
-    struct Node_func_80107F40 *n = head->next;
+/* Converted wave179 w1 tranche 9: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+
+char *func_80107F40(void) {
+    Struct_D_801342F0 *head = D_801342F0;
+    char *ret = 0;
+    char *n = (*((char**)((char*)(head)+0x2C)));
     if (n != 0) {
         ret = n;
-        head->next = n->next;
-        n->next = 0;
+        (*((char**)((char*)(head)+0x2C))) = (*((char**)((char*)(n))));
+        (*((char**)((char*)(n)))) = 0;
     }
     return ret;
 }

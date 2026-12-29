@@ -64,22 +64,23 @@ int func_800AFB10(Arg_func_800AFB10 *arg0) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f1A710/func_800AFCA0.s")
 
-     
+/* Converted wave179 w1 tranche 9: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
 
-struct S_func_800B035C { char pad[0xc]; int fc; int f10; char pad2[0xf0]; unsigned int f104; };
 int func_8011CBAC();
 int func_8011CC2C();
-int func_800B035C(struct S_func_800B035C *arg0) {
+int func_800B035C(char *arg0) {
     int ret;
-    if (arg0->f10 == 0) {
-        ret = func_8011CC2C(arg0->fc, arg0);
+    if ((*((s32*)((char*)(arg0)+0x10))) == 0) {
+        ret = func_8011CC2C((*((s32*)((char*)(arg0)+0xC))), arg0);
         if (ret == 5) {
-            arg0->f104 |= 0xc0000000;
+            (*((u32*)((char*)(arg0)+0x104))) |= 0xc0000000;
         }
     } else {
-        ret = func_8011CBAC(arg0->fc, arg0);
+        ret = func_8011CBAC((*((s32*)((char*)(arg0)+0xC))), arg0);
         if (ret == 1) {
-            arg0->f104 |= 0xc0000000;
+            (*((u32*)((char*)(arg0)+0x104))) |= 0xc0000000;
         }
     }
     return ret;
@@ -176,65 +177,68 @@ void func_800B0614(void) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f1A710/func_800B085C.s")
 
-typedef struct { char pad0[0x10]; int unk10; char pad14[4]; float unk18; float unk1C; float unk20; char pad24[0xDC]; float unk100; int unk104; char pad108[0x74]; int unk17C; char pad180[0xC]; int unk18C; int unk190; char pad194[8]; int unk19C; float unk1A0; float unk1A4; float unk1A8; float unk1AC; char pad1B0[8]; float unk1B8; float unk1BC; float unk1C0; float unk1C4; unsigned short *unk1C8; char pad1CC[4]; int unk1D0; char pad1D4[0xDC]; float unk2B0; } S_func_800B0E40;
-extern int D_8012A084_func_800B0E40;
-extern int D_80208FA0_func_800B0E40;
-void func_800B0E40(S_func_800B0E40 *a) {
+/* Converted wave179 w1 tranche 9: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+
+void func_800B0E40(char *a) {
     float old;
-    if (a->unk19C != 0) {
-        a->unk19C--;
+    if ((*((s32*)((char*)(a)+0x19C))) != 0) {
+        (*((s32*)((char*)(a)+0x19C)))--;
     }
-    if (a->unk10 == 0) {
-        if (a->unk190 < a->unk18C && a->unk19C == 0) {
-            a->unk190++;
+    if ((*((s32*)((char*)(a)+0x10))) == 0) {
+        if ((*((s32*)((char*)(a)+0x190))) < (*((s32*)((char*)(a)+0x18C))) && (*((s32*)((char*)(a)+0x19C))) == 0) {
+            (*((s32*)((char*)(a)+0x190)))++;
         }
     } else {
-        if (a->unk190 != 0 && a->unk19C == 0) {
-            a->unk190--;
+        if ((*((s32*)((char*)(a)+0x190))) != 0 && (*((s32*)((char*)(a)+0x19C))) == 0) {
+            (*((s32*)((char*)(a)+0x190)))--;
         }
     }
-    if (D_8012A084_func_800B0E40 == 0) {
-        a->unk1D0 = a->unk1C8[a->unk17C] & 3;
+    if (D_8012A084 == 0) {
+        (*((s32*)((char*)(a)+0x1D0))) = (*((u16**)((char*)(a)+0x1C8)))[(*((s32*)((char*)(a)+0x17C)))] & 3;
     } else {
-        a->unk1D0 = 0;
+        (*((s32*)((char*)(a)+0x1D0))) = 0;
     }
-    a->unk104 &= ~0x1000;
-    if (a->unk1D0 != 0) {
-        if (D_80208FA0_func_800B0E40 == 0) {
-            old = a->unk1C4;
-            a->unk1B8 += a->unk1A0;
-            a->unk1BC += a->unk1A4;
-            a->unk1C0 += a->unk1A8;
-            a->unk1C4 += a->unk1AC;
-            if (old < a->unk1C4) {
-                a->unk104 |= 0x1000;
+    (*((s32*)((char*)(a)+0x104))) &= ~0x1000;
+    if ((*((s32*)((char*)(a)+0x1D0))) != 0) {
+        if (D_80208FA0 == 0) {
+            old = (*((f32*)((char*)(a)+0x1C4)));
+            (*((f32*)((char*)(a)+0x1B8))) += (*((f32*)((char*)(a)+0x1A0)));
+            (*((f32*)((char*)(a)+0x1BC))) += (*((f32*)((char*)(a)+0x1A4)));
+            (*((f32*)((char*)(a)+0x1C0))) += (*((f32*)((char*)(a)+0x1A8)));
+            (*((f32*)((char*)(a)+0x1C4))) += (*((f32*)((char*)(a)+0x1AC)));
+            if (old < (*((f32*)((char*)(a)+0x1C4)))) {
+                (*((s32*)((char*)(a)+0x104))) |= 0x1000;
             }
         } else {
-            a->unk1BC += a->unk1A4;
+            (*((f32*)((char*)(a)+0x1BC))) += (*((f32*)((char*)(a)+0x1A4)));
         }
-        a->unk2B0 = a->unk1BC;
+        (*((f32*)((char*)(a)+0x2B0))) = (*((f32*)((char*)(a)+0x1BC)));
     } else {
-        if (D_80208FA0_func_800B0E40 == 0) {
-            old = a->unk100;
-            a->unk18 += a->unk1A0;
-            a->unk1C += a->unk1A4;
-            a->unk20 += a->unk1A8;
-            a->unk100 += a->unk1AC;
-            if (old < a->unk100) {
-                a->unk104 |= 0x1000;
+        if (D_80208FA0 == 0) {
+            old = (*((f32*)((char*)(a)+0x100)));
+            (*((f32*)((char*)(a)+0x18))) += (*((f32*)((char*)(a)+0x1A0)));
+            (*((f32*)((char*)(a)+0x1C))) += (*((f32*)((char*)(a)+0x1A4)));
+            (*((f32*)((char*)(a)+0x20))) += (*((f32*)((char*)(a)+0x1A8)));
+            (*((f32*)((char*)(a)+0x100))) += (*((f32*)((char*)(a)+0x1AC)));
+            if (old < (*((f32*)((char*)(a)+0x100)))) {
+                (*((s32*)((char*)(a)+0x104))) |= 0x1000;
             }
         } else {
-            a->unk1C += a->unk1A4;
+            (*((f32*)((char*)(a)+0x1C))) += (*((f32*)((char*)(a)+0x1A4)));
         }
-        a->unk2B0 = a->unk1C;
+        (*((f32*)((char*)(a)+0x2B0))) = (*((f32*)((char*)(a)+0x1C)));
     }
 }
 
+/* Converted wave179 w1 tranche 9: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
 
-struct S_func_800B1004 { char pad[0x17C]; s32 unk17C; char pad2[0x1C]; s32 unk19C; };
-void func_800B085C_func_800B1004(struct S_func_800B1004 *);
-void func_800B1004(struct S_func_800B1004 *arg0) {
-    if ((arg0->unk17C >= 0) && (arg0->unk19C == 0)) {
+void func_800B085C_func_800B1004(char *);
+void func_800B1004(char *arg0) {
+    if (((*((s32*)((char*)(arg0)+0x17C))) >= 0) && ((*((s32*)((char*)(arg0)+0x19C))) == 0)) {
         func_800B085C_func_800B1004(arg0);
     }
 }
@@ -327,20 +331,21 @@ void func_800B2120(S_func_800B2120 *arg0) {
     func_8011C970_func_800B2120(arg0->unkC, v, arg0);
 }
 
-      
+/* Converted wave179 w1 tranche 9: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
 
-struct S_func_800B21DC { char pad[0x278]; void *unk278; char pad2[0xA]; s16 unk286; char pad3[2]; s16 unk28A; s16 unk28C; s16 unk28E; s16 unk290; s16 unk292; s16 unk294; char pad4[2]; s16 unk298; };
-void func_800B21DC(struct S_func_800B21DC *a, s32 b, s32 c1, s32 d, s32 e, s32 f, s32 g, s32 h) {
-    if (a->unk278 == 0) {
-        if (b == 0) { a->unk286 = 0xC03; } else { a->unk286 = 0xC04; }
-        a->unk28C = c1;
-        a->unk28A = d;
-a->unk290 = e;
-a->unk28E = f;
-a->unk294 = g;
-a->unk292 = h;
-a->unk298 = 0;
-a->unk278 = &a->unk286;
+void func_800B21DC(char *a, s32 b, s32 c1, s32 d, s32 e, s32 f, s32 g, s32 h) {
+    if ((*((void**)((char*)(a)+0x278))) == 0) {
+        if (b == 0) { (*((s16*)((char*)(a)+0x286))) = 0xC03; } else { (*((s16*)((char*)(a)+0x286))) = 0xC04; }
+        (*((s16*)((char*)(a)+0x28C))) = c1;
+        (*((s16*)((char*)(a)+0x28A))) = d;
+(*((s16*)((char*)(a)+0x290))) = e;
+(*((s16*)((char*)(a)+0x28E))) = f;
+(*((s16*)((char*)(a)+0x294))) = g;
+(*((s16*)((char*)(a)+0x292))) = h;
+(*((s16*)((char*)(a)+0x298))) = 0;
+(*((void**)((char*)(a)+0x278))) = &(*((s16*)((char*)(a)+0x286)));
     }
 }
 
@@ -379,30 +384,29 @@ void func_800B25BC(S_func_800B25BC *arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
 }
 
-struct Pair_func_800B28A0 { int f0; int f4; };
-struct Arg_func_800B28A0 { char pad[0x108]; int f108; char pad2[0x180-0x10C]; int f180; };
-extern struct Pair_func_800B28A0 D_8012A330_func_800B28A0[];
-extern struct Pair_func_800B28A0 D_8012A3D8_func_800B28A0;
-extern struct Pair_func_800B28A0 D_8012A5A8_func_800B28A0[];
+/* Converted wave179 w1 tranche 9: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+
 int func_800967CC(int, int, int);
-void func_800B28A0(struct Arg_func_800B28A0 *arg0, int arg1) {
-    struct Pair_func_800B28A0 *p;
+void func_800B28A0(char *arg0, int arg1) {
+    char *p;
     int start;
     int diff;
-    p = &D_8012A330_func_800B28A0[arg1];
-    start = p->f0;
-    diff = p->f4 - start;
+    p = ((char*)&D_8012A330 + (arg1) * 8);
+    start = (*((s32*)((char*)(p))));
+    diff = (*((s32*)((char*)(p)+0x4))) - start;
     if (diff != 0) {
-        arg0->f180 = func_800967CC(start, 0, diff);
+        (*((s32*)((char*)(arg0)+0x180))) = func_800967CC(start, 0, diff);
     } else {
-        arg0->f180 = 0;
+        (*((s32*)((char*)(arg0)+0x180))) = 0;
     }
-    arg0->f108 = 0;
-    if (p < &D_8012A3D8_func_800B28A0) {
-        start = D_8012A5A8_func_800B28A0[arg1].f0;
-        diff = D_8012A5A8_func_800B28A0[arg1].f4 - start;
+    (*((s32*)((char*)(arg0)+0x108))) = 0;
+    if (p < ((char*)&D_8012A3D8)) {
+        start = (*((s32*)((char*)(((char*)&D_8012A5A8+(arg1)*8)))));
+        diff = (*((s32*)((char*)(((char*)&D_8012A5A8+(arg1)*8))+0x4))) - start;
         if (diff != 0) {
-            arg0->f108 = func_800967CC(start, 0, diff);
+            (*((s32*)((char*)(arg0)+0x108))) = func_800967CC(start, 0, diff);
         }
     }
 }

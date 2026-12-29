@@ -53,14 +53,13 @@ void func_800CCABC(void) {
 void func_800C2300_func_800CCB20();
 void func_800CCB20(void){ func_800C2300_func_800CCB20(&D_80208290,4,0x14,2,1,0); }
 
+/* Converted wave179 w1 tranche 9: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
 
-extern s32 D_8020ACD0_func_800CCB5C;
-extern s32 D_8012E670_func_800CCB5C[];
-extern u16 D_8012E6D2_func_800CCB5C[];
-extern char D_80208290_func_800CCB5C;
 extern void func_800C2270_func_800CCB5C();
 void func_800CCB5C(void) {
-    func_800C2270_func_800CCB5C(&D_80208290_func_800CCB5C, 4, 0x14, D_8012E6D2_func_800CCB5C[D_8012E670_func_800CCB5C[D_8020ACD0_func_800CCB5C]] + 0xC000, 1);
+    func_800C2270_func_800CCB5C(((char*)&D_80208290), 4, 0x14, D_8012E6D2[D_8012E670[D_8020ACD0]] + 0xC000, 1);
 }
 
 /* Converted wave178 w1 tranche 8: local typedefs/externs replaced by

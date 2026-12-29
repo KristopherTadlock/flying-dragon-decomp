@@ -1,21 +1,23 @@
-struct S { char pad[0x1a4]; unsigned char a; unsigned char b; char pad2[0x3fc-0x1a6]; int c; char pad3[0x45c-0x400]; };
-extern struct S D_8020B780[];
-extern unsigned char D_8020C268;
-extern unsigned char D_8020C269;
-extern int D_8012FCC0[];
+/* Converted wave179 w1 tranche 9: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
 void func_800DA290(int arg0) {
     unsigned char v;
-    struct S *p;
+    Struct_8020B780 *p;
     p = &D_8020B780[arg0];
     if (arg0 == 0) {
         v = D_8020C269;
     } else {
         v = D_8020C268;
     }
-    p->c = v;
+    (p->unk3FC) = v;
 
-    p->b = D_8012FCC0[v];
-    if (p->b < p->a) {
-        p->a = p->b;
+    (p->unk1A5) = D_8012FCC0[v];
+    if ((p->unk1A5) < (p->unk1A4)) {
+        (p->unk1A4) = (p->unk1A5);
     }
 }

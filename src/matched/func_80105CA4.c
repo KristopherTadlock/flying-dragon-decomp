@@ -1,11 +1,15 @@
-typedef unsigned char u8; typedef unsigned short u16; typedef signed int s32;
-typedef struct { char pad[0x60]; s32 unk60; } Pfs;
-typedef union { u16 h; struct { u8 hi; u8 lo; } b; } U;
-s32 func_80105CA4(Pfs *pfs, U *table, s32 pages, s32 *first, u8 bank, s32 *found, s32 *last) {
+/* Converted wave179 w1 tranche 9: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
+s32 func_80105CA4(char *pfs, char *table, s32 pages, s32 *first, u8 bank, s32 *found, s32 *last) {
     s32 i; s32 next; s32 prev; s32 start;
-    if (bank > 0) i = 1; else i = pfs->unk60;
+    if (bank > 0) i = 1; else i = (*((s32*)((char*)(pfs)+0x60)));
     next = i;
-    for (; next < 128; next++) if (table[next].h == 3) break;
+    for (; next < 128; next++) if ((*((u16*)((char*)(((char*)(table)+(next)*2))))) == 3) break;
     if (next == 128) {
         *first = -1;
         return 0;
@@ -16,9 +20,9 @@ s32 func_80105CA4(Pfs *pfs, U *table, s32 pages, s32 *first, u8 bank, s32 *found
     next++;
     if (pages >= 2 && next < 128) {
         do {
-            if (table[next].h == 3) {
-                table[prev].b.hi = bank;
-                table[prev].b.lo = next;
+            if ((*((u16*)((char*)(((char*)(table)+(next)*2))))) == 3) {
+                (*((u8*)((char*)(&((*((char (*)[2])((char*)(((char*)(table)+(prev)*2)))))))))) = bank;
+                (*((u8*)((char*)(&((*((char (*)[2])((char*)(((char*)(table)+(prev)*2)))))))+0x1))) = next;
                 prev = next;
                 *found += 1;
             }
@@ -29,7 +33,7 @@ s32 func_80105CA4(Pfs *pfs, U *table, s32 pages, s32 *first, u8 bank, s32 *found
     if (next == 128 && *found < pages) {
         *last = prev;
     } else {
-        table[prev].h = 1;
+        (*((u16*)((char*)(((char*)(table)+(prev)*2))))) = 1;
         *last = 0;
     }
     return 0;

@@ -1,8 +1,13 @@
-typedef struct Inner { char pad[0x14]; unsigned short unk14; } Inner;
-typedef struct Outer { unsigned short unk0; char pad[0x72]; Inner *unk74; } Outer;
-int func_800C9700(Outer *arg0) {
-    if (arg0->unk0 & 0x4000) {
-        arg0->unk74->unk14 = 0xFFFF;
+/* Converted wave179 w1 tranche 9: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
+int func_800C9700(char *arg0) {
+    if ((*((u16*)((char*)(arg0)))) & 0x4000) {
+        (*((u16*)((char*)((*((char**)((char*)(arg0)+0x74))))+0x14))) = 0xFFFF;
         return 0;
     }
     return 1;

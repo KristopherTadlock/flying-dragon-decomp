@@ -1,13 +1,17 @@
+/* Converted wave179 w1 tranche 9: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
 
-typedef struct { int unk0; int unk4; int unk8; int unkC; } S;
-typedef struct { S s; void *unk10; } A;
 void func_800C0974(void *, void *);
-void func_800C0B5C(A *a, A *b) {
-    A *x = a;
-    A *y = b;
-    func_800C0974(x->unk10, y->unk10);
-    y->s.unk0 = x->s.unk0;
-    y->s.unk4 = x->s.unk4;
-    y->s.unk8 = x->s.unk8;
-    y->s.unkC = x->s.unkC;
+void func_800C0B5C(char *a, char *b) {
+    char *x = a;
+    char *y = b;
+    func_800C0974((*((void**)((char*)(x)+0x10))), (*((void**)((char*)(y)+0x10))));
+    (*((s32*)((char*)(&((*((char (*)[16])((char*)(y))))))))) = (*((s32*)((char*)(&((*((char (*)[16])((char*)(x)))))))));
+    (*((s32*)((char*)(&((*((char (*)[16])((char*)(y))))))+0x4))) = (*((s32*)((char*)(&((*((char (*)[16])((char*)(x))))))+0x4)));
+    (*((s32*)((char*)(&((*((char (*)[16])((char*)(y))))))+0x8))) = (*((s32*)((char*)(&((*((char (*)[16])((char*)(x))))))+0x8)));
+    (*((s32*)((char*)(&((*((char (*)[16])((char*)(y))))))+0xC))) = (*((s32*)((char*)(&((*((char (*)[16])((char*)(x))))))+0xC)));
 }

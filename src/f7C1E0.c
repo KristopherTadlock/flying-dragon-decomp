@@ -25,19 +25,22 @@ s0=s1;
 func_801021C0(v_func_801115E0.x);
 }
 
+/* Converted wave179 w1 tranche 9: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+
 int func_801021C0_func_8011168C(int);
 void func_80107D70_func_8011168C(void *);
 void func_80107DA0_func_8011168C(void *, void *);
-struct Node_func_8011168C { struct Node_func_8011168C *next; };
-struct S_func_8011168C { char pad[8]; struct Node_func_8011168C *f8; };
-void func_8011168C(struct S_func_8011168C *a0) {
-    struct Node_func_8011168C *node;
-    struct Node_func_8011168C *next;
+
+void func_8011168C(char *a0) {
+    char *node;
+    char *next;
     int saved;
     saved = func_801021C0_func_8011168C(1);
-    node = a0->f8;
+    node = (*((char**)((char*)(a0)+0x8)));
     while (node != 0) {
-        next = node->next;
+        next = (*((char**)((char*)(node))));
         func_80107D70_func_8011168C(node);
         func_80107DA0_func_8011168C(node, a0);
         node = next;
@@ -47,21 +50,24 @@ void func_8011168C(struct S_func_8011168C *a0) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f7C1E0/func_801116FC.s")
 
+/* Converted wave179 w1 tranche 9: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+
 int func_801021C0_func_80111820(int);
 void func_80107D70_func_80111820(void *);
 void func_80107DA0_func_80111820(void *, void *);
-void func_80115780_func_80111820(void *, void *, int);
-typedef struct { char pad[8]; void *f8; } A0_func_80111820;
-typedef struct { char pad[8]; int f8; char data[16]; } Node_func_80111820;
-int func_80111820(A0_func_80111820 *a0, short *a1) {
-    Node_func_80111820 *s0; int ret; int v;
+void func_80115780(void *, void *, int);
+
+int func_80111820(char *a0, short *a1) {
+    char *s0; int ret; int v;
     v = func_801021C0_func_80111820(1);
-    s0 = (Node_func_80111820 *)a0->f8;
+    s0 = (char *)(*((void**)((char*)(a0)+0x8)));
     if (s0 != 0) {
         func_80107D70_func_80111820(s0);
-        func_80115780_func_80111820(s0->data, a1, 0x10);
+        func_80115780(((char*)((char*)(s0)+0xC)), a1, 0x10);
         func_80107DA0_func_80111820(s0, a0);
-        ret = s0->f8;
+        ret = (*((s32*)((char*)(s0)+0x8)));
     } else {
         *a1 = -1;
         ret = 0;
@@ -70,18 +76,20 @@ int func_80111820(A0_func_80111820 *a0, short *a1) {
     return ret;
 }
 
-struct A0_func_801118AC { int unk0; int unk4; int unk8; int unkC; int unk10; };
-struct Elem_func_801118AC { char pad[0x1C]; };
-extern void func_80107DA0_func_801118AC(struct Elem_func_801118AC *, struct A0_func_801118AC *);
-void func_801118AC(struct A0_func_801118AC *arg0, struct Elem_func_801118AC *arg1, int arg2) {
+/* Converted wave179 w1 tranche 9: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+
+extern void func_80107DA0_func_801118AC(char *, char *);
+void func_801118AC(char *arg0, char *arg1, int arg2) {
     int i;
-    arg0->unk10 = 0;
-    arg0->unk8 = 0;
-    arg0->unkC = 0;
-    arg0->unk0 = 0;
-    arg0->unk4 = 0;
+    (*((s32*)((char*)(arg0)+0x10))) = 0;
+    (*((s32*)((char*)(arg0)+0x8))) = 0;
+    (*((s32*)((char*)(arg0)+0xC))) = 0;
+    (*((s32*)((char*)(arg0)))) = 0;
+    (*((s32*)((char*)(arg0)+0x4))) = 0;
     for (i = 0; i < arg2; i++) {
-        func_80107DA0_func_801118AC(&arg1[i], arg0);
+        func_80107DA0_func_801118AC(((char*)arg1 + (i) * 28), arg0);
     }
 }
 
@@ -111,11 +119,13 @@ void func_80111974(S_func_80111974 *a, int i) {
     a->unk60[i].unkC = 1.0f;
 }
 
-typedef struct { char pad[0x34]; unsigned char count; } S_func_801119F4;
-typedef struct { char pad[8]; void *unk8; void *unkC; } T_func_801119F4;
-void func_80111974_func_801119F4(S_func_801119F4 *, int);
-void func_80111920_func_801119F4(S_func_801119F4 *, void *, int);
-void func_801119F4(S_func_801119F4 *s, T_func_801119F4 *t) {
+/* Converted wave179 w1 tranche 9: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+
+void func_80111974_func_801119F4(char *, int);
+void func_80111920_func_801119F4(char *, void *, int);
+void func_801119F4(char *s, char *t) {
     void *v;
     int *p;
     int i;
@@ -124,13 +134,13 @@ void func_801119F4(S_func_801119F4 *s, T_func_801119F4 *t) {
         v = (void *)p[3];
         p++;
     } while (v == 0);
-    for (i = 0; i < s->count; i++) {
+    for (i = 0; i < (*((u8*)((char*)(s)+0x34))); i++) {
         func_80111974_func_801119F4(s, i);
         func_80111920_func_801119F4(s, v, i);
     }
-    if (t->unk8 != 0) {
+    if ((*((void**)((char*)(t)+0x8))) != 0) {
         func_80111974_func_801119F4(s, i);
-        func_80111920_func_801119F4(s, t->unk8, 9);
+        func_80111920_func_801119F4(s, (*((void**)((char*)(t)+0x8))), 9);
     }
 }
 
@@ -139,8 +149,11 @@ void func_801119F4(S_func_801119F4 *s, T_func_801119F4 *t) {
 
 void func_80111AA8(void) {}
 
-struct S_func_80111AB0{char pad[0x24];int unk24;};
-int func_80111AB0(struct S_func_80111AB0*a0,int a1){int t=a0->unk24-a1; if(t>=0) return t; return 1000;}
+/* Converted wave179 w1 tranche 9: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+
+int func_80111AB0(char*a0,int a1){int t=(*((s32*)((char*)(a0)+0x24)))-a1; if(t>=0) return t; return 1000;}
 
 
 
@@ -156,69 +169,40 @@ int func_80111AD4(A0_func_80111AD4 *a0, A1_func_80111AD4 *a1) {
     return (s16)x;
 }
 
+/* Converted wave179 w1 tranche 9: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
 
-
-typedef struct Node_func_80111B5C {
-    struct Node_func_80111B5C *next;
-    char pad[4];
-    int f8;
-    s16 fC;
-    char pad2[2];
-    void *f10;
-} Node_func_80111B5C;
-typedef struct Sub_func_80111B5C {
-    char pad[0x24];
-    int f24;
-    char pad2[0x30 - 0x28];
-    u8 f30;
-    char pad3[2];
-    u8 f33;
-    u8 f34;
-} Sub_func_80111B5C;
-typedef struct B_func_80111B5C {
-    char pad[0x10];
-    Sub_func_80111B5C *f10;
-} B_func_80111B5C;
-typedef struct A_func_80111B5C {
-    char pad[0x14];
-    void *f14;
-    char pad2[4];
-    int f1C;
-    char pad3[0x48 - 0x20];
-    char f48[8];
-    Node_func_80111B5C *f50;
-} A_func_80111B5C;
-typedef struct Local_func_80111B5C { s16 f0; char pad[2]; B_func_80111B5C *f4; char pad2[4]; } Local_func_80111B5C;
-extern void func_80107D70_func_80111B5C(Node_func_80111B5C *n);
-extern void func_80107DA0_func_80111B5C(Node_func_80111B5C *n, void *p);
-extern void func_80115E20_func_80111B5C(void *a, B_func_80111B5C *b, int c);
-extern void func_801133E0_func_80111B5C(void *a, B_func_80111B5C *b, int c, int d);
-extern void func_801116FC_func_80111B5C(void *a, Local_func_80111B5C *b, int c);
-void func_80111B5C(A_func_80111B5C *arg0, B_func_80111B5C *arg1, int a2) {
-    Sub_func_80111B5C *sub = arg1->f10;
-    Local_func_80111B5C local;
+extern void func_80107D70_func_80111B5C(char *n);
+extern void func_80107DA0_func_80111B5C(char *n, void *p);
+extern void func_80115E20_func_80111B5C(void *a, char *b, int c);
+extern void func_801133E0_func_80111B5C(void *a, char *b, int c, int d);
+extern void func_801116FC_func_80111B5C(void *a, char *b, int c);
+void func_80111B5C(char *arg0, char *arg1, int a2) {
+    char *sub = (*((char**)((char*)(arg1)+0x10)));
+    char local[12];
     char pad[8];
-    if (sub->f34 == 0) {
-        Node_func_80111B5C *node = arg0->f50;
+    if ((*((u8*)((char*)(sub)+0x34))) == 0) {
+        char *node = (*((char**)((char*)(arg0)+0x50)));
         while (node != 0) {
-            Node_func_80111B5C *next = node->next;
-            if (node->fC == 6 && node->f10 == arg1) {
+            char *next = (*((char**)((char*)(node))));
+            if ((*((s16*)((char*)(node)+0xC))) == 6 && (*((void**)((char*)(node)+0x10))) == arg1) {
                 if (next != 0) {
-                    next->f8 += node->f8;
+                    (*((s32*)((char*)(next)+0x8))) += (*((s32*)((char*)(node)+0x8)));
                 }
                 func_80107D70_func_80111B5C(node);
-                func_80107DA0_func_80111B5C(node, arg0->f48);
+                func_80107DA0_func_80111B5C(node, ((char*)((char*)(arg0)+0x48)));
             }
             node = next;
         }
     }
-    sub->f33 = 0;
-    sub->f34 = 3;
-    sub->f30 = 0;
-    sub->f24 = arg0->f1C + a2;
-    func_80115E20_func_80111B5C(arg0->f14, arg1, 0);
-    func_801133E0_func_80111B5C(arg0->f14, arg1, 0, a2);
-    local.f0 = 5;
-    local.f4 = arg1;
-    func_801116FC_func_80111B5C(arg0->f48, &local, a2);
+    (*((u8*)((char*)(sub)+0x33))) = 0;
+    (*((u8*)((char*)(sub)+0x34))) = 3;
+    (*((u8*)((char*)(sub)+0x30))) = 0;
+    (*((s32*)((char*)(sub)+0x24))) = (*((s32*)((char*)(arg0)+0x1C))) + a2;
+    func_80115E20_func_80111B5C((*((void**)((char*)(arg0)+0x14))), arg1, 0);
+    func_801133E0_func_80111B5C((*((void**)((char*)(arg0)+0x14))), arg1, 0, a2);
+    (*((s16*)((char*)(&(local))))) = 5;
+    (*((char**)((char*)(&(local))+0x4))) = arg1;
+    func_801116FC_func_80111B5C(((char*)((char*)(arg0)+0x48)), &local, a2);
 }

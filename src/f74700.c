@@ -1,30 +1,35 @@
-#include "common.h"
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
 
-typedef struct { int p0; int a; int p8; int b; int c; int p14; int x[16]; int y[16]; unsigned char b1[16]; unsigned char b2[16]; int z[16]; } Src_func_80109B00;
-typedef struct { int a; int b; int c; int x[16]; int y[16]; unsigned char b1[16]; unsigned char b2[16]; int z[16]; } Dst_func_80109B00;
-void func_80109B00(Src_func_80109B00 *s, Dst_func_80109B00 *d) {
+/* Converted wave179 w1 tranche 9: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+
+void func_80109B00(char *s, char *d) {
     int i;
-    d->a = s->a;
-    d->b = s->b;
-    d->c = s->c;
+    (*((s32*)((char*)(d)))) = (*((s32*)((char*)(s)+0x4)));
+    (*((s32*)((char*)(d)+0x4))) = (*((s32*)((char*)(s)+0xC)));
+    (*((s32*)((char*)(d)+0x8))) = (*((s32*)((char*)(s)+0x10)));
     for (i = 0; i < 16; i++) {
-        d->x[i] = s->x[i];
-        d->y[i] = s->y[i];
-        d->b1[i] = s->b1[i];
-        d->b2[i] = s->b2[i];
-        d->z[i] = s->z[i];
+        ((s32*)((char*)(d)+0xC))[i] = ((s32*)((char*)(s)+0x18))[i];
+        ((s32*)((char*)(d)+0x4C))[i] = ((s32*)((char*)(s)+0x58))[i];
+        ((u8*)((char*)(d)+0x8C))[i] = ((u8*)((char*)(s)+0x98))[i];
+        ((u8*)((char*)(d)+0x9C))[i] = ((u8*)((char*)(s)+0xA8))[i];
+        ((s32*)((char*)(d)+0xAC))[i] = ((s32*)((char*)(s)+0xB8))[i];
     }
 }
 
+/* Converted wave179 w1 tranche 9: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
 
-typedef struct { int a; int b; int c; int d[16]; int e[16]; unsigned char f[16]; unsigned char g[16]; int h[16]; } Src_func_80109BA0;
-typedef struct { int p0; int a; int p1; int b; int c; int p2; int d[16]; int e[16]; unsigned char f[16]; unsigned char g[16]; int h[16]; } Dst_func_80109BA0;
-void func_80109BA0(Dst_func_80109BA0 *dst, Src_func_80109BA0 *src) {
+void func_80109BA0(char *dst, char *src) {
     int i;
-    dst->a = src->a; dst->b = src->b; dst->c = src->c;
+    (*((s32*)((char*)(dst)+0x4))) = (*((s32*)((char*)(src)))); (*((s32*)((char*)(dst)+0xC))) = (*((s32*)((char*)(src)+0x4))); (*((s32*)((char*)(dst)+0x10))) = (*((s32*)((char*)(src)+0x8)));
     for (i = 0; i < 16; i++) {
-        dst->d[i] = src->d[i]; dst->e[i] = src->e[i];
-        dst->f[i] = src->f[i]; dst->g[i] = src->g[i]; dst->h[i] = src->h[i];
+        ((s32*)((char*)(dst)+0x18))[i] = ((s32*)((char*)(src)+0xC))[i]; ((s32*)((char*)(dst)+0x58))[i] = ((s32*)((char*)(src)+0x4C))[i];
+        ((u8*)((char*)(dst)+0x98))[i] = ((u8*)((char*)(src)+0x8C))[i]; ((u8*)((char*)(dst)+0xA8))[i] = ((u8*)((char*)(src)+0x9C))[i]; ((s32*)((char*)(dst)+0xB8))[i] = ((s32*)((char*)(src)+0xAC))[i];
     }
 }
 
@@ -75,8 +80,10 @@ u32 func_8010A2E4(S_func_8010A2E4 *arg0, f32 arg1, u32 arg2) {
     return (u32) ((f64) arg1 * D_80137130_func_8010A2E4 * (f64) arg0->unk0->unk40 / (f64) arg2);
 }
 
-struct Inner_func_8010A3E0 { char pad[0x40]; unsigned int unk40; };
-extern double D_80137138_func_8010A3E0;
-float func_8010A3E0(struct Inner_func_8010A3E0 **arg0, int arg1, unsigned int arg2) {
-    return ((float) arg1 * (float) arg2) / ((float) (*arg0)->unk40 * D_80137138_func_8010A3E0);
+/* Converted wave179 w1 tranche 9: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+
+float func_8010A3E0(char **arg0, int arg1, unsigned int arg2) {
+    return ((float) arg1 * (float) arg2) / ((float) (*((u32*)((char*)((*arg0))+0x40))) * D_80137138);
 }

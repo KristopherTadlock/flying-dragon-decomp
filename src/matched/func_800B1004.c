@@ -1,8 +1,13 @@
-typedef int s32;
-struct S { char pad[0x17C]; s32 unk17C; char pad2[0x1C]; s32 unk19C; };
-void func_800B085C(struct S *);
-void func_800B1004(struct S *arg0) {
-    if ((arg0->unk17C >= 0) && (arg0->unk19C == 0)) {
+/* Converted wave179 w1 tranche 9: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
+void func_800B085C(char *);
+void func_800B1004(char *arg0) {
+    if (((*((s32*)((char*)(arg0)+0x17C))) >= 0) && ((*((s32*)((char*)(arg0)+0x19C))) == 0)) {
         func_800B085C(arg0);
     }
 }

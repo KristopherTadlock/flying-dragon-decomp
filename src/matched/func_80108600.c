@@ -1,15 +1,19 @@
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef float f32;
+/* Converted wave179 w1 tranche 9: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
 
 s32 func_8010A44C(); void func_801116FC();
-typedef struct { char pad[0x18]; void *f18; char pad2[8]; s32 f24; char pad3[4]; s32 f2C; char pad4[0x48-0x30]; char q[4]; } S;
-typedef struct { s16 type; char pad[14]; } Msg;
-void func_80108600(S *a0) {
-    Msg msg; s32 count;
-    if (a0->f2C == 1) {
-        if (a0->f18 != 0) {
-            if (func_8010A44C(a0->f18, &count)) {
-                msg.type = 0;
-                func_801116FC(a0->q, &msg, a0->f24 * count);
+
+void func_80108600(char *a0) {
+    char msg[16]; s32 count;
+    if ((*((s32*)((char*)(a0)+0x2C))) == 1) {
+        if ((*((void**)((char*)(a0)+0x18))) != 0) {
+            if (func_8010A44C((*((void**)((char*)(a0)+0x18))), &count)) {
+                (*((s16*)((char*)(&(msg))))) = 0;
+                func_801116FC(((char*)((char*)(a0)+0x48)), &msg, (*((s32*)((char*)(a0)+0x24))) * count);
             }
         }
     }

@@ -1,18 +1,22 @@
-#include "common.h"
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
 
+/* Converted wave179 w1 tranche 9: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
 
-typedef struct { char pad[4]; int f4; int f8; char pad2[0x59]; u8 f65; } S_func_8010EB70;
 int func_8010E6F0();
-int func_8010EB70(S_func_8010EB70 *a0, u8 a1) {
+int func_8010EB70(char *a0, u8 a1) {
     u8 buf[0x20];
     int i;
     int ret;
     for (i = 0; i < 0x20; i++) {
         buf[i] = a1;
     }
-    ret = func_8010E6F0(a0->f4, a0->f8, 0x400, buf, 0);
+    ret = func_8010E6F0((*((s32*)((char*)(a0)+0x4))), (*((s32*)((char*)(a0)+0x8))), 0x400, buf, 0);
     if (ret == 0) {
-        a0->f65 = a1;
+        (*((u8*)((char*)(a0)+0x65))) = a1;
     }
     return ret;
 }

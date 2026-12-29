@@ -1,3 +1,8 @@
-typedef struct Node { struct Node *next; char pad[0x2D]; unsigned char b31; unsigned char b32; char pad2[2]; unsigned char b35; } Node;
-typedef struct { char pad[0x64]; Node *head; } S;
-Node *func_80111F3C(S *s, unsigned char a, unsigned char b) { Node *n = s->head; while (n != 0) { if (n->b32 == a && n->b31 == b && n->b35 != 3 && n->b35 != 4) return n; n = n->next; } return 0; }
+/* Converted wave179 w1 tranche 9: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
+char *func_80111F3C(char *s, unsigned char a, unsigned char b) { char *n = (*((char**)((char*)(s)+0x64))); while (n != 0) { if ((*((u8*)((char*)(n)+0x32))) == a && (*((u8*)((char*)(n)+0x31))) == b && (*((u8*)((char*)(n)+0x35))) != 3 && (*((u8*)((char*)(n)+0x35))) != 4) return n; n = (*((char**)((char*)(n)))); } return 0; }

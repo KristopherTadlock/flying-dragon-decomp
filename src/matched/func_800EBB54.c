@@ -1,9 +1,13 @@
-typedef struct { char pad[0x18C]; int a; int b; } S;
-extern S *D_8020AD5C;
-extern int D_8020AD64;
+/* Converted wave179 w1 tranche 9: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
 void func_800EACC0();
 void func_800EBB54(void) {
-    if (D_8020AD5C->b + 1 == D_8020AD5C->a) {
-        func_800EACC0(D_8020AD64, 0x40000000, 0x1E, 0xD2);
+    if ((D_8020AD5C->unk190) + 1 == (D_8020AD5C->unk18C)) {
+        func_800EACC0((*((s32*)&D_8020AD64)), 0x40000000, 0x1E, 0xD2);
     }
 }

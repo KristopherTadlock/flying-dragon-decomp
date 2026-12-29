@@ -1,14 +1,18 @@
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef float f32;
+/* Converted wave179 w1 tranche 9: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
 
 void func_800C9654();
-struct T { char pad[0xC]; f32 unkC; };
-struct S { u16 unk0; char pad[0x72]; struct T *unk74; };
-void func_800C9858(struct S *a) {
-    struct T *p;
-    p = a->unk74;
-    p->unkC += 1.0f;
-    if (p->unkC >= 36.0f) {
-        a->unk0 &= 0xDFFF;
+
+void func_800C9858(char *a) {
+    char *p;
+    p = (*((char**)((char*)(a)+0x74)));
+    (*((f32*)((char*)(p)+0xC))) += 1.0f;
+    if ((*((f32*)((char*)(p)+0xC))) >= 36.0f) {
+        (*((u16*)((char*)(a)))) &= 0xDFFF;
     }
     func_800C9654();
 }

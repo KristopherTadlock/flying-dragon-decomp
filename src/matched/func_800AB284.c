@@ -1,28 +1,31 @@
-typedef struct Node { struct Node *unk0; int unk4; int unk8; int unkC; } Node;
-typedef struct { int unk0; Node *unk4; Node *unk8; } Head;
-void func_80107D70(Node *);
-void func_80107DA0(Node *, Node *);
-extern int D_801295BC;
-extern unsigned int D_801295C0;
-extern Head D_80200AD8;
+/* Converted wave179 w1 tranche 9: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
+void func_80107D70(char *);
+void func_80107DA0(char *, char *);
+
 void func_800AB284(void) {
-    Node *node;
-    Node *next;
-    node = D_80200AD8.unk4;
+    char *node;
+    char *next;
+    node = (*((char**)((char*)(&D_80200AD8)+0x4)));
     if (node != 0) {
         do {
-            next = node->unk0;
-            if ((unsigned int)(node->unkC + 2) < D_801295C0) {
-                if (node == D_80200AD8.unk4) {
-                    D_80200AD8.unk4 = node->unk0;
+            next = (*((char**)((char*)(node))));
+            if ((unsigned int)((*((s32*)((char*)(node)+0xC))) + 2) < D_801295C0) {
+                if (node == (*((char**)((char*)(&D_80200AD8)+0x4)))) {
+                    (*((char**)((char*)(&D_80200AD8)+0x4))) = (*((char**)((char*)(node))));
                 }
                 func_80107D70(node);
-                if (D_80200AD8.unk8 != 0) {
-                    func_80107DA0(node, D_80200AD8.unk8);
+                if ((*((char**)((char*)(&D_80200AD8)+0x8))) != 0) {
+                    func_80107DA0(node, (*((char**)((char*)(&D_80200AD8)+0x8))));
                 } else {
-                    D_80200AD8.unk8 = node;
-                    node->unk0 = 0;
-                    node->unk4 = 0;
+                    (*((char**)((char*)(&D_80200AD8)+0x8))) = node;
+                    (*((char**)((char*)(node)))) = 0;
+                    (*((s32*)((char*)(node)+0x4))) = 0;
                 }
             }
             node = next;

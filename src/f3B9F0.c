@@ -251,22 +251,16 @@ void func_800D1F74(void) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f3B9F0/func_800D1FC8.s")
 
-typedef struct {
-    char pad[0x28];
-    unsigned char f;
-} A_func_800D2064;
-typedef struct {
-    char pad[0x1C8];
-    int f;
-} B_func_800D2064;
-extern A_func_800D2064 *D_8020AD64_func_800D2064;
-extern B_func_800D2064 *D_8020AD60_func_800D2064;
+/* Converted wave179 w1 tranche 9: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+
 void func_800D2064(void) {
     short x;
-    x = D_8020AD64_func_800D2064->f & 3;
+    x = (D_8020AD64->unk28) & 3;
     if (x < 2) {
-        D_8020AD64_func_800D2064->f = ++x;
-        D_8020AD60_func_800D2064->f = 0;
+        (D_8020AD64->unk28) = ++x;
+        (D_8020AD60->unk1C8) = 0;
     }
 }
 

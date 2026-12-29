@@ -14,6 +14,9 @@ int func_800CA930(void) {
     return 1;
 }
 
+/* Converted wave179 w1 tranche 9: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+
 extern int func_8009B2A4_func_800CA96C(int, int);
 int func_800CA96C(char a0) {
     return func_8009B2A4_func_800CA96C(1, 0x2E);

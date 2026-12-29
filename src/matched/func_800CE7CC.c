@@ -1,9 +1,14 @@
-typedef struct { char pad[0x1D4]; unsigned char a; unsigned char b; unsigned char c; unsigned char d; } S;
-extern S *D_8020AD60;
+/* Converted wave179 w1 tranche 9: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
 int func_800CE6C8(void);
 void func_800CE7CC(void) {
-    D_8020AD60->b = func_800CE6C8();
-    D_8020AD60->a = func_800CE6C8();
-    D_8020AD60->d = func_800CE6C8();
-    D_8020AD60->c = func_800CE6C8();
+    (*((u8*)((char*)(D_8020AD60)+0x1D5))) = func_800CE6C8();
+    (*((u8*)((char*)(D_8020AD60)+0x1D4))) = func_800CE6C8();
+    (*((u8*)((char*)(D_8020AD60)+0x1D7))) = func_800CE6C8();
+    (*((u8*)((char*)(D_8020AD60)+0x1D6))) = func_800CE6C8();
 }

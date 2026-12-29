@@ -1,14 +1,19 @@
-struct Vec { float x; float y; float z; float w; };
-struct S { char pad[0x20]; int f20; char pad2[0x10]; float f34; char pad3[4]; float f3C; char pad4[0x30]; int f70; };
+/* Converted wave179 w1 tranche 9: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
 void func_800CA190();
-int func_800C93D0(struct S *a0) {
-    struct Vec in;
-    struct Vec out;
-    in.x = 15.0f;
-    in.z = 0.0f;
-    in.y = 0.0f;
-    func_800CA190(a0->f70, &in, &out, a0->f20);
-    a0->f34 = out.x;
-    a0->f3C = out.z;
+int func_800C93D0(char *a0) {
+    char in[16];
+    char out[16];
+    (*((f32*)((char*)(&(in))))) = 15.0f;
+    (*((f32*)((char*)(&(in))+0x8))) = 0.0f;
+    (*((f32*)((char*)(&(in))+0x4))) = 0.0f;
+    func_800CA190((*((s32*)((char*)(a0)+0x70))), &in, &out, (*((s32*)((char*)(a0)+0x20))));
+    (*((f32*)((char*)(a0)+0x34))) = (*((f32*)((char*)(&(out)))));
+    (*((f32*)((char*)(a0)+0x3C))) = (*((f32*)((char*)(&(out))+0x8)));
     return 1;
 }

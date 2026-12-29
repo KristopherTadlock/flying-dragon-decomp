@@ -1,3 +1,9 @@
+/* Converted wave179 w1 tranche 9: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
 void func_80103820(float *);
 void func_80103560(float m[4][4], float l, float r, float b, float t, float n, float f, float scale) {
     int i;

@@ -1,19 +1,23 @@
-struct A { char pad[8]; int x; };
-struct B { char pad[0x14]; unsigned short x; };
-struct S { unsigned short f0; char pad[0x59]; unsigned char f5B; char pad2[3]; unsigned char f5F; char pad3[0x10]; struct A *f70; struct B *f74; };
-int func_800C9490(struct S *, int, int, int, int);
-int func_800C9D5C(struct S *arg0) {
-    struct A *p;
+/* Converted wave179 w1 tranche 9: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
+int func_800C9490(char *, int, int, int, int);
+int func_800C9D5C(char *arg0) {
+    char *p;
     int v;
-    p = arg0->f70;
-    v = p->x;
+    p = (*((char**)((char*)(arg0)+0x70)));
+    v = (*((s32*)((char*)(p)+0x8)));
     if (v != -1) {
         if (v < 0xA4 || v >= 0xA8) {
-            arg0->f0 = arg0->f0 & 0xDFFF; arg0->f5F = 0xE6;
+            (*((u16*)((char*)(arg0)))) = (*((u16*)((char*)(arg0)))) & 0xDFFF; (*((u8*)((char*)(arg0)+0x5F))) = 0xE6;
         }
     }
-    if (arg0->f5B == 0) {
-        arg0->f74->x = 0xFFFF;
+    if ((*((u8*)((char*)(arg0)+0x5B))) == 0) {
+        (*((u16*)((char*)((*((char**)((char*)(arg0)+0x74))))+0x14))) = 0xFFFF;
         return 0;
     }
     return func_800C9490(arg0, 0x18, 0, 0xF, 2);

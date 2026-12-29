@@ -1,8 +1,14 @@
-typedef struct{char pad[0x1C];void*f1C;short f20;char pad2[2];float f24;int f28;short f2C;char f2E;char f2F;}E;typedef struct{char pad[0x40];E*entries;int count;}S;typedef struct{char pad[0xD];unsigned char fD;}A;
-int func_8010AD50(S*s,A*a){E*entries;short i;int count;entries=s->entries;i=0;count=s->count;if(count>0)do{if(entries[i].f1C==0){entries[i].f1C=a;
-entries[i].f20=5;
-entries[i].f28=0;
-entries[i].f2E=0x40;
-entries[i].f2F=0;
-entries[i].f24=1.0f;
-entries[i].f2C=(a->fD*0x7FFF)/0x7F;return i;}i++;}while(i<count);return -1;}
+/* Converted wave179 w1 tranche 9: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
+int func_8010AD50(char*s,char*a){char*entries;short i;int count;entries=(*((char**)((char*)(s)+0x40)));i=0;count=(*((s32*)((char*)(s)+0x44)));if(count>0)do{if((*((void**)((char*)(((char*)(entries)+(i)*48))+0x1C)))==0){(*((void**)((char*)(((char*)(entries)+(i)*48))+0x1C)))=a;
+(*((s16*)((char*)(((char*)(entries)+(i)*48))+0x20)))=5;
+(*((s32*)((char*)(((char*)(entries)+(i)*48))+0x28)))=0;
+(*((char*)((char*)(((char*)(entries)+(i)*48))+0x2E)))=0x40;
+(*((char*)((char*)(((char*)(entries)+(i)*48))+0x2F)))=0;
+(*((f32*)((char*)(((char*)(entries)+(i)*48))+0x24)))=1.0f;
+(*((s16*)((char*)(((char*)(entries)+(i)*48))+0x2C)))=((*((u8*)((char*)(a)+0xD)))*0x7FFF)/0x7F;return i;}i++;}while(i<count);return -1;}

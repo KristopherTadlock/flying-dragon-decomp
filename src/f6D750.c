@@ -1,6 +1,11 @@
-#include "common.h"
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f6D750/func_80102B50.s")
+
+/* Converted wave179 w1 tranche 9: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
 
 void func_80102B50_func_80102F5C(void *, void *, float, float, float, float, float, float, float, float, float);
 void func_80103720_func_80102F5C(void *, void *);

@@ -1,31 +1,34 @@
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef float f32; typedef double f64;
-typedef struct { s32 f0; char pad[4]; s32 f8; char pad2[8]; s32 *f14; } S;
-extern char D_8012CE1C; extern char D_8012CE28; extern char D_8012CE34;
-extern s32 D_8020C274; extern s32 D_8020C288; extern s32 D_8020FED4;
+/* Converted wave179 w1 tranche 9: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
 void func_800C082C(s32); s32 *func_800C0A68(s32);
 void func_800C0A10(s32 *, s32, s32, s32, void *);
 void func_800AC384(s32); void func_800C1BE4(s32 *);
-s32 func_800C10D8(S *arg0) {
+s32 func_800C10D8(char *arg0) {
     s32 *p;
-    S *s;
+    char *s;
     s = arg0;
     func_800C082C(3);
-    if (s->f8 != 0) {
-        s->f8--;
+    if ((*((s32*)((char*)(s)+0x8))) != 0) {
+        (*((s32*)((char*)(s)+0x8)))--;
     } else {
-        switch (s->f0) {
+        switch ((*((s32*)((char*)(s))))) {
         case 0:
             p = func_800C0A68(1);
-            s->f14 = p;
+            (*((s32**)((char*)(s)+0x14))) = p;
             if (D_8020C288 == 0xFF) {
                 func_800C0A10(p, 0xF, 0x58, 0x80, &D_8012CE34);
                 if (D_8020FED4 != 0) {
-                    s->f8 = 6;
+                    (*((s32*)((char*)(s)+0x8))) = 6;
                 } else {
-                    s->f8 = 0xC;
+                    (*((s32*)((char*)(s)+0x8))) = 0xC;
                 }
                 func_800AC384(0x27);
-                s->f0++;
+                (*((s32*)((char*)(s))))++;
             } else {
                 switch (D_8020C274) {
                 case 0:
@@ -56,16 +59,16 @@ s32 func_800C10D8(S *arg0) {
                     }
                     break;
                 }
-                s->f0++;
+                (*((s32*)((char*)(s))))++;
             }
             break;
         case 1:
-            if (*s->f14 == 0) {
+            if (*(*((s32**)((char*)(s)+0x14))) == 0) {
                 return 0;
             }
             break;
         }
     }
-    func_800C1BE4(s->f14);
+    func_800C1BE4((*((s32**)((char*)(s)+0x14))));
     return 1;
 }

@@ -2,18 +2,20 @@
 #include "structs.h"
 #include "globals.h"
 
-struct S_func_800B9C8C_func_800B9C8C { char pad[0x190]; int unk190; };
-struct L_func_800B9C8C_func_800B9C8C { char pad[5]; unsigned char unk5; unsigned char unk6; char pad2[0x11]; };
-void func_800CB6A0_func_800B9C8C(int, struct L_func_800B9C8C_func_800B9C8C *);
+/* Converted wave179 w1 tranche 9: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+
+void func_800CB6A0_func_800B9C8C(int, char *);
 int func_800B9998(int);
-void func_800B9C8C(struct S_func_800B9C8C_func_800B9C8C *arg0, unsigned char arg1, int arg2) {
-    struct L_func_800B9C8C_func_800B9C8C sp;
+void func_800B9C8C(char *arg0, unsigned char arg1, int arg2) {
+    char sp[24];
     int i;
     for (i = 0; i != 0xC8; i++) {
         func_800CB6A0_func_800B9C8C(i, &sp);
-        if (sp.unk5 == arg1 && arg2 == sp.unk6 && func_800B9998(i) != 0xFF) {
-            ((char *)arg0)[arg0->unk190 * 2] = i;
-            arg0->unk190 += 1;
+        if ((*((u8*)((char*)(&(sp))+0x5))) == arg1 && arg2 == (*((u8*)((char*)(&(sp))+0x6))) && func_800B9998(i) != 0xFF) {
+            ((char *)arg0)[(*((s32*)((char*)(arg0)+0x190))) * 2] = i;
+            (*((s32*)((char*)(arg0)+0x190))) += 1;
         }
     }
 }

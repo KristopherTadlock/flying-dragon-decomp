@@ -1,15 +1,19 @@
-typedef struct { float unk0; float unk4; float unk8; } Vec;
-extern double D_80135BB0;
-extern double D_80135BB8;
+/* Converted wave179 w1 tranche 9: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
 float func_80102590(float);
 float func_80102420(float);
-void func_800C8EB0(Vec *arg0, Vec *arg1, float arg2) {
+void func_800C8EB0(char *arg0, char *arg1, float arg2) {
     float x;
     float z;
     float pad;
     float s;
-    x = arg0->unk0;
-    z = arg0->unk8;
+    x = (*((f32*)((char*)(arg0))));
+    z = (*((f32*)((char*)(arg0)+0x8)));
     if (arg2 < 180.0f) {
         arg2 += 180.0f;
     } else {
@@ -17,8 +21,8 @@ void func_800C8EB0(Vec *arg0, Vec *arg1, float arg2) {
     }
     arg2 = (float)((double)arg2 * D_80135BB0 / D_80135BB8);
     s = func_80102590(arg2);
-    arg1->unk0 += z * s - x * func_80102420(arg2);
-    arg1->unk4 += arg0->unk4;
+    (*((f32*)((char*)(arg1)))) += z * s - x * func_80102420(arg2);
+    (*((f32*)((char*)(arg1)+0x4))) += (*((f32*)((char*)(arg0)+0x4)));
     s = func_80102590(arg2);
-    arg1->unk8 += z * func_80102420(arg2) + x * s;
+    (*((f32*)((char*)(arg1)+0x8))) += z * func_80102420(arg2) + x * s;
 }

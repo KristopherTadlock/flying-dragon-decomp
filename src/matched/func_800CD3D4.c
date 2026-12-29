@@ -1,10 +1,12 @@
-typedef struct { char pad[0x54]; int a; int b; char pad2[8]; int c; } S;
-typedef struct { char pad[0xF8]; unsigned short f; char pad2[6]; } T;
-extern S D_8020FE80;
-extern int D_8012249C;
-extern T D_80215BC0[];
+/* Converted wave179 w1 tranche 9: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
 void func_800CD3D4(int a0) {
-    if (D_8020FE80.a == 0 && D_8020FE80.c < 2 && D_8020FE80.b == 2 && D_8012249C == 0) {
-        D_80215BC0[a0].f++;
+    if ((D_8020FE80.unk54) == 0 && (D_8020FE80.unk64) < 2 && (D_8020FE80.unk58) == 2 && D_8012249C == 0) {
+        (*((u16*)((char*)(((char*)&D_80215BC0+(a0)*256))+0xF8)))++;
     }
 }

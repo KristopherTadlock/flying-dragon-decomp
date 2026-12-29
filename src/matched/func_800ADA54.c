@@ -1,17 +1,22 @@
-typedef struct { unsigned short *unk0; char pad[0x10]; unsigned char unk14; unsigned char unk15; } Inner;
-typedef struct { char pad[0x10]; Inner *unk10; } Outer;
-void func_800ADA54(Outer *a0) {
-    Inner *v0;
+/* Converted wave179 w1 tranche 9: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
+void func_800ADA54(char *a0) {
+    char *v0;
     unsigned short *p;
     int i;
     int w;
     int h;
     int n;
-    v0 = a0->unk10;
+    v0 = (*((char**)((char*)(a0)+0x10)));
     if (v0 != 0) {
-        w = v0->unk14 ? v0->unk14 : 0x100;
-        h = v0->unk15 ? v0->unk15 : 0x100;
+        w = (*((u8*)((char*)(v0)+0x14))) ? (*((u8*)((char*)(v0)+0x14))) : 0x100;
+        h = (*((u8*)((char*)(v0)+0x15))) ? (*((u8*)((char*)(v0)+0x15))) : 0x100;
         n = h * w;
-        i = 0; p = v0->unk0; for (; i < n; i++) *p++ = 0xFFFF;
+        i = 0; p = (*((u16**)((char*)(v0)))); for (; i < n; i++) *p++ = 0xFFFF;
     }
 }

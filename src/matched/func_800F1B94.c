@@ -1,8 +1,10 @@
-typedef struct {
-    char pad[0x90];
-    short f;
-} S;
-extern S *D_8020AD64;
+/* Converted wave179 w1 tranche 9: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
 void func_800ED978(int);
 void func_800F1B94(int a, int b) {
     if (b) {
@@ -10,5 +12,5 @@ void func_800F1B94(int a, int b) {
     } else {
         func_800ED978(29);
     }
-    D_8020AD64->f = a;
+    (D_8020AD64->unk90) = a;
 }

@@ -1,98 +1,58 @@
-typedef short s16;
-typedef unsigned char u8;
-typedef struct {
-    int f0;
-    void *f4;
-    void *f8;
-    char pad[4];
-    int f10;
-    int f14;
-    int f18;
-    int f1C;
-    int f20;
-    int f24;
-    int f28;
-    int f2C;
-    s16 f30;
-    s16 f32;
-    u8 f34;
-    u8 f35;
-    char pad2[2];
-    s16 f38;
-    char pad3[0xE];
-    char f48[0x14];
-    int f5C;
-    int f60;
-    int f64;
-    int f68;
-    void *f6C;
-    int f70;
-    int f74;
-    int f78;
-    int f7C;
-    int f80;
-    int f84;
-} A;
-typedef struct {
-    int f0;
-    int f4;
-    u8 f8;
-    u8 f9;
-    char pad[2];
-    int fC;
-    int f10;
-    int f14;
-    int f18;
-} B;
-extern int D_801342F0;
+/* Converted wave179 w1 tranche 9: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
 void *func_80107BB0(int, int, int, int, int);
-void func_80113064(A *);
+void func_80113064(char *);
 void func_801118AC(char *, void *, int);
 void func_8011293C(void);
-void func_80113260(int, A *);
-void func_801130D4(A *arg0, B *arg1) {
+void func_80113260(int, char *);
+void func_801130D4(char *arg0, char *arg1) {
     char pad[16]; int temp;
     void *p;
     int i;
-    temp = arg1->fC;
-    arg0->f20 = 0;
-    arg0->f18 = 0;
-    arg0->f14 = D_801342F0;
-    arg0->f30 = 0xFF;
-    arg0->f24 = 0x1E8;
-    arg0->f28 = 0;
-    arg0->f2C = 0;
-    arg0->f32 = 0x7FFF;
-    arg0->f35 = arg1->f9;
-    arg0->f5C = 0x3E80;
-    arg0->f1C = 0;
-    arg0->f70 = arg1->f10;
-    arg0->f74 = arg1->f14;
-    arg0->f78 = arg1->f18;
-    arg0->f7C = 0;
-    arg0->f80 = 0;
-    arg0->f84 = 0;
-    arg0->f38 = 9;
-    arg0->f34 = arg1->f8;
-    arg0->f60 = (int)func_80107BB0(0, 0, temp, arg1->f8, 0x10);
+    temp = (*((s32*)((char*)(arg1)+0xC)));
+    (*((s32*)((char*)(arg0)+0x20))) = 0;
+    (*((s32*)((char*)(arg0)+0x18))) = 0;
+    (*((s32*)((char*)(arg0)+0x14))) = (*((s32*)&D_801342F0));
+    (*((s16*)((char*)(arg0)+0x30))) = 0xFF;
+    (*((s32*)((char*)(arg0)+0x24))) = 0x1E8;
+    (*((s32*)((char*)(arg0)+0x28))) = 0;
+    (*((s32*)((char*)(arg0)+0x2C))) = 0;
+    (*((s16*)((char*)(arg0)+0x32))) = 0x7FFF;
+    (*((u8*)((char*)(arg0)+0x35))) = (*((u8*)((char*)(arg1)+0x9)));
+    (*((s32*)((char*)(arg0)+0x5C))) = 0x3E80;
+    (*((s32*)((char*)(arg0)+0x1C))) = 0;
+    (*((s32*)((char*)(arg0)+0x70))) = (*((s32*)((char*)(arg1)+0x10)));
+    (*((s32*)((char*)(arg0)+0x74))) = (*((s32*)((char*)(arg1)+0x14)));
+    (*((s32*)((char*)(arg0)+0x78))) = (*((s32*)((char*)(arg1)+0x18)));
+    (*((s32*)((char*)(arg0)+0x7C))) = 0;
+    (*((s32*)((char*)(arg0)+0x80))) = 0;
+    (*((s32*)((char*)(arg0)+0x84))) = 0;
+    (*((s16*)((char*)(arg0)+0x38))) = 9;
+    (*((u8*)((char*)(arg0)+0x34))) = (*((u8*)((char*)(arg1)+0x8)));
+    (*((s32*)((char*)(arg0)+0x60))) = (int)func_80107BB0(0, 0, temp, (*((u8*)((char*)(arg1)+0x8))), 0x10);
     func_80113064(arg0);
-    p = func_80107BB0(0, 0, temp, arg1->f0, 0x38);
-    arg0->f6C = 0;
+    p = func_80107BB0(0, 0, temp, (*((s32*)((char*)(arg1)))), 0x38);
+    (*((void**)((char*)(arg0)+0x6C))) = 0;
     i = 0;
-    if (arg1->f0 > 0) {
+    if ((*((s32*)((char*)(arg1)))) > 0) {
         void *q = p;
         do {
             i++;
-            *(void **)q = arg0->f6C;
-            arg0->f6C = q;
+            *(void **)q = (*((void**)((char*)(arg0)+0x6C)));
+            (*((void**)((char*)(arg0)+0x6C))) = q;
             q = (char *)q + 0x38;
-        } while (i < arg1->f0);
+        } while (i < (*((s32*)((char*)(arg1)))));
     }
-    arg0->f64 = 0;
-    arg0->f68 = 0;
-    func_801118AC(arg0->f48, func_80107BB0(0, 0, temp, arg1->f4, 0x1C), arg1->f4);
-    arg0->f0 = 0;
-    arg0->f8 = (void *)func_8011293C;
-    arg0->f4 = arg0;
-    func_80113260(D_801342F0, arg0);
+    (*((s32*)((char*)(arg0)+0x64))) = 0;
+    (*((s32*)((char*)(arg0)+0x68))) = 0;
+    func_801118AC(((char*)((char*)(arg0)+0x48)), func_80107BB0(0, 0, temp, (*((s32*)((char*)(arg1)+0x4))), 0x1C), (*((s32*)((char*)(arg1)+0x4))));
+    (*((s32*)((char*)(arg0)))) = 0;
+    (*((void**)((char*)(arg0)+0x8))) = (void *)func_8011293C;
+    (*((void**)((char*)(arg0)+0x4))) = arg0;
+    func_80113260((*((s32*)&D_801342F0)), arg0);
 }

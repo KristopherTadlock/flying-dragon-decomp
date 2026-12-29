@@ -1,27 +1,32 @@
-struct Node { struct Node *next; };
-struct Q { char pad[0x64]; struct Node *head; struct Node *tail; struct Node *free; };
-void func_80111D30(struct Q *q, char *p) {
-    struct Node *prev;
-    struct Node *cur;
-    struct Node *node;
+/* Converted wave179 w1 tranche 9: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
+void func_80111D30(char *q, char *p) {
+    char *prev;
+    char *cur;
+    char *node;
     prev = 0;
-    cur = q->head;
-    node = (struct Node *)(p - 4);
+    cur = (*((char**)((char*)(q)+0x64)));
+    node = (char *)(p - 4);
     while (cur) {
         if (cur == node) {
             if (prev) {
-                prev->next = cur->next;
+                (*((char**)((char*)(prev)))) = (*((char**)((char*)(cur))));
             } else {
-                q->head = cur->next;
+                (*((char**)((char*)(q)+0x64))) = (*((char**)((char*)(cur))));
             }
-            if (cur == q->tail) {
-                q->tail = prev;
+            if (cur == (*((char**)((char*)(q)+0x68)))) {
+                (*((char**)((char*)(q)+0x68))) = prev;
             }
-            cur->next = q->free;
-            q->free = cur;
+            (*((char**)((char*)(cur)))) = (*((char**)((char*)(q)+0x6C)));
+            (*((char**)((char*)(q)+0x6C))) = cur;
             return;
         }
         prev = cur;
-        cur = cur->next;
+        cur = (*((char**)((char*)(cur))));
     }
 }

@@ -1014,3 +1014,24 @@ integrated); seqp/cseqp typed reconstruction,
 Handler 1053/1118, TU frame/IPA blocker. Closers
 revisit 12: no improvement, no FLAG removal.
 Candidates wave178-w1..w6.tar.gz.
+
+Wave 179 (2026-12-28): 0 exact (2nd consecutive
+zero). Combined unchanged 1429/1862 (76.7%),
+391388/843124 (46.4%) + 39 asm-documented. Header
+tranche 9: 294 exact (70/70 no-bucket helpers +
+224/327 unanchored/named-field via byte-offset
+exception views) = 759 converted; gate-free
+remaining 112. Main untouched pool EXHAUSTED (last
+6 attempted, structural wd390-682). Audiocore TU
+invariant masked6 stands (~450 more compiles; next
+lever different version/SDK form, not permutations).
+Auxbus/envmixer: F930 exact-in-TU (already matched
+standalone, FB04 blocks TU), Env.f24/f2A u16 ->
+10B44 exact length bd374, 10974 exact length bd203
+(caveated form), FEB0 bd31 plateau, FFDC 480.
+Seqp frame analysis: extra Event/scalar locals
+below evt, CSeq locals shifted +0x30/+0x28.
+Overlay0 12 revisits plateau (F12C 8/2 stands).
+Largest six fresh-lever: A7708 bd1923->1619 exact
+len, F5A8C honest 3554->3529, others seed.
+Candidates wave179-w1..w6.tar.gz.

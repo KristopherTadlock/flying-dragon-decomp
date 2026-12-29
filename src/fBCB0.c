@@ -86,6 +86,9 @@ void func_800A1C10(int arg0) {
     }
 }
 
+/* Converted wave179 w1 tranche 9: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+
 void func_800A1CF4(unsigned char *p) {
     int sum;
     int i;
@@ -99,6 +102,9 @@ void func_800A1CF4(unsigned char *p) {
 }
 
 #pragma GLOBAL_ASM("asm/nonmatchings/fBCB0/func_800A1D38.s")
+
+/* Converted wave179 w1 tranche 9: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
 
 extern void func_8009B2A4_func_800A1EE4(int, int);
 void func_800A1EE4(void) { func_8009B2A4_func_800A1EE4(0, 3); }

@@ -34,11 +34,14 @@ void func_80104CD0(float mf[4][4], u16 *perspNorm, float fovy, float aspect, flo
     }
 }
 
-typedef struct { float m[4][4]; } MtxF_func_80104F00;
-void func_80104CD0_func_80104F00(MtxF_func_80104F00 *, void *, float, float, float, float, float);
-void func_80103720_func_80104F00(MtxF_func_80104F00 *, void *);
+/* Converted wave179 w1 tranche 9: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+
+void func_80104CD0_func_80104F00(char *, void *, float, float, float, float, float);
+void func_80103720_func_80104F00(char *, void *);
 void func_80104F00(void *m, void *p, float a, float b, float c, float d, float e) {
-    MtxF_func_80104F00 mf;
+    char mf[64];
     func_80104CD0_func_80104F00(&mf, p, a, b, c, d, e);
     func_80103720_func_80104F00(&mf, m);
 }

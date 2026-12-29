@@ -53,20 +53,20 @@ void func_801051F0(s32 arg0, void *arg1, void *arg2, s32 arg3) {
     }
 }
 
-      
+/* Converted wave179 w1 tranche 9: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
 
-typedef struct { char pad[5]; u8 lat; u8 pgs; u8 rls; u8 pwd; u8 domain; } Handle_func_8010536C;
-extern Handle_func_8010536C D_8020D620_func_8010536C; extern Handle_func_8010536C D_8020D698_func_8010536C;
 #define IO_READ(a) (*(volatile u32 *)(a))
 void func_8010536C(void) {
-    D_8020D620_func_8010536C.lat = IO_READ(0xA4600014);
-    D_8020D620_func_8010536C.pwd = IO_READ(0xA4600018);
-    D_8020D620_func_8010536C.pgs = IO_READ(0xA460001C);
-    D_8020D620_func_8010536C.rls = IO_READ(0xA4600020);
-    D_8020D620_func_8010536C.domain = 0;
-    D_8020D698_func_8010536C.lat = IO_READ(0xA4600024);
-    D_8020D698_func_8010536C.pwd = IO_READ(0xA4600028);
-    D_8020D698_func_8010536C.pgs = IO_READ(0xA460002C);
-    D_8020D698_func_8010536C.rls = IO_READ(0xA4600030);
-    D_8020D698_func_8010536C.domain = 1;
+    (*((u8*)((char*)(&D_8020D620)+0x5))) = IO_READ(0xA4600014);
+    (*((u8*)((char*)(&D_8020D620)+0x8))) = IO_READ(0xA4600018);
+    (*((u8*)((char*)(&D_8020D620)+0x6))) = IO_READ(0xA460001C);
+    (*((u8*)((char*)(&D_8020D620)+0x7))) = IO_READ(0xA4600020);
+    (*((u8*)((char*)(&D_8020D620)+0x9))) = 0;
+    (*((u8*)((char*)(&D_8020D698)+0x5))) = IO_READ(0xA4600024);
+    (*((u8*)((char*)(&D_8020D698)+0x8))) = IO_READ(0xA4600028);
+    (*((u8*)((char*)(&D_8020D698)+0x6))) = IO_READ(0xA460002C);
+    (*((u8*)((char*)(&D_8020D698)+0x7))) = IO_READ(0xA4600030);
+    (*((u8*)((char*)(&D_8020D698)+0x9))) = 1;
 }

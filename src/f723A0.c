@@ -1,4 +1,6 @@
-#include "common.h"
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
 
 
 typedef struct { int f0; int f4; int f8; } S_func_801077A0;
@@ -69,19 +71,20 @@ void func_80107908(int count, unsigned char *dst) {
     *p = 0xfe;
 }
 
+/* Converted wave179 w1 tranche 9: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
 
-typedef struct { int f0; int f4; int f8; char pad[0x59]; unsigned char f65; } S_func_80107A14;
-extern unsigned char D_8020E970_func_80107A14[];
-int func_8010EB70(S_func_80107A14 *, int);
+int func_8010EB70(char *, int);
 int func_8010E940(int, int, int, unsigned char *);
 void func_80107908_func_80107A14(int, unsigned char *);
-int func_80107A14(int a0, S_func_80107A14 *s, int a2) {
+int func_80107A14(int a0, char *s, int a2) {
     int v;
     unsigned char buf[0x20];
-    s->f4 = a0;
-    s->f8 = a2;
-    s->f65 = 0xFF;
-    s->f0 = 0;
+    (*((s32*)((char*)(s)+0x4))) = a0;
+    (*((s32*)((char*)(s)+0x8))) = a2;
+    (*((u8*)((char*)(s)+0x65))) = 0xFF;
+    (*((s32*)((char*)(s)))) = 0;
     v = func_8010EB70(s, 0xFE);
     if (v == 2) v = func_8010EB70(s, 0x80);
     if (v != 0) return v;
@@ -96,10 +99,13 @@ int func_80107A14(int a0, S_func_80107A14 *s, int a2) {
     if (v == 2) v = 4;
     if (v != 0) return v;
     if (buf[0x1F] != 0x80) return 0xB;
-    if (!(s->f0 & 8)) func_80107908_func_80107A14(a2, D_8020E970_func_80107A14 + a2 * 0x40);
-    s->f0 = 8;
+    if (!((*((s32*)((char*)(s)))) & 8)) func_80107908_func_80107A14(a2, ((u8*)&D_8020E970) + a2 * 0x40);
+    (*((s32*)((char*)(s)))) = 8;
     return 0;
 }
 
-struct S_func_80107B70{int unk0;int unk4;int unk8;int unkc;};
-void func_80107B70(struct S_func_80107B70*a0,int a1,int a2){int t=16-(a1&15); if(t!=16) a0->unk0=a1+t; else a0->unk0=a1; a0->unk8=a2; a0->unkc=0; a0->unk4=a0->unk0;}
+/* Converted wave179 w1 tranche 9: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+
+void func_80107B70(char*a0,int a1,int a2){int t=16-(a1&15); if(t!=16) (*((s32*)((char*)(a0))))=a1+t; else (*((s32*)((char*)(a0))))=a1; (*((s32*)((char*)(a0)+0x8)))=a2; (*((s32*)((char*)(a0)+0xC)))=0; (*((s32*)((char*)(a0)+0x4)))=(*((s32*)((char*)(a0))));}

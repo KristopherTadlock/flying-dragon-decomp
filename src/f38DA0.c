@@ -2,6 +2,9 @@
 #include "structs.h"
 #include "globals.h"
 
+/* Converted wave179 w1 tranche 9: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+
 int func_80098BAC(int);
 int func_800CE1A0(int a) { if (a == 0) return 0; if (func_80098BAC(a) == 0) return 1; return 0; }
 
@@ -23,28 +26,30 @@ void func_800CE1E0(float arg0, float arg1) {
     func_800F5500_func_800CE1E0(f, D_8020AD5C->unk170);
 }
 
-struct S_func_800CE274_func_800CE274 { char pad[0x180]; int unk180; char pad2[4]; int unk188; char pad3[0x14]; int unk1A0; char pad4[4]; short unk1A8; short unk1AA; char pad5[8]; int unk1B4; int unk1B8; int unk1BC; int unk1C0; char pad6[0x12]; short unk1D6; int unk1D8; int unk1DC; int unk1E0; int unk1E4; int unk1E8; int unk1EC; int unk1F0; };
-extern struct S_func_800CE274_func_800CE274 *D_8020AD60_func_800CE274;
+/* Converted wave179 w1 tranche 9: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+
 void func_800DC350_func_800CE274(int, int);
 void func_800CE274(int arg0, int arg1) {
     func_800DC350_func_800CE274(arg0, arg0 ^ 1);
-    D_8020AD60_func_800CE274->unk180 = arg1;
-    D_8020AD60_func_800CE274->unk188 = 0;
-    D_8020AD60_func_800CE274->unk1A0 = 0;
-    D_8020AD60_func_800CE274->unk1A8 = 0;
-    D_8020AD60_func_800CE274->unk1AA = 0;
-    D_8020AD60_func_800CE274->unk1B4 = 0;
-    D_8020AD60_func_800CE274->unk1B8 = 0;
-    D_8020AD60_func_800CE274->unk1BC = 0;
-    D_8020AD60_func_800CE274->unk1C0 = 0;
-    D_8020AD60_func_800CE274->unk1D6 = 0;
-    D_8020AD60_func_800CE274->unk1D8 = 0;
-    D_8020AD60_func_800CE274->unk1DC = 0;
-    D_8020AD60_func_800CE274->unk1E0 = 0;
-    D_8020AD60_func_800CE274->unk1E4 = 0;
-    D_8020AD60_func_800CE274->unk1E8 = 0;
-    D_8020AD60_func_800CE274->unk1EC = 0;
-    D_8020AD60_func_800CE274->unk1F0 = 0;
+    (D_8020AD60->unk180) = arg1;
+    (D_8020AD60->unk188) = 0;
+    (D_8020AD60->unk1A0) = 0;
+    (D_8020AD60->unk1A8) = 0;
+    (D_8020AD60->unk1AA) = 0;
+    (D_8020AD60->unk1B4) = 0;
+    (D_8020AD60->unk1B8) = 0;
+    (D_8020AD60->unk1BC) = 0;
+    (D_8020AD60->unk1C0) = 0;
+    (D_8020AD60->unk1D6) = 0;
+    (D_8020AD60->unk1D8) = 0;
+    (D_8020AD60->unk1DC) = 0;
+    (D_8020AD60->unk1E0) = 0;
+    (D_8020AD60->unk1E4) = 0;
+    (*((s32*)((char*)(D_8020AD60)+0x1E8))) = 0;
+    (D_8020AD60->unk1EC) = 0;
+    (*((s32*)((char*)(D_8020AD60)+0x1F0))) = 0;
 }
 
 /* Converted wave178 w1 tranche 8: local typedefs/externs replaced by

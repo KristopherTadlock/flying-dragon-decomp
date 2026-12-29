@@ -1,8 +1,10 @@
-typedef struct {
-    int unk0[13];
-} S;
-extern int D_8016B528;
-extern S D_8012A888[];
+/* Converted wave179 w1 tranche 9: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
 int func_800B40E4(int, unsigned char *, unsigned char *, unsigned char *);
 void func_800B424C(int, unsigned char, unsigned char, int *, unsigned short);
 void func_800B4304(int arg0, unsigned short arg1) {
@@ -18,7 +20,7 @@ void func_800B4304(int arg0, unsigned short arg1) {
         v = func_800B40E4(arg0, buf1, buf2, buf3);
         q1 = buf1;
         q2 = buf2;
-        p = D_8012A888[arg0].unk0;
+        p = ((s32*)((char*)(((char*)&D_8012A888+(arg0)*52))));
         for (i = 0; i < 13; i++) {
             func_800B424C(v, *q1, *q2, p, arg1);
             q1++;

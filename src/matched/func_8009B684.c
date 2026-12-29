@@ -1,24 +1,29 @@
-struct Node { struct Node *next; };
-struct S { char pad[0x668]; struct Node *head; };
+/* Converted wave179 w1 tranche 9: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
 int func_801021C0();
-void func_8009B684(struct S *arg0, struct Node *arg1) {
-    struct Node *cur;
-    struct Node *prev;
+void func_8009B684(char *arg0, char *arg1) {
+    char *cur;
+    char *prev;
     int v;
-    cur = arg0->head;
+    cur = (*((char**)((char*)(arg0)+0x668)));
     prev = 0;
     v = func_801021C0(1);
     while (cur != 0) {
         if (cur == arg1) {
             if (prev != 0) {
-                prev->next = arg1->next;
+                (*((char**)((char*)(prev)))) = (*((char**)((char*)(arg1))));
             } else {
-                arg0->head = arg1->next;
+                (*((char**)((char*)(arg0)+0x668))) = (*((char**)((char*)(arg1))));
             }
             break;
         }
         prev = cur;
-        cur = cur->next;
+        cur = (*((char**)((char*)(cur))));
     }
     func_801021C0(v);
 }

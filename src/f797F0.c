@@ -1,26 +1,30 @@
-#include "common.h"
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
 
-extern unsigned char D_801343F4_func_8010EBF0;
-extern char D_8020FDB0_func_8010EBF0;
+/* Converted wave179 w1 tranche 9: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+
 void func_8010ECC0_func_8010EBF0(void*,int);
 int func_8010DA00(int,void*);
 void func_80102070(void*,void*,int);
 void func_8010ED84_func_8010EBF0(void*,void*);
-typedef struct{char pad[2];unsigned char f2;unsigned char f3;}S_func_8010EBF0;
+
 int func_8010EBF0(void*a0,void*a1){
 int saved;
 int local;
-S_func_8010EBF0 s;
-D_801343F4_func_8010EBF0=250;
+char s[4];
+D_801343F4=250;
 func_8010ECC0_func_8010EBF0(a1,0);
-func_8010DA00(1,&D_8020FDB0_func_8010EBF0);
+func_8010DA00(1,((char*)&D_8020FDB0));
 func_80102070(a0,&local,1);
-saved=func_8010DA00(0,&D_8020FDB0_func_8010EBF0);
+saved=func_8010DA00(0,((char*)&D_8020FDB0));
 func_80102070(a0,&local,1);
 func_8010ED84_func_8010EBF0(a1,&s);
-if((s.f2&1)&&(s.f2&2))return 2;
-if(s.f3||!(s.f2&1))return 1;
-if(s.f2&4)return 4;
+if(((*((u8*)((char*)(&(s))+0x2)))&1)&&((*((u8*)((char*)(&(s))+0x2)))&2))return 2;
+if((*((u8*)((char*)(&(s))+0x3)))||!((*((u8*)((char*)(&(s))+0x2)))&1))return 1;
+if((*((u8*)((char*)(&(s))+0x2)))&4)return 4;
 return saved;
 }
 

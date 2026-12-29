@@ -97,15 +97,24 @@ void func_800D0018(void) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f3A968/func_800D0130.s")
 
+/* Converted wave179 w1 tranche 9: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+
 int func_800D0508_func_800D04A8();
 void func_800D04A8(void) {
     func_800D0508_func_800D04A8();
 }
 
+/* Converted wave179 w1 tranche 9: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+
 extern int func_800D0508_func_800D04C8(int);
 int func_800D04C8(int arg0) {
     return func_800D0508_func_800D04C8(arg0);
 }
+
+/* Converted wave179 w1 tranche 9: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
 
 int func_800D0508_func_800D04E8();
 int func_800D04E8(int a) { return func_800D0508_func_800D04E8(a); }
@@ -133,41 +142,39 @@ int func_800D07A0(void) {
     return 0;
 }
 
-typedef struct { char pad[0x29]; unsigned char unk29; char pad2[6]; short unk30; char pad3[0x16]; short unk48; } S_func_800D07B4;
-typedef struct { char pad[4]; int unk4; } T_func_800D07B4;
-typedef struct { char pad[0x87]; unsigned char unk87; } U_func_800D07B4;
-extern S_func_800D07B4 *D_8020AD64_func_800D07B4;
-extern T_func_800D07B4 *D_8020AD5C_func_800D07B4;
-extern U_func_800D07B4 *D_8020AD60_func_800D07B4;
+/* Converted wave179 w1 tranche 9: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+
 int func_800D07A0_func_800D07B4();
 void func_800ED978_func_800D07B4();
 int func_800D07B4(int arg0) {
-    if (D_8020AD64_func_800D07B4->unk29 & 0x80) {
+    if ((D_8020AD64->unk29) & 0x80) {
         return func_800D07A0_func_800D07B4();
     }
-    if (D_8020AD5C_func_800D07B4->unk4 == 0xD && arg0 == 0x7F && D_8020AD64_func_800D07B4->unk30 < 0x15) {
+    if ((D_8020AD5C->unk4) == 0xD && arg0 == 0x7F && (D_8020AD64->unk30) < 0x15) {
         return func_800D07A0_func_800D07B4();
     }
     func_800ED978_func_800D07B4();
-    D_8020AD64_func_800D07B4->unk48 |= 0x20;
-    D_8020AD60_func_800D07B4->unk87 = 0;
+    (*((s16*)((char*)(D_8020AD64)+0x48))) |= 0x20;
+    (D_8020AD60->unk87) = 0;
     return 1;
 }
 
-struct S_func_800D0860 { char pad[0x29]; unsigned char a; char pad2[0x1e]; short b; };
-struct T_func_800D0860 { char pad[0x87]; unsigned char a; };
-extern struct S_func_800D0860 *D_8020AD64_func_800D0860;
-extern struct T_func_800D0860 *D_8020AD60_func_800D0860;
+/* Converted wave179 w1 tranche 9: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+
 int func_800D07A0_func_800D0860();
 void func_800ED978_func_800D0860();
 int func_800D0860(int arg0) {
-    if (D_8020AD64_func_800D0860->a & 0x80) {
-        return func_800D07A0_func_800D0860(arg0, &D_8020AD64_func_800D0860);
+    if ((D_8020AD64->unk29) & 0x80) {
+        return func_800D07A0_func_800D0860(arg0, &D_8020AD64);
     }
-    func_800ED978_func_800D0860(arg0, &D_8020AD64_func_800D0860);
-    D_8020AD64_func_800D0860->a |= 0x80;
-    D_8020AD64_func_800D0860->b |= 0x20;
-    D_8020AD60_func_800D0860->a = 0;
+    func_800ED978_func_800D0860(arg0, &D_8020AD64);
+    (D_8020AD64->unk29) |= 0x80;
+    (*((s16*)((char*)(D_8020AD64)+0x48))) |= 0x20;
+    (D_8020AD60->unk87) = 0;
     return 1;
 }
 
@@ -193,19 +200,19 @@ int func_800D08E4(int arg0) {
     return 1;
 }
 
-typedef struct { char pad[0x29]; unsigned char a; char pad2[0x48-0x2A]; short b; } S_func_800D0970;
-typedef struct { char pad[0x87]; unsigned char a; } T_func_800D0970;
-extern S_func_800D0970 *D_8020AD64_func_800D0970;
-extern T_func_800D0970 *D_8020AD60_func_800D0970;
+/* Converted wave179 w1 tranche 9: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+
 int func_800D07A0_func_800D0970(void);
 void func_800ED978_func_800D0970(void);
 int func_800D0970(void) {
-    if (D_8020AD64_func_800D0970->a & 0x80) {
+    if ((D_8020AD64->unk29) & 0x80) {
         return func_800D07A0_func_800D0970();
     }
     func_800ED978_func_800D0970();
-    D_8020AD64_func_800D0970->b |= 0x20;
-    D_8020AD60_func_800D0970->a = 0;
+    (*((s16*)((char*)(D_8020AD64)+0x48))) |= 0x20;
+    (D_8020AD60->unk87) = 0;
     return 1;
 }
 

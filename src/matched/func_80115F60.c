@@ -1,10 +1,14 @@
-typedef struct { char pad[0xF0]; void *a; void *b; void *c; void *d; char pad2[0x28]; void *e; char pad3[0x44]; } S;
-extern S D_8020B4A0[];
-extern char D_80137560[]; extern char D_801375B4[]; extern char D_801375E0[]; extern char D_8013760C[]; extern char D_80137638[];
+/* Converted wave179 w1 tranche 9: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
 void func_80115F60(int a, int b) {
-    D_8020B4A0[0].d = D_80137560; D_8020B4A0[1].d = D_80137560;
-    D_8020B4A0[0].a = D_801375B4; D_8020B4A0[1].a = D_801375B4;
-    D_8020B4A0[0].b = D_801375E0; D_8020B4A0[1].b = D_801375E0;
-    D_8020B4A0[0].c = D_8013760C; D_8020B4A0[1].c = D_8013760C;
-    D_8020B4A0[0].e = D_80137638; D_8020B4A0[1].e = D_80137638;
+    (D_8020B4A0[0].unkFC) = D_80137560; (D_8020B4A0[1].unkFC) = D_80137560;
+    (D_8020B4A0[0].unkF0) = D_801375B4; (D_8020B4A0[1].unkF0) = D_801375B4;
+    (D_8020B4A0[0].unkF4) = D_801375E0; (D_8020B4A0[1].unkF4) = D_801375E0;
+    (*((void**)((char*)(((char*)&D_8020B4A0+(0)*368))+0xF8))) = D_8013760C; (*((void**)((char*)(((char*)&D_8020B4A0+(1)*368))+0xF8))) = D_8013760C;
+    (D_8020B4A0[0].unk128) = D_80137638; (D_8020B4A0[1].unk128) = D_80137638;
 }

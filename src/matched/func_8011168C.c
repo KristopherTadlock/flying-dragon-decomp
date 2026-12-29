@@ -1,16 +1,22 @@
+/* Converted wave179 w1 tranche 9: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
 int func_801021C0(int);
 void func_80107D70(void *);
 void func_80107DA0(void *, void *);
-struct Node { struct Node *next; };
-struct S { char pad[8]; struct Node *f8; };
-void func_8011168C(struct S *a0) {
-    struct Node *node;
-    struct Node *next;
+
+void func_8011168C(char *a0) {
+    char *node;
+    char *next;
     int saved;
     saved = func_801021C0(1);
-    node = a0->f8;
+    node = (*((char**)((char*)(a0)+0x8)));
     while (node != 0) {
-        next = node->next;
+        next = (*((char**)((char*)(node))));
         func_80107D70(node);
         func_80107DA0(node, a0);
         node = next;

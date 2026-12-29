@@ -2,15 +2,16 @@
 #include "structs.h"
 #include "globals.h"
 
-struct S_func_800F5480 { char pad[0x28]; float a; char pad2[0x144]; float b; char pad3[0x164]; };
-extern struct S_func_800F5480 *D_801224C0_func_800F5480;
-extern char D_8020B780_func_800F5480[];
-void func_800F53E0_func_800F5480();
+/* Converted wave179 w1 tranche 9: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+
+void func_800F53E0();
 void func_800F5480(int arg0) {
-    struct S_func_800F5480 *p;
-    p = D_801224C0_func_800F5480 + arg0;
-    p->a = p->b;
-    func_800F53E0_func_800F5480(p, D_8020B780_func_800F5480 + arg0 * 0x45C, arg0);
+    Struct_801224C0 *p;
+    p = D_801224C0 + arg0;
+    (p->unk28) = (p->unk170);
+    func_800F53E0(p, ((char*)&D_8020B780) + arg0 * 0x45C, arg0);
 }
 
 /* Converted wave177 w1 tranche 7: local typedefs/externs replaced by

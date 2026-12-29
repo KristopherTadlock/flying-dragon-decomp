@@ -1,9 +1,13 @@
-#include "common.h"
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
 
+/* Converted wave179 w1 tranche 9: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
 
-typedef struct{int f0;char pad[0xc];int f10;char pad2[0xc];int f20;} S_func_80113260;
-void* func_801021C0(int,S_func_80113260*,S_func_80113260*);
-void func_80113260(S_func_80113260*a,S_func_80113260*b){void*v=func_801021C0(1,b,a);b->f10=a->f20;b->f0=a->f0;a->f0=(int)b;func_801021C0((int)v,b,a);}
+void* func_801021C0(int,char*,char*);
+void func_80113260(char*a,char*b){void*v=func_801021C0(1,b,a);(*((s32*)((char*)(b)+0x10)))=(*((s32*)((char*)(a)+0x20)));(*((s32*)((char*)(b))))=(*((s32*)((char*)(a))));(*((s32*)((char*)(a))))=(int)b;func_801021C0((int)v,b,a);}
 
 typedef struct V_func_801132B0{int f0;int f4;short f8;}V_func_801132B0;
 typedef struct C_func_801132B0{char pad[8];void(*fn)();}C_func_801132B0;

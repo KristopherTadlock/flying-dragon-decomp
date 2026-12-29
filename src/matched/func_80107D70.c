@@ -1,9 +1,15 @@
-typedef struct Node { struct Node *unk0; struct Node *unk4; } Node;
-void func_80107D70(Node *arg0) {
-    if (arg0->unk0 != 0) {
-        arg0->unk0->unk4 = arg0->unk4;
+/* Converted wave179 w1 tranche 9: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
+void func_80107D70(char *arg0) {
+    if ((*((char**)((char*)(arg0)))) != 0) {
+        (*((char**)((char*)((*((char**)((char*)(arg0)))))+0x4))) = (*((char**)((char*)(arg0)+0x4)));
     }
-    if (arg0->unk4 != 0) {
-        arg0->unk4->unk0 = arg0->unk0;
+    if ((*((char**)((char*)(arg0)+0x4))) != 0) {
+        (*((char**)((char*)((*((char**)((char*)(arg0)+0x4))))))) = (*((char**)((char*)(arg0))));
     }
 }

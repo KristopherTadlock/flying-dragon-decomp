@@ -1,15 +1,20 @@
-typedef struct { int p0; int a; int p8; int b; int c; int p14; int x[16]; int y[16]; unsigned char b1[16]; unsigned char b2[16]; int z[16]; } Src;
-typedef struct { int a; int b; int c; int x[16]; int y[16]; unsigned char b1[16]; unsigned char b2[16]; int z[16]; } Dst;
-void func_80109B00(Src *s, Dst *d) {
+/* Converted wave179 w1 tranche 9: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
+void func_80109B00(char *s, char *d) {
     int i;
-    d->a = s->a;
-    d->b = s->b;
-    d->c = s->c;
+    (*((s32*)((char*)(d)))) = (*((s32*)((char*)(s)+0x4)));
+    (*((s32*)((char*)(d)+0x4))) = (*((s32*)((char*)(s)+0xC)));
+    (*((s32*)((char*)(d)+0x8))) = (*((s32*)((char*)(s)+0x10)));
     for (i = 0; i < 16; i++) {
-        d->x[i] = s->x[i];
-        d->y[i] = s->y[i];
-        d->b1[i] = s->b1[i];
-        d->b2[i] = s->b2[i];
-        d->z[i] = s->z[i];
+        ((s32*)((char*)(d)+0xC))[i] = ((s32*)((char*)(s)+0x18))[i];
+        ((s32*)((char*)(d)+0x4C))[i] = ((s32*)((char*)(s)+0x58))[i];
+        ((u8*)((char*)(d)+0x8C))[i] = ((u8*)((char*)(s)+0x98))[i];
+        ((u8*)((char*)(d)+0x9C))[i] = ((u8*)((char*)(s)+0xA8))[i];
+        ((s32*)((char*)(d)+0xAC))[i] = ((s32*)((char*)(s)+0xB8))[i];
     }
 }

@@ -1,14 +1,16 @@
-typedef unsigned char u8; typedef int s32;
+/* Converted wave179 w1 tranche 9: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
 
-extern int D_8020C038;
-struct S { char pad[0x5b4e]; unsigned char arr[2][11][15]; };
-extern struct S D_8020FE80;
 void func_800BE0F4();
 void func_800BE2F8(int arg0, int arg1) {
     int i;
     for (i = 0; i < 15; i++) {
-        if (D_8020FE80.arr[D_8020C038][arg1][i] == 0xff || D_8020FE80.arr[D_8020C038][arg1][i] == arg0) break;
+        if (((u8 (*)[11][15])((char*)(&D_8020FE80)+0x5B4E))[D_8020C038][arg1][i] == 0xff || ((u8 (*)[11][15])((char*)(&D_8020FE80)+0x5B4E))[D_8020C038][arg1][i] == arg0) break;
     }
-    D_8020FE80.arr[D_8020C038][arg1][i] = arg0;
+    ((u8 (*)[11][15])((char*)(&D_8020FE80)+0x5B4E))[D_8020C038][arg1][i] = arg0;
     func_800BE0F4(arg0);
 }

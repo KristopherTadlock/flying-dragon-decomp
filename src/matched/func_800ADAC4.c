@@ -1,16 +1,21 @@
-typedef struct { unsigned short *unk0; char pad[0x10]; unsigned char unk14; } T;
-typedef struct { char pad[0x10]; T *unk10; } S;
-void func_800ADAC4(S *arg0, int arg1, int arg2, int arg3, int arg4, unsigned short arg5) {
+/* Converted wave179 w1 tranche 9: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
+void func_800ADAC4(char *arg0, int arg1, int arg2, int arg3, int arg4, unsigned short arg5) {
     int width;
     char *dst;
     unsigned short *p;
     int i;
     int j;
-    T *t;
-    t = arg0->unk10;
+    char *t;
+    t = (*((char**)((char*)(arg0)+0x10)));
     if (t != 0) {
-        width = t->unk14 ? t->unk14 : 0x100;
-        dst = (char *)t->unk0 + (arg2 * width + arg1) * 2;
+        width = (*((u8*)((char*)(t)+0x14))) ? (*((u8*)((char*)(t)+0x14))) : 0x100;
+        dst = (char *)(*((u16**)((char*)(t)))) + (arg2 * width + arg1) * 2;
         for (j = 0; j < arg4; j++) {
                 i = 0;
                 p = (unsigned short *)dst;

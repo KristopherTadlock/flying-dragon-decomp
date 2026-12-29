@@ -1,26 +1,31 @@
-struct V { float unk0; float unk4; float unk8; int unkC; };
-struct S { char pad[8]; unsigned short unk8; unsigned short unkA; unsigned short unkC; char pad2[2]; struct V *unk10; float unk14; float unk18; float unk1C; int unk20; int unk24; int unk28; int unk2C; float unk30; int unk34; int unk38; };
-struct S *func_800B2F00(int);
-void func_800B2EA8(struct S *, int, int);
-void func_800B3A40(unsigned short arg0, unsigned short arg1, unsigned short arg2, struct V *arg3, int arg4, int arg5, int arg6, float arg7, int arg8, int arg9) {
-    struct S *p;
+/* Converted wave179 w1 tranche 9: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
+char *func_800B2F00(int);
+void func_800B2EA8(char *, int, int);
+void func_800B3A40(unsigned short arg0, unsigned short arg1, unsigned short arg2, char *arg3, int arg4, int arg5, int arg6, float arg7, int arg8, int arg9) {
+    char *p;
     p = func_800B2F00(0x3C);
     func_800B2EA8(p, 2, 0x3C);
-    p->unk8 = arg0;
-    p->unkA = arg1;
-    p->unkC = arg2;
-    p->unk10 = arg3;
+    (*((u16*)((char*)(p)+0x8))) = arg0;
+    (*((u16*)((char*)(p)+0xA))) = arg1;
+    (*((u16*)((char*)(p)+0xC))) = arg2;
+    (*((char**)((char*)(p)+0x10))) = arg3;
     if (arg3 != 0) {
-        p->unk14 = arg3->unk0;
-        p->unk18 = arg3->unk4;
-        p->unk1C = arg3->unk8;
-        p->unk20 = arg3->unkC;
-        p->unk10 = (struct V *)&p->unk14;
+        (*((f32*)((char*)(p)+0x14))) = (*((f32*)((char*)(arg3))));
+        (*((f32*)((char*)(p)+0x18))) = (*((f32*)((char*)(arg3)+0x4)));
+        (*((f32*)((char*)(p)+0x1C))) = (*((f32*)((char*)(arg3)+0x8)));
+        (*((s32*)((char*)(p)+0x20))) = (*((s32*)((char*)(arg3)+0xC)));
+        (*((char**)((char*)(p)+0x10))) = (char *)&(*((f32*)((char*)(p)+0x14)));
     }
-    p->unk24 = arg4;
-    p->unk28 = arg5;
-    p->unk2C = arg6;
-    p->unk30 = arg7;
-    p->unk34 = arg8;
-    p->unk38 = arg9;
+    (*((s32*)((char*)(p)+0x24))) = arg4;
+    (*((s32*)((char*)(p)+0x28))) = arg5;
+    (*((s32*)((char*)(p)+0x2C))) = arg6;
+    (*((f32*)((char*)(p)+0x30))) = arg7;
+    (*((s32*)((char*)(p)+0x34))) = arg8;
+    (*((s32*)((char*)(p)+0x38))) = arg9;
 }

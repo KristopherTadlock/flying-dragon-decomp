@@ -2,23 +2,24 @@
 #include "structs.h"
 #include "globals.h"
 
-     
-struct S_func_800CEA90 { char pad[0x87]; unsigned char f87; char pad2[0x100]; int f188; char pad3[0x48]; union { short s; struct { unsigned char lo; unsigned char hi; } b_func_800CEA90; } f1d4_func_800CEA90; };
-extern struct S_func_800CEA90 *D_8020AD60_func_800CEA90;
-void func_800CFD68_func_800CEA90();
+/* Converted wave179 w1 tranche 9: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+
+void func_800CFD68();
 void func_800CEA90(void) {
     unsigned char v;
-    v = D_8020AD60_func_800CEA90->f1d4_func_800CEA90.b_func_800CEA90.hi;
+    v = (*((u8*)((char*)(&((*((char (*)[2])((char*)(&((*((char (*)[2])((char*)(D_8020AD60)+0x1D4))))))))))+0x1)));
     if ((v & 0xc0) != 0xc0) {
-        func_800CFD68_func_800CEA90(D_8020AD60_func_800CEA90->f1d4_func_800CEA90.s);
-        D_8020AD60_func_800CEA90->f87 = 0;
-        if (D_8020AD60_func_800CEA90->f188 < 9) {
-            D_8020AD60_func_800CEA90->f188++;
+        func_800CFD68((*((s16*)((char*)(&((*((char (*)[2])((char*)(D_8020AD60)+0x1D4)))))))));
+        (D_8020AD60->unk87) = 0;
+        if ((D_8020AD60->unk188) < 9) {
+            (D_8020AD60->unk188)++;
         }
     } else {
-        D_8020AD60_func_800CEA90->f87 = v & 0x3f;
-        if (D_8020AD60_func_800CEA90->f188 < 9) {
-            D_8020AD60_func_800CEA90->f188++;
+        (D_8020AD60->unk87) = v & 0x3f;
+        if ((D_8020AD60->unk188) < 9) {
+            (D_8020AD60->unk188)++;
         }
     }
 }

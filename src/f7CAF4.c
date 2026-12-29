@@ -1,4 +1,6 @@
-#include "common.h"
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
 
 typedef struct { char pad[0x20]; unsigned char *unk20; char pad2[0xD]; unsigned char unk31; } A_func_80111EF4;
 typedef struct { char pad[0x60]; unsigned char *unk60; } B_func_80111EF4;
@@ -14,28 +16,31 @@ unsigned char func_80111EF4(A_func_80111EF4 *a, B_func_80111EF4 *b) {
     return v;
 }
 
-typedef struct Node_func_80111F3C { struct Node_func_80111F3C *next; char pad[0x2D]; unsigned char b31; unsigned char b32; char pad2[2]; unsigned char b35; } Node_func_80111F3C;
-typedef struct { char pad[0x64]; Node_func_80111F3C *head; } S_func_80111F3C;
-Node_func_80111F3C *func_80111F3C(S_func_80111F3C *s, unsigned char a, unsigned char b) { Node_func_80111F3C *n = s->head; while (n != 0) { if (n->b32 == a && n->b31 == b && n->b35 != 3 && n->b35 != 4) return n; n = n->next; } return 0; }
+/* Converted wave179 w1 tranche 9: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
 
+char *func_80111F3C(char *s, unsigned char a, unsigned char b) { char *n = (*((char**)((char*)(s)+0x64))); while (n != 0) { if ((*((u8*)((char*)(n)+0x32))) == a && (*((u8*)((char*)(n)+0x31))) == b && (*((u8*)((char*)(n)+0x35))) != 3 && (*((u8*)((char*)(n)+0x35))) != 4) return n; n = (*((char**)((char*)(n)))); } return 0; }
 
-typedef struct Node_func_80111FB0 { struct Node_func_80111FB0 *next; char pad[0x10]; struct Node_func_80111FB0 *f14; char pad2[0x19]; u8 f31; u8 f32; u8 f33; } Node_func_80111FB0;
-typedef struct { char pad[0x64]; Node_func_80111FB0 *f64; Node_func_80111FB0 *f68; Node_func_80111FB0 *f6C; } S_func_80111FB0;
-Node_func_80111FB0 *func_80111FB0(S_func_80111FB0 *a0, u8 a1, u8 a2, u8 a3) {
-    Node_func_80111FB0 *node = a0->f6C;
+/* Converted wave179 w1 tranche 9: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+
+char *func_80111FB0(char *a0, u8 a1, u8 a2, u8 a3) {
+    char *node = (*((char**)((char*)(a0)+0x6C)));
     if (node != 0) {
-        a0->f6C = node->next;
-        node->next = 0;
-        if (a0->f64 == 0) {
-            a0->f64 = node;
+        (*((char**)((char*)(a0)+0x6C))) = (*((char**)((char*)(node))));
+        (*((char**)((char*)(node)))) = 0;
+        if ((*((char**)((char*)(a0)+0x64))) == 0) {
+            (*((char**)((char*)(a0)+0x64))) = node;
         } else {
-            a0->f68->next = node;
+            (*((char**)((char*)((*((char**)((char*)(a0)+0x68))))))) = node;
         }
-        a0->f68 = node;
-        node->f31 = a3;
-        node->f32 = a1;
-        node->f33 = a2;
-        node->f14 = node;
+        (*((char**)((char*)(a0)+0x68))) = node;
+        (*((u8*)((char*)(node)+0x31))) = a3;
+        (*((u8*)((char*)(node)+0x32))) = a1;
+        (*((u8*)((char*)(node)+0x33))) = a2;
+        (*((char**)((char*)(node)+0x14))) = node;
     }
     return node;
 }

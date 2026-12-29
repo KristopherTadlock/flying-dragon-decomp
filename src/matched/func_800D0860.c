@@ -1,16 +1,19 @@
-struct S { char pad[0x29]; unsigned char a; char pad2[0x1e]; short b; };
-struct T { char pad[0x87]; unsigned char a; };
-extern struct S *D_8020AD64;
-extern struct T *D_8020AD60;
+/* Converted wave179 w1 tranche 9: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
 int func_800D07A0();
 void func_800ED978();
 int func_800D0860(int arg0) {
-    if (D_8020AD64->a & 0x80) {
+    if ((D_8020AD64->unk29) & 0x80) {
         return func_800D07A0(arg0, &D_8020AD64);
     }
     func_800ED978(arg0, &D_8020AD64);
-    D_8020AD64->a |= 0x80;
-    D_8020AD64->b |= 0x20;
-    D_8020AD60->a = 0;
+    (D_8020AD64->unk29) |= 0x80;
+    (*((s16*)((char*)(D_8020AD64)+0x48))) |= 0x20;
+    (D_8020AD60->unk87) = 0;
     return 1;
 }

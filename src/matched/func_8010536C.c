@@ -1,17 +1,20 @@
-typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef float f32;
+/* Converted wave179 w1 tranche 9: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
 
-typedef struct { char pad[5]; u8 lat; u8 pgs; u8 rls; u8 pwd; u8 domain; } Handle;
-extern Handle D_8020D620; extern Handle D_8020D698;
 #define IO_READ(a) (*(volatile u32 *)(a))
 void func_8010536C(void) {
-    D_8020D620.lat = IO_READ(0xA4600014);
-    D_8020D620.pwd = IO_READ(0xA4600018);
-    D_8020D620.pgs = IO_READ(0xA460001C);
-    D_8020D620.rls = IO_READ(0xA4600020);
-    D_8020D620.domain = 0;
-    D_8020D698.lat = IO_READ(0xA4600024);
-    D_8020D698.pwd = IO_READ(0xA4600028);
-    D_8020D698.pgs = IO_READ(0xA460002C);
-    D_8020D698.rls = IO_READ(0xA4600030);
-    D_8020D698.domain = 1;
+    (*((u8*)((char*)(&D_8020D620)+0x5))) = IO_READ(0xA4600014);
+    (*((u8*)((char*)(&D_8020D620)+0x8))) = IO_READ(0xA4600018);
+    (*((u8*)((char*)(&D_8020D620)+0x6))) = IO_READ(0xA460001C);
+    (*((u8*)((char*)(&D_8020D620)+0x7))) = IO_READ(0xA4600020);
+    (*((u8*)((char*)(&D_8020D620)+0x9))) = 0;
+    (*((u8*)((char*)(&D_8020D698)+0x5))) = IO_READ(0xA4600024);
+    (*((u8*)((char*)(&D_8020D698)+0x8))) = IO_READ(0xA4600028);
+    (*((u8*)((char*)(&D_8020D698)+0x6))) = IO_READ(0xA460002C);
+    (*((u8*)((char*)(&D_8020D698)+0x7))) = IO_READ(0xA4600030);
+    (*((u8*)((char*)(&D_8020D698)+0x9))) = 1;
 }

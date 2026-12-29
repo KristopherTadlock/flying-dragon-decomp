@@ -1,11 +1,16 @@
-#include "common.h"
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
 
-struct S_func_8010F7E0 { char pad[0x14]; int count; int pad2; int *arr; };
-int func_8010F7E0(struct S_func_8010F7E0 *p, int a1, int a2) {
-    int *arr = p->arr;
+/* Converted wave179 w1 tranche 9: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+
+int func_8010F7E0(char *p, int a1, int a2) {
+    int *arr = (*((s32**)((char*)(p)+0x1C)));
     if (a1 == 2) {
-        arr[p->count] = a2;
-        p->count++;
+        arr[(*((s32*)((char*)(p)+0x14)))] = a2;
+        (*((s32*)((char*)(p)+0x14)))++;
     }
     return 0;
 }

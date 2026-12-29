@@ -6,16 +6,14 @@
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f355E0/func_800CABCC.s")
 
-
-extern s32 D_8020A810_func_800CAD3C;
-extern s32 D_8020A878_func_800CAD3C;
-extern s32 D_80122478_func_800CAD3C;
-extern s32 D_8020A81C_func_800CAD3C[];
+/* Converted wave179 w1 tranche 9: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
 
 void func_800CAD3C(void) {
-    s32 a = D_8020A810_func_800CAD3C;
-    s32 x = D_8020A81C_func_800CAD3C[a * 2];
-    if (D_8020A878_func_800CAD3C != 0 && x == 0) D_80122478_func_800CAD3C = 1;
+    s32 a = D_8020A810;
+    s32 x = D_8020A81C[a * 2];
+    if (D_8020A878 != 0 && x == 0) D_80122478 = 1;
 }
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f355E0/func_800CAD78.s")

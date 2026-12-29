@@ -34,6 +34,9 @@ void func_800ACB18(s32 arg0, s32 arg1, s32 arg2) {
     }
 }
 
+/* Converted wave179 w1 tranche 9: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+
 void func_800ACBC8(int *arg0) {
     arg0[0] += (int)arg0;
     arg0[1] += (int)arg0;
@@ -41,22 +44,24 @@ void func_800ACBC8(int *arg0) {
     arg0[3] += (int)arg0;
 }
 
-      
-struct S_func_800ACBFC { s16 unk0; s16 unk2; s16 unk4; s16 unk6; s16 unk8; s16 unkA; s16 unkC; s16 unkE; void *unk10; };
+/* Converted wave179 w1 tranche 9: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+
 void func_800ACBC8_func_800ACBFC();
-void func_800ACBFC(struct S_func_800ACBFC *arg0, void *arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, s16 arg6, s16 arg7, s16 arg8, s16 arg9) {
-    arg0->unk0 = arg2;
-    arg0->unk2 = arg3;
-    arg0->unk4 = arg4;
-    arg0->unk6 = arg5;
-    arg0->unk8 = arg6;
-    arg0->unkA = arg7;
-    arg0->unkC = arg8;
-    arg0->unkE = arg9;
+void func_800ACBFC(char *arg0, void *arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, s16 arg6, s16 arg7, s16 arg8, s16 arg9) {
+    (*((s16*)((char*)(arg0)))) = arg2;
+    (*((s16*)((char*)(arg0)+0x2))) = arg3;
+    (*((s16*)((char*)(arg0)+0x4))) = arg4;
+    (*((s16*)((char*)(arg0)+0x6))) = arg5;
+    (*((s16*)((char*)(arg0)+0x8))) = arg6;
+    (*((s16*)((char*)(arg0)+0xA))) = arg7;
+    (*((s16*)((char*)(arg0)+0xC))) = arg8;
+    (*((s16*)((char*)(arg0)+0xE))) = arg9;
     if (arg1 != 0) {
         func_800ACBC8_func_800ACBFC(arg1);
     }
-    arg0->unk10 = arg1;
+    (*((void**)((char*)(arg0)+0x10))) = arg1;
 }
 
 /* Converted wave177 w1 tranche 7: local typedefs/externs replaced by
@@ -68,37 +73,41 @@ void func_800ACC78(void) { D_80129F44 = 0; }
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f176C0/func_800AD32C.s")
 
-typedef struct { unsigned short *unk0; char pad[0x10]; unsigned char unk14; unsigned char unk15; } Inner_func_800ADA54;
-typedef struct { char pad[0x10]; Inner_func_800ADA54 *unk10; } Outer_func_800ADA54;
-void func_800ADA54(Outer_func_800ADA54 *a0) {
-    Inner_func_800ADA54 *v0;
+/* Converted wave179 w1 tranche 9: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+
+void func_800ADA54(char *a0) {
+    char *v0;
     unsigned short *p;
     int i;
     int w;
     int h;
     int n;
-    v0 = a0->unk10;
+    v0 = (*((char**)((char*)(a0)+0x10)));
     if (v0 != 0) {
-        w = v0->unk14 ? v0->unk14 : 0x100;
-        h = v0->unk15 ? v0->unk15 : 0x100;
+        w = (*((u8*)((char*)(v0)+0x14))) ? (*((u8*)((char*)(v0)+0x14))) : 0x100;
+        h = (*((u8*)((char*)(v0)+0x15))) ? (*((u8*)((char*)(v0)+0x15))) : 0x100;
         n = h * w;
-        i = 0; p = v0->unk0; for (; i < n; i++) *p++ = 0xFFFF;
+        i = 0; p = (*((u16**)((char*)(v0)))); for (; i < n; i++) *p++ = 0xFFFF;
     }
 }
 
-typedef struct { unsigned short *unk0; char pad[0x10]; unsigned char unk14; } T_func_800ADAC4;
-typedef struct { char pad[0x10]; T_func_800ADAC4 *unk10; } S_func_800ADAC4;
-void func_800ADAC4(S_func_800ADAC4 *arg0, int arg1, int arg2, int arg3, int arg4, unsigned short arg5) {
+/* Converted wave179 w1 tranche 9: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+
+void func_800ADAC4(char *arg0, int arg1, int arg2, int arg3, int arg4, unsigned short arg5) {
     int width;
     char *dst;
     unsigned short *p;
     int i;
     int j;
-    T_func_800ADAC4 *t;
-    t = arg0->unk10;
+    char *t;
+    t = (*((char**)((char*)(arg0)+0x10)));
     if (t != 0) {
-        width = t->unk14 ? t->unk14 : 0x100;
-        dst = (char *)t->unk0 + (arg2 * width + arg1) * 2;
+        width = (*((u8*)((char*)(t)+0x14))) ? (*((u8*)((char*)(t)+0x14))) : 0x100;
+        dst = (char *)(*((u16**)((char*)(t)))) + (arg2 * width + arg1) * 2;
         for (j = 0; j < arg4; j++) {
                 i = 0;
                 p = (unsigned short *)dst;
@@ -127,22 +136,22 @@ short *func_800ADB80(struct S_func_800ADB80 *s, int a1, int a2, unsigned short a
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f176C0/func_800ADBC8.s")
 
-       
-typedef struct { u16 *unk0; char pad[0x10]; u8 unk14; } B_func_800ADC70;
-typedef struct { char pad[0x10]; B_func_800ADC70 *unk10; } A_func_800ADC70;
-extern u16 D_80129F4C_func_800ADC70[];
-void func_800ADC70(A_func_800ADC70 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, u16 *arg6) {
+/* Converted wave179 w1 tranche 9: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+
+void func_800ADC70(char *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, u16 *arg6) {
     s32 i;
     s32 v;
     char pad;
     char *p;
     char *q;
     char buf[0x14];
-    B_func_800ADC70 *b;
+    char *b;
     u16 *dst;
-    if (arg0->unk10 != 0) {
+    if ((*((char**)((char*)(arg0)+0x10))) != 0) {
         if (arg6 == 0) {
-            arg6 = D_80129F4C_func_800ADC70;
+            arg6 = D_80129F4C;
         }
         pad = (arg4 & 0x80) ? '0' : ' ';
         if (arg3 >= 0x14) {
@@ -189,8 +198,8 @@ void func_800ADC70(A_func_800ADC70 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4
                 q++;
             }
         }
-        b = arg0->unk10;
-        dst = b->unk0 + ((b->unk14 ? b->unk14 : 0x100) * arg2 + arg1);
+        b = (*((char**)((char*)(arg0)+0x10)));
+        dst = (*((u16**)((char*)(b)))) + (((*((u8*)((char*)(b)+0x14))) ? (*((u8*)((char*)(b)+0x14))) : 0x100) * arg2 + arg1);
         for (p = buf; *p != 0; p++, dst++) {
             if (*p == ' ') {
                 *dst = 0xFFFF;
@@ -208,29 +217,29 @@ void func_800ADC70(A_func_800ADC70 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4
 
 void func_800AE02C(void) { D_80129F48 = 0; }
 
-   
-typedef struct { char pad[16]; s32 unk10; } A_func_800AE038;
-typedef struct { void *unk0; s16 unk4; s16 unk6; s16 unk8; s16 unkA; s16 unkC; s16 unkE; s16 unk10; s16 unk12; s16 unk14; s16 unk16; } E_func_800AE038;
-extern s32 D_80129F38_func_800AE038; extern E_func_800AE038 *D_80129F40_func_800AE038; extern s32 D_80129F48_func_800AE038;
-void func_800AE038(A_func_800AE038 *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, s16 arg6, s16 arg7, s16 arg8, s16 arg9, s16 arg10) {
-    E_func_800AE038 *e;
-    if (arg0->unk10 != 0 && D_80129F48_func_800AE038 < D_80129F38_func_800AE038) {
-        e = &D_80129F40_func_800AE038[D_80129F48_func_800AE038];
-        e->unk0 = arg0;
-        e->unk4 = arg1;
-        e->unk6 = arg2;
-        e->unk8 = arg3;
-        e->unkA = arg4;
-        e->unkC = arg5;
-        e->unkE = arg6;
-        e->unk10 = arg7;
-        e->unk12 = arg8;
-        e->unk14 = arg9;
-        e->unk16 = arg10;
-        e->unk4 = (arg1 * 4 + arg3 * 2) - (s16)(f32)(2.0 * ((f64)(f32)arg3 * 1024.0) / (f64)(f32)arg9);
-        e->unk6 = (arg2 * 4 + arg4 * 2) - (s16)(f32)(2.0 * ((f64)(f32)arg4 * 1024.0) / (f64)(f32)arg10);
-        e->unk10 = arg7 * 0x10;
-        D_80129F48_func_800AE038++;
+/* Converted wave179 w1 tranche 9: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+
+void func_800AE038(char *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, s16 arg6, s16 arg7, s16 arg8, s16 arg9, s16 arg10) {
+    Struct_D_80129F40 *e;
+    if ((*((s32*)((char*)(arg0)+0x10))) != 0 && D_80129F48 < D_80129F38) {
+        e = &D_80129F40[D_80129F48];
+        (e->unk0) = arg0;
+        (e->unk4) = arg1;
+        (e->unk6) = arg2;
+        (e->unk8) = arg3;
+        (e->unkA) = arg4;
+        (e->unkC) = arg5;
+        (e->unkE) = arg6;
+        (e->unk10) = arg7;
+        (e->unk12) = arg8;
+        (e->unk14) = arg9;
+        (e->unk16) = arg10;
+        (e->unk4) = (arg1 * 4 + arg3 * 2) - (s16)(f32)(2.0 * ((f64)(f32)arg3 * 1024.0) / (f64)(f32)arg9);
+        (e->unk6) = (arg2 * 4 + arg4 * 2) - (s16)(f32)(2.0 * ((f64)(f32)arg4 * 1024.0) / (f64)(f32)arg10);
+        (e->unk10) = arg7 * 0x10;
+        D_80129F48++;
     }
 }
 

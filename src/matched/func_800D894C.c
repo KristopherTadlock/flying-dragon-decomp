@@ -1,10 +1,14 @@
-typedef signed char s8;typedef unsigned char u8;typedef signed short s16;typedef unsigned short u16;typedef signed int s32;typedef unsigned int u32;typedef float f32;
+/* Converted wave179 w1 tranche 9: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
 
-typedef struct { char pad[0x3B]; u8 unk3B; char pad2[0x2F0-0x3C]; int unk2F0; int unk2F4; char pad3[0x3FC-0x2F8]; int unk3FC; char pad4[0x418-0x400]; int unk418; } S;
-void func_800D894C(S *a0) {
-    if (a0->unk3B == 7 || a0->unk3B == 8) {
-        a0->unk2F0 |= 0x80000;
-        a0->unk2F4 |= 0x80000;
-        a0->unk418 = 0x28 - (a0->unk3FC << 1);
+void func_800D894C(char *a0) {
+    if ((*((u8*)((char*)(a0)+0x3B))) == 7 || (*((u8*)((char*)(a0)+0x3B))) == 8) {
+        (*((s32*)((char*)(a0)+0x2F0))) |= 0x80000;
+        (*((s32*)((char*)(a0)+0x2F4))) |= 0x80000;
+        (*((s32*)((char*)(a0)+0x418))) = 0x28 - ((*((s32*)((char*)(a0)+0x3FC))) << 1);
     }
 }

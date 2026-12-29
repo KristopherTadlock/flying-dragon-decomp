@@ -1,16 +1,20 @@
-#include "h.h"
+/* Converted wave179 w1 tranche 9: local struct/extern views replaced
+   by shared headers; unanchored/named fields via canonical unkXX or
+   byte-offset exception views. Local prototypes kept. */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
 
-struct S { s32 f0; s16 f4; s16 f6; s16 f8; s16 fA; s16 fC; s16 fE; s16 f10; s16 f12; s16 f14; s16 f16; };
-void func_800C0974(struct S *arg0, struct S *arg1) {
-    arg1->f0 = arg0->f0;
-    arg1->f4 = arg0->f4;
-    arg1->f6 = arg0->f6;
-    arg1->f14 = arg0->f14;
-    arg1->f16 = arg0->f16;
-    arg1->f8 = arg0->f8;
-    arg1->fA = arg0->fA;
-    arg1->fC = arg0->fC;
-    arg1->fE = arg0->fE;
-    arg1->f10 = arg0->f10;
-    arg1->f12 = arg0->f12;
+void func_800C0974(char *arg0, char *arg1) {
+    (*((s32*)((char*)(arg1)))) = (*((s32*)((char*)(arg0))));
+    (*((s16*)((char*)(arg1)+0x4))) = (*((s16*)((char*)(arg0)+0x4)));
+    (*((s16*)((char*)(arg1)+0x6))) = (*((s16*)((char*)(arg0)+0x6)));
+    (*((s16*)((char*)(arg1)+0x14))) = (*((s16*)((char*)(arg0)+0x14)));
+    (*((s16*)((char*)(arg1)+0x16))) = (*((s16*)((char*)(arg0)+0x16)));
+    (*((s16*)((char*)(arg1)+0x8))) = (*((s16*)((char*)(arg0)+0x8)));
+    (*((s16*)((char*)(arg1)+0xA))) = (*((s16*)((char*)(arg0)+0xA)));
+    (*((s16*)((char*)(arg1)+0xC))) = (*((s16*)((char*)(arg0)+0xC)));
+    (*((s16*)((char*)(arg1)+0xE))) = (*((s16*)((char*)(arg0)+0xE)));
+    (*((s16*)((char*)(arg1)+0x10))) = (*((s16*)((char*)(arg0)+0x10)));
+    (*((s16*)((char*)(arg1)+0x12))) = (*((s16*)((char*)(arg0)+0x12)));
 }
