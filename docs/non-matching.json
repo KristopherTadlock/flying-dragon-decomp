@@ -362,5 +362,141 @@
    "piece includes only common.h; callees declared locally, func_80114E18 in call-site shape differing from header prototype",
    "local AcmdView; no FX/Acmd types in include/structs.h"
   ]
+ },
+ {
+  "name": "func_800B9D54",
+  "canonical": null,
+  "confidence": "game code, semantics from asm",
+  "piece": "src/f2488C.c",
+  "size": 60,
+  "best_diff": null,
+  "validation": "IDO 5.3 -O2: compiled 64B, raw diff 15/15 words; no calls in either; zeroes same 10 words D_80209238..D_8020925C",
+  "caveats": [
+   "no prototype in include/prototypes.h",
+   "asm stores first two words directly then strides D_80209240..D_80209260; clean loop treats the 10 words as one array"
+  ]
+ },
+ {
+  "name": "func_800C62F4",
+  "canonical": null,
+  "confidence": "game code, semantics from asm",
+  "piece": "src/f3019C.c",
+  "size": 60,
+  "best_diff": null,
+  "validation": "IDO 5.3 -O2: compiled 64B, raw diff 15/15 words; no calls in either; zeroes same 62 s16 D_8020A748..D_8020A7C2",
+  "caveats": [
+   "no prototype in include/prototypes.h",
+   "global D_8020A748 not in include/globals.h"
+  ]
+ },
+ {
+  "name": "func_800B3578",
+  "canonical": null,
+  "confidence": "game code, semantics from asm",
+  "piece": "src/f1DEEC.c",
+  "size": 132,
+  "best_diff": null,
+  "validation": "IDO 5.3 -O2: compiled 112B, raw diff 26/28 words; jal func_800B322C (one loop site vs two unrolled sites in asm); unsigned counter comparison preserved",
+  "caveats": [
+   "definition s32(void) for unspecified prototype in include/prototypes.h",
+   "D_80208FB4/D_8020904C declared locally as word view; header types are struct pointer/s32, cast on integration"
+  ]
+ },
+ {
+  "name": "func_800B405C",
+  "canonical": null,
+  "confidence": "game code, semantics from asm",
+  "piece": "src/f1E8D0.c",
+  "size": 136,
+  "best_diff": null,
+  "validation": "IDO 5.3 -O2: compiled 160B, raw diff 34/34 words; no calls in either; 0xFFFF fill value present",
+  "caveats": [
+   "global D_8016B510 not in include/globals.h; local byte view (pixels +0, width u8 +0x14)",
+   "original fill is 4-wide unrolled after a count&3 head; clean loop is value-identical"
+  ]
+ },
+ {
+  "name": "func_800D1FC8",
+  "canonical": null,
+  "confidence": "game code, semantics from asm",
+  "piece": "src/f3B9F0.c",
+  "size": 156,
+  "best_diff": "87 (near-misses wave 158, stale main)",
+  "validation": "IDO 5.3 -O2: compiled 176B, raw diff 37/39 words; same callees func_800D2064/func_800D20A0 in asm order (cast calls compile to jalr)",
+  "caveats": [
+   "no prototype in include/prototypes.h",
+   "callees are void(void) in include/prototypes.h but asm passes (table, value, idx, idx+1); cast at call site",
+   "D_8020AD5C/64/68 declared locally as byte views; header types are struct pointers, cast on integration"
+  ]
+ },
+ {
+  "name": "func_80097248",
+  "canonical": null,
+  "confidence": "game code, semantics from asm",
+  "piece": "src/f1050.c",
+  "size": 172,
+  "best_diff": null,
+  "validation": "IDO 5.3 -O2: compiled 176B, raw diff 31/43 words; jal func_800967CC and func_800ACBFC (cast call compiles to jalr); 0x637740/0x2920/0x400 constants present",
+  "caveats": [
+   "definition void(void) for unspecified prototype in include/prototypes.h",
+   "D_80122450 declared locally as s16[]; header type is a struct, cast on integration",
+   "func_800ACBFC header prototype has s16 stack args but asm stores full words; cast at call site",
+   "0x637740/0x63A060 are literal ROM-offset addresses in the asm"
+  ]
+ },
+ {
+  "name": "func_800B3F88",
+  "canonical": null,
+  "confidence": "game code, semantics from asm",
+  "piece": "src/f1E8D0.c",
+  "size": 192,
+  "best_diff": "76 (near-misses wave 158, stale main)",
+  "validation": "IDO 5.3 -O2: compiled 224B, raw diff 46/48 words; no calls in either",
+  "caveats": [
+   "globals D_8016B510/D_8012A788 declared locally as byte views; D_8012A788 is a struct in include/globals.h, cast on integration",
+   "run length is s16 and only zero is checked in asm; clean loop assumes non-negative length",
+   "original write loop is 4-wide unrolled after a count&3 head; clean loop is value-identical for count >= 0"
+  ]
+ },
+ {
+  "name": "func_800AF820",
+  "canonical": null,
+  "confidence": "game code, semantics from asm",
+  "piece": "src/f176C0.c",
+  "size": 220,
+  "best_diff": "109 flagged (near-misses wave 158)",
+  "validation": "IDO 5.3 -O2: compiled 224B, raw diff 51/55 words; jal func_801223E8 matches; unsigned-min with -1 absent sentinel preserved",
+  "caveats": [
+   "definition void(void) for unspecified prototype in include/prototypes.h",
+   "D_80129F28 is cleared only when D_8016B544 is zero, preserved as in asm"
+  ]
+ },
+ {
+  "name": "func_800F3054",
+  "canonical": null,
+  "confidence": "game code, semantics from asm",
+  "piece": "src/f5DA00.c",
+  "size": 220,
+  "best_diff": "180 (near-misses wave 158, stale main)",
+  "validation": "IDO 5.3 -O2: compiled 448B (IDO unrolls the 25-record search), raw diff 51/55 words; no calls in either; 0x505E field offset and 0x1E store present",
+  "caveats": [
+   "globals D_8013023C/D_80130224 not in include/globals.h; D_8020FE80/D_8020B780 declared locally as byte views (structs in header), cast on integration",
+   "slot == 0x10 condition is the asm's &D_8013023C[slot] == D_8013024C pointer comparison, simplified",
+   "1400/1116 record strides are the asm's shift/subtract multipliers, written as literals"
+  ]
+ },
+ {
+  "name": "func_800DEEFC",
+  "canonical": null,
+  "confidence": "game code, semantics from asm",
+  "piece": "src/f436B0.c",
+  "size": 248,
+  "best_diff": null,
+  "validation": "IDO 5.3 -O2: compiled 192B, raw diff 48/48 words; no calls in either; 0xF7/0xF8/0xBF clear masks and 0x40 test present",
+  "caveats": [
+   "no prototype in include/prototypes.h",
+   "D_8020AD5C/60/64/68 declared locally as byte views; header types are struct pointers, cast on integration",
+   "asm re-loads each global at every access; clean C reads through the same pointers"
+  ]
  }
 ]
