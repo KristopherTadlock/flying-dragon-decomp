@@ -773,5 +773,148 @@
    "no prototype in include/prototypes.h",
    "D_802082C8 not in include/globals.h, local extern"
   ]
+ },
+ {
+  "name": "func_800AAFF0",
+  "canonical": null,
+  "confidence": "game code, semantics from asm",
+  "piece": "src/f15A30.c",
+  "size": 412,
+  "best_diff": null,
+  "validation": "IDO 5.3 -O2: compiled 416B, raw diff 95/103 words; jal sequence identical (osVirtualToPhysical, __alUnlink, __alLink, osPiStartDma, osVirtualToPhysical)",
+  "caveats": [
+   "PROTOTYPE FIX REQUIRED: include/prototypes.h declares void func_800AAFF0(void); coordinator must change that one line to u32 func_800AAFF0(s32, s32); validated against corrected copy in build/ only",
+   "incoming a2 stored to stack in asm, never read",
+   "D_801FE388 not in include/globals.h, local extern",
+   "D_80200AD8 header struct, cast to char* at use site",
+   "no-free-node fallback dereferences used-list head even if null, as asm does"
+  ]
+ },
+ {
+  "name": "func_800C79DC",
+  "canonical": null,
+  "confidence": "game code, semantics from asm",
+  "piece": "src/f313E0.c",
+  "size": 420,
+  "best_diff": null,
+  "validation": "IDO 5.3 -O2: compiled 416B, raw diff 103/104 words; jal sequence identical (func_8011DE2C)",
+  "caveats": [
+   "definition matches include/prototypes.h; s32 second argument used as pointer per prototype",
+   "D_8020A7DC header struct pointer, cast to char* at use site",
+   "pointer field at rec+0x14 is pre-existing, dereferenced and passed on, not set here"
+  ]
+ },
+ {
+  "name": "func_800CF924",
+  "canonical": null,
+  "confidence": "game code, semantics from asm",
+  "piece": "src/f39690.c",
+  "size": 420,
+  "best_diff": null,
+  "validation": "IDO 5.3 -O2: compiled 432B, raw diff 104/105 words; jal sequence identical (func_800CFD68, func_800CFD68, func_800CFD68)",
+  "caveats": [
+   "unspecified s32 prototype; asm return is leftover v0 (D_8020AD60 pointer on update paths), clean C returns that pointer throughout",
+   "dead final test of D_8020FE80+0x58 against 1 omitted (both paths return)",
+   "update block duplicated 3x in asm, macro in clean C",
+   "D_8020AD5C/60/64 header struct pointers and D_8020FE80 header struct, cast to char* at use site"
+  ]
+ },
+ {
+  "name": "func_800B8D90",
+  "canonical": null,
+  "confidence": "game code, semantics from asm",
+  "piece": "src/f23464.c",
+  "size": 424,
+  "best_diff": 69,
+  "validation": "IDO 5.3 -O2: compiled 432B, raw diff 97/106 words; jal sequence identical (gameDrawGlyphStream)",
+  "caveats": [
+   "no prototype in include/prototypes.h",
+   "D_8020BBDC/D_8020B780 header structs, cast to char* at use site; glyph target 0x802082A8 is gameTextLayer1 in header"
+  ]
+ },
+ {
+  "name": "func_800A1D38",
+  "canonical": null,
+  "confidence": "game code, semantics from asm",
+  "piece": "src/fBCB0.c",
+  "size": 428,
+  "best_diff": null,
+  "validation": "IDO 5.3 -O2: compiled 576B, raw diff 104/107 words; jal sequence identical (func_8009B2A4, func_8009B2A4, func_8009B2A4, func_8009B2A4, func_8009B2A4, func_8009B2A4, func_8009B2A4, func_8009B2A4, func_8009B2A4, func_8009B2A4, func_800A1CF4)",
+  "caveats": [
+   "no prototype in include/prototypes.h",
+   "D_8020FE70/D_80182006/D_8018201A/D_80210F14/D_80210FB4/D_8020FFFC/D_80210788 not in include/globals.h, local externs",
+   "compiled 576B vs 428B: macro sends reload addresses the asm keeps in saved registers"
+  ]
+ },
+ {
+  "name": "func_800A5460",
+  "canonical": null,
+  "confidence": "game code, semantics from asm",
+  "piece": "src/fF4C4.c",
+  "size": 444,
+  "best_diff": null,
+  "validation": "IDO 5.3 -O2: compiled 432B, raw diff 105/108 words; jal sequence identical (func_800A2A18, func_800A2B58, func_800A30D0, func_800A3138, func_800A31E0, func_800A32C0, func_800A3370, func_800A3378, func_800A34E4, func_800A3508, func_800A3540, func_800A3A24, func_800A3E44)",
+  "caveats": [
+   "definition matches include/prototypes.h",
+   "D_8016B43C not in include/globals.h, local extern; func_800A2B58/func_800A3540/func_800A3A24 have no prototype, local externs",
+   "jump-table case order read from ROM jtbl_80134B68 (op15 = fallthrough)"
+  ]
+ },
+ {
+  "name": "func_800B3B04",
+  "canonical": null,
+  "confidence": "game code, semantics from asm",
+  "piece": "src/f1DEEC.c",
+  "size": 448,
+  "best_diff": null,
+  "validation": "IDO 5.3 -O2: compiled 432B, raw diff 100/108 words; jal sequence identical (func_800C7280, func_800B2ED4, func_800B3A0C)",
+  "caveats": [
+   "unspecified s32 prototype; asm returns func_800B3A0C v0 but header declares it void, clean C returns 0",
+   "D_80208FB4/D_8020A7E0 header struct pointers, cast to char* at use site",
+   "asm 14-entry loop unrolled 4x with 2-entry prologue; clean C rolled"
+  ]
+ },
+ {
+  "name": "func_800D7B60",
+  "canonical": null,
+  "confidence": "game code, semantics from asm",
+  "piece": "src/f4186C.c",
+  "size": 448,
+  "best_diff": null,
+  "validation": "IDO 5.3 -O2: compiled 448B, raw diff 99/112 words; jal sequence identical (func_800CD198)",
+  "caveats": [
+   "definition matches include/prototypes.h",
+   "D_8020AD68/64/60/5C header struct pointers, cast to char* at use site",
+   "jump-table case order read from ROM jtbl_8013618C (kind0 unconditional, kind>=5 skipped)",
+   "dead stack store-back of limit local omitted; mode 6 limit folds into default 5"
+  ]
+ },
+ {
+  "name": "func_800C920C",
+  "canonical": null,
+  "confidence": "game code, semantics from asm",
+  "piece": "src/f33D00.c",
+  "size": 452,
+  "best_diff": null,
+  "validation": "IDO 5.3 -O2: compiled 464B, raw diff 109/113 words; jal sequence identical (func_8011D3B8, func_800C79DC)",
+  "caveats": [
+   "no prototype in include/prototypes.h",
+   "D_80135C48 not in include/globals.h, local extern",
+   "stack buffer for func_8011D3B8 declared f32[3]; true size not visible from this function"
+  ]
+ },
+ {
+  "name": "func_800F2AB4",
+  "canonical": null,
+  "confidence": "game code, semantics from asm",
+  "piece": "src/f57220.c",
+  "size": 452,
+  "best_diff": null,
+  "validation": "IDO 5.3 -O2: compiled 352B, raw diff 85/88 words; jal sequence identical (func_800F286C)",
+  "caveats": [
+   "ABI caveat: no prototype, no C caller; asm reads three frame slots before writing them, presumed IPA stack arguments made explicit parameters (source-level semantics only)",
+   "D_80130BB0/D_80130BC8 not in include/globals.h, local externs",
+   "D_8020AD60 header struct pointer, cast to char* at use site"
+  ]
  }
 ]

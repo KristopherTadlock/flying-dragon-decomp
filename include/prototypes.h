@@ -163,7 +163,7 @@ void func_800AAD48(s32, u16, u16);                              /* definition, 2
 void func_800AADA8(void);                                       /* definition, 2 protos (1 unspecified); */
 s32 func_800AADE4(s32,char*);  /* wave180w3 v2: definition-literal(converted); was s32(s32,void*) */
 void func_800AAE30(void);                                       /* definition, 1 protos (0 unspecified); */
-void func_800AAFF0(void);                                       /* modal-prototype, 1 protos (0 unspecified); */
+u32 func_800AAFF0(s32, s32);                                    /* wave190: definition signature (audio DMA node cache); was void(void) modal */
 void* func_800AB18C(Struct_D_80200AD8**);  /* wave180w3 v2: definition-literal(converted); was void*(void**) */
 void func_800AB284(void);                                       /* definition, 0 protos (0 unspecified); */
 void func_800AB350(void);                                       /* modal-prototype, 1 protos (0 unspecified); */
