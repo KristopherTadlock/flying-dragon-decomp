@@ -1,12 +1,12 @@
-#include "common.h"
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
 
+/* Converted wave173 w1 tranche 3: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
 
-
-typedef struct{char pad[0x49];unsigned char f49;char pad2[5];unsigned char f4F;}A_func_800F8330;
-typedef struct{char pad[0x30];short f30;char pad2[0x56];unsigned char f88;}B_func_800F8330;
-typedef struct{char pad[0x104];int f104;char pad2[0x1B8];unsigned char f2C0;}C_func_800F8330;
-extern A_func_800F8330*D_8020AD64_func_800F8330;extern B_func_800F8330*D_8020AD60_func_800F8330;extern C_func_800F8330*D_8020AD5C_func_800F8330;void func_800DC480();void func_800ED978();
-void func_800F8330(int a){func_800DC480();func_800ED978(a);D_8020AD64_func_800F8330->f49|=4;D_8020AD5C_func_800F8330->f2C0=0;D_8020AD60_func_800F8330->f88=D_8020AD5C_func_800F8330->f2C0;D_8020AD60_func_800F8330->f30=0;D_8020AD5C_func_800F8330->f104&=0xDFFFFFFF;D_8020AD64_func_800F8330->f4F=0;func_800DC480();}
+void func_800DC480();void func_800ED978();
+void func_800F8330(int a){func_800DC480();func_800ED978(a);D_8020AD64->unk49|=4;D_8020AD5C->unk2C0=0;D_8020AD60->unk88=D_8020AD5C->unk2C0;D_8020AD60->unk30=0;D_8020AD5C->unk104&=0xDFFFFFFF;D_8020AD64->unk4F=0;func_800DC480();}
 
       
 typedef struct {

@@ -1,13 +1,12 @@
-typedef int s32;
-typedef short s16;
-typedef unsigned char u8;
-struct S { char pad[8]; s32 unk8; char pad2[0xF8]; s32 unk104; s32 unk108; s32 unk10C; char pad3[0x14]; s16 unk124; s16 unk126; s16 unk128; s16 unk12A; s16 unk12C; s16 unk12E; s16 unk130; s16 unk132; s16 unk134; s16 unk136; s32 unk138; s32 unk13C; char pad4[8]; s16 unk148; s16 unk14A; s32 unk14C; s16 unk150; s16 unk152; s16 unk154; s16 unk156; char pad5[0x154]; u8 unk2AC; };
-extern s32 D_8013FCF4;
-extern s32 D_80129F30;
-extern struct S *D_8020836C;
+/* Converted wave173 w1 tranche 3: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
 void func_800AFB10(void);
-void func_800AF820(struct S *);
-void func_800B103C(struct S *arg0) {
+void func_800AF820(Struct_D_8020836C *);
+void func_800B103C(Struct_D_8020836C *arg0) {
     s32 temp;
     if (D_8013FCF4 < 8) {
         if (!(arg0->unk104 & 0x2000)) {

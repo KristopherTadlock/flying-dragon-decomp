@@ -1,7 +1,9 @@
-typedef struct { char pad[0x126]; unsigned short unk126; char pad2[0x28]; unsigned short unk150; unsigned short unk152; char pad3[0x3C]; int unk190; } S;
-typedef struct { char pad[0x14]; short unk14; } T;
-extern S *D_8020AD6C;
-extern T *D_8020AD74;
+/* Converted wave173 w1 tranche 3: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
 int func_800F7280(void) {
     if (D_8020AD6C->unk126 != 0) {
         return 1;

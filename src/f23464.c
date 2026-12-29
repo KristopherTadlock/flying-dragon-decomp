@@ -8,30 +8,25 @@ void func_800B8864(void) {
     func_800ADAC4_func_800B8864(&D_80208290_func_800B8864, 8, 8, 0x22, 2, 0xFFFF);
 }
 
-extern int D_8020C080_func_800B88A4;
-extern int D_8020C2DC_func_800B88A4;
-extern int D_80208290_func_800B88A4;
-extern int D_8012AE5C_func_800B88A4;
-extern int D_8012AE7C_func_800B88A4;
-extern int D_8012C304_func_800B88A4;
-extern int D_8012C30C_func_800B88A4;
-extern int D_8012C2D4_func_800B88A4;
+/* Converted wave173 w1 tranche 3: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+
 void func_800AEA3C_func_800B88A4(int *, int, int, int *);
 void func_800B88A4(void) {
-    if (D_8020C080_func_800B88A4 == 1) {
-        func_800AEA3C_func_800B88A4(&D_80208290_func_800B88A4, 10, 2, &D_8012AE5C_func_800B88A4);
+    if (D_8020C080 == 1) {
+        func_800AEA3C_func_800B88A4(&D_80208290, 10, 2, &D_8012AE5C);
     }
-    if (D_8020C080_func_800B88A4 == 2) {
-        func_800AEA3C_func_800B88A4(&D_80208290_func_800B88A4, 10, 2, &D_8012AE7C_func_800B88A4);
+    if (D_8020C080 == 2) {
+        func_800AEA3C_func_800B88A4(&D_80208290, 10, 2, &D_8012AE7C);
     }
-    if (D_8020C2DC_func_800B88A4 != 3) {
-        if (D_8020C2DC_func_800B88A4 == 1) {
-            func_800AEA3C_func_800B88A4(&D_80208290_func_800B88A4, 2, 2, &D_8012C304_func_800B88A4);
+    if (D_8020C2DC != 3) {
+        if (D_8020C2DC == 1) {
+            func_800AEA3C_func_800B88A4(&D_80208290, 2, 2, &D_8012C304);
         }
-        if (D_8020C2DC_func_800B88A4 == 2) {
-            func_800AEA3C_func_800B88A4(&D_80208290_func_800B88A4, 2, 2, &D_8012C30C_func_800B88A4);
+        if (D_8020C2DC == 2) {
+            func_800AEA3C_func_800B88A4(&D_80208290, 2, 2, &D_8012C30C);
         }
-        func_800AEA3C_func_800B88A4(&D_80208290_func_800B88A4, 4, 4, &D_8012C2D4_func_800B88A4);
+        func_800AEA3C_func_800B88A4(&D_80208290, 4, 4, &D_8012C2D4);
     }
 }
 
@@ -91,14 +86,14 @@ void func_800B8BA8(void) {
     func_800AC384_func_800B8BA8(0x1F);
 }
 
+/* Converted wave173 w1 tranche 3: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
 
-struct S_func_800B8BE4 { char pad[0xA]; s16 unkA; };
-extern struct S_func_800B8BE4 D_802082A8_func_800B8BE4;
 void func_800B44D0_func_800B8BE4(int);
 void func_800AC384_func_800B8BE4(int);
 void func_800B8BE4(void) {
     func_800B44D0_func_800B8BE4(0);
-    D_802082A8_func_800B8BE4.unkA = D_802082A8_func_800B8BE4.unkA - 0x10;
+    D_802082A8.unkA = D_802082A8.unkA - 0x10;
     func_800AC384_func_800B8BE4(0x1F);
 }
 

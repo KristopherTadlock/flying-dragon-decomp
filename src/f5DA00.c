@@ -137,12 +137,12 @@ void func_800F335C(int arg0) { if (arg0 == D_8020C038_func_800F335C) { D_8020923
 extern int D_80209234_func_800F338C;
 void func_800F338C(void) { D_80209234_func_800F338C &= ~4; }
 
-extern int D_8020C038_func_800F33A8;
-extern int D_8020AE9C_func_800F33A8;
-extern int D_80209234_func_800F33A8;
+/* Converted wave173 w1 tranche 3: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+
 void func_800F33A8(void) {
-    if (D_8020AE9C_func_800F33A8 == D_8020C038_func_800F33A8) {
-        D_80209234_func_800F33A8 &= ~8;
+    if (D_8020AE9C == D_8020C038) {
+        D_80209234 &= ~8;
     }
 }
 

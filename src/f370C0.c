@@ -1,4 +1,6 @@
-#include "common.h"
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f370C0/func_800CC4C0.s")
 
@@ -44,9 +46,11 @@ void func_800CCABC(void) {
     func_800C2270_func_800CCABC(D_80208290_func_800CCABC, 4, 0x14, D_8012E6BA_func_800CCABC[D_8012E670_func_800CCABC[D_8020ACD0_func_800CCABC]] + 0xC000, 1);
 }
 
-extern int D_80208290_func_800CCB20;
+/* Converted wave173 w1 tranche 3: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+
 void func_800C2300_func_800CCB20();
-void func_800CCB20(void){ func_800C2300_func_800CCB20(&D_80208290_func_800CCB20,4,0x14,2,1,0); }
+void func_800CCB20(void){ func_800C2300_func_800CCB20(&D_80208290,4,0x14,2,1,0); }
 
 
 extern s32 D_8020ACD0_func_800CCB5C;

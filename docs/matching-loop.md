@@ -866,3 +866,28 @@ load-bearing in three). Medium: C7E20 full 27->25,
 dummy ties, still flagged). Candidates
 wave172-w1..w7.tar.gz. binutils-mips-linux-gnu
 reinstalled after VM refresh wiped it.
+
+Wave 173 (2026-12-28): +1 exact, zero-run reset.
+Combined C-matched 1425/1862 (76.5%), 389004/843124
+(46.1%) + 39 asm-documented. Exact: func_800F1BDC
+(508B; test field directly, load v inside branch —
+orig $a1 coloring + delay-slot move; integrated in
+shared-header form, match_test.py now passes
+-I include). Header tranche 3: 39/41 exact (strict
+recipe 85/87; failures D5F2C B780 unk74 alt-view gap,
+C7F5C struct-size stride), 100 files converted total,
+39 pieces; 7 missing globals added to globals.h with
+ROM corroboration (D_801306C0 u8[], D_801364A0 f64
+90.0, audio f32/f64 constants, D_80208370, D_8020A858);
+remaining strict pool 111 unattempted. PFS round 5:
+E6F0 masked 21->11 (inline buf stores, frame now
+orig 104), 06790 38->15 (E940 also unspecified-proto
+in that TU), E194 60 / DBE4 68 parked, DCE0
+(__osPfsRepairId) 428->262. Closers all parked at
+seed (ov1 masked 1/2/2/4/4/5, A9470/D055C w2 with
+header-gap casts dropped at tie, C7E20 masked21).
+Rotation: main C3E0 bd 369->229; ov1 57FC full
+887->263, 29C0 934->438, 45BC4 840->547; structural
+A6220 bd 52->24, 42D28 236->176, FAF4 honest cast
+form 160->152 (slt x9 as orig). Candidates
+wave173-w1..w6.tar.gz.

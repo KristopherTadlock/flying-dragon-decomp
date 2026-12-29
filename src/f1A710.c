@@ -1,4 +1,6 @@
-#include "common.h"
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
 
 typedef struct { float unk0; float unk4; float unk8; int unkC; } V4_func_800AFB10;
 typedef struct { float unk0; float unk4; float unk8; } V3_func_800AFB10;
@@ -146,24 +148,24 @@ void func_800B03E4(struct A_func_800B03E4 *arg0) {
     func_801029E0_func_800B03E4(&m1, &m2, &arg0->unk214);
 }
 
-struct S_func_800B0614 { int f0; int f4; char pad[4]; int fC; char pad2[0x2C8]; };
-extern struct S_func_800B0614 *D_801224C0_func_800B0614;
-extern struct S_func_800B0614 *D_8020AD6C_func_800B0614;
+/* Converted wave173 w1 tranche 3: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+
 void func_8011CCAC_func_800B0614(int);
-void func_80099F88_func_800B0614(struct S_func_800B0614 *, struct S_func_800B0614 *);
+void func_80099F88_func_800B0614(Struct_801224C0 *, Struct_801224C0 *);
 void func_800B0614(void) {
     int i;
-    struct S_func_800B0614 *p;
-    p = D_801224C0_func_800B0614; for (i = 0; i != 2; i++) {
-        func_8011CCAC_func_800B0614(p->fC);
-        if (p->f4 < 0x15) {
-            if (p == D_801224C0_func_800B0614) {
-                D_8020AD6C_func_800B0614 = D_801224C0_func_800B0614 + 1;
+    Struct_801224C0 *p;
+    p = D_801224C0; for (i = 0; i != 2; i++) {
+        func_8011CCAC_func_800B0614(p->unkC);
+        if (p->unk4 < 0x15) {
+            if (p == D_801224C0) {
+                D_8020AD6C = D_801224C0 + 1;
             } else {
-                D_8020AD6C_func_800B0614 = D_801224C0_func_800B0614;
+                D_8020AD6C = D_801224C0;
             }
-            if (D_8020AD6C_func_800B0614->f0 >= 0) {
-                func_80099F88_func_800B0614(p, D_8020AD6C_func_800B0614);
+            if (D_8020AD6C->unk0 >= 0) {
+                func_80099F88_func_800B0614(p, D_8020AD6C);
             }
         }
         p++;
@@ -237,18 +239,14 @@ void func_800B1004(struct S_func_800B1004 *arg0) {
     }
 }
 
+/* Converted wave173 w1 tranche 3: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
 
-
-
-struct S_func_800B103C { char pad[8]; s32 unk8; char pad2[0xF8]; s32 unk104; s32 unk108; s32 unk10C; char pad3[0x14]; s16 unk124; s16 unk126; s16 unk128; s16 unk12A; s16 unk12C; s16 unk12E; s16 unk130; s16 unk132; s16 unk134; s16 unk136; s32 unk138; s32 unk13C; char pad4[8]; s16 unk148; s16 unk14A; s32 unk14C; s16 unk150; s16 unk152; s16 unk154; s16 unk156; char pad5[0x154]; u8 unk2AC; };
-extern s32 D_8013FCF4_func_800B103C;
-extern s32 D_80129F30_func_800B103C;
-extern struct S_func_800B103C *D_8020836C_func_800B103C;
 void func_800AFB10_func_800B103C(void);
-void func_800AF820_func_800B103C(struct S_func_800B103C *);
-void func_800B103C(struct S_func_800B103C *arg0) {
+void func_800AF820_func_800B103C(Struct_D_8020836C *);
+void func_800B103C(Struct_D_8020836C *arg0) {
     s32 temp;
-    if (D_8013FCF4_func_800B103C < 8) {
+    if (D_8013FCF4 < 8) {
         if (!(arg0->unk104 & 0x2000)) {
             func_800AFB10_func_800B103C();
         }
@@ -288,7 +286,7 @@ void func_800B103C(struct S_func_800B103C *arg0) {
         }
         arg0->unk10C = temp;
     }
-    if ((D_80129F30_func_800B103C != 0) && (arg0 == D_8020836C_func_800B103C)) {
+    if ((D_80129F30 != 0) && (arg0 == D_8020836C)) {
         func_800AF820_func_800B103C(arg0);
     }
 }

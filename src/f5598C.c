@@ -1,4 +1,6 @@
-#include "common.h"
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
 
 typedef struct { char pad[0xA3]; unsigned char unkA3; } A_func_800EAD8C;
 typedef struct { char pad[4]; int unk4; } B_func_800EAD8C;
@@ -193,18 +195,16 @@ void func_800EBDF4(void) {
     }
 }
 
+/* Converted wave173 w1 tranche 3: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
 
-typedef struct { char pad[0x126]; unsigned short unk126; char pad2[0x18c-0x128]; int unk18c; int unk190; } S_func_800EBE64;
-typedef struct { char pad[0x158]; int unk158; } T_func_800EBE64;
-extern S_func_800EBE64 *D_8020AD5C_func_800EBE64;
-extern T_func_800EBE64 *D_8020AD64_func_800EBE64;
 void func_800FCFC4_func_800EBE64(void);
 void func_800EBE64(void) {
-    if (D_8020AD5C_func_800EBE64->unk126) {
+    if (D_8020AD5C->unk126) {
         func_800FCFC4_func_800EBE64();
     }
-    if (D_8020AD5C_func_800EBE64->unk190 == D_8020AD5C_func_800EBE64->unk18c) {
-        D_8020AD64_func_800EBE64->unk158 = 30;
+    if (D_8020AD5C->unk190 == D_8020AD5C->unk18C) {
+        D_8020AD64->unk158 = 30;
     }
 }
 

@@ -24,7 +24,7 @@ FLAGSETS = [["-O1", "-mips2"], ["-O2", "-mips2"], ["-O3", "-mips2"]] if os.envir
     ["-O1", "-mips1"], ["-O2", "-mips1"],
     ["-O1", "-mips3"], ["-O2", "-mips3"],
 ]
-BASE_FLAGS = ["-c", "-G0", "-non_shared", "-Wab,-r4300_mul"]
+BASE_FLAGS = ["-c", "-G0", "-non_shared", "-Wab,-r4300_mul", "-I", "include"]
 
 
 def text_bytes(obj: pathlib.Path) -> bytes:

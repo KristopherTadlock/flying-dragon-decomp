@@ -236,24 +236,23 @@ void func_800B4ADC(void) {
     }
 }
 
+/* Converted wave173 w1 tranche 3: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
 
-extern int D_8013FA0C_func_800B4BBC;
-extern u8 D_8020B7BC_func_800B4BBC;
-extern u8 D_8020BC18_func_800B4BBC;
 void func_800B3F88_func_800B4BBC(int, int, int);
 int func_800B4048(u8);
 void func_800B4BBC(void) {
     int y;
     int a2;
     int a3;
-    if (D_8013FA0C_func_800B4BBC == 0) a3 = 3; else a3 = 2;
-    a2 = D_8020B7BC_func_800B4BBC;
+    if (D_8013FA0C == 0) a3 = 3; else a3 = 2;
+    a2 = D_8020B7BC;
     if (a2 == 20) a2 = 8;
     if (a2 < 20) func_800B3F88_func_800B4BBC(a3, 1, a2);
-    a2 = D_8020BC18_func_800B4BBC;
+    a2 = D_8020BC18;
     if (a2 == 20) a2 = 8;
     if (a2 < 20) {
-        y = func_800B4048(D_8020BC18_func_800B4BBC);
+        y = func_800B4048(D_8020BC18);
         func_800B3F88_func_800B4BBC(a3, 19 - y, a2);
     }
 }

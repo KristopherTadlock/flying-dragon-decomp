@@ -1,15 +1,19 @@
-#include "common.h"
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
 
-extern int D_8016B438_func_800A34E4;
+/* Converted wave173 w1 tranche 3: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+
 extern void func_800AC384_func_800A34E4(int);
 void func_800A34E4(void) {
-    func_800AC384_func_800A34E4(D_8016B438_func_800A34E4);
+    func_800AC384_func_800A34E4(D_8016B438);
 }
 
 extern int D_8016B438_func_800A3508;
-extern int (*D_80129060[])();
+extern int (*D_80129060_func_800A3508[])();
 int func_800A3508(void) {
-    return D_80129060[D_8016B438_func_800A3508]();
+    return D_80129060_func_800A3508[D_8016B438_func_800A3508]();
 }
 
 #pragma GLOBAL_ASM("asm/nonmatchings/fE0E4/func_800A3540.s")
@@ -52,40 +56,30 @@ ret=0;
 return ret;
 }
 
-       
-typedef struct { s16 unk0;
-    s16 unk2;
-    s16 unk4;
-    s16 unk6;
-    s16 unk8;
-    s16 unkA;
-    u8 unkC;
-    u8 unkD;
-    u8 unkE;
-    u8 unkF;
-    } S_func_800A3F98;
-extern S_func_800A3F98 D_80122450_func_800A3F98;
+/* Converted wave173 w1 tranche 3: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+
 void func_80096450_func_800A3F98(s32);
 void func_800A3F98(void) {
     s32 i;
-    D_80122450_func_800A3F98.unk0 = 0xFF;
-    D_80122450_func_800A3F98.unk2 = 0;
-    D_80122450_func_800A3F98.unk4 = 0;
-    D_80122450_func_800A3F98.unk6 = 0;
-    D_80122450_func_800A3F98.unk8 = 0x140;
-    D_80122450_func_800A3F98.unkA = 0xF0;
-    D_80122450_func_800A3F98.unkC = D_80122450_func_800A3F98.unkD = D_80122450_func_800A3F98.unkE = D_80122450_func_800A3F98.unkF = 0;
+    D_80122450.unk0 = 0xFF;
+    D_80122450.unk2 = 0;
+    D_80122450.unk4 = 0;
+    D_80122450.unk6 = 0;
+    D_80122450.unk8 = 0x140;
+    D_80122450.unkA = 0xF0;
+    D_80122450.unkC = D_80122450.unkD = D_80122450.unkE = D_80122450.unkF = 0;
     i = 0;
     do {
-        D_80122450_func_800A3F98.unkC = D_80122450_func_800A3F98.unkD = D_80122450_func_800A3F98.unkE = D_80122450_func_800A3F98.unkF = i;
+        D_80122450.unkC = D_80122450.unkD = D_80122450.unkE = D_80122450.unkF = i;
         func_80096450_func_800A3F98(0);
         i += 0x40;
         if (i < 0xC0) continue;
         break;
     } while (1);
-    D_80122450_func_800A3F98.unkC = D_80122450_func_800A3F98.unkD = D_80122450_func_800A3F98.unkE = D_80122450_func_800A3F98.unkF = 0xFF;
+    D_80122450.unkC = D_80122450.unkD = D_80122450.unkE = D_80122450.unkF = 0xFF;
     func_80096450_func_800A3F98(0);
-    D_80122450_func_800A3F98.unk0 = 0;
+    D_80122450.unk0 = 0;
 }
 
 #pragma GLOBAL_ASM("asm/nonmatchings/fE0E4/func_800A4044.s")

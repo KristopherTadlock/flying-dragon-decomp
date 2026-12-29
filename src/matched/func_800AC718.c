@@ -1,16 +1,11 @@
-typedef signed char s8;
-typedef unsigned char u8;
-typedef signed short s16;
-typedef unsigned short u16;
-typedef signed int s32;
-typedef unsigned int u32;
-typedef float f32;
-typedef double f64;
+/* Converted wave173 w1 tranche 3: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
 
 void func_800AC30C();
-extern s32 D_8020FED4;
-extern s32 D_8020FFDC;
-extern s32 D_8020FFE8;
+
 void func_800AC718(void) {
     if (D_8020FED4 == 0) {
         func_800AC30C(1, 0x1E);

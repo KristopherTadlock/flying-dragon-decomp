@@ -287,6 +287,7 @@ extern u8 D_801305A0[];                             /* 1 decls; */
 extern u8 D_801305B4[];                             /* 1 decls; */
 extern u8 D_801305C4[];                             /* 1 decls; */
 extern u8 D_801305F4[];                             /* 1 decls; */
+extern u8 D_801306C0[];                             /* wave173: seed u8[], ROM byte pairs, 0xFF terminator */
 extern u8 D_80130700[];                             /* 1 decls; */
 extern u8 D_80130794[];                             /* 1 decls; */
 extern u8 *D_80130ADC[];                            /* 1 decls; */
@@ -363,6 +364,7 @@ extern f64 D_801360A0;                              /* 1 decls; */
 extern f64 D_80136410;                              /* 1 decls; */
 extern f64 D_80136418;                              /* 1 decls; */
 extern f64 D_80136420;                              /* 1 decls; */
+extern f64 D_801364A0;                              /* wave173: ROM = 90.0 */
 extern f64 D_80136530;                              /* 1 decls; */
 extern f64 D_801369D0;                              /* 1 decls; */
 extern f64 D_801369D8;                              /* 1 decls; */
@@ -386,8 +388,11 @@ extern f32 D_80136EB0;                              /* 1 decls; */
 extern f32 D_80136EC0;                              /* 1 decls; */
 extern f64 D_80136ED0;                              /* 1 decls; */
 extern f64 D_80136EE0;                              /* 1 decls; */
+extern f32 D_80137124;                              /* wave173: TU seq670, ROM = 500000.0 */
 extern f64 D_80137130;                              /* 1 decls; */
 extern f64 D_80137138;                              /* 1 decls; */
+extern f64 D_80137140;                              /* wave173: TU snd640, ROM = 2147483647.0 */
+extern f64 D_80137170;                              /* wave173: TU snd640, ROM = 0.0001 */
 extern f32 D_801371E0;                              /* 2 decls; */
 extern f32 D_80137510;                              /* 1 decls; */
 extern f32 D_80137514;                              /* 1 decls; */
@@ -662,6 +667,7 @@ extern s16 D_80208352;                              /* 2 decls; */
 extern s16 D_80208354;                              /* 1 decls; */
 extern s16 D_80208356;                              /* 1 decls; */
 extern Struct_D_8020836C *D_8020836C;               /* 1 decls; */
+extern s32 D_80208370;                              /* wave173: 2 seeds, both s32 */
 extern s32 D_80208FA0;                              /* 13 decls; */
 extern Struct_D_80208FA4 *D_80208FA4;               /* 5 decls; conflicts: pointer-vs-value,struct-vs-scalar/array-view; */
 extern s32 D_80208FA8;                              /* 3 decls; conflicts: pointer-vs-value; */
@@ -782,6 +788,7 @@ extern u8 D_8020A808;                               /* 1 decls; */
 extern s32 D_8020A810;                              /* 2 decls; */
 extern s32 D_8020A818[];                            /* 4 decls; conflicts: array-vs-scalar,struct-vs-scalar/array-view; */
 extern s32 D_8020A81C[];                            /* 1 decls; */
+extern s32 D_8020A858[];                            /* wave173: seed s32[], <=6 entries before D_8020A870 */
 extern s32 D_8020A870;                              /* 1 decls; */
 extern s32 D_8020A874;                              /* 1 decls; */
 extern s32 D_8020A878;                              /* 2 decls; */

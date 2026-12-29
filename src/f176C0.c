@@ -298,14 +298,15 @@ D_802082C0=0;
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f176C0/func_800AEC04.s")
 
+/* Converted wave173 w1 tranche 3: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
 
-extern int D_8013F97C_func_800AF1B4;extern int D_8013F984_func_800AF1B4;extern int D_8020C038_func_800AF1B4;
 int func_800AF1B4(unsigned char a){
 switch(a){
-case 1:return D_8013F97C_func_800AF1B4;
-case 2:return D_8013F984_func_800AF1B4;
-case 3:return D_8013F97C_func_800AF1B4|D_8013F984_func_800AF1B4;
-case 4:return D_8020C038_func_800AF1B4==0?D_8013F97C_func_800AF1B4:D_8013F984_func_800AF1B4;
+case 1:return D_8013F97C;
+case 2:return D_8013F984;
+case 3:return D_8013F97C|D_8013F984;
+case 4:return D_8020C038==0?D_8013F97C:D_8013F984;
 default:return 0;
 }
 }

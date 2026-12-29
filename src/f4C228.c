@@ -280,13 +280,13 @@ void func_800E4E7C(void) {
     }
 }
 
-struct S_func_800E500C { char pad[0x190]; int f190; };
-extern struct S_func_800E500C *D_8020AD5C_func_800E500C;
-extern int D_8020FED4_func_800E500C;
+/* Converted wave173 w1 tranche 3: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+
 void func_800ED978_func_800E500C();
 void func_800E500C(void) {
-    if (D_8020AD5C_func_800E500C->f190 == 0x19 || D_8020AD5C_func_800E500C->f190 == 0x1F || D_8020AD5C_func_800E500C->f190 == 0x25) {
-        if (D_8020FED4_func_800E500C != 0) {
+    if (D_8020AD5C->unk190 == 0x19 || D_8020AD5C->unk190 == 0x1F || D_8020AD5C->unk190 == 0x25) {
+        if (D_8020FED4 != 0) {
             func_800ED978_func_800E500C(0x96);
         } else {
             func_800ED978_func_800E500C(0x9C);

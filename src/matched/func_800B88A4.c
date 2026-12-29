@@ -1,11 +1,9 @@
-extern int D_8020C080;
-extern int D_8020C2DC;
-extern int D_80208290;
-extern int D_8012AE5C;
-extern int D_8012AE7C;
-extern int D_8012C304;
-extern int D_8012C30C;
-extern int D_8012C2D4;
+/* Converted wave173 w1 tranche 3: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
 void func_800AEA3C(int *, int, int, int *);
 void func_800B88A4(void) {
     if (D_8020C080 == 1) {

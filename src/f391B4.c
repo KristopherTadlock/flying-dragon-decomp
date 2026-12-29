@@ -1,4 +1,6 @@
-#include "common.h"
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
 
 struct S_func_800CE5B4 { char pad[0x28]; unsigned char f28; char pad2[0xD]; unsigned char f36; };
 struct T_func_800CE5B4 { char pad[0x188]; int f188; char pad2[0x18]; int f1A4; };
@@ -77,11 +79,12 @@ struct S_func_800CE730{char pad[0x1d8];int unk1d8;};
 extern struct S_func_800CE730*D_8020AD60_func_800CE730;
 void func_800CE730(void){func_800CE6F4_func_800CE730(); D_8020AD60_func_800CE730->unk1d8=func_800CE6C8_func_800CE730();}
 
-struct S_func_800CE764_func_800CE764 { char pad[0x1DC]; int unk1DC; };
-extern struct S_func_800CE764_func_800CE764 *D_8020AD60_func_800CE764;
+/* Converted wave173 w1 tranche 3: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+
 void func_800CE730_func_800CE764();
 int func_800CE6C8_func_800CE764();
-void func_800CE764(void) { func_800CE730_func_800CE764(); D_8020AD60_func_800CE764->unk1DC = func_800CE6C8_func_800CE764(); }
+void func_800CE764(void) { func_800CE730_func_800CE764(); D_8020AD60->unk1DC = func_800CE6C8_func_800CE764(); }
 
 struct S_func_800CE798 { char pad[0x1e0]; int f; };
 extern struct S_func_800CE798 *D_8020AD60_func_800CE798;

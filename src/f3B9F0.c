@@ -81,63 +81,54 @@ int func_800D15E0(S_func_800D15E0 *arg0) {
     return 1;
 }
 
-       
-typedef struct { char pad[4]; s16 unk4; char pad2[0x14 - 6]; s16 unk14; char pad3[0x29 - 0x16]; u8 unk29; char pad4[0x3F - 0x2A]; u8 unk3F; } A_func_800D1730;
-typedef struct { char pad[0x87]; u8 unk87; } B_func_800D1730;
-typedef struct { char pad[0xE4]; u8 *unkE4; } C_func_800D1730;
-extern A_func_800D1730 *D_8020AD64_func_800D1730;
-extern B_func_800D1730 *D_8020AD60_func_800D1730;
-extern C_func_800D1730 *D_8020AD68_func_800D1730;
-extern s32 D_8020FED4_func_800D1730;
-s32 func_800D07A0_func_800D1730(s32, s32, A_func_800D1730 **);
+/* Converted wave173 w1 tranche 3: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+
+s32 func_800D07A0_func_800D1730(s32, s32, Struct_8020B780 **);
 void func_800ED978_func_800D1730(s32);
 s32 func_800D1730(s32 arg0, s32 arg1) {
     u8 *p;
-    if (D_8020FED4_func_800D1730 != 0) {
-        if ((D_8020AD64_func_800D1730->unk29 & 0x80) || D_8020AD64_func_800D1730->unk14 != 0) {
-            return func_800D07A0_func_800D1730(arg0, arg1, &D_8020AD64_func_800D1730);
+    if (D_8020FED4 != 0) {
+        if ((D_8020AD64->unk29 & 0x80) || D_8020AD64->unk14 != 0) {
+            return func_800D07A0_func_800D1730(arg0, arg1, &D_8020AD64);
         }
-    } else if ((D_8020AD64_func_800D1730->unk29 & 0x80) || (D_8020AD64_func_800D1730->unk14 != 0x17 && D_8020AD64_func_800D1730->unk14 != 0x10 && D_8020AD64_func_800D1730->unk14 != 0x12)) {
-        return func_800D07A0_func_800D1730(arg0, arg1, &D_8020AD64_func_800D1730);
+    } else if ((D_8020AD64->unk29 & 0x80) || (D_8020AD64->unk14 != 0x17 && D_8020AD64->unk14 != 0x10 && D_8020AD64->unk14 != 0x12)) {
+        return func_800D07A0_func_800D1730(arg0, arg1, &D_8020AD64);
     }
     func_800ED978_func_800D1730(arg0);
-    p = D_8020AD68_func_800D1730->unkE4;
-    if (D_8020AD64_func_800D1730->unk4 == p[0]) {
-        D_8020AD64_func_800D1730->unk3F |= 4;
+    p = D_8020AD68->unkE4;
+    if (D_8020AD64->unk4 == p[0]) {
+        D_8020AD64->unk3F |= 4;
     }
-    if (D_8020AD64_func_800D1730->unk4 == p[1]) {
-        D_8020AD64_func_800D1730->unk3F |= 5;
+    if (D_8020AD64->unk4 == p[1]) {
+        D_8020AD64->unk3F |= 5;
     }
-    if (D_8020AD64_func_800D1730->unk4 == p[2]) {
-        D_8020AD64_func_800D1730->unk3F |= 6;
+    if (D_8020AD64->unk4 == p[2]) {
+        D_8020AD64->unk3F |= 6;
     }
-    if (D_8020AD64_func_800D1730->unk4 == p[3]) {
-        D_8020AD64_func_800D1730->unk3F |= 7;
+    if (D_8020AD64->unk4 == p[3]) {
+        D_8020AD64->unk3F |= 7;
     }
-    D_8020AD60_func_800D1730->unk87 = 0;
+    D_8020AD60->unk87 = 0;
     return 1;
 }
 
-typedef struct { char pad[0x29]; unsigned char unk29; char pad2[0x1F]; unsigned char unk49; } A_func_800D1890;
-typedef struct { char pad[4]; int unk4; } B_func_800D1890;
-typedef struct { char pad[0x87]; unsigned char unk87; } C_func_800D1890;
-extern A_func_800D1890 *D_8020AD64_func_800D1890;
-extern B_func_800D1890 *D_8020AD5C_func_800D1890;
-extern C_func_800D1890 *D_8020AD60_func_800D1890;
-extern int D_8020FED4_func_800D1890;
+/* Converted wave173 w1 tranche 3: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+
 int func_800D07A0_func_800D1890();
 void func_800ED978_func_800D1890();
 void func_800E8744_func_800D1890();
 int func_800D1890(int a0) {
     int v;
     int x;
-    if (D_8020AD64_func_800D1890->unk29 & 0x80) {
+    if (D_8020AD64->unk29 & 0x80) {
         return func_800D07A0_func_800D1890();
     }
     switch (a0) {
     case 0:
-        v = D_8020FED4_func_800D1890 != 0 ? 0x6F : 0x72;
-        x = D_8020AD5C_func_800D1890->unk4;
+        v = D_8020FED4 != 0 ? 0x6F : 0x72;
+        x = D_8020AD5C->unk4;
         if (x == 0x12) {
             v = 0x70;
         }
@@ -147,8 +138,8 @@ int func_800D1890(int a0) {
         break;
     case 1:
     case 2:
-        v = D_8020FED4_func_800D1890 != 0 ? 0x70 : 0x74;
-        x = D_8020AD5C_func_800D1890->unk4;
+        v = D_8020FED4 != 0 ? 0x70 : 0x74;
+        x = D_8020AD5C->unk4;
         if (x == 0x12) {
             v = 0x6F;
         }
@@ -161,8 +152,8 @@ int func_800D1890(int a0) {
     }
     func_800ED978_func_800D1890(v);
     func_800E8744_func_800D1890();
-    D_8020AD64_func_800D1890->unk49 |= 0x10;
-    D_8020AD60_func_800D1890->unk87 = 0;
+    D_8020AD64->unk49 |= 0x10;
+    D_8020AD60->unk87 = 0;
     return 1;
 }
 

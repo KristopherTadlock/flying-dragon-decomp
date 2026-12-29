@@ -1,8 +1,9 @@
-typedef signed char s8; typedef unsigned char u8; typedef signed short s16; typedef unsigned short u16; typedef signed int s32; typedef unsigned int u32; typedef float f32;
-extern s32 D_8020C298;
-extern s32 D_8020A728;
-extern s32 D_8020A710;
-extern s32 D_8020A714;
+/* Converted wave173 w1 tranche 3: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
+
 void func_800C47EC(s32 arg0) {
     switch (D_8020C298 | D_8020A728) {
     case 0:

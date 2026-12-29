@@ -2,17 +2,13 @@
 #include "structs.h"
 #include "globals.h"
 
-      
+/* Converted wave173 w1 tranche 3: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
 
-extern s32 D_8020C038_func_800C3D20;
-extern u8 D_80210355_func_800C3D20[];
-extern s32 D_8020A71C_func_800C3D20;
-extern s32 D_8020A710_func_800C3D20;
-extern s32 D_8020A714_func_800C3D20;
 void func_800C3D20(s32 a) {
-    if (a == 9 && (D_80210355_func_800C3D20[D_8020C038_func_800C3D20 * 0x78C + a] >= 5 || D_8020A71C_func_800C3D20 != 0)) {
-        D_8020A710_func_800C3D20 = 0xC110;
-        D_8020A714_func_800C3D20 = 0xC111;
+    if (a == 9 && (D_80210355[D_8020C038 * 0x78C + a] >= 5 || D_8020A71C != 0)) {
+        D_8020A710 = 0xC110;
+        D_8020A714 = 0xC111;
     }
 }
 

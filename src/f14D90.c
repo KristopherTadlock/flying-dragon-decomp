@@ -1,15 +1,18 @@
-#include "common.h"
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
 
-extern int D_8016D550_main;
-extern int D_8016F8B0_main;
+/* Converted wave173 w1 tranche 3: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
+
 void func_80104F60_main(void);
 void func_800AA1EC_main(s32);
 void func_801041D0(int *, int, void (*)(void), int, int *, int);
 void func_80104320_main(int *);
 void main(void) {
     func_80104F60_main();
-    func_801041D0(&D_8016D550_main, 1, func_800AA1EC_main, 0, &D_8016F8B0_main, 1);
-    func_80104320_main(&D_8016D550_main);
+    func_801041D0(&D_8016D550, 1, func_800AA1EC_main, 0, &D_8016F8B0, 1);
+    func_80104320_main(&D_8016D550);
 }
 
        
@@ -56,15 +59,15 @@ int func_800AA2E0(int arg0) {
 #pragma GLOBAL_ASM("asm/nonmatchings/f14D90/func_800AA344.s")
 
 
-extern char D_80182038[],D_801841E8_func_800AABF0[]; void func_800AA344(void); void func_801041D0_func_800AABF0(char*,int,void*,void*,char*,int); void func_80104320_func_800AABF0(char*);
+extern char D_80182038_func_800AABF0[],D_801841E8_func_800AABF0[]; void func_800AA344(void); void func_801041D0_func_800AABF0(char*,int,void*,void*,char*,int); void func_80104320_func_800AABF0(char*);
 void func_800AABF0(void*a){
-func_801041D0_func_800AABF0(D_80182038,
+func_801041D0_func_800AABF0(D_80182038_func_800AABF0,
 2,
 func_800AA344,
 a,
 D_801841E8_func_800AABF0,
 0x73);
-func_80104320_func_800AABF0(D_80182038);}
+func_80104320_func_800AABF0(D_80182038_func_800AABF0);}
 
 typedef struct {
     char pad0[6];

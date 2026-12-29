@@ -1,23 +1,10 @@
-#include "common.h"
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
 
+/* Converted wave173 w1 tranche 3: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
 
-
-
-
-
-
-
-
-extern s32 D_802092F4_func_800C1F70;
-extern s32 *D_802092F0_func_800C1F70;
-extern s32 D_802092B4_func_800C1F70;
-extern s32 D_802092B8_func_800C1F70;
-extern u16 D_80209510_func_800C1F70[];
-extern s32 D_802092E0_func_800C1F70;
-extern s32 D_802092E4_func_800C1F70;
-extern s32 D_802092E8_func_800C1F70;
-extern s32 D_802092EC_func_800C1F70;
-extern void *D_802092B0_func_800C1F70;
 void func_800C2270_func_800C1F70();
 void func_80096450_func_800C1F70();
 s32 func_800C2360();
@@ -29,16 +16,16 @@ void func_800C1F70(s32 a0, s32 a1, s32 a2, s32 a3, s32 arg4, s32 arg5, s32 *arg6
     s32 i;
     s32 j;
     s32 v0;
-    D_802092F0_func_800C1F70 = D_802092F4_func_800C1F70 = arg6;
+    D_802092F0 = D_802092F4 = arg6;
     if ((a3 & 0xF000) == 0xC000) {
         func_800C2270_func_800C1F70(a0, a1, a2, a3, arg5);
-        if (D_802092B4_func_800C1F70 == 0) {
+        if (D_802092B4 == 0) {
             return;
         }
         do {
             func_80096450_func_800C1F70(1);
-        } while (func_800C2360(a0, a1, a2, arg4, arg5, D_802092F4_func_800C1F70) == 0);
-        func_801223E8_func_800C1F70(D_802092B4_func_800C1F70);
+        } while (func_800C2360(a0, a1, a2, arg4, arg5, D_802092F4) == 0);
+        func_801223E8_func_800C1F70(D_802092B4);
     } else if ((a3 & 0xF000) == 0xE000) {
         a3 &= 0x1FFF;
         func_800C34F8_func_800C1F70(a0, a1, a2, a3, arg4, arg5, arg6);
@@ -49,16 +36,16 @@ void func_800C1F70(s32 a0, s32 a1, s32 a2, s32 a3, s32 arg4, s32 arg5, s32 *arg6
             }
         }
     } else {
-        D_802092B8_func_800C1F70 = 0;
-        v0 = func_800C2A1C_func_800C1F70(D_80209510_func_800C1F70, arg5, a3 & 0x7FFF);
-        D_80209510_func_800C1F70[v0] = 0xFFFC;
-        D_802092E0_func_800C1F70 = a1;
-        D_802092E4_func_800C1F70 = a2;
-        D_802092E8_func_800C1F70 = 0;
-        D_802092EC_func_800C1F70 = 0;
-        D_802092B0_func_800C1F70 = D_80209510_func_800C1F70;
+        D_802092B8 = 0;
+        v0 = func_800C2A1C_func_800C1F70(D_80209510, arg5, a3 & 0x7FFF);
+        D_80209510[v0] = 0xFFFC;
+        D_802092E0 = a1;
+        D_802092E4 = a2;
+        D_802092E8 = 0;
+        D_802092EC = 0;
+        D_802092B0 = D_80209510;
         do {
-        } while (func_800C2360(a0, a1, a2, 0, -1, D_802092F4_func_800C1F70) == 0);
+        } while (func_800C2360(a0, a1, a2, 0, -1, D_802092F4) == 0);
     }
 }
 

@@ -1,4 +1,6 @@
-#include "common.h"
+#include "types.h"
+#include "structs.h"
+#include "globals.h"
 
 typedef struct { char pad[0x190]; int unk190; } A_func_800E9ED0;
 typedef struct { char pad[0x28]; unsigned char unk28; char pad2[0x38-0x29]; unsigned char unk38; char pad3[0x78-0x39]; unsigned char unk78; } B_func_800E9ED0;
@@ -57,30 +59,26 @@ void func_800EA010(void) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f54AD0/func_800EA084.s")
 
+/* Converted wave173 w1 tranche 3: local typedefs/externs replaced by
+   shared headers; local prototypes kept (prototypes.h not adopted). */
 
-
-typedef struct{char pad[0x78];u8 f78;}A_func_800EA224;
-typedef struct{char pad[0x130];u16 f130;char pad2[0x5E];s32 f190;}B_func_800EA224;
-typedef struct{char pad[0x28];u8 f28;char pad2[0x19];s16 f42;char pad3[0x5F];u8 fA3;}C_func_800EA224;
-extern A_func_800EA224 *D_8020AD64_func_800EA224; extern B_func_800EA224 *D_8020AD5C_func_800EA224; extern C_func_800EA224 *D_8020AD60_func_800EA224;
-extern s32 D_8020FED8_func_800EA224; extern s32 D_8020C104_func_800EA224;
 void func_800E0E28_func_800EA224(); void func_800ED978_func_800EA224(); s32 func_800F286C_func_800EA224();
 void func_800EA224(void){
-u8 t; A_func_800EA224 *p;
+u8 t; Struct_8020B780 *p;
 func_800E0E28_func_800EA224();
-p=D_8020AD64_func_800EA224;
-t=p->f78;
+p=D_8020AD64;
+t=p->unk78;
 if(t&8){
-if(D_8020AD5C_func_800EA224->f130!=0&&D_8020AD5C_func_800EA224->f190+1>=D_8020AD5C_func_800EA224->f130){
-p->f78=t&0xF7;
+if(D_8020AD5C->unk130!=0&&D_8020AD5C->unk190+1>=D_8020AD5C->unk130){
+p->unk78=t&0xF7;
 func_800ED978_func_800EA224(0xA4,p,t);
 }
 }else{
-if(D_8020AD5C_func_800EA224->f130!=0&&D_8020AD5C_func_800EA224->f190+1>=D_8020AD5C_func_800EA224->f130){
-if(D_8020AD60_func_800EA224->fA3&0x40){
-if(D_8020FED8_func_800EA224!=1||D_8020C104_func_800EA224!=0||D_8020AD60_func_800EA224->f28!=0x20) p->f78=t|8;
-}else if((D_8020AD60_func_800EA224->f42&0x100)&&func_800F286C_func_800EA224(0xF,p,t)!=1){
-p=D_8020AD64_func_800EA224; p->f78|=8;
+if(D_8020AD5C->unk130!=0&&D_8020AD5C->unk190+1>=D_8020AD5C->unk130){
+if(D_8020AD60->unkA3&0x40){
+if(D_8020FED8!=1||D_8020C104!=0||D_8020AD60->unk28!=0x20) p->unk78=t|8;
+}else if((D_8020AD60->unk42&0x100)&&func_800F286C_func_800EA224(0xF,p,t)!=1){
+p=D_8020AD64; p->unk78|=8;
 }
 }
 }
