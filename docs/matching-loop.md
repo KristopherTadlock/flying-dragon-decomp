@@ -1287,3 +1287,32 @@ tranche4 +102 functions/+4 globals renamed
 Commits f067db0, 2c3a096, 9841855, 7a9a233;
 split+verify byte-identical, local only, push
 pending Michael relay approval.
+
+Wave 189: +1 exact func_8031CC5C (740B ov1;
+tentative in-TU definitions D_8035F2D8[2]/
+D_8035F8A0[2] make IDO CSE the pair-restore
+lui — definition lever fixes lui-CSE, not
+hoists: CAD78 definitions inert bd615, helper
+route dead). Combined 1433/1862 C-matched
+(77.0%), 395192/843124 bytes (46.9%) +39
+asm-documented +58 NON_MATCHING. Per segment:
+main 1020/1322, overlay1 293/394, overlay0
+90/115, overlay5 14/14, character 16/16,
+overlay4 0/1. Gains: 80316E7C bd597->366
+(mode init-in-decl, exact length), B223C
+bd235. Rotation 8 new mid-band, 0 exact;
+closest 800DA7B4 bd236 exact length, 8034B464
+bd266. Data: tilemap chunks generalized
+319904B byte-identical (19 descriptor + 51
+cellmap extents; +4 = per-tile records, format
+= texture width; texture-only variant 30
+extents/437568B inventoried not converted;
+model 42 extents, nested text archives
+inventoried). NON_MATCHING tranche6 +10/4032B
+(total 58; func_800AAFF0 ready pending
+prototypes.h fix). Readability tranche5 +15
+functions/+7 globals game* descriptive
+(286+19 total), TilemapDesc/Layer/GlyphEntry
+fields. Commits f768bd5, ecfe06a, 8c09fe7,
+182dae5; split+verify byte-identical, local
+only, push pending Michael relay approval.
