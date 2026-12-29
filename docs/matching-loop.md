@@ -1249,3 +1249,12 @@ scratch but patch lost to /tmp clear before
 integration — redo in wave 187. Frame-exact
 variants for ov1 32BFC/33D80 delivered, seeds
 remain best-full.
+
+Wave 187: 0 exact. Combined 1430/1862 (76.8%),
+392424/843124 (46.5%) +39 asm +38 NON_MATCHING.
+Natural-form gains C34F8 bd591, CAD78 bd617;
+plateaus held (2765C/ADBC8 wdiff1, D055C/C082C/
+A9470/C3114 wdiff2). Data tail index 5184B,
+whole tail segment source-form. NON_MATCHING
++10 (38). Readability tranche3 redo +57 renames
+(169 total). Local, push pending approval.
