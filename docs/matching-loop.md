@@ -1258,3 +1258,32 @@ A9470/C3114 wdiff2). Data tail index 5184B,
 whole tail segment source-form. NON_MATCHING
 +10 (38). Readability tranche3 redo +57 renames
 (169 total). Local, push pending approval.
+
+Wave 188: +2 exacts func_800C34F8 (1084B) and
+func_800C2BA0 (944B), both natural form (C34F8:
+void callee prototype, arg6 s32, no tile/value
+locals, neg reused for minus tile; C2BA0: tables
+inside FE80 state struct, v[6], unrolled inner
+copy loop). Combined 1432/1862 C-matched (76.9%),
+394452/843124 bytes (46.8%) +39 asm-documented
++48 NON_MATCHING. Per segment: main 1020/1322
+(228992B), overlay1 292/394, overlay0 90/115,
+overlay5 14/14, character 16/16, overlay4 0/1.
+Rotation: 8 new mid-band JP-twin functions, 0
+exact; closest ov1 func_8031CC5C bd89/w33
+(saved-globals struct/TU context next); CAD78
+bd615 (hoisted base/frame blocker), 80316E7C
+bd597 coloring. Data: charset/font located and
+converted 81904B byte-identical (460-entry glyph
+table, 43 anchored glyph streams, 79,648B font
+chunk as LZ token list); bin-pool headerless LZ
+format identified (func_800967CC), tilemap
+descriptor shape verified on 5 chunks.
+NON_MATCHING tranche5 +10/3092B (total 48);
+compile_src.py no longer trims sections in
+NON_MATCHING readability builds. Readability
+tranche4 +102 functions/+4 globals renamed
+(271+12 total), audio/event struct fields.
+Commits f067db0, 2c3a096, 9841855, 7a9a233;
+split+verify byte-identical, local only, push
+pending Michael relay approval.
