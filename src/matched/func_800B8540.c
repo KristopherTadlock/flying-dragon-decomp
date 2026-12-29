@@ -9,5 +9,5 @@
 
 
 void func_800B8540(void) {
-    func_800ADAC4(((s32*)&D_80208290), 2, 10, 20, 2, 0xFFFF);
+    gameTilemapFillRect(((s32*)&gameTextLayer0), 2, 10, 20, 2, 0xFFFF);
 }

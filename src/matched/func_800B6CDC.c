@@ -52,10 +52,10 @@ void func_800B6CDC(void) {
     osSetThreadPri(0, 5);
     idx = D_8012AE1C[0] + 1;
     if (D_8020FF38 > 0 && D_8020FF38 < 5 && !(D_8020C274 & 1)) {
-        func_800ADB80(((char*)&D_8016B500), 8, 3, D_8012AE1C[idx]);
+        gameTilemapSetCell(((char*)&D_8016B500), 8, 3, D_8012AE1C[idx]);
     }
     if (D_8020FF3C > 0 && D_8020FF3C < 5 && !(D_8020C274 & 2)) {
-        func_800ADB80(((char*)&D_8016B500), 0xB, 3, D_8012AE1C[idx]);
+        gameTilemapSetCell(((char*)&D_8016B500), 0xB, 3, D_8012AE1C[idx]);
     }
     if (!(D_80122488 & 7)) {
         D_8012AE1C[0] = (D_8012AE1C[0] + 1) & 3;

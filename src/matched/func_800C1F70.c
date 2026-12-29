@@ -28,19 +28,19 @@ void func_800C1F70(s32 a0, s32 a1, s32 a2, s32 a3, s32 arg4, s32 arg5, s32 *arg6
         func_801223E8(D_802092B4);
     } else if ((a3 & 0xF000) == 0xE000) {
         a3 &= 0x1FFF;
-        func_800C34F8(a0, a1, a2, a3, arg4, arg5, arg6);
+        gameDrawNumberTiles(a0, a1, a2, a3, arg4, arg5, arg6);
     } else if (!(a3 & 0x8000)) {
         for (j = 0; j < arg5; j++) {
             for (i = 0; i < arg4; i++) {
-                func_800ADB80(a0, a1 + i, a2 + j, (u16)(((j * 64) + a3 + i) | (s32)arg6));
+                gameTilemapSetCell(a0, a1 + i, a2 + j, (u16)(((j * 64) + a3 + i) | (s32)arg6));
             }
         }
     } else {
         D_802092B8 = 0;
         v0 = func_800C2A1C(D_80209510, arg5, a3 & 0x7FFF);
         D_80209510[v0] = 0xFFFC;
-        D_802092E0 = a1;
-        D_802092E4 = a2;
+        gameTextCursorX = a1;
+        gameTextCursorY = a2;
         D_802092E8 = 0;
         D_802092EC = 0;
         D_802092B0 = D_80209510;

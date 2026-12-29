@@ -7,7 +7,7 @@
  * D_80127564 (ROM 0x92164), D_801276A0 (0x922A0), D_8012907C (0x93C7C),
  * D_8012A330 (0x94F30), D_8012CF48 (0x97B48), D_8012D0E4 (0x97CE4),
  * D_803528E4 (ov1 ROM 0xE66E4) -- all indexed [i][0]/[i][1] or .unk0/.unk4
- * with size = end - start passed to the DMA loader func_800967CC.
+ * with size = end - start passed to the DMA loader gameLzDecompress.
  * The remaining extents are maximal pair-valid runs (see README for the
  * discovery criteria); their table bases/consumers are not all identified
  * and a maximal run may contain several sub-tables separated by empty

@@ -20,7 +20,7 @@ void func_800C4EBC(int arg0, int arg1, int arg2) {
         gameWaitFrames(1);
         switch (state) {
         case 0:
-            if (func_800C2300(((char*)&D_80208290), (*((s32*)((char*)(&D_8020A730)))), D_8020A734, D_8020A738, D_8020A73C, D_8020A740) != 0) {
+            if (func_800C2300(((char*)&gameTextLayer0), (*((s32*)((char*)(&D_8020A730)))), D_8020A734, D_8020A738, D_8020A73C, D_8020A740) != 0) {
                 state++;
             }
             break;
@@ -37,7 +37,7 @@ void func_800C4EBC(int arg0, int arg1, int arg2) {
         }
     }
     if (D_8020A744 != 0) {
-        func_800AE9E4();
+        gameUnloadFontChunk();
     }
     (*((s32*)((char*)(&D_802082BC)))) = 0;
     D_802082A4 = 0;

@@ -127,14 +127,14 @@ void func_803402CC(void)
 }
 
        
-extern s32 D_80208290_func_803405D8[];
+extern s32 gameTextLayer0_func_803405D8[];
 extern s32 D_8020C038_func_803405D8;
 extern u16 D_8021106C_func_803405D8[];
 extern void func_800C1F70_func_803405D8(s32 *, s32, s32, s32, s32, s32, s32);
 extern void func_80343BB8_func_803405D8(s32 *, s32, s32, s32, s32, s32, s32);
 void func_803405D8(void) {
-    func_800C1F70_func_803405D8(D_80208290_func_803405D8, 0x18, 0xE, 0x80F8, 0, 0, 0);
-    func_80343BB8_func_803405D8(D_80208290_func_803405D8, 0x1F, 0xE, D_8021106C_func_803405D8[D_8020C038_func_803405D8], 4, 1, 0);
+    func_800C1F70_func_803405D8(gameTextLayer0_func_803405D8, 0x18, 0xE, 0x80F8, 0, 0, 0);
+    func_80343BB8_func_803405D8(gameTextLayer0_func_803405D8, 0x1F, 0xE, D_8021106C_func_803405D8[D_8020C038_func_803405D8], 4, 1, 0);
 }
 
 
@@ -189,7 +189,7 @@ void func_80340654(void) {
 extern s32 D_803659CC_func_8034071C;
 extern s32 D_803659D0_func_8034071C;
 extern s32 D_8035A7AC_func_8034071C;
-extern char D_80208290_func_8034071C[];
+extern char gameTextLayer0_func_8034071C[];
 extern s32 D_8035A900_func_8034071C[];
 extern u16 *D_802092B0_func_8034071C;
 void func_800C2270_func_8034071C(char *, s32, s32, s32, s32);
@@ -225,13 +225,13 @@ void func_8034071C(Arg_func_8034071C arg) {
     default:
         break;
     }
-    func_800C2270_func_8034071C(D_80208290_func_8034071C, 4, 0x14, arg.f2, 4);
-    func_800C2F50_func_8034071C(D_80208290_func_8034071C, 4, 0x14, 5);
+    func_800C2270_func_8034071C(gameTextLayer0_func_8034071C, 4, 0x14, arg.f2, 4);
+    func_800C2F50_func_8034071C(gameTextLayer0_func_8034071C, 4, 0x14, 5);
     D_8035A900_func_8034071C[5] = 1;
     while (1) {
         gameWaitFrames_func_8034071C(1);
         func_80343D70_func_8034071C(0);
-        if (func_800C2300(D_80208290_func_8034071C, 4, 0x14, 0, 4, 0) != 0) {
+        if (func_800C2300(gameTextLayer0_func_8034071C, 4, 0x14, 0, 4, 0) != 0) {
             break;
         }
         if (*D_802092B0_func_8034071C != 0xFFFB) {

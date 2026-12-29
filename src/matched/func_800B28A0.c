@@ -15,7 +15,7 @@ void func_800B28A0(char *arg0, int arg1) {
     start = (*((s32*)((char*)(p))));
     diff = (*((s32*)((char*)(p)+0x4))) - start;
     if (diff != 0) {
-        (*((s32*)((char*)(arg0)+0x180))) = func_800967CC(start, 0, diff);
+        (*((s32*)((char*)(arg0)+0x180))) = gameLzDecompress(start, 0, diff);
     } else {
         (*((s32*)((char*)(arg0)+0x180))) = 0;
     }
@@ -24,7 +24,7 @@ void func_800B28A0(char *arg0, int arg1) {
         start = (*((s32*)((char*)(((char*)&D_8012A5A8+(arg1)*8)))));
         diff = (*((s32*)((char*)(((char*)&D_8012A5A8+(arg1)*8))+0x4))) - start;
         if (diff != 0) {
-            (*((s32*)((char*)(arg0)+0x108))) = func_800967CC(start, 0, diff);
+            (*((s32*)((char*)(arg0)+0x108))) = gameLzDecompress(start, 0, diff);
         }
     }
 }

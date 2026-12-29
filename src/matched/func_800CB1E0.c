@@ -35,7 +35,7 @@ void func_800CB1E0(void) {
     func_800AE02C();
     func_80099650(0xC);
     (*((s16*)&D_80122450)) = 0;
-    func_800AE9E4();
+    gameUnloadFontChunk();
     func_80098A80(0, 0);
     gameWaitFrames(0);
     D_8020FE80.unkF8 = D_8020AAA0;

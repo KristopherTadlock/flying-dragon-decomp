@@ -341,7 +341,7 @@ void func_800BF7A8(void) {
     }
     gameWaitFrames_func_800BF7A8(1);
     func_800AB9B4_func_800BF7A8();
-    func_800C2270_func_800BF7A8(((char*)&D_80208290), 4, 4, 0xC014, 0xD);
+    func_800C2270_func_800BF7A8(((char*)&gameTextLayer0), 4, 4, 0xC014, 0xD);
     D_80209184 = 0;
     D_80209188 = 0x168;
 }
@@ -353,7 +353,7 @@ void func_800BF7A8(void) {
 int func_800BF84C(void) {
     int r = 0;
     if (D_80209184 == 0) {
-        r = func_800C2300_func_800BF84C(&D_80208290, 4, 4, 2, 0xD, 0);
+        r = func_800C2300_func_800BF84C(&gameTextLayer0, 4, 4, 2, 0xD, 0);
     }
     if (r != 0) {
         D_80209184 = 1;

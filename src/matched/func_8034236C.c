@@ -8,7 +8,7 @@ typedef float f32;
 typedef double f64;
 typedef struct { u8 f0; char pad[0xB]; } Cell;
 typedef struct { s32 f0; s32 f4; s32 f8; char pad[0x30 - 0xC]; Cell cells[96]; } Obj;
-extern char D_80208290[];
+extern char gameTextLayer0[];
 extern char D_8035665C[];
 extern s32 D_8020C038;
 extern s32 D_80365990;
@@ -22,7 +22,7 @@ u16 func_8033BC20(s32, s32, s32);
 void gameWaitFrames(s32);
 void func_80343D70(s32);
 s32 func_800AC384(u32);
-void func_800ADAC4(char *, s32, s32, s32, s32, u16);
+void gameTilemapFillRect(char *, s32, s32, s32, s32, u16);
 s32 func_8034236C(Obj *arg0, s32 arg1) {
     s32 idx;
     s32 v;
@@ -78,8 +78,8 @@ s32 func_8034236C(Obj *arg0, s32 arg1) {
             break;
         }
     }
-    func_800ADAC4(D_80208290, 0x22, 0x12, 2, 2, 0xFFFF);
-    func_800ADAC4(D_80208290, 0x22, 0x1A, 2, 2, 0xFFFF);
+    gameTilemapFillRect(gameTextLayer0, 0x22, 0x12, 2, 2, 0xFFFF);
+    gameTilemapFillRect(gameTextLayer0, 0x22, 0x1A, 2, 2, 0xFFFF);
     func_8033BA70((s32 *)D_8035665C, idx, 1);
     D_80365990 = idx;
     return result;

@@ -14,7 +14,7 @@ void func_80099650(s32);
 void func_80098A80(s32, s32);
 void func_800A0374(s32);
 void func_800AE02C(void);
-void func_800AE9E4(void);
+void gameUnloadFontChunk(void);
 void func_800CB6A0(s32, u8 *);
 void func_8033CEEC(s32, s32, s32);
 void func_8033D21C(s32, s32, s32, s32, s32);
@@ -28,7 +28,7 @@ void func_8033D930(s32 arg0, s32 arg1) {
     u8 buf[0x18];
     func_80099650(0x30);
     D_802082A4 = 0;
-    func_800AE9E4();
+    gameUnloadFontChunk();
     func_800AE02C();
     func_80098A80(0, 0);
     gameWaitFrames(1);

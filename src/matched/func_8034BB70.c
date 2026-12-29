@@ -1,5 +1,5 @@
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef float f32; typedef double f64;
-extern s32 D_80208290;
+extern s32 gameTextLayer0;
 extern s32 D_80209170;
 extern s32 D_80209174;
 extern s32 D_8020C2C8;
@@ -25,7 +25,7 @@ s32 func_8034BB70(void) {
         break;
     case 1:
         if (D_80209170 != 0xFF) {
-            result = func_800C2300(&D_80208290, 4, 0x14, 2, 0xB, 0);
+            result = func_800C2300(&gameTextLayer0, 4, 0x14, 2, 0xB, 0);
         } else {
             result = 1;
         }
@@ -34,7 +34,7 @@ s32 func_8034BB70(void) {
                 D_8020C2C8 = 0;
                 func_800AC384(0xB8);
                 D_8020C2C8 = 1;
-                func_800C2270(&D_80208290, 4, 0x14, 0xC0A8, 0xB);
+                func_800C2270(&gameTextLayer0, 4, 0x14, 0xC0A8, 0xB);
                 D_8035ACAC = 2;
             } else {
                 D_8035ACAC = 3;
@@ -43,7 +43,7 @@ s32 func_8034BB70(void) {
         }
         break;
     case 2:
-        result = func_800C2300(&D_80208290, 4, 0x14, 2, 0xB, 0);
+        result = func_800C2300(&gameTextLayer0, 4, 0x14, 2, 0xB, 0);
         break;
     case 3:
         result = 1;

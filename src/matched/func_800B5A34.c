@@ -118,7 +118,7 @@ void func_800B5A34(s32 arg0) {
                     var_s3 = 0;
                     goto loop_out;
                     loop_out:
-                    func_800ADAC4(((char*)&D_8016B500), 4, 5, 0xC, 5, 0xFFFF);
+                    gameTilemapFillRect(((char*)&D_8016B500), 4, 5, 0xC, 5, 0xFFFF);
                 }
                 if (var_s3 != 0) {
                     func_80098AF0(0);

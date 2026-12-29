@@ -16,7 +16,7 @@ void func_800B085C_func_800B1004(char*);
 s32 func_800AFB10_func_800B103C();
 void func_800AF820_func_800B103C();
 s32 func_8011C970_func_800B2120();
-s32 func_800967CC_func_800B28A0(s32, s32, s32);
+s32 gameLzDecompress_func_800B28A0(s32, s32, s32);
 
 /* Converted wave180 w1 tranche 10: local struct/extern views replaced
    by shared headers; unanchored/named fields via canonical unkXX or
@@ -469,7 +469,7 @@ void func_800B28A0(char *arg0, int arg1) {
     start = (*((s32*)((char*)(p))));
     diff = (*((s32*)((char*)(p)+0x4))) - start;
     if (diff != 0) {
-        (*((s32*)((char*)(arg0)+0x180))) = func_800967CC_func_800B28A0(start, 0, diff);
+        (*((s32*)((char*)(arg0)+0x180))) = gameLzDecompress_func_800B28A0(start, 0, diff);
     } else {
         (*((s32*)((char*)(arg0)+0x180))) = 0;
     }
@@ -478,7 +478,7 @@ void func_800B28A0(char *arg0, int arg1) {
         start = (*((s32*)((char*)(((char*)&D_8012A5A8+(arg1)*8)))));
         diff = (*((s32*)((char*)(((char*)&D_8012A5A8+(arg1)*8))+0x4))) - start;
         if (diff != 0) {
-            (*((s32*)((char*)(arg0)+0x108))) = func_800967CC_func_800B28A0(start, 0, diff);
+            (*((s32*)((char*)(arg0)+0x108))) = gameLzDecompress_func_800B28A0(start, 0, diff);
         }
     }
 }

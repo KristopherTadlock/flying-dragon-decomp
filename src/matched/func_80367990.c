@@ -1,7 +1,7 @@
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef float f32; typedef double f64;
 extern s32 D_8013F97C;
 extern s32 D_8013F984;
-extern u8 D_80208290[];
+extern u8 gameTextLayer0[];
 extern s32 D_80372874;
 extern s32 D_80372878;
 extern s32 D_8037287C[];
@@ -23,7 +23,7 @@ extern s32 D_803760A0;
 extern void gameWaitFrames(s32);
 extern void func_800AC384(s32);
 extern void func_800AE02C(void);
-extern void func_800AEA3C(u8 *, s32, s32, u16 *);
+extern void gameDrawGlyphStream(u8 *, s32, s32, u16 *);
 extern void func_80368158(u8 *, s32, s32, f32, s32);
 s32 func_80367990(void) {
     u8 dummy[64];
@@ -115,7 +115,7 @@ s32 func_80367990(void) {
                 D_8037609C += 1;
             } else {
                 buf[1] = 0xFFFC;
-                func_800AEA3C(D_80208290, D_8037609C, D_803760A0, buf);
+                gameDrawGlyphStream(gameTextLayer0, D_8037609C, D_803760A0, buf);
                 D_8037609C += 1;
                 func_800AC384(0xCB);
                 break;

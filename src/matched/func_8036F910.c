@@ -24,7 +24,7 @@ typedef struct {
     s16 unk60;
     s16 unk62;
 } S;
-extern s32 D_80208290;
+extern s32 gameTextLayer0;
 extern s32 D_802082A4;
 extern s32 D_8020C038;
 extern s32 D_803743C0;
@@ -33,7 +33,7 @@ extern u16 D_803755F8[];
 extern s16 D_80375600[];
 extern s16 D_80375608[];
 extern void func_800C1F70(s32 *, s32, s32, s32, s32, s32, s32);
-extern void func_800AEA3C(s32 *, s32, s32, u16 *);
+extern void gameDrawGlyphStream(s32 *, s32, s32, u16 *);
 extern void func_80370938(S *);
 extern void func_80370B40(S *);
 extern void func_8036FBF8(S *);
@@ -56,22 +56,22 @@ void func_8036F910(S *a0) {
     a0->unk62 = 12;
     D_802082A4 = 0;
     if ((a0->unk24 & 2) == 0) {
-        func_800C1F70(&D_80208290, 8, 4, 0x80C1, 0, 0, 0);
+        func_800C1F70(&gameTextLayer0, 8, 4, 0x80C1, 0, 0, 0);
         if (D_8020C038 == 0) {
-            func_800AEA3C(&D_80208290, 8, 6, D_803755F0);
+            gameDrawGlyphStream(&gameTextLayer0, 8, 6, D_803755F0);
         } else {
-            func_800AEA3C(&D_80208290, 8, 6, D_803755F8);
+            gameDrawGlyphStream(&gameTextLayer0, 8, 6, D_803755F8);
         }
     } else {
-        func_800C1F70(&D_80208290, 8, 0x18, 0x80C6, 0, 0, 0);
+        func_800C1F70(&gameTextLayer0, 8, 0x18, 0x80C6, 0, 0, 0);
         if (D_8020C038 == 0) {
-            func_800AEA3C(&D_80208290, 8, 4, D_803755F0);
+            gameDrawGlyphStream(&gameTextLayer0, 8, 4, D_803755F0);
         } else {
-            func_800AEA3C(&D_80208290, 8, 4, D_803755F8);
+            gameDrawGlyphStream(&gameTextLayer0, 8, 4, D_803755F8);
         }
     }
-    func_800C1F70(&D_80208290, 5, 0x1A, 0x8001, 0, 0, 0);
-    func_800C1F70(&D_80208290, 0x16, 0x1A, 0x8000, 0, 0, 0);
+    func_800C1F70(&gameTextLayer0, 5, 0x1A, 0x8001, 0, 0, 0);
+    func_800C1F70(&gameTextLayer0, 0x16, 0x1A, 0x8000, 0, 0, 0);
     a0->unk30 = D_80375600[a0->unk24];
     a0->unk32 = D_80375608[a0->unk24];
     func_80370938(a0);

@@ -7,12 +7,12 @@ typedef unsigned int u32;
 typedef float f32;
 typedef double f64;
 
-extern char D_80208290[];
-extern void func_800ADAC4(char *, s32, s32, s32, s32, s32);
+extern char gameTextLayer0[];
+extern void gameTilemapFillRect(char *, s32, s32, s32, s32, s32);
 extern void func_8033B734(s32);
 void func_8034158C(void) {
-    func_800ADAC4(D_80208290, 0x17, 2, 0xC, 2, 0xFFFF);
-    func_800ADAC4(D_80208290, 0x17, 6, 0xC, 2, 0xFFFF);
+    gameTilemapFillRect(gameTextLayer0, 0x17, 2, 0xC, 2, 0xFFFF);
+    gameTilemapFillRect(gameTextLayer0, 0x17, 6, 0xC, 2, 0xFFFF);
     func_8033B734(0x28);
     func_8033B734(0x29);
     func_8033B734(0x2A);

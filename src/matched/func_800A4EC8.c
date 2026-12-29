@@ -15,5 +15,5 @@ void func_800A4EC8(int arg0) {
     start = D_8012907C[arg0][0];
     size = D_8012907C[arg0][1] - start;
     D_80129F28 = func_80122324(0x14);
-    func_800ACBFC(D_80129F28, func_800967CC(start, 0, size), 0, 0, 0, 0, 0, 0, 0x400, 0x400);
+    gameTilemapLayerInit(D_80129F28, gameLzDecompress(start, 0, size), 0, 0, 0, 0, 0, 0, 0x400, 0x400);
 }

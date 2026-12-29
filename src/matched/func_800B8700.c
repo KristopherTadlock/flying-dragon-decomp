@@ -46,18 +46,18 @@ void func_800B8700(int arg0) {
     }
     switch (v) {
     case 0:
-        func_800AEA3C(&D_80208290, 0x11, 8, &D_8012AFE4);
+        gameDrawGlyphStream(&gameTextLayer0, 0x11, 8, &D_8012AFE4);
         break;
     case 1:
-        func_800AEA3C(&D_80208290, 0x11, 8, &D_8012B004);
+        gameDrawGlyphStream(&gameTextLayer0, 0x11, 8, &D_8012B004);
         break;
     case 2:
-        func_800AEA3C(&D_80208290, 0x11, 8, &D_8012B028);
+        gameDrawGlyphStream(&gameTextLayer0, 0x11, 8, &D_8012B028);
         break;
     }
     if (flag == 0) {
-        func_800AEA3C(&D_80208290, 9, 8, &D_8012AFC4);
+        gameDrawGlyphStream(&gameTextLayer0, 9, 8, &D_8012AFC4);
     } else {
-        func_800AEA3C(&D_80208290, 9, 8, &D_8012AFD4);
+        gameDrawGlyphStream(&gameTextLayer0, 9, 8, &D_8012AFD4);
     }
 }

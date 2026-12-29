@@ -1,5 +1,5 @@
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef float f32; typedef double f64;
-extern char D_80208290[];
+extern char gameTextLayer0[];
 extern char D_80356670[];
 extern char D_80356A18[];
 extern char D_80356A2C[];
@@ -13,8 +13,8 @@ extern s32 D_8013F984;
 extern s32 D_8020C038;
 void gameWaitFrames(s32);
 void func_800AC384(s32);
-void func_800ADAC4(char *, s32, s32, s32, s32, s32);
-void func_800AEA3C(char *, s32, s32, char *);
+void gameTilemapFillRect(char *, s32, s32, s32, s32, s32);
+void gameDrawGlyphStream(char *, s32, s32, char *);
 void func_8033BA70(char *, s32, s32);
 void func_803405D8(void);
 void func_80343D70(s32);
@@ -22,21 +22,21 @@ void func_803443C0(s32);
 s32 func_803426E0(volatile s32 arg0, s32 *arg1) {
     s32 v;
     s32 input;
-    func_800ADAC4(D_80208290, 0x1E, 0x12, 0xC, 8, 0xFFFF);
+    gameTilemapFillRect(gameTextLayer0, 0x1E, 0x12, 0xC, 8, 0xFFFF);
     func_803443C0(1);
     switch (arg0) {
     case 0:
-        func_800AEA3C(D_80208290, 0x1E, 0x14, D_80356A18);
-        func_800AEA3C(D_80208290, 0x1E, 0x16, D_80356A2C);
+        gameDrawGlyphStream(gameTextLayer0, 0x1E, 0x14, D_80356A18);
+        gameDrawGlyphStream(gameTextLayer0, 0x1E, 0x16, D_80356A2C);
         break;
     case 1:
-        func_800AEA3C(D_80208290, 0x1E, 0x14, D_80356A40);
-        func_800AEA3C(D_80208290, 0x1E, 0x16, D_80356A54);
+        gameDrawGlyphStream(gameTextLayer0, 0x1E, 0x14, D_80356A40);
+        gameDrawGlyphStream(gameTextLayer0, 0x1E, 0x16, D_80356A54);
         break;
     case 2:
-        func_800AEA3C(D_80208290, 0x1E, 0x14, D_80356A68);
-        func_800AEA3C(D_80208290, 0x1E, 0x16, D_80356A7C);
-        func_800AEA3C(D_80208290, 0x1E, 0x18, D_80356A90);
+        gameDrawGlyphStream(gameTextLayer0, 0x1E, 0x14, D_80356A68);
+        gameDrawGlyphStream(gameTextLayer0, 0x1E, 0x16, D_80356A7C);
+        gameDrawGlyphStream(gameTextLayer0, 0x1E, 0x18, D_80356A90);
         break;
     }
     func_803405D8();
@@ -85,7 +85,7 @@ s32 func_803426E0(volatile s32 arg0, s32 *arg1) {
         }
     }
     func_8033BA70(D_80356670, *arg1, 1);
-    func_800ADAC4(D_80208290, 0x1A, 0x12, 0xC, 8, 0xFFFF);
+    gameTilemapFillRect(gameTextLayer0, 0x1A, 0x12, 0xC, 8, 0xFFFF);
     gameWaitFrames(1);
     func_80343D70(0);
     func_803443C0(0);

@@ -1,5 +1,5 @@
 typedef signed char s8;typedef unsigned char u8;typedef short s16;typedef unsigned short u16;typedef int s32;typedef unsigned int u32;typedef float f32;typedef double f64;
-extern s32 D_80208290;
+extern s32 gameTextLayer0;
 extern u16 D_80352A70[];
 extern s32 D_8035F8B0;
 void func_800C1F70(s32 *, s32, s32, s32, s32, s32, s32);
@@ -15,5 +15,5 @@ void func_8031D7F4(s32 arg0) {
             D_8035F8B0 = 3;
         }
     }
-    func_800C1F70(&D_80208290, 0x13, 0xC, D_80352A70[D_8035F8B0], 0, 0, 0);
+    func_800C1F70(&gameTextLayer0, 0x13, 0xC, D_80352A70[D_8035F8B0], 0, 0, 0);
 }

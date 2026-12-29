@@ -1,6 +1,6 @@
 typedef signed char s8;typedef unsigned char u8;typedef short s16;typedef unsigned short u16;typedef int s32;typedef unsigned int u32;typedef float f32;typedef double f64;
 struct S { char pad[0x78]; s32 unk78; s32 unk7C; s32 unk80; s32 unk84; char pad2[0x30]; s16 unkB8; };
-extern s32 D_80208290;
+extern s32 gameTextLayer0;
 extern s32 *D_8016B320;
 extern char D_8DB6F0[];
 extern char D_8DBA30[];
@@ -17,8 +17,8 @@ extern char D_8020FE80[];
 extern s32 D_8013F97C;
 extern s32 D_8013F984;
 void func_800ADA54(s32 *);
-void func_800967CC(char *, s32, s32);
-void func_800AEA3C(s32 *, s32, s32, u16 *);
+void gameLzDecompress(char *, s32, s32);
+void gameDrawGlyphStream(s32 *, s32, s32, u16 *);
 void func_80350FC4(s32, s32, s16);
 void func_803513CC(s32, s32, s32);
 void func_80351188(s32);
@@ -30,20 +30,20 @@ s32 func_80350C9C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 i;
     s32 v;
     s32 acc;
-    func_800ADA54(&D_80208290); func_800967CC(D_8DB6F0, *D_8016B320, D_8DBA30 - D_8DB6F0);
+    func_800ADA54(&gameTextLayer0); gameLzDecompress(D_8DB6F0, *D_8016B320, D_8DBA30 - D_8DB6F0);
     if (arg2 >= 0x14) {
         arg2 = 8;
     }
-    func_800AEA3C(&D_80208290, 4, 4, D_80358FD0);
-    func_800AEA3C(&D_80208290, 0x19, 4, D_80358DAC[arg2]);
-    func_800AEA3C(&D_80208290, 6, 0xB, D_80358FE4);
-    func_800AEA3C(&D_80208290, 0x1D, 7, D_80359010);
+    gameDrawGlyphStream(&gameTextLayer0, 4, 4, D_80358FD0);
+    gameDrawGlyphStream(&gameTextLayer0, 0x19, 4, D_80358DAC[arg2]);
+    gameDrawGlyphStream(&gameTextLayer0, 6, 0xB, D_80358FE4);
+    gameDrawGlyphStream(&gameTextLayer0, 0x1D, 7, D_80359010);
     D_803659E0 = D_803659E4 = 0;
 loop_3:
     if (arg1 == 0) {
-        func_800AEA3C(&D_80208290, 0x10, 4, D_80358DD0);
+        gameDrawGlyphStream(&gameTextLayer0, 0x10, 4, D_80358DD0);
     } else {
-        func_800AEA3C(&D_80208290, 0x10, 4, D_80358DE0);
+        gameDrawGlyphStream(&gameTextLayer0, 0x10, 4, D_80358DE0);
     }
     if (arg3 == 0) {
         p = (struct S *)((arg0 << 8) + D_80215BC0);

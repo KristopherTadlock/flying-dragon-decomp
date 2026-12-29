@@ -37,7 +37,7 @@ extern void func_800BF6D4(void);
 extern void gameWaitFrames(s32);
 extern void func_803402CC(void);
 extern void func_80099650(s32);
-extern void func_800AE9E4(void);
+extern void gameUnloadFontChunk(void);
 extern void func_800ACA94(void);
 extern void func_800ABA5C(void);
 extern void func_800AE02C(void);
@@ -130,7 +130,7 @@ void func_803279F8(void) {
     } while (s3 == 0);
     func_80099650(0xC);
     D_802082A4 = 0;
-    func_800AE9E4();
+    gameUnloadFontChunk();
     func_800ACA94();
     func_800ABA5C();
     func_800AE02C();

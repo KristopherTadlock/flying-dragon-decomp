@@ -10,8 +10,8 @@ void func_800C2270(int a,int b,int c,int d,int e){
 int v;
 v=func_800C21BC(D_8012D144[e],d&0x3FFF);
 D_802092B0=D_802092B4=v;
-D_802092E0=b;
-D_802092E4=c;
+gameTextCursorX=b;
+gameTextCursorY=c;
 D_802092E8=0;
 D_802092EC=0;
 D_802092B8=0;

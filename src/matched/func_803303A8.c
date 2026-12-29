@@ -7,12 +7,12 @@ typedef unsigned int u32;
 typedef float f32;
 typedef double f64;
 extern s32 D_8016B310;
-extern s32 D_80208290;
+extern s32 gameTextLayer0;
 typedef struct { u16 vals[6]; } Entry;
 typedef struct { u8 pad[0x11D4]; Entry entries[1]; } Big;
 extern Big D_8020FE80;
 void func_803315A8(s32 *, s32, s32, s32, s32, s32);
-void func_800AEA3C(s32 *, s32, s32, u16 *);
+void gameDrawGlyphStream(s32 *, s32, s32, u16 *);
 void func_800C1F70(s32 *, s32, s32, s32, s32, s32, s32);
 void func_803303A8(s32 arg0, s32 arg1) {
     s32 i;
@@ -29,6 +29,6 @@ void func_803303A8(s32 arg0, s32 arg1) {
         sp2++;
     }
     buf[i] = 0xFFFC;
-    func_800AEA3C(&D_80208290, 10, 2, buf);
-    func_800C1F70(&D_80208290, 0x12, 2, 0x81A0, 0, 0, 0x9000);
+    gameDrawGlyphStream(&gameTextLayer0, 10, 2, buf);
+    func_800C1F70(&gameTextLayer0, 0x12, 2, 0x81A0, 0, 0, 0x9000);
 }

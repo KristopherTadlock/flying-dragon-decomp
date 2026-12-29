@@ -1,7 +1,7 @@
 typedef signed char s8;typedef unsigned char u8;typedef short s16;typedef unsigned short u16;typedef int s32;typedef unsigned int u32;typedef float f32;typedef double f64;
 extern s32 D_8035ACAC;
 extern s32 D_8035ACB4;
-extern s32 D_80208290;
+extern s32 gameTextLayer0;
 extern s16 D_8016B430;
 extern s32 D_8035ACF4;
 extern s32 D_802092FC;
@@ -26,7 +26,7 @@ s32 func_8034C894(void) {
         result = 0;
         break;
     case 1:
-        result = func_800C2300(&D_80208290, 4, 0x14, 2, 0xB, 0);
+        result = func_800C2300(&gameTextLayer0, 4, 0x14, 2, 0xB, 0);
         D_8016B430 = 2;
         if (D_8035ACF4 == 0) {
             found = 0;
@@ -41,7 +41,7 @@ s32 func_8034C894(void) {
                 }
             }
             if (!found) {
-                func_800C2270(&D_80208290, 4, 0x14, D_802092FC + 0xC000, 0xE);
+                func_800C2270(&gameTextLayer0, 4, 0x14, D_802092FC + 0xC000, 0xE);
                 D_8035ACAC++;
                 result = 0;
             }
@@ -49,7 +49,7 @@ s32 func_8034C894(void) {
         }
         break;
     case 2:
-        result = func_800C2300(&D_80208290, 4, 0x14, 2, 0xE, 0);
+        result = func_800C2300(&gameTextLayer0, 4, 0x14, 2, 0xE, 0);
         D_8016B430 = 2;
         break;
     }

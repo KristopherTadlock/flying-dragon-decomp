@@ -23,6 +23,6 @@ void func_800BC66C(void) {
     }
     v += *D_80209210 - 9;
     temp = D_8012C5A0[v][*D_80209204];
-    func_800C2270(&D_80208290, 4, 0x14, temp + 0xC000, 1);
+    func_800C2270(&gameTextLayer0, 4, 0x14, temp + 0xC000, 1);
     D_8020922C = 0;
 }

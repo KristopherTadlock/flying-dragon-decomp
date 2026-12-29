@@ -49,7 +49,7 @@ s32 func_800B61A4(s32 a0) {
             s3 = 0;
         } else {
             saved = t0 - D_8020C064;
-            func_800AE8FC();
+            gameLoadFontChunk();
             func_800B60D8(saved);
             D_802082A4 = 1;
         }
@@ -94,7 +94,7 @@ s32 func_800B61A4(s32 a0) {
             }
         }
     } while (func_800C1470(p, s3) != 0);
-    func_800AE9E4();
+    gameUnloadFontChunk();
     func_800C07EC(1);
     return s2;
 }

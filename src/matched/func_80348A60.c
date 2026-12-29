@@ -1,7 +1,7 @@
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef float f32; typedef double f64;
 struct Big { char pad[0x424E]; struct Entry { u16 f; char pad[16]; } a[2][100]; };
 struct Sel { s32 f[4]; };
-extern s32 D_80208290[];
+extern s32 gameTextLayer0[];
 extern struct Big D_8020FE80;
 extern u16 D_80354D1C[];
 extern s32 D_8035EAF8;
@@ -47,25 +47,25 @@ void func_80348A60(s32 arg0, s32 arg1) {
     total = func_8033A01C(arg0, arg1, idx1) + total;
     total = func_8033A01C(arg0, arg1, idx2) + total;
     total = func_8033A01C(arg0, arg1, idx3) + total;
-    func_800C1F70(D_80208290, 0x13, 0xC, D_80354D1C[func_80339D50(total)], 2, 2, 0);
+    func_800C1F70(gameTextLayer0, 0x13, 0xC, D_80354D1C[func_80339D50(total)], 2, 2, 0);
     if (D_8035EAF8 != 0xFF) {
-        func_800C1F70(D_80208290, 0x17, 0xC, D_8035EAF8 + 0xE000, 2, 1, 0);
+        func_800C1F70(gameTextLayer0, 0x17, 0xC, D_8035EAF8 + 0xE000, 2, 1, 0);
     } else {
-        func_800C1F70(D_80208290, 0x17, 0xC, 0x40A, 2, 2, 0);
+        func_800C1F70(gameTextLayer0, 0x17, 0xC, 0x40A, 2, 2, 0);
     }
     if (D_8035EAFC != 0xFF) {
-        func_800C1F70(D_80208290, 0x1B, 0xC, D_8035EAFC + 0xE000, 2, 1, 0);
+        func_800C1F70(gameTextLayer0, 0x1B, 0xC, D_8035EAFC + 0xE000, 2, 1, 0);
     } else {
-        func_800C1F70(D_80208290, 0x1B, 0xC, 0x40A, 2, 2, 0);
+        func_800C1F70(gameTextLayer0, 0x1B, 0xC, 0x40A, 2, 2, 0);
     }
     if (D_8035EB00 != 0xFF) {
-        func_800C1F70(D_80208290, 0x1F, 0xC, D_8035EB00 + 0xE000, 2, 1, 0);
+        func_800C1F70(gameTextLayer0, 0x1F, 0xC, D_8035EB00 + 0xE000, 2, 1, 0);
     } else {
-        func_800C1F70(D_80208290, 0x1F, 0xC, 0x40A, 2, 2, 0);
+        func_800C1F70(gameTextLayer0, 0x1F, 0xC, 0x40A, 2, 2, 0);
     }
     if (D_8035EB04 != 0xFF) {
-        func_800C1F70(D_80208290, 0x23, 0xC, D_8035EB04 + 0xE000, 2, 1, 0);
+        func_800C1F70(gameTextLayer0, 0x23, 0xC, D_8035EB04 + 0xE000, 2, 1, 0);
     } else {
-        func_800C1F70(D_80208290, 0x23, 0xC, 0x40A, 2, 2, 0);
+        func_800C1F70(gameTextLayer0, 0x23, 0xC, 0x40A, 2, 2, 0);
     }
 }

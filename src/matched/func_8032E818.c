@@ -10,7 +10,7 @@ extern s32 D_8035EB38;
 extern s32 D_8035EB48;
 extern s32 D_8035EB4C;
 extern s32 D_8035EB50;
-extern char D_80208290[];
+extern char gameTextLayer0[];
 extern s16 D_80122450;
 extern s32 D_8035EB08;
 extern s32 D_8035EB0C;
@@ -19,7 +19,7 @@ extern s32 D_8035EB34;
 extern void func_80333D80(void);
 extern void func_8009B2A4(s32, s32);
 extern void func_803326B0(void);
-extern void func_800ADAC4(char *, s32, s32, s32, s32, s32);
+extern void gameTilemapFillRect(char *, s32, s32, s32, s32, s32);
 extern void func_800C1F70(char *, s32, s32, s32, s32, s32, s32);
 extern void func_800AC384(s32);
 void func_8032E818(s32 arg0, s16 arg1) {
@@ -46,10 +46,10 @@ void func_8032E818(s32 arg0, s16 arg1) {
         }
         break;
     case 2:
-        func_800ADAC4(D_80208290, 4, 5, 0x22, 4, 0xFFFF);
-        func_800C1F70(D_80208290, 4, 5, 0x803A, 0, 3, 0);
-        func_800ADAC4(D_80208290, 4, 0x17, 0x22, 4, 0xFFFF);
-        func_800C1F70(D_80208290, 4, 0x17, 0x803A, 0, 3, 0);
+        gameTilemapFillRect(gameTextLayer0, 4, 5, 0x22, 4, 0xFFFF);
+        func_800C1F70(gameTextLayer0, 4, 5, 0x803A, 0, 3, 0);
+        gameTilemapFillRect(gameTextLayer0, 4, 0x17, 0x22, 4, 0xFFFF);
+        func_800C1F70(gameTextLayer0, 4, 0x17, 0x803A, 0, 3, 0);
         D_80122450 = 0;
         func_800AC384(0xB8);
         (*state)++;

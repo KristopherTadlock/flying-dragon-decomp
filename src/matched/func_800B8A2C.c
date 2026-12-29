@@ -14,9 +14,9 @@ void func_800B8A2C(void) {
     func_800B8990(2, 0x21, 3, D_8020C090);
     func_800B8990(4, 0x21, 3, D_8020C088);
     switch (D_8020C08C) {
-    case 0: func_800AEA3C(((char*)&D_80208290), 6, 6, D_8012C36C); break;
-    case 1: func_800AEA3C(((char*)&D_80208290), 6, 6, D_8012C378); break;
-    case 2: func_800AEA3C(((char*)&D_80208290), 6, 6, D_8012C384); break;
-    case 3: func_800AEA3C(((char*)&D_80208290), 6, 6, D_8012C390); break;
+    case 0: gameDrawGlyphStream(((char*)&gameTextLayer0), 6, 6, D_8012C36C); break;
+    case 1: gameDrawGlyphStream(((char*)&gameTextLayer0), 6, 6, D_8012C378); break;
+    case 2: gameDrawGlyphStream(((char*)&gameTextLayer0), 6, 6, D_8012C384); break;
+    case 3: gameDrawGlyphStream(((char*)&gameTextLayer0), 6, 6, D_8012C390); break;
     }
 }

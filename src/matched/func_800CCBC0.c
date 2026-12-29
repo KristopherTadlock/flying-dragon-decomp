@@ -9,5 +9,5 @@
 
 
 void func_800CCBC0(void) {
-    func_800C2300(((char*)&D_80208290), 4, 0x14, 2, 1, 0);
+    func_800C2300(((char*)&gameTextLayer0), 4, 0x14, 2, 1, 0);
 }

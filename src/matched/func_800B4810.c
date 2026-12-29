@@ -37,15 +37,15 @@ void func_800B4810(void) {
     }
     if ((D_8020C080 == 1 || D_8020C080 == 2 || D_8020C080 == 3) &&
         (D_8020C2DC == 1 || D_8020C2DC == 2)) {
-        func_800B7A08(6, 0x13, 3, I(p,0x98));
-        func_800B7A08(8, 0x13, 3, I(p,0x9C));
+        gameDrawDecimalNumber(6, 0x13, 3, I(p,0x98));
+        gameDrawDecimalNumber(8, 0x13, 3, I(p,0x9C));
         i = 0;
         if (B(p,0xF0) < 6) j = 0; else j = B(p,0xF0) - 5;
         k = j * 4;
         t = (Struct_8020B780*)((char*)p + k);
         do {
-            if (i == 0 && k == 0) func_800B7A08(4, i + 0x13, 3, I(t,0xA0));
-            else func_800B7A08(4, i + 0x14, 2, I(t,0xA0));
+            if (i == 0 && k == 0) gameDrawDecimalNumber(4, i + 0x13, 3, I(t,0xA0));
+            else gameDrawDecimalNumber(4, i + 0x14, 2, I(t,0xA0));
             i += 3;
             k += 4;
             t = (Struct_8020B780*)((char*)t + 4);

@@ -8,7 +8,7 @@ typedef float f32;
 typedef double f64;
 extern s32 D_8035EB58;
 extern s32 D_80355118[];
-extern char D_80208290[];
+extern char gameTextLayer0[];
 extern s32 *D_8016B320;
 extern char D_8DA420[];
 extern char D_8DA770[];
@@ -23,7 +23,7 @@ void func_80098A80(s32, s32);
 void gameWaitFrames(s32);
 void func_800A0374(s32);
 void func_800ADA54(char *);
-void func_800967CC(char *, s32, s32);
+void gameLzDecompress(char *, s32, s32);
 void func_80098E8C(void);
 void func_803289C4(void);
 void func_80328FEC(void);
@@ -40,9 +40,9 @@ void func_803287F4(s32 arg0) {
             func_800A0374(D_80355118[D_8035EB58]);
         } else {
             func_800AE02C();
-            func_800ADA54(D_80208290); if (D_8035EB58 == 0) { func_800967CC(D_8D7A00, *D_8016B320, (s32)D_8D7D10 - (s32)D_8D7A00);
+            func_800ADA54(gameTextLayer0); if (D_8035EB58 == 0) { gameLzDecompress(D_8D7A00, *D_8016B320, (s32)D_8D7D10 - (s32)D_8D7A00);
             } else {
-                func_800967CC(D_8DA420, *D_8016B320, (s32)D_8DA770 - (s32)D_8DA420);
+                gameLzDecompress(D_8DA420, *D_8016B320, (s32)D_8DA770 - (s32)D_8DA420);
             }
         }
     } else if (arg0 == 1) {

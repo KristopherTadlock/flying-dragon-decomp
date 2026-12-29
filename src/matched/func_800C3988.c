@@ -21,8 +21,8 @@ void func_800C3988(int arg0) {
     unsigned short *v1;
     D_8012A084 = 2;
     D_8020A72C = 0;
-    func_800AE8FC();
-    func_800ADA54(&D_80208290);
+    gameLoadFontChunk();
+    func_800ADA54(&gameTextLayer0);
     D_8013FCF4 = 1;
     if (D_8020C038 == 0) {
         a3 = D_8020FE80.unk15C;

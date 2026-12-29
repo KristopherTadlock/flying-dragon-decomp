@@ -3,7 +3,7 @@ typedef struct { char pad[0x10]; s32 f10; s32 f14; s32 f18; s32 f1C; } St;
 typedef struct { char pad[0x168]; s32 f168; } Big;
 extern St D_8035EBD0;
 extern Big D_8020FE80;
-extern s32 D_80208290;
+extern s32 gameTextLayer0;
 extern s32 D_8020FFE8;
 extern u8 D_8035ECCC[];
 extern u8 D_8035ED94[];
@@ -53,25 +53,25 @@ void func_80339824(void) {
     sum = func_8033A01C(1, D_8020FFE8 - 9, id1) + sum;
     sum = func_8033A01C(1, D_8020FFE8 - 9, id2) + sum;
     sum = func_8033A01C(1, D_8020FFE8 - 9, id3) + sum;
-    func_800C1F70(&D_80208290, 0x13, 0x10, D_80354D1C[func_80339D50(sum)], 2, 2, 0);
+    func_800C1F70(&gameTextLayer0, 0x13, 0x10, D_80354D1C[func_80339D50(sum)], 2, 2, 0);
     if (D_8035EAF8 != 0xFF) {
-        func_800C1F70(&D_80208290, 0x17, 0x10, D_8035EAF8 + 0xE000, 2, 1, 0);
+        func_800C1F70(&gameTextLayer0, 0x17, 0x10, D_8035EAF8 + 0xE000, 2, 1, 0);
     } else {
-        func_800C1F70(&D_80208290, 0x17, 0x10, 0x40A, 2, 2, 0);
+        func_800C1F70(&gameTextLayer0, 0x17, 0x10, 0x40A, 2, 2, 0);
     }
     if (D_8035EAFC != 0xFF) {
-        func_800C1F70(&D_80208290, 0x1B, 0x10, D_8035EAFC + 0xE000, 2, 1, 0);
+        func_800C1F70(&gameTextLayer0, 0x1B, 0x10, D_8035EAFC + 0xE000, 2, 1, 0);
     } else {
-        func_800C1F70(&D_80208290, 0x1B, 0x10, 0x40A, 2, 2, 0);
+        func_800C1F70(&gameTextLayer0, 0x1B, 0x10, 0x40A, 2, 2, 0);
     }
     if (D_8035EB00 != 0xFF) {
-        func_800C1F70(&D_80208290, 0x1F, 0x10, D_8035EB00 + 0xE000, 2, 1, 0);
+        func_800C1F70(&gameTextLayer0, 0x1F, 0x10, D_8035EB00 + 0xE000, 2, 1, 0);
     } else {
-        func_800C1F70(&D_80208290, 0x1F, 0x10, 0x40A, 2, 2, 0);
+        func_800C1F70(&gameTextLayer0, 0x1F, 0x10, 0x40A, 2, 2, 0);
     }
     if (D_8035EB04 != 0xFF) {
-        func_800C1F70(&D_80208290, 0x23, 0x10, D_8035EB04 + 0xE000, 2, 1, 0);
+        func_800C1F70(&gameTextLayer0, 0x23, 0x10, D_8035EB04 + 0xE000, 2, 1, 0);
     } else {
-        func_800C1F70(&D_80208290, 0x23, 0x10, 0x40A, 2, 2, 0);
+        func_800C1F70(&gameTextLayer0, 0x23, 0x10, 0x40A, 2, 2, 0);
     }
 }

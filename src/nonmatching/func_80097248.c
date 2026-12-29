@@ -4,20 +4,20 @@
  * Game code, no canonical name; semantics read from the asm.
  * void func_80097248(void)  (include/prototypes.h has it
  * unspecified; D_80122450 is a struct in include/globals.h, cast
- * to the asm's s16 view. func_800ACBFC is prototyped there with
+ * to the asm's s16 view. gameTilemapLayerInit is prototyped there with
  * s16 stack arguments but the asm stores full words, so it is
  * cast at the call.)
  *
  * One-time init guarded by D_8012249C: zeroes the two s16 at
  * D_80122450 and the word D_80122464, loads the 0x2920-byte
- * block at 0x637740 via func_800967CC(0x637740, 0, 0x2920),
+ * block at 0x637740 via gameLzDecompress(0x637740, 0, 0x2920),
  * passes its result with D_8013FA10, D_80122420, D_80122424 and
- * two 0x400 extents to func_800ACBFC, then sets D_8013FA24 = 1.
+ * two 0x400 extents to gameTilemapLayerInit, then sets D_8013FA24 = 1.
  * The 0x63xxxx addresses are literal in the asm (ROM offsets).
  */
 
-s32 func_800967CC(s32, s32, s32);
-void func_800ACBFC(char *, void *, s16, s16, s16, s16, s16, s16, s16, s16);
+s32 gameLzDecompress(s32, s32, s32);
+void gameTilemapLayerInit(char *, void *, s16, s16, s16, s16, s16, s16, s16, s16);
 
 #ifdef NON_MATCHING
 void func_80097248(void) {
@@ -28,8 +28,8 @@ void func_80097248(void) {
     ((s16 *)&D_80122450)[0] = 0;
     ((s16 *)&D_80122450)[1] = 0;
     D_80122464 = 0;
-    loaded = func_800967CC(0x637740, 0, 0x63A060 - 0x637740);
-    ((void (*)(char *, void *, s32, s32, s32, s32, s32, s32, s32, s32))func_800ACBFC)(
+    loaded = gameLzDecompress(0x637740, 0, 0x63A060 - 0x637740);
+    ((void (*)(char *, void *, s32, s32, s32, s32, s32, s32, s32, s32))gameTilemapLayerInit)(
         D_8013FA10, (void *)loaded, 0, 0, D_80122420, D_80122424, 0, 0, 0x400, 0x400);
     D_8013FA24 = 1;
 }

@@ -21,7 +21,7 @@ s32 func_800A6424(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void (*arg4)(), s32 (*
     D_8016B4B8[1] = arg1;
     D_8016B4B8[2] = arg2;
     func_800A2180(arg0 + 0x1EB, 6, 1, 0);
-    func_800AE8FC();
+    gameLoadFontChunk();
     D_802082BC = 1;
     D_802082A4 = 1;
     if (arg4 != 0) {
@@ -37,7 +37,7 @@ s32 func_800A6424(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void (*arg4)(), s32 (*
         }
         func_800A561C();
     }
-    func_800AE9E4();
+    gameUnloadFontChunk();
     func_80099650(0x11);
     func_80098E8C();
     if (arg3 != 0) {
@@ -45,7 +45,7 @@ s32 func_800A6424(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void (*arg4)(), s32 (*
         D_8016B4B8[1] = 0;
         D_8016B4B8[2] = 0;
         func_800A2180(0x1FF, 6, 1, 0);
-        func_800AE8FC();
+        gameLoadFontChunk();
         D_802082BC = 1;
         D_802082A4 = 1;
         if (arg6 != 0) {

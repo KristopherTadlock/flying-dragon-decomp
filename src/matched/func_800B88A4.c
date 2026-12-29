@@ -8,18 +8,18 @@
 
 void func_800B88A4(void) {
     if (D_8020C080 == 1) {
-        func_800AEA3C(&D_80208290, 10, 2, &D_8012AE5C);
+        gameDrawGlyphStream(&gameTextLayer0, 10, 2, &D_8012AE5C);
     }
     if (D_8020C080 == 2) {
-        func_800AEA3C(&D_80208290, 10, 2, &D_8012AE7C);
+        gameDrawGlyphStream(&gameTextLayer0, 10, 2, &D_8012AE7C);
     }
     if (D_8020C2DC != 3) {
         if (D_8020C2DC == 1) {
-            func_800AEA3C(&D_80208290, 2, 2, &D_8012C304);
+            gameDrawGlyphStream(&gameTextLayer0, 2, 2, &D_8012C304);
         }
         if (D_8020C2DC == 2) {
-            func_800AEA3C(&D_80208290, 2, 2, &D_8012C30C);
+            gameDrawGlyphStream(&gameTextLayer0, 2, 2, &D_8012C30C);
         }
-        func_800AEA3C(&D_80208290, 4, 4, &D_8012C2D4);
+        gameDrawGlyphStream(&gameTextLayer0, 4, 4, &D_8012C2D4);
     }
 }

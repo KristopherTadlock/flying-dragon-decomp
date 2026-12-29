@@ -6,8 +6,8 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 typedef double f64;
-extern s32 D_80208290;
-void func_800AEA3C(s32 *, s32, s32, u16 *);
+extern s32 gameTextLayer0;
+void gameDrawGlyphStream(s32 *, s32, s32, u16 *);
 void func_80367064(s32 arg0, s32 arg1, u16 *arg2, s32 arg3) {
     u16 buf[16];
     s32 i;
@@ -24,5 +24,5 @@ void func_80367064(s32 arg0, s32 arg1, u16 *arg2, s32 arg3) {
         arg2++;
     }
     buf[i] = 0xFFFC;
-    func_800AEA3C(&D_80208290, arg0, arg1, buf);
+    gameDrawGlyphStream(&gameTextLayer0, arg0, arg1, buf);
 }

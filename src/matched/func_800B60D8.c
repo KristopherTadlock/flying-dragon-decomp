@@ -18,5 +18,5 @@ void func_800B60D8(int a) {
         }
         D_8012AAE4.unk28 = a % 10 + 0xA9;
     }
-    func_800AEA3C(&D_80208290, 0xA, 0x18, &D_8012AAE4);
+    gameDrawGlyphStream(&gameTextLayer0, 0xA, 0x18, &D_8012AAE4);
 }

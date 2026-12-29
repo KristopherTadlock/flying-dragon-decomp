@@ -7,7 +7,7 @@ extern struct Elem D_8035E680[];
 extern struct Elem D_8035E6F8[];
 extern struct Elem D_8035E740[];
 extern struct Elem D_8035E758[];
-extern s32 D_80208290;
+extern s32 gameTextLayer0;
 extern s32 D_8016B358;
 extern s32 D_8016B188;
 extern s32 D_8016B340;
@@ -20,7 +20,7 @@ void func_8033B754(s32 arg0) {
     }
     for (i = 0; i < 40; i++) {
         if (D_8035E158[i].unk0 == 0) {
-            func_800AE038(&D_80208290, D_8035E158[i].f4, D_8035E158[i].f6, D_8035E158[i].f8, D_8035E158[i].fA, D_8035E158[i].fC, D_8035E158[i].fE, D_8035E158[i].f10, D_8035E158[i].f12, D_8035E158[i].f14, D_8035E158[i].f16);
+            func_800AE038(&gameTextLayer0, D_8035E158[i].f4, D_8035E158[i].f6, D_8035E158[i].f8, D_8035E158[i].fA, D_8035E158[i].fC, D_8035E158[i].fE, D_8035E158[i].f10, D_8035E158[i].f12, D_8035E158[i].f14, D_8035E158[i].f16);
         }
     }
     for (i = 0; i < 10; i++) {

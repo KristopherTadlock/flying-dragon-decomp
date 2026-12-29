@@ -8,7 +8,7 @@ typedef float f32;
 typedef double f64;
 typedef struct { u16 f0; u8 pad[16]; } Entry18;
 extern s32 D_8016B36C;
-extern s32 D_80208290;
+extern s32 gameTextLayer0;
 extern Entry18 D_802140CE[][100];
 extern u16 D_80354CEC[];
 extern s32 D_80355064;
@@ -54,15 +54,15 @@ void func_80349AC0(s32 arg0, s32 arg1) {
         func_8033B734(i);
         i++;
     } while (i != 0x40);
-    func_800C1F70(&D_80208290, 0xF, 0xC, 0xB5C, 4, 2, 0);
-    func_800C1F70(&D_80208290, 0x15, 0xC, 0x226, 2, 2, 0);
-    func_800C1F70(&D_80208290, 0x19, 0xC, 0x228, 2, 2, 0);
-    func_800C1F70(&D_80208290, 0x1D, 0xC, 0x22A, 2, 2, 0);
-    func_800C1F70(&D_80208290, 0x21, 0xC, 0x22C, 2, 2, 0);
-    func_800C1F70(&D_80208290, 3, 0xC, D_80354CEC[arg1], 0, 0, 0);
+    func_800C1F70(&gameTextLayer0, 0xF, 0xC, 0xB5C, 4, 2, 0);
+    func_800C1F70(&gameTextLayer0, 0x15, 0xC, 0x226, 2, 2, 0);
+    func_800C1F70(&gameTextLayer0, 0x19, 0xC, 0x228, 2, 2, 0);
+    func_800C1F70(&gameTextLayer0, 0x1D, 0xC, 0x22A, 2, 2, 0);
+    func_800C1F70(&gameTextLayer0, 0x21, 0xC, 0x22C, 2, 2, 0);
+    func_800C1F70(&gameTextLayer0, 3, 0xC, D_80354CEC[arg1], 0, 0, 0);
     func_80348A60(arg0, arg1);
     if (func_8033B49C(arg0, arg1) != 0) {
-        func_800C1F70(&D_80208290, 3, 3, 0x6B4, 2, 2, 0x9000);
+        func_800C1F70(&gameTextLayer0, 3, 3, 0x6B4, 2, 2, 0x9000);
     }
     func_8031F22C(2, arg1 + 9, 0, 0x87);
     func_80349410(arg0, 0, 1, arg1);
@@ -86,14 +86,14 @@ void func_80349AC0(s32 arg0, s32 arg1) {
     if (D_8035EBA0 != 0xFF) {
         D_8035EBA0 = D_802140CE[arg0][D_8035EBA0].f0;
     }
-    func_800C1F70(&D_80208290, 0xC, 0xE, 0x80EE, 0, 0, 0);
-    func_800C1F70(&D_80208290, 4, 0x10, 0x817F, 0, 0, 0);
-    func_800C1F70(&D_80208290, 7, 3, 0x232, 2, 2, 0);
-    func_800C1F70(&D_80208290, 7, 5, 0x22A, 2, 2, 0);
-    func_800C1F70(&D_80208290, 7, 7, 0x230, 2, 2, 0);
-    func_800C1F70(&D_80208290, 7, 9, 0x230, 2, 2, 0);
-    func_800C1F70(&D_80208290, 6, 1, 0x51E, 2, 2, 0);
-    func_800C1F70(&D_80208290, 0x24, 1, 0x520, 2, 2, 0);
+    func_800C1F70(&gameTextLayer0, 0xC, 0xE, 0x80EE, 0, 0, 0);
+    func_800C1F70(&gameTextLayer0, 4, 0x10, 0x817F, 0, 0, 0);
+    func_800C1F70(&gameTextLayer0, 7, 3, 0x232, 2, 2, 0);
+    func_800C1F70(&gameTextLayer0, 7, 5, 0x22A, 2, 2, 0);
+    func_800C1F70(&gameTextLayer0, 7, 7, 0x230, 2, 2, 0);
+    func_800C1F70(&gameTextLayer0, 7, 9, 0x230, 2, 2, 0);
+    func_800C1F70(&gameTextLayer0, 6, 1, 0x51E, 2, 2, 0);
+    func_800C1F70(&gameTextLayer0, 0x24, 1, 0x520, 2, 2, 0);
     func_8031F450();
     func_8034897C();
     func_8033B754(1);

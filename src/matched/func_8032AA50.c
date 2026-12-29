@@ -1,5 +1,5 @@
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef float f32; typedef double f64;
-extern s32 D_80208290;
+extern s32 gameTextLayer0;
 extern void **D_8016B320;
 extern s32 D_8016B36C;
 extern u8 D_8D7A00[];
@@ -9,7 +9,7 @@ s32 func_8032AD74(void);
 void func_803324C0(void *);
 void func_800AE02C(void);
 void func_800ADA54(void *);
-void func_800967CC(void *, void *, s32);
+void gameLzDecompress(void *, void *, s32);
 void func_803289C4(void);
 void func_8032953C(void);
 void func_800C1F70(void *, s32, s32, s32, s32, s32, s32);
@@ -20,13 +20,13 @@ void func_8032AA50(void) {
         func_803324C0(buf);
     }
     func_800AE02C();
-    func_800ADA54(&D_80208290); func_800967CC(D_8D7A00, *D_8016B320, D_8D7D10 - D_8D7A00);
+    func_800ADA54(&gameTextLayer0); gameLzDecompress(D_8D7A00, *D_8016B320, D_8D7D10 - D_8D7A00);
     D_8016B36C = 1;
     func_803289C4();
     func_8032953C();
-    func_800C1F70(&D_80208290, 4, 0x18, 0x8016, 0, 3, 0);
-    func_800C1F70(&D_80208290, 5, 0xD, 0x232, 2, 2, 0);
-    func_800C1F70(&D_80208290, 5, 0xF, 0x22A, 2, 2, 0);
-    func_800C1F70(&D_80208290, 5, 0x11, 0x230, 2, 2, 0);
-    func_800C1F70(&D_80208290, 5, 0x13, 0x230, 2, 2, 0);
+    func_800C1F70(&gameTextLayer0, 4, 0x18, 0x8016, 0, 3, 0);
+    func_800C1F70(&gameTextLayer0, 5, 0xD, 0x232, 2, 2, 0);
+    func_800C1F70(&gameTextLayer0, 5, 0xF, 0x22A, 2, 2, 0);
+    func_800C1F70(&gameTextLayer0, 5, 0x11, 0x230, 2, 2, 0);
+    func_800C1F70(&gameTextLayer0, 5, 0x13, 0x230, 2, 2, 0);
 }

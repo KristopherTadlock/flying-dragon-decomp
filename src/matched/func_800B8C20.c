@@ -41,9 +41,9 @@ int func_800B8C20(arg0, arg1, arg2)
         p[-1] = x;
     } while (i != 26);
     if (arg2 != 0) {
-        func_800AEA3C(&D_80208290, 6, arg1, buf);
+        gameDrawGlyphStream(&gameTextLayer0, 6, arg1, buf);
     } else {
-        func_800AEA3C(&D_802082A8, 6, arg1, buf);
+        gameDrawGlyphStream(&gameTextLayer1, 6, arg1, buf);
     }
     return 0;
 }

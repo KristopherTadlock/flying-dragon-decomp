@@ -26,8 +26,8 @@ void func_800B7DFC(int arg0) {
         *p = *src;
     }
     if ((D_8020FE80.unk54) != 0) {
-        func_800AEA3C(&D_80208290, 10, 26, buf);
+        gameDrawGlyphStream(&gameTextLayer0, 10, 26, buf);
     } else {
-        func_800AEA3C(&D_80208290, 10, 26, buf);
+        gameDrawGlyphStream(&gameTextLayer0, 10, 26, buf);
     }
 }

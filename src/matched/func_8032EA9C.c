@@ -10,7 +10,7 @@ typedef struct { u8 pad[0x10]; s32 *p; } Seg;
 extern s32 D_8013F97C;
 extern s32 D_8013F984;
 extern Seg D_8016B310;
-extern s32 D_80208290;
+extern s32 gameTextLayer0;
 extern s32 D_8020C038;
 extern s32 D_80355094;
 extern u16 D_803551D0[];
@@ -18,7 +18,7 @@ extern s32 D_8035EAE8;
 extern u8 D_8D6B10[];
 extern u8 D_8D6E00[];
 extern void gameWaitFrames(s32);
-extern s32 func_800967CC(u8 *, s32, s32);
+extern s32 gameLzDecompress(u8 *, s32, s32);
 extern void func_800AC384(s32);
 extern void func_800ADA54(s32 *);
 extern void func_800C1F70(s32 *, s32, s32, s32, s32, s32, s32);
@@ -32,7 +32,7 @@ s32 func_8032EA9C(void) {
     u8 *p;
     s32 buttons;
     s32 ret;
-    func_800ADA54(&D_80208290); func_800967CC(D_8D6B10, *D_8016B310.p, D_8D6E00 - D_8D6B10);
+    func_800ADA54(&gameTextLayer0); gameLzDecompress(D_8D6B10, *D_8016B310.p, D_8D6E00 - D_8D6B10);
     i = 0;
     p = (u8 *)*D_8016B310.p + 0x328;
     do {
@@ -41,23 +41,23 @@ s32 func_8032EA9C(void) {
         *(u16 *)(p - 2) = *(u16 *)(p + 0x9E);
         *(u16 *)(p + 0x9E) = *(u16 *)(p + 0x4E) = 0;
     } while (i < 0x16);
-    func_800C1F70(&D_80208290, 6, 4, 0x810B, 0, 0, 0x9000);
+    func_800C1F70(&gameTextLayer0, 6, 4, 0x810B, 0, 0, 0x9000);
     if (D_8020C038 == 0) {
-        func_800C1F70(&D_80208290, 0x1C, 3, 0x84C, 6, 4, 0);
+        func_800C1F70(&gameTextLayer0, 0x1C, 3, 0x84C, 6, 4, 0);
     } else {
-        func_800C1F70(&D_80208290, 0x1C, 3, 0x852, 6, 4, 0);
+        func_800C1F70(&gameTextLayer0, 0x1C, 3, 0x852, 6, 4, 0);
     }
     func_803303A8(D_8020C038, 1);
     func_8033048C();
-    func_800C1F70(&D_80208290, 6, 6, 0x80CC, 0, 0, 0);
-    func_800C1F70(&D_80208290, 0x11, 6, func_80336140(0x50, D_8020C038) + 0xE000, 3, 1, 0);
-    func_800C1F70(&D_80208290, 0x14, 6, 0x634, 1, 2, 0);
-    func_800C1F70(&D_80208290, 0x15, 6, 0xE064, 3, 0, 0x9000);
-    func_800C1F70(&D_80208290, 6, 8, 0x80CD, 0, 0, 0);
-    func_800C1F70(&D_80208290, 0x11, 8, func_80336140(0x51, D_8020C038) + 0xE000, 3, 1, 0);
-    func_800C1F70(&D_80208290, 0x14, 8, 0x634, 1, 2, 0);
-    func_800C1F70(&D_80208290, 0x15, 8, 0xE064, 3, 0, 0x9000);
-    func_800C1F70(&D_80208290, 4, 0x15, D_803551D0[D_8035EAE8], 0, 3, 0);
+    func_800C1F70(&gameTextLayer0, 6, 6, 0x80CC, 0, 0, 0);
+    func_800C1F70(&gameTextLayer0, 0x11, 6, func_80336140(0x50, D_8020C038) + 0xE000, 3, 1, 0);
+    func_800C1F70(&gameTextLayer0, 0x14, 6, 0x634, 1, 2, 0);
+    func_800C1F70(&gameTextLayer0, 0x15, 6, 0xE064, 3, 0, 0x9000);
+    func_800C1F70(&gameTextLayer0, 6, 8, 0x80CD, 0, 0, 0);
+    func_800C1F70(&gameTextLayer0, 0x11, 8, func_80336140(0x51, D_8020C038) + 0xE000, 3, 1, 0);
+    func_800C1F70(&gameTextLayer0, 0x14, 8, 0x634, 1, 2, 0);
+    func_800C1F70(&gameTextLayer0, 0x15, 8, 0xE064, 3, 0, 0x9000);
+    func_800C1F70(&gameTextLayer0, 4, 0x15, D_803551D0[D_8035EAE8], 0, 3, 0);
     func_80326CF4(&D_80355094, D_8035EAE8, 0);
     i = 0;
     while (1) {
@@ -96,7 +96,7 @@ s32 func_8032EA9C(void) {
             }
             func_80326CF4(&D_80355094, D_8035EAE8, 0);
             if (buttons != 0x80) {
-                func_800C1F70(&D_80208290, 4, 0x15, D_803551D0[D_8035EAE8], 0, 3, 0);
+                func_800C1F70(&gameTextLayer0, 4, 0x15, D_803551D0[D_8035EAE8], 0, 3, 0);
             }
         }
         i++;

@@ -21,10 +21,10 @@
 /* .data ROM 0x93EA0 (VRAM 0x801292A0), 25 lines; pointer array ROM 0x93F68
  * (VRAM 0x80129368), 26 entries, NULL-terminated, order[i] = &lines[i];
  * string literals ROM 0x9F7E0-0x9F950, NUL-terminated, zero-padded to
- * 4-byte alignment.  Consumer func_800A6ADC (docs/credits-descriptor.md). */
+ * 4-byte alignment.  Consumer gameCreditsEmitLines (docs/credits-descriptor.md). */
 typedef struct CreditsLine {
     u8 spawn_tick;      /* +0x0 schedule tick, strictly increasing */
-    u8 x;               /* +0x1 text column passed to func_800AEA3C */
+    u8 x;               /* +0x1 text column passed to gameDrawGlyphStream */
     u16 pad;            /* +0x2 always 0 */
     const char *text;   /* +0x4 */
 } CreditsLine;          /* 8 bytes on target */

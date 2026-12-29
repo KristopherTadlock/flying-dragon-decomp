@@ -21,5 +21,5 @@ void func_800B84AC(int arg0, int arg1, int arg2) {
         }
         *p = *src;
     }
-    func_800AEA3C(&D_80208290, arg0, arg1, buf);
+    gameDrawGlyphStream(&gameTextLayer0, arg0, arg1, buf);
 }

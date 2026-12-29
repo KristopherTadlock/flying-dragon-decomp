@@ -642,10 +642,10 @@ extern Struct_D_80200AFC D_80200AFC;                /* 1 decls; */
 extern Struct_D_80200D54 D_80200D54;                /* 1 decls; */
 extern char D_80200D60[];                           /* 1 decls; */
 extern char D_80207DE0[];                           /* 1 decls; */
-extern s32 D_80208290;                              /* 178 decls; conflicts: array-vs-scalar; */
+extern s32 gameTextLayer0;                              /* 178 decls; conflicts: array-vs-scalar; */
 extern s32 D_802082A0;                              /* 1 decls; */
 extern s32 D_802082A4;                              /* 42 decls; */
-extern Struct_D_802082A8 D_802082A8;                /* 18 decls; conflicts: array-vs-scalar,struct-vs-scalar/array-view; */
+extern Struct_D_802082A8 gameTextLayer1;                /* 18 decls; conflicts: array-vs-scalar,struct-vs-scalar/array-view; */
 extern s32 *D_802082B8;                             /* 1 decls; */
 extern s32 D_802082BC;                              /* 23 decls; conflicts: struct-vs-scalar/array-view; */
 extern s32 D_802082C0;                              /* 12 decls; */
@@ -756,8 +756,8 @@ extern void *D_802092A0;                            /* 1 decls; */
 extern void *D_802092B0;                            /* 3 decls; conflicts: pointer-vs-value; */
 extern s32 D_802092B4;                              /* 3 decls; conflicts: pointer-vs-value; */
 extern s32 D_802092B8;                              /* 2 decls; */
-extern s32 D_802092E0;                              /* 2 decls; */
-extern s32 D_802092E4;                              /* 2 decls; */
+extern s32 gameTextCursorX;                              /* 2 decls; */
+extern s32 gameTextCursorY;                              /* 2 decls; */
 extern s32 D_802092E8;                              /* 3 decls; */
 extern s32 D_802092EC;                              /* 3 decls; */
 extern s32 *D_802092F0;                             /* 1 decls; */

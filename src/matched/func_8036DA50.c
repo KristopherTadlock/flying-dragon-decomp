@@ -1,6 +1,6 @@
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef float f32; typedef double f64;
-extern s32 D_802082A8;
-extern s32 D_80208290;
+extern s32 gameTextLayer1;
+extern s32 gameTextLayer0;
 extern u16 D_80373B44;
 extern s32 D_8037286C;
 extern s32 D_802082BC;
@@ -12,7 +12,7 @@ extern void func_800A0374(s32);
 extern void func_80368574(s32, s32 *);
 extern void func_800ADA54(s32 *);
 extern void func_800C1F70(s32 *, s32, s32, s32, s32, s32, s32);
-extern void func_800AEA3C(s32 *, s32, s32, u16 *);
+extern void gameDrawGlyphStream(s32 *, s32, s32, u16 *);
 extern void func_800995AC(s32, s32);
 extern void func_800AC384(s32);
 extern void gameWaitFrames(s32);
@@ -23,21 +23,21 @@ s32 func_8036DA50(s32 arg0) {
     s32 var_v0;
     u32 var_s0;
     func_800A0374(0x20);
-    func_80368574(2, &D_802082A8);
-    func_800ADA54(&D_802082A8);
+    func_80368574(2, &gameTextLayer1);
+    func_800ADA54(&gameTextLayer1);
     switch (arg0) {
     case 0:
-        func_800C1F70(&D_802082A8, 3, 1, 0x104, 0xE, 1, 0);
-        func_800C1F70(&D_802082A8, 3, 2, 0x118, 0xE, 1, 0);
-        func_800C1F70(&D_802082A8, 3, 3, 0x12C, 0xE, 1, 0);
+        func_800C1F70(&gameTextLayer1, 3, 1, 0x104, 0xE, 1, 0);
+        func_800C1F70(&gameTextLayer1, 3, 2, 0x118, 0xE, 1, 0);
+        func_800C1F70(&gameTextLayer1, 3, 3, 0x12C, 0xE, 1, 0);
         break;
     case 1:
-        func_800C1F70(&D_802082A8, 3, 1, 0x140, 0xE, 1, 0);
-        func_800C1F70(&D_802082A8, 3, 2, 0x154, 0xE, 1, 0);
-        func_800C1F70(&D_802082A8, 3, 3, 0x168, 0xE, 1, 0);
+        func_800C1F70(&gameTextLayer1, 3, 1, 0x140, 0xE, 1, 0);
+        func_800C1F70(&gameTextLayer1, 3, 2, 0x154, 0xE, 1, 0);
+        func_800C1F70(&gameTextLayer1, 3, 3, 0x168, 0xE, 1, 0);
         break;
     }
-    func_800AEA3C(&D_80208290, 10, 10, &D_80373B44);
+    gameDrawGlyphStream(&gameTextLayer0, 10, 10, &D_80373B44);
     D_802082A4 = D_802082BC = D_8037286C = 1;
     func_800995AC(1, 12);
     var_s0 = 1;
@@ -63,7 +63,7 @@ s32 func_8036DA50(s32 arg0) {
         buf[2] = 0xFFFD;
         buf[3] = var_s0 == 0 ? 0xF3 : 0xFFFA;
         buf[4] = 0xFFFC;
-        func_800AEA3C(&D_80208290, 10, 14, buf);
+        gameDrawGlyphStream(&gameTextLayer0, 10, 14, buf);
         gameWaitFrames(1);
     }
     func_800AC384(0x1F);

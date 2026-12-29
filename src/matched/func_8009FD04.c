@@ -15,7 +15,7 @@ int func_8009FB30();                            /* extern */
 void * func_800ACC84();             /* extern */
 void * func_800ADEA8(); /* extern */
 void * func_800AE19C();               /* extern */
-void * func_800AE274();             /* extern */
+void * gameTilemapLayerRender();             /* extern */
 void osSetThreadPri();            /* extern */
 int osWritebackDCacheAll();                            /* extern */
 
@@ -72,7 +72,7 @@ void func_8009FD04(void) {
     sp44 = (D_801696CC * 0x58) + ((char*)&D_80148E08);
     func_8009CB00(3);
     if (D_802082A4 != 0) {
-        (*((void**)&D_801696C8)) = func_800AE274((*((void**)&D_801696C8)), ((char*)&D_80208290));
+        (*((void**)&D_801696C8)) = gameTilemapLayerRender((*((void**)&D_801696C8)), ((char*)&gameTextLayer0));
     }
     temp_v1 = (*((void**)&D_801696C8));
     (*((void**)&D_801696C8)) = temp_v1 + 8;
@@ -99,7 +99,7 @@ void func_8009FD04(void) {
             (*((void**)&D_801696C8)) = func_800ADEA8((*((void**)&D_801696C8)), D_80129F2C, (s16) (D_80208344 * 4), (s16) (D_80208346 * 4), (s32) D_80208348, (s32) D_8020834A, (s32) D_8020834C, (s32) D_8020834E, (s32) D_80208350, (s32) D_80208352, (s32) D_80208354, (s32) D_80208356);
         }
         if (D_802082BC != 0) {
-            (*((void**)&D_801696C8)) = func_800AE274((*((void**)&D_801696C8)), ((char*)&D_802082A8));
+            (*((void**)&D_801696C8)) = gameTilemapLayerRender((*((void**)&D_801696C8)), ((char*)&gameTextLayer1));
         }
         temp_v1 = (*((void**)&D_801696C8));
         (*((void**)&D_801696C8)) = temp_v1 + 8;

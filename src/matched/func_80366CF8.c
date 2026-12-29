@@ -3,7 +3,7 @@ typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef uns
 #define H(p,o) (*(u16 *)((u8 *)(p) + (o)))
 #define W(p,o) (*(s32 *)((u8 *)(p) + (o)))
 extern u8 D_80182000[];
-extern u8 D_80208290[];
+extern u8 gameTextLayer0[];
 extern s32 D_80372874;
 extern s32 D_80372878;
 extern s32 D_80372880;
@@ -13,7 +13,7 @@ extern s32 D_80373634[];
 extern s32 D_80373654[];
 extern s32 D_80376068;
 extern s32 func_800AC384();
-extern s32 func_800AEA3C();
+extern s32 gameDrawGlyphStream();
 extern s32 func_80367990();
 extern s32 func_80367DD0();
 
@@ -92,9 +92,9 @@ loop_11:
     if (temp_v0 & 0x8000) {
         func_800AC384(0x1F);
         if (D_80372878 == 0) {
-            func_800AEA3C(D_80208290, 4, 0x15, D_80373614[D_80372884[0]]);
+            gameDrawGlyphStream(gameTextLayer0, 4, 0x15, D_80373614[D_80372884[0]]);
         } else {
-            func_800AEA3C(D_80208290, 4, 0x15, D_80373634[D_80372884[1]]);
+            gameDrawGlyphStream(gameTextLayer0, 4, 0x15, D_80373634[D_80372884[1]]);
         }
     } else {
         func_800AC384(0xC9);

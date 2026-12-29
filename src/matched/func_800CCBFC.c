@@ -45,8 +45,8 @@ void func_800CCBFC(void) {
     gameWaitFrames(1);
     func_800AB9B4();
     func_80098E70(1);
-    func_800AE8FC();
-    func_800ADA54(&D_80208290);
+    gameLoadFontChunk();
+    func_800ADA54(&gameTextLayer0);
     D_802082A4 = D_802082BC = 1;
     func_800CCD38();
     do {

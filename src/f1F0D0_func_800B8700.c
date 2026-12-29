@@ -2,7 +2,7 @@
 #include "structs.h"
 #include "globals.h"
 #include "prototypes.h"
-void func_800AEA3C_func_800B8700(s32*, s32, s32, u16*);
+void gameDrawGlyphStream_func_800B8700(s32*, s32, s32, u16*);
 void func_800B86C0_func_800B8700();
 
 /* Converted wave180 w1 tranche 10: local typedefs/externs replaced by
@@ -49,18 +49,18 @@ void func_800B8700(int arg0) {
     }
     switch (v) {
     case 0:
-        func_800AEA3C_func_800B8700(&D_80208290, 0x11, 8, &D_8012AFE4);
+        gameDrawGlyphStream_func_800B8700(&gameTextLayer0, 0x11, 8, &D_8012AFE4);
         break;
     case 1:
-        func_800AEA3C_func_800B8700(&D_80208290, 0x11, 8, &D_8012B004);
+        gameDrawGlyphStream_func_800B8700(&gameTextLayer0, 0x11, 8, &D_8012B004);
         break;
     case 2:
-        func_800AEA3C_func_800B8700(&D_80208290, 0x11, 8, &D_8012B028);
+        gameDrawGlyphStream_func_800B8700(&gameTextLayer0, 0x11, 8, &D_8012B028);
         break;
     }
     if (flag == 0) {
-        func_800AEA3C_func_800B8700(&D_80208290, 9, 8, &D_8012AFC4);
+        gameDrawGlyphStream_func_800B8700(&gameTextLayer0, 9, 8, &D_8012AFC4);
     } else {
-        func_800AEA3C_func_800B8700(&D_80208290, 9, 8, &D_8012AFD4);
+        gameDrawGlyphStream_func_800B8700(&gameTextLayer0, 9, 8, &D_8012AFD4);
     }
 }

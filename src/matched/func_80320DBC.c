@@ -6,7 +6,7 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 typedef double f64;
-extern s32 D_80208290;
+extern s32 gameTextLayer0;
 extern s32 D_8020AAA4;
 extern s32 D_8020AAA8;
 extern s32 D_8020AAB0[];
@@ -29,7 +29,7 @@ s32 func_80320DBC(s32 arg0) {
             }
             D_8020AAA4--;
             D_8020AAB0[D_8020AAA4] = 0x80;
-            func_800C1F70(&D_80208290, 6, 0x10, D_80353258[D_8020AAA4], 0, 0, 0);
+            func_800C1F70(&gameTextLayer0, 6, 0x10, D_80353258[D_8020AAA4], 0, 0, 0);
         } else {
             result = 0xFF;
         }
@@ -40,7 +40,7 @@ s32 func_80320DBC(s32 arg0) {
         }
         D_8020AAA8--;
         D_8020AAC8[D_8020AAA8] = 0x80;
-        func_800C1F70(&D_80208290, 6, 0x18, D_80353258[D_8020AAA8], 0, 0, 0);
+        func_800C1F70(&gameTextLayer0, 6, 0x18, D_80353258[D_8020AAA8], 0, 0, 0);
     } else {
         result = 0xFF;
     }

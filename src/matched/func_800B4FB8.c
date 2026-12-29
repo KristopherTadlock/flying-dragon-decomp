@@ -31,14 +31,14 @@ void func_800B4FB8(s32 arg0) {
         func_800B3CD0(y, x, 2, v, 1);
         x += 2;
         if (arg0 != 0) {
-            func_800ADB80(((char*)&D_8016B500), x, y, c1);
+            gameTilemapSetCell(((char*)&D_8016B500), x, y, c1);
         }
         x += 1;
         v = (D_8020C060 / 60) % 60;
         func_800B3CD0(y, x, 2, v, 1);
         x += 2;
         if (arg0 != 0) {
-            func_800ADB80(((char*)&D_8016B500), x, y, c2);
+            gameTilemapSetCell(((char*)&D_8016B500), x, y, c2);
         }
         x += 1;
         v = (D_8020C060 % 60) * 0xA6 / 100;

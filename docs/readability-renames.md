@@ -280,3 +280,78 @@ and `make verify` byte-identical ROM
 (SHA-1 5472fe1dcaaacaecba8d1bed8eab4a2146e58665). Combined
 unchanged 1430/1862 C-matched (76.8%), 392424/843124 bytes
 (46.5%) + 39 asm-documented + 38 NON_MATCHING.
+
+## Wave189 tranche 5
+
+15 more functions and 7 globals renamed, same mechanism as
+wave184/185/187/188 (`docs/renames.json` is the map, now 286
+functions + 19 globals; inventory/registries/piece filenames keep
+address names). Selection: game text/data functions whose semantics
+the wave188 charset/font data work proved (`docs/data-charset-font.md`,
+`include/charset_font.h`, `docs/credits-descriptor.md`). All names are
+descriptive `game*` names, not claimed original.
+
+Matched: `func_800ACBC8` -> `gameTilemapDescRebase` (adds the
+descriptor base to its four section-offset words),
+`func_800ACBFC` -> `gameTilemapLayerInit` (stores eight s16
+parameters, rebases and installs the descriptor),
+`func_800ADAC4` -> `gameTilemapFillRect` (fills a cell rectangle
+through the layer descriptor), `func_800ADB80` ->
+`gameTilemapSetCell` (`cells[y*w+x] = value`, NULL descriptor
+returns NULL), `func_800AE8FC` -> `gameLoadFontChunk` (LZ-loads the
+font chunk, installs both text layers), `func_800AE9E4` ->
+`gameUnloadFontChunk` (clears layer enables, frees the chunk base
+at `D_802082A0`, nulls both descriptors), `func_800C34F8` ->
+`gameDrawNumberTiles` (signed decimal drawn as two-row digit tiles
+via `gameTilemapSetCell`), `func_800C2BA0` ->
+`gameLookupGlyphEntry` (key lookup in the two `D_8020FE80`
+glyph-entry tables, copies six glyph codes plus a `0xFF80`
+terminator; tentative — entry purpose beyond key/glyph shape is
+unproven).
+
+Unmatched: `func_800967CC` -> `gameLzDecompress` (headerless LZ
+chunk decompressor), `func_800AE274` -> `gameTilemapLayerRender`
+(`Gfx *` renderer over a layer descriptor),
+`func_800AEA3C` -> `gameDrawGlyphStream` (u16 glyph-code stream
+into a layer cell buffer), `func_800A6ADC` ->
+`gameCreditsEmitLines` (credits schedule consumer converting ASCII
+to glyph codes; tentative — exact per-call role beyond emitting due
+lines is unproven).
+
+NON_MATCHING: `func_800C3114` -> `gameDrawGlyphAtCursor` (emits one
+glyph at the text cursor and advances it by the glyph width class),
+`func_800B7A08` -> `gameDrawDecimalNumber` and `func_800B7B1C` ->
+`gameDrawHexNumber` (right-aligned decimal/hex glyph formatters).
+
+Globals: `D_80129B90` -> `gameGlyphTable` (460 `{kind, tile}`
+entries), `D_801292A0` -> `gameCreditsLines`, `D_80129368` ->
+`gameCreditsOrder`, `D_80208290` -> `gameTextLayer0`,
+`D_802082A8` -> `gameTextLayer1`, `D_802092E0` ->
+`gameTextCursorX`, `D_802092E4` -> `gameTextCursorY`.
+
+Remaining tentative libultra identifications were re-checked and
+left alone: the `__ull_rem` duplicate pair (`func_8010CD9C` /
+`func_8010CE40`, one canonical name cannot cover both),
+`func_8010CED8`/`func_8010CF08` (mul/divmod runtime helpers, exact
+canonical names still unverified), `func_80113A40` (Leo interrupt
+handler, no canonical name proven) and the rspboot microcode blobs
+(not CPU functions).
+
+Struct fields: `TilemapLayer` (unk0..unkE s16 parameters,
+desc +0x10, enabled +0x14, 0x18 bytes) and `GlyphEntryA`/
+`GlyphEntryB` (key/glyphs[6], 0x12/0x0E bytes) added to
+`include/structs.h` with proven offsets;
+`Struct_8020FE80.unk424E/unk505E` renamed `glyphEntriesA`/
+`glyphEntriesB`. `gameTilemapLayerInit`, `gameTilemapFillRect` and
+`gameLookupGlyphEntry` use the named fields (inline casts, no
+locals, to keep IDO codegen byte-identical); `gameTilemapSetCell`
+kept its offset form, the field form changed IDO scheduling
+(11 bytes differed).
+
+Verification (wave189): gen_src regenerated, `make split` clean,
+and `make verify` byte-identical ROM
+(SHA-1 5472fe1dcaaacaecba8d1bed8eab4a2146e58665). Combined
+unchanged by this tranche; integrated after wave189
+NON_MATCHING tranche6 + exact func_8031CC5C at
+1433/1862 C-matched (77.0%), 395192/843124 bytes
+(46.9%) + 39 asm-documented + 58 NON_MATCHING.

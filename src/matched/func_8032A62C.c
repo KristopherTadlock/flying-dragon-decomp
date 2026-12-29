@@ -9,14 +9,14 @@ typedef double f64;
 extern s32 D_8013F97C;
 extern s32 D_8013F984;
 extern s32 D_8016B310;
-extern s32 D_80208290;
+extern s32 gameTextLayer0;
 extern s32 D_8020C038;
 extern s32 D_80354FF4;
 extern u16 D_8035513C[];
 extern s32 D_8035E780;
 void gameWaitFrames(s32);
 void func_800AC384(s32);
-void func_800ADAC4(s32 *, s32, s32, s32, s32, s32);
+void gameTilemapFillRect(s32 *, s32, s32, s32, s32, s32);
 void func_800C1F70(s32 *, s32, s32, s32, s32, s32, s32);
 void func_8031F450(void);
 void func_80326CF4(s32 *, s32, s32);
@@ -25,13 +25,13 @@ s32 func_8032A62C(void) {
     s32 buttons;
     s32 result;
     func_803315A8(&D_8016B310, 3, 0xB, 0xB, 4, 0);
-    func_800ADAC4(&D_80208290, 3, 0xB, 0x14, 8, 0xFFFF);
+    gameTilemapFillRect(&gameTextLayer0, 3, 0xB, 0x14, 8, 0xFFFF);
     gameWaitFrames(0);
-    func_800C1F70(&D_80208290, 5, 0xB, 0x80EE, 0, 0, 0x9000);
-    func_800C1F70(&D_80208290, 5, 0xD, 0x80F2, 0, 0, 0);
-    func_800C1F70(&D_80208290, 5, 0xF, 0x80F3, 0, 0, 0);
-    func_800C1F70(&D_80208290, 5, 0x11, 0x8139, 0, 0, 0);
-    func_800C1F70(&D_80208290, 4, 0x17, D_8035513C[D_8035E780], 0, 3, 0);
+    func_800C1F70(&gameTextLayer0, 5, 0xB, 0x80EE, 0, 0, 0x9000);
+    func_800C1F70(&gameTextLayer0, 5, 0xD, 0x80F2, 0, 0, 0);
+    func_800C1F70(&gameTextLayer0, 5, 0xF, 0x80F3, 0, 0, 0);
+    func_800C1F70(&gameTextLayer0, 5, 0x11, 0x8139, 0, 0, 0);
+    func_800C1F70(&gameTextLayer0, 4, 0x17, D_8035513C[D_8035E780], 0, 3, 0);
     func_80326CF4(&D_80354FF4, D_8035E780, 0);
     func_8031F450();
     while (1) {
@@ -66,7 +66,7 @@ s32 func_8032A62C(void) {
                 D_8035E780++;
             }
             func_80326CF4(&D_80354FF4, D_8035E780, 0);
-            func_800C1F70(&D_80208290, 4, 0x17, D_8035513C[D_8035E780], 0, 3, 0);
+            func_800C1F70(&gameTextLayer0, 4, 0x17, D_8035513C[D_8035E780], 0, 3, 0);
         }
         func_80326CF4(&D_80354FF4, D_8035E780, 0);
         func_8031F450();

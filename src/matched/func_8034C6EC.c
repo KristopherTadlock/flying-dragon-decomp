@@ -11,7 +11,7 @@ typedef struct { char pad[0x5FC]; s16 f5FC; s16 f5FE; } Big;
 extern s32 D_8035ACF4;
 extern s32 D_802092FC;
 extern s32 D_80209170;
-extern char D_80208290[];
+extern char gameTextLayer0[];
 extern Big D_8035E158;
 extern s32 D_8020C2C8;
 extern s32 D_8035ACF0;
@@ -46,12 +46,12 @@ void func_8034C6EC(void) {
         }
         gameWaitFrames(1);
         func_800AB9B4();
-        func_800C2270(D_80208290, 4, 0x14, 0xC13C, 0xB);
+        func_800C2270(gameTextLayer0, 4, 0x14, 0xC13C, 0xB);
         func_8033E048(D_802092FC, 0x80, 0x50, 0x3F);
         D_8035E158.f5FC = 0x400;
         D_8035E158.f5FE = 0x400;
     } else {
-        func_800C2270(D_80208290, 4, 0x14, 0xC13D, 0xB);
+        func_800C2270(gameTextLayer0, 4, 0x14, 0xC13D, 0xB);
         func_8033E048(D_80209170, 0x80, 0x50, 0x3F);
         D_8035E158.f5FC = 0x400;
         D_8035E158.f5FE = 0x400;

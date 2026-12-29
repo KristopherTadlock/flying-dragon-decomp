@@ -194,6 +194,68 @@ typedef struct OSContStatus {
     u8 errno_;                        /* +0x3 (errno is a macro) */
 } OSContStatus;
 
+/* Tilemap descriptor (wave188 data work; also in charset_font.h for
+ * the data tools -- do not include both headers in one TU). */
+typedef struct TilemapDesc {
+    u16 *cells;         /* +0x00, w*h cells */
+    void *unk4;         /* +0x04 */
+    u16 *palette;       /* +0x08 */
+    u8 *texture;        /* +0x0C */
+    u16 format;         /* +0x10 */
+    u16 unk12;          /* +0x12, low 2 bits used by the renderer */
+    u8 w;               /* +0x14, cells (0 = 0x100) */
+    u8 h;               /* +0x15 */
+    u8 tile_w;          /* +0x16, pixels (0 = 0x100) */
+    u8 tile_h;          /* +0x17 */
+} TilemapDesc;          /* 0x18 bytes */
+
+/* Tilemap layer state (wave189): the 0x18-byte object
+ * gameTilemapLayerInit fills and gameTilemapLayerRender /
+ * gameDrawGlyphStream / gameTilemapSetCell / gameTilemapFillRect
+ * consume.  gameTextLayer0/gameTextLayer1 are the two font layers;
+ * their +0x14 words are the separate globals D_802082A4/D_802082BC
+ * (render-enable flags, cleared by gameLoadFontChunk and
+ * gameUnloadFontChunk, tested before rendering each layer), and
+ * gameTextLayer0's desc word is D_802082A0 (the font chunk base
+ * gameUnloadFontChunk frees).  The eight s16 parameters are stored
+ * verbatim by gameTilemapLayerInit (font-layer callers pass
+ * 0,0,D_80122420,D_80122424,0,0,0x400,0x400); only desc/enabled
+ * are proven, so the s16s keep offset names. */
+typedef struct TilemapLayer {
+    s16 unk0;           /* +0x00 */
+    s16 unk2;           /* +0x02 */
+    s16 unk4;           /* +0x04 */
+    s16 unk6;           /* +0x06 */
+    s16 unk8;           /* +0x08 */
+    s16 unkA;           /* +0x0A */
+    s16 unkC;           /* +0x0C */
+    s16 unkE;           /* +0x0E */
+    TilemapDesc *desc;  /* +0x10, NULL = no chunk installed */
+    s32 enabled;        /* +0x14, render-enable flag */
+} TilemapLayer;         /* 0x18 bytes on the 32-bit target */
+FD_STATIC_ASSERT(fd_assert_tilemap_layer_size,
+                 sizeof(TilemapLayer) == 0x18 || sizeof(void *) != 4);
+
+/* Keyed glyph-entry tables inside the D_8020FE80 game-state blob
+ * (wave189, from matched gameLookupGlyphEntry): two banks (indexed
+ * by D_8020C038) of 100 entries at +0x424E (18-byte entries) and
+ * +0x505E (14-byte entries); a key match copies the entry's six
+ * glyph codes out and appends a 0xFF80 terminator.  Entry purpose
+ * beyond the key/glyph shape is not proven. */
+typedef struct GlyphEntryA {
+    u16 key;            /* +0x00 */
+    u16 unk2;           /* +0x02 */
+    u16 glyphs[6];      /* +0x04 */
+    u16 unk10;          /* +0x10 */
+} GlyphEntryA;          /* 0x12 bytes */
+typedef struct GlyphEntryB {
+    u16 key;            /* +0x00 */
+    u16 glyphs[6];      /* +0x02 */
+} GlyphEntryB;          /* 0x0E bytes */
+FD_STATIC_ASSERT(fd_assert_glyph_entry_a_size, sizeof(GlyphEntryA) == 0x12);
+FD_STATIC_ASSERT(fd_assert_glyph_entry_b_size, sizeof(GlyphEntryB) == 0x0E);
+
+
 /* ==== Struct_801224C0: D_801224C0 (pointer variable, heap) ====
    D_801224C0 is a pointer to 2 heap elements (func_800DC350: AD5C=base+arg0, AD6C=base+arg1; stride 0x2D8 from /0x2D8 index math and +0x2D8 second-element access)
    anchors ['D_801224C0', 'D_8020AD5C', 'D_8020AD6C'], 565 field obs (375 accessed), 25 folded from 2nd element, 97 fields kept, 8 demoted overlaps, 22 offset conflicts */
@@ -965,8 +1027,8 @@ typedef struct Struct_8020FE80 {
     u16 unk2E5E[2][11][100];          /* +0x2E5E */ /* 2 obs */
     u8 unk3F8E[0x84];                 /* +0x3F8E */ /* Y[2, 11], 11 obs */
     u8 pad_4012[0x23C];
-    u8 unk424E[0xE10];                /* +0x424E */ /* A[2, 100], 19 obs */
-    u8 unk505E[0xAF0];                /* +0x505E */ /* B[2, 100], 15 obs */
+    u8 glyphEntriesA[0xE10];          /* +0x424E, GlyphEntryA[2][100] */ /* A[2, 100], 19 obs */
+    u8 glyphEntriesB[0xAF0];          /* +0x505E, GlyphEntryB[2][100] */ /* B[2, 100], 15 obs */
     u8 unk5B4E[2][11][15];            /* +0x5B4E */ /* 9 obs */
     s32 unk5C98[2][7];                /* +0x5C98 */ /* 3 obs */
 } Struct_8020FE80; /* emitted size 0x5CD0, lower bound only */
@@ -1677,7 +1739,7 @@ typedef struct Struct_D_80200D54 {
     s32 unk10;                        /* +0x10 */ /* 1 obs */
 } Struct_D_80200D54; /* emitted size 0x14, lower bound only */
 
-/* D_802082A8: 3 field obs, 0 offset conflicts */
+/* gameTextLayer1: 3 field obs, 0 offset conflicts */
 typedef struct Struct_D_802082A8 {
     u8 pad_0[0xA];
     s16 unkA;                         /* +0xA */ /* 2 obs */

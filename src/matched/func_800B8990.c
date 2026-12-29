@@ -9,7 +9,7 @@
 
 void func_800B8990(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 n;
-    func_800ADAC4(&D_80208290, arg1, arg0, arg2, 2, 0xFFFF);
+    gameTilemapFillRect(&gameTextLayer0, arg1, arg0, arg2, 2, 0xFFFF);
     if (arg3 < 0) {
         arg3 = 0;
     }
@@ -20,5 +20,5 @@ void func_800B8990(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     } else {
         n = 3;
     }
-    func_800B7A08(arg0, arg1 + arg2 - n, n, arg3);
+    gameDrawDecimalNumber(arg0, arg1 + arg2 - n, n, arg3);
 }

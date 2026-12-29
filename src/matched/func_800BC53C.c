@@ -6,4 +6,4 @@
 #include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
 
-void func_800BC53C(void) { func_800C2300(&D_80208290, 4, 0x14, 2, 0xC, 0); }
+void func_800BC53C(void) { func_800C2300(&gameTextLayer0, 4, 0x14, 2, 0xC, 0); }

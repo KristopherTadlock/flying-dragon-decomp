@@ -9,7 +9,7 @@ extern A *D_80375D48[];
 extern s32 D_80373998[][2];
 s32 func_80368574(s32, void *);
 void *func_80122324(s32);
-s32 func_800967CC(s32, s32, s32);
+s32 gameLzDecompress(s32, s32, s32);
 void func_80367E4C(void) {
     s32 i;
     A *a;
@@ -27,7 +27,7 @@ void func_80367E4C(void) {
         *b = *D_80375CF8.f10;
         a->f10 = b;
         a->f10->f0 = func_80122324(0x258);
-        func_800967CC(D_80373998[i][0] | 0, (s32)a->f10->f0, D_80373998[i][1] - D_80373998[i][0]);
+        gameLzDecompress(D_80373998[i][0] | 0, (s32)a->f10->f0, D_80373998[i][1] - D_80373998[i][0]);
         D_80375D28[i] = a;
         if (i != 7) {
             a->fA = 8;

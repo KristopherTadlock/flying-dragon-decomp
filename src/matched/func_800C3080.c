@@ -13,7 +13,7 @@ s32 func_800C3080(s32 arg0, u16 arg1, s32 arg2) {
         D_802092E8 = 0;
     }
     if (D_802092E8 == 0) {
-        func_800C3114(arg0, x, arg2);
+        gameDrawGlyphAtCursor(arg0, x, arg2);
         return 1;
     }
     D_802092E8--;

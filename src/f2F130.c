@@ -4,7 +4,7 @@
 #include "prototypes.h"
 void func_800C2270_func_800C4AA8(s32, s32, s32, s32, s32);
 s32 gameWaitFrames_func_800C4EBC();
-void func_800AE9E4_func_800C4EBC(void);
+void gameUnloadFontChunk_func_800C4EBC(void);
 void func_800C559C_func_800C4EBC(s32, s32);
 void func_800C65D0_func_800C4EBC(void);
 
@@ -189,7 +189,7 @@ void func_800C4A1C(int arg0) {
 
   
 void func_800C4AA8(s32 arg0, s32 arg1) {
-    func_800C2270_func_800C4AA8(((char*)&D_80208290), 4, 0x14, arg0, 0);
+    func_800C2270_func_800C4AA8(((char*)&gameTextLayer0), 4, 0x14, arg0, 0);
     D_8020A730 = 4; D_8020A734 = 0x14; D_8020A738 = 2; D_8020A73C = 0;
     D_8020A740 = 0; D_8020A744 = arg1;
     if ((D_8020C038 == 0 ? D_8013F974 : D_8013F980) & 0x1000) D_8020A72C = 1;
@@ -199,7 +199,7 @@ void func_800C4AA8(s32 arg0, s32 arg1) {
    shared headers; local prototypes kept (prototypes.h not adopted). */
 
 void gameWaitFrames_func_800C4B54(int);
-void func_800AE9E4_func_800C4B54(void);
+void gameUnloadFontChunk_func_800C4B54(void);
 int func_800C2300_func_800C4B54(int *, int, int, int, int, int);
 void func_800C4D24_func_800C4B54(int, int);
 void func_800FF440_func_800C4B54(void);
@@ -215,7 +215,7 @@ void func_800C4B54_func_800C4B54(int arg0, int arg1, int arg2) {
             } else {
                 gameWaitFrames_func_800C4B54(1);
             }
-            if (func_800C2300_func_800C4B54(&D_80208290, D_8020A730, D_8020A734, D_8020A738, D_8020A73C, D_8020A740) != 0) {
+            if (func_800C2300_func_800C4B54(&gameTextLayer0, D_8020A730, D_8020A734, D_8020A738, D_8020A73C, D_8020A740) != 0) {
                 break;
             }
             if ((D_8020C038 == 0 ? D_8013F974 : D_8013F980) & 0x1000) {
@@ -225,7 +225,7 @@ void func_800C4B54_func_800C4B54(int arg0, int arg1, int arg2) {
         }
     }
     if (D_8020A744 != 0) {
-        func_800AE9E4_func_800C4B54();
+        gameUnloadFontChunk_func_800C4B54();
     }
     D_802082BC = 0;
     D_802082A4 = 0;
@@ -302,7 +302,7 @@ void func_800C4EBC(int arg0, int arg1, int arg2) {
         gameWaitFrames_func_800C4EBC(1);
         switch (state) {
         case 0:
-            if (func_800C2300(((char*)&D_80208290), (*((s32*)((char*)(&D_8020A730)))), D_8020A734, D_8020A738, D_8020A73C, D_8020A740) != 0) {
+            if (func_800C2300(((char*)&gameTextLayer0), (*((s32*)((char*)(&D_8020A730)))), D_8020A734, D_8020A738, D_8020A73C, D_8020A740) != 0) {
                 state++;
             }
             break;
@@ -319,7 +319,7 @@ void func_800C4EBC(int arg0, int arg1, int arg2) {
         }
     }
     if (D_8020A744 != 0) {
-        func_800AE9E4_func_800C4EBC();
+        gameUnloadFontChunk_func_800C4EBC();
     }
     (*((s32*)((char*)(&D_802082BC)))) = 0;
     D_802082A4 = 0;

@@ -9,7 +9,7 @@
 int func_800BF84C(void) {
     int r = 0;
     if (D_80209184 == 0) {
-        r = func_800C2300(&D_80208290, 4, 4, 2, 0xD, 0);
+        r = func_800C2300(&gameTextLayer0, 4, 4, 2, 0xD, 0);
     }
     if (r != 0) {
         D_80209184 = 1;

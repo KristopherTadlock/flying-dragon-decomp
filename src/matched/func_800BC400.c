@@ -21,5 +21,5 @@ void func_800BC400(void) {
     gameWaitFrames(1);
     func_800AB9B4();
     y = D_8012C4C4[(*((s32*)((char*)(((char*)&D_8012C3C4+(x)*12)))))];
-    func_800C2270(((char*)&D_80208290), 4, 0x14, y + 0xC000, 0xC);
+    func_800C2270(((char*)&gameTextLayer0), 4, 0x14, y + 0xC000, 0xC);
 }

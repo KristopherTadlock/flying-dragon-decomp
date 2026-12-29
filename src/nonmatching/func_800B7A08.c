@@ -2,8 +2,8 @@
  * Best known diff: none recorded (not in docs/near-misses.md).
  *
  * Game code, no canonical name; semantics read from the asm.
- * void func_800B7A08(s32 x, s32 y, s32 width, s32 value)
- * (matches include/prototypes.h; D_80208290 is s32 in
+ * void gameDrawDecimalNumber(s32 x, s32 y, s32 width, s32 value)
+ * (matches include/prototypes.h; gameTextLayer0 is s32 in
  * include/globals.h, its address is cast at the call.)
  *
  * Formats value in decimal into a stack s16 glyph buffer:
@@ -12,18 +12,18 @@
  * (glyph 0xB4 + ((value % 10) & 0xFF), so negative remainders
  * keep the asm's byte masking) are written right-aligned,
  * at most width of them. Draws via
- * func_800AEA3C(&D_80208290, y, x, buf) -- note x/y swap.
+ * gameDrawGlyphStream(&gameTextLayer0, y, x, buf) -- note x/y swap.
  * Negative width: asm skips fill/digits, terminator at buf[0].
  */
 
 #ifdef NON_MATCHING
-void func_800B7A08(s32 x, s32 y, s32 width, s32 value) {
+void gameDrawDecimalNumber(s32 x, s32 y, s32 width, s32 value) {
     s16 buf[11];
     s32 i;
     s32 pos;
     if (width < 0) {
         buf[0] = (s16)0xFFFC;
-        func_800AEA3C((s32 *)&D_80208290, y, x, (u16 *)buf);
+        gameDrawGlyphStream((s32 *)&gameTextLayer0, y, x, (u16 *)buf);
         return;
     }
     if (width == 0 || width >= 11) {
@@ -41,8 +41,8 @@ void func_800B7A08(s32 x, s32 y, s32 width, s32 value) {
             break;
         }
     }
-    func_800AEA3C((s32 *)&D_80208290, y, x, (u16 *)buf);
+    gameDrawGlyphStream((s32 *)&gameTextLayer0, y, x, (u16 *)buf);
 }
 #else
-#pragma GLOBAL_ASM("asm/nonmatchings/f1F0D0/func_800B7A08.s")
+#pragma GLOBAL_ASM("asm/nonmatchings/f1F0D0/gameDrawDecimalNumber.s")
 #endif

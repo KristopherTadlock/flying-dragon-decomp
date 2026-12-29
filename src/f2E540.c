@@ -5,7 +5,7 @@
 void func_800C3988_func_800C3940();
 void func_80097880_func_800C3988(void);
 void func_800ADA54_func_800C3988(char*);
-void func_800AE8FC_func_800C3988(void);
+void gameLoadFontChunk_func_800C3988(void);
 void func_800C3C50_func_800C3988(s32, s32);
 void func_800C443C_func_800C3988(s32, s32);
 void func_800C4AA8_func_800C3988(s32, s32);
@@ -36,8 +36,8 @@ void func_800C3988(int arg0) {
     unsigned short *v1;
     D_8012A084 = 2;
     D_8020A72C = 0;
-    func_800AE8FC_func_800C3988();
-    func_800ADA54_func_800C3988(&D_80208290);
+    gameLoadFontChunk_func_800C3988();
+    func_800ADA54_func_800C3988(&gameTextLayer0);
     D_8013FCF4 = 1;
     if (D_8020C038 == 0) {
         a3 = D_8020FE80.unk15C;

@@ -12,19 +12,19 @@ void func_8036C470(void) {}
 #pragma GLOBAL_ASM("asm/nonmatchings/ov0_F406C/func_8036C478.s")
 
        
-extern s32 D_80208290_func_8036C85C;
-void func_800ADB80_func_8036C85C(s32 *, s32, s32, s32);
+extern s32 gameTextLayer0_func_8036C85C;
+void gameTilemapSetCell_func_8036C85C(s32 *, s32, s32, s32);
 void func_8036C85C(s32 arg0, s32 arg1, s32 arg2) {
     if (arg2) {
-        func_800ADB80_func_8036C85C(&D_80208290_func_8036C85C, arg0, arg1, 0x520);
-        func_800ADB80_func_8036C85C(&D_80208290_func_8036C85C, arg0 + 1, arg1, 0x521);
-        func_800ADB80_func_8036C85C(&D_80208290_func_8036C85C, arg0, arg1 + 1, 0x560);
-        func_800ADB80_func_8036C85C(&D_80208290_func_8036C85C, arg0 + 1, arg1 + 1, 0x561);
+        gameTilemapSetCell_func_8036C85C(&gameTextLayer0_func_8036C85C, arg0, arg1, 0x520);
+        gameTilemapSetCell_func_8036C85C(&gameTextLayer0_func_8036C85C, arg0 + 1, arg1, 0x521);
+        gameTilemapSetCell_func_8036C85C(&gameTextLayer0_func_8036C85C, arg0, arg1 + 1, 0x560);
+        gameTilemapSetCell_func_8036C85C(&gameTextLayer0_func_8036C85C, arg0 + 1, arg1 + 1, 0x561);
     } else {
-        func_800ADB80_func_8036C85C(&D_80208290_func_8036C85C, arg0, arg1, 0xFFFF);
-        func_800ADB80_func_8036C85C(&D_80208290_func_8036C85C, arg0 + 1, arg1, 0xFFFF);
-        func_800ADB80_func_8036C85C(&D_80208290_func_8036C85C, arg0, arg1 + 1, 0xFFFF);
-        func_800ADB80_func_8036C85C(&D_80208290_func_8036C85C, arg0 + 1, arg1 + 1, 0xFFFF);
+        gameTilemapSetCell_func_8036C85C(&gameTextLayer0_func_8036C85C, arg0, arg1, 0xFFFF);
+        gameTilemapSetCell_func_8036C85C(&gameTextLayer0_func_8036C85C, arg0 + 1, arg1, 0xFFFF);
+        gameTilemapSetCell_func_8036C85C(&gameTextLayer0_func_8036C85C, arg0, arg1 + 1, 0xFFFF);
+        gameTilemapSetCell_func_8036C85C(&gameTextLayer0_func_8036C85C, arg0 + 1, arg1 + 1, 0xFFFF);
     }
 }
 

@@ -12,8 +12,8 @@ struct Mid { u8 pad[0x10]; struct Inner *unk10; };
 struct State { struct Mid *unk0; s32 unk4; };
 extern struct Range D_8035297C[];
 s32 func_80122324(s32);
-s32 func_800967CC(s32, s32, s32);
-void func_800ACBFC(struct Mid *, void *, s16, s16, s16, s16, s16, s16, s16, s16);
+s32 gameLzDecompress(s32, s32, s32);
+void gameTilemapLayerInit(struct Mid *, void *, s16, s16, s16, s16, s16, s16, s16, s16);
 void func_8031B510(s32 arg0, struct Mid **arg1, s32 arg2, struct State *arg3) {
     s32 i;
     struct Mid *mid;
@@ -31,8 +31,8 @@ void func_8031B510(s32 arg0, struct Mid **arg1, s32 arg2, struct State *arg3) {
     mid = &arg3->unk0[arg3->unk4];
     i = (s32)arg3->unk0 + arg3->unk4 * 0x8278 + 0x28;
     arg3->unk4 = (arg3->unk4 + 1) & 1;
-    func_800967CC(start, i, diff);
-    func_800ACBFC(mid, (void *)i, 0, 0, 0, 0, 0, 0, 0x400, 0x400);
+    gameLzDecompress(start, i, diff);
+    gameTilemapLayerInit(mid, (void *)i, 0, 0, 0, 0, 0, 0, 0x400, 0x400);
     if (arg0 < 9 || arg0 == 20) {
         if (arg2 != 0) {
             p = mid->unk10->unk8;

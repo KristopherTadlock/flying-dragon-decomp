@@ -12,7 +12,7 @@
 
 void func_800B7994(void) {
     if (D_8020C080 == 1 || D_8020C080 == 2) {
-        func_800AEA3C(((char*)&D_80208290), 4, 0x18, D_8012AE9C);
+        gameDrawGlyphStream(((char*)&gameTextLayer0), 4, 0x18, D_8012AE9C);
     }
     D_8020C2DC = 0;
     D_8016B514 = 1;

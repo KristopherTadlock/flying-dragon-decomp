@@ -6,13 +6,13 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 typedef double f64;
-extern s32 D_80208290;
+extern s32 gameTextLayer0;
 extern s32 D_8035EB08;
 extern s32 D_8035EB0C;
 extern s32 D_8035EB30;
 extern s32 D_8035EB34;
 extern void func_800AC384(s32);
-extern void func_800ADAC4(s32 *, s32, s32, s32, s32, s32);
+extern void gameTilemapFillRect(s32 *, s32, s32, s32, s32, s32);
 extern void func_800C1F70(s32 *, s32, s32, s32, s32, s32, s32);
 s32 func_8032DD40(s32 arg0, s32 arg1)
 {
@@ -27,17 +27,17 @@ s32 func_8032DD40(s32 arg0, s32 arg1)
     }
     if (v == 6) {
         if (arg0 == 0) {
-            func_800ADAC4(&D_80208290, 4, 5, 0x20, 4, 0xFFFF);
-            func_800C1F70(&D_80208290, 4, 5, 0x8038, 0, 3, 0);
-            func_800C1F70(&D_80208290, 0x20, 5, 0x80BF, 0, 0, 0);
-            func_800C1F70(&D_80208290, 0x20, 7, 0x80C0, 0, 0, 0);
+            gameTilemapFillRect(&gameTextLayer0, 4, 5, 0x20, 4, 0xFFFF);
+            func_800C1F70(&gameTextLayer0, 4, 5, 0x8038, 0, 3, 0);
+            func_800C1F70(&gameTextLayer0, 0x20, 5, 0x80BF, 0, 0, 0);
+            func_800C1F70(&gameTextLayer0, 0x20, 7, 0x80C0, 0, 0, 0);
             D_8035EB30 = 0;
             D_8035EB08 += 1;
         } else {
-            func_800ADAC4(&D_80208290, 4, 0x17, 0x20, 4, 0xFFFF);
-            func_800C1F70(&D_80208290, 4, 0x17, 0x8037, 0, 3, 0);
-            func_800C1F70(&D_80208290, 0x20, 0x17, 0x80BF, 0, 0, 0);
-            func_800C1F70(&D_80208290, 0x20, 0x19, 0x80C0, 0, 0, 0);
+            gameTilemapFillRect(&gameTextLayer0, 4, 0x17, 0x20, 4, 0xFFFF);
+            func_800C1F70(&gameTextLayer0, 4, 0x17, 0x8037, 0, 3, 0);
+            func_800C1F70(&gameTextLayer0, 0x20, 0x17, 0x80BF, 0, 0, 0);
+            func_800C1F70(&gameTextLayer0, 0x20, 0x19, 0x80C0, 0, 0, 0);
             D_8035EB34 = 0;
             D_8035EB0C += 1;
         }

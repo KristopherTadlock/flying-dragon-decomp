@@ -3,7 +3,7 @@ typedef signed char s8;typedef unsigned char u8;typedef short s16;typedef unsign
 extern s32 D_8035E148;
 extern s32 D_802082A4;
 void func_80099650(s32);
-void func_800AE9E4(void);
+void gameUnloadFontChunk(void);
 void func_800AE02C(void);
 void func_80098A80(s32, s32);
 void gameWaitFrames(s32);
@@ -23,7 +23,7 @@ void func_8033DEA0(s32 arg0, s32 arg1) {
     D_8035E148 = arg1;
     func_80099650(0x30);
     D_802082A4 = 0;
-    func_800AE9E4();
+    gameUnloadFontChunk();
     func_800AE02C();
     func_80098A80(0, 0);
     gameWaitFrames(1);

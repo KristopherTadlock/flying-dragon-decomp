@@ -52,7 +52,7 @@ void func_800B4528(void) {
         (*((s16*)((char*)(((char*)&D_8020B780+(0)*1412))+0x30))) = (*((s16*)((char*)(((char*)&D_8020B780+(0)*1412))+0x48C)));
         func_800B4810();
         if (D_8020C080 == 1) func_800B7DFC(D_8020C0C0 + 1);
-        if (D_8020C080 == 2) func_800B7A08(0x1A, 0x10, 2, (*((s32*)((char*)(p)+0x174))));
+        if (D_8020C080 == 2) gameDrawDecimalNumber(0x1A, 0x10, 2, (*((s32*)((char*)(p)+0x174))));
         func_800B7994();
         return;
     }

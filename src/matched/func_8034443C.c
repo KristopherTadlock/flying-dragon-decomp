@@ -1,7 +1,7 @@
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef float f32; typedef double f64;
 typedef struct { s32 unk0; s32 unk4; } Pair;
 extern s32 D_8013F97C;
-extern s32 D_80208290;
+extern s32 gameTextLayer0;
 extern s32 D_802082A4;
 extern s32 D_8020AE9C;
 extern char D_8020FE80[];
@@ -40,12 +40,12 @@ void func_8034443C(void) {
     func_80099650(0xC);
     D_802082A4 = 0;
     func_800A0374(7);
-    func_800C1F70(&D_80208290, 0xC, 0xF, 0x8081, 0, 0, 0);
-    func_800C1F70(&D_80208290, 0x12, 0xF, 0x8050, 0, 0, 0);
-    func_800C1F70(&D_80208290, 0xF, 0x11, 0x8043, 0, 0, 0);
-    func_800C1F70(&D_80208290, 0x11, 0x15, 0x8081, 0, 0, 0);
-    func_800C1F70(&D_80208290, 9, 0x19, 0x8085, 0, 0, 0);
-    func_800C1F70(&D_80208290, 0x16, 0x19, 0x8000, 0, 0, 0);
+    func_800C1F70(&gameTextLayer0, 0xC, 0xF, 0x8081, 0, 0, 0);
+    func_800C1F70(&gameTextLayer0, 0x12, 0xF, 0x8050, 0, 0, 0);
+    func_800C1F70(&gameTextLayer0, 0xF, 0x11, 0x8043, 0, 0, 0);
+    func_800C1F70(&gameTextLayer0, 0x11, 0x15, 0x8081, 0, 0, 0);
+    func_800C1F70(&gameTextLayer0, 9, 0x19, 0x8085, 0, 0, 0);
+    func_800C1F70(&gameTextLayer0, 0x16, 0x19, 0x8000, 0, 0, 0);
     func_8031EE1C(D_8035FAD8 + 0x11, 0);
     func_8034473C();
     func_80344884();

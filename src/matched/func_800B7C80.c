@@ -37,8 +37,8 @@ void func_800B7C80(void) {
     for (i = 0; i < 0x13; i++) {
         buf[i] |= 0x8000;
     }
-    func_800AEA3C(((char *)&D_80208290), 0xC, 0xA, D_8012AEC4);
+    gameDrawGlyphStream(((char *)&gameTextLayer0), 0xC, 0xA, D_8012AEC4);
     if (t->unk168 == 0) {
-        func_800AEA3C(((char *)&D_80208290), 0xC, 0x12, buf);
+        gameDrawGlyphStream(((char *)&gameTextLayer0), 0xC, 0x12, buf);
     }
 }

@@ -5,7 +5,7 @@
 #include "globals.h"
 
 void gameWaitFrames(int);
-void func_800AE9E4(void);
+void gameUnloadFontChunk(void);
 int func_800C2300(int *, int, int, int, int, int);
 void func_800C4D24(int, int);
 void func_800FF440(void);
@@ -21,7 +21,7 @@ void func_800C4B54(int arg0, int arg1, int arg2) {
             } else {
                 gameWaitFrames(1);
             }
-            if (func_800C2300(&D_80208290, D_8020A730, D_8020A734, D_8020A738, D_8020A73C, D_8020A740) != 0) {
+            if (func_800C2300(&gameTextLayer0, D_8020A730, D_8020A734, D_8020A738, D_8020A73C, D_8020A740) != 0) {
                 break;
             }
             if ((D_8020C038 == 0 ? D_8013F974 : D_8013F980) & 0x1000) {
@@ -31,7 +31,7 @@ void func_800C4B54(int arg0, int arg1, int arg2) {
         }
     }
     if (D_8020A744 != 0) {
-        func_800AE9E4();
+        gameUnloadFontChunk();
     }
     D_802082BC = 0;
     D_802082A4 = 0;

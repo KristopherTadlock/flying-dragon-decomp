@@ -1,5 +1,5 @@
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef float f32; typedef double f64;
-extern s32 D_80208290[];
+extern s32 gameTextLayer0[];
 extern s32 D_8020C038;
 extern u16 D_80354D1C[];
 extern s32 D_8035EAF8[];
@@ -47,25 +47,25 @@ void func_80335D3C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
         break;
     }
     idx = func_80339D50(total);
-    func_800C1F70(D_80208290, 0x1A, 4, D_80354D1C[idx], 2, 2, 0);
+    func_800C1F70(gameTextLayer0, 0x1A, 4, D_80354D1C[idx], 2, 2, 0);
     if (D_8035EAF8[0] != 0xFF) {
-        func_800C1F70(D_80208290, 0xC, 6, D_8035EAF8[0] + 0xE000, 2, 1, 0);
+        func_800C1F70(gameTextLayer0, 0xC, 6, D_8035EAF8[0] + 0xE000, 2, 1, 0);
     } else {
-        func_800C1F70(D_80208290, 0xC, 6, 0x40A, 2, 2, 0);
+        func_800C1F70(gameTextLayer0, 0xC, 6, 0x40A, 2, 2, 0);
     }
     if (D_8035EAF8[1] != 0xFF) {
-        func_800C1F70(D_80208290, 0x11, 6, D_8035EAF8[1] + 0xE000, 2, 1, 0);
+        func_800C1F70(gameTextLayer0, 0x11, 6, D_8035EAF8[1] + 0xE000, 2, 1, 0);
     } else {
-        func_800C1F70(D_80208290, 0x11, 6, 0x40A, 2, 2, 0);
+        func_800C1F70(gameTextLayer0, 0x11, 6, 0x40A, 2, 2, 0);
     }
     if (D_8035EAF8[2] != 0xFF) {
-        func_800C1F70(D_80208290, 0x16, 6, D_8035EAF8[2] + 0xE000, 2, 1, 0);
+        func_800C1F70(gameTextLayer0, 0x16, 6, D_8035EAF8[2] + 0xE000, 2, 1, 0);
     } else {
-        func_800C1F70(D_80208290, 0x16, 6, 0x40A, 2, 2, 0);
+        func_800C1F70(gameTextLayer0, 0x16, 6, 0x40A, 2, 2, 0);
     }
     if (D_8035EAF8[3] != 0xFF) {
-        func_800C1F70(D_80208290, 0x1B, 6, D_8035EAF8[3] + 0xE000, 2, 1, 0);
+        func_800C1F70(gameTextLayer0, 0x1B, 6, D_8035EAF8[3] + 0xE000, 2, 1, 0);
     } else {
-        func_800C1F70(D_80208290, 0x1B, 6, 0x40A, 2, 2, 0);
+        func_800C1F70(gameTextLayer0, 0x1B, 6, 0x40A, 2, 2, 0);
     }
 }

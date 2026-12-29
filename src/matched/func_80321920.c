@@ -10,9 +10,9 @@ struct S { u16 unk0; s16 unk2; s16 unk4; s16 unk6; s16 unk8; s16 unkA; u8 unkC; 
 extern struct S D_80122450;
 extern s32 D_8013F97C;
 extern s32 D_8013F984;
-extern s32 D_80208290;
+extern s32 gameTextLayer0;
 extern s32 D_802082A4;
-extern s32 D_802082A8;
+extern s32 gameTextLayer1;
 extern s32 D_802082BC;
 extern s32 D_8020AAA4;
 extern s32 D_8035E77C;
@@ -38,16 +38,16 @@ s32 func_80321920(void) {
     func_800AB910(0x10);
     func_80099650(0xC);
     func_8009F9A8(6);
-    func_800ADA54(&D_802082A8);
-    func_800C1F70(&D_80208290, 0xF, 2, 0x8181, 0, 0, 0);
+    func_800ADA54(&gameTextLayer1);
+    func_800C1F70(&gameTextLayer0, 0xF, 2, 0x8181, 0, 0, 0);
     func_80322108();
     if (D_8020AAA4 & 0x80) {
-        func_800C1F70(&D_80208290, 0xC, 0xE, 0xA44, 4, 4, 0);
+        func_800C1F70(&gameTextLayer0, 0xC, 0xE, 0xA44, 4, 4, 0);
     } else {
-        func_800C1F70(&D_80208290, 0xC, 0xE, 0xA40, 4, 4, 0);
+        func_800C1F70(&gameTextLayer0, 0xC, 0xE, 0xA40, 4, 4, 0);
     }
-    func_800C1F70(&D_80208290, 0x10, 0xE, 0xA78, 4, 4, 0);
-    func_800C1F70(&D_80208290, 0x14, 0xE, 0xB40, 8, 4, 0);
+    func_800C1F70(&gameTextLayer0, 0x10, 0xE, 0xA78, 4, 4, 0);
+    func_800C1F70(&gameTextLayer0, 0x14, 0xE, 0xB40, 8, 4, 0);
     func_80321D50();
     func_800AB9B4();
     D_802082A4 = D_802082BC = 1;
@@ -77,10 +77,10 @@ s32 func_80321920(void) {
             D_80122450.unkA = 0xF0;
             D_80122450.unkC = D_80122450.unkD = D_80122450.unkE = 0;
             D_80122450.unkF = 0xC0;
-            func_800C1F70(&D_802082A8, 0xC, 0x10, 0x80BE, 0, 0, 0);
+            func_800C1F70(&gameTextLayer1, 0xC, 0x10, 0x80BE, 0, 0, 0);
             timer = 0;
-            func_800C1F70(&D_802082A8, 0x11, 0x12, 0x80BF, 0, 0, 0);
-            func_800C1F70(&D_802082A8, 0x11, 0x14, 0x80C0, 0, 0, 0);
+            func_800C1F70(&gameTextLayer1, 0x11, 0x12, 0x80BF, 0, 0, 0);
+            func_800C1F70(&gameTextLayer1, 0x11, 0x14, 0x80C0, 0, 0, 0);
             func_80321CB0(0);
             state++;
             break;

@@ -23,5 +23,5 @@ void func_800BC578(void) {
         v = 1;
     }
     x = D_8012C51C[v][*D_80209204];
-    func_800C2270(((char*)&D_80208290), 4, 0x14, x + 0xC000, 1);
+    func_800C2270(((char*)&gameTextLayer0), 4, 0x14, x + 0xC000, 1);
 }

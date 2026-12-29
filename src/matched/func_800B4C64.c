@@ -17,17 +17,17 @@ void func_800B4C64(void) {
             n = (D_8020FE80.unkF8);
             lim = D_8020C27C & 0xF;
             for (i = 0; i < lim; i++) {
-                func_800ADB80(&D_8016B500, 7 - i, 2, 0x3D);
+                gameTilemapSetCell(&D_8016B500, 7 - i, 2, 0x3D);
             }
             for (; i < n; i++) {
-                func_800ADB80(&D_8016B500, 7 - i, 2, 0x3E);
+                gameTilemapSetCell(&D_8016B500, 7 - i, 2, 0x3E);
             }
             lim = (D_8020C27C >> 4) & 0xF;
             for (i = 0; i < lim; i++) {
-                func_800ADB80(&D_8016B500, i + 12, 2, 0x3D);
+                gameTilemapSetCell(&D_8016B500, i + 12, 2, 0x3D);
             }
             for (; i < n; i++) {
-                func_800ADB80(&D_8016B500, i + 12, 2, 0x3E);
+                gameTilemapSetCell(&D_8016B500, i + 12, 2, 0x3E);
             }
         } else {
             lim = D_8020C27C;

@@ -4,11 +4,11 @@ extern void func_80318F28(s32);
 extern void func_800C1F70(void *, s32, s32, s32, s32, s32, s32);
 extern s16 D_80208330;
 extern s16 D_80208344;
-extern s32 D_802082A8;
+extern s32 gameTextLayer1;
 s32 func_80325794(s32 a0) {
     D_80208330 = 8;
     D_80208344 = 0xC0;
     func_80318F28(a0);
-    func_800C1F70(&D_802082A8, 14, 14, 0xC40, 12, 6, 0);
+    func_800C1F70(&gameTextLayer1, 14, 14, 0xC40, 12, 6, 0);
     return ++a0;
 }

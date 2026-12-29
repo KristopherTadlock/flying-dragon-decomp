@@ -6,22 +6,22 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 typedef double f64;
-extern s32 D_80208290;
+extern s32 gameTextLayer0;
 extern s32 D_803574F4[];
-void func_800ADAC4(s32 *, s32, s32, s32, s32, s32);
+void gameTilemapFillRect(s32 *, s32, s32, s32, s32, s32);
 void func_800C1F70(s32 *, s32, s32, s32, s32, s32, s32);
 void func_803462DC(s32 arg0, s32 arg1, s32 arg2) {
     if (!(arg2 & 0x80)) {
         if (arg0 == 0) {
             if (arg1 < 9) {
-                func_800C1F70(&D_80208290, D_803574F4[arg1], 5, 0x954, 2, 2, 0);
+                func_800C1F70(&gameTextLayer0, D_803574F4[arg1], 5, 0x954, 2, 2, 0);
             }
         } else {
             if (arg1 < 9) {
-                func_800ADAC4(&D_80208290, D_803574F4[arg1], 5, 2, 2, 0xFFFF);
+                gameTilemapFillRect(&gameTextLayer0, D_803574F4[arg1], 5, 2, 2, 0xFFFF);
             }
         }
     } else {
-        func_800ADAC4(&D_80208290, D_803574F4[arg1], 5, 2, 2, 0xFFFF);
+        gameTilemapFillRect(&gameTextLayer0, D_803574F4[arg1], 5, 2, 2, 0xFFFF);
     }
 }

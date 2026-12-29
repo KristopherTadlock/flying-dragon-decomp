@@ -9,7 +9,7 @@ extern Gfx *D_801696C8; extern s32 D_801696CC;
 extern u16 D_80122450; extern u32 D_80122488; extern s32 D_80123134;
 extern Outer *D_80129F28;
 extern s32 D_802082A4; extern s32 D_802082BC;
-extern char D_80208290[]; extern char D_802082A8[];
+extern char gameTextLayer0[]; extern char gameTextLayer1[];
 extern s16 D_80208330; extern s16 D_80208332; extern s16 D_80208334; extern s16 D_80208336; extern s16 D_80208338; extern s16 D_8020833A; extern s16 D_8020833C; extern s16 D_8020833E; extern s16 D_80208340; extern s16 D_80208342;
 extern s32 D_80351560; extern s32 D_80351564; extern s32 D_80351568; extern s32 D_8035156C; extern s32 D_80351570; extern s32 D_80351574;
 extern Outer *D_80351578; extern Outer *D_8035157C; extern Outer *D_80351580; extern Outer *D_80351584;
@@ -24,7 +24,7 @@ void func_8009D438(s32 *, s32);
 Gfx *func_800ACC84(Gfx *, void *);
 Gfx *func_800ADEA8(Gfx *, void *, s16, s16, s32, s32, s32, s32, s32, s32, s32, s32);
 Gfx *func_800AE19C(Gfx *, s32);
-Gfx *func_800AE274(Gfx *, void *);
+Gfx *gameTilemapLayerRender(Gfx *, void *);
 void osSetThreadPri(s32, s32);
 void osWritebackDCacheAll(void);
 #define GFXW(a,b) { Gfx *_g = D_801696C8++; _g->unk0 = (a); _g->unk4 = (b); }
@@ -110,8 +110,8 @@ void func_8031B744(void) {
     D_801696C8 = (Gfx *)&D_801490C8[D_801696CC];
         p = &D_80148E08[D_801696CC];
         func_8009CB00(3);
-    if (D_802082BC != 0) D_801696C8 = func_800AE274(D_801696C8, D_802082A8);
-    if (D_802082A4 != 0) D_801696C8 = func_800AE274(D_801696C8, D_80208290);
+    if (D_802082BC != 0) D_801696C8 = gameTilemapLayerRender(D_801696C8, gameTextLayer1);
+    if (D_802082A4 != 0) D_801696C8 = gameTilemapLayerRender(D_801696C8, gameTextLayer0);
     GFXW(0xE9000000, 0)
         GFXW(0xB8000000, 0)
         osWritebackDCacheAll();

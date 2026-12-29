@@ -4,13 +4,13 @@ typedef struct { u8 pad[0xC]; Elem *fC; s32 f10; } S;
 extern Elem D_803743C0[];
 extern Elem D_80374890[];
 extern Elem D_80374D60[];
-extern s32 D_80208290[];
+extern s32 gameTextLayer0[];
 extern u8 D_80375860[];
 extern u8 D_80375884[];
 extern u8 D_803758A8[];
 extern u8 D_803758CC[];
 extern u8 D_803758F0[];
-void func_800ADAC4();
+void gameTilemapFillRect();
 void func_800ADBC8();
 void func_800C1F70();
 void func_80370938(S *a0) {
@@ -30,19 +30,19 @@ void func_80370938(S *a0) {
     for (i = 0; i != 0x4D0; i += 0x10) {
         e = (Elem *)((u8 *)a0->fC + i);
         if (e->f0 == 0xFF) {
-            func_800ADAC4(D_80208290, e->f8, e->f9, e->fC, e->fD, e->fA);
+            gameTilemapFillRect(gameTextLayer0, e->f8, e->f9, e->fC, e->fD, e->fA);
         } else if (e->f0 == 0xFA) {
-            func_800ADBC8(D_80208290, e->f8, e->f9, D_80375860);
+            func_800ADBC8(gameTextLayer0, e->f8, e->f9, D_80375860);
         } else if (e->f0 == 0xFB) {
-            func_800ADBC8(D_80208290, e->f8, e->f9, D_80375884);
+            func_800ADBC8(gameTextLayer0, e->f8, e->f9, D_80375884);
         } else if (e->f0 == 0xFC) {
-            func_800ADBC8(D_80208290, e->f8, e->f9, D_803758A8);
+            func_800ADBC8(gameTextLayer0, e->f8, e->f9, D_803758A8);
         } else if (e->f0 == 0xFE) {
-            func_800ADBC8(D_80208290, e->f8, e->f9, D_803758CC);
+            func_800ADBC8(gameTextLayer0, e->f8, e->f9, D_803758CC);
         } else if (e->f0 == 0xFD) {
-            func_800ADBC8(D_80208290, e->f8, e->f9, D_803758F0);
+            func_800ADBC8(gameTextLayer0, e->f8, e->f9, D_803758F0);
         } else {
-            func_800C1F70(D_80208290, e->f8, e->f9, e->fA, e->fC, e->fD, e->fE);
+            func_800C1F70(gameTextLayer0, e->f8, e->f9, e->fA, e->fC, e->fD, e->fE);
         }
     }
 }

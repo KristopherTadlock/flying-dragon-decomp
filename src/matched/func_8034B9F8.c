@@ -9,7 +9,7 @@ typedef double f64;
 typedef struct { char unk0[4]; u8 unk4; char unk5[0x17]; } Local;
 typedef struct { char pad[0x5FC]; s16 f5FC; s16 f5FE; } Big;
 extern s32 D_80209170;
-extern char D_80208290[];
+extern char gameTextLayer0[];
 extern Big D_8035E158;
 extern s32 D_8035ACE4;
 extern s32 D_8035ACCC;
@@ -49,7 +49,7 @@ void func_8034B9F8(void) {
             gameWaitFrames(1);
             func_800AB9B4();
         }
-        func_800C2270(D_80208290, 4, 0x14, 0xC0A7, 0xB);
+        func_800C2270(gameTextLayer0, 4, 0x14, 0xC0A7, 0xB);
         for (i = 0; i < 0x40; i++) {
             func_8033B734(i);
         }

@@ -3,12 +3,12 @@
 #include "globals.h"
 #include "prototypes.h"
 void* func_80122324_func_800ACB18(s32);
-void func_800ACBC8_func_800ACBFC(s32*);
+void gameTilemapDescRebase_func_800ACBFC(s32*);
 Gfx* func_800ADEA8_func_800AE19C(Gfx*, void*, s16, s16, s32, s32, s32, s32, s32, s32, s32, s32);
-void func_800ACBFC_func_800AE8FC(char*,void*,s16,s16,s16,s16,s16,s16,s16,s16);
-s32 func_800967CC_func_800AE8FC(s32, s32, s32);
+void gameTilemapLayerInit_func_800AE8FC(char*,void*,s16,s16,s16,s16,s16,s16,s16,s16);
+s32 gameLzDecompress_func_800AE8FC(s32, s32, s32);
 void func_801223E8_func_800AE9E4(s32);
-void func_800AE9E4_func_800AF3EC(void);
+void gameUnloadFontChunk_func_800AF3EC(void);
 void func_801223E8_func_800AF3EC(s32);
 
 /* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
@@ -46,7 +46,7 @@ void func_800ACB18(s32 arg0, s32 arg1, s32 arg2) {
 /* Converted wave179 w1 tranche 9: local typedefs/externs replaced by
    shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
-void func_800ACBC8(int *arg0) {
+void gameTilemapDescRebase(int *arg0) {
     arg0[0] += (int)arg0;
     arg0[1] += (int)arg0;
     arg0[2] += (int)arg0;
@@ -58,19 +58,19 @@ void func_800ACBC8(int *arg0) {
    byte-offset exception views. Local prototypes kept. */
 
 
-void func_800ACBFC(char *arg0, void *arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, s16 arg6, s16 arg7, s16 arg8, s16 arg9) {
-    (*((s16*)((char*)(arg0)))) = arg2;
-    (*((s16*)((char*)(arg0)+0x2))) = arg3;
-    (*((s16*)((char*)(arg0)+0x4))) = arg4;
-    (*((s16*)((char*)(arg0)+0x6))) = arg5;
-    (*((s16*)((char*)(arg0)+0x8))) = arg6;
-    (*((s16*)((char*)(arg0)+0xA))) = arg7;
-    (*((s16*)((char*)(arg0)+0xC))) = arg8;
-    (*((s16*)((char*)(arg0)+0xE))) = arg9;
+void gameTilemapLayerInit(char *arg0, void *arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, s16 arg6, s16 arg7, s16 arg8, s16 arg9) {
+    ((TilemapLayer *)arg0)->unk0 = arg2;
+    ((TilemapLayer *)arg0)->unk2 = arg3;
+    ((TilemapLayer *)arg0)->unk4 = arg4;
+    ((TilemapLayer *)arg0)->unk6 = arg5;
+    ((TilemapLayer *)arg0)->unk8 = arg6;
+    ((TilemapLayer *)arg0)->unkA = arg7;
+    ((TilemapLayer *)arg0)->unkC = arg8;
+    ((TilemapLayer *)arg0)->unkE = arg9;
     if (arg1 != 0) {
-        func_800ACBC8_func_800ACBFC(arg1);
+        gameTilemapDescRebase_func_800ACBFC(arg1);
     }
-    (*((void**)((char*)(arg0)+0x10))) = arg1;
+    ((TilemapLayer *)arg0)->desc = arg1;
 }
 
 /* Converted wave177 w1 tranche 7: local typedefs/externs replaced by
@@ -106,17 +106,17 @@ void func_800ADA54(char *a0) {
    by shared headers; unanchored/named fields via canonical unkXX or
    byte-offset exception views. Local prototypes kept. */
 
-void func_800ADAC4(char *arg0, int arg1, int arg2, int arg3, int arg4, unsigned short arg5) {
+void gameTilemapFillRect(char *arg0, int arg1, int arg2, int arg3, int arg4, unsigned short arg5) {
     int width;
     char *dst;
     unsigned short *p;
     int i;
     int j;
     char *t;
-    t = (*((char**)((char*)(arg0)+0x10)));
+    t = (char *)((TilemapLayer *)arg0)->desc;
     if (t != 0) {
-        width = (*((u8*)((char*)(t)+0x14))) ? (*((u8*)((char*)(t)+0x14))) : 0x100;
-        dst = (char *)(*((u16**)((char*)(t)))) + (arg2 * width + arg1) * 2;
+        width = ((TilemapDesc *)t)->w ? ((TilemapDesc *)t)->w : 0x100;
+        dst = (char *)((TilemapDesc *)t)->cells + (arg2 * width + arg1) * 2;
         for (j = 0; j < arg4; j++) {
                 i = 0;
                 p = (unsigned short *)dst;
@@ -135,12 +135,12 @@ void func_800ADAC4(char *arg0, int arg1, int arg2, int arg3, int arg4, unsigned 
    by shared headers; unanchored/named fields via canonical unkXX or
    byte-offset exception views. Local prototypes kept. */
 
-short *func_800ADB80(Struct_D_801342CC *s, int a1, int a2, unsigned short a3) {
+short *gameTilemapSetCell(Struct_D_801342CC *s, int a1, int a2, unsigned short a3) {
     Struct_D_80129F40 *inner;
     short *ptr;
-    inner = (*((Struct_D_80129F40**)((char*)(s)+0x10)));
+    inner = (*((Struct_D_80129F40**)((char*)(s)+0x10))); /* layer desc; field form changed IDO scheduling (wave189) */
     if (inner == 0) return 0;
-    ptr = (a2 * (*((u8*)((char*)(inner)+0x14))) + a1)+ (*((s16**)((char*)(inner)))) ;
+    ptr = (a2 * (*((u8*)((char*)(inner)+0x14))) + a1)+ (*((s16**)((char*)(inner)))) ; /* desc w/cells */
     *ptr = a3;
     return ptr;
 }
@@ -374,19 +374,19 @@ Gfx *func_800AE19C(Gfx *arg0, int arg1) {
     return arg0;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f176C0/func_800AE274.s")
+#pragma GLOBAL_ASM("asm/nonmatchings/f176C0/gameTilemapLayerRender.s")
 
 /* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
    shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
 
 
-void func_800AE8FC(void) {
+void gameLoadFontChunk(void) {
     int v;
     D_802082A4 = D_802082BC = 0;
-    v = func_800967CC_func_800AE8FC((int)&D_8B46A0, 0, &D_8C7DC0 - &D_8B46A0);
-    func_800ACBFC_func_800AE8FC(&D_80208290, v, 0, 0, D_80122420, D_80122424, 0, 0, 0x400, 0x400);
-    func_800ACBFC_func_800AE8FC(&D_802082A8, v + 0x18, 0, 0, D_80122420, D_80122424, 0, 0, 0x400, 0x400);
+    v = gameLzDecompress_func_800AE8FC((int)&D_8B46A0, 0, &D_8C7DC0 - &D_8B46A0);
+    gameTilemapLayerInit_func_800AE8FC(&gameTextLayer0, v, 0, 0, D_80122420, D_80122424, 0, 0, 0x400, 0x400);
+    gameTilemapLayerInit_func_800AE8FC(&gameTextLayer1, v + 0x18, 0, 0, D_80122420, D_80122424, 0, 0, 0x400, 0x400);
     D_802082C0 = 1;
 }
 
@@ -394,14 +394,14 @@ void func_800AE8FC(void) {
    shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
 
-void func_800AE9E4(void){
+void gameUnloadFontChunk(void){
 D_802082A4=D_802082BC=0;
 if(D_802082A0)func_801223E8_func_800AE9E4(D_802082A0);
-D_802082A0=D_802082A8.unk10=0;
+D_802082A0=gameTextLayer1.unk10=0;
 D_802082C0=0;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f176C0/func_800AEA3C.s")
+#pragma GLOBAL_ASM("asm/nonmatchings/f176C0/gameDrawGlyphStream.s")
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f176C0/func_800AEC04.s")
 
@@ -425,7 +425,7 @@ default:return 0;
  * s32 func_800AF248(char *rec, s32 *count, s32 arg2)
  * (no prototype in include/prototypes.h. D_802082C8 is not in
  * include/globals.h, local extern below; its address is the
- * first arg of func_800AEA3C, whose prototype is in
+ * first arg of gameDrawGlyphStream, whose prototype is in
  * include/prototypes.h, as are func_800AF1B4's and
  * func_800AC384's.)
  *
@@ -435,7 +435,7 @@ default:return 0;
  * 0x800 and *count != 0: (*count)-- and func_800AC384(0x1F).
  * If input & 0x400 and *count < limit: (*count)++ and
  * func_800AC384(0x1F). Then draws a 6-glyph buffer via
- * func_800AEA3C(&D_802082C8, u16 at rec+0 + 2, u16 at rec+2 +
+ * gameDrawGlyphStream(&D_802082C8, u16 at rec+0 + 2, u16 at rec+2 +
  * (rec[9] & 0x3F), buf) where buf is {*count ? 0xFFFA : 0xF3,
  * 0xFFFD, *count == 1 ? 0xF3 : 0xFFFA, 0xFFFD,
  * *count == 2 ? 0xF3 : 0xFFFA, 0xFFFC}. Returns 1.
@@ -468,7 +468,7 @@ s32 func_800AF248(char *rec, s32 *count, s32 arg2) {
     buf[3] = (s16)0xFFFD;
     buf[4] = *count == 2 ? 0xF3 : (s16)0xFFFA;
     buf[5] = (s16)0xFFFC;
-    func_800AEA3C(&D_802082C8, *(u16 *)rec + 2,
+    gameDrawGlyphStream(&D_802082C8, *(u16 *)rec + 2,
                   *(u16 *)(rec + 2) + (*(s8 *)(rec + 9) & 0x3F),
                   (u16 *)buf);
     return 1;
@@ -483,7 +483,7 @@ s32 func_800AF248(char *rec, s32 *count, s32 arg2) {
 
 
 void func_800AF3EC(void) {
-    if (D_802082C4 != 0) { D_802082C4 = D_802082F8 = 0; if (D_802082C0 == 2) func_800AE9E4_func_800AF3EC(); func_801223E8_func_800AF3EC(*D_802082D8); }
+    if (D_802082C4 != 0) { D_802082C4 = D_802082F8 = 0; if (D_802082C0 == 2) gameUnloadFontChunk_func_800AF3EC(); func_801223E8_func_800AF3EC(*D_802082D8); }
 }
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f176C0/func_800AF450.s")

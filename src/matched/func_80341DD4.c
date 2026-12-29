@@ -9,7 +9,7 @@ typedef double f64;
 typedef struct { s32 f0; s32 f4; s32 f8; s32 fC; s32 f10; } Entry;
 extern Entry D_803568D8[][8];
 extern u16 D_80356748[];
-extern char D_80208290[];
+extern char gameTextLayer0[];
 extern s32 D_8020C038;
 extern s32 D_8013F97C;
 extern s32 D_8013F984;
@@ -34,9 +34,9 @@ s32 func_80341DD4(s32 *arg0, s32 *arg1, s32 arg2) {
     func_8034163C(arg2);
     code = idx + 0x28;
     func_803418AC(code, 0);
-    func_800C2F50(D_80208290, 4, 0x14, 5);
+    func_800C2F50(gameTextLayer0, 4, 0x14, 5);
     p = &D_80356748[idx];
-    func_800C1F70(D_80208290, 4, 0x14, *p + 0x8000, 0, 4, 0);
+    func_800C1F70(gameTextLayer0, 4, 0x14, *p + 0x8000, 0, 4, 0);
     func_80340890(*p);
     while (1) {
         gameWaitFrames(1);
@@ -78,8 +78,8 @@ s32 func_80341DD4(s32 *arg0, s32 *arg1, s32 arg2) {
             }
             *arg0 = D_803568D8[arg2][idx].f10;
             func_803418AC(code, 0);
-            func_800C2F50(D_80208290, 4, 0x14, 5);
-            func_800C1F70(D_80208290, 4, 0x14, D_80356748[idx] + 0x8000, 0, 4, 0);
+            func_800C2F50(gameTextLayer0, 4, 0x14, 5);
+            func_800C1F70(gameTextLayer0, 4, 0x14, D_80356748[idx] + 0x8000, 0, 4, 0);
             func_80340890(D_80356748[idx]);
         }
     }

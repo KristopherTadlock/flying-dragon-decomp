@@ -9,7 +9,7 @@ typedef double f64;
 extern s32 D_803659CC;
 extern s32 D_803659D0;
 extern s32 D_8035A7AC;
-extern char D_80208290[];
+extern char gameTextLayer0[];
 extern s32 D_8035A900[];
 extern u16 *D_802092B0;
 void func_800C2270(char *, s32, s32, s32, s32);
@@ -45,13 +45,13 @@ void func_8034071C(Arg arg) {
     default:
         break;
     }
-    func_800C2270(D_80208290, 4, 0x14, arg.f2, 4);
-    func_800C2F50(D_80208290, 4, 0x14, 5);
+    func_800C2270(gameTextLayer0, 4, 0x14, arg.f2, 4);
+    func_800C2F50(gameTextLayer0, 4, 0x14, 5);
     D_8035A900[5] = 1;
     while (1) {
         gameWaitFrames(1);
         func_80343D70(0);
-        if (func_800C2300(D_80208290, 4, 0x14, 0, 4, 0) != 0) {
+        if (func_800C2300(gameTextLayer0, 4, 0x14, 0, 4, 0) != 0) {
             break;
         }
         if (*D_802092B0 != 0xFFFB) {

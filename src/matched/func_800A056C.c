@@ -9,7 +9,7 @@
 
 int func_800A056C(int a0, int a1) {
     int v;
-    v = func_800967CC(D_801276A0[a0][0], 0, D_801276A0[a0][1] - D_801276A0[a0][0]);
-    func_800ACBFC(a1, v, 0, 0, D_80122420, D_80122424, 0, 0, 0x400, 0x400);
+    v = gameLzDecompress(D_801276A0[a0][0], 0, D_801276A0[a0][1] - D_801276A0[a0][0]);
+    gameTilemapLayerInit(a1, v, 0, 0, D_80122420, D_80122424, 0, 0, 0x400, 0x400);
     return v;
 }

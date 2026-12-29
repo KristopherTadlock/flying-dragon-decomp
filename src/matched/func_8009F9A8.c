@@ -19,11 +19,11 @@
 void func_8009F9A8(int arg0) {
     int temp;
     func_80122300();
-    func_800AE8FC();
+    gameLoadFontChunk();
     func_8009FAA4(0, &D_8016B1D0);
     if (arg0 != 0) {
         temp = ((s32 (*)[2])&D_80127564)[arg0][1] - ((s32 (*)[2])&D_80127564)[arg0][0];
-        func_800967CC(((s32 (*)[2])&D_80127564)[arg0][0], *D_8016B1E0, temp);
+        gameLzDecompress(((s32 (*)[2])&D_80127564)[arg0][0], *D_8016B1E0, temp);
     }
     func_8009FAA4(D_8020FED4 + 4, &D_8016B1B8);
     func_8009FAA4(8, &D_8016B1E8);

@@ -6,38 +6,38 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 typedef double f64;
-extern s32 D_80208290[];
+extern s32 gameTextLayer0[];
 extern s32 D_8035ACFC;
 extern s32 D_8035AD14;
 extern s32 D_8035AD1C;
 extern s32 D_8035AD24;
 extern s32 D_8035AD2C;
 extern s32 D_8035E11C;
-void func_800ADAC4(s32 *, s32, s32, s32, s32, s32);
+void gameTilemapFillRect(s32 *, s32, s32, s32, s32, s32);
 void func_800C1F70(s32 *, s32, s32, s32, s32, s32, s32);
 void func_8033CA9C(void) {
     if (D_8035ACFC == 0) {
-        func_800ADAC4(D_80208290, 4, 3, 2, 2, 0xFFFF);
+        gameTilemapFillRect(gameTextLayer0, 4, 3, 2, 2, 0xFFFF);
     } else {
-        func_800C1F70(D_80208290, 4, 3, 0x51E, 2, 2, 0);
+        func_800C1F70(gameTextLayer0, 4, 3, 0x51E, 2, 2, 0);
     }
     if (D_8035ACFC >= D_8035E11C - 1) {
-        func_800ADAC4(D_80208290, 0x23, 3, 2, 2, 0xFFFF);
+        gameTilemapFillRect(gameTextLayer0, 0x23, 3, 2, 2, 0xFFFF);
     } else {
-        func_800C1F70(D_80208290, 0x23, 3, 0x520, 2, 2, 0);
+        func_800C1F70(gameTextLayer0, 0x23, 3, 0x520, 2, 2, 0);
     }
     if (D_8035AD14 == D_8035AD24) {
-        func_800ADAC4(D_80208290, 4, 5, 2, 2, 0xFFFF);
-        func_800ADAC4(D_80208290, 0x23, 5, 2, 2, 0xFFFF);
+        gameTilemapFillRect(gameTextLayer0, 4, 5, 2, 2, 0xFFFF);
+        gameTilemapFillRect(gameTextLayer0, 0x23, 5, 2, 2, 0xFFFF);
     } else {
-        func_800C1F70(D_80208290, 4, 5, 0x956, 2, 2, 0);
-        func_800C1F70(D_80208290, 0x23, 5, 0x956, 2, 2, 0);
+        func_800C1F70(gameTextLayer0, 4, 5, 0x956, 2, 2, 0);
+        func_800C1F70(gameTextLayer0, 0x23, 5, 0x956, 2, 2, 0);
     }
     if (D_8035AD1C >= D_8035AD2C - 1) {
-        func_800ADAC4(D_80208290, 4, 0x15, 2, 2, 0xFFFF);
-        func_800ADAC4(D_80208290, 0x23, 0x15, 2, 2, 0xFFFF);
+        gameTilemapFillRect(gameTextLayer0, 4, 0x15, 2, 2, 0xFFFF);
+        gameTilemapFillRect(gameTextLayer0, 0x23, 0x15, 2, 2, 0xFFFF);
     } else {
-        func_800C1F70(D_80208290, 4, 0x15, 0x954, 2, 2, 0);
-        func_800C1F70(D_80208290, 0x23, 0x15, 0x954, 2, 2, 0);
+        func_800C1F70(gameTextLayer0, 4, 0x15, 0x954, 2, 2, 0);
+        func_800C1F70(gameTextLayer0, 0x23, 0x15, 0x954, 2, 2, 0);
     }
 }

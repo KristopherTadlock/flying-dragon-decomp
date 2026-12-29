@@ -28,14 +28,14 @@ void func_800A5D14(void) {
     } else {
         D_8013FA24 = 0xE;
     }
-    func_800AE8FC();
+    gameLoadFontChunk();
     start = (int) D_4D0370;
     size = D_4F0420 - D_4D0370;
-    func_800ACBFC(&D_8016B340, func_800967CC((void *) start, 0, size), 0, 0, 0, 0, 0, 0, 0x400, 0x400);
+    gameTilemapLayerInit(&D_8016B340, gameLzDecompress((void *) start, 0, size), 0, 0, 0, 0, 0, 0, 0x400, 0x400);
     D_8016B4D8 = func_80122324(0x14);
     start = (int) D_89DEE0;
     size = D_8A41E0 - D_89DEE0;
-    func_800ACBFC(D_8016B4D8, func_800967CC((void *) start, 0, size), 0, 0, 0, 0, 0, 0, 0x400, 0x400);
+    gameTilemapLayerInit(D_8016B4D8, gameLzDecompress((void *) start, 0, size), 0, 0, 0, 0, 0, 0, 0x400, 0x400);
     if (D_8016B4DC == 1) {
         D_802082A4 = D_802082BC = 1;
         func_800A5EDC();

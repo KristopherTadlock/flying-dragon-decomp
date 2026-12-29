@@ -2,13 +2,13 @@
  * Best known diff: none recorded (not in docs/near-misses.md).
  *
  * Game code, no canonical name; semantics read from the asm.
- * void func_800B7B1C(s32 x, s32 y, s32 width, s32 value)
- * (no prototype in include/prototypes.h; D_80208290 is s32 in
+ * void gameDrawHexNumber(s32 x, s32 y, s32 width, s32 value)
+ * (no prototype in include/prototypes.h; gameTextLayer0 is s32 in
  * include/globals.h, its address is cast at the call.
  * D_8012AEB8 is not in the header, local extern below; ROM
  * holds the A-F glyphs 0x121..0x126 there.)
  *
- * Hex twin of func_800B7A08: width 0 or >= 17 becomes 16,
+ * Hex twin of gameDrawDecimalNumber: width 0 or >= 17 becomes 16,
  * blank glyph 0xB4 fill, 0xFFFC terminator, then hex digits
  * right-aligned, at most width of them. Digit d is the signed
  * remainder value % 16 (asm: low nibble, minus 16 when value
@@ -16,21 +16,21 @@
  * toward zero). Glyph is 0xB4 + (d & 0xFF) for d < 10 -- so
  * negative digits keep the asm's byte masking -- else
  * D_8012AEB8[d - 10]. Draws via
- * func_800AEA3C(&D_80208290, y, x, buf). Negative width:
+ * gameDrawGlyphStream(&gameTextLayer0, y, x, buf). Negative width:
  * asm skips fill/digits, terminator at buf[0].
  */
 
 extern u16 D_8012AEB8[];
 
 #ifdef NON_MATCHING
-void func_800B7B1C(s32 x, s32 y, s32 width, s32 value) {
+void gameDrawHexNumber(s32 x, s32 y, s32 width, s32 value) {
     s16 buf[17];
     s32 i;
     s32 pos;
     s32 digit;
     if (width < 0) {
         buf[0] = (s16)0xFFFC;
-        func_800AEA3C((s32 *)&D_80208290, y, x, (u16 *)buf);
+        gameDrawGlyphStream((s32 *)&gameTextLayer0, y, x, (u16 *)buf);
         return;
     }
     if (width == 0 || width >= 17) {
@@ -53,8 +53,8 @@ void func_800B7B1C(s32 x, s32 y, s32 width, s32 value) {
             break;
         }
     }
-    func_800AEA3C((s32 *)&D_80208290, y, x, (u16 *)buf);
+    gameDrawGlyphStream((s32 *)&gameTextLayer0, y, x, (u16 *)buf);
 }
 #else
-#pragma GLOBAL_ASM("asm/nonmatchings/f1F0D0/func_800B7B1C.s")
+#pragma GLOBAL_ASM("asm/nonmatchings/f1F0D0/gameDrawHexNumber.s")
 #endif

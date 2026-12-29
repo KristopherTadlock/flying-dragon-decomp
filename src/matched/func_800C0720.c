@@ -15,7 +15,7 @@ void func_800C0720(int arg0) {
     if (D_8013FA0C == 0) { v1 = arg0; } else { v1 = arg0 + 5; }
     e = &(((Struct_D_8012CF48*)&D_8012CF48)[v1]);
     a0 = e->unk0;
-    a1 = func_800967CC(a0, 0, e->unk4 - a0);
+    a1 = gameLzDecompress(a0, 0, e->unk4 - a0);
     D_80209290[arg0] = buf;
-    func_800ACBFC(buf, a1, 0, 0, 0, 0, 0, 0, 0x400, 0x400);
+    gameTilemapLayerInit(buf, a1, 0, 0, 0, 0, 0, 0, 0x400, 0x400);
 }

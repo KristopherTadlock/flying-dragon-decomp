@@ -62,8 +62,8 @@ void func_800A05F8(void) {
     D_801696C8 = (Gfx *)&((Struct_800A05F8Big*)((Struct_800A05F8Big*)&D_801490C8))[D_801696CC];
     p = &((Struct_800A05F8Small*)((Struct_800A05F8Small*)&D_80148E08))[D_801696CC];
     func_8009CB00(3);
-    if (D_802082BC != 0) D_801696C8 = func_800AE274(D_801696C8,((char*)&D_802082A8));
-    if (D_802082A4 != 0) D_801696C8 = func_800AE274(D_801696C8,((char*)&D_80208290));
+    if (D_802082BC != 0) D_801696C8 = gameTilemapLayerRender(D_801696C8,((char*)&gameTextLayer1));
+    if (D_802082A4 != 0) D_801696C8 = gameTilemapLayerRender(D_801696C8,((char*)&gameTextLayer0));
     { Gfx *_g = D_801696C8++; _g->w1 = 0; _g->w0 = 0xE9000000; }
     GFXW(0xB8000000, 0)
     osWritebackDCacheAll();

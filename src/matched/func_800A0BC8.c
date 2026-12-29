@@ -7,9 +7,9 @@
 #include "globals.h"
 
 int func_80122300();
-int func_800AE8FC();
-int func_800967CC();
-int func_800ACBFC();
+int gameLoadFontChunk();
+int gameLzDecompress();
+int gameTilemapLayerInit();
 int func_800A056C();
 int func_800AE02C();
 int func_80098A80();
@@ -18,10 +18,10 @@ int func_800A0D60();
 void func_800A0BC8(void) {
     int v;
     func_80122300();
-    func_800AE8FC(); v = func_800967CC(D_0091EE20, 0, D_00925C40 - D_0091EE20);
-    func_800ACBFC(((char*)&D_8016B170), v, 0, 0, D_80122420, D_80122424, 0, 0, 0x400, 0x400);
-    func_800ACBFC(((char*)&D_8016B188), v + 0x18, 0, 0, D_80122420, D_80122424, 0, 0, 0x400, 0x400);
-    func_800ACBFC(((char*)&D_8016B1A0), v + 0x30, 0, 0, D_80122420, D_80122424, 0, 0, 0x400, 0x400);
+    gameLoadFontChunk(); v = gameLzDecompress(D_0091EE20, 0, D_00925C40 - D_0091EE20);
+    gameTilemapLayerInit(((char*)&D_8016B170), v, 0, 0, D_80122420, D_80122424, 0, 0, 0x400, 0x400);
+    gameTilemapLayerInit(((char*)&D_8016B188), v + 0x18, 0, 0, D_80122420, D_80122424, 0, 0, 0x400, 0x400);
+    gameTilemapLayerInit(((char*)&D_8016B1A0), v + 0x30, 0, 0, D_80122420, D_80122424, 0, 0, 0x400, 0x400);
     func_800A056C(0x1F, ((char*)&D_8016B340));
     func_800A056C(0x20, ((char*)&D_8016B358));
     D_8012246C = D_80122470 = D_80122474 = 0;

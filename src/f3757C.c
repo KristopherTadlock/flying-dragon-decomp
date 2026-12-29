@@ -21,7 +21,7 @@ s32 func_800AB910_func_800CCBFC(s32);
 s32 func_800AB9B4_func_800CCBFC(void);
 void func_800AC92C_func_800CCBFC(void);
 void func_800ADA54_func_800CCBFC(char*);
-void func_800AE8FC_func_800CCBFC(void);
+void gameLoadFontChunk_func_800CCBFC(void);
 void func_800C2270_func_800CCD38(s32, s32, s32, s32, s32);
 s32 func_800C2300_func_800CCDAC(s32, s32, s32, s32, s32, s32);
 
@@ -30,7 +30,7 @@ s32 func_800C2300_func_800CCDAC(s32, s32, s32, s32, s32, s32);
 
 
 void func_800CC97C(void) {
-    func_800C2270_func_800CC97C(&D_80208290, 4, 0x14, D_8012E68A[D_8012E670[D_8020ACD0]] + 0xC000, 0xC);
+    func_800C2270_func_800CC97C(&gameTextLayer0, 4, 0x14, D_8012E68A[D_8012E670[D_8020ACD0]] + 0xC000, 0xC);
 }
 
 /* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
@@ -40,7 +40,7 @@ void func_800CC97C(void) {
 
 
 void func_800CC9E0(void) {
-    func_800C2300_func_800CC9E0(((s32*)&D_80208290), 4, 0x14, 2, 12, 0);
+    func_800C2300_func_800CC9E0(((s32*)&gameTextLayer0), 4, 0x14, 2, 12, 0);
 }
 
 /* Converted wave175 w1 tranche 5: local typedefs/externs replaced by
@@ -48,7 +48,7 @@ void func_800CC9E0(void) {
 
 
 void func_800CCA1C(void) {
-    func_800C2270_func_800CCA1C(&D_80208290, 4, 0x14, D_8012E6A2[D_8012E670[D_8020ACD0]] + 0xC000, 0xC);
+    func_800C2270_func_800CCA1C(&gameTextLayer0, 4, 0x14, D_8012E6A2[D_8012E670[D_8020ACD0]] + 0xC000, 0xC);
 }
 
 /* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
@@ -56,7 +56,7 @@ void func_800CCA1C(void) {
 
 
 void func_800CCA80(void) {
-    func_800C2300_func_800CCA80(&D_80208290, 4, 0x14, 2, 0xC, 0);
+    func_800C2300_func_800CCA80(&gameTextLayer0, 4, 0x14, 2, 0xC, 0);
 }
 
 /* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
@@ -67,14 +67,14 @@ void func_800CCA80(void) {
 
 
 void func_800CCABC(void) {
-    func_800C2270_func_800CCABC(((char*)&D_80208290), 4, 0x14, D_8012E6BA[D_8012E670[D_8020ACD0]] + 0xC000, 1);
+    func_800C2270_func_800CCABC(((char*)&gameTextLayer0), 4, 0x14, D_8012E6BA[D_8012E670[D_8020ACD0]] + 0xC000, 1);
 }
 
 /* Converted wave173 w1 tranche 3: local typedefs/externs replaced by
    shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
 
-void func_800CCB20(void){ func_800C2300_func_800CCB20(&D_80208290,4,0x14,2,1,0); }
+void func_800CCB20(void){ func_800C2300_func_800CCB20(&gameTextLayer0,4,0x14,2,1,0); }
 
 /* Converted wave179 w1 tranche 9: local struct/extern views replaced
    by shared headers; unanchored/named fields via canonical unkXX or
@@ -82,7 +82,7 @@ void func_800CCB20(void){ func_800C2300_func_800CCB20(&D_80208290,4,0x14,2,1,0);
 
 
 void func_800CCB5C(void) {
-    func_800C2270_func_800CCB5C(((char*)&D_80208290), 4, 0x14, D_8012E6D2[D_8012E670[D_8020ACD0]] + 0xC000, 1);
+    func_800C2270_func_800CCB5C(((char*)&gameTextLayer0), 4, 0x14, D_8012E6D2[D_8012E670[D_8020ACD0]] + 0xC000, 1);
 }
 
 /* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
@@ -92,7 +92,7 @@ void func_800CCB5C(void) {
 
 
 void func_800CCBC0(void) {
-    func_800C2300_func_800CCBC0(((char*)&D_80208290), 4, 0x14, 2, 1, 0);
+    func_800C2300_func_800CCBC0(((char*)&gameTextLayer0), 4, 0x14, 2, 1, 0);
 }
 
 /* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
@@ -138,8 +138,8 @@ void func_800CCBFC(void) {
     gameWaitFrames_func_800CCBFC(1);
     func_800AB9B4_func_800CCBFC();
     func_80098E70_func_800CCBFC(1);
-    func_800AE8FC_func_800CCBFC();
-    func_800ADA54_func_800CCBFC(&D_80208290);
+    gameLoadFontChunk_func_800CCBFC();
+    func_800ADA54_func_800CCBFC(&gameTextLayer0);
     D_802082A4 = D_802082BC = 1;
     func_800CCD38_func_800CCBFC();
     do {
@@ -151,12 +151,12 @@ void func_800CCBFC(void) {
    shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
 
-void func_800CCD38(void){ int v; if(D_8020C288==0) v=D_8020FFDC-9; else v=D_8020FFE8-9; func_800C2270_func_800CCD38(&D_80208290,4,0x14,D_8012E708[v]+0xC000,1); }
+void func_800CCD38(void){ int v; if(D_8020C288==0) v=D_8020FFDC-9; else v=D_8020FFE8-9; func_800C2270_func_800CCD38(&gameTextLayer0,4,0x14,D_8012E708[v]+0xC000,1); }
 
 /* Converted wave176 w1 tranche 6: local typedefs/externs replaced by
    shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
 
 s32 func_800CCDAC(void) {
-    func_800C2300_func_800CCDAC(&D_80208290, 4, 0x14, 2, 1, 0);
+    func_800C2300_func_800CCDAC(&gameTextLayer0, 4, 0x14, 2, 1, 0);
 }

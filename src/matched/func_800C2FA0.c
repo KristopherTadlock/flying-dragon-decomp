@@ -19,7 +19,7 @@ s32 func_800C2FA0(s32 arg0, s32 arg1) {
     if ((*((s32*)&D_8013F974)) & 0xC000C000) {
         (*((u16*)((char*)(&(buf))))) = 0xFFFA;
         (*((u16*)((char*)(&(buf))+0x2))) = 0xFFFC;
-        func_800AEA3C(arg0, a, b, &(((u16*)((char*)(&(buf))))[0]));
+        gameDrawGlyphStream(arg0, a, b, &(((u16*)((char*)(&(buf))))[0]));
         return 1;
     }
     D_802092EC++;
@@ -27,11 +27,11 @@ s32 func_800C2FA0(s32 arg0, s32 arg1) {
     if (D_802092EC < 10) {
         (*((u16*)((char*)(&(buf))))) = 0xCA;
         (*((u16*)((char*)(&(buf))+0x2))) = 0xFFFC;
-        func_800AEA3C(arg0, a, b, &(((u16*)((char*)(&(buf))))[0]));
+        gameDrawGlyphStream(arg0, a, b, &(((u16*)((char*)(&(buf))))[0]));
     } else {
         (*((u16*)((char*)(&(buf))))) = 0xFFFA;
         (*((u16*)((char*)(&(buf))+0x2))) = 0xFFFC;
-        func_800AEA3C(arg0, a, b, &(((u16*)((char*)(&(buf))))[0]));
+        gameDrawGlyphStream(arg0, a, b, &(((u16*)((char*)(&(buf))))[0]));
     }
     return 0;
 }

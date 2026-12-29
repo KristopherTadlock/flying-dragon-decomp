@@ -26,7 +26,7 @@ s32 func_800A6220(s32 arg0, s32 arg1, s32 arg2, void (*arg3)(void), s32 (*arg4)(
     id = func_80098E70(1);
     D_8012A084 = 1;
     D_8016B458 |= 2;
-    func_800AE8FC();
+    gameLoadFontChunk();
     if (arg0 >= 9 && arg0 < 0x14) D_802082BC = 1;
     D_802082A4 = 1;
     (D_80122450.unk2) = 0x4000;

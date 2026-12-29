@@ -8,7 +8,7 @@ void func_80099650_func_800CB1E0(s32);
 s32 func_8009B2A4_func_800CB1E0();
 void func_800A1CF4_func_800CB1E0();
 void func_800AE02C_func_800CB1E0();
-void func_800AE9E4_func_800CB1E0(void);
+void gameUnloadFontChunk_func_800CB1E0(void);
 s32 func_800CB2D8_func_800CB1E0();
 s32 func_8009B2A4_func_800CBB80();
 void func_800A1CF4_func_800CBB80();
@@ -130,7 +130,7 @@ void func_800CB1E0(void) {
     func_800AE02C_func_800CB1E0();
     func_80099650_func_800CB1E0(0xC);
     (*((s16*)&D_80122450)) = 0;
-    func_800AE9E4_func_800CB1E0();
+    gameUnloadFontChunk_func_800CB1E0();
     func_80098A80_func_800CB1E0(0, 0);
     gameWaitFrames_func_800CB1E0(0);
     D_8020FE80.unkF8 = D_8020AAA0;
