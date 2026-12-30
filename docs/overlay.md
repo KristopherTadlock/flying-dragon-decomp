@@ -82,3 +82,29 @@ across overlapping VRAM); remaining ROM bin 0x102610-0xB93EF0 and
 0xBC1FB0-0xC00000. fix_ld.py restores glabel for overlay5 functions
 splat misclassifies as data (char data holds pointers into overlay5
 text). Relink byte-identical.
+
+## Split + matched: character overlays 24-35, 38-47 (wave 198)
+
+The segment table has 48 entries, not 22 (wave 197,
+docs/data-adpcm-pools.md). Entries 22/23 and 36/37 are empty (only
+the entry-point word is set); entries 24-35 and 38-47 are character
+overlays exactly like 6-21, tiling ROM 0xBC1FB0-0xBFE190
+contiguously, followed by 7,792 B of 0xFF padding to the ROM end.
+Each is ONE leaf init function (text 0x3E0 = 992 B, 82 word stores:
+73 descriptor loads + 9 pointer constants), alternating VRAM
+0x803AE800 (even) / 0x803B1C00 (odd), data 9,632-10,800 B each
+(224,416 B total, stays extracted bin subsegments like 6-21).
+All 22 matched exact as C with the established IDO 5.3 `-O2 -mips1`
+form and load-bearing line grouping (src/matched/ov<N>_func_<VRAM>.c,
+definitions renamed ov<N>_<func> in generated pieces, per-piece
+flags in docs/piece_flags.json); inventory/registry in
+docs/overlay<N>-{functions,matched,rodata}.json. Remaining ROM bin:
+0x102610-0xB93EF0 and the 0xBFE190-0xC00000 0xFF pad.
+
+Denominator correction: the 22 init functions (21,824 text bytes)
+were missing from the counts. Combined totals move from
+1437/1862 functions (77.2%), 397524/843124 bytes (47.1%) to
+**1459/1884 functions (77.4%), 419348/864948 bytes (48.5%)**,
+plus 39 asm-documented and 138 NON_MATCHING (unchanged).
+Character overlays are now 38/38 functions, 37696/37696 text bytes.
+Relink byte-identical.

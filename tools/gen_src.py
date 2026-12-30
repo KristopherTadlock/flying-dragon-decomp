@@ -82,18 +82,56 @@ def main():
                 (0, 0xEE580, 0xFB3F0, 0xFE810, "ov0"),
                 (5, 0xFE810, 0x100280, 0x100330, "ov5"),
                 (4, 0x100330, 0x100440, 0x102610, "ov4")]
-    # Character overlays 6-21: one 0x3E0 init function each, alternating
-    # VRAM 0x803AE800/0x803B1C00 (symbol names collide with overlay5/4
-    # and each other; matched sources are src/matched/ov<N>_<func>.c and
-    # definitions are renamed ov<N>_<func> in the generated piece).
+    # Character overlays 6-21, 24-35, 38-47 (segment-table entries
+    # 22/23 and 36/37 are empty): one 0x3E0 init function each,
+    # alternating VRAM 0x803AE800/0x803B1C00 (symbol names collide with
+    # overlay5/4 and each other; matched sources are
+    # src/matched/ov<N>_<func>.c and definitions are renamed
+    # ov<N>_<func> in the generated piece).
     # Compiled IDO 5.3 -O2 -mips1, not -mips2.
-    char_starts = [0xB93EF0, 0xB97010, 0xB9A130, 0xB9CB60, 0xB9F590,
-                   0xBA26A0, 0xBA57B0, 0xBA8470, 0xBAB130, 0xBADA70,
-                   0xBB03B0, 0xBB37C0, 0xBB6BD0, 0xBB9930, 0xBBC690,
-                   0xBBF320]
-    for i, s in enumerate(char_starts):
-        end = char_starts[i + 1] if i + 1 < len(char_starts) else 0xBC1FB0
-        overlays.append((6 + i, s, s + 0x3E0, end, f"ov{6 + i}"))
+    # (overlay number, ROM start, ROM end) from the segment table.
+    char_overlays = [
+        (6, 0xB93EF0, 0xB97010),
+        (7, 0xB97010, 0xB9A130),
+        (8, 0xB9A130, 0xB9CB60),
+        (9, 0xB9CB60, 0xB9F590),
+        (10, 0xB9F590, 0xBA26A0),
+        (11, 0xBA26A0, 0xBA57B0),
+        (12, 0xBA57B0, 0xBA8470),
+        (13, 0xBA8470, 0xBAB130),
+        (14, 0xBAB130, 0xBADA70),
+        (15, 0xBADA70, 0xBB03B0),
+        (16, 0xBB03B0, 0xBB37C0),
+        (17, 0xBB37C0, 0xBB6BD0),
+        (18, 0xBB6BD0, 0xBB9930),
+        (19, 0xBB9930, 0xBBC690),
+        (20, 0xBBC690, 0xBBF320),
+        (21, 0xBBF320, 0xBC1FB0),
+        (24, 0xBC1FB0, 0xBC4DC0),
+        (25, 0xBC4DC0, 0xBC7BD0),
+        (26, 0xBC7BD0, 0xBCA7B0),
+        (27, 0xBCA7B0, 0xBCD390),
+        (28, 0xBCD390, 0xBCFF80),
+        (29, 0xBCFF80, 0xBD2B70),
+        (30, 0xBD2B70, 0xBD5910),
+        (31, 0xBD5910, 0xBD86B0),
+        (32, 0xBD86B0, 0xBDB2F0),
+        (33, 0xBDB2F0, 0xBDDF30),
+        (34, 0xBDDF30, 0xBE0B50),
+        (35, 0xBE0B50, 0xBE3770),
+        (38, 0xBE3770, 0xBE6310),
+        (39, 0xBE6310, 0xBE8EB0),
+        (40, 0xBE8EB0, 0xBEB910),
+        (41, 0xBEB910, 0xBEE370),
+        (42, 0xBEE370, 0xBF0E40),
+        (43, 0xBF0E40, 0xBF3910),
+        (44, 0xBF3910, 0xBF6290),
+        (45, 0xBF6290, 0xBF8C10),
+        (46, 0xBF8C10, 0xBFB6D0),
+        (47, 0xBFB6D0, 0xBFE190),
+    ]
+    for num, s, end in char_overlays:
+        overlays.append((num, s, s + 0x3E0, end, f"ov{num}"))
     ov_rodata = {}
     for num, *_ in overlays:
         rp = ROOT / f"docs/overlay{num}-rodata.json"

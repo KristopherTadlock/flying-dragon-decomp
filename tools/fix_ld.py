@@ -79,8 +79,9 @@ def main():
         ".overlay0 0x803659F0 : AT(overlay0_ROM_START) SUBALIGN(4)",
     )
     segs = [("overlay5", "0x803AE800"), ("overlay4", "0x803B1C00")]
+    # character overlays; entries 22/23 and 36/37 are empty
     segs += [(f"overlay{n}", "0x803AE800" if n % 2 == 0 else "0x803B1C00")
-             for n in range(6, 22)]
+             for n in range(6, 48) if n not in (22, 23, 36, 37)]
     for seg, vram in segs:
         ld = ld.replace(
             f".{seg} {vram} : AT({seg}_ROM_START) SUBALIGN(16)",
