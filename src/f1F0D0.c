@@ -467,7 +467,233 @@ void func_800B4FB8(s32 arg0) {
 void func_800B51B4(int arg0) {
 }
 
+/* NON_MATCHING candidate (wave206 w2) -- NOT matched. Piece: src/f1F0D0.c.
+ * func_800B51BC, 2168B. Prototype void(s32, s32 *) in
+ * prototypes.h. func_800B7EE4/func_800B8C20 absent from
+ * prototypes.h and D_8012AA64/D_8013F97C/D_8020B4D4 from
+ * globals.h, local externs.
+ *
+ * Pad-driven selection adjust for side arg0. When
+ * D_8020FE80.unk58 == 1, D_8020C104 == 0 and
+ * arg0 != D_8020C038, *arg1 = 0. The rest runs only
+ * when arg0 == D_8020C038: pad = D_8013F97C half for
+ * the side, limit = D_8020FE80.unk54 ? 0xF : 0x12,
+ * rec = &D_8020AEA8[arg0]; requires rec->unk45 & 0x40,
+ * pad & 9, unk58 == 1 and D_8020C104 == 0.
+ * D_8020C080 == 2: pad & 8 increments
+ * D_8020B780[arg0].unk174 (below 0x1F) and pad & 1
+ * decrements it (nonzero), each with gamePlaySound
+ * (0x1F) and gameDrawDecimalNumber(0x1A, 0x10, 2, value).
+ * Otherwise pad & 8 (next) / pad & 1 (prev) move
+ * D_8020C0C0 by +1/-1 with gamePlaySound(0x1F), skipping
+ * forbidden indices when D_8020FED4 == 0 (the byte at
+ * D_8012AA64 + opponent unk3C * 4, 0x1A when opponent
+ * unk3C == 6, 0x18 when unk3C == 0x14; prev checks in
+ * reverse order), set D_8020C0F4 = 0x3C and the opponent
+ * rec unk1D4 = 0, unk1D8 = 1, then by D_8020C080:
+ * 1: index >= limit reads byte at D_8020B4D4 +
+ * opponent * 0x170 + index - limit: 0xFF (next only)
+ * resets index to 0 and func_800B7DFC(1), else
+ * func_800B7EE4(byte, 0, opponent rec); index < limit
+ * (next: 0xA becomes 0xB; prev: 0xA becomes 9)
+ * func_800B7DFC(index + 1); prev with index < 0 scans
+ * the pointer at &D_8020B4A0[opponent]+0x34 for the
+ * first 0xFF byte, index = scan + limit,
+ * func_800B7EE4(byte at scan + limit, 0, opponent rec).
+ * 0: D_8020C0F0 = 0; next resets index to 0 when the
+ * byte at pointer &D_8020B4A0[arg0]+0x40 + index is
+ * 0xFF, prev scans that table from 0 for 0xFF when
+ * index < 0; func_800B8C20(byte at pointer +0x3C +
+ * index, 6, 1), func_800B7EE4(byte at pointer +0x40 +
+ * index, 1), rec bytes 0x67/0x6D = 0 and bytes
+ * 0x2C6..0x2EF = 0xFF.
+ * Fields by offset.
+ */
+
+extern void func_800B7EE4();
+extern void func_800B8C20();
+extern u8 D_8012AA64[];
+extern u32 D_8013F97C;
+extern u8 D_8020B4D4[];
+
+#define B51BC_CLEAR(rec)                                               \
+    do {                                                               \
+        s32 i;                                                         \
+        (rec)->unk67 = 0;                                              \
+        (rec)->unk6D = 0;                                              \
+        for (i = 0x2C6; i < 0x2F0; i++) {                              \
+            ((u8 *)(rec))[i] = 0xFF;                                   \
+        }                                                              \
+    } while (0)
+
+#ifdef NON_MATCHING
+void func_800B51BC(s32 arg0, s32 *arg1) {
+    Struct_8020AEA8 *rec;
+    Struct_8020AEA8 *opp;
+    Struct_8020B4A0 *tab;
+    u32 pad;
+    s32 limit;
+    s32 other;
+    s32 idx;
+    u8 byte;
+
+    if (D_8020FE80.unk58 == 1 && D_8020C104 == 0 &&
+        arg0 != D_8020C038) {
+        *arg1 = 0;
+    }
+    if (arg0 != D_8020C038) {
+        return;
+    }
+    pad = D_8020C038 == 0 ? D_8013F97C : D_8013F97C >> 0x10;
+    limit = D_8020FE80.unk54 != 0 ? 0xF : 0x12;
+    rec = &D_8020AEA8[arg0];
+    if (!(rec->unk45 & 0x40) || !(pad & 9) ||
+        D_8020FE80.unk58 != 1 || D_8020C104 != 0) {
+        return;
+    }
+    other = arg0 ^ 1;
+    if (D_8020C080 == 2) {
+        goto mode2;
+    }
+    if (pad & 8) {
+        gamePlaySound(0x1F);
+        D_8020C0C0 += 1;
+        if (D_8020FED4 == 0) {
+            if (D_8020C0C0 ==
+                D_8012AA64[D_8020B780[other].unk3C * 4]) {
+                D_8020C0C0 += 1;
+            }
+            if (D_8020B780[other].unk3C == 6 &&
+                D_8020C0C0 == 0x1A) {
+                D_8020C0C0 += 1;
+            }
+            if (D_8020B780[other].unk3C == 0x14 &&
+                D_8020C0C0 == 0x18) {
+                D_8020C0C0 += 1;
+            }
+        }
+        D_8020C0F4 = 0x3C;
+        opp = &D_8020AEA8[other];
+        opp->unk1D4 = 0;
+        opp->unk1D8 = 1;
+        if (D_8020C080 == 1) {
+            idx = D_8020C0C0;
+            if (idx >= limit) {
+                byte = D_8020B4D4[other * 0x170 + idx - limit];
+                if (byte == 0xFF) {
+                    D_8020C0C0 = 0;
+                    func_800B7DFC(1);
+                } else {
+                    func_800B7EE4(byte, 0, opp);
+                }
+            } else {
+                if (idx == 0xA) {
+                    idx = 0xB;
+                    D_8020C0C0 = 0xB;
+                }
+                func_800B7DFC(idx + 1);
+            }
+        }
+        if (D_8020C080 == 0) {
+            D_8020C0F0 = 0;
+            tab = &D_8020B4A0[arg0];
+            idx = D_8020C0C0;
+            if ((*(u8 **)((char *)tab + 0x40))[idx] == 0xFF) {
+                D_8020C0C0 = 0;
+                idx = 0;
+            }
+            func_800B8C20((*(u8 **)((char *)tab + 0x3C))[idx], 6,
+                          1);
+            func_800B7EE4((*(u8 **)((char *)tab + 0x40))
+                              [D_8020C0C0],
+                          1, NULL);
+            B51BC_CLEAR(rec);
+        }
+    }
+    if (pad & 1) {
+        opp = &D_8020AEA8[other];
+        gamePlaySound(0x1F);
+        D_8020C0C0 -= 1;
+        if (D_8020FED4 == 0) {
+            if (D_8020B780[other].unk3C == 6 &&
+                D_8020C0C0 == 0x1A) {
+                D_8020C0C0 -= 1;
+            }
+            if (D_8020B780[other].unk3C == 0x14 &&
+                D_8020C0C0 == 0x18) {
+                D_8020C0C0 -= 1;
+            }
+            if (D_8020C0C0 ==
+                D_8012AA64[D_8020B780[other].unk3C * 4]) {
+                D_8020C0C0 -= 1;
+            }
+        }
+        D_8020C0F4 = 0x3C;
+        opp->unk1D4 = 0;
+        opp->unk1D8 = 1;
+        if (D_8020C080 == 1) {
+            idx = D_8020C0C0;
+            if (idx < 0) {
+                tab = &D_8020B4A0[other];
+                D_8020C0C0 = 0;
+                while ((*(u8 **)((char *)tab + 0x34))
+                           [D_8020C0C0 + 1] != 0xFF) {
+                    D_8020C0C0 += 1;
+                }
+                D_8020C0C0 += limit;
+                func_800B7EE4((*(u8 **)((char *)tab + 0x34))
+                                  [D_8020C0C0],
+                              0, opp);
+            } else if (idx >= limit) {
+                func_800B7EE4(
+                    D_8020B4D4[other * 0x170 + idx - limit], 0,
+                    opp);
+            } else {
+                if (idx == 0xA) {
+                    idx = 9;
+                    D_8020C0C0 = 9;
+                }
+                func_800B7DFC(idx + 1);
+            }
+        }
+        if (D_8020C080 == 0) {
+            D_8020C0F0 = 0;
+            tab = &D_8020B4A0[arg0];
+            if (D_8020C0C0 < 0) {
+                D_8020C0C0 = 0;
+                while ((*(u8 **)((char *)tab + 0x40))
+                           [D_8020C0C0 + 1] != 0xFF) {
+                    D_8020C0C0 += 1;
+                }
+            }
+            func_800B8C20((*(u8 **)((char *)tab + 0x3C))
+                              [D_8020C0C0],
+                          6, 1);
+            func_800B7EE4((*(u8 **)((char *)tab + 0x40))
+                              [D_8020C0C0],
+                          1, NULL);
+            B51BC_CLEAR(rec);
+        }
+    }
+    return;
+mode2:
+        if ((pad & 8) && D_8020B780[arg0].unk174 < 0x1F) {
+            gamePlaySound(0x1F);
+            D_8020B780[arg0].unk174 += 1;
+            gameDrawDecimalNumber(0x1A, 0x10, 2,
+                                  D_8020B780[arg0].unk174);
+        }
+        if ((pad & 1) && D_8020B780[arg0].unk174 != 0) {
+            gamePlaySound(0x1F);
+            D_8020B780[arg0].unk174 -= 1;
+            gameDrawDecimalNumber(0x1A, 0x10, 2,
+                                  D_8020B780[arg0].unk174);
+        }
+}
+#else
 #pragma GLOBAL_ASM("asm/nonmatchings/f1F0D0/func_800B51BC.s")
+#endif
+#undef B51BC_CLEAR
 
 /* Converted wave180 w1 tranche 10: local struct/extern views replaced
    by shared headers; unanchored/named fields via canonical unkXX or
@@ -1141,7 +1367,275 @@ void func_800B7010(void) {
 int s1; int s2; int s3; int s4; p = ((char*)&D_8020AEA8); do { p++; p[0x5C1] = -1; p[0x2C5] = -1; } while ((unsigned int)p < (unsigned int)D_8020AEC8); D_8020B18E = -1; D_8020B18F = -1; D_8020B48A = -1; p = D_8020AEAA; D_8020B48B = -1; while (1) { p += 4; p[0x5DF] = -1; p[0x2E3] = -1; p[0x5E0] = -1; p[0x2E4] = -1; p[0x5E1] = -1; p[0x2E5] = -1; p[0x5DE] = -1; p[0x2E2] = -1; if (p == D_8020AEB2) break; } D_8020C2E4 = 0;
 do { if (D_8020C2E4 == 3) { D_8020C2E4 = 1; } s1 = (D_8020FE80.unk15C); s2 = (D_8020FE80.unk168); s3 = (D_8020FE80.unk160); s4 = (D_8020FE80.unk16C); func_800A70A0_func_800B7010(); (D_8020FE80.unk15C) = s1; (D_8020FE80.unk168) = s2; (D_8020FE80.unk160) = s3; (D_8020FE80.unk16C) = s4; } while (D_8020C2E4 != 0); }
 
+/* NON_MATCHING candidate (wave206 w2) -- NOT matched. Piece: src/f1F0D0.c.
+ * func_800B713C, 2136B. Prototype void(void) in
+ * prototypes.h. func_800B7EE4/func_800B8C20/
+ * func_800B8F38/func_800DF0FC absent from prototypes.h
+ * and D_8012AE38/D_8012AEB4/D_8013F97C/D_80208290/
+ * D_8020B4D4/D_8020B5C0/D_8020FEF8 from globals.h,
+ * local externs.
+ *
+ * Menu/mode select loop for side D_8020C038 (other =
+ * side ^ 1). Entry mode = D_8020C080; mode 4 with
+ * D_8020C2D0 != 0 runs gameFreePaletteCycleLayer()
+ * (D_8020FED4 != 0) or gameStartFadeFromColor
+ * (D_8020C2D0, D_8020C2D8), then D_8020C2D0 = 0,
+ * D_8020C2E4 = 3, D_8020C070 = 1. sel = mode with
+ * 0/1 swapped; func_800B7C80(); frame = 0.
+ * Loop: func_800B44D0(0), gameRemapPadButtons
+ * (&D_8020AE88, &D_8020AE8A, &D_8020AE8C, &D_8020AE8E),
+ * pad = D_8013F97C half for the side. Pad 0x800/0x400
+ * move sel -1/+1 (frame = 0, gamePlaySound(0x1F),
+ * sel 4 skipped to 3/5 when record unk168 == 0, wrap
+ * 0..6). Pad 0x5000 bits do nothing this frame; else
+ * pad 0x8000 confirms: gamePlaySound(0x1F); when
+ * D_8020C2E4 != 0: sel >= 5 sets D_8020C2E4 = 0,
+ * D_8020C070 = sel - 4; sel == 3 runs func_800B8F38()
+ * and restores D_8020C080 = entry mode; sel != 4 sets
+ * D_8020C2E4 = 2, D_8020C070 = 1, D_8020C080 = sel
+ * with 0/1 swapped; then the common exit below.
+ * When D_8020C2E4 == 0 and sel == 4: frame = 0;
+ * D_8020FEF8 == 0 plays gamePlaySound(0xC9) and redraws;
+ * else D_8020C0F4 = D_8020FED4 ? 0x1E : 0x3C,
+ * D_8020C2E4 = 1, D_8020C070 = 1 and falls into:
+ * D_8020C070 = sel - 4 when sel >= 5, D_8020C080 = sel
+ * with 0/1 swapped, func_800B85C0(), then by
+ * D_8020C080: 0 clears both records' bytes
+ * 0x2C6..0x2E5 to 0xFF, D_8020C0F0 = 0, D_8016B514 = 0,
+ * func_800B8680(), func_800B8600(), and D_8020C2DC == 0
+ * ? (D_8016B514 = 1, func_800B6688(), func_800B8540())
+ * : (D_8016B514 = 0, gameDrawGlyphStream(&D_80208290,
+ * 0xA, 2, &D_8012AE38)); 1/2 draws glyph stream
+ * (&D_80208290, 4, 0x18, D_8012AE9C) and the
+ * D_8020C2DC-dependent func_800B6688/func_800B8540/
+ * func_800B8680/gameDrawGlyphStream/func_800B88A4/
+ * gameDrawDecimalNumber(0x1A, 0x10, 2, unk174) calls
+ * below; 3 runs func_800B8F38(&D_80208290) and restores
+ * D_8020C080 = entry mode. Common exit:
+ * D_8020C0C0 = 0, opponent unk36 = 0x3E, opponent rec
+ * unk1A4 = 0x3E, unk188 = 3, unk1BC = s32 at
+ * D_8020B5C0 + other * 0x170 + 0x3E * 4.
+ * No confirm: gameTilemapFillRect(&D_80208290, 0xA,
+ * 0xA, 2, 0xE, 0xFFFF), frame++, cursor glyph
+ * gameDrawGlyphStream(&D_80208290, 0xA, sel * 2 + 0xA,
+ * &D_8012AEB4) when !(frame & 0x10), loop.
+ * After exit, by D_8020C080: 0 func_800B8C20(byte at
+ * pointer &D_8020B4A0[side]+0x3C + D_8020C0C0, 6),
+ * func_800B7EE4(byte at pointer +0x40 + D_8020C0C0, 1);
+ * 1 limit = D_8020FED4 ? 0xF : 0x12, index >= limit ?
+ * func_800B7EE4(byte at D_8020B4D4 + other * 0x170 +
+ * index - limit, 0) : func_800B7DFC(index + 1).
+ * func_800B7DBC(); v = func_800DF0FC(side, side ?
+ * D_8020AE8C : D_8020AE88), bit 0x100 replaced by
+ * 0x280; rec unk48 = 0, unk46 = unk44 = v, unk42 = 0.
+ * Fields by offset.
+ */
+
+extern void func_800B7EE4();
+extern void func_800B8C20();
+extern void func_800B8F38();
+extern s16 func_800DF0FC(s32, s16);
+extern u16 D_8012AE38;
+extern u16 D_8012AEB4;
+extern u32 D_8013F97C;
+extern s32 D_80208290;
+extern u8 D_8020B4D4[];
+extern u8 D_8020B5C0[];
+extern s32 D_8020FEF8;
+
+#ifdef NON_MATCHING
+void func_800B713C(void) {
+    s32 entry_mode = D_8020C080;
+    s32 other = D_8020C038 ^ 1;
+    Struct_8020B780 *fighter = &D_8020B780[D_8020C038];
+    Struct_8020AEA8 *rec = &D_8020AEA8[D_8020C038];
+    Struct_8020B4A0 *tab = &D_8020B4A0[D_8020C038];
+    s32 sel;
+    s32 frame;
+    s32 limit;
+    u32 pad;
+    s16 v;
+    s32 i;
+
+    if (entry_mode == 4 && D_8020C2D0 != 0) {
+        if (D_8020FED4 != 0) {
+            gameFreePaletteCycleLayer();
+        } else {
+            gameStartFadeFromColor(D_8020C2D0, D_8020C2D8);
+        }
+        D_8020C2D0 = 0;
+        D_8020C2E4 = 3;
+        D_8020C070 = 1;
+    }
+    sel = entry_mode;
+    if (sel == 0) {
+        sel = 1;
+    } else if (sel == 1) {
+        sel = 0;
+    }
+    func_800B7C80();
+    frame = 0;
+    for (;;) {
+        func_800B44D0();
+        gameRemapPadButtons((s16 *)&D_8020AE88,
+                            (s16 *)&D_8020AE8A,
+                            (s16 *)&D_8020AE8C,
+                            (s16 *)&D_8020AE8E);
+        pad = D_8020C038 == 0 ? D_8013F97C : D_8013F97C >> 0x10;
+        if (pad & 0x800) {
+            frame = 0;
+            gamePlaySound(0x1F);
+            sel -= 1;
+            if (sel == 4 && fighter->unk168 == 0) {
+                sel = 3;
+            }
+            if (sel < 0) {
+                sel = 6;
+            }
+        }
+        if (pad & 0x400) {
+            frame = 0;
+            gamePlaySound(0x1F);
+            sel += 1;
+            if (sel == 4 && fighter->unk168 == 0) {
+                sel = 5;
+            }
+            if (sel >= 7) {
+                sel = 0;
+            }
+        }
+        if (!(pad & 0x5000) && (pad & 0x8000)) {
+            gamePlaySound(0x1F);
+            if (D_8020C2E4 != 0) {
+                if (sel >= 5) {
+                    D_8020C2E4 = 0;
+                    D_8020C070 = sel - 4;
+                } else if (sel == 3) {
+                    func_800B8F38();
+                    D_8020C080 = entry_mode;
+                } else if (sel != 4) {
+                    D_8020C2E4 = 2;
+                    D_8020C070 = 1;
+                    D_8020C080 = sel == 0 ? 1 : sel == 1 ? 0 : sel;
+                }
+                goto done;
+            }
+            if (sel == 4) {
+                frame = 0;
+                if (D_8020FEF8 == 0) {
+                    gamePlaySound(0xC9);
+                    goto draw;
+                }
+                D_8020C0F4 = D_8020FED4 != 0 ? 0x1E : 0x3C;
+                D_8020C2E4 = 1;
+                D_8020C070 = 1;
+            }
+            if (sel >= 5) {
+                D_8020C070 = sel - 4;
+            }
+            D_8020C080 = sel == 0 ? 1 : sel == 1 ? 0 : sel;
+            func_800B85C0();
+            if (D_8020C080 == 0) {
+                for (i = 0x2C6; i < 0x2E6; i++) {
+                    ((u8 *)&D_8020AEA8[0])[i] = 0xFF;
+                    ((u8 *)&D_8020AEA8[1])[i] = 0xFF;
+                }
+                D_8020C0F0 = 0;
+                D_8016B514 = 0;
+                func_800B8680();
+                func_800B8600();
+                if (D_8020C2DC == 0) {
+                    D_8016B514 = 1;
+                    func_800B6688();
+                    func_800B8540();
+                } else {
+                    D_8016B514 = 0;
+                    gameDrawGlyphStream(&D_80208290, 0xA, 2,
+                                        &D_8012AE38);
+                }
+            } else if (D_8020C080 < 3) {
+                gameDrawGlyphStream(&D_80208290, 4, 0x18,
+                                    (u16 *)D_8012AE9C);
+                if (D_8020C2DC == 0) {
+                    D_8016B514 = 1;
+                    func_800B6688();
+                    func_800B8540();
+                    func_800B8680();
+                    if (D_8020C080 == 2) {
+                        gameDrawDecimalNumber(0x1A, 0x10, 2,
+                                              fighter->unk174);
+                    }
+                } else {
+                    D_8016B514 = 0;
+                    if (D_8020C080 == 1) {
+                        func_800B8680();
+                        gameDrawGlyphStream(&D_80208290, 0xA, 2,
+                                            (u16 *)&D_8012AE5C);
+                        if (D_8020C2DC == 1 || D_8020C2DC == 2) {
+                            func_800B88A4();
+                        }
+                    }
+                    if (D_8020C080 == 2) {
+                        func_800B8680();
+                        gameDrawGlyphStream(&D_80208290, 0xA, 2,
+                                            (u16 *)&D_8012AE7C);
+                        if (D_8020C2DC == 1 || D_8020C2DC == 2) {
+                            func_800B88A4();
+                        }
+                        gameDrawDecimalNumber(0x1A, 0x10, 2,
+                                              fighter->unk174);
+                    }
+                }
+            } else if (D_8020C080 == 3) {
+                func_800B8F38(&D_80208290);
+                D_8020C080 = entry_mode;
+            }
+            goto done;
+        }
+    draw:
+        gameTilemapFillRect((char *)&D_80208290, 0xA, 0xA, 2, 0xE,
+                            0xFFFF);
+        frame += 1;
+        if (!(frame & 0x10)) {
+            gameDrawGlyphStream(&D_80208290, 0xA, sel * 2 + 0xA,
+                                &D_8012AEB4);
+        }
+    }
+done:
+    D_8020C0C0 = 0;
+    D_8020B780[other].unk36 = 0x3E;
+    D_8020AEA8[other].unk1A4 = 0x3E;
+    D_8020AEA8[other].unk188 = 3;
+    D_8020AEA8[other].unk1BC =
+        *(s32 *)(D_8020B5C0 + other * 0x170 + 0x3E * 4);
+    if (D_8020C080 == 0) {
+        func_800B8C20((*(u8 **)((char *)tab + 0x3C))[D_8020C0C0],
+                      6);
+        func_800B7EE4((*(u8 **)((char *)tab + 0x40))[D_8020C0C0],
+                      1);
+    } else if (D_8020C080 == 1) {
+        limit = D_8020FED4 != 0 ? 0xF : 0x12;
+        if (D_8020C0C0 >= limit) {
+            func_800B7EE4(
+                D_8020B4D4[other * 0x170 + D_8020C0C0 - limit], 0);
+        } else {
+            func_800B7DFC(D_8020C0C0 + 1);
+        }
+    }
+    func_800B7DBC();
+    v = func_800DF0FC(D_8020C038,
+                      D_8020C038 == 0 ? D_8020AE88 : D_8020AE8C);
+    if (v & 0x100) {
+        v = (v & 0xFEFF) | 0x280;
+    }
+    *(s16 *)((char *)rec + 0x48) = 0;
+    rec->unk46 = v;
+    rec->unk44 = v;
+    rec->unk42 = *(s16 *)((char *)rec + 0x48);
+}
+#else
 #pragma GLOBAL_ASM("asm/nonmatchings/f1F0D0/func_800B713C.s")
+#endif
 
 /* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
    shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped).

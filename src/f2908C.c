@@ -27,7 +27,259 @@ void func_800F9E58_func_800C0130(void);
 void func_800C02A0_func_800C0258(s32, s32);
 void func_800C02A0_func_800C027C(s32, s32);
 
+/* NON_MATCHING candidate (wave206 w2) -- NOT matched. Piece: src/f2908C.c.
+ * func_800BE48C, 2188B. Prototype s32(void) in
+ * prototypes.h. func_800A56E4/func_800A6220 absent from
+ * prototypes.h and D_802091F4/F8/FC from globals.h,
+ * local externs (3-byte color triples).
+ * Caveat: the func_800BF08C argument register is only
+ * set explicitly (to *D_80209204, the preceding
+ * func_800A6220 first argument) in the two single-entry
+ * branches; in the D_802091E8 == 2/3 branches it is
+ * whatever the caller left in $a0, and 4 in the == 4
+ * branch. It is only consumed when D_8020918C == 2
+ * (see func_800BF08C), so *D_80209204 is used throughout.
+ *
+ * Mode/color setup returning 0/1/2. Color triples:
+ * ec = D_802091EC bytes, f0 = D_802091F0 bytes,
+ * cur = (*D_80209204, *D_80209208, *D_8020920C).
+ * Single-entry form (D_802091D8 == D_802091C8), used
+ * when D_8020918C != 2 and again when == 2:
+ * n = func_800BE384(); D_802091FC = f0 when
+ * D_8020918C == 2 or gameRand() & 1, else
+ * func_800BC21C(D_802091D8, buf) bytes;
+ * func_800A56E4(cur, ec, D_802091FC, n == 0xFF ? 1 :
+ * n * 0x64 - 0x45EB); func_800A6220(cur, func_800BC578,
+ * func_800BC630); D_80209178 = 1;
+ * D_80209170 = func_800BF08C(*D_80209204), replaced by
+ * func_800BB234() & 0xFF when that is not 0xFF;
+ * D_80209174 = func_800BF100() (times 0x64, with
+ * D_80212CDC[D_8020C038] = 0, in the == 2 form);
+ * func_800BD030(), gameUpdateStateChecksum(&D_8020FE80),
+ * func_800BF6D4(). The != 2 form then also does
+ * D_80209170 = func_800BA130() and, when not 0xFF,
+ * D_80209174 = 0 and repeats the BD030/checksum/BF6D4
+ * trio. Returns 1.
+ * D_8020918C != 2 and not single-entry: returns 2 when
+ * D_802091E8 < 2. Mode 2: D_80209178 = 2,
+ * D_80209170 = func_800BF08C(*D_80209204),
+ * D_80209174 = func_800BF100(), D_802091F4 = ec,
+ * D_802091F8 = cur, D_802091FC = f0 or BC21C(D_802091D8)
+ * bytes by gameRand() & 1. Mode 3: D_80209178 = 3, same
+ * 70/74 setup, D_802091FC = cur, and by gameRand() & 1
+ * either D_802091F4 = f0 and D_802091F8 =
+ * BC21C(D_802091D4) bytes, or swapped. Mode 4:
+ * D_80209178 = 4, D_80209170 = func_800BF08C(4),
+ * D_80209174 = func_800BF100(). (Modes are re-read from
+ * D_802091E8 between steps.) Mode 5:
+ * gameUpdateStateChecksum(&D_8020FE80), return 0.
+ * Otherwise, unless D_80209178 == 4,
+ * func_800A56E4(D_802091F4, D_802091F8, D_802091FC,
+ * D_80209178); then the BD030/checksum/BF6D4 trio,
+ * return 1.
+ * D_8020918C == 2 and not single-entry: returns 2 when
+ * D_802091E8 < 2; else byte at &D_8020FE80 + 0x2E5C +
+ * D_8020C038 += D_8020FE80.unk11EC[D_8020C038] / 100
+ * capped at 0x63, unk11EC entry = 0, D_80209178 = 2,
+ * gameUpdateStateChecksum(&D_8020FE80),
+ * func_800A6424(*D_80209210, *D_80209214, *D_80209218,
+ * 0, func_800BC77C, func_800BC830, NULL, NULL),
+ * gameUpdateStateChecksum(&D_8020FE80), return 0.
+ * Fields by offset.
+ */
+
+extern void func_800A56E4(s32, s32, s32, s32, s32, s32, s32,
+                          s32, s32, s32);
+extern void func_800A6220(s32, s32, s32, void (*)(), void (*)());
+extern s32 func_800BA130(void);
+extern u8 D_802091F4[];
+extern u8 D_802091F8[];
+extern u8 D_802091FC[];
+
+#ifdef NON_MATCHING
+s32 func_800BE48C(void) {
+    char buf[3];
+    s32 n;
+    s32 mode;
+
+    if (D_8020918C != 2) {
+        if (D_802091D8 == D_802091C8) {
+            n = func_800BE384();
+            if (gameRand() & 1) {
+                D_802091FC[0] = D_802091F0[0];
+                D_802091FC[1] = D_802091F0[1];
+                D_802091FC[2] = D_802091F0[2];
+            } else {
+                func_800BC21C(D_802091D8, buf);
+                D_802091FC[0] = (u8)buf[0];
+                D_802091FC[1] = (u8)buf[1];
+                D_802091FC[2] = (u8)buf[2];
+            }
+            if (n != 0xFF) {
+                func_800A56E4(*D_80209204, *D_80209208, *D_8020920C,
+                              ((u8 *)&D_802091EC)[0],
+                              ((u8 *)&D_802091EC)[1],
+                              ((u8 *)&D_802091EC)[2], D_802091FC[0],
+                              D_802091FC[1], D_802091FC[2],
+                              n * 0x64 - 0x45EB);
+            } else {
+                func_800A56E4(*D_80209204, *D_80209208, *D_8020920C,
+                              ((u8 *)&D_802091EC)[0],
+                              ((u8 *)&D_802091EC)[1],
+                              ((u8 *)&D_802091EC)[2], D_802091FC[0],
+                              D_802091FC[1], D_802091FC[2], 1);
+            }
+            func_800A6220(*D_80209204, *D_80209208, *D_8020920C,
+                          func_800BC578, func_800BC630);
+            D_80209178 = 1;
+            D_80209170 = func_800BF08C(*D_80209204);
+            n = func_800BB234();
+            if (n != 0xFF) {
+                D_80209170 = n & 0xFF;
+            }
+            D_80209174 = func_800BF100();
+            func_800BD030();
+            gameUpdateStateChecksum(&D_8020FE80);
+            func_800BF6D4();
+            D_80209170 = func_800BA130();
+            if (D_80209170 != 0xFF) {
+                D_80209174 = 0;
+                func_800BD030();
+                gameUpdateStateChecksum(&D_8020FE80);
+                func_800BF6D4();
+            }
+            return 1;
+        }
+        mode = D_802091E8;
+        if (mode < 2) {
+            return 2;
+        }
+        if (mode == 2) {
+            D_80209178 = 2;
+            D_80209170 = func_800BF08C(*D_80209204);
+            D_80209174 = func_800BF100();
+            D_802091F4[0] = ((u8 *)&D_802091EC)[0];
+            D_802091F4[1] = ((u8 *)&D_802091EC)[1];
+            D_802091F4[2] = ((u8 *)&D_802091EC)[2];
+            D_802091F8[0] = (u8)*D_80209204;
+            D_802091F8[1] = (u8)*D_80209208;
+            D_802091F8[2] = (u8)*D_8020920C;
+            if (gameRand() & 1) {
+                D_802091FC[0] = D_802091F0[0];
+                D_802091FC[1] = D_802091F0[1];
+                D_802091FC[2] = D_802091F0[2];
+            } else {
+                func_800BC21C(D_802091D8, buf);
+                D_802091FC[0] = (u8)buf[0];
+                D_802091FC[1] = (u8)buf[1];
+                D_802091FC[2] = (u8)buf[2];
+            }
+            mode = D_802091E8;
+        }
+        if (mode == 3) {
+            D_80209178 = 3;
+            D_80209170 = func_800BF08C(*D_80209204);
+            D_80209174 = func_800BF100();
+            D_802091FC[0] = (u8)*D_80209204;
+            D_802091FC[1] = (u8)*D_80209208;
+            D_802091FC[2] = (u8)*D_8020920C;
+            if (gameRand() & 1) {
+                D_802091F4[0] = D_802091F0[0];
+                D_802091F4[1] = D_802091F0[1];
+                D_802091F4[2] = D_802091F0[2];
+                func_800BC21C(D_802091D4, buf);
+                D_802091F8[0] = (u8)buf[0];
+                D_802091F8[1] = (u8)buf[1];
+                D_802091F8[2] = (u8)buf[2];
+            } else {
+                D_802091F8[0] = D_802091F0[0];
+                D_802091F8[1] = D_802091F0[1];
+                D_802091F8[2] = D_802091F0[2];
+                func_800BC21C(D_802091D4, buf);
+                D_802091F4[0] = (u8)buf[0];
+                D_802091F4[1] = (u8)buf[1];
+                D_802091F4[2] = (u8)buf[2];
+            }
+            mode = D_802091E8;
+        }
+        if (mode == 4) {
+            D_80209178 = 4;
+            D_80209170 = func_800BF08C(4);
+            mode = D_802091E8;
+            D_80209174 = func_800BF100();
+        }
+        if (mode == 5) {
+            goto mode5;
+        }
+        if (D_80209178 != 4) {
+            func_800A56E4(D_802091F4[0], D_802091F4[1],
+                          D_802091F4[2], D_802091F8[0],
+                          D_802091F8[1], D_802091F8[2],
+                          D_802091FC[0], D_802091FC[1],
+                          D_802091FC[2], D_80209178);
+        }
+        func_800BD030();
+        gameUpdateStateChecksum(&D_8020FE80);
+        func_800BF6D4();
+        return 1;
+    mode5:
+        gameUpdateStateChecksum(&D_8020FE80);
+        return 0;
+    }
+    if (D_802091D8 == D_802091C8) {
+        n = func_800BE384();
+        D_802091FC[0] = D_802091F0[0];
+        D_802091FC[1] = D_802091F0[1];
+        D_802091FC[2] = D_802091F0[2];
+        if (n != 0xFF) {
+            func_800A56E4(*D_80209204, *D_80209208, *D_8020920C,
+                          ((u8 *)&D_802091EC)[0],
+                          ((u8 *)&D_802091EC)[1],
+                          ((u8 *)&D_802091EC)[2], D_802091FC[0],
+                          D_802091FC[1], D_802091FC[2],
+                          n * 0x64 - 0x45EB);
+        } else {
+            func_800A56E4(*D_80209204, *D_80209208, *D_8020920C,
+                          ((u8 *)&D_802091EC)[0],
+                          ((u8 *)&D_802091EC)[1],
+                          ((u8 *)&D_802091EC)[2], D_802091FC[0],
+                          D_802091FC[1], D_802091FC[2], 1);
+        }
+        func_800A6220(*D_80209204, *D_80209208, *D_8020920C,
+                      func_800BC578, func_800BC630);
+        D_80209178 = 1;
+        D_80209170 = func_800BF08C(*D_80209204);
+        n = func_800BB234();
+        if (n != 0xFF) {
+            D_80209170 = n & 0xFF;
+        }
+        D_80209174 = func_800BF100() * 0x64;
+        D_80212CDC[D_8020C038] = 0;
+        func_800BD030();
+        gameUpdateStateChecksum(&D_8020FE80);
+        func_800BF6D4();
+        return 1;
+    }
+    if (D_802091E8 < 2) {
+        return 2;
+    }
+    ((u8 *)&D_8020FE80)[0x2E5C + D_8020C038] +=
+        D_8020FE80.unk11EC[D_8020C038] / 100;
+    D_8020FE80.unk11EC[D_8020C038] = 0;
+    if (((u8 *)&D_8020FE80)[0x2E5C + D_8020C038] >= 0x63) {
+        ((u8 *)&D_8020FE80)[0x2E5C + D_8020C038] = 0x63;
+    }
+    D_80209178 = 2;
+    gameUpdateStateChecksum(&D_8020FE80);
+    func_800A6424(*D_80209210, *D_80209214, *D_80209218, 0,
+                  func_800BC77C, (s32 (*)())func_800BC830, NULL,
+                  NULL);
+    gameUpdateStateChecksum(&D_8020FE80);
+    return 0;
+}
+#else
 #pragma GLOBAL_ASM("asm/nonmatchings/f2908C/func_800BE48C.s")
+#endif
 
 /* Converted wave180 w1 tranche 10: local struct/extern views replaced
    by shared headers; unanchored/named fields via canonical unkXX or
@@ -369,7 +621,334 @@ int func_800BF84C(void) {
     return 0;
 }
 
+/* NON_MATCHING candidate (wave206 w2) -- NOT matched. Piece: src/f2908C.c.
+ * func_800BF908, 2088B. No prototype in prototypes.h;
+ * definition s32(void) (caller in src/fBCB0.c declares
+ * s32(void)). func_800A6220/func_800A6600/func_800A7708/
+ * func_800BC8B0 absent from prototypes.h and
+ * D_80209110/D_8020AD4C/D_8020B924/D_8020BD80/D_8020C06C/
+ * D_8020C0CC/D_8020C123/D_8020C126/D_8020C13E from
+ * globals.h, local externs.
+ *
+ * Two-sided selection/setup loop. When
+ * D_8020FE80.unk54 != 0 returns func_800BC8B0().
+ * Otherwise zeroes D_8020C068, func_800A985C(), both
+ * records' unk174 = D_8012C3A0[D_8020FE80.unkF0],
+ * D_8020916C = 3, D_8020C278 = 1, D_8020917C =
+ * D_802091C8 = D_8020C0CC = D_80209164 = D_8020C060 =
+ * D_8020C064 = 0, zeroes s32s D_80209110..D_80209160,
+ * D_8020C120.unk0 = -1, D_8020C123 = 0xFF and bytes
+ * +0/+3/+6/+9 of each 0xC-byte record D_8020C126..
+ * D_8020C132 = 0xFF, D_8020FE80.unk178 = 1.
+ * Side setup by D_8020C038: side 0 sets unk168 = 0xF,
+ * func_800C0130(0), D_80209168 = unk15C, both unk1A4 =
+ * 1; side 1 sets unk15C = 0xF, func_800C0130(2),
+ * D_80209168 = unk168, D_8020BD80 = D_8020B924 = 1.
+ * When D_8020C07C != 0, unk174 = the 0xF field and
+ * func_800C027C() (side 0) / func_800C0258() (side 1),
+ * then the common tail. Side 1 with D_8020C07C == 0
+ * goes straight to the side-1 loop.
+ * Each side loop (side 0 fields unk15C/unk160/unk164,
+ * side 1 unk168/unk16C/unk170; the other side's triple
+ * is the mirror): at D_802091C8 == 9,
+ * func_800A6220(triple chosen by D_8020C038,
+ * func_800BF7A8, func_800BF84C), func_800A6600(),
+ * gameUpdateStateChecksum(&D_8020FE80), D_8020C038 =
+ * side, func_800CD058(side), func_800CA96C(9), return 1.
+ * Else D_802091DC = func_800C0220(D_802091C8, 0) becomes
+ * the side's first field (mirror second/third zeroed,
+ * mirror second ^= 1 when the first fields collide),
+ * D_802091E0/E4 save mirror second/third, unk174 =
+ * D_802091DC, unk178 = D_802091C8 + 1, D_8020AD4C = 0
+ * (side 0) / *D_8020AD48 = 0 (side 1),
+ * func_800C027C()/func_800C0258(), D_8020C07C = 0,
+ * D_8020C274 = 2/1, D_8020BC18/D_8020B7BC = first field,
+ * checksum, gameLoadOverlay(1, D_802091C8 == 1 ? 0x1E :
+ * 0x6E), then func_800A7708(): 0 records the mirror
+ * triple at D_8020C120 + 3 * D_802091C8, increments
+ * unk174 (capped below 0x1F) and unk1A4 of the side
+ * record and D_802091C8, loops; 1 decrements unk174
+ * when D_8012C3A0[unkF0] - 4 < unk174 and unk174 > 0,
+ * func_800CA96C(D_802091C8), checksum, return 0; 2
+ * func_800C0130(2/1), unk174 = first field,
+ * func_800C027C()/func_800C0258(), common tail; other
+ * values go to the common tail directly (side 0) or
+ * via the side-1 loop head (side 1 entry from setup).
+ * Common tail: checksum, D_8020C07C = D_8020C274 = 0,
+ * func_800A7708(); D_8020C288 == 0 restores side-1
+ * triple from D_802091DC/E0/E4, D_8020C068.unk0++,
+ * unk4 = 0, D_8020C038 = 0, re-enters side-0 loop
+ * mid-way; else restores side-0 triple,
+ * D_8020C068.unk4++, unk0 = 0, D_8020C038 = 1, re-enters
+ * side-1 loop mid-way. The setup entry to the tail
+ * instead only bumps the counters (D_8020C06C++ for
+ * side 1) and enters the corresponding loop head.
+ * Fields by offset; labels mirror the asm flow.
+ */
+
+extern void func_800A6220(s32, s32, s32, void (*)(), void (*)());
+extern void func_800A6600(void);
+extern s32 func_800A7708(void);
+extern s32 func_800BC8B0(void);
+extern s32 D_80209110[];
+extern s32 D_8020AD4C;
+extern s8 D_8020B924;
+extern s8 D_8020BD80;
+extern s32 D_8020C06C;
+extern s32 D_8020C0CC;
+extern u8 D_8020C123;
+extern u8 D_8020C126[];
+
+#ifdef NON_MATCHING
+s32 func_800BF908(void) {
+    s32 pick;
+    s32 result;
+    s32 i;
+
+    if (D_8020FE80.unk54 != 0) {
+        return func_800BC8B0();
+    }
+    D_8020C068.unk4 = 0;
+    D_8020C068.unk0 = 0;
+    func_800A985C();
+    D_8020B780[1].unk174 = D_8012C3A0[D_8020FE80.unkF0];
+    D_8020B780[0].unk174 = D_8012C3A0[D_8020FE80.unkF0];
+    D_8020916C = 3;
+    D_8020C278 = 1;
+    D_8020917C = 0;
+    D_802091C8 = 0;
+    D_8020C0CC = 0;
+    D_80209164 = 0;
+    D_8020C060 = 0;
+    D_8020C064 = 0;
+    for (i = 0; &D_80209110[i] < &D_80209164; i++) {
+        D_80209110[i] = 0;
+    }
+    D_8020C120.unk0 = -1;
+    D_8020C123 = 0xFF;
+    for (i = 0; i < 0x18; i += 0xC) {
+        D_8020C126[i] = 0xFF;
+        D_8020C126[i + 3] = 0xFF;
+        D_8020C126[i + 6] = 0xFF;
+        D_8020C126[i + 9] = 0xFF;
+    }
+    D_8020FE80.unk178 = 1;
+    if (D_8020C038 == 0) {
+        D_8020FE80.unk168 = 0xF;
+        func_800C0130(0);
+        D_80209168 = D_8020FE80.unk15C;
+        D_8020B780[0].unk1A4 = 1;
+        D_8020B780[1].unk1A4 = 1;
+        if (D_8020C07C != 0) {
+            D_8020FE80.unk174 = D_8020FE80.unk168;
+            func_800C027C();
+            goto setup_tail;
+        }
+        goto side0;
+    }
+    D_8020FE80.unk15C = 0xF;
+    func_800C0130(2);
+    D_80209168 = D_8020FE80.unk168;
+    D_8020BD80 = 1;
+    D_8020B924 = 1;
+    if (D_8020C07C != 0) {
+        D_8020FE80.unk174 = D_8020FE80.unk15C;
+        func_800C0258();
+        goto setup_tail;
+    }
+    goto side1;
+
+side0:
+    if (D_802091C8 == 9) {
+        func_800A6220(D_8020C038 ? D_8020FE80.unk168
+                                 : D_8020FE80.unk15C,
+                      D_8020C038 ? D_8020FE80.unk16C
+                                 : D_8020FE80.unk160,
+                      D_8020C038 ? D_8020FE80.unk170
+                                 : D_8020FE80.unk164,
+                      func_800BF7A8, func_800BF84C);
+        func_800A6600();
+        gameUpdateStateChecksum(&D_8020FE80);
+        D_8020C038 = 0;
+        func_800CD058(0);
+        func_800CA96C((s8)D_802091C8);
+        return 1;
+    }
+    D_802091DC = func_800C0220(D_802091C8, 0);
+    pick = D_802091DC;
+    D_8020FE80.unk16C = 0;
+    D_8020FE80.unk170 = 0;
+    D_8020FE80.unk168 = pick;
+    if (pick == D_8020FE80.unk15C) {
+        D_8020FE80.unk16C = D_8020FE80.unk160 ^ 1;
+    }
+    D_802091E0 = D_8020FE80.unk16C;
+    D_802091E4 = D_8020FE80.unk170;
+side0_mid:
+    if (pick == D_8020FE80.unk15C) {
+        D_8020FE80.unk16C = D_8020FE80.unk160 ^ 1;
+    }
+    D_8020FE80.unk174 = pick;
+    D_8020FE80.unk178 = D_802091C8 + 1;
+    D_8020AD4C = 0;
+    func_800C027C();
+    D_8020C07C = 0;
+    D_8020C274 = 2;
+    D_8020BC18 = (u8)D_8020FE80.unk168;
+    gameUpdateStateChecksum(&D_8020FE80);
+    if (D_802091C8 == 1) {
+        gameLoadOverlay(1, 0x1E);
+    } else {
+        gameLoadOverlay(1, 0x6E);
+    }
+    result = func_800A7708();
+    if (result == 0) {
+        ((s8 *)&D_8020C120)[3 * D_802091C8] =
+            (s8)D_8020FE80.unk168;
+        ((s8 *)&D_8020C120)[3 * D_802091C8 + 1] =
+            (s8)D_8020FE80.unk16C;
+        ((s8 *)&D_8020C120)[3 * D_802091C8 + 2] =
+            (s8)D_8020FE80.unk170;
+        if (D_8020B780[0].unk174 < 0x1F) {
+            D_8020B780[0].unk174 += 1;
+        }
+        D_802091C8 += 1;
+        D_8020B780[0].unk1A4 += 1;
+        goto side0;
+    }
+    if (result == 1) {
+        if (D_8012C3A0[D_8020FE80.unkF0] - 4 <
+                D_8020B780[0].unk174 &&
+            D_8020B780[0].unk174 > 0) {
+            D_8020B780[0].unk174 -= 1;
+        }
+        func_800CA96C((s8)D_802091C8);
+        gameUpdateStateChecksum(&D_8020FE80);
+        return 0;
+    }
+    if (result == 2) {
+        func_800C0130(2);
+        D_8020FE80.unk174 = D_8020FE80.unk168;
+        func_800C027C();
+    }
+    goto tail;
+
+side1:
+    if (D_802091C8 == 9) {
+        func_800A6220(D_8020C038 ? D_8020FE80.unk168
+                                 : D_8020FE80.unk15C,
+                      D_8020C038 ? D_8020FE80.unk16C
+                                 : D_8020FE80.unk160,
+                      D_8020C038 ? D_8020FE80.unk170
+                                 : D_8020FE80.unk164,
+                      func_800BF7A8, func_800BF84C);
+        func_800A6600();
+        gameUpdateStateChecksum(&D_8020FE80);
+        D_8020C038 = 1;
+        func_800CD058(1);
+        func_800CA96C((s8)D_802091C8);
+        return 1;
+    }
+    D_802091DC = func_800C0220(D_802091C8, 0);
+    pick = D_802091DC;
+    D_8020FE80.unk160 = 0;
+    D_8020FE80.unk164 = 0;
+    D_8020FE80.unk15C = pick;
+    if (D_8020FE80.unk168 == pick) {
+        D_8020FE80.unk160 = D_8020FE80.unk16C ^ 1;
+    }
+    D_802091E0 = D_8020FE80.unk160;
+    D_802091E4 = D_8020FE80.unk164;
+side1_mid:
+    if (D_8020FE80.unk168 == pick) {
+        D_8020FE80.unk160 = D_8020FE80.unk16C ^ 1;
+    }
+    D_8020FE80.unk174 = pick;
+    D_8020FE80.unk178 = D_802091C8 + 1;
+    D_8020AD48[0] = 0;
+    func_800C0258();
+    D_8020C07C = 0;
+    D_8020C274 = 1;
+    D_8020B7BC = (u8)D_8020FE80.unk15C;
+    gameUpdateStateChecksum(&D_8020FE80);
+    if (D_802091C8 == 1) {
+        gameLoadOverlay(1, 0x1E);
+    } else {
+        gameLoadOverlay(1, 0x6E);
+    }
+    result = func_800A7708();
+    if (result == 0) {
+        ((s8 *)&D_8020C120)[3 * D_802091C8] =
+            (s8)D_8020FE80.unk15C;
+        ((s8 *)&D_8020C120)[3 * D_802091C8 + 1] =
+            (s8)D_8020FE80.unk160;
+        ((s8 *)&D_8020C120)[3 * D_802091C8 + 2] =
+            (s8)D_8020FE80.unk164;
+        if (D_8020B780[1].unk174 < 0x1F) {
+            D_8020B780[1].unk174 += 1;
+        }
+        D_802091C8 += 1;
+        D_8020B780[1].unk1A4 += 1;
+        goto side1;
+    }
+    if (result == 1) {
+        if (D_8012C3A0[D_8020FE80.unkF0] - 4 <
+                D_8020B780[1].unk174 &&
+            D_8020B780[1].unk174 > 0) {
+            D_8020B780[1].unk174 -= 1;
+        }
+        func_800CA96C((s8)D_802091C8);
+        gameUpdateStateChecksum(&D_8020FE80);
+        return 0;
+    }
+    if (result == 2) {
+        func_800C0130(1);
+        D_8020FE80.unk174 = D_8020FE80.unk15C;
+        func_800C0258();
+    }
+tail:
+    gameUpdateStateChecksum(&D_8020FE80);
+    D_8020C07C = 0;
+    D_8020C274 = 0;
+    func_800A7708();
+    if (D_8020C288 == 0) {
+        D_8020FE80.unk168 = D_802091DC;
+        D_8020FE80.unk16C = D_802091E0;
+        D_8020C068.unk0 += 1;
+        D_8020C068.unk4 = 0;
+        D_8020FE80.unk170 = D_802091E4;
+        D_8020C038 = 0;
+        pick = D_8020FE80.unk168;
+        goto side0_mid;
+    }
+    D_8020FE80.unk15C = D_802091DC;
+    D_8020FE80.unk160 = D_802091E0;
+    D_8020C068.unk4 += 1;
+    D_8020C068.unk0 = 0;
+    D_8020FE80.unk164 = D_802091E4;
+    D_8020C038 = 1;
+    pick = D_8020FE80.unk15C;
+    goto side1_mid;
+
+setup_tail:
+    gameUpdateStateChecksum(&D_8020FE80);
+    D_8020C07C = 0;
+    D_8020C274 = 0;
+    func_800A7708();
+    if (D_8020C288 == 0) {
+        D_8020C068.unk4 = 0;
+        D_8020C068.unk0 += 1;
+        D_8020C038 = 0;
+        goto side0;
+    }
+    D_8020C06C += 1;
+    D_8020C068.unk0 = 0;
+    D_8020C038 = 1;
+    goto side1;
+}
+#else
 #pragma GLOBAL_ASM("asm/nonmatchings/f2908C/func_800BF908.s")
+#endif
 
 /* Converted wave177 w1 tranche 7: local typedefs/externs replaced by
    shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
