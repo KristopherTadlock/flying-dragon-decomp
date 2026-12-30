@@ -1590,3 +1590,21 @@ failures f5DA00/f176C0/fBCB0 noted.
 Readability20 +5 (437+151, effect-spawn
 cluster). Verify byte-identical, local
 only, push/JP-PAL merge pending Michael.
+
+Wave 205: 0 exact (7th zero-exact wave,
+data/NM/readability progress continues).
+Combined 1459/1884 (77.4%), 419348/864948
+(48.5%) +39 asm +218 NON_MATCHING.
+TU-context permuter NO SIGNAL (splice,
+base score, outputs all unchanged;
+lever class closed, closers parked).
+Fresh manual+type audit beats grids:
+CD49C bd1514->1139, DFBE8 length
+1700->1896/1900, 454F0 bd589->108
+(s32 type fix + permuter, new closer
+candidate). Char data: all 38 overlays
+397152B build from generated C,
+byte-identical (ca6aad9). NM22 +10
+(218) + NM compile fixes. Readability21
++6/+1 (443+152). Verify byte-identical,
+local only, push/JP-PAL merge pending.
