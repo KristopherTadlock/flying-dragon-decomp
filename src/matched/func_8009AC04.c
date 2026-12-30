@@ -18,7 +18,7 @@ void gameUpdateExpandingOverlay(void) {
             gameScreenOverlay.y = 0;
             gameScreenOverlay.width = 0x140;
             gameScreenOverlay.height = 0xF0;
-            func_800AF450(3, 0, 2);
+            gameLoadTilemapLayer(3, 0, 2);
         } else {
             gameScreenOverlay.width += 0xA;
             gameScreenOverlay.height = gameScreenOverlay.width;

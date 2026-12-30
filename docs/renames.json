@@ -395,7 +395,12 @@
     "func_800AABF0": "gameStartControllerThread",
     "func_800AAFF0": "gameAudioDmaCacheFetch",
     "func_800AB18C": "gameInitAudioDmaCache",
-    "func_800AB284": "gameAudioDmaCacheAge"
+    "func_800AB284": "gameAudioDmaCacheAge",
+    "func_800ADA54": "gameClearTilemapLayer",
+    "func_800ADBC8": "gameDrawTilemapStream",
+    "func_800ADC70": "gameDrawTilemapNumber",
+    "func_800AF450": "gameLoadTilemapLayer",
+    "func_800AF820": "gameFreeTilemapLayers"
   },
   "globals": {
     "D_80000300": "osTvType",
@@ -519,6 +524,12 @@
     "D_801295BC": "gameAudioDmaMsgIndex",
     "D_801295C0": "gameAudioDmaStamp",
     "D_801FE350": "gameAudioDmaMsgQueue",
-    "D_801FE380": "gameAudioDmaQueueMsgBuffer"
+    "D_801FE380": "gameAudioDmaQueueMsgBuffer",
+    "D_80129F28": "gameTilemapLayerSlot0",
+    "D_80129F2C": "gameTilemapLayerSlot1",
+    "D_80129F30": "gameTilemapLayerSlot2",
+    "D_80129F4C": "gameTilemapDigitTiles",
+    "D_8016B500": "gameStaticTilemapLayer0",
+    "D_8016B530": "gameStaticTilemapLayer1"
   }
 }

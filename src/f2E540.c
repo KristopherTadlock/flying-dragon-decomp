@@ -4,7 +4,7 @@
 #include "prototypes.h"
 void func_800C3988_func_800C3940();
 void func_80097880_func_800C3988(void);
-void func_800ADA54_func_800C3988(char*);
+void gameClearTilemapLayer_func_800C3988(char*);
 void gameLoadFontChunk_func_800C3988(void);
 void func_800C3C50_func_800C3988(s32, s32);
 void func_800C443C_func_800C3988(s32, s32);
@@ -37,7 +37,7 @@ void func_800C3988(int arg0) {
     D_8012A084 = 2;
     D_8020A72C = 0;
     gameLoadFontChunk_func_800C3988();
-    func_800ADA54_func_800C3988(&gameTextLayer0);
+    gameClearTilemapLayer_func_800C3988(&gameTextLayer0);
     D_8013FCF4 = 1;
     if (D_8020C038 == 0) {
         a3 = D_8020FE80.unk15C;

@@ -47,7 +47,7 @@ void func_800C1BE4_func_800C1AF0(Struct_8020FE80*);
   
 void gameLoadIndexedTextureDesc(int arg0) {
     int a1; int buf; int v1; Struct_D_8012CF48 *e; int a0;
-    if (arg0 == 4) { D_802092A0 = ((char*)&D_8016B500); return; }
+    if (arg0 == 4) { D_802092A0 = ((char*)&gameStaticTilemapLayer0); return; }
     buf = gameMalloc_func_800C0720(0x14);
     if (D_8013FA0C == 0) { v1 = arg0; } else { v1 = arg0 + 5; }
     e = &(((Struct_D_8012CF48*)&D_8012CF48)[v1]);

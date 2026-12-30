@@ -8,14 +8,14 @@ extern s32 D_8035F8A0; extern s32 D_8035F8A4; extern s32 D_8035F8B0; extern s32 
 extern s32 D_8035FA38; extern s32 D_8035FA40;
 extern char D_8CC880[]; extern char D_8CCB10[];
 void gameLzDecompress(char *, s32, s32);
-void func_800ADA54(s32 *);
+void gameClearTilemapLayer(s32 *);
 void gameDrawTextOrTiles(s32 *, s32, s32, u16, s32, s32, s32);
 void gameOv1SettingsLoop(void);
 void func_8031EE1C(s32, s32);
 void func_8031C764(void) {
     D_802082A4 = 0;
     if (1) gameLzDecompress(D_8CC880, *D_802082B8, D_8CCB10 - D_8CC880);
-    func_800ADA54(&gameTextLayer0);
+    gameClearTilemapLayer(&gameTextLayer0);
     gameDrawTextOrTiles(&gameTextLayer0, 11, 3, 0x8157, 0, 0, 36864);
     gameDrawTextOrTiles(&gameTextLayer0, 5, 6, 0x8002, 0, 0, 0);
     gameDrawTextOrTiles(&gameTextLayer0, 5, 8, 0x8003, 0, 0, 0);

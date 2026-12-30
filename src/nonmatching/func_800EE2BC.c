@@ -71,3 +71,6 @@ void func_800EE2BC(s32 arg0) {
     ((char *)D_8020AD74)[0x58] = 3;
     *(s32 *)(obj + 0x104) &= ~0x20000;
 }
+#else
+#pragma GLOBAL_ASM("asm/nonmatchings/f57220/func_800EE2BC.s")
+#endif

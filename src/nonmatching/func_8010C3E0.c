@@ -108,3 +108,6 @@ void __osViSwapContext(void) {
         *(s32 *)(other + i) = *(s32 *)(ctx + i);
     }
 }
+#else
+#pragma GLOBAL_ASM("asm/nonmatchings/f76FE0/__osViSwapContext.s")
+#endif

@@ -22,7 +22,7 @@ void func_803167F4(void) {
 
 extern s32 D_8035187C_func_80316884;
 extern s32 D_8035A7E8_func_80316884;
-void func_800ADBC8(s32 *, s32, s32, s32 *);
+void gameDrawTilemapStream(s32 *, s32, s32, s32 *);
 void func_80316884(s32 t) {
     s32 i;
     t /= 60;
@@ -30,7 +30,7 @@ void func_80316884(s32 t) {
         s32 digit;
         digit = t % 10 + 2;
         t /= 10;
-        func_800ADBC8(&D_8035A7E8_func_80316884, i ? 0x12 : 0x14, 7,
+        gameDrawTilemapStream(&D_8035A7E8_func_80316884, i ? 0x12 : 0x14, 7,
                       (s32 *)((u8 *)&D_8035187C_func_80316884 + digit * 0x12));
     }
 }

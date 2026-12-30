@@ -229,7 +229,7 @@ char *alAudioFrame(char *cmds, s32 *outCount, char *buf, s32 n) {
 #endif
 
 /* NON_MATCHING candidate (wave196 w4) -- NOT matched. Piece: src/f72970.c.
- * __alInitSynth (func_80108210, renames.json; libultra
+ * __alInitSynth (__alInitSynth, renames.json; libultra
  * audio, tentative). Unspecified s32 prototype in
  * prototypes.h; asm return value is leftover state, clean
  * C returns 0. Initialises a synth from a config: zeroes

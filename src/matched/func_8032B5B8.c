@@ -14,7 +14,7 @@ extern char D_8D6E00[];
 void gameWaitFrames(s32);
 void gameLzDecompress(char *, s32, s32);
 void gamePlaySound(s32);
-void func_800ADA54(s32 *);
+void gameClearTilemapLayer(s32 *);
 void gameDrawTextOrTiles(s32 *, s32, s32, s32, s32, s32, s32);
 void func_80326CF4(s32 *, s32, s32);
 void func_803303A8(s32, s32);
@@ -25,7 +25,7 @@ s32 func_8032B5B8(void) {
     s32 var_a1;
     s32 ret;
     s32 i;
-    func_800ADA54(gameTextLayer0); gameLzDecompress(D_8D6B10, *D_8016B320, D_8D6E00 - D_8D6B10);
+    gameClearTilemapLayer(gameTextLayer0); gameLzDecompress(D_8D6B10, *D_8016B320, D_8D6E00 - D_8D6B10);
     gameDrawTextOrTiles(gameTextLayer0, 6, 4, 0x80C9, 0, 0, 0x9000);
     if (D_8020C038 == 0) {
         gameDrawTextOrTiles(gameTextLayer0, 0x1C, 3, 0x84C, 6, 4, 0);

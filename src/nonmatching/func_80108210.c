@@ -93,3 +93,6 @@ s32 __alInitSynth(char *synth, char *config) {
     *(char **)(synth + 0x28) = heap;
     return 0;
 }
+#else
+#pragma GLOBAL_ASM("asm/nonmatchings/f72970/__alInitSynth.s")
+#endif

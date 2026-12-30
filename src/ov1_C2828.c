@@ -36,7 +36,7 @@ extern u8 D_8D6E00[];
 extern void gameWaitFrames_func_8032EA9C(s32);
 extern s32 gameLzDecompress_func_8032EA9C(u8 *, s32, s32);
 extern void gamePlaySound_func_8032EA9C(s32);
-extern void func_800ADA54_func_8032EA9C(s32 *);
+extern void gameClearTilemapLayer_func_8032EA9C(s32 *);
 extern void gameDrawTextOrTiles_func_8032EA9C(s32 *, s32, s32, s32, s32, s32, s32);
 extern void func_80326CF4_func_8032EA9C(s32 *, s32, s32);
 extern void func_803303A8_func_8032EA9C(s32, s32);
@@ -48,7 +48,7 @@ s32 func_8032EA9C(void) {
     u8 *p;
     s32 buttons;
     s32 ret;
-    func_800ADA54_func_8032EA9C(&gameTextLayer0_func_8032EA9C); gameLzDecompress_func_8032EA9C(D_8D6B10, *D_8016B310_func_8032EA9C.p, D_8D6E00 - D_8D6B10);
+    gameClearTilemapLayer_func_8032EA9C(&gameTextLayer0_func_8032EA9C); gameLzDecompress_func_8032EA9C(D_8D6B10, *D_8016B310_func_8032EA9C.p, D_8D6E00 - D_8D6B10);
     i = 0;
     p = (u8 *)*D_8016B310_func_8032EA9C.p + 0x328;
     do {

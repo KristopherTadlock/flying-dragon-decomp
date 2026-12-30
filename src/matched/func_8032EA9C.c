@@ -20,7 +20,7 @@ extern u8 D_8D6E00[];
 extern void gameWaitFrames(s32);
 extern s32 gameLzDecompress(u8 *, s32, s32);
 extern void gamePlaySound(s32);
-extern void func_800ADA54(s32 *);
+extern void gameClearTilemapLayer(s32 *);
 extern void gameDrawTextOrTiles(s32 *, s32, s32, s32, s32, s32, s32);
 extern void func_80326CF4(s32 *, s32, s32);
 extern void func_803303A8(s32, s32);
@@ -32,7 +32,7 @@ s32 func_8032EA9C(void) {
     u8 *p;
     s32 buttons;
     s32 ret;
-    func_800ADA54(&gameTextLayer0); gameLzDecompress(D_8D6B10, *D_8016B310.p, D_8D6E00 - D_8D6B10);
+    gameClearTilemapLayer(&gameTextLayer0); gameLzDecompress(D_8D6B10, *D_8016B310.p, D_8D6E00 - D_8D6B10);
     i = 0;
     p = (u8 *)*D_8016B310.p + 0x328;
     do {

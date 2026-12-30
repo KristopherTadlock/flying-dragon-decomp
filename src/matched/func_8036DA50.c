@@ -10,7 +10,7 @@ extern s32 gamePad2Pressed;
 extern s32 gamePadPressed;
 extern void func_800A0374(s32);
 extern void gameLoadOv0LayerChunk(s32, s32 *);
-extern void func_800ADA54(s32 *);
+extern void gameClearTilemapLayer(s32 *);
 extern void gameDrawTextOrTiles(s32 *, s32, s32, s32, s32, s32, s32);
 extern void gameDrawGlyphStream(s32 *, s32, s32, u16 *);
 extern void gameFadeInBlocking(s32, s32);
@@ -24,7 +24,7 @@ s32 func_8036DA50(s32 arg0) {
     u32 var_s0;
     func_800A0374(0x20);
     gameLoadOv0LayerChunk(2, &gameTextLayer1);
-    func_800ADA54(&gameTextLayer1);
+    gameClearTilemapLayer(&gameTextLayer1);
     switch (arg0) {
     case 0:
         gameDrawTextOrTiles(&gameTextLayer1, 3, 1, 0x104, 0xE, 1, 0);

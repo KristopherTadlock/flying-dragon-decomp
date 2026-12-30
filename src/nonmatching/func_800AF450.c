@@ -1,5 +1,5 @@
 /* NON_MATCHING candidate (wave196 w4) -- NOT matched. Piece: src/f176C0.c.
- * Prototype void func_800AF450(s32, s32, s32) in
+ * Prototype void gameLoadTilemapLayer(s32, s32, s32) in
  * prototypes.h; D_80129F64/D_8012A00C/D_8012A06C and
  * D_80208358..D_8020836A absent from globals.h, local
  * externs. Loads a tilemap layer: allocates 0x14 bytes
@@ -8,14 +8,14 @@
  * gameTilemapLayerInit(layer, data, 0, 0, 0, 0, 0, 0,
  * 0x400, 0x400). For arg2 != 2 the chunk pair is
  * D_80129F64[arg0*2..+1]; the s16 descriptor at
- * D_80208330 (arg2 == 0, layer also stored at D_80129F28)
- * or D_80208344 (arg2 != 0, D_80129F2C) takes arg1 ?
+ * D_80208330 (arg2 == 0, layer also stored at gameTilemapLayerSlot0)
+ * or D_80208344 (arg2 != 0, gameTilemapLayerSlot1) takes arg1 ?
  * -0xC0 : 0x140, 0x30, 0x80, 0x80, 0, 0, 0, arg1, 0x400,
  * 0x400. For arg2 == 2 the 0x18-byte entry is
  * D_8012A00C + arg0*0x18 (chunk pair at +0/+4), the
  * descriptor at D_80208358 takes u16 entry fields
  * +8/+0xA/+0xC/+0xE/+0x10/+0x12, 0, u16 D_8012A06C[arg0],
- * entry +0x14/+0x16, the layer goes to D_80129F30 and
+ * entry +0x14/+0x16, the layer goes to gameTilemapLayerSlot2 and
  * D_8020836C = (char *)D_801224C0 + arg1*0x2D8.
  */
 
@@ -34,7 +34,7 @@ extern s16 D_80208366;
 extern s16 D_80208368;
 extern s16 D_8020836A;
 
-void func_800AF450(s32 arg0, s32 arg1, s32 arg2) {
+void gameLoadTilemapLayer(s32 arg0, s32 arg1, s32 arg2) {
     char *layer;
     s32 data;
 
@@ -57,7 +57,7 @@ void func_800AF450(s32 arg0, s32 arg1, s32 arg2) {
         D_80208366 = D_8012A06C[arg0];
         D_80208368 = *(u16 *)(entry + 0x14);
         D_8020836A = *(u16 *)(entry + 0x16);
-        D_80129F30 = (s32)layer;
+        gameTilemapLayerSlot2 = (s32)layer;
         D_8020836C = (void *)((char *)D_801224C0 + arg1 * 0x2D8);
     } else {
         s32 *pair = &D_80129F64[arg0 * 2];
@@ -83,9 +83,12 @@ void func_800AF450(s32 arg0, s32 arg1, s32 arg2) {
         desc[8] = 0x400;
         desc[9] = 0x400;
         if (arg2 == 0) {
-            D_80129F28 = (s32)layer;
+            gameTilemapLayerSlot0 = (s32)layer;
         } else {
-            D_80129F2C = (s32)layer;
+            gameTilemapLayerSlot1 = (s32)layer;
         }
     }
 }
+#else
+#pragma GLOBAL_ASM("asm/nonmatchings/f176C0/gameLoadTilemapLayer.s")
+#endif

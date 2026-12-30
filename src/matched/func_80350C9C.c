@@ -16,7 +16,7 @@ extern char D_80215BC0[];
 extern char D_8020FE80[];
 extern s32 gamePadPressed;
 extern s32 gamePad2Pressed;
-void func_800ADA54(s32 *);
+void gameClearTilemapLayer(s32 *);
 void gameLzDecompress(char *, s32, s32);
 void gameDrawGlyphStream(s32 *, s32, s32, u16 *);
 void func_80350FC4(s32, s32, s16);
@@ -30,7 +30,7 @@ s32 func_80350C9C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 i;
     s32 v;
     s32 acc;
-    func_800ADA54(&gameTextLayer0); gameLzDecompress(D_8DB6F0, *D_8016B320, D_8DBA30 - D_8DB6F0);
+    gameClearTilemapLayer(&gameTextLayer0); gameLzDecompress(D_8DB6F0, *D_8016B320, D_8DBA30 - D_8DB6F0);
     if (arg2 >= 0x14) {
         arg2 = 8;
     }

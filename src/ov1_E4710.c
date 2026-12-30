@@ -2,9 +2,9 @@
 
 
 extern s32 gameTextLayer0_func_80350910;extern s32 *D_8016B320_func_80350910;extern char D_8DB3A0[];extern char D_8DB6F0[];extern u16 D_80358DFC_func_80350910[];extern u16 *D_80358DAC_func_80350910[];extern u16 D_80358E10_func_80350910[];extern s32 gamePadPressed_func_80350910;extern s32 gamePad2Pressed_func_80350910;
-void func_800ADA54(s32 *);void gameLzDecompress(s32, s32, s32);void gameDrawGlyphStream(s32 *, s32, s32, u16 *);void func_80350B28(s32, s32);void gameWaitFrames(s32);void gamePlaySound(s32);
+void gameClearTilemapLayer(s32 *);void gameLzDecompress(s32, s32, s32);void gameDrawGlyphStream(s32 *, s32, s32, u16 *);void func_80350B28(s32, s32);void gameWaitFrames(s32);void gamePlaySound(s32);
 s32 func_80350910(s32 a0, s32 a1, s32 a2, s32 a3) { s32 i; s32 v;
-func_800ADA54(&gameTextLayer0_func_80350910);
+gameClearTilemapLayer(&gameTextLayer0_func_80350910);
 gameLzDecompress((s32)D_8DB3A0, *D_8016B320_func_80350910, (s32)D_8DB6F0 - (s32)D_8DB3A0);
 if (a2 >= 20) a2 = 8;
 gameDrawGlyphStream(&gameTextLayer0_func_80350910, 4, 4, D_80358DFC_func_80350910);
@@ -53,7 +53,7 @@ extern char D_80215BC0_func_80350C9C[];
 extern char D_8020FE80_func_80350C9C[];
 extern s32 gamePadPressed_func_80350C9C;
 extern s32 gamePad2Pressed_func_80350C9C;
-void func_800ADA54_func_80350C9C(s32 *);
+void gameClearTilemapLayer_func_80350C9C(s32 *);
 void gameLzDecompress_func_80350C9C(char *, s32, s32);
 void gameDrawGlyphStream_func_80350C9C(s32 *, s32, s32, u16 *);
 void func_80350FC4_func_80350C9C(s32, s32, s16);
@@ -67,7 +67,7 @@ s32 func_80350C9C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 i;
     s32 v;
     s32 acc;
-    func_800ADA54_func_80350C9C(&gameTextLayer0_func_80350C9C); gameLzDecompress_func_80350C9C(D_8DB6F0, *D_8016B320_func_80350C9C, D_8DBA30 - D_8DB6F0);
+    gameClearTilemapLayer_func_80350C9C(&gameTextLayer0_func_80350C9C); gameLzDecompress_func_80350C9C(D_8DB6F0, *D_8016B320_func_80350C9C, D_8DBA30 - D_8DB6F0);
     if (arg2 >= 0x14) {
         arg2 = 8;
     }

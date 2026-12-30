@@ -7,7 +7,7 @@ typedef struct { char pad[0x10]; Inner *unk10; } Outer;
 extern Small gameGfxTaskStructs[]; extern Big gameGfxBuffers[];
 extern Gfx *gameGfxPtr; extern s32 gameGfxBufferIndex;
 extern u16 gameScreenOverlay; extern u32 gameFrameCount; extern s32 D_80123134;
-extern Outer *D_80129F28;
+extern Outer *gameTilemapLayerSlot0;
 extern s32 D_802082A4; extern s32 D_802082BC;
 extern char gameTextLayer0[]; extern char gameTextLayer1[];
 extern s16 D_80208330; extern s16 D_80208332; extern s16 D_80208334; extern s16 D_80208336; extern s16 D_80208338; extern s16 D_8020833A; extern s16 D_8020833C; extern s16 D_8020833E; extern s16 D_80208340; extern s16 D_80208342;
@@ -48,7 +48,7 @@ void func_8031B744(void) {
         q = (Gfx *)&gameGfxBuffers[gameGfxBufferIndex];
         gameSubmitGfxTask(p, q, (((s32)gameGfxPtr - (s32)q) >> 3) << 3, 6, 0);
     }
-    if (D_80351574 != 0 || D_80129F28 != 0 || D_80351580 != 0 || D_80351584 != 0) {
+    if (D_80351574 != 0 || gameTilemapLayerSlot0 != 0 || D_80351580 != 0 || D_80351584 != 0) {
         gameGfxPtr = (Gfx *)&gameGfxBuffers[gameGfxBufferIndex];
         p = &gameGfxTaskStructs[gameGfxBufferIndex];
         func_8009CB00(3);
@@ -71,7 +71,7 @@ void func_8031B744(void) {
                 *u = tmp;
             }
         }
-        if (D_80129F28 != 0) gameGfxPtr = gameEmitSpriteDraw(gameGfxPtr, D_80129F28, (s16)(D_80208330 * 4), (s16)(D_80208332 * 4), D_80208334, D_80208336, D_80208338, D_8020833A, D_8020833C, D_8020833E, D_80208340, D_80208342);
+        if (gameTilemapLayerSlot0 != 0) gameGfxPtr = gameEmitSpriteDraw(gameGfxPtr, gameTilemapLayerSlot0, (s16)(D_80208330 * 4), (s16)(D_80208332 * 4), D_80208334, D_80208336, D_80208338, D_8020833A, D_8020833C, D_8020833E, D_80208340, D_80208342);
         if (D_80351580 != 0) gameGfxPtr = gameEmitSpriteDraw(gameGfxPtr, D_80351580, (s16)(D_8035ACF8 * 4), (s16)(D_8035ACFA * 4), D_8035AD00, D_8035AD08, D_8035AD10, D_8035AD18, D_8035AD20, D_8035AD28, D_8035AD30, D_8035AD38);
         if (D_80351584 != 0) gameGfxPtr = gameEmitSpriteDraw(gameGfxPtr, D_80351584, (s16)(D_8035E118 * 4), (s16)(D_8035E120 * 4), D_8035E128, D_8035E130, D_8035E138, D_8035E140, D_8035E14C, D_8035E758, D_8035E760, D_8035E768);
         GFXW(0xE9000000, 0)

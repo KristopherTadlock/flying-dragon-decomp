@@ -25,7 +25,7 @@ extern void gameStartLoadedSequence(void);
 extern void gameStopSequence(void);
 extern void gamePlaySound(s32);
 extern void func_800ACA94(void);
-extern void func_800ADA54(s32 *);
+extern void gameClearTilemapLayer(s32 *);
 extern void gameDrawTextOrTiles(s32 *, s32, s32, s32, s32, s32, s32);
 extern void func_80321CB0(s32);
 extern void func_80321D50(void);
@@ -38,7 +38,7 @@ s32 func_80321920(void) {
     gameLoadSequence(0x10);
     gameFadeOutBlocking(0xC);
     func_8009F9A8(6);
-    func_800ADA54(&gameTextLayer1);
+    gameClearTilemapLayer(&gameTextLayer1);
     gameDrawTextOrTiles(&gameTextLayer0, 0xF, 2, 0x8181, 0, 0, 0);
     func_80322108();
     if (D_8020AAA4 & 0x80) {

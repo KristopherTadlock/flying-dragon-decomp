@@ -603,29 +603,29 @@ extern char D_80355684_func_80339BC0[];
 extern char D_8035597C_func_80339BC0[];
 extern char D_80355C74_func_80339BC0[];
 extern char D_80355F6C_func_80339BC0[];
-extern void func_800ADBC8_func_80339BC0(char *, s32, s32, char *);
+extern void gameDrawTilemapStream_func_80339BC0(char *, s32, s32, char *);
 void func_80339BC0(s32 arg0) {
     s32 i;
     char *p;
     switch (arg0) {
     case 0:
         for (i = 0, p = D_80355684_func_80339BC0; i < 0xA; i++, p += 0x4C) {
-            func_800ADBC8_func_80339BC0(D_8016B310_func_80339BC0, 2, i + 2, p);
+            gameDrawTilemapStream_func_80339BC0(D_8016B310_func_80339BC0, 2, i + 2, p);
         }
         break;
     case 1:
         for (i = 0, p = D_8035597C_func_80339BC0; i < 0xA; i++, p += 0x4C) {
-            func_800ADBC8_func_80339BC0(D_8016B310_func_80339BC0, 2, i + 0x12, p);
+            gameDrawTilemapStream_func_80339BC0(D_8016B310_func_80339BC0, 2, i + 0x12, p);
         }
         break;
     case 2:
         for (i = 0, p = D_80355C74_func_80339BC0; i < 0xA; i++, p += 0x4C) {
-            func_800ADBC8_func_80339BC0(D_8016B310_func_80339BC0, 2, i + 2, p);
+            gameDrawTilemapStream_func_80339BC0(D_8016B310_func_80339BC0, 2, i + 2, p);
         }
         break;
     case 3:
         for (i = 0, p = D_80355F6C_func_80339BC0; i < 0xA; i++, p += 0x4C) {
-            func_800ADBC8_func_80339BC0(D_8016B310_func_80339BC0, 2, i + 0x12, p);
+            gameDrawTilemapStream_func_80339BC0(D_8016B310_func_80339BC0, 2, i + 0x12, p);
         }
         break;
     }
@@ -1055,7 +1055,7 @@ extern char D_8D73E0[];
 extern s32 D_8035651C_func_8033BF7C[];
 extern s32 D_8035AD0C_func_8033BF7C;
 extern void func_8033B734_func_8033BF7C(s32);
-extern void func_800ADA54_func_8033BF7C(char *);
+extern void gameClearTilemapLayer_func_8033BF7C(char *);
 extern void gameLzDecompress_func_8033BF7C(char *, s32, s32);
 extern void gameDrawTextOrTiles_func_8033BF7C(char *, s32, s32, s32, s32, s32, s32);
 extern void func_8033C7CC_func_8033BF7C(s32);
@@ -1066,7 +1066,7 @@ void func_8033BF7C(s32 arg0) {
     for (i = 0; i < 0x40; i++) {
         func_8033B734_func_8033BF7C(i);
     }
-    func_800ADA54_func_8033BF7C(gameTextLayer0_func_8033BF7C); gameLzDecompress_func_8033BF7C(D_8D73E0, *D_8016B320_func_8033BF7C, (s32)D_8D76E0 - (s32)D_8D73E0);
+    gameClearTilemapLayer_func_8033BF7C(gameTextLayer0_func_8033BF7C); gameLzDecompress_func_8033BF7C(D_8D73E0, *D_8016B320_func_8033BF7C, (s32)D_8D76E0 - (s32)D_8D73E0);
     gameDrawTextOrTiles_func_8033BF7C(gameTextLayer0_func_8033BF7C, 4, 0x17, 0x8010, 0, 3, 0);
     func_8033C7CC_func_8033BF7C(arg0);
     func_8033BA70_func_8033BF7C(D_8035651C_func_8033BF7C, D_8035AD0C_func_8033BF7C, 0);

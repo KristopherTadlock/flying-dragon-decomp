@@ -114,3 +114,6 @@ void func_800CA5F8(void) {
                   *(f32 *)(obj + 0x28), id,
                   func_8011CA88(*(s32 *)(obj + 0xC), id));
 }
+#else
+#pragma GLOBAL_ASM("asm/nonmatchings/f351F8/func_800CA5F8.s")
+#endif

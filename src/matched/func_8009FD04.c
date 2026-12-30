@@ -29,11 +29,11 @@ void func_8009FD04(void) {
     (*((void**)&gameGfxPtr)) = (gameGfxBufferIndex << 0xE) + ((char*)&gameGfxBuffers);
     sp44 = (gameGfxBufferIndex * 0x58) + ((char*)&gameGfxTaskStructs);
     func_8009CB00(3);
-    if ((D_80129F28 != 0) && (D_8020833E & 0xFC)) {
-        (*((void**)&gameGfxPtr)) = gameEmitSpriteDraw((*((void**)&gameGfxPtr)), D_80129F28, (s16) (D_80208330 * 4), (s16) (D_80208332 * 4), (s32) D_80208334, (s32) D_80208336, (s32) D_80208338, (s32) D_8020833A, (s32) D_8020833C, (s32) D_8020833E, (s32) D_80208340, (s32) D_80208342);
+    if ((gameTilemapLayerSlot0 != 0) && (D_8020833E & 0xFC)) {
+        (*((void**)&gameGfxPtr)) = gameEmitSpriteDraw((*((void**)&gameGfxPtr)), gameTilemapLayerSlot0, (s16) (D_80208330 * 4), (s16) (D_80208332 * 4), (s32) D_80208334, (s32) D_80208336, (s32) D_80208338, (s32) D_8020833A, (s32) D_8020833C, (s32) D_8020833E, (s32) D_80208340, (s32) D_80208342);
     }
-    if ((D_80129F2C != 0) && (D_80208352 & 0xFC)) {
-        (*((void**)&gameGfxPtr)) = gameEmitSpriteDraw((*((void**)&gameGfxPtr)), D_80129F2C, (s16) (D_80208344 * 4), (s16) (D_80208346 * 4), (s32) D_80208348, (s32) D_8020834A, (s32) D_8020834C, (s32) D_8020834E, (s32) D_80208350, (s32) D_80208352, (s32) D_80208354, (s32) D_80208356);
+    if ((gameTilemapLayerSlot1 != 0) && (D_80208352 & 0xFC)) {
+        (*((void**)&gameGfxPtr)) = gameEmitSpriteDraw((*((void**)&gameGfxPtr)), gameTilemapLayerSlot1, (s16) (D_80208344 * 4), (s16) (D_80208346 * 4), (s32) D_80208348, (s32) D_8020834A, (s32) D_8020834C, (s32) D_8020834E, (s32) D_80208350, (s32) D_80208352, (s32) D_80208354, (s32) D_80208356);
     }
     temp_v0 = gameEmitQueuedSprites((*((void**)&gameGfxPtr)), 1);
     (*((void**)&gameGfxPtr)) = temp_v0;
@@ -92,11 +92,11 @@ void func_8009FD04(void) {
         (*((void**)&gameGfxPtr)) = (gameGfxBufferIndex << 0xE) + ((char*)&gameGfxBuffers);
         sp44 = (gameGfxBufferIndex * 0x58) + ((char*)&gameGfxTaskStructs);
         func_8009CB00(3);
-        if ((D_80129F28 != 0) && !(D_8020833E & 0xFC)) {
-            (*((void**)&gameGfxPtr)) = gameEmitSpriteDraw((*((void**)&gameGfxPtr)), D_80129F28, (s16) (D_80208330 * 4), (s16) (D_80208332 * 4), (s32) D_80208334, (s32) D_80208336, (s32) D_80208338, (s32) D_8020833A, (s32) D_8020833C, (s32) D_8020833E, (s32) D_80208340, (s32) D_80208342);
+        if ((gameTilemapLayerSlot0 != 0) && !(D_8020833E & 0xFC)) {
+            (*((void**)&gameGfxPtr)) = gameEmitSpriteDraw((*((void**)&gameGfxPtr)), gameTilemapLayerSlot0, (s16) (D_80208330 * 4), (s16) (D_80208332 * 4), (s32) D_80208334, (s32) D_80208336, (s32) D_80208338, (s32) D_8020833A, (s32) D_8020833C, (s32) D_8020833E, (s32) D_80208340, (s32) D_80208342);
         }
-        if ((D_80129F2C != 0) && !(D_80208352 & 0xFC)) {
-            (*((void**)&gameGfxPtr)) = gameEmitSpriteDraw((*((void**)&gameGfxPtr)), D_80129F2C, (s16) (D_80208344 * 4), (s16) (D_80208346 * 4), (s32) D_80208348, (s32) D_8020834A, (s32) D_8020834C, (s32) D_8020834E, (s32) D_80208350, (s32) D_80208352, (s32) D_80208354, (s32) D_80208356);
+        if ((gameTilemapLayerSlot1 != 0) && !(D_80208352 & 0xFC)) {
+            (*((void**)&gameGfxPtr)) = gameEmitSpriteDraw((*((void**)&gameGfxPtr)), gameTilemapLayerSlot1, (s16) (D_80208344 * 4), (s16) (D_80208346 * 4), (s32) D_80208348, (s32) D_8020834A, (s32) D_8020834C, (s32) D_8020834E, (s32) D_80208350, (s32) D_80208352, (s32) D_80208354, (s32) D_80208356);
         }
         if (D_802082BC != 0) {
             (*((void**)&gameGfxPtr)) = gameTilemapLayerRender((*((void**)&gameGfxPtr)), ((char*)&gameTextLayer1));

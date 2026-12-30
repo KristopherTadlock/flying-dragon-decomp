@@ -4,9 +4,9 @@
 #include "prototypes.h"
 f32 gameAtan2f_func_8009A498(f32, f32);
 void guMtxXFMF_func_8009A498(f32 (*)[4],f32,f32,f32,f32*,f32*,f32*);
-void func_800AF820_func_8009AB68();
+void gameFreeTilemapLayers_func_8009AB68();
 void func_8009AD84_func_8009AC04(s16, s16, s32, u8, u8, u8, u8);
-void func_800AF450_func_8009AC04(s32, s32, s32);
+void gameLoadTilemapLayer_func_8009AC04(s32, s32, s32);
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f4678/func_80099A78.s")
 
@@ -243,7 +243,7 @@ void gameStartExpandingOverlay(int arg0)
         gameScreenFadeMode = 0;
         gameScreenOverlay.mode = 0;
         gameScreenOverlay.flags = 0;
-        func_800AF820_func_8009AB68();
+        gameFreeTilemapLayers_func_8009AB68();
     }
 }
 
@@ -263,7 +263,7 @@ void gameUpdateExpandingOverlay(void) {
             gameScreenOverlay.y = 0;
             gameScreenOverlay.width = 0x140;
             gameScreenOverlay.height = 0xF0;
-            func_800AF450_func_8009AC04(3, 0, 2);
+            gameLoadTilemapLayer_func_8009AC04(3, 0, 2);
         } else {
             gameScreenOverlay.width += 0xA;
             gameScreenOverlay.height = gameScreenOverlay.width;

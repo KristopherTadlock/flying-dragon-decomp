@@ -1,8 +1,8 @@
 typedef unsigned short u16;typedef int s32;
 extern s32 gameTextLayer0;extern s32 *D_8016B320;extern char D_8DB3A0[];extern char D_8DB6F0[];extern u16 D_80358DFC[];extern u16 *D_80358DAC[];extern u16 D_80358E10[];extern s32 gamePadPressed;extern s32 gamePad2Pressed;
-void func_800ADA54(s32 *);void gameLzDecompress(s32, s32, s32);void gameDrawGlyphStream(s32 *, s32, s32, u16 *);void func_80350B28(s32, s32);void gameWaitFrames(s32);void gamePlaySound(s32);
+void gameClearTilemapLayer(s32 *);void gameLzDecompress(s32, s32, s32);void gameDrawGlyphStream(s32 *, s32, s32, u16 *);void func_80350B28(s32, s32);void gameWaitFrames(s32);void gamePlaySound(s32);
 s32 func_80350910(s32 a0, s32 a1, s32 a2, s32 a3) { s32 i; s32 v;
-func_800ADA54(&gameTextLayer0);
+gameClearTilemapLayer(&gameTextLayer0);
 gameLzDecompress((s32)D_8DB3A0, *D_8016B320, (s32)D_8DB6F0 - (s32)D_8DB3A0);
 if (a2 >= 20) a2 = 8;
 gameDrawGlyphStream(&gameTextLayer0, 4, 4, D_80358DFC);

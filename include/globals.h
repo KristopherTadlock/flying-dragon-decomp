@@ -128,16 +128,16 @@ extern u8 D_80129B54[];                             /* 2 decls; */
 extern u8 gameSoundBankCurrent[];                             /* 1 decls; */
 extern u8 D_80129B86;                               /* 1 decls; */
 extern u8 D_80129B87;                               /* 1 decls; */
-extern s32 D_80129F28;                              /* 5 decls; conflicts: pointer-vs-value,struct-vs-scalar/array-view; */
-extern s32 D_80129F2C;                              /* 1 decls; */
-extern s32 D_80129F30;                              /* 1 decls; */
+extern s32 gameTilemapLayerSlot0;                              /* 5 decls; conflicts: pointer-vs-value,struct-vs-scalar/array-view; */
+extern s32 gameTilemapLayerSlot1;                              /* 1 decls; */
+extern s32 gameTilemapLayerSlot2;                              /* 1 decls; */
 extern s32 gameSpriteDescCapacity;                              /* 2 decls; */
 extern s32 gameSpriteQueueCapacity;                              /* 3 decls; */
 extern s32 gameSpriteDescPool;                              /* 2 decls; */
 extern Struct_D_80129F40 *gameSpriteQueue;               /* 4 decls; conflicts: pointer-vs-value,struct-vs-scalar/array-view; */
 extern s32 gameSpriteDescCount;                              /* 1 decls; */
 extern s32 gameSpriteQueueCount;                              /* 3 decls; */
-extern u16 D_80129F4C[];                            /* 1 decls; */
+extern u16 gameTilemapDigitTiles[];                            /* 1 decls; */
 extern s32 D_8012A084;                              /* 9 decls; */
 extern s32 D_8012A088;                              /* 4 decls; */
 extern s32 D_8012A08C;                              /* 1 decls; */
@@ -579,11 +579,11 @@ extern int (*D_8016B4D0)();                         /* 3 decls; conflicts: point
 extern s32 D_8016B4D4;                              /* 1 decls; */
 extern void *D_8016B4D8;                            /* 1 decls; */
 extern s32 D_8016B4DC;                              /* 4 decls; */
-extern s32 D_8016B500;                              /* 5 decls; conflicts: array-vs-scalar,struct-vs-scalar/array-view; */
+extern s32 gameStaticTilemapLayer0;                              /* 5 decls; conflicts: array-vs-scalar,struct-vs-scalar/array-view; */
 extern s32 D_8016B514;                              /* 7 decls; */
 extern Struct_D_8016B518 D_8016B518;                /* 2 decls; conflicts: struct-vs-scalar/array-view; */
 extern s32 D_8016B528;                              /* 4 decls; */
-extern char D_8016B530;                             /* 1 decls; */
+extern char gameStaticTilemapLayer1;                             /* 1 decls; */
 extern s32 D_8016B540;                              /* 1 decls; */
 extern s32 D_8016B544;                              /* 1 decls; */
 extern s32 D_8016D550;                              /* 1 decls; */

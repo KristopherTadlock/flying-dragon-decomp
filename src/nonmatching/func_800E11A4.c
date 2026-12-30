@@ -87,3 +87,6 @@ s32 func_800E11A4(void) {
     }
     return 0;
 }
+#else
+#pragma GLOBAL_ASM("asm/nonmatchings/f436B0/func_800E11A4.s")
+#endif

@@ -1,10 +1,10 @@
 #include "common.h"
 
 /* NON_MATCHING candidate (wave196 w4) -- NOT matched. Piece: src/f76FE0.c.
- * __osViSwapContext (func_8010C3E0, renames.json; libultra,
+ * __osViSwapContext (__osViSwapContext, renames.json; libultra,
  * confident). Prototype void __osViSwapContext(void) in
  * prototypes.h, but the piece includes only common.h, so all
- * globals/callees are local externs (D_801343B0 is
+ * globals/callees are local externs (__osViCurrContext is
  * __osViCurrContext in globals.h; the VI_*_REG symbols are
  * absent from the headers). Programs the VI registers from
  * the context at D_801343B4: field = VI_CURRENT_REG & 1,
@@ -25,13 +25,13 @@
  * framebuffer. Then WIDTH/BURST/V_SYNC/H_SYNC/LEAP from
  * mode +8..+0x18, V_BURST/INTR from field +0x34/+0x38,
  * X/Y_SCALE from ctx +0x20/+0x2C, STATUS from ctx +0xC.
- * Finally D_801343B0/D_801343B4 swap and the old context's
+ * Finally __osViCurrContext/D_801343B4 swap and the old context's
  * first 0x30 bytes copy into the new one.
  */
 
 #ifdef NON_MATCHING
 extern char *D_801343B4;
-extern char *D_801343B0;
+extern char *__osViCurrContext;
 extern s32 D_8013310C;
 extern volatile s32 VI_CURRENT_REG;
 extern volatile s32 VI_DRAM_ADDR_REG;
@@ -103,8 +103,8 @@ void __osViSwapContext(void) {
     VI_X_SCALE_REG = *(s32 *)(ctx + 0x20);
     VI_Y_SCALE_REG = *(s32 *)(ctx + 0x2C);
     VI_STATUS_REG = *(s32 *)(ctx + 0xC);
-    other = D_801343B0;
-    D_801343B0 = ctx;
+    other = __osViCurrContext;
+    __osViCurrContext = ctx;
     D_801343B4 = other;
     for (i = 0; i < 0x30; i += 4) {
         *(s32 *)(other + i) = *(s32 *)(ctx + i);

@@ -131,3 +131,6 @@ s32 osPfsAllocateFile(char *pfs, u16 arg1, s32 arg2, char *arg3,
                            (u16)(*arg6 + *(s32 *)(pfs + 0x5C)),
                            entry, 0);
 }
+#else
+#pragma GLOBAL_ASM("asm/nonmatchings/f70570/osPfsAllocateFile.s")
+#endif

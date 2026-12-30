@@ -73,9 +73,9 @@ void func_800CA220(char *arg0, s32 arg1, Struct_D_80122450 *arg2) {
     case 13:
         if ((arg2->unk2) != 3) {
             if ((*((s16*)((char*)(&((*((char (*)[2])((char*)(arg2)+0x8)))))))) != 0) {
-                func_800AF450((arg2->unk2), 0, 2);
+                gameLoadTilemapLayer((arg2->unk2), 0, 2);
             } else {
-                func_800AF820((arg2->unk2));
+                gameFreeTilemapLayers((arg2->unk2));
             }
         } else {
             gameStartExpandingOverlay((*((s16*)((char*)(&((*((char (*)[2])((char*)(arg2)+0x8)))))))));

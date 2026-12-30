@@ -46,7 +46,7 @@ void func_800CCBFC(void) {
     gameStartLoadedSequence();
     gameSetScreenFadeState(1);
     gameLoadFontChunk();
-    func_800ADA54(&gameTextLayer0);
+    gameClearTilemapLayer(&gameTextLayer0);
     D_802082A4 = D_802082BC = 1;
     func_800CCD38();
     do {

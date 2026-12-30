@@ -7,8 +7,8 @@ void gameStartFadeFromColor_func_800CA220(s32, s32);
 void gameStartColorOverlay_func_800CA220(s32, s32, s32, s32, s32, s32);
 void func_8009AB54_func_800CA220(s32, s32);
 void gameStartExpandingOverlay_func_800CA220(s32);
-void func_800AF450_func_800CA220(s32, s32, s32);
-void func_800AF820_func_800CA220();
+void gameLoadTilemapLayer_func_800CA220(s32, s32, s32);
+void gameFreeTilemapLayers_func_800CA220();
 
 /* Converted wave180 w1 tranche 10: local struct/extern views replaced
    by shared headers; unanchored/named fields via canonical unkXX or
@@ -81,9 +81,9 @@ void func_800CA220(char *arg0, s32 arg1, Struct_D_80122450 *arg2) {
     case 13:
         if ((arg2->unk2) != 3) {
             if ((*((s16*)((char*)(&((*((char (*)[2])((char*)(arg2)+0x8)))))))) != 0) {
-                func_800AF450_func_800CA220((arg2->unk2), 0, 2);
+                gameLoadTilemapLayer_func_800CA220((arg2->unk2), 0, 2);
             } else {
-                func_800AF820_func_800CA220((arg2->unk2));
+                gameFreeTilemapLayers_func_800CA220((arg2->unk2));
             }
         } else {
             gameStartExpandingOverlay_func_800CA220((*((s16*)((char*)(&((*((char (*)[2])((char*)(arg2)+0x8)))))))));

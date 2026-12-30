@@ -2,7 +2,7 @@
  * Best known diff: wdiff 1 (docs/near-misses.md wave 150, plateau).
  *
  * Game code, no canonical name; semantics read from the asm.
- * void func_800ADBC8(void *arg0, s32 x, s32 y, void *src)
+ * void gameDrawTilemapStream(void *arg0, s32 x, s32 y, void *src)
  * (prototype: include/prototypes.h)
  *
  * Draws a u16 tile/text stream src into the framebuffer-like object
@@ -15,7 +15,7 @@
  */
 
 #ifdef NON_MATCHING
-void func_800ADBC8(void *arg0, s32 x, s32 y, void *src) {
+void gameDrawTilemapStream(void *arg0, s32 x, s32 y, void *src) {
     char *obj = *(char **)((char *)arg0 + 0x10);
     u16 *stream = (u16 *)src;
     u16 *row;
@@ -47,5 +47,5 @@ void func_800ADBC8(void *arg0, s32 x, s32 y, void *src) {
     }
 }
 #else
-#pragma GLOBAL_ASM("asm/nonmatchings/f176C0/func_800ADBC8.s")
+#pragma GLOBAL_ASM("asm/nonmatchings/f176C0/gameDrawTilemapStream.s")
 #endif

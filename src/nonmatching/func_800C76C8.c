@@ -148,3 +148,6 @@ s32 func_800C76C8(char *arg) {
         }
     }
 }
+#else
+#pragma GLOBAL_ASM("asm/nonmatchings/f313E0/func_800C76C8.s")
+#endif

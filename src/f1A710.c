@@ -14,7 +14,7 @@ void func_80099F88_func_800B0614(Struct_801224C0*,Struct_801224C0*);
 void func_8011CCAC_func_800B0614(s32);
 void func_800B085C_func_800B1004(char*);
 s32 func_800AFB10_func_800B103C();
-void func_800AF820_func_800B103C();
+void gameFreeTilemapLayers_func_800B103C();
 s32 func_8011C970_func_800B2120();
 s32 gameLzDecompress_func_800B28A0(s32, s32, s32);
 
@@ -368,8 +368,8 @@ void gamePreparePlayerModel(Struct_D_8020836C *arg0) {
         }
         arg0->model_entry = temp;
     }
-    if ((D_80129F30 != 0) && (arg0 == D_8020836C)) {
-        func_800AF820_func_800B103C(arg0);
+    if ((gameTilemapLayerSlot2 != 0) && (arg0 == D_8020836C)) {
+        gameFreeTilemapLayers_func_800B103C(arg0);
     }
 }
 

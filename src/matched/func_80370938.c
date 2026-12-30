@@ -11,7 +11,7 @@ extern u8 D_803758A8[];
 extern u8 D_803758CC[];
 extern u8 D_803758F0[];
 void gameTilemapFillRect();
-void func_800ADBC8();
+void gameDrawTilemapStream();
 void gameDrawTextOrTiles();
 void func_80370938(S *a0) {
     s32 i;
@@ -32,15 +32,15 @@ void func_80370938(S *a0) {
         if (e->f0 == 0xFF) {
             gameTilemapFillRect(gameTextLayer0, e->f8, e->f9, e->fC, e->fD, e->fA);
         } else if (e->f0 == 0xFA) {
-            func_800ADBC8(gameTextLayer0, e->f8, e->f9, D_80375860);
+            gameDrawTilemapStream(gameTextLayer0, e->f8, e->f9, D_80375860);
         } else if (e->f0 == 0xFB) {
-            func_800ADBC8(gameTextLayer0, e->f8, e->f9, D_80375884);
+            gameDrawTilemapStream(gameTextLayer0, e->f8, e->f9, D_80375884);
         } else if (e->f0 == 0xFC) {
-            func_800ADBC8(gameTextLayer0, e->f8, e->f9, D_803758A8);
+            gameDrawTilemapStream(gameTextLayer0, e->f8, e->f9, D_803758A8);
         } else if (e->f0 == 0xFE) {
-            func_800ADBC8(gameTextLayer0, e->f8, e->f9, D_803758CC);
+            gameDrawTilemapStream(gameTextLayer0, e->f8, e->f9, D_803758CC);
         } else if (e->f0 == 0xFD) {
-            func_800ADBC8(gameTextLayer0, e->f8, e->f9, D_803758F0);
+            gameDrawTilemapStream(gameTextLayer0, e->f8, e->f9, D_803758F0);
         } else {
             gameDrawTextOrTiles(gameTextLayer0, e->f8, e->f9, e->fA, e->fC, e->fD, e->fE);
         }

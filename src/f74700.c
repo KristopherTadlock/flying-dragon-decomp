@@ -140,7 +140,7 @@ s32 __alSeqGetVarLen(ALSeqView *seq, s32 track) {
 #endif
 
 /* NON_MATCHING candidate (wave196 w4) -- NOT matched. Piece: src/f74700.c.
- * __alSeqNextEvent (func_80109D64, renames.json; libultra audio,
+ * __alSeqNextEvent (__alSeqNextEvent, renames.json; libultra audio,
  * tentative). Prototype void __alSeqNextEvent(void*, s16*) in
  * prototypes.h; ALSeqView and the __alSeqGetByte prototype are
  * defined by earlier candidates in this piece;

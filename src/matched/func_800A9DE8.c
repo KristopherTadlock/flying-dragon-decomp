@@ -15,7 +15,7 @@ s32 func_800A9DE8(void) {
     case 0:
         if ((((D_8020B780[0].unk30 == 0) && (D_8020B780[1].unk30 != 0) && !(D_8020B780[1].unk30 == D_8020B780[1].unk170)) ||
              ((D_8020B780[1].unk30 == 0) && (D_8020B780[0].unk30 != 0) && !(D_8020B780[0].unk30 == D_8020B780[0].unk170))) &&
-            (D_80129F28 == 0)) {
+            (gameTilemapLayerSlot0 == 0)) {
         func_800AC91C(D_8020B780, &D_8016B544);
         D_80208330 = 0x68;
         D_80208332 = 0x70;
@@ -27,7 +27,7 @@ s32 func_800A9DE8(void) {
         D_8020833E = -0x100;
         D_80208340 = 0x400;
         D_80208342 = 0x400;
-        D_80129F28 = &D_8016B530;
+        gameTilemapLayerSlot0 = &gameStaticTilemapLayer1;
         D_8016B544 += 1;
         } else {
             return 0;

@@ -4,7 +4,7 @@
  * D_8012A738 absent from globals.h, local externs. Returns
  * unless D_8016B510 is nonzero and arg4 is below 5 unsigned.
  * value = D_8012A760[arg4 * 2 + D_8013FA0C]. Modes 0, 1, 2 and
- * 4 (jump table jtbl_801356D0) call func_800ADC70(&D_8016B500,
+ * 4 (jump table jtbl_801356D0) call gameDrawTilemapNumber(&gameStaticTilemapLayer0,
  * arg1, arg0, arg2, 0x80, arg3, value). Mode 3 writes two
  * glyphs into the u16 tilemap at *D_8016B510, cell
  * arg0 * stride + arg1 (stride = byte D_8016B510+0x14): for a
@@ -31,7 +31,7 @@ void func_800B3CD0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     }
     value = D_8012A760[arg4 * 2 + D_8013FA0C];
     if (arg4 != 3) {
-        func_800ADC70((char *)&D_8016B500, arg1, arg0, arg2, 0x80,
+        gameDrawTilemapNumber((char *)&gameStaticTilemapLayer0, arg1, arg0, arg2, 0x80,
                       arg3, (u16 *)value);
         return;
     }

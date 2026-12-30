@@ -109,8 +109,8 @@ void gameLoadTextureDescChunk(int arg0) {
     int size;
     start = D_8012907C[arg0][0];
     size = D_8012907C[arg0][1] - start;
-    D_80129F28 = gameMalloc_func_800A4EC8(0x14);
-    gameTilemapLayerInit_func_800A4EC8(D_80129F28, gameLzDecompress_func_800A4EC8(start, 0, size), 0, 0, 0, 0, 0, 0, 0x400, 0x400);
+    gameTilemapLayerSlot0 = gameMalloc_func_800A4EC8(0x14);
+    gameTilemapLayerInit_func_800A4EC8(gameTilemapLayerSlot0, gameLzDecompress_func_800A4EC8(start, 0, size), 0, 0, 0, 0, 0, 0, 0x400, 0x400);
 }
 
 /* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
@@ -190,7 +190,7 @@ void func_800A51F8(void) {
         if (D_8016B4B4 >= 9) {
             D_8016B4B4 -= 8;
         } else {
-            D_80129F28 = 0;
+            gameTilemapLayerSlot0 = 0;
             D_8012905C = 0;
             D_802082A4 = D_8016B4B4 = 0;
             if (D_8012A088 != 0) {

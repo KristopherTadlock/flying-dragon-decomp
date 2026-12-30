@@ -44,7 +44,7 @@ void func_800B5A34(s32 arg0) {
             func_800B51BC(arg0, &sp60);
             if (sp60 & 0x1000) {
                 sp4C = D_8016B514;
-                if (((*((s32*)((char*)(&D_8016B500)+0x10))) != 0) && ((D_8020FED8 != 1) || (D_8020C104 != 0))) {
+                if (((*((s32*)((char*)(&gameStaticTilemapLayer0)+0x10))) != 0) && ((D_8020FED8 != 1) || (D_8020C104 != 0))) {
                     D_8016B514 = 1;
                 }
                 D_8020C038 = arg0;
@@ -109,16 +109,16 @@ void func_800B5A34(s32 arg0) {
                             (D_8012AACC.unkA) = 1;
                         }
                         if (D_8013FA0C == 0) {
-                            func_800ADBC8(((char*)&D_8016B500), 6, 6, &D_8012AAB8);
+                            gameDrawTilemapStream(((char*)&gameStaticTilemapLayer0), 6, 6, &D_8012AAB8);
                         } else {
-                            func_800ADBC8(((char*)&D_8016B500), 5, 5, &D_8012AACC);
+                            gameDrawTilemapStream(((char*)&gameStaticTilemapLayer0), 5, 5, &D_8012AACC);
                         }
                     } while (1);
                     loop_out0:
                     var_s3 = 0;
                     goto loop_out;
                     loop_out:
-                    gameTilemapFillRect(((char*)&D_8016B500), 4, 5, 0xC, 5, 0xFFFF);
+                    gameTilemapFillRect(((char*)&gameStaticTilemapLayer0), 4, 5, 0xC, 5, 0xFFFF);
                 }
                 if (var_s3 != 0) {
                     func_80098AF0(0);

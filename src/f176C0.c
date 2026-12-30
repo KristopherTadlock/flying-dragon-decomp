@@ -86,7 +86,7 @@ void gameClearSpriteDescs(void) { gameSpriteDescCount = 0; }
    by shared headers; unanchored/named fields via canonical unkXX or
    byte-offset exception views. Local prototypes kept. */
 
-void func_800ADA54(char *a0) {
+void gameClearTilemapLayer(char *a0) {
     char *v0;
     unsigned short *p;
     int i;
@@ -149,7 +149,7 @@ short *gameTilemapSetCell(Struct_D_801342CC *s, int a1, int a2, unsigned short a
  * Best known diff: wdiff 1 (docs/near-misses.md wave 150, plateau).
  *
  * Game code, no canonical name; semantics read from the asm.
- * void func_800ADBC8(void *arg0, s32 x, s32 y, void *src)
+ * void gameDrawTilemapStream(void *arg0, s32 x, s32 y, void *src)
  * (prototype: include/prototypes.h)
  *
  * Draws a u16 tile/text stream src into the framebuffer-like object
@@ -162,7 +162,7 @@ short *gameTilemapSetCell(Struct_D_801342CC *s, int a1, int a2, unsigned short a
  */
 
 #ifdef NON_MATCHING
-void func_800ADBC8(void *arg0, s32 x, s32 y, void *src) {
+void gameDrawTilemapStream(void *arg0, s32 x, s32 y, void *src) {
     char *obj = *(char **)((char *)arg0 + 0x10);
     u16 *stream = (u16 *)src;
     u16 *row;
@@ -194,14 +194,14 @@ void func_800ADBC8(void *arg0, s32 x, s32 y, void *src) {
     }
 }
 #else
-#pragma GLOBAL_ASM("asm/nonmatchings/f176C0/func_800ADBC8.s")
+#pragma GLOBAL_ASM("asm/nonmatchings/f176C0/gameDrawTilemapStream.s")
 #endif
 
 /* Converted wave179 w1 tranche 9: local struct/extern views replaced
    by shared headers; unanchored/named fields via canonical unkXX or
    byte-offset exception views. Local prototypes kept. */
 
-void func_800ADC70(char *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, u16 *arg6) {
+void gameDrawTilemapNumber(char *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, u16 *arg6) {
     s32 i;
     s32 v;
     char pad;
@@ -212,7 +212,7 @@ void func_800ADC70(char *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5,
     u16 *dst;
     if ((*((char**)((char*)(arg0)+0x10))) != 0) {
         if (arg6 == 0) {
-            arg6 = D_80129F4C;
+            arg6 = gameTilemapDigitTiles;
         }
         pad = (arg4 & 0x80) ? '0' : ' ';
         if (arg3 >= 0x14) {
@@ -586,7 +586,7 @@ void func_800AF3EC(void) {
 }
 
 /* NON_MATCHING candidate (wave196 w4) -- NOT matched. Piece: src/f176C0.c.
- * Prototype void func_800AF450(s32, s32, s32) in
+ * Prototype void gameLoadTilemapLayer(s32, s32, s32) in
  * prototypes.h; D_80129F64/D_8012A00C/D_8012A06C and
  * D_80208358..D_8020836A absent from globals.h, local
  * externs. Loads a tilemap layer: allocates 0x14 bytes
@@ -595,14 +595,14 @@ void func_800AF3EC(void) {
  * gameTilemapLayerInit(layer, data, 0, 0, 0, 0, 0, 0,
  * 0x400, 0x400). For arg2 != 2 the chunk pair is
  * D_80129F64[arg0*2..+1]; the s16 descriptor at
- * D_80208330 (arg2 == 0, layer also stored at D_80129F28)
- * or D_80208344 (arg2 != 0, D_80129F2C) takes arg1 ?
+ * D_80208330 (arg2 == 0, layer also stored at gameTilemapLayerSlot0)
+ * or D_80208344 (arg2 != 0, gameTilemapLayerSlot1) takes arg1 ?
  * -0xC0 : 0x140, 0x30, 0x80, 0x80, 0, 0, 0, arg1, 0x400,
  * 0x400. For arg2 == 2 the 0x18-byte entry is
  * D_8012A00C + arg0*0x18 (chunk pair at +0/+4), the
  * descriptor at D_80208358 takes u16 entry fields
  * +8/+0xA/+0xC/+0xE/+0x10/+0x12, 0, u16 D_8012A06C[arg0],
- * entry +0x14/+0x16, the layer goes to D_80129F30 and
+ * entry +0x14/+0x16, the layer goes to gameTilemapLayerSlot2 and
  * D_8020836C = (char *)D_801224C0 + arg1*0x2D8.
  */
 
@@ -621,7 +621,7 @@ extern s16 D_80208366;
 extern s16 D_80208368;
 extern s16 D_8020836A;
 
-void func_800AF450(s32 arg0, s32 arg1, s32 arg2) {
+void gameLoadTilemapLayer(s32 arg0, s32 arg1, s32 arg2) {
     char *layer;
     s32 data;
 
@@ -644,7 +644,7 @@ void func_800AF450(s32 arg0, s32 arg1, s32 arg2) {
         D_80208366 = D_8012A06C[arg0];
         D_80208368 = *(u16 *)(entry + 0x14);
         D_8020836A = *(u16 *)(entry + 0x16);
-        D_80129F30 = (s32)layer;
+        gameTilemapLayerSlot2 = (s32)layer;
         D_8020836C = (void *)((char *)D_801224C0 + arg1 * 0x2D8);
     } else {
         s32 *pair = &D_80129F64[arg0 * 2];
@@ -670,14 +670,14 @@ void func_800AF450(s32 arg0, s32 arg1, s32 arg2) {
         desc[8] = 0x400;
         desc[9] = 0x400;
         if (arg2 == 0) {
-            D_80129F28 = (s32)layer;
+            gameTilemapLayerSlot0 = (s32)layer;
         } else {
-            D_80129F2C = (s32)layer;
+            gameTilemapLayerSlot1 = (s32)layer;
         }
     }
 }
 #else
-#pragma GLOBAL_ASM("asm/nonmatchings/f176C0/func_800AF450.s")
+#pragma GLOBAL_ASM("asm/nonmatchings/f176C0/gameLoadTilemapLayer.s")
 #endif
 
 /* Converted wave174 w1 tranche 4: local typedefs/externs replaced by
@@ -707,34 +707,34 @@ int func_800AF790(int arg0, int arg1) {
  * Best known diff: 109 flagged (docs/near-misses.md wave 158).
  *
  * Game code, no canonical name; semantics read from the asm.
- * void func_800AF820(void)  (include/prototypes.h has it
+ * void gameFreeTilemapLayers(void)  (include/prototypes.h has it
  * unspecified; the three D_80129Fxx words and D_8016B544 are
  * s32 in include/globals.h.)
  *
  * Takes the unsigned minimum of three pending values
- * D_80129F28/2C/30, where a zero word counts as absent (-1,
- * the unsigned maximum) and D_80129F28 is also absent while
+ * gameTilemapLayerSlot0/2C/30, where a zero word counts as absent (-1,
+ * the unsigned maximum) and gameTilemapLayerSlot0 is also absent while
  * D_8016B544 is nonzero. If any value is present the minimum
- * goes to gameFree. Afterwards D_80129F2C and D_80129F30
- * are cleared unconditionally and D_80129F28 is cleared only
+ * goes to gameFree. Afterwards gameTilemapLayerSlot1 and gameTilemapLayerSlot2
+ * are cleared unconditionally and gameTilemapLayerSlot0 is cleared only
  * when D_8016B544 is zero.
  */
 
 void gameFree(s32);
 
 #ifdef NON_MATCHING
-void func_800AF820(void) {
+void gameFreeTilemapLayers(void) {
     u32 best = 0xFFFFFFFF;
     u32 cand;
-    cand = (D_80129F28 != 0 && D_8016B544 == 0) ? (u32)D_80129F28 : 0xFFFFFFFF;
+    cand = (gameTilemapLayerSlot0 != 0 && D_8016B544 == 0) ? (u32)gameTilemapLayerSlot0 : 0xFFFFFFFF;
     if (cand < best) {
         best = cand;
     }
-    cand = D_80129F2C != 0 ? (u32)D_80129F2C : 0xFFFFFFFF;
+    cand = gameTilemapLayerSlot1 != 0 ? (u32)gameTilemapLayerSlot1 : 0xFFFFFFFF;
     if (cand < best) {
         best = cand;
     }
-    cand = D_80129F30 != 0 ? (u32)D_80129F30 : 0xFFFFFFFF;
+    cand = gameTilemapLayerSlot2 != 0 ? (u32)gameTilemapLayerSlot2 : 0xFFFFFFFF;
     if (cand < best) {
         best = cand;
     }
@@ -742,13 +742,13 @@ void func_800AF820(void) {
         gameFree((s32)best);
     }
     if (D_8016B544 == 0) {
-        D_80129F28 = 0;
+        gameTilemapLayerSlot0 = 0;
     }
-    D_80129F2C = 0;
-    D_80129F30 = 0;
+    gameTilemapLayerSlot1 = 0;
+    gameTilemapLayerSlot2 = 0;
 }
 #else
-#pragma GLOBAL_ASM("asm/nonmatchings/f176C0/func_800AF820.s")
+#pragma GLOBAL_ASM("asm/nonmatchings/f176C0/gameFreeTilemapLayers.s")
 #endif
 
 /* Converted wave177 w1 tranche 7: local typedefs/externs replaced by

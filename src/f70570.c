@@ -4,7 +4,7 @@
 #include "prototypes.h"
 
 /* NON_MATCHING candidate (wave196 w4) -- NOT matched. Piece: src/f70570.c.
- * osPfsAllocateFile (func_80105970, renames.json; libultra,
+ * osPfsAllocateFile (osPfsAllocateFile, renames.json; libultra,
  * confident). No prototype in prototypes.h; callees match
  * theirs. Returns 5 when (u16)arg1 or arg2 is zero.
  * pages = (arg5 + 255) / 256 with the asm's signed

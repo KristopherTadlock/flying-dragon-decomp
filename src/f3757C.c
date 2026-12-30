@@ -20,7 +20,7 @@ void func_800A2180_func_800CCBFC(s32, s32, s32, s32);
 s32 gameLoadSequence_func_800CCBFC(s32);
 s32 gameStartLoadedSequence_func_800CCBFC(void);
 void func_800AC92C_func_800CCBFC(void);
-void func_800ADA54_func_800CCBFC(char*);
+void gameClearTilemapLayer_func_800CCBFC(char*);
 void gameLoadFontChunk_func_800CCBFC(void);
 void gameSetTextArchiveStream_func_800CCD38(s32, s32, s32, s32, s32);
 s32 gameStepTextStream_func_800CCDAC(s32, s32, s32, s32, s32, s32);
@@ -139,7 +139,7 @@ void func_800CCBFC(void) {
     gameStartLoadedSequence_func_800CCBFC();
     gameSetScreenFadeState_func_800CCBFC(1);
     gameLoadFontChunk_func_800CCBFC();
-    func_800ADA54_func_800CCBFC(&gameTextLayer0);
+    gameClearTilemapLayer_func_800CCBFC(&gameTextLayer0);
     D_802082A4 = D_802082BC = 1;
     func_800CCD38_func_800CCBFC();
     do {

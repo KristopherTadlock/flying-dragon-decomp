@@ -22,7 +22,7 @@ void func_800C3988(int arg0) {
     D_8012A084 = 2;
     D_8020A72C = 0;
     gameLoadFontChunk();
-    func_800ADA54(&gameTextLayer0);
+    gameClearTilemapLayer(&gameTextLayer0);
     D_8013FCF4 = 1;
     if (D_8020C038 == 0) {
         a3 = D_8020FE80.unk15C;

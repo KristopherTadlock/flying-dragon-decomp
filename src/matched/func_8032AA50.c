@@ -8,7 +8,7 @@ void func_8032ABAC(void *);
 s32 func_8032AD74(void);
 void func_803324C0(void *);
 void gameClearSpriteQueue(void);
-void func_800ADA54(void *);
+void gameClearTilemapLayer(void *);
 void gameLzDecompress(void *, void *, s32);
 void func_803289C4(void);
 void func_8032953C(void);
@@ -20,7 +20,7 @@ void func_8032AA50(void) {
         func_803324C0(buf);
     }
     gameClearSpriteQueue();
-    func_800ADA54(&gameTextLayer0); gameLzDecompress(D_8D7A00, *D_8016B320, D_8D7D10 - D_8D7A00);
+    gameClearTilemapLayer(&gameTextLayer0); gameLzDecompress(D_8D7A00, *D_8016B320, D_8D7D10 - D_8D7A00);
     D_8016B36C = 1;
     func_803289C4();
     func_8032953C();

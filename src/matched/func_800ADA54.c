@@ -6,7 +6,7 @@
 #include "globals.h"
 #include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
-void func_800ADA54(char *a0) {
+void gameClearTilemapLayer(char *a0) {
     char *v0;
     unsigned short *p;
     int i;

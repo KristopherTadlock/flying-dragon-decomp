@@ -11,7 +11,7 @@ void func_800A51F8(void) {
         if (D_8016B4B4 >= 9) {
             D_8016B4B4 -= 8;
         } else {
-            D_80129F28 = 0;
+            gameTilemapLayerSlot0 = 0;
             D_8012905C = 0;
             D_802082A4 = D_8016B4B4 = 0;
             if (D_8012A088 != 0) {

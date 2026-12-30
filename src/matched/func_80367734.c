@@ -10,7 +10,7 @@ extern u8 D_803736F4[];
 extern s32 D_80373978[];
 extern void func_800A1CF4(void *);
 extern void gamePlaySound(s32);
-extern void func_800ADA54(u8 *);
+extern void gameClearTilemapLayer(u8 *);
 extern void gameDrawGlyphStream(u8 *, s32, s32, u8 *);
 extern void func_803671B4(s32, s32 *);
 extern void func_80367340(s32, s32);
@@ -28,7 +28,7 @@ s32 func_80367734(void) {
     x[1] = D_8020FE80.f8C;
     x[0] = D_8020FE80.f90;
     D_8037288C = 0;
-    func_800ADA54(gameTextLayer0);
+    gameClearTilemapLayer(gameTextLayer0);
     if (D_80372878 == 0) {
         gameDrawGlyphStream(gameTextLayer0, 0x14, 6, D_803736E4);
     } else {
@@ -78,6 +78,6 @@ s32 func_80367734(void) {
     } else {
         gamePlaySound(0xC9);
     }
-    func_800ADA54(gameTextLayer0);
+    gameClearTilemapLayer(gameTextLayer0);
     return s0 & 0xC000;
 }

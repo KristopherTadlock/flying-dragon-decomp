@@ -12,7 +12,7 @@ extern u8 D_803736F4_func_80367734[];
 extern s32 D_80373978_func_80367734[];
 extern void func_800A1CF4_func_80367734(void *);
 extern void gamePlaySound_func_80367734(s32);
-extern void func_800ADA54_func_80367734(u8 *);
+extern void gameClearTilemapLayer_func_80367734(u8 *);
 extern void gameDrawGlyphStream_func_80367734(u8 *, s32, s32, u8 *);
 extern void func_803671B4_func_80367734(s32, s32 *);
 extern void func_80367340_func_80367734(s32, s32);
@@ -30,7 +30,7 @@ s32 func_80367734(void) {
     x[1] = D_8020FE80_func_80367734.f8C;
     x[0] = D_8020FE80_func_80367734.f90;
     D_8037288C_func_80367734 = 0;
-    func_800ADA54_func_80367734(gameTextLayer0_func_80367734);
+    gameClearTilemapLayer_func_80367734(gameTextLayer0_func_80367734);
     if (D_80372878_func_80367734 == 0) {
         gameDrawGlyphStream_func_80367734(gameTextLayer0_func_80367734, 0x14, 6, D_803736E4_func_80367734);
     } else {
@@ -80,6 +80,6 @@ s32 func_80367734(void) {
     } else {
         gamePlaySound_func_80367734(0xC9);
     }
-    func_800ADA54_func_80367734(gameTextLayer0_func_80367734);
+    gameClearTilemapLayer_func_80367734(gameTextLayer0_func_80367734);
     return s0 & 0xC000;
 }

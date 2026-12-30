@@ -128,7 +128,7 @@ s32 gameLzDecompress_func_8034F7D4();
 s32 gameSetScreenFadeState_func_8034F7D4();
 s32 func_80098E8C_func_8034F7D4();
 s32 gamePlaySound_func_8034F7D4();
-s32 func_800ADA54_func_8034F7D4();
+s32 gameClearTilemapLayer_func_8034F7D4();
 s32 gameClearSpriteQueue_func_8034F7D4();
 s32 gameDrawTextOrTiles_func_8034F7D4();
 s32 func_80350910_func_8034F7D4();
@@ -164,7 +164,7 @@ loop_1:
         func_80098E8C_func_8034F7D4();
     }
     gameClearSpriteQueue_func_8034F7D4();
-    func_800ADA54_func_8034F7D4(&gameTextLayer0_func_8034F7D4);
+    gameClearTilemapLayer_func_8034F7D4(&gameTextLayer0_func_8034F7D4);
     loc_func_8034F7D4.temp_v0 = (s32)&D_8DB060;
     gameLzDecompress_func_8034F7D4(loc_func_8034F7D4.temp_v0, *D_8016B320_func_8034F7D4, loc_func_8034F7D4.a50);
     gameDrawTextOrTiles_func_8034F7D4(&gameTextLayer0_func_8034F7D4, 3, 3, D_80357AC4_func_8034F7D4[D_8035F898_func_8034F7D4], 0, 0, 0);

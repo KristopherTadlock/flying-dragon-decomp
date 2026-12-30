@@ -52,7 +52,7 @@ void gamePreparePlayerModel(Struct_D_8020836C *arg0) {
         }
         arg0->model_entry = temp;
     }
-    if ((D_80129F30 != 0) && (arg0 == D_8020836C)) {
-        func_800AF820(arg0);
+    if ((gameTilemapLayerSlot2 != 0) && (arg0 == D_8020836C)) {
+        gameFreeTilemapLayers(arg0);
     }
 }

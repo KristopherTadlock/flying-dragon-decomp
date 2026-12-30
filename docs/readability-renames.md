@@ -898,3 +898,52 @@ distinct proven role), `func_800AC674`/`func_800AC718`/
 `func_800AC7BC`/`func_800AC92C` (sound-bank loaders whose
 distinct roles are not yet proven), `D_801FE368`/`D_801FE384`
 (second audio message queue, purpose unproven), pak record +4.
+
+## Wave197 tranche 13
+
+5 more functions and 6 globals renamed, same mechanism as
+wave184-196 (`docs/renames.json` is the map, now 401 functions +
+128 globals; inventory/registries/piece filenames keep address
+names). All names are descriptive `game*` names, not claimed
+original. Every name below is proven by the matched body, its
+matched callers, or the documented NON_MATCHING body read from
+the asm; no tentative names this tranche. Selection: the
+tilemap-layer cluster around `gameTilemapLayerInit` /
+`gameTilemapFillRect` / `gameTilemapSetCell`.
+
+Functions: `func_800ADA54` -> `gameClearTilemapLayer` (fills the
+layer descriptor's `w*h` cells, 0 meaning 0x100, with the blank
+tile 0xFFFF; every matched caller passes `gameTextLayer0` or
+`gameTextLayer1`), `func_800ADBC8` -> `gameDrawTilemapStream`
+(NON_MATCHING; writes a u16 tile stream into the layer at x/y,
+0xFFFC ends, 0xFFFD next row, 0xFFFE row start),
+`func_800ADC70` -> `gameDrawTilemapNumber` (formats a signed
+decimal into the layer, digit tiles through the caller's table
+or `gameTilemapDigitTiles` by default, blanks as 0xFFFF),
+`func_800AF450` -> `gameLoadTilemapLayer` (NON_MATCHING;
+allocates the 0x14-byte layer, `gameLzDecompress`es the chunk,
+`gameTilemapLayerInit`s it and stores it in slot 0, 1 or 2 by
+its third argument), `func_800AF820` -> `gameFreeTilemapLayers`
+(NON_MATCHING; frees the lowest-addressed of the three layer
+slots -- the earliest heap allocation -- and clears the slots).
+
+Globals: `D_80129F28`/`D_80129F2C`/`D_80129F30` ->
+`gameTilemapLayerSlot0`/`1`/`2` (the slots `gameLoadTilemapLayer`
+fills and `gameFreeTilemapLayers` clears; slots 0/1 are drawn by
+`func_8009FD04` via `gameEmitSpriteDraw`), `D_80129F4C` ->
+`gameTilemapDigitTiles` (default digit-tile table indexed by
+digit in `gameDrawTilemapNumber`), `D_8016B500`/`D_8016B530` ->
+`gameStaticTilemapLayer0`/`1` (the two statically allocated
+screen-size layers `func_800A9B20` initialises with
+`gameTilemapLayerInit`; layer 0 is the one menu code draws
+streams/numbers into, layer 1 is installed into slot 0 by
+`func_800A9DE8`).
+
+Left alone: `func_800ACC84`/`func_800AD32C` (asm-only sprite
+emitters whose distinct roles are not yet proven),
+`func_800AF790` (no caller found; adjusts one of the two layer
+draw-parameter blocks), `func_800AF3EC` (frees through
+`D_802082C4`/`D_802082D8`, exact ownership unproven),
+`D_8016B544` (guards freeing slot 0, exact meaning unproven),
+the `D_80208330`/`D_80208344`/`D_80208358` draw-parameter
+blocks (field meanings not yet proven individually).

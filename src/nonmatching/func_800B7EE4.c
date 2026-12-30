@@ -92,3 +92,6 @@ void func_800B7EE4(s32 arg0, s32 arg1) {
         gameDrawGlyphStream(&gameTextLayer0, 10, 0x1A, buf);
     }
 }
+#else
+#pragma GLOBAL_ASM("asm/nonmatchings/f1F0D0/func_800B7EE4.s")
+#endif

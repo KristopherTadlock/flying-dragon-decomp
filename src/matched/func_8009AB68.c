@@ -27,6 +27,6 @@ void gameStartExpandingOverlay(int arg0)
         gameScreenFadeMode = 0;
         gameScreenOverlay.mode = 0;
         gameScreenOverlay.flags = 0;
-        func_800AF820();
+        gameFreeTilemapLayers();
     }
 }

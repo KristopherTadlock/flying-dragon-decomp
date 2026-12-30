@@ -441,7 +441,7 @@ extern void gameStartLoadedSequence_func_80321920(void);
 extern void gameStopSequence_func_80321920(void);
 extern void gamePlaySound_func_80321920(s32);
 extern void func_800ACA94_func_80321920(void);
-extern void func_800ADA54_func_80321920(s32 *);
+extern void gameClearTilemapLayer_func_80321920(s32 *);
 extern void gameDrawTextOrTiles_func_80321920(s32 *, s32, s32, s32, s32, s32, s32);
 extern void func_80321CB0_func_80321920(s32);
 extern void func_80321D50_func_80321920(void);
@@ -454,7 +454,7 @@ s32 func_80321920(void) {
     gameLoadSequence_func_80321920(0x10);
     gameFadeOutBlocking_func_80321920(0xC);
     func_8009F9A8_func_80321920(6);
-    func_800ADA54_func_80321920(&gameTextLayer1_func_80321920);
+    gameClearTilemapLayer_func_80321920(&gameTextLayer1_func_80321920);
     gameDrawTextOrTiles_func_80321920(&gameTextLayer0_func_80321920, 0xF, 2, 0x8181, 0, 0, 0);
     func_80322108_func_80321920();
     if (D_8020AAA4_func_80321920 & 0x80) {

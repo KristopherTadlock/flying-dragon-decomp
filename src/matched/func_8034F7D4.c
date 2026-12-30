@@ -5,7 +5,7 @@ s32 gameLzDecompress();
 s32 gameSetScreenFadeState();
 s32 func_80098E8C();
 s32 gamePlaySound();
-s32 func_800ADA54();
+s32 gameClearTilemapLayer();
 s32 gameClearSpriteQueue();
 s32 gameDrawTextOrTiles();
 s32 func_80350910();
@@ -41,7 +41,7 @@ loop_1:
         func_80098E8C();
     }
     gameClearSpriteQueue();
-    func_800ADA54(&gameTextLayer0);
+    gameClearTilemapLayer(&gameTextLayer0);
     loc.temp_v0 = (s32)&D_8DB060;
     gameLzDecompress(loc.temp_v0, *D_8016B320, loc.a50);
     gameDrawTextOrTiles(&gameTextLayer0, 3, 3, D_80357AC4[D_8035F898], 0, 0, 0);

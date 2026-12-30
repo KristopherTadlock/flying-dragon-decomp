@@ -17,35 +17,35 @@ void func_800B4C64(void) {
             n = (D_8020FE80.unkF8);
             lim = D_8020C27C & 0xF;
             for (i = 0; i < lim; i++) {
-                gameTilemapSetCell(&D_8016B500, 7 - i, 2, 0x3D);
+                gameTilemapSetCell(&gameStaticTilemapLayer0, 7 - i, 2, 0x3D);
             }
             for (; i < n; i++) {
-                gameTilemapSetCell(&D_8016B500, 7 - i, 2, 0x3E);
+                gameTilemapSetCell(&gameStaticTilemapLayer0, 7 - i, 2, 0x3E);
             }
             lim = (D_8020C27C >> 4) & 0xF;
             for (i = 0; i < lim; i++) {
-                gameTilemapSetCell(&D_8016B500, i + 12, 2, 0x3D);
+                gameTilemapSetCell(&gameStaticTilemapLayer0, i + 12, 2, 0x3D);
             }
             for (; i < n; i++) {
-                gameTilemapSetCell(&D_8016B500, i + 12, 2, 0x3E);
+                gameTilemapSetCell(&gameStaticTilemapLayer0, i + 12, 2, 0x3E);
             }
         } else {
             lim = D_8020C27C;
-            func_800ADBC8(&D_8016B500, 5, 2, ((char*)&D_8012A964 + (lim & 0xF) * 8));
+            gameDrawTilemapStream(&gameStaticTilemapLayer0, 5, 2, ((char*)&D_8012A964 + (lim & 0xF) * 8));
             lim = D_8020C27C;
-            func_800ADBC8(&D_8016B500, 12, 2, ((char*)&D_8012A984 + ((lim >> 4) & 0xF) * 8));
+            gameDrawTilemapStream(&gameStaticTilemapLayer0, 12, 2, ((char*)&D_8012A984 + ((lim >> 4) & 0xF) * 8));
         }
     } else {
         if (D_8013FA0C == 0) {
             lim = D_8020AAA4 - (D_8020C068.unk4);
-            func_800ADBC8(&D_8016B500, 5, 2, ((char*)&D_8012A9A4 + (lim) * 8));
+            gameDrawTilemapStream(&gameStaticTilemapLayer0, 5, 2, ((char*)&D_8012A9A4 + (lim) * 8));
             lim = D_8020AAA8 - (D_8020C068.unk0);
-            func_800ADBC8(&D_8016B500, 12, 2, ((char*)&D_8012A9D4 + (lim) * 8));
+            gameDrawTilemapStream(&gameStaticTilemapLayer0, 12, 2, ((char*)&D_8012A9D4 + (lim) * 8));
         } else {
             lim = D_8020AAA4 - (D_8020C068.unk4);
-            func_800ADBC8(&D_8016B500, 6, 2, ((char*)&D_8012AA04 + (lim) * 8));
+            gameDrawTilemapStream(&gameStaticTilemapLayer0, 6, 2, ((char*)&D_8012AA04 + (lim) * 8));
             lim = D_8020AAA8 - (D_8020C068.unk0);
-            func_800ADBC8(&D_8016B500, 11, 2, ((char*)&D_8012AA34 + (lim) * 8));
+            gameDrawTilemapStream(&gameStaticTilemapLayer0, 11, 2, ((char*)&D_8012AA34 + (lim) * 8));
         }
     }
 }

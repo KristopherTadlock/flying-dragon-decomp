@@ -120,3 +120,6 @@ void __alSeqNextEvent(void *seqArg, s16 *evtArg) {
     }
     seq->unk14 = 1;
 }
+#else
+#pragma GLOBAL_ASM("asm/nonmatchings/f74700/__alSeqNextEvent.s")
+#endif
