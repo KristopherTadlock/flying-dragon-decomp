@@ -1457,3 +1457,21 @@ rotation next 8, data ADPCM pools/tail bin,
 NON_MATCHING tranche13, readability
 tranche12. JP 1213/2123, PAL 1464/2130
 branches advancing, merge pending.
+
+Wave 196: +1 exact func_80325094 (844B ov1
+fresh form). Combined 1437/1862 C-matched
+(77.2%), 397524/843124 (47.1%) +39 asm +128
+NON_MATCHING; main 1021/1322, ov1 296/394,
+ov0 90/115, ov5 14/14, char 16/16, ov4 0/1.
+4B464 bd68->67, B223C bd6 frame -64 form
+((u64)(id-id)). Rotation 8 new 0 exact,
+closest 8031E948 bd55. Data: effect chunks
+23824B/32 extents byte-identical (consumer
+proven); remaining ADPCM pools + tail bin.
+NON_MATCHING tranche13 +10/7928B (128).
+Readability tranche12 +11/+23/+16 (396+122).
+NM tails fixed (gen_src hazard). Verify
+byte-identical, local only, push pending
+Michael relay approval. Wave 197: 1E948
+permuter, 4B464/B223C, rotation, data
+ADPCM/tail, NM tranche14, readability13.
