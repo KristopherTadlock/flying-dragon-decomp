@@ -612,6 +612,8 @@ segments:
       - [0xD40CC, c, ov1_D40CC]
       - [0xD4690, c, ov1_func_80340890]
       - [0xD4980, c, ov1_D4980]
+      - [0xD92F0, c, ov1_func_803454F0]
+      - [0xD99C4, c, ov1_D99C4]
       - [0xDF158, c, ov1_func_8034B358]
       - [0xDF264, c, ov1_DF264]
       - [0xDF470, c, ov1_func_8034B670]

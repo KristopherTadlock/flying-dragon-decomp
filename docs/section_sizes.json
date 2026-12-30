@@ -1435,7 +1435,10 @@
   "text": 1476
  },
  "ov1_D4980": {
-  "text": 42968
+  "text": 18800
+ },
+ "ov1_D99C4": {
+  "text": 22420
  },
  "ov1_DF264": {
   "text": 524
@@ -1505,6 +1508,10 @@
  "ov1_func_80340890": {
   "rodata": 216,
   "text": 752
+ },
+ "ov1_func_803454F0": {
+  "rodata": 184,
+  "text": 1748
  },
  "ov1_func_8034B358": {
   "rodata": 44,
@@ -1832,9 +1839,6 @@
  },
  "rodata_func_8033E8C4.data": {
   "data": 264
- },
- "rodata_func_803454F0.data": {
-  "data": 184
  },
  "rodata_func_80346C14.data": {
   "data": 20
