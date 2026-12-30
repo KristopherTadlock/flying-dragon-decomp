@@ -1337,3 +1337,22 @@ Readability tranche6 +21/+6 renames (307+25).
 Commits 4d73f5f, e6b531a + readability;
 split+verify byte-identical, local only, push
 pending Michael relay approval.
+
+Wave 191: 0 exact. Combined unchanged
+1433/1862 C-matched (77.0%), 395192/843124
+bytes (46.9%) +39 asm +78 NON_MATCHING.
+Matching gains exact-length: DA7B4/DA9F4 bd187
+(sibling pad fix transfers), A19F4 bd204,
+4B464 bd172, A70A0 bd125 (< fill loop
+suppresses unroll); B223C bd109 stands; TU
+context tested dead x4. Data: nested text
+archives 176800B byte-identical (12 archives,
+1818 inner streams, escape layer proven;
+outer raw DMA not LZ). NON_MATCHING tranche8
++10/4856B (total 78). Readability tranche7
++6/+10 renames (313+35), sprite/text fields.
+Commits 9dc3e6e, cf85428 + readability;
+split+verify byte-identical, local only, push
+pending Michael relay approval. Push-worthy
+checkpoint: waves 184-191 local ahead of
+public 2191075.
