@@ -1056,5 +1056,143 @@
    "D_8020FE80 header struct cast to char*",
    "final func_800C1F70 argument 0 in asm vs s32* in header prototype, cast"
   ]
+ },
+ {
+  "name": "func_80097880",
+  "canonical": null,
+  "confidence": "game code, semantics from asm",
+  "piece": "src/f1050.c",
+  "size": 536,
+  "best_diff": null,
+  "validation": "IDO 5.3 -O2: compiled 576B, raw diff 134/134 words; jal sequence identical (guRotateF, guRotateF, guMtxCatF, guMtxXFMF)",
+  "caveats": [
+   "D_801347E8/D_8013F794/D_8013F798/D_8013FA08 not in include/globals.h, local externs",
+   "D_8013F86C header s32 stores 33.0f bits; struct/void-pointer header globals cast at use sites"
+  ]
+ },
+ {
+  "name": "func_800A19F4",
+  "canonical": null,
+  "confidence": "game code, semantics from asm",
+  "piece": "src/fBCB0.c",
+  "size": 540,
+  "best_diff": null,
+  "validation": "IDO 5.3 -O2: compiled 560B, raw diff 125/135 words; jal sequence identical (func_8009B2A4, func_8009B2A4, func_80115F60)",
+  "caveats": [
+   "no prototype in include/prototypes.h",
+   "D_80134A64 not in include/globals.h, local extern",
+   "func_8009B2A4 unspecified prototype, called with asm registers incl. leftover a3 and stack 0; func_80115F60 header (s32,s32) but asm stores stack third 0"
+  ]
+ },
+ {
+  "name": "func_800CB6A0",
+  "canonical": null,
+  "confidence": "game code, semantics from asm",
+  "piece": "src/f355E0.c",
+  "size": 544,
+  "best_diff": null,
+  "validation": "IDO 5.3 -O2: compiled 448B, raw diff 108/112 words; jal sequence identical (func_80122324, gameRomDmaRead, func_801223E8, func_80122324, gameRomDmaRead, func_801223E8)",
+  "caveats": [
+   "D_8012E520 not in include/globals.h, local extern",
+   "func_80122324 header void*(s32) but first asm call sets a1=ROM start; func_801223E8/gameRomDmaRead header s32 args, pointers cast",
+   "zero-size table/blob leaves buffer NULL and asm dereferences it"
+  ]
+ },
+ {
+  "name": "func_800DB9F8",
+  "canonical": null,
+  "confidence": "game code, semantics from asm",
+  "piece": "src/f436B0.c",
+  "size": 560,
+  "best_diff": null,
+  "validation": "IDO 5.3 -O2: compiled 400B, raw diff 100/100 words; jal per-path identical (asm duplicates; compiled: func_800C5B6C, func_800A1CF4)",
+  "caveats": [
+   "no prototype in include/prototypes.h",
+   "func_800C5B6C header (s32,s32) but asm sets a2=mode, called with header arity",
+   "compiled merges the two slot copies of the C5B6C jal; per-path sequence identical"
+  ]
+ },
+ {
+  "name": "func_800C04E0",
+  "canonical": null,
+  "confidence": "game code, semantics from asm",
+  "piece": "src/f2B0E0.c",
+  "size": 564,
+  "best_diff": null,
+  "validation": "IDO 5.3 -O2: compiled 656B, raw diff 137/141 words; jal sequence identical (func_800F9E58, func_800A985C, gameRand, gameRand, gameRand, gameRand, func_800C0258, func_800C027C, func_800A7708, func_800ACA94, func_800A1CF4)",
+  "caveats": [
+   "no prototype in include/prototypes.h",
+   "D_8020C0CC/func_800A7708 not in headers, local externs",
+   "func_800C0258 header void(void) but asm sets a0=second pick, called with header arity",
+   "mode!=0 second raw pick compared against state+0x15C (pick+9), as in asm",
+   "piece f2B0E0 lacks globals/prototypes headers; local externs inside NON_MATCHING branch match header types"
+  ]
+ },
+ {
+  "name": "func_800A70A0",
+  "canonical": null,
+  "confidence": "game code, semantics from asm",
+  "piece": "src/f11CA0.c",
+  "size": 568,
+  "best_diff": null,
+  "validation": "IDO 5.3 -O2: compiled 752B, raw diff 133/142 words; jal per-path identical (asm duplicates; compiled: func_800A985C, func_800A7324, func_8009B2A4, func_8009B2A4, func_8009B2A4, func_800DB4E4, func_800A7708, gameClearSpriteQueue, func_800ACA94, func_8009B2A4, func_8009B2A4)",
+  "caveats": [
+   "prototypes.h unspecified s32, definition s32(void) flagged; asm return is leftover v0, candidate returns 0",
+   "D_801224C8/D_801293D0/D_8020C0CC/func_800A7708 not in headers, local externs",
+   "compiled merges branch copies of the 9B2A4 jal; per-path sequence identical"
+  ]
+ },
+ {
+  "name": "func_800DA7B4",
+  "canonical": null,
+  "confidence": "game code, semantics from asm",
+  "piece": "src/f436B0.c",
+  "size": 576,
+  "best_diff": null,
+  "validation": "IDO 5.3 -O2: compiled 320B, raw diff 74/80 words; jal sequence identical (func_800F286C, func_800F2C78, func_800F2990, func_800DA798)",
+  "caveats": [
+   "no prototype in include/prototypes.h",
+   "asm passes arg as a2 to F286C/F2990 (unspecified, passed) and F2C78/DA798 (header (s32,s32), header arity)"
+  ]
+ },
+ {
+  "name": "func_800DA9F4",
+  "canonical": null,
+  "confidence": "game code, semantics from asm",
+  "piece": "src/f436B0.c",
+  "size": 576,
+  "best_diff": "105 words (near-misses)",
+  "validation": "IDO 5.3 -O2: compiled 320B, raw diff 74/80 words; jal sequence identical (func_800F286C, func_800F2C78, func_800F2990, func_800DA798)",
+  "caveats": [
+   "no prototype in include/prototypes.h",
+   "asm passes arg as a2 to F286C/F2990 (unspecified, passed) and F2C78/DA798 (header (s32,s32), header arity)"
+  ]
+ },
+ {
+  "name": "func_800D1D1C",
+  "canonical": null,
+  "confidence": "game code, semantics from asm",
+  "piece": "src/f3B9F0.c",
+  "size": 600,
+  "best_diff": null,
+  "validation": "IDO 5.3 -O2: compiled 608B, raw diff 147/150 words; jal sequence identical (func_800D4A78, func_800D1FC8, func_800D2A08, func_800D25C8, func_800D2154, func_800D3C30, func_800D4268, func_800D26BC, func_800D26BC, func_800CE1A0, func_800D1CFC)",
+  "caveats": [
+   "prototypes.h unspecified void, definition void(void) flagged",
+   "func_800D1FC8/D2154/D3C30/D4268/D4A78 not in prototypes.h, local unspecified externs",
+   "func_800D2A08 header (Struct_801224C0*) but asm sets no a0; NULL passed"
+  ]
+ },
+ {
+  "name": "func_800DA53C",
+  "canonical": null,
+  "confidence": "game code, semantics from asm",
+  "piece": "src/f436B0.c",
+  "size": 604,
+  "best_diff": "114 words (near-misses)",
+  "validation": "IDO 5.3 -O2: compiled 576B, raw diff 144/144 words; jal sequence identical (gameRand, func_800F286C, func_800F2C78, func_800F2990)",
+  "caveats": [
+   "no prototype in include/prototypes.h",
+   "asm passes &D_8020AD64 as a2 to F286C/F2990 (unspecified, passed) and F2C78 (header (s32,s32), header arity); gameRand a0 leftover"
+  ]
  }
 ]
