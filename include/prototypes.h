@@ -93,7 +93,7 @@ void func_800A1870(void);                                       /* definition, 1
 void gameLoadPlayerModels(s32);                                        /* definition, 0 protos (0 unspecified); */
 void gameUpdateStateChecksum(); /* wave180w3 v5: unspecified - dead-arg caller(s) x1 in converted set; was void gameUpdateStateChecksum(u8*); */
 void func_800A1EE4(void);                                       /* definition, 0 protos (0 unspecified); */
-void func_800A2180(s32, s32, s32, s32);                         /* modal-prototype, 5 protos (3 unspecified); */
+s32 func_800A2180(s32, s32, s32, s32);                         /* modal-prototype, 5 protos (3 unspecified); */
 void func_800A278C(s32);                                        /* definition, 0 protos (0 unspecified); */
 void func_800A2A18(void);                                       /* definition, 0 protos (0 unspecified); */
 void func_800A30D0(void);                                       /* definition, 0 protos (0 unspecified); */
