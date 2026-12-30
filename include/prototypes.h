@@ -166,7 +166,7 @@ void gameInitAudio(void);                                       /* definition, 1
 u32 gameAudioDmaCacheFetch(s32, s32);                                    /* wave190: definition signature (audio DMA node cache); was void(void) modal */
 void* gameInitAudioDmaCache(Struct_D_80200AD8**);  /* wave180w3 v2: definition-literal(converted); was void*(void**) */
 void gameAudioDmaCacheAge(void);                                       /* definition, 0 protos (0 unspecified); */
-void gameAudioThread(void);                                       /* modal-prototype, 1 protos (0 unspecified); */
+void gameAudioThread(void*);                                       /* modal-prototype, 1 protos (0 unspecified); */
 void gameLoadSequenceTable(s32);                                        /* definition, 1 protos (1 unspecified); */
 void gameStartAudioThread(s32);                                        /* definition, 1 protos (0 unspecified); conflicts: arg-types; */
 void gameInitMusicPlayer(u8);                                         /* definition, 1 protos (0 unspecified); conflicts: arg-types; */
@@ -1110,7 +1110,7 @@ void* alSynAllocFX(char*,s16,void*,void*);  /* wave181w1 v8: definition-literal 
 s32 func_8010F7E0(char*,s32,s32);  /* wave180w3 v2: definition-literal(converted); was s32(void*,s32,s32) */
 u32 *func_8010F810(Struct_8010F810A*, s32, u32, s32, u32*);  /* wave183 w1 v10: definition-literal */
 void func_8010F930(void*, s32, void*);                          /* definition, 1 protos (0 unspecified); conflicts: arg-count; */
-void __alMainBusProcess(void);                                       /* modal-prototype, 1 protos (0 unspecified); */
+s32 *__alMainBusProcess(void*, s16*, s32, s32, s32*);                                       /* modal-prototype, 1 protos (0 unspecified); */
 void __alAuxBusProcess(void);                                       /* modal-prototype, 2 protos (0 unspecified); */
 s32 func_80110480(char*,s32,void*);  /* wave181w1 v8: definition-literal (tranche-10 definition) */
 f64 ldexp(f64, s32);                                    /* definition, 0 protos (0 unspecified); */
