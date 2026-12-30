@@ -1492,3 +1492,19 @@ pending Michael relay approval. Wave 198:
 split char overlays 24-47 + denominator
 correction 1884/864948, match inits;
 1E948 permuter; rotation; NM15; read14.
+
+Wave 198: +22 exact char overlay inits
+24-35/38-47, denominator corrected.
+Combined 1459/1884 C-matched (77.4%),
+419348/864948 (48.5%) +39 asm +148
+NON_MATCHING; main 1021/1322, ov1
+296/394, ov0 90/115, ov5 14/14, char
+38/38, ov4 0/1. Closers: 1E948 bd44,
+B223C bd5 frame exact, 4B464 bd67
+(direct-assign form found), rotation
+1E57C bd16. NM tranche15 +10 (148).
+Readability14 +5/+3 (406+131). Verify
+byte-identical, local only, push pending
+Michael relay approval. Wave 199:
+1E57C/B223C permuter, 4B464 direct base,
+rotation, char data schema, NM16, read15.
