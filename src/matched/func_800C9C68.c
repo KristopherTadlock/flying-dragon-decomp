@@ -7,5 +7,5 @@
 
 
 void func_800C9C68(void) {
-    func_800C9654();
+    gameEndEffectObjectOnFlag4000OrFighterUnk2C1();
 }

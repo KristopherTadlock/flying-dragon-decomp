@@ -7,6 +7,6 @@
 
 
 int func_800C9124(void) {
-    func_800C9100();
+    gameEffectCallbackKeepAliveUnlessFighterUnk2C1();
     return 1;
 }

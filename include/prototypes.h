@@ -474,19 +474,19 @@ void gameSpawnTrackedEffect(Struct_800C8CD8A*, s32, u16, s16, s16, s16, Struct_8
 void gameAddYRotatedVectorOffset(char*,char*,f32);  /* wave180w3 v2: definition-literal(converted); was void(void*,void*,f32) */
 void gameUpdateEffectCameraYaw(void);                                       /* definition, 1 protos (1 unspecified); */
 void gameSpawnEffectWithMatchEventLog(u16, u16, u16, s32, s32, s32, s32, f32, s32, s32);/* definition, 5 protos (0 unspecified); conflicts: arg-types; */
-void func_800C90C8(Gfx**,s32);  /* wave181w1 v8: definition-literal (tranche-10 definition) */
-s32 func_800C9100(); /* wave180w3 v6: unspecified - caller arg-count variation in converted set */
+void gameEmitDisplayListCallFromTable(Gfx**,s32);  /* wave181w1 v8: definition-literal (tranche-10 definition) */
+s32 gameEffectCallbackKeepAliveUnlessFighterUnk2C1(); /* wave180w3 v6: unspecified - caller arg-count variation in converted set */
 s32 func_800C9124(void);                                        /* definition, 0 protos (0 unspecified); */
 s32 func_800C9148(s32);                                         /* definition, 0 protos (0 unspecified); */
 s32 func_800C9180(s32);                                         /* definition, 0 protos (0 unspecified); */
 s32 gameCopyCharacterIdBytesToEffectObject(char*);  /* wave180w3 v2: definition-literal(converted); was s32(void*) */
 s32 func_800C91E4(char*);  /* wave180w3 v2: definition-literal(converted); was s32(void*) */
 s32 gameOffsetEffectObjectXZFromFighter(char*);  /* wave180w3 v2: definition-literal(converted); was s32(void*) */
-s32 func_800C9434(char*);  /* wave180w3 v2: definition-literal(converted); was s32(void*) */
+s32 gameCheckOtherFighterCharacter13ClearingEffectUnk6C(char*);  /* wave180w3 v2: definition-literal(converted); was s32(void*) */
 s32 func_800C947C(u16*);                                        /* definition, 0 protos (0 unspecified); */
 s32 func_800C9490(char*,s32,s32,s32,s32);  /* wave180w3 v2: definition-literal(converted); was s32(void*,s32,s32,s32,s32) */
-s32 func_800C9654(); /* wave180w3 v6: unspecified - caller arg-count variation in converted set */
-s32 func_800C9700(char*);  /* wave180w3 v2: definition-literal(converted); was s32(void*) */
+s32 gameEndEffectObjectOnFlag4000OrFighterUnk2C1(); /* wave180w3 v6: unspecified - caller arg-count variation in converted set */
+s32 gameEndEffectObjectOnFlag4000(char*);  /* wave180w3 v2: definition-literal(converted); was s32(void*) */
 s32 gameStepEffectObjectHeadingWithSpawnId(char*,s32);  /* wave180w3 v2: definition-literal(converted); was s32(void*,s32) */
 s32 func_800C97D8(void*);                                       /* definition, 0 protos (0 unspecified); */
 s32 func_800C97F8(s32);                                         /* definition, 0 protos (0 unspecified); */

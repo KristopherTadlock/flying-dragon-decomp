@@ -7,7 +7,7 @@
 #include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
 
-int func_800C9654(char *a0) {
+int gameEndEffectObjectOnFlag4000OrFighterUnk2C1(char *a0) {
     if (((*((u16*)((char*)(a0)))) & 0x4000) || (*((u8*)((char*)((*((char**)((char*)(a0)+0x70))))+0x2C1))) != 0) {
     (*((u16*)((char*)((*((char**)((char*)(a0)+0x74))))+0x14))) = 0xFFFF;
     (*((u16*)((char*)(a0)))) |= 0x4000;

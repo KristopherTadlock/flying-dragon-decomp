@@ -6,4 +6,4 @@
 #include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
 
-void func_800C9C48(void *arg0) { func_800C9700(arg0); }
+void func_800C9C48(void *arg0) { gameEndEffectObjectOnFlag4000(arg0); }

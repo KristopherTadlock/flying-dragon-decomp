@@ -6,7 +6,7 @@
 #include "globals.h"
 #include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
-void func_800C90C8(Gfx **arg0, s32 arg1) {
+void gameEmitDisplayListCallFromTable(Gfx **arg0, s32 arg1) {
     Gfx *temp;
     temp = (*arg0)++;
     (*((s32*)((char*)(temp)))) = 0x06000000;

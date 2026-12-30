@@ -6,7 +6,7 @@
 #include "globals.h"
 #include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
-int func_800C9434(char *a) {
+int gameCheckOtherFighterCharacter13ClearingEffectUnk6C(char *a) {
     Struct_801224C0 *p = D_801224C0;
     Struct_801224C0 *q = p == (*((Struct_801224C0**)((char*)(a)+0x70))) ? p + 1 : p;
     (*((s32*)((char*)(a)+0x6C))) = 0;

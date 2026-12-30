@@ -36,5 +36,5 @@ void func_800C9918(char *arg0) {
             (*((s16*)((char*)(v0)+0x1A))) = v1 + 1;
         }
     }
-    func_800C9654(arg0);
+    gameEndEffectObjectOnFlag4000OrFighterUnk2C1(arg0);
 }

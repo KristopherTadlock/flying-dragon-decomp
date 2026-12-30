@@ -457,7 +457,12 @@
     "func_800C93D0": "gameOffsetEffectObjectXZFromFighter",
     "func_800C9730": "gameStepEffectObjectHeadingWithSpawnId",
     "func_800C9FE8": "gameAdvanceEffectObjectAlongHeading",
-    "func_800CA190": "gameComputeEffectPositionFromFighter"
+    "func_800CA190": "gameComputeEffectPositionFromFighter",
+    "func_800C90C8": "gameEmitDisplayListCallFromTable",
+    "func_800C9100": "gameEffectCallbackKeepAliveUnlessFighterUnk2C1",
+    "func_800C9434": "gameCheckOtherFighterCharacter13ClearingEffectUnk6C",
+    "func_800C9654": "gameEndEffectObjectOnFlag4000OrFighterUnk2C1",
+    "func_800C9700": "gameEndEffectObjectOnFlag4000"
   },
   "globals": {
     "D_80000300": "osTvType",

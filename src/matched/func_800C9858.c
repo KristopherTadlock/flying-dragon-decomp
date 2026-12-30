@@ -15,5 +15,5 @@ void func_800C9858(char *a) {
     if ((*((f32*)((char*)(p)+0xC))) >= 36.0f) {
         (*((u16*)((char*)(a)))) &= 0xDFFF;
     }
-    func_800C9654();
+    gameEndEffectObjectOnFlag4000OrFighterUnk2C1();
 }

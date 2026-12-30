@@ -1527,7 +1527,7 @@ void gameSpawnEffectWithMatchEventLog(unsigned short a, unsigned short b, unsign
    by shared headers; unanchored/named fields via canonical unkXX or
    byte-offset exception views. Local prototypes kept. */
 
-void func_800C90C8(Gfx **arg0, s32 arg1) {
+void gameEmitDisplayListCallFromTable(Gfx **arg0, s32 arg1) {
     Gfx *temp;
     temp = (*arg0)++;
     (*((s32*)((char*)(temp)))) = 0x06000000;

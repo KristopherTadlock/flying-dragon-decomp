@@ -1677,3 +1677,75 @@ byte-identical ROM
 (SHA-1 5472fe1dcaaacaecba8d1bed8eab4a2146e58665). Combined
 unchanged 1461/1884 C-matched (77.5%), 423108/864948 bytes
 (48.9%) + 39 asm-documented + 238 NON_MATCHING.
+
+## Wave209 tranche 25
+
+5 more functions renamed, no globals, same mechanism as
+wave184-208 (`docs/renames.json` is the map, now 463 functions +
+152 globals; inventory/registries/piece filenames keep address
+names). All names are descriptive `game*` names, not claimed
+original. Every name below is proven by the matched body or its
+matched/NON_MATCHING callers; no tentative names this tranche.
+Selection: the small effect-object callbacks/helpers around
+tranche 24's cluster, named only for what the bodies prove --
+what the fighter's `unk2C1` byte and the effect object's `unk6C`
+word mean, and which specific effects these callbacks serve,
+are deliberately not claimed, so the unproven fields stay in
+the names as offsets.
+
+Functions: `func_800C90C8` ->
+`gameEmitDisplayListCallFromTable` (matched: appends one `Gfx`
+to the caller's display-list pointer, word 0 `0x06000000` --
+the F3DEX `G_DL` call opcode -- and word 1
+`D_8012DFD0[arg1] + 0x80000000`, the segmented address from
+that table), `func_800C9100` ->
+`gameEffectCallbackKeepAliveUnlessFighterUnk2C1` (matched:
+returns 0 when the byte at +0x2C1 of the fighter at +0x70 is
+nonzero, else 1, the keep-alive callback result; the
+NON_MATCHING `func_800C920C` passes it as the callback to
+`gameAllocEffectObject`, and matched `func_800C9124` /
+`func_800C9148` wrap it, the latter returning 0 first when
+`D_8020AD40 == 3`), `func_800C9434` ->
+`gameCheckOtherFighterCharacter13ClearingEffectUnk6C`
+(matched: picks the other fighter of the `D_801224C0` pair --
+the base, or base+1 when the fighter at +0x70 is the base --
+clears the word at +0x6C, and returns whether that other
+fighter's `unk4` character id, the same field tranche 24's
+`gameCopyCharacterIdBytesToEffectObject` indexes by, is 13),
+`func_800C9654` -> `gameEndEffectObjectOnFlag4000OrFighterUnk2C1`
+(matched: when flag bit 0x4000 is set or the fighter at
++0x70's `unk2C1` byte is nonzero, marks the tracked record
+at +0x74 free (+0x14 = 0xFFFF), sets flag 0x4000, writes the
+zeroed type-2 match-event record unless in playback, and
+returns 0; otherwise returns 1; matched wrappers
+`func_800C97D8` and `func_800C98F8` tail-call it),
+`func_800C9700` -> `gameEndEffectObjectOnFlag4000` (matched:
+the flag-only form -- when flag bit 0x4000 is set, marks the
+tracked record at +0x74 free (+0x14 = 0xFFFF) and returns 0,
+with no flag set and no match-event record; otherwise
+returns 1; matched `func_800C9C48` wraps it).
+
+Left alone: `D_8020C050` (as wave200-208), the type-4
+writer/handler pair `func_800B2BD0`/`func_800B3508` (as
+wave202-208: what the fighter's `unk2C3` countdown means is
+not yet proven), the snapshot tail triple
+`D_8020C2B4`/`D_8020C2AC`/`D_8020C2B0` (exact meaning
+unproven), the interp delta fields `D_80208FC8`..`D_80208FEC`
+(they are the +8..+0x2C fields of
+`gameMatchPlaybackSnapshotInterp`, not separate globals), and
+the neighbouring effect callbacks `func_800C9490` (its
+countdown/sequence fields at tracked-record +0x1A/+0x24/+0x2A
+are not yet proven) and `func_800C91E4` / `func_800C947C`
+(what fighter flag bit 0x800 at +0x104 and flag bit 2 mean is
+not yet proven).
+
+Verification (wave209): gen_src regenerated (stale churn in
+`src/f79D14.c`/`src/f79E60.c`/`src/f7A530.c`/`src/f7E640.c`
+reverted, and NON_MATCHING-piece churn in `src/f1050.c`/
+`src/f11CA0.c`/`src/f436B0.c`/`src/f64440.c` -- local externs
+renamed onto canonical globals already declared in
+`globals.h` -- reverted), `make split` clean, and
+`make verify` byte-identical ROM
+(SHA-1 5472fe1dcaaacaecba8d1bed8eab4a2146e58665). Combined
+unchanged 1463/1884 C-matched (77.7%), 427264/864948 bytes
+(49.4%) + 39 asm-documented + 248 NON_MATCHING.

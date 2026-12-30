@@ -2,19 +2,19 @@
 #include "structs.h"
 #include "globals.h"
 #include "prototypes.h"
-s32 func_800C9100_func_800C9124();
-s32 func_800C9100_func_800C9148();
+s32 gameEffectCallbackKeepAliveUnlessFighterUnk2C1_func_800C9124();
+s32 gameEffectCallbackKeepAliveUnlessFighterUnk2C1_func_800C9148();
 void gameWriteMatchEventEffectSpawn_func_800C9654(u16,u16,u16,char*,s32,s32,s32,f32,s32,s32);
 void gameWriteMatchEventEffectSpawn_func_800C9730(u16,u16,u16,char*,s32,s32,s32,f32,s32,s32);
-s32 func_800C9654_func_800C97D8();
+s32 gameEndEffectObjectOnFlag4000OrFighterUnk2C1_func_800C97D8();
 s32 gameStepEffectObjectHeadingWithSpawnId_func_800C97F8(char*,s32);
 s32 gameStepEffectObjectHeadingWithSpawnId_func_800C9818(char*,s32);
 s32 gameStepEffectObjectHeadingWithSpawnId_func_800C9838(char*,s32);
-s32 func_800C9654_func_800C9858();
+s32 gameEndEffectObjectOnFlag4000OrFighterUnk2C1_func_800C9858();
 s32 gameStepEffectObjectHeadingWithSpawnId_func_800C98B8(char*,s32);
 s32 gameStepEffectObjectHeadingWithSpawnId_func_800C98D8(char*,s32);
-s32 func_800C9654_func_800C98F8();
-s32 func_800C9654_func_800C9918();
+s32 gameEndEffectObjectOnFlag4000OrFighterUnk2C1_func_800C98F8();
+s32 gameEndEffectObjectOnFlag4000OrFighterUnk2C1_func_800C9918();
 void gameSpawnEffectWithMatchEventLog_func_800C9918(u16, u16, u16, s32, s32, s32, s32, f32, s32, s32);
 s32 func_800C9490_func_800C9A08(char*,s32,s32,s32,s32);
 s32 func_800C9490_func_800C9A38(char*,s32,s32,s32,s32);
@@ -25,8 +25,8 @@ s32 gamePlaySound_func_800C9AE8();
 void gameWriteMatchEventEffectSpawn_func_800C9AE8(u16,u16,u16,char*,s32,s32,s32,f32,s32,s32);
 void gameSpawnTrackedEffect_func_800C9AE8(Struct_800C8CD8A*, s32, u16, s16, s16, s16, Struct_800C8CD8S16*);
 s32 gameStepEffectObjectHeadingWithSpawnId_func_800C9C28(char*,s32);
-s32 func_800C9700_func_800C9C48(char*);
-s32 func_800C9654_func_800C9C68();
+s32 gameEndEffectObjectOnFlag4000_func_800C9C48(char*);
+s32 gameEndEffectObjectOnFlag4000OrFighterUnk2C1_func_800C9C68();
 s32 func_800C9490_func_800C9D5C(char*,s32,s32,s32,s32);
 s32 gameStepEffectObjectHeadingWithSpawnId_func_800C9DE4(char*,s32);
 s32 func_800C9490_func_800C9E04(char*,s32,s32,s32,s32);
@@ -37,14 +37,14 @@ void gameSpawnTrackedEffect_func_800C9E34(Struct_800C8CD8A*, s32, u16, s16, s16,
    by shared headers; unanchored/named fields via canonical unkXX or
    byte-offset exception views. Local prototypes kept. */
 
-int func_800C9100(char *a) { return (*((u8*)((char*)((*((char**)((char*)(a)+0x70))))+0x2C1))) ? 0 : 1; }
+int gameEffectCallbackKeepAliveUnlessFighterUnk2C1(char *a) { return (*((u8*)((char*)((*((char**)((char*)(a)+0x70))))+0x2C1))) ? 0 : 1; }
 
 /* Converted wave179 w1 tranche 9: local typedefs/externs replaced by
    shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
 
 int func_800C9124(void) {
-    func_800C9100_func_800C9124();
+    gameEffectCallbackKeepAliveUnlessFighterUnk2C1_func_800C9124();
     return 1;
 }
 
@@ -56,7 +56,7 @@ s32 func_800C9148(s32 arg0) {
     if (D_8020AD40 == 3) {
         return 0;
     }
-    return func_800C9100_func_800C9148(arg0);
+    return gameEffectCallbackKeepAliveUnlessFighterUnk2C1_func_800C9148(arg0);
 }
 
 /* Converted wave177 w1 tranche 7: local typedefs/externs replaced by
@@ -107,7 +107,7 @@ int func_800C91E4(char *arg0) {
  * Game code, no canonical name; semantics read from the asm.
  * s32 func_800C920C(char *rec)
  * (no prototype in include/prototypes.h. D_80135C48 is not in
- * include/globals.h, local extern below; func_800C9100 has an
+ * include/globals.h, local extern below; gameEffectCallbackKeepAliveUnlessFighterUnk2C1 has an
  * unspecified prototype and only its address is taken. The
  * stack buffer passed to func_8011D3B8 is declared f32[3];
  * its true size is not visible from this function.)
@@ -124,7 +124,7 @@ int func_800C91E4(char *arg0) {
  * current resets to 0, and if the pointer at rec+0x1C is
  * null, returns 1. Else func_8011D3B8(word at rec+0x14, pos)
  * fills pos and gameAllocEffectObject allocates an object with flags
- * 0x8020, pos, callback func_800C9100, rec+0x70, rec+0x74,
+ * 0x8020, pos, callback gameEffectCallbackKeepAliveUnlessFighterUnk2C1, rec+0x70, rec+0x74,
  * the f32 at src+4, three zeros, and src-derived pointers
  * (src = *(rec+0x1C): *(src+8) plus twice the u16s at
  * *(src+0xC)+2 and +4, and the word at src+0x14). If an
@@ -177,7 +177,7 @@ s32 func_800C920C(char *rec) {
     }
     func_8011D3B8(*(s32 *)(rec + 0x14), pos);
     obj = (char *)gameAllocEffectObject(
-        0x8020, (s32)pos, (s32)func_800C9100,
+        0x8020, (s32)pos, (s32)gameEffectCallbackKeepAliveUnlessFighterUnk2C1,
         (Struct_801224C0 *)*(char **)(rec + 0x70),
         *(char **)(rec + 0x74), *(f32 *)(src + 4), 0, 0, 0,
         (s32)(*(char **)(src + 8)
@@ -222,7 +222,7 @@ int gameOffsetEffectObjectXZFromFighter_func_800C93D0(char *a0) {
    by shared headers; unanchored/named fields via canonical unkXX or
    byte-offset exception views. Local prototypes kept. */
 
-int func_800C9434(char *a) {
+int gameCheckOtherFighterCharacter13ClearingEffectUnk6C(char *a) {
     Struct_801224C0 *p = D_801224C0;
     Struct_801224C0 *q = p == (*((Struct_801224C0**)((char*)(a)+0x70))) ? p + 1 : p;
     (*((s32*)((char*)(a)+0x6C))) = 0;
@@ -293,7 +293,7 @@ int func_800C9490_func_800C9490(char *arg0, int arg1, int arg2, int arg3, int ar
    byte-offset exception views. Local prototypes kept. */
 
 
-int func_800C9654(char *a0) {
+int gameEndEffectObjectOnFlag4000OrFighterUnk2C1(char *a0) {
     if (((*((u16*)((char*)(a0)))) & 0x4000) || (*((u8*)((char*)((*((char**)((char*)(a0)+0x70))))+0x2C1))) != 0) {
     (*((u16*)((char*)((*((char**)((char*)(a0)+0x74))))+0x14))) = 0xFFFF;
     (*((u16*)((char*)(a0)))) |= 0x4000;
@@ -309,7 +309,7 @@ int func_800C9654(char *a0) {
    by shared headers; unanchored/named fields via canonical unkXX or
    byte-offset exception views. Local prototypes kept. */
 
-int func_800C9700(char *arg0) {
+int gameEndEffectObjectOnFlag4000(char *arg0) {
     if ((*((u16*)((char*)(arg0)))) & 0x4000) {
         (*((u16*)((char*)((*((char**)((char*)(arg0)+0x74))))+0x14))) = 0xFFFF;
         return 0;
@@ -340,7 +340,7 @@ s32 gameStepEffectObjectHeadingWithSpawnId(char *arg0, s32 arg1) {
 
 
 int func_800C97D8(void *arg0) {
-    return func_800C9654_func_800C97D8(arg0);
+    return gameEndEffectObjectOnFlag4000OrFighterUnk2C1_func_800C97D8(arg0);
 }
 
 /* Converted wave179 w1 tranche 9: local typedefs/externs replaced by
@@ -376,7 +376,7 @@ void func_800C9858(char *a) {
     if ((*((f32*)((char*)(p)+0xC))) >= 36.0f) {
         (*((u16*)((char*)(a)))) &= 0xDFFF;
     }
-    func_800C9654_func_800C9858();
+    gameEndEffectObjectOnFlag4000OrFighterUnk2C1_func_800C9858();
 }
 
 /* Converted wave179 w1 tranche 9: local typedefs/externs replaced by
@@ -398,7 +398,7 @@ int func_800C98D8(int a0) { return gameStepEffectObjectHeadingWithSpawnId_func_8
 
 
 int func_800C98F8(void *arg0) {
-    return func_800C9654_func_800C98F8(arg0);
+    return gameEndEffectObjectOnFlag4000OrFighterUnk2C1_func_800C98F8(arg0);
 }
 
 /* Converted wave179 w1 tranche 9: local struct/extern views replaced
@@ -435,7 +435,7 @@ void func_800C9918(char *arg0) {
             (*((s16*)((char*)(v0)+0x1A))) = v1 + 1;
         }
     }
-    func_800C9654_func_800C9918(arg0);
+    gameEndEffectObjectOnFlag4000OrFighterUnk2C1_func_800C9918(arg0);
 }
 
 /* Converted wave179 w1 tranche 9: local typedefs/externs replaced by
@@ -511,14 +511,14 @@ int func_800C9C28(int a) { return gameStepEffectObjectHeadingWithSpawnId_func_80
    shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
 
-void func_800C9C48(void *arg0) { func_800C9700_func_800C9C48(arg0); }
+void func_800C9C48(void *arg0) { gameEndEffectObjectOnFlag4000_func_800C9C48(arg0); }
 
 /* Converted wave179 w1 tranche 9: local typedefs/externs replaced by
    shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
 
 void func_800C9C68(void) {
-    func_800C9654_func_800C9C68();
+    gameEndEffectObjectOnFlag4000OrFighterUnk2C1_func_800C9C68();
 }
 
 /* Converted wave181 w2 tranche 11: swap == operands p/q unk1E (beam swap==).

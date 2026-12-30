@@ -10,5 +10,5 @@ s32 func_800C9148(s32 arg0) {
     if (D_8020AD40 == 3) {
         return 0;
     }
-    return func_800C9100(arg0);
+    return gameEffectCallbackKeepAliveUnlessFighterUnk2C1(arg0);
 }
