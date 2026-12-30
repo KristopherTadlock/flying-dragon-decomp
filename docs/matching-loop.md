@@ -1381,3 +1381,29 @@ byte-identical, local only, push pending
 Michael relay approval. Push-worthy
 checkpoint: waves 184-192 local ahead of
 public 2191075.
+
+Wave 193: 0 exact. Combined unchanged 1434/1862
+C-matched (77.0%), 395820/843124 (46.9%) +39 asm
++98 NON_MATCHING; main 1020/1322, ov1 294/394,
+ov0 90/115, ov5 14/14, char 16/16, ov4 0/1.
+Permuter (re-scored, anti-correlation confirmed):
+B223C bd95->6 (u64 zero var; frame -72 vs -56
+only), CB8D0 bd92->20 (empty-if stacking),
+4B464 bd100->80, A70A0 bd103 stands. Rotation
+8 new JP-twin targets 0 exact; note JP matched
+set is USA-transplanted, so no JP C seed exists
+for USA-unmatched (only 80318F28 twin matched);
+closest 8031EFC8 bd289. Data: joint-animation
+chunks 2833280B/53 extents byte-identical
+(largest opaque region; docs/data-joint-anim-
+chunks.md). NON_MATCHING tranche10 +10/5336B
+(total 98). Readability tranche9 +27/+29/+26
+(347 functions+75 globals). Commits e752f2c,
+2409956, 4d99a39; split+verify byte-identical,
+local only, push pending Michael relay
+approval. Candidates wave193-w1w2.tar.gz.
+Wave 194 plan: B223C bd6 struct-copy zero /
+permuter --stack-diffs, CB8D0 continue;
+rotation next 8; data next gap 0x63E0F0-
+0x86C680 (2.29MB); NON_MATCHING tranche11;
+readability tranche10.
