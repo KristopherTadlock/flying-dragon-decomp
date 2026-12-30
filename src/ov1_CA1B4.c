@@ -1472,7 +1472,7 @@ void func_8033D804(void)
 
 extern s32 D_8020C038_func_8033D8C4;
 extern s32 gameRand_func_8033D8C4(void);
-extern void func_800AAD48_func_8033D8C4(s32, u16, u16);
+extern void gameSetRumbleMotor_func_8033D8C4(s32, u16, u16);
 
 void func_8033D8C4(void) {
     s32 a;
@@ -1481,7 +1481,7 @@ void func_8033D8C4(void) {
     a = D_8020C038_func_8033D8C4;
     b = (gameRand_func_8033D8C4() % 0x80) + 0x3C;
     v = gameRand_func_8033D8C4();
-    func_800AAD48_func_8033D8C4(a, (u16)b, (u16)((v % 10) + 0x14));
+    gameSetRumbleMotor_func_8033D8C4(a, (u16)b, (u16)((v % 10) + 0x14));
 }
 
 

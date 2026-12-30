@@ -6,11 +6,11 @@
 #include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
   
-void func_800AABF0(void*a){
-osCreateThread(D_80182038,
+void gameStartControllerThread(void*a){
+osCreateThread(gameControllerThreadStruct,
 2,
-func_800AA344,
+gameControllerThread,
 a,
-D_801841E8,
+gameControllerThreadStack,
 0x73);
-osStartThread(D_80182038);}
+osStartThread(gameControllerThreadStruct);}

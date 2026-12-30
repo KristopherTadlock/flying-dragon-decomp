@@ -9,7 +9,7 @@ typedef double f64;
 
 extern s32 D_8020C038;
 extern s32 gameRand(void);
-extern void func_800AAD48(s32, u16, u16);
+extern void gameSetRumbleMotor(s32, u16, u16);
 
 void func_8033D8C4(void) {
     s32 a;
@@ -18,5 +18,5 @@ void func_8033D8C4(void) {
     a = D_8020C038;
     b = (gameRand() % 0x80) + 0x3C;
     v = gameRand();
-    func_800AAD48(a, (u16)b, (u16)((v % 10) + 0x14));
+    gameSetRumbleMotor(a, (u16)b, (u16)((v % 10) + 0x14));
 }

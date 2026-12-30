@@ -9,22 +9,22 @@
 
 
 
-void *func_800AB18C(Struct_D_80200AD8 **arg0) {
+void *gameInitAudioDmaCache(Struct_D_80200AD8 **arg0) {
     s32 i;
     char *q;
-    if ((D_80200AD8.unk0) == 0) {
-        (*((char**)((char*)(&D_80200AD8)+0x8))) = ((char*)&D_80200AE8 + (0) * 20);
-        (D_80200AD8.unk4) = 0;
-        (D_80200AD8.unk0) = 1;
-        (*((s32*)((char*)(((char*)&D_80200AE8+(0)*20))+0x4))) = 0;
-        (*((s32*)((char*)(((char*)&D_80200AE8+(0)*20))))) = 0;
+    if ((gameAudioDmaCache.initialized) == 0) {
+        (*((char**)((char*)(&gameAudioDmaCache)+0x8))) = ((char*)&gameAudioDmaNodes + (0) * 20);
+        (gameAudioDmaCache.usedNodes) = 0;
+        (gameAudioDmaCache.initialized) = 1;
+        (*((s32*)((char*)(((char*)&gameAudioDmaNodes+(0)*20))+0x4))) = 0;
+        (*((s32*)((char*)(((char*)&gameAudioDmaNodes+(0)*20))))) = 0;
         for (i = 0; i < 30; i++) {
-            q = ((char*)&D_80200AE8 + (i) * 20);
+            q = ((char*)&gameAudioDmaNodes + (i) * 20);
             __alLink(((char*)&D_80200AFC + (i) * 20), q);
-            (*((s32*)((char*)(((char*)&D_80200AE8+(i)*20))+0x10))) = alHeapAlloc(0, 0, ((char*)&gameAudioHeap), 1, 0x1000);
+            (*((s32*)((char*)(((char*)&gameAudioDmaNodes+(i)*20))+0x10))) = alHeapAlloc(0, 0, ((char*)&gameAudioHeap), 1, 0x1000);
         }
-        (*((s32*)((char*)(((char*)&D_80200AE8+(i)*20))+0x10))) = alHeapAlloc(0, 0, ((char*)&gameAudioHeap), 1, 0x1000);
+        (*((s32*)((char*)(((char*)&gameAudioDmaNodes+(i)*20))+0x10))) = alHeapAlloc(0, 0, ((char*)&gameAudioHeap), 1, 0x1000);
     }
-    *arg0 = &D_80200AD8;
-    return (void *)func_800AAFF0;
+    *arg0 = &gameAudioDmaCache;
+    return (void *)gameAudioDmaCacheFetch;
 }

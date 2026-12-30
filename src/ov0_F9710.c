@@ -3,7 +3,7 @@
        
 struct E_func_80370B80 { u8 pad[4]; u16 f4; u16 f6; u8 pad8[0xC]; };
 struct S_func_80370B80 { u8 pad[0x15C]; s32 f15C; u8 pad160[8]; s32 f168; };
-extern struct E_func_80370B80 D_80182000_func_80370B80[];
+extern struct E_func_80370B80 gamePakRecords_func_80370B80[];
 extern s32 gamePadPressed_func_80370B80;
 extern s32 gamePad2Pressed_func_80370B80;
 extern u8 gameTextLayer0_func_80370B80[];
@@ -19,7 +19,7 @@ extern void func_80098A80_func_80370B80(s32, s32);
 extern s32 gameSetScreenFadeState_func_80370B80(s32);
 extern void gameFadeOutBlocking_func_80370B80(s32);
 extern void func_800A0374_func_80370B80(s32);
-extern void func_800AA2E0_func_80370B80(s32);
+extern void gameRequestControllerQuery_func_80370B80(s32);
 extern void gamePlaySound_func_80370B80(s32);
 extern void gameClearSpriteQueue_func_80370B80(void);
 extern void gameQueueSpriteDraw_func_80370B80(u8 *, s16, s16, s32, s32, s32, s32, s32, s32, s32, s32);
@@ -39,10 +39,10 @@ s32 func_80370B80(void) {
     gameDrawGlyphStream_func_80370B80(gameTextLayer0_func_80370B80, 7, 0xA, D_803759B0_func_80370B80);
     D_802082A4_func_80370B80 = 1;
     D_802082BC_func_80370B80 = 0;
-    func_800AA2E0_func_80370B80(D_8020C038_func_80370B80 + 1);
+    gameRequestControllerQuery_func_80370B80(D_8020C038_func_80370B80 + 1);
     gameSetScreenFadeState_func_80370B80(0);
     sel = 0;
-    if (D_80182000_func_80370B80[D_8020C038_func_80370B80].f4 == 1 && D_80182000_func_80370B80[D_8020C038_func_80370B80].f6 == 1) {
+    if (gamePakRecords_func_80370B80[D_8020C038_func_80370B80].f4 == 1 && gamePakRecords_func_80370B80[D_8020C038_func_80370B80].f6 == 1) {
         sel = 1;
     }
     gameWaitFrames_func_80370B80(1);

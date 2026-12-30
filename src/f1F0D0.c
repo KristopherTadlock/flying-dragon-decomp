@@ -3,7 +3,7 @@
 #include "globals.h"
 #include "prototypes.h"
 s32 gameWaitFrames_func_800B44D0();
-void func_800AADA8_func_800B44D0(void);
+void gameStopRumbleMotors_func_800B44D0(void);
 void gameClearSpriteQueue_func_800B44D0();
 void func_800B4810_func_800B4528(void);
 void func_800B4ADC_func_800B4528(void);
@@ -124,7 +124,7 @@ void func_800B44D0(void) {
     gameClearSpriteQueue_func_800B44D0();
     if (D_8020C03C & 0x80) {
         if (gameFrameCount & 1) {
-            func_800AADA8_func_800B44D0();
+            gameStopRumbleMotors_func_800B44D0();
         }
     }
 }

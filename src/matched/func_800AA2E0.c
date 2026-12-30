@@ -6,10 +6,10 @@
 #include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
 
-int func_800AA2E0(int arg0) {
+int gameRequestControllerQuery(int arg0) {
     int r;
-    osContSetCh(2); D_801295AC = arg0 + 1;
-    while (D_801295AC != 0) {}
-    r = ((D_80182000.unk18 << 1) | D_80182000.unk4) & 0xFF;
+    osContSetCh(2); gameContQueryRequest = arg0 + 1;
+    while (gameContQueryRequest != 0) {}
+    r = ((gamePakRecords.unk18 << 1) | gamePakRecords.unk4) & 0xFF;
     return r;
 }

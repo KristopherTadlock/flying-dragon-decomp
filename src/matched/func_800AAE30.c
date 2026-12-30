@@ -22,16 +22,16 @@ void gameInitAudio(void) {
     D_801FE330 = alHeapAlloc(0, 0, ((char*)&gameAudioHeap), 1, 0x8000);
     D_801FE334 = alHeapAlloc(0, 0, ((char*)&gameAudioHeap), 1, 0x8000);
     D_801FE338 = alHeapAlloc(0, 0, ((char*)&gameAudioHeap), 1, 0x8000);
-    osCreateMesgQueue(&D_801FE350, &D_801FE380, 1);
+    osCreateMesgQueue(&gameAudioDmaMsgQueue, &gameAudioDmaQueueMsgBuffer, 1);
     osCreateMesgQueue(&D_801FE368, &D_801FE384, 1);
     gameSynConfig.outputRate = osAiSetFrequency(0x5622);
     gameSynConfig.maxVVoices = 0x40;
     gameSynConfig.maxPVoices = 0x30;
     gameSynConfig.maxUpdates = 0x40;
-    gameSynConfig.dmaproc = func_800AB18C;
+    gameSynConfig.dmaproc = gameInitAudioDmaCache;
     gameSynConfig.fxType = 1;
     gameSynConfig.heap = ((char*)&gameAudioHeap);
     gameSynConfig.params = 0;
     alInit(&gameAudioGlobals, &gameSynConfig);
-    (*((u8*)&D_80200AD8)) = 0;
+    gameAudioDmaCache.initialized = 0;
 }

@@ -1819,17 +1819,17 @@ typedef struct Struct_D_80181E00 {
     s32 unk1C;                        /* +0x1C */ /* 1 obs */
 } Struct_D_80181E00; /* emitted size 0x20, lower bound only */
 
-/* D_80182000: 16 field obs, 1 offset conflicts */
+/* gamePakRecords: 16 field obs, 1 offset conflicts */
 typedef struct Struct_D_80182000 {
-    u8 pad_0[0x4];
+    s32 pakInitResult;                /* +0x0 */
     u16 unk4;                         /* +0x4 */ /* 2 obs */
-    u16 unk6;                         /* +0x6 */ /* 3 obs */
-    u16 unk8;                         /* +0x8 */ /* 2 obs, alt: s16 */
-    u16 unkA;                         /* +0xA */ /* 1 obs */
-    u16 unkC;                         /* +0xC */ /* 1 obs */
-    u16 unkE;                         /* +0xE */ /* 2 obs */
-    u16 unk10;                        /* +0x10 */ /* 2 obs */
-    u16 unk12;                        /* +0x12 */ /* 2 obs */
+    u16 pakType;                         /* +0x6 */ /* 3 obs */
+    u16 motorCommand;                         /* +0x8 */ /* 2 obs, alt: s16 */
+    u16 motorOn;                         /* +0xA */ /* 1 obs */
+    u16 motorOffTimer;                         /* +0xC */ /* 1 obs */
+    u16 rumbleRate;                         /* +0xE */ /* 2 obs */
+    u16 rumblePhase;                        /* +0x10 */ /* 2 obs */
+    u16 rumbleDuration;                        /* +0x12 */ /* 2 obs */
     u8 pad_14[0x4];
     u16 unk18;                        /* +0x18 */ /* 1 obs */
 } Struct_D_80182000; /* emitted size 0x1A, lower bound only */
@@ -1870,21 +1870,21 @@ typedef struct Struct_D_80200AC8 {
     u8 pan;                          /* +0xC */ /* 1 obs */
 } Struct_D_80200AC8; /* emitted size 0xD, lower bound only */
 
-/* D_80200AD8: 6 field obs, 3 offset conflicts */
+/* gameAudioDmaCache: 6 field obs, 3 offset conflicts */
 typedef struct Struct_D_80200AD8 {
-    u8 unk0;                          /* +0x0 */ /* 2 obs, alt: s32 */
+    u8 initialized;                          /* +0x0 */ /* 2 obs, alt: s32 */
     u8 pad_1[0x3];
-    s32 unk4;                         /* +0x4 */ /* 2 obs, alt: Node */
-    u8 unk8[0x4];                     /* +0x8 */ /* S *, 2 obs */
+    s32 usedNodes;                         /* +0x4 */ /* 2 obs, alt: Node */
+    u8 freeNodes[0x4];                     /* +0x8 */ /* S *, 2 obs */
 } Struct_D_80200AD8; /* emitted size 0xC, lower bound only */
 
-/* D_80200AE8: 5 field obs, 0 offset conflicts */
+/* gameAudioDmaNodes: 5 field obs, 0 offset conflicts */
 typedef struct Struct_D_80200AE8 {
-    s32 unk0;                         /* +0x0 */ /* 1 obs */
-    s32 unk4;                         /* +0x4 */ /* 1 obs */
-    u8 unk8[0x4];                     /* +0x8 */ /* struct S *, 1 obs */
-    s32 unkC;                         /* +0xC */ /* 1 obs */
-    s32 unk10;                        /* +0x10 */ /* 1 obs */
+    s32 next;                         /* +0x0 */ /* 1 obs */
+    s32 prev;                         /* +0x4 */ /* 1 obs */
+    u8 startAddr[0x4];                     /* +0x8 */ /* struct S *, 1 obs */
+    s32 lastUseStamp;                         /* +0xC */ /* 1 obs */
+    s32 buffer;                        /* +0x10 */ /* 1 obs */
 } Struct_D_80200AE8; /* emitted size 0x14, lower bound only */
 
 /* D_80200AFC: 5 field obs, 0 offset conflicts */

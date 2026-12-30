@@ -24,7 +24,7 @@ s32 osSetIntMask_func_80098AF0();
 s32 guRandom_func_80098B28(void);
 s32 gameRand_func_80098B58(void);
 void gameWaitFrameCounterChange_func_80098E8C();
-void func_800AADA8_func_80098E8C(void);
+void gameStopRumbleMotors_func_80098E8C(void);
 void guLookAt_func_80098EDC(void*,f32,f32,f32,f32,f32,f32,f32,f32,f32);
 s32 guOrtho_func_80098EDC(void*, f32, f32, f32, f32, f32, f32, f32);
 s32 guMtxIdent_func_80098EDC(s32);
@@ -54,8 +54,8 @@ s32 gameWaitFrames(s32 arg0) {
     gameRetraceCount = 0;
     gamePadHeld &= 0xFF3FFF3F;
     arg0 = v1 - arg0;
-    gamePadHeld |= gameStickDirectionMask_func_80096450(D_8013F988, D_8013F989);
-    gamePadHeld |= gameStickDirectionMask_func_80096450(D_8013F98A, D_8013F98B) << 0x10;
+    gamePadHeld |= gameStickDirectionMask_func_80096450(gamePad1StickX, gamePad1StickY);
+    gamePadHeld |= gameStickDirectionMask_func_80096450(gamePad2StickX, gamePad2StickY) << 0x10;
     gamePad2Held = gamePadHeld >> 0x10;
     gamePadPressed = ~gamePadHeldPrev & gamePadHeld;
     gamePadHeldPrev = gamePadHeld;
@@ -709,7 +709,7 @@ void func_80098E8C(void) {
     (*((u16*)((char*)(&gameScreenOverlay)))) = (*((u16*)((char*)(&gameScreenOverlay)+0x2))) = 0;
     D_80122464 = 0;
     gameScreenFadeState = -1;
-    func_800AADA8_func_80098E8C();
+    gameStopRumbleMotors_func_80098E8C();
     gameWaitFrameCounterChange_func_80098E8C(1);
 }
 

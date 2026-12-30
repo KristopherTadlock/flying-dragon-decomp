@@ -16,8 +16,8 @@ void gameStartAudioThread_func_8009B170(char *);
 void func_8009BCD0_func_8009B170(void);
 void gameStartRenderThread_func_8009B170(char *);
 void osViSetSpecialFeatures_func_8009B170(s32);
-void func_800AA280_func_8009B170(void);
-void func_800AABF0_func_8009B170(char *);
+void gameInitControllers_func_8009B170(void);
+void gameStartControllerThread_func_8009B170(char *);
 void func_800A10B0_func_8009B170(char *);
 void gameThreadEntry(s32 arg0) {
     osCreateMesgQueue_func_8009B170(&gameDmaMsgQueue, &D_80181D90, 1);
@@ -38,8 +38,8 @@ void gameThreadEntry(s32 arg0) {
     func_8009BCD0_func_8009B170();
     gameStartRenderThread_func_8009B170(&gameScheduler);
     osViSetSpecialFeatures_func_8009B170(0x4A);
-    func_800AA280_func_8009B170();
-    func_800AABF0_func_8009B170(&gameScheduler);
+    gameInitControllers_func_8009B170();
+    gameStartControllerThread_func_8009B170(&gameScheduler);
     D_80140C00 = 0;
     func_800A10B0_func_8009B170(&gameScheduler);
 }

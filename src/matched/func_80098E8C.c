@@ -13,6 +13,6 @@ void func_80098E8C(void) {
     (*((u16*)((char*)(&gameScreenOverlay)))) = (*((u16*)((char*)(&gameScreenOverlay)+0x2))) = 0;
     D_80122464 = 0;
     gameScreenFadeState = -1;
-    func_800AADA8();
+    gameStopRumbleMotors();
     gameWaitFrameCounterChange(1);
 }

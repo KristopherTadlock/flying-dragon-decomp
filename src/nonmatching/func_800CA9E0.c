@@ -23,7 +23,7 @@
  * *(s32 *)(D_8020FE80+0x54) is nonzero, counting
  * D_8020A810 up to 7, then func_8009B2A4(1, 0x2D);
  * repeats while D_8020A870 is nonzero. Finally zeroes
- * D_802082C0/D_80122478/D_802082BC/D_802082A4, calls
+ * D_802082C0/gamePadSwapPlayers/D_802082BC/D_802082A4, calls
  * gameClearSpriteQueue(), gameFadeOutBlocking(0xC), zeroes the
  * s16 at gameScreenOverlay, gameUnloadFontChunk(),
  * func_80098A80(0, 0), gameWaitFrames(0), and longjmps
@@ -73,7 +73,7 @@ void func_800CA9E0(void) {
         }
     }
     D_802082C0 = 0;
-    D_80122478 = 0;
+    gamePadSwapPlayers = 0;
     D_802082BC = 0;
     D_802082A4 = 0;
     gameClearSpriteQueue();

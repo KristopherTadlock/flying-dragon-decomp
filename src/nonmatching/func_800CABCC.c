@@ -16,7 +16,7 @@
  * func_800A7708), and takes choice = D_8020C288. Otherwise
  * choice = gameRand()&1. Finally copies
  * D_8020A818[2*D_8020A810+choice] to D_8020A818[D_8020A810+8],
- * records D_8020A858[D_8020A810] = choice, clears D_80122478.
+ * records D_8020A858[D_8020A810] = choice, clears gamePadSwapPlayers.
  */
 
 s32 func_800CAD78();
@@ -54,7 +54,7 @@ void func_800CABCC(void) {
     }
     D_8020A818[D_8020A810 + 8] = D_8020A818[D_8020A810 * 2 + choice];
     D_8020A858[D_8020A810] = choice;
-    D_80122478 = 0;
+    gamePadSwapPlayers = 0;
 }
 #else
 #pragma GLOBAL_ASM("asm/nonmatchings/f355E0/func_800CABCC.s")

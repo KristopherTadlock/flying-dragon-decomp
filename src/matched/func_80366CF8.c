@@ -2,7 +2,7 @@ typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef uns
 #define B(p,o) (*(u8 *)((u8 *)(p) + (o)))
 #define H(p,o) (*(u16 *)((u8 *)(p) + (o)))
 #define W(p,o) (*(s32 *)((u8 *)(p) + (o)))
-extern u8 D_80182000[];
+extern u8 gamePakRecords[];
 extern u8 gameTextLayer0[];
 extern s32 D_80372874;
 extern s32 D_80372878;
@@ -22,7 +22,7 @@ s32 func_80366CF8(void) {
     s32 var_s4;
     s32 var_v0;
 
-    if ((H(D_80182000, 0x4) | (H(D_80182000, 0x18) * 2)) == 3) {
+    if ((H(gamePakRecords, 0x4) | (H(gamePakRecords, 0x18) * 2)) == 3) {
         var_s4 = 0;
     } else {
         var_s4 = 1;

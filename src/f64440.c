@@ -622,7 +622,7 @@ void func_800FCFC4(void) {
 /* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
    shared headers; local prototypes kept (prototypes.h not adopted). */
 
-void func_800AAD48_func_800FDF08(int,int,int);
+void gameSetRumbleMotor_func_800FDF08(int,int,int);
 void func_800FDF08_func_800FDF08(int a0) {
     int x; int chan;
     if (D_8020C104) return;
@@ -631,7 +631,7 @@ void func_800FDF08_func_800FDF08(int a0) {
     if (D_8020C274 & (1 << chan)) return;
     x = a0 + 100;
     if (x > 256) x = 256;
-    func_800AAD48_func_800FDF08(chan, x & 0xffff, 5);
+    gameSetRumbleMotor_func_800FDF08(chan, x & 0xffff, 5);
 }
 
 /* Converted wave179 w1 tranche 9: local struct/extern views replaced

@@ -2,13 +2,13 @@
 #include "structs.h"
 #include "globals.h"
 #include "prototypes.h"
-void* func_800AB18C_func_800AAE30(Struct_D_80200AD8**);
+void* gameInitAudioDmaCache_func_800AAE30(Struct_D_80200AD8**);
 void osCreateMesgQueue_func_800AAE30(char*,s32,s32);
 void alHeapInit_func_800AAE30(char*,s32,s32);
 void* alHeapAlloc_func_800AAE30(s32,s32,char*,u32,u32);
 s32 osAiSetFrequency_func_800AAE30(u32);
 void alInit_func_800AAE30(s32*, s32*);
-u32 func_800AAFF0_func_800AB18C(s32, s32);
+u32 gameAudioDmaCacheFetch_func_800AB18C(s32, s32);
 void* alHeapAlloc_func_800AB18C(s32,s32,char*,u32,u32);
 void __alLink_func_800AB18C(char*,char**);
 void __alUnlink_func_800AB284(char*);
@@ -68,38 +68,38 @@ void gameInitAudio(void) {
     D_801FE330 = alHeapAlloc_func_800AAE30(0, 0, ((char*)&gameAudioHeap), 1, 0x8000);
     D_801FE334 = alHeapAlloc_func_800AAE30(0, 0, ((char*)&gameAudioHeap), 1, 0x8000);
     D_801FE338 = alHeapAlloc_func_800AAE30(0, 0, ((char*)&gameAudioHeap), 1, 0x8000);
-    osCreateMesgQueue_func_800AAE30(&D_801FE350, &D_801FE380, 1);
+    osCreateMesgQueue_func_800AAE30(&gameAudioDmaMsgQueue, &gameAudioDmaQueueMsgBuffer, 1);
     osCreateMesgQueue_func_800AAE30(&D_801FE368, &D_801FE384, 1);
     gameSynConfig.outputRate = osAiSetFrequency_func_800AAE30(0x5622);
     gameSynConfig.maxVVoices = 0x40;
     gameSynConfig.maxPVoices = 0x30;
     gameSynConfig.maxUpdates = 0x40;
-    gameSynConfig.dmaproc = func_800AB18C_func_800AAE30;
+    gameSynConfig.dmaproc = gameInitAudioDmaCache_func_800AAE30;
     gameSynConfig.fxType = 1;
     gameSynConfig.heap = ((char*)&gameAudioHeap);
     gameSynConfig.params = 0;
     alInit_func_800AAE30(&gameAudioGlobals, &gameSynConfig);
-    (*((u8*)&D_80200AD8)) = 0;
+    gameAudioDmaCache.initialized = 0;
 }
 
 /* NON_MATCHING candidate (wave190 w4) -- NOT matched. Piece: src/f15A30.c.
  * Best known diff: none recorded (not in docs/near-misses.md).
  *
  * Audio DMA node cache (semantics confident, wave189 w4 read).
- * u32 func_800AAFF0(s32 addr, s32 len)
+ * u32 gameAudioDmaCacheFetch(s32 addr, s32 len)
  * PROTOTYPE FIX REQUIRED ON INTEGRATION: include/prototypes.h
- * currently declares `void func_800AAFF0(void);` -- that one line
- * must become `u32 func_800AAFF0(s32, s32);` for this clean C to
+ * currently declares `void gameAudioDmaCacheFetch(void);` -- that one line
+ * must become `u32 gameAudioDmaCacheFetch(s32, s32);` for this clean C to
  * compile in the piece. Validated here against a corrected copy
  * of prototypes.h in the build directory only. The incoming a2
  * is stored to the stack in the asm and never read.
  * D_801FE388 (DMA message array) is not in include/globals.h,
- * local extern below; D_80200AD8 is a header struct, cast to
+ * local extern below; gameAudioDmaCache is a header struct, cast to
  * char* at the use site.
  *
- * Cache head D_80200AD8: +4 used-node list, +8 free-node list.
+ * Cache head gameAudioDmaCache: +4 used-node list, +8 free-node list.
  * Node: +0 next, +4 prev, +8 start addr, +C last-use stamp
- * (D_801295C0), +0x10 buffer. Searches the used list for a node
+ * (gameAudioDmaStamp), +0x10 buffer. Searches the used list for a node
  * with start <= addr and start+0x1000 >= addr+len; on a hit,
  * stamps it and returns osVirtualToPhysical(buffer+addr-start).
  * On a miss, takes a free node (returning the first used node's
@@ -108,16 +108,16 @@ void gameInitAudio(void) {
  * links it into the used list after the last too-small node
  * (or at the head), sets start to addr&~1, stamps it, DMAs
  * 0x1000 bytes from the even address into its buffer via
- * osPiStartDma (message slot D_801FE388+24*D_801295BC++,
- * queue &D_801FE350), and returns
+ * osPiStartDma (message slot D_801FE388+24*gameAudioDmaMsgIndex++,
+ * queue &gameAudioDmaMsgQueue), and returns
  * osVirtualToPhysical(buffer)+(addr&1).
  */
 
 extern char D_801FE388[];
 
 #ifdef NON_MATCHING
-u32 func_800AAFF0(s32 addr, s32 len) {
-    char *cache = (char *)&D_80200AD8;
+u32 gameAudioDmaCacheFetch(s32 addr, s32 len) {
+    char *cache = (char *)&gameAudioDmaCache;
     char *node = *(char **)(cache + 4);
     char *prev = 0;
     s32 odd;
@@ -134,7 +134,7 @@ u32 func_800AAFF0(s32 addr, s32 len) {
             node = *(char **)node;
             continue;
         }
-        *(u32 *)(node + 0xC) = D_801295C0;
+        *(u32 *)(node + 0xC) = gameAudioDmaStamp;
         return osVirtualToPhysical(
             (u32)(*(char **)(node + 0x10) + addr - start));
     }
@@ -162,16 +162,16 @@ u32 func_800AAFF0(s32 addr, s32 len) {
     odd = addr & 1;
     aligned = addr - odd;
     *(s32 *)(node + 8) = aligned;
-    *(u32 *)(node + 0xC) = D_801295C0;
-    msg = D_801FE388 + 24 * D_801295BC;
-    D_801295BC++;
+    *(u32 *)(node + 0xC) = gameAudioDmaStamp;
+    msg = D_801FE388 + 24 * gameAudioDmaMsgIndex;
+    gameAudioDmaMsgIndex++;
     osPiStartDma((Struct_80102310S *)msg, 0, 0, aligned,
                  (int)*(char **)(node + 0x10), 0x1000,
-                 (int)&D_801FE350);
+                 (int)&gameAudioDmaMsgQueue);
     return osVirtualToPhysical((u32)*(char **)(node + 0x10)) + odd;
 }
 #else
-#pragma GLOBAL_ASM("asm/nonmatchings/f15A30/func_800AAFF0.s")
+#pragma GLOBAL_ASM("asm/nonmatchings/f15A30/gameAudioDmaCacheFetch.s")
 #endif
 
 /* Converted wave179 w1 tranche 9: local struct/extern views replaced
@@ -181,24 +181,24 @@ u32 func_800AAFF0(s32 addr, s32 len) {
 
 
 
-void *func_800AB18C(Struct_D_80200AD8 **arg0) {
+void *gameInitAudioDmaCache(Struct_D_80200AD8 **arg0) {
     s32 i;
     char *q;
-    if ((D_80200AD8.unk0) == 0) {
-        (*((char**)((char*)(&D_80200AD8)+0x8))) = ((char*)&D_80200AE8 + (0) * 20);
-        (D_80200AD8.unk4) = 0;
-        (D_80200AD8.unk0) = 1;
-        (*((s32*)((char*)(((char*)&D_80200AE8+(0)*20))+0x4))) = 0;
-        (*((s32*)((char*)(((char*)&D_80200AE8+(0)*20))))) = 0;
+    if ((gameAudioDmaCache.initialized) == 0) {
+        (*((char**)((char*)(&gameAudioDmaCache)+0x8))) = ((char*)&gameAudioDmaNodes + (0) * 20);
+        (gameAudioDmaCache.usedNodes) = 0;
+        (gameAudioDmaCache.initialized) = 1;
+        (*((s32*)((char*)(((char*)&gameAudioDmaNodes+(0)*20))+0x4))) = 0;
+        (*((s32*)((char*)(((char*)&gameAudioDmaNodes+(0)*20))))) = 0;
         for (i = 0; i < 30; i++) {
-            q = ((char*)&D_80200AE8 + (i) * 20);
+            q = ((char*)&gameAudioDmaNodes + (i) * 20);
             __alLink_func_800AB18C(((char*)&D_80200AFC + (i) * 20), q);
-            (*((s32*)((char*)(((char*)&D_80200AE8+(i)*20))+0x10))) = alHeapAlloc_func_800AB18C(0, 0, ((char*)&gameAudioHeap), 1, 0x1000);
+            (*((s32*)((char*)(((char*)&gameAudioDmaNodes+(i)*20))+0x10))) = alHeapAlloc_func_800AB18C(0, 0, ((char*)&gameAudioHeap), 1, 0x1000);
         }
-        (*((s32*)((char*)(((char*)&D_80200AE8+(i)*20))+0x10))) = alHeapAlloc_func_800AB18C(0, 0, ((char*)&gameAudioHeap), 1, 0x1000);
+        (*((s32*)((char*)(((char*)&gameAudioDmaNodes+(i)*20))+0x10))) = alHeapAlloc_func_800AB18C(0, 0, ((char*)&gameAudioHeap), 1, 0x1000);
     }
-    *arg0 = &D_80200AD8;
-    return (void *)func_800AAFF0_func_800AB18C;
+    *arg0 = &gameAudioDmaCache;
+    return (void *)gameAudioDmaCacheFetch_func_800AB18C;
 }
 
 /* Converted wave179 w1 tranche 9: local struct/extern views replaced
@@ -208,22 +208,22 @@ void *func_800AB18C(Struct_D_80200AD8 **arg0) {
 
 
 
-void func_800AB284(void) {
+void gameAudioDmaCacheAge(void) {
     char *node;
     char *next;
-    node = (*((char**)((char*)(&D_80200AD8)+0x4)));
+    node = (*((char**)((char*)(&gameAudioDmaCache)+0x4)));
     if (node != 0) {
         do {
             next = (*((char**)((char*)(node))));
-            if ((unsigned int)((*((s32*)((char*)(node)+0xC))) + 2) < D_801295C0) {
-                if (node == (*((char**)((char*)(&D_80200AD8)+0x4)))) {
-                    (*((char**)((char*)(&D_80200AD8)+0x4))) = (*((char**)((char*)(node))));
+            if ((unsigned int)((*((s32*)((char*)(node)+0xC))) + 2) < gameAudioDmaStamp) {
+                if (node == (*((char**)((char*)(&gameAudioDmaCache)+0x4)))) {
+                    (*((char**)((char*)(&gameAudioDmaCache)+0x4))) = (*((char**)((char*)(node))));
                 }
                 __alUnlink_func_800AB284(node);
-                if ((*((char**)((char*)(&D_80200AD8)+0x8))) != 0) {
-                    __alLink_func_800AB284(node, (*((char**)((char*)(&D_80200AD8)+0x8))));
+                if ((*((char**)((char*)(&gameAudioDmaCache)+0x8))) != 0) {
+                    __alLink_func_800AB284(node, (*((char**)((char*)(&gameAudioDmaCache)+0x8))));
                 } else {
-                    (*((char**)((char*)(&D_80200AD8)+0x8))) = node;
+                    (*((char**)((char*)(&gameAudioDmaCache)+0x8))) = node;
                     (*((char**)((char*)(node)))) = 0;
                     (*((s32*)((char*)(node)+0x4))) = 0;
                 }
@@ -231,8 +231,8 @@ void func_800AB284(void) {
             node = next;
         } while (next != 0);
     }
-    D_801295BC = 0;
-    D_801295C0 += 1;
+    gameAudioDmaMsgIndex = 0;
+    gameAudioDmaStamp += 1;
 }
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f15A30/gameAudioThread.s")

@@ -154,18 +154,18 @@ void func_800A9A90(void);                                       /* definition, 1
 s32 func_800A9DE8(void);                                        /* definition, 0 protos (0 unspecified); */
 void func_800A9F58(s32);                                        /* definition, 1 protos (0 unspecified); */
 void mainThreadEntry(s32);                                        /* definition, 1 protos (0 unspecified); */
-u8 func_800AA280(void);                                         /* definition, 1 protos (0 unspecified); conflicts: return-type,arg-types; */
-s32 func_800AA2E0(s32);                                         /* definition, 2 protos (1 unspecified); conflicts: return-type,arg-types; */
-void func_800AA344(void);                                       /* modal-prototype, 1 protos (0 unspecified); */
-void func_800AABF0(void*);                                      /* definition, 1 protos (0 unspecified); conflicts: arg-types; */
-void func_800AAC44(void);                                       /* definition, 0 protos (0 unspecified); */
-void func_800AAD48(s32, u16, u16);                              /* definition, 2 protos (0 unspecified); conflicts: arg-types; */
-void func_800AADA8(void);                                       /* definition, 2 protos (1 unspecified); */
-s32 func_800AADE4(s32,char*);  /* wave180w3 v2: definition-literal(converted); was s32(s32,void*) */
+u8 gameInitControllers(void);                                         /* definition, 1 protos (0 unspecified); conflicts: return-type,arg-types; */
+s32 gameRequestControllerQuery(s32);                                         /* definition, 2 protos (1 unspecified); conflicts: return-type,arg-types; */
+void gameControllerThread(void);                                       /* modal-prototype, 1 protos (0 unspecified); */
+void gameStartControllerThread(void*);                                      /* definition, 1 protos (0 unspecified); conflicts: arg-types; */
+void gameUpdateRumbleMotors(void);                                       /* definition, 0 protos (0 unspecified); */
+void gameSetRumbleMotor(s32, u16, u16);                              /* definition, 2 protos (0 unspecified); conflicts: arg-types; */
+void gameStopRumbleMotors(void);                                       /* definition, 2 protos (1 unspecified); */
+s32 gameSubmitPakRequest(s32,char*);  /* wave180w3 v2: definition-literal(converted); was s32(s32,void*) */
 void gameInitAudio(void);                                       /* definition, 1 protos (0 unspecified); */
-u32 func_800AAFF0(s32, s32);                                    /* wave190: definition signature (audio DMA node cache); was void(void) modal */
-void* func_800AB18C(Struct_D_80200AD8**);  /* wave180w3 v2: definition-literal(converted); was void*(void**) */
-void func_800AB284(void);                                       /* definition, 0 protos (0 unspecified); */
+u32 gameAudioDmaCacheFetch(s32, s32);                                    /* wave190: definition signature (audio DMA node cache); was void(void) modal */
+void* gameInitAudioDmaCache(Struct_D_80200AD8**);  /* wave180w3 v2: definition-literal(converted); was void*(void**) */
+void gameAudioDmaCacheAge(void);                                       /* definition, 0 protos (0 unspecified); */
 void gameAudioThread(void);                                       /* modal-prototype, 1 protos (0 unspecified); */
 void gameLoadSequenceTable(s32);                                        /* definition, 1 protos (1 unspecified); */
 void gameStartAudioThread(s32);                                        /* definition, 1 protos (0 unspecified); conflicts: arg-types; */

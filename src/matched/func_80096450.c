@@ -24,8 +24,8 @@ s32 gameWaitFrames(s32 arg0) {
     gameRetraceCount = 0;
     gamePadHeld &= 0xFF3FFF3F;
     arg0 = v1 - arg0;
-    gamePadHeld |= gameStickDirectionMask(D_8013F988, D_8013F989);
-    gamePadHeld |= gameStickDirectionMask(D_8013F98A, D_8013F98B) << 0x10;
+    gamePadHeld |= gameStickDirectionMask(gamePad1StickX, gamePad1StickY);
+    gamePadHeld |= gameStickDirectionMask(gamePad2StickX, gamePad2StickY) << 0x10;
     gamePad2Held = gamePadHeld >> 0x10;
     gamePadPressed = ~gamePadHeldPrev & gamePadHeld;
     gamePadHeldPrev = gamePadHeld;

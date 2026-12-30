@@ -394,12 +394,12 @@ void func_80368600(void) {
 
        
 extern s32 func_800AEC04_func_80368DFC(s32, s32, s32);
-extern void func_800AADE4_func_80368DFC(s32, void *);
+extern void gameSubmitPakRequest_func_80368DFC(s32, void *);
 extern u8 D_80181DF8_func_80368DFC[];
 void func_80368DFC(s32 a0) {
     while (1) {
         if (func_800AEC04_func_80368DFC(a0 == 0 ? 9 : 0x13, 0, 0)) {
-            func_800AADE4_func_80368DFC(10, D_80181DF8_func_80368DFC);
+            gameSubmitPakRequest_func_80368DFC(10, D_80181DF8_func_80368DFC);
             break;
         }
         if (func_800AEC04_func_80368DFC(10, 0, 0) & 0x8000) break;

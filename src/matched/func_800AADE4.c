@@ -6,11 +6,11 @@
 #include "globals.h"
 #include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
-int func_800AADE4(int arg0, char *arg1) {
+int gameSubmitPakRequest(int arg0, char *arg1) {
     (*((s32*)((char*)(arg1)+0x4))) = arg0;
-    (*((volatile int*)&D_801295A8)) = 1;
-    (*((char**)&D_801295A4)) = (char *)arg1;
-    while ((*((volatile int*)&D_801295A8)) != 0) {
+    (*((volatile int*)&gamePakRequestPending)) = 1;
+    (*((char**)&gamePakRequestPtr)) = (char *)arg1;
+    while ((*((volatile int*)&gamePakRequestPending)) != 0) {
     }
-    return (*((s32*)((char*)(D_801295A4)+0x30)));
+    return (*((s32*)((char*)(gamePakRequestPtr)+0x30)));
 }

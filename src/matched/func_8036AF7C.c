@@ -4,8 +4,8 @@ struct Words { s32 w[8]; };
 s32 gameSetScreenFadeState();
 s32 func_8009B2A4();
 s32 func_800A1CF4();
-s32 func_800AA2E0();
-u32 func_800AADE4();
+s32 gameRequestControllerQuery();
+u32 gameSubmitPakRequest();
 s32 func_800AEC04();
 s32 gameMalloc();
 s32 gameFree();
@@ -15,8 +15,8 @@ extern s32 gameScreenFadeState;
 extern u8 D_80129580[];
 extern u8 D_80181DF8[];
 extern u8 D_80181E00[];
-extern u8 D_80181E60[];
-extern u8 D_80182000[];
+extern u8 gamePakHandles[];
+extern u8 gamePakRecords[];
 extern u8 D_8020FE80[];
 extern u8 D_8020FF28[];
 extern u8 D_80215BA8[];
@@ -36,15 +36,15 @@ s32 func_8036AF7C(s32 arg0, u8 *arg1, s32 arg2) {
     saved = gameScreenFadeState;
     (*(s32 *)(D_80181DF8 + 0x0)) = arg0;
     *(struct Words *)D_80181E00 = *(struct Words *)D_80129580;
-    ctl[0] = (arg0 * 0x14) + D_80182000; next = arg0 + 1; loop:
-    func_800AA2E0(next);
+    ctl[0] = (arg0 * 0x14) + gamePakRecords; next = arg0 + 1; loop:
+    gameRequestControllerQuery(next);
     if ((*(u16 *)(ctl[0] + 0x4)) == 0) {
         gameSetScreenFadeState(saved);
         return 0;
     }
     type = (*(u16 *)(ctl[0] + 0x6));
     if (type == 1) {
-        choice = func_800AADE4(5, D_80181DF8);
+        choice = gameSubmitPakRequest(5, D_80181DF8);
     } else if (type == 3) {
         choice = 0xA;
     } else {
@@ -55,7 +55,7 @@ s32 func_8036AF7C(s32 arg0, u8 *arg1, s32 arg2) {
     check:
         i = 0;
         if ((arg1 != NULL) && (arg2 == 2)) {
-            src = (arg0 * 0x68) + D_80181E60;
+            src = (arg0 * 0x68) + gamePakHandles;
             for (i = 0; i < 0x20; i++) {
                 if ((*(u8 *)(arg1 + i + 0xC)) != (*(u8 *)(src + i + 0xC))) {
                     break;
@@ -125,7 +125,7 @@ common:
     gameSetScreenFadeState(saved);
     return 0;
 success:
-    func_800AADE4(4, D_80181DF8);
+    gameSubmitPakRequest(4, D_80181DF8);
     if ((*(s32 *)(D_80181DF8 + 0x30)) != 0) {
         tmp = (arg0 * 0x64) + 0x6B;
         goto error;
@@ -133,7 +133,7 @@ success:
     (*(s32 *)(D_80181DF8 + 0x34)) = 0;
     (*(s32 *)(D_80181DF8 + 0x38)) = (*(s32 *)(D_80129580 + 0x0));
     (*(s32 *)(D_80181DF8 + 0x3C)) = gameMalloc((*(s32 *)(D_80129580 + 0x0)));
-    func_800AADE4(8, D_80181DF8);
+    gameSubmitPakRequest(8, D_80181DF8);
     gameFree((*(s32 *)(D_80181DF8 + 0x3C)));
     if ((*(s32 *)(D_80181DF8 + 0x30)) != 0) {
         tmp = (arg0 * 0x64) + 0x6B;

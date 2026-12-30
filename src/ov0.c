@@ -147,7 +147,7 @@ s32 func_80366B34(void) {
 #define B(p,o) (*(u8 *)((u8 *)(p) + (o)))
 #define H(p,o) (*(u16 *)((u8 *)(p) + (o)))
 #define W(p,o) (*(s32 *)((u8 *)(p) + (o)))
-extern u8 D_80182000_func_80366CF8[];
+extern u8 gamePakRecords_func_80366CF8[];
 extern u8 gameTextLayer0_func_80366CF8[];
 extern s32 D_80372874_func_80366CF8;
 extern s32 D_80372878_func_80366CF8;
@@ -167,7 +167,7 @@ s32 func_80366CF8(void) {
     s32 var_s4;
     s32 var_v0;
 
-    if ((H(D_80182000_func_80366CF8, 0x4) | (H(D_80182000_func_80366CF8, 0x18) * 2)) == 3) {
+    if ((H(gamePakRecords_func_80366CF8, 0x4) | (H(gamePakRecords_func_80366CF8, 0x18) * 2)) == 3) {
         var_s4 = 0;
     } else {
         var_s4 = 1;

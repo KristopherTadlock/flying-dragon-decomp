@@ -7,9 +7,9 @@
 #include "globals.h"
 #include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
-void func_800AADA8(void) {
+void gameStopRumbleMotors(void) {
     int i;
     for (i = 0; i < 2; i++) {
-        if ((*(Struct_D_80182000*)((char*)&D_80182000 + (i)*20)).unk6 == 2) { (*((s16*)&((*(Struct_D_80182000*)((char*)&D_80182000 + (i)*20)).unk8))) = 3; }
+        if ((*(Struct_D_80182000*)((char*)&gamePakRecords + (i)*20)).pakType == 2) { (*((s16*)&((*(Struct_D_80182000*)((char*)&gamePakRecords + (i)*20)).motorCommand))) = 3; }
     }
 }

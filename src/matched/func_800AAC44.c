@@ -7,38 +7,38 @@
 #include "globals.h"
 #include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
-void func_800AAC44(void) {
+void gameUpdateRumbleMotors(void) {
     int i;
     Struct_D_80182000 *s;
-    for (i = 0, s = ((Struct_D_80182000*)&D_80182000); i < 2; i++, s = (Struct_D_80182000*)((char*)s + 20)) {
-        if (s->unk8 != 0) {
+    for (i = 0, s = ((Struct_D_80182000*)&gamePakRecords); i < 2; i++, s = (Struct_D_80182000*)((char*)s + 20)) {
+        if (s->motorCommand != 0) {
             continue;
         }
-        if (D_80182028[i] == 0) {
+        if (gamePadConnected[i] == 0) {
             continue;
         }
-        if (s->unk6 != 2) {
+        if (s->pakType != 2) {
             continue;
         }
-        if (s->unk12 != 0) {
-            s->unk12--;
+        if (s->rumbleDuration != 0) {
+            s->rumbleDuration--;
         } else {
-            s->unkE = 0;
+            s->rumbleRate = 0;
         }
-        if (s->unkC > 0) {
-            s->unkC--;
-            s->unk8 = 2;
+        if (s->motorOffTimer > 0) {
+            s->motorOffTimer--;
+            s->motorCommand = 2;
         }
-        if (s->unkE == 0) {
-            if (s->unkA != 1) {
+        if (s->rumbleRate == 0) {
+            if (s->motorOn != 1) {
                 continue;
             }
-            s->unkC = 2;
-            s->unk8 = 2;
+            s->motorOffTimer = 2;
+            s->motorCommand = 2;
         } else {
-s->unk10 += s->unkE;
-            if ((s->unk10 & 0xFF00) != 0) { if (s->unkA != 1) { s->unk8 = 1; } } else if (s->unkA == 1) { s->unkC = 2; s->unk8 = 2; }
-            s->unk10 &= 0xFF;
+s->rumblePhase += s->rumbleRate;
+            if ((s->rumblePhase & 0xFF00) != 0) { if (s->motorOn != 1) { s->motorCommand = 1; } } else if (s->motorOn == 1) { s->motorOffTimer = 2; s->motorCommand = 2; }
+            s->rumblePhase &= 0xFF;
         }
     }
 }

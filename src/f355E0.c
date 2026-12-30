@@ -42,7 +42,7 @@ void func_800A1CF4_func_800CC26C();
  * *(s32 *)(D_8020FE80+0x54) is nonzero, counting
  * D_8020A810 up to 7, then func_8009B2A4(1, 0x2D);
  * repeats while D_8020A870 is nonzero. Finally zeroes
- * D_802082C0/D_80122478/D_802082BC/D_802082A4, calls
+ * D_802082C0/gamePadSwapPlayers/D_802082BC/D_802082A4, calls
  * gameClearSpriteQueue(), gameFadeOutBlocking(0xC), zeroes the
  * s16 at gameScreenOverlay, gameUnloadFontChunk(),
  * func_80098A80(0, 0), gameWaitFrames(0), and longjmps
@@ -92,7 +92,7 @@ void func_800CA9E0(void) {
         }
     }
     D_802082C0 = 0;
-    D_80122478 = 0;
+    gamePadSwapPlayers = 0;
     D_802082BC = 0;
     D_802082A4 = 0;
     gameClearSpriteQueue();
@@ -127,7 +127,7 @@ void func_800CA9E0(void) {
  * func_800A7708), and takes choice = D_8020C288. Otherwise
  * choice = gameRand()&1. Finally copies
  * D_8020A818[2*D_8020A810+choice] to D_8020A818[D_8020A810+8],
- * records D_8020A858[D_8020A810] = choice, clears D_80122478.
+ * records D_8020A858[D_8020A810] = choice, clears gamePadSwapPlayers.
  */
 
 s32 func_800CAD78();
@@ -165,7 +165,7 @@ void func_800CABCC(void) {
     }
     D_8020A818[D_8020A810 + 8] = D_8020A818[D_8020A810 * 2 + choice];
     D_8020A858[D_8020A810] = choice;
-    D_80122478 = 0;
+    gamePadSwapPlayers = 0;
 }
 #else
 #pragma GLOBAL_ASM("asm/nonmatchings/f355E0/func_800CABCC.s")
@@ -178,7 +178,7 @@ void func_800CABCC(void) {
 void func_800CAD3C(void) {
     s32 a = D_8020A810;
     s32 x = D_8020A81C[a * 2];
-    if (D_8020A878 != 0 && x == 0) D_80122478 = 1;
+    if (D_8020A878 != 0 && x == 0) gamePadSwapPlayers = 1;
 }
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f355E0/func_800CAD78.s")

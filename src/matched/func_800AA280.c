@@ -6,10 +6,10 @@
 #include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
   
-u8 func_800AA280(void) {
+u8 gameInitControllers(void) {
     u8 c;
-    osCreateMesgQueue(&D_80181DD0, &D_80181DE8, 1);
-    osSetEventMesg(5, &D_80181DD0, 0);
-    osContInit(&D_80181DD0, &c, &D_80181E50);
+    osCreateMesgQueue(&gameContMsgQueue, &gameContMsgBuffer, 1);
+    osSetEventMesg(5, &gameContMsgQueue, 0);
+    osContInit(&gameContMsgQueue, &c, &gameContQueryData);
     return c;
 }

@@ -13,7 +13,7 @@ void func_800B44D0(void) {
     gameClearSpriteQueue();
     if (D_8020C03C & 0x80) {
         if (gameFrameCount & 1) {
-            func_800AADA8();
+            gameStopRumbleMotors();
         }
     }
 }

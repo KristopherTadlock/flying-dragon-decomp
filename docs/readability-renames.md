@@ -810,3 +810,91 @@ fade/gfx-index reset, no single proven role), `func_8009C174`
 callbacks' distinct roles are not yet proven), `D_80122494`
 (render-thread counter waited on by
 `gameWaitFrameCounterChange`, exact meaning unproven).
+
+## Wave196 tranche 12
+
+11 more functions and 23 globals renamed, same mechanism as
+wave184-195 (`docs/renames.json` is the map, now 396 functions +
+122 globals; inventory/registries/piece filenames keep address
+names). All names are descriptive `game*` names, not claimed
+original. Every name below is proven by the matched body, its
+matched callers, or (for the asm-only controller thread) the split
+asm plus every matched caller; no tentative names this tranche.
+Selection: the controller/pak/rumble cluster around
+`gameThreadEntry` plus the audio DMA node cache.
+
+Controller/pak: `func_800AA280` -> `gameInitControllers`
+(`osCreateMesgQueue` + `osSetEventMesg(5, ...)` + `osContInit`,
+sole caller `gameThreadEntry`), `func_800AA344` ->
+`gameControllerThread` (asm-only; scheduler client, per-retrace
+`osContStartReadData`/`osContGetReadData` into `gameContPadData`,
+pak-request dispatch to the `osPfs*` calls, controller query via
+`osContStartQuery`/`osContGetQuery`, and `__osMotorSetState` from
+each pak record's motor command), `func_800AABF0` ->
+`gameStartControllerThread` (thread id 2, pri 0x73, sole caller
+`gameThreadEntry`), `func_800AA2E0` ->
+`gameRequestControllerQuery` (`osContSetCh(2)`, stores arg+1 to
+`gameContQueryRequest`, waits for the controller thread to clear
+it after the query, returns the two pak records' +4 bits),
+`func_800AADE4` -> `gameSubmitPakRequest` (stores the command at
+request+4, publishes `gamePakRequestPtr`/`gamePakRequestPending`,
+waits for the controller thread, returns request+0x30; callers
+submit commands 4-10 for the `osPfs*` operations).
+
+Rumble: `func_800AAC44` -> `gameUpdateRumbleMotors` (called by
+`gameRenderThread`; per connected motor pak, counts down
+`rumbleDuration`, advances `rumblePhase` by `rumbleRate` and
+issues motor on/off commands with a 2-frame off timer),
+`func_800AAD48` -> `gameSetRumbleMotor` (channel, rate <= 0x100,
+duration; only when that channel's entry in the settings block is
+nonzero), `func_800AADA8` -> `gameStopRumbleMotors` (motor
+command 3 = re-init + off for every motor pak; called on screen
+reset and periodically while paused).
+
+Audio DMA cache: `func_800AAFF0` -> `gameAudioDmaCacheFetch`
+(NON_MATCHING; node-cache lookup by ROM address, 0x1000-byte
+`osPiStartDma` into the node buffer on a miss, returns the
+physical address), `func_800AB18C` -> `gameInitAudioDmaCache`
+(the `gameSynConfig.dmaproc`: builds the free-node list with
+0x1000-byte heap buffers, returns `gameAudioDmaCacheFetch`),
+`func_800AB284` -> `gameAudioDmaCacheAge` (returns nodes unused
+for more than 2 stamps to the free list, resets
+`gameAudioDmaMsgIndex`, increments `gameAudioDmaStamp`).
+
+Globals: `D_80181DD0` -> `gameContMsgQueue`, `D_80181DE8` ->
+`gameContMsgBuffer`, `D_80181E38` -> `gameContPadData`
+(`osContGetReadData` target, 6 bytes per pad), `D_80181E50` ->
+`gameContQueryData` (`osContInit` status / `osContGetQuery`
+target), `D_80181E60` -> `gamePakHandles` (2 x 0x68 pak
+handles), `D_80182000` -> `gamePakRecords` (2 x 0x14 records),
+`D_80182028` -> `gamePadConnected`, `D_80182038` ->
+`gameControllerThreadStruct`, `D_801841E8` ->
+`gameControllerThreadStack`, `D_801295A4` ->
+`gamePakRequestPtr`, `D_801295A8` -> `gamePakRequestPending`,
+`D_801295AC` -> `gameContQueryRequest`, stick bytes
+`D_8013F988`/`89`/`8A`/`8B` -> `gamePad1StickX`/`Y`/
+`gamePad2StickX`/`Y` (written by `gameControllerThread`, read by
+`gameWaitFrames` for the direction mask), `D_80122478` ->
+`gamePadSwapPlayers` (when nonzero the controller thread routes
+pad 1 data to the player-2 globals and vice versa),
+`D_80200AD8` -> `gameAudioDmaCache`, `D_80200AE8` ->
+`gameAudioDmaNodes`, `D_801295BC` -> `gameAudioDmaMsgIndex`,
+`D_801295C0` -> `gameAudioDmaStamp`, `D_801FE350` ->
+`gameAudioDmaMsgQueue`, `D_801FE380` ->
+`gameAudioDmaQueueMsgBuffer`.
+
+Struct fields (16): pak record `pakInitResult` (+0, the
+`osPfsInitPak` result), `pakType` (+6; 2 = motor pak),
+`motorCommand` (+8; 1 on / 2 off / 3 re-init+off), `motorOn`
+(+0xA), `motorOffTimer` (+0xC), `rumbleRate` (+0xE),
+`rumblePhase` (+0x10), `rumbleDuration` (+0x12) in
+`Struct_D_80182000` (+4 left `unk4`: exact meaning unproven);
+audio DMA cache head `initialized`/`usedNodes`/`freeNodes` in
+`Struct_D_80200AD8` and node `next`/`prev`/`startAddr`/
+`lastUseStamp`/`buffer` in `Struct_D_80200AE8`.
+
+Left alone: `func_800ACA94` (bare `gameStopAllSounds` wrapper, no
+distinct proven role), `func_800AC674`/`func_800AC718`/
+`func_800AC7BC`/`func_800AC92C` (sound-bank loaders whose
+distinct roles are not yet proven), `D_801FE368`/`D_801FE384`
+(second audio message queue, purpose unproven), pak record +4.

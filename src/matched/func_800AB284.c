@@ -9,22 +9,22 @@
 
 
 
-void func_800AB284(void) {
+void gameAudioDmaCacheAge(void) {
     char *node;
     char *next;
-    node = (*((char**)((char*)(&D_80200AD8)+0x4)));
+    node = (*((char**)((char*)(&gameAudioDmaCache)+0x4)));
     if (node != 0) {
         do {
             next = (*((char**)((char*)(node))));
-            if ((unsigned int)((*((s32*)((char*)(node)+0xC))) + 2) < D_801295C0) {
-                if (node == (*((char**)((char*)(&D_80200AD8)+0x4)))) {
-                    (*((char**)((char*)(&D_80200AD8)+0x4))) = (*((char**)((char*)(node))));
+            if ((unsigned int)((*((s32*)((char*)(node)+0xC))) + 2) < gameAudioDmaStamp) {
+                if (node == (*((char**)((char*)(&gameAudioDmaCache)+0x4)))) {
+                    (*((char**)((char*)(&gameAudioDmaCache)+0x4))) = (*((char**)((char*)(node))));
                 }
                 __alUnlink(node);
-                if ((*((char**)((char*)(&D_80200AD8)+0x8))) != 0) {
-                    __alLink(node, (*((char**)((char*)(&D_80200AD8)+0x8))));
+                if ((*((char**)((char*)(&gameAudioDmaCache)+0x8))) != 0) {
+                    __alLink(node, (*((char**)((char*)(&gameAudioDmaCache)+0x8))));
                 } else {
-                    (*((char**)((char*)(&D_80200AD8)+0x8))) = node;
+                    (*((char**)((char*)(&gameAudioDmaCache)+0x8))) = node;
                     (*((char**)((char*)(node)))) = 0;
                     (*((s32*)((char*)(node)+0x4))) = 0;
                 }
@@ -32,6 +32,6 @@ void func_800AB284(void) {
             node = next;
         } while (next != 0);
     }
-    D_801295BC = 0;
-    D_801295C0 += 1;
+    gameAudioDmaMsgIndex = 0;
+    gameAudioDmaStamp += 1;
 }
