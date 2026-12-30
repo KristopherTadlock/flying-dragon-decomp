@@ -3056,5 +3056,159 @@
    "ROM constants verified: 2.4f/4.8f/180.0/pi/360.0/45.0/45.0",
    "fields by offset"
   ]
+ },
+ {
+  "name": "func_80100EDC",
+  "canonical": null,
+  "confidence": "game code, semantics from asm",
+  "piece": "src/f6BADC.c",
+  "size": 2260,
+  "best_diff": null,
+  "validation": "IDO 5.3 -O2: compiled 2224B, raw diff 543/556 words; jal sequence identical (gameAtan2f, sqrtf, cosf, sinf, cosf, sinf, cosf, sinf)",
+  "caveats": [
+   "prototype void(char *) in prototypes.h",
+   "piece includes only common.h; local fighter/aux views, D_801224C0 via later candidate's struct tag",
+   "ROM f64 constants 360.0/180.0/pi/90.0 verified",
+   "fields by offset"
+  ]
+ },
+ {
+  "name": "func_800E339C",
+  "canonical": null,
+  "confidence": "game code, semantics from asm",
+  "piece": "src/f4C228.c",
+  "size": 2368,
+  "best_diff": null,
+  "validation": "IDO 5.3 -O2: compiled 1648B, raw diff 390/412 words; jal sequence identical (func_800F53E0, gameChancePercent, func_800ED978)",
+  "caveats": [
+   "prototype void(void) in prototypes.h",
+   "func_800ED978 takes only the action id; D_8020AD68 unk50 absent from structs.h, offset cast",
+   "countdown decrements factored into mask loops (compiled size well under original)",
+   "fields by offset"
+  ]
+ },
+ {
+  "name": "func_800ED978",
+  "canonical": null,
+  "confidence": "game code, semantics from asm",
+  "piece": "src/f57220.c",
+  "size": 2372,
+  "best_diff": null,
+  "validation": "IDO 5.3 -O2: compiled 2544B, raw diff 571/593 words; jal sequence identical (func_800DE5E0, func_800DED20, func_800ED7B4, func_800ED7BC, gamePlaySound, func_800F2DB0, func_800EE2BC, func_800EE2BC, func_800EE2BC, func_800D7B60)",
+  "caveats": [
+   "prototype unspecified s32() in prototypes.h; K&R definition s32(arg0)",
+   "jump table jtbl_80136840 (12 entries) read from ROM",
+   "callee func_800EE2BC and globals D_8020C300/D_8020FEF4 absent from shared headers, local externs",
+   "D_8020AD68 unk70/108/10C/110/124/168/EC and unk8C/unk22/unk1E absent from structs.h, offset casts",
+   "fields by offset"
+  ]
+ },
+ {
+  "name": "func_800FB998",
+  "canonical": null,
+  "confidence": "game code, semantics from asm",
+  "piece": "src/f64440.c",
+  "size": 2524,
+  "best_diff": null,
+  "validation": "IDO 5.3 -O2: compiled 2576B, raw diff 626/631 words; jal sequence identical (func_800EED7C, func_800DE5E0, func_800DED20, func_800EEE4C, func_800EED7C, func_800DE5E0, func_800DED20, func_800EEE4C, func_800EED7C, func_800DE5E0, func_800DED20, func_800EED7C, func_800DE5E0, func_800DED20, func_800EED7C, func_800DE5E0, func_800DED20, func_800EED7C, func_800DE5E0, func_800DED20, func_800FF2F8, func_800FF2F8, func_800EED7C, func_800DE5E0, func_800DED20, func_800EEE4C, func_800EED7C, func_800DE5E0, func_800DED20, func_800EEE4C, func_800EED7C, func_800DE5E0, func_800DED20, func_800EED7C, func_800DE5E0, func_800DED20, func_800EED7C, func_800DE5E0, func_800DED20, func_800EED7C, func_800DE5E0, func_800DED20, func_800FF2F8, func_800FF2F8)",
+  "caveats": [
+   "no prototype in prototypes.h; definition void(void)",
+   "D_8020FEF4 absent from globals.h, local extern; D_8020AD68 unk108/10C/110/168/16C/EC absent from structs.h, offset casts",
+   "ROM f32 constants D_80136BE8/BEC/BF0/BF4 all 1.35f",
+   "tail duplicated at four sites to preserve jal sequence",
+   "fields by offset"
+  ]
+ },
+ {
+  "name": "func_800E6EC4",
+  "canonical": null,
+  "confidence": "game code, semantics from asm",
+  "piece": "src/f4C228.c",
+  "size": 2544,
+  "best_diff": null,
+  "validation": "IDO 5.3 -O2: compiled 2528B, raw diff 618/632 words; jal sequence identical (func_800F558C, func_800F558C, func_800ED978, func_800ED978, func_800D5ED0, func_800DB4FC, func_800DB4FC, func_800F286C, gamePlaySound, func_800ED978, func_800DB4FC, gamePlaySound, func_800ED978, func_800DB4FC, func_800F83C4, func_800F83C4, func_800D5F2C, func_800DACC0, func_800DB350, func_800D6B40, func_800D673C, func_800D673C, func_800DC480, gamePlaySound, func_800DC480, gameLoadPaletteCycleLayer, gameStartFadeToColor, func_800CD438, func_800F330C, func_800E1628)",
+  "caveats": [
+   "prototype void(void) in prototypes.h",
+   "D_801306D8 absent from globals.h, local extern; D_8020AD68 unkD8 absent from structs.h, offset cast",
+   "fields by offset"
+  ]
+ },
+ {
+  "name": "func_800D2A08",
+  "canonical": null,
+  "confidence": "game code, semantics from asm",
+  "piece": "src/f3B9F0.c",
+  "size": 2608,
+  "best_diff": null,
+  "validation": "IDO 5.3 -O2: compiled 2512B, raw diff 598/628 words; jal sequence identical (func_800D3438, func_800D35CC, func_800D36D4, func_800CE1A0, func_800D1ACC, func_800D1ACC, func_800CE1A0, func_800D37C0, func_800CE1A0, func_800D4868, func_800CE1A0, func_800CE1A0)",
+  "caveats": [
+   "prototype void(Struct_801224C0 *) in prototypes.h",
+   "jump tables jtbl_80135F48/jtbl_80135F78 (12 each) read from ROM",
+   "globals D_80122488/D_8012F788/D_8012F8A8/D_8012F8B8/D_80130500/D_80130520/D_80130754 absent from globals.h, local externs",
+   "kind byte uninitialized on early unk36-change path in asm, left uninitialized",
+   "fields by offset"
+  ]
+ },
+ {
+  "name": "func_800EC630",
+  "canonical": null,
+  "confidence": "game code, semantics from asm",
+  "piece": "src/f57220.c",
+  "size": 2620,
+  "best_diff": null,
+  "validation": "IDO 5.3 -O2: compiled 2496B, raw diff 589/624 words; jal sequence identical (func_800F5500, func_800ED978, func_800ED978, func_800F5500, func_800ED978, func_800ED978, func_800ED978, func_800ED978, func_800ED978)",
+  "caveats": [
+   "no prototype in prototypes.h; definition void(void)",
+   "D_8020AD68 unk124 absent from structs.h, offset cast",
+   "ROM f64 constants D_80136800/08/10/18 all 90.0",
+   "fields by offset"
+  ]
+ },
+ {
+  "name": "func_800FC52C",
+  "canonical": null,
+  "confidence": "game code, semantics from asm",
+  "piece": "src/f64440.c",
+  "size": 2712,
+  "best_diff": null,
+  "validation": "IDO 5.3 -O2: compiled 2624B, raw diff 612/656 words; jal sequence identical (func_800DB80C, func_800B21DC, gamePlaySound, func_800B21DC, func_800B21DC, func_800ED978, gamePlaySound, gamePlaySound, gamePlaySound, func_800ED978)",
+  "caveats": [
+   "prototype unspecified s32() in prototypes.h; definition s32(void), return unused",
+   "jump table jtbl_80136BF8 (6 entries) read from ROM; unk124 above 5 leaves slot uninitialized in asm",
+   "globals D_80130998/D_801310B4/D_80131F7C absent from globals.h, local externs",
+   "ROM f64 constants 180.0/360.0 verified",
+   "fields by offset"
+  ]
+ },
+ {
+  "name": "func_800B162C",
+  "canonical": null,
+  "confidence": "game code, semantics from asm",
+  "piece": "src/f1A710.c",
+  "size": 2804,
+  "best_diff": null,
+  "validation": "IDO 5.3 -O2: compiled 2720B, raw diff 668/680 words; jal sequence identical (gameRand, gameRand, func_800AFB10)",
+  "caveats": [
+   "no prototype in prototypes.h; definition void *(Struct_801224C0 *, void *, s32)",
+   "jump table jtbl_80135648 (7 entries) read from ROM",
+   "globals D_801224B4/D_8012A080/D_8012A098/D_8012A09C/D_8012A0FC/D_8013FD18/D_8013FD28/D_8016B510/D_80208F80/84/88/8C/90/D_80208FA0 absent from globals.h, local externs",
+   "ROM f64 constants 360.0/90.0/270.0/180.0 verified",
+   "fields by offset"
+  ]
+ },
+ {
+  "name": "func_800EAEF8",
+  "canonical": null,
+  "confidence": "game code, semantics from asm",
+  "piece": "src/f5598C.c",
+  "size": 2816,
+  "best_diff": null,
+  "validation": "IDO 5.3 -O2: compiled 2832B, raw diff 655/704 words; jal sequence identical (func_800EACC0, func_800EACC0, func_800EACC0, func_800EACC0, func_800EACC0, gameStopSequence, func_800DB9F8, gameFadeOutBlocking, func_800EACC0, func_800EACC0, func_800EACC0, func_800EACC0, func_800EACC0, func_800EACC0, func_800EACC0, func_800D5DBC, func_800D5DBC, func_800EACC0, func_800EAD8C, func_800EACC0, func_800EAD8C, func_800EACC0, func_800EACC0, func_800EAD8C, func_800EACC0, func_800EACC0, func_800EACC0, func_800EACC0, func_800D69C0, gameUpdateStateChecksum, func_800D69C0, gameUpdateStateChecksum, func_800EAD8C, func_800E06B8, func_800EE5F4, func_800DF81C, func_800DFBE8, func_800E696C, func_800E04EC, func_800E0354, func_800E043C)",
+  "caveats": [
+   "prototype void(void) in prototypes.h",
+   "jump table jtbl_8013669C (26 entries) read from ROM",
+   "callees func_800D5DBC/func_800DB9F8/func_800E06B8 and globals D_80130620/D_80130638 absent from shared headers, local externs",
+   "fields by offset"
+  ]
  }
 ]

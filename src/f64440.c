@@ -1217,7 +1217,200 @@ block_36:
     func_800DC480_func_800FB548();
 }
 
+/* NON_MATCHING candidate (wave207 w2) -- NOT matched. Piece: src/f64440.c.
+ * func_800FB998, 2524B. No prototype in prototypes.h; definition
+ * void(void). D_8020FEF4 absent from globals.h, local extern;
+ * D_8020AD68 fields unk108/10C/110/168/16C/EC absent from structs.h,
+ * offset casts, as is D_8020AD64 unk188. ROM f32 constants at D_80136BE8/BEC/BF0/BF4 all
+ * verified 1.35f.
+ *
+ * Interrupt/queue polling for D_8020AD64 against the byte at
+ * D_8020AD68 unkEC + unk4. When D_8020AD74->unk2F8 & 8:
+ * D_8020AD60 unk10/unk14/unk18 are zeroed,
+ * D_8020AD5C->unk2B9 = (u8)(D_8020AD70->unk84 * 0xF / 2),
+ * byte 0x383 of D_8020AD64 is set to 1, return. A "trigger"
+ * below is D_8020AD60->unk24 |= 0x40, func_800DE5E0(),
+ * func_800DED20(), D_8020AD5C byte 0x2D4 = 1; the common tail
+ * is: when *(s32 *)((char *)D_8020AD64 + 0x188) != 0, D_8020AD5C byte 0x2C4 =
+ * func_800FF2F8(D_8020AD5C, D_8020FEF0 == 3 ? 1.35f : 1.25f)
+ * and byte 0x2C5 = 0xFF. The three list checks, in order, are
+ * func_800EED7C(D_8020AD68 unk16C) == 1;
+ * func_800EEE4C(unk160) == 1 with !(D_8020AD60->unk25 & 1) and
+ * func_800EED7C(unk164) == 1; func_800EEE4C(unk164) == 1 with
+ * unk25 bit 2 clear, bit 4 set and func_800EED7C(unk168) == 1
+ * -- each triggers and goes to the tail.
+ * Table byte & 1: the list checks run when D_8020FED4 == 0,
+ * D_8020FEF4 != 0 and !(D_8020AD60->unkA3 & 0x40). Then, when
+ * (D_8020FEF4 != 0 and !(unkA3 & 0x40)) or (D_8020FED4 != 0 and
+ * (unk2F0 & 0x40030000 or byte 0x445 != 0)): with D_8020FED4
+ * != 0, unk15C |= 0x20 precedes func_800EED7C(unk10C) (when
+ * unk2F0 & 0x30000 or byte 0x445) else func_800EED7C(unk110)
+ * (when unk2F0 & 0x20000), triggering on 1; failing those, or
+ * with D_8020FED4 == 0, !(unk25 & 4) sets unk15C |= 0x20 and
+ * func_800EED7C(unk108) == 1 triggers. Tail.
+ * Table byte bit 1 clear: D_8020AD74->unk19 & 1 is cleared and
+ * the function returns. The list checks run when
+ * D_8020FE80.unk54 == 0, unk74 != 0 and !(unkA3 & 0x40). Then,
+ * when (unk74 != 0 and !(unkA3 & 0x40)) or (unk54 != 0 and
+ * (unk2F0 & 0x40030000 or byte 0x445)): D_8020AD60->unk30 is
+ * set from unk408 (0 below 8, else unk408 * 2 - 0x10) when
+ * unk18C != 0, else to 1 (unk54 != 0) or 2 when
+ * !(D_8020AD60->unk4C & 0x80), !(unk15C & 0x80) and the table
+ * byte lacks bit 0x20; with unk54 != 0 the unk10C and unk110
+ * checks above both run (unk15C |= 0x20 before each); the
+ * unk108 check runs as above. Tail.
+ * Fields by offset.
+ */
+
+extern s32 D_8020FEF4;
+
+#define LIST68FB(off) (*(u16 **)((char *)D_8020AD68 + (off)))
+#define TRIGGERFB998()                                                 \
+    do {                                                               \
+        D_8020AD60->unk24 |= 0x40;                                     \
+        func_800DE5E0();                                               \
+        func_800DED20();                                               \
+        ((u8 *)D_8020AD5C)[0x2D4] = 1;                                 \
+    } while (0)
+#define LISTCHECKSFB998(target)                                              \
+    do {                                                               \
+        if (func_800EED7C(LIST68FB(0x16C)) == 1) {                  \
+            TRIGGERFB998();                                            \
+            goto target;                                                 \
+        }                                                              \
+        if (func_800EEE4C((u16 *)D_8020AD68->unk160) == 1 &&           \
+            !(D_8020AD60->unk25 & 1) &&                                \
+            func_800EED7C((u16 *)D_8020AD68->unk164) == 1) {           \
+            TRIGGERFB998();                                            \
+            goto target;                                                 \
+        }                                                              \
+        if (func_800EEE4C((u16 *)D_8020AD68->unk164) == 1 &&           \
+            !(D_8020AD60->unk25 & 2) &&                                \
+            (D_8020AD60->unk25 & 4) &&                                 \
+            func_800EED7C(LIST68FB(0x168)) == 1) {                     \
+            TRIGGERFB998();                                            \
+            goto target;                                                 \
+        }                                                              \
+    } while (0)
+
+
+#define TAILFB998()                                                    \
+    do {                                                               \
+        if (*(s32 *)((char *)D_8020AD64 + 0x188) != 0) {               \
+            ((u8 *)D_8020AD5C)[0x2C4] = func_800FF2F8(                 \
+                D_8020AD5C, D_8020FEF0 == 3 ? 1.35f : 1.25f);          \
+            ((u8 *)D_8020AD5C)[0x2C5] = 0xFF;                          \
+        }                                                              \
+    } while (0)
+
+#ifdef NON_MATCHING
+void func_800FB998(void) {
+    u8 *tableByte =
+        *(u8 **)((char *)D_8020AD68 + 0xEC) + D_8020AD64->unk4;
+
+    if (D_8020AD74->unk2F8 & 8) {
+        D_8020AD60->unk18 = 0.0f;
+        D_8020AD60->unk14 = D_8020AD60->unk18;
+        D_8020AD60->unk10 = D_8020AD60->unk18;
+        D_8020AD5C->unk2B9 = (u8)(D_8020AD70->unk84 * 0xF / 2);
+        ((u8 *)D_8020AD64)[0x383] = 1;
+        return;
+    }
+    if (*tableByte & 1) {
+        if (D_8020FED4 == 0 && D_8020FEF4 != 0 &&
+            !(D_8020AD60->unkA3 & 0x40)) {
+            LISTCHECKSFB998(tailA);
+        }
+        if ((D_8020FEF4 != 0 && !(D_8020AD60->unkA3 & 0x40)) ||
+            (D_8020FED4 != 0 &&
+             ((D_8020AD64->unk2F0 & 0x40030000) ||
+              ((u8 *)D_8020AD64)[0x445] != 0))) {
+            if (D_8020FED4 != 0 &&
+                ((D_8020AD64->unk2F0 & 0x30000) ||
+                 ((u8 *)D_8020AD64)[0x445] != 0) &&
+                (D_8020AD64->unk15C |= 0x20,
+                 func_800EED7C(LIST68FB(0x10C)) == 1)) {
+                TRIGGERFB998();
+            } else if (D_8020FED4 != 0 &&
+                       (D_8020AD64->unk2F0 & 0x20000) &&
+                       (D_8020AD64->unk15C |= 0x20,
+                        func_800EED7C(LIST68FB(0x110)) == 1)) {
+                TRIGGERFB998();
+            } else if (!(D_8020AD60->unk25 & 4)) {
+                D_8020AD64->unk15C |= 0x20;
+                if (func_800EED7C(LIST68FB(0x108)) == 1) {
+                    TRIGGERFB998();
+                }
+            }
+            goto tailA;
+        }
+        TAILFB998();
+        goto done;
+    tailA:
+        TAILFB998();
+        goto done;
+    } else {
+        if (D_8020AD74->unk19 & 1) {
+            D_8020AD74->unk19 &= 0xFE;
+            return;
+        }
+        if (D_8020FE80.unk54 == 0 && D_8020FE80.unk74 != 0 &&
+            !(D_8020AD60->unkA3 & 0x40)) {
+            LISTCHECKSFB998(tailC);
+        }
+        if ((D_8020FE80.unk74 != 0 &&
+             !(D_8020AD60->unkA3 & 0x40)) ||
+            (D_8020FE80.unk54 != 0 &&
+             ((D_8020AD64->unk2F0 & 0x40030000) ||
+              ((u8 *)D_8020AD64)[0x445] != 0))) {
+            if (D_8020AD64->unk18C != 0) {
+                D_8020AD60->unk30 = D_8020AD64->unk408 < 8
+                                        ? 0
+                                        : D_8020AD64->unk408 * 2 -
+                                              0x10;
+            } else if (!(D_8020AD60->unk4C & 0x80) &&
+                       !(D_8020AD64->unk15C & 0x80) &&
+                       !(*tableByte & 0x20)) {
+                D_8020AD60->unk30 = D_8020FE80.unk54 != 0 ? 1 : 2;
+            }
+            if (D_8020FE80.unk54 != 0) {
+                if ((D_8020AD64->unk2F0 & 0x30000) ||
+                    ((u8 *)D_8020AD64)[0x445] != 0) {
+                    D_8020AD64->unk15C |= 0x20;
+                    if (func_800EED7C(LIST68FB(0x10C)) == 1) {
+                        TRIGGERFB998();
+                    }
+                }
+                if (D_8020AD64->unk2F0 & 0x20000) {
+                    D_8020AD64->unk15C |= 0x20;
+                    if (func_800EED7C(LIST68FB(0x110)) == 1) {
+                        TRIGGERFB998();
+                    }
+                }
+            }
+            if (!(D_8020AD60->unk25 & 4)) {
+                D_8020AD64->unk15C |= 0x20;
+                if (func_800EED7C(LIST68FB(0x108)) == 1) {
+                    TRIGGERFB998();
+                }
+            }
+            goto tailC;
+        }
+        TAILFB998();
+        goto done;
+    tailC:
+        TAILFB998();
+    }
+done:
+    ;
+}
+#else
 #pragma GLOBAL_ASM("asm/nonmatchings/f64440/func_800FB998.s")
+#endif
+#undef TAILFB998
+#undef LISTCHECKSFB998
+#undef TRIGGERFB998
+#undef LIST68FB
 
 /* Converted wave176 w1 proposal (needs b780-unk42-s16): local typedefs/externs replaced by
    shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
@@ -1251,7 +1444,289 @@ int func_800FC374(void) {
     return r;
 }
 
+/* NON_MATCHING candidate (wave207 w2) -- NOT matched. Piece: src/f64440.c.
+ * func_800FC52C, 2712B. Prototype s32() unspecified in
+ * prototypes.h; definition s32(void), return value unused. Globals D_80130998/
+ * D_801310B4/D_80131F7C absent from globals.h, local externs;
+ * D_8020AD68 unk4/unk8 byte-pointer views absent from
+ * structs.h, as is D_8020AD64 unk428; offset casts. Jump table jtbl_80136BF8 (6
+ * entries) read from ROM; D_8020AD5C->unk124 above 5 leaves
+ * the slot uninitialized in the asm. ROM f64 constants at
+ * D_80136C10/38 = 180.0, D_80136C18/30 = 360.0.
+ *
+ * Pick and fire the next action for D_8020AD64. The FED8 state
+ * (D_8020FED8 == 1, D_8020C104 == 0, D_8020C2E4 != 0) with
+ * unk42 != 0x2A first runs func_800DB80C(D_8020AD64,
+ * D_8020AD6C, 0) and zeroes unk145/unk54/unk58/unk5C via
+ * D_8020AD5C unk13C/unk138. D_8020FED4 != 0 with (unk2F0 & 8
+ * or unk2F8 & 0x40), unk30 != 0 and !(unk49 & 0xB):
+ * func_800B21DC(D_8020AD5C, 0, 0x10E, 0, 0xFF, 0, 0xFF, 3),
+ * byte 0x2EE = 0, return. D_8020FED4 != 0 with
+ * D_8020AD60->unk24 & 0x80, unk2F0 & 2 and unk30 != 0:
+ * gamePlaySound(0x92), func_800B21DC(D_8020AD5C, 0, 0x10E, 0,
+ * 0, 0xBF or 0xFF by byte 0x401 in {1, 2}, 0, 3) when that
+ * byte is 1 or 2, unk24 &= 0x7F, byte 0x2EE = 0, return.
+ * Slot selection: unk30 == 0 with unk42 == 0x26 or
+ * D_8020AD5C->unk124 outside {3, 4}: slot 8 when unk190 is in
+ * [unk150, unk152] or unk124 == 2, else 0x12. Else unk14 ==
+ * 0xB: slot 8 when D_8020FED4 != 0, D_8020AD74->unk2F0 sign
+ * set and unk1AC < D_8020AD74 byte 0x402 + 2, else 0x14. Else
+ * unk150 == unk152 or unk190 outside [unk150, unk152] switches
+ * on unk124: 0/5 base 0, 1 base 4, each raised by 2 with
+ * unk49 &= 0xF4 when unk49 & 0xB, else 0xE/0x10 when
+ * D_8020AD74->unk70 != 0, else base + 2 when D_8020FED4 != 0
+ * and D_8020AD74->unk2F0 & 0x40000, and slot 8 when unk30 ==
+ * 0; 2/3/4 give slot 8/0xA/0xC. Inside the unk190 window slot
+ * is 8.
+ * Facing byte is D_8020AD74 byte 0x86 when unk7D & 0x7F, else
+ * unk26. unk14 in {9, 0x1B, 0x23, 0x31, 0x35} (unk14 != 9 or
+ * D_8020AD5C->unk2AC != 0) or unk4 in {0x4A, 0x4B} first adds
+ * 180 (wrapped at 360) to unk88 (D_8020AD74 unk7D & 0x7F) or
+ * D_8020AD5C->unk28. Slot then increments by the unk25 bit
+ * 0x80 (cleared) against (unk26 ^ facing) & 0x80, with facing
+ * pre-flipped by 0x80 for the unk14 set above, or for unk4 in
+ * {0x4A, 0x4B} outside that set; increment when the xor bit
+ * matches unk25 bit 0x80 being set.
+ * Byte 0x2EE set with slot < 8 or 0xE <= slot < 0x12 fires
+ * func_800ED978(0x158), zeroes the byte and returns. Else the
+ * byte is zeroed, unk8A = unk4, unk94 = (s32)D_8020AD5C->
+ * unk28, and action is the s32 at (D_8020FED4 ? D_80131F7C :
+ * D_801310B4) + unk42 * 0x16 + slot. The 0xFFF-terminated s16
+ * quadruples at D_80130998 remap action to entry[1] (with
+ * D_8020AD5C->unk28 += 180 wrapped) whenever action matches
+ * entry[0] and !(unk26 & 0x80), scanning on.
+ * Action in [0x2B, 0x43), {0x51, 0x52, 0x56} or [0x58, 0x5D)
+ * with unk14 == 0xB and D_8020AD5C->unk100 > 0 plays sounds
+ * instead: gamePlaySound(0x80) clearing unk79 bit 0x10 when
+ * set, else the byte at D_8020AD68 unk4 + action when not
+ * 0/0xFF; then the byte at unk8 + action likewise. Otherwise
+ * func_800ED978(action); unk4 == 0x4F with unk8A == 0x51 adds
+ * 180 wrapped to D_8020AD5C->unk28; unk49 |= 0x80; action in
+ * {0x138, 0x13A, 0x15D, 0x15E} sets D_8020AD5C->unk104 |=
+ * 0x100 and returns; unk104 & 0x800 sets bit 0x200 and
+ * unk428 = 0x3C.
+ * Fields by offset.
+ */
+
+extern s16 D_80130998[];
+extern s32 D_801310B4[];
+extern s32 D_80131F7C[];
+
+#ifdef NON_MATCHING
+s32 func_800FC52C(void) {
+    s32 slot;
+    s32 action;
+    s32 i;
+    u8 facing;
+    u8 sound;
+
+    if (D_8020FED8 == 1 && D_8020C104 == 0 && D_8020C2E4 != 0 &&
+        D_8020AD64->unk42 != 0x2A) {
+        func_800DB80C((Struct_801224C0 *)D_8020AD64, D_8020AD6C, 0);
+        D_8020AD64->unk145 = 0;
+        D_8020AD64->unk54 = 0;
+        D_8020AD5C->unk13C = 0;
+        D_8020AD64->unk58 = D_8020AD5C->unk13C;
+        D_8020AD5C->unk138 = 0;
+        D_8020AD64->unk5C = D_8020AD5C->unk138;
+    }
+    if (D_8020FED4 != 0 &&
+        ((D_8020AD64->unk2F0 & 8) || (D_8020AD64->unk2F8 & 0x40)) &&
+        D_8020AD64->unk30 != 0 && !(D_8020AD64->unk49 & 0xB)) {
+        func_800B21DC((char *)D_8020AD5C, 0, 0x10E, 0, 0xFF, 0,
+                      0xFF, 3);
+        ((u8 *)D_8020AD64)[0x2EE] = 0;
+        return 0;
+    }
+    if (D_8020FED4 != 0 && (D_8020AD60->unk24 & 0x80) &&
+        (D_8020AD64->unk2F0 & 2) && D_8020AD64->unk30 != 0) {
+        gamePlaySound(0x92);
+        switch (((u8 *)D_8020AD64)[0x401]) {
+        case 1:
+            func_800B21DC((char *)D_8020AD5C, 0, 0x10E, 0, 0, 0xBF,
+                          0, 3);
+            break;
+        case 2:
+            func_800B21DC((char *)D_8020AD5C, 0, 0x10E, 0, 0, 0xFF,
+                          0, 3);
+            break;
+        }
+        D_8020AD60->unk24 &= 0x7F;
+        ((u8 *)D_8020AD64)[0x2EE] = 0;
+        return 0;
+    }
+    facing = (D_8020AD74->unk7D & 0x7F)
+                 ? ((u8 *)D_8020AD74)[0x86]
+                 : D_8020AD74->unk26;
+    if (D_8020AD64->unk30 == 0 &&
+        (D_8020AD64->unk42 == 0x26 ||
+         (D_8020AD5C->unk124 != 3 && D_8020AD5C->unk124 != 4))) {
+        slot = ((D_8020AD5C->unk190 >= D_8020AD5C->unk150 &&
+                 D_8020AD5C->unk152 >= D_8020AD5C->unk190) ||
+                D_8020AD5C->unk124 == 2)
+                   ? 8
+                   : 0x12;
+    } else if (D_8020AD64->unk14 == 0xB) {
+        slot = (D_8020FED4 != 0 &&
+                (D_8020AD74->unk2F0 & 0x80000000) &&
+                D_8020AD64->unk1AC <
+                    ((u8 *)D_8020AD74)[0x402] + 2)
+                   ? 8
+                   : 0x14;
+    } else if (D_8020AD5C->unk150 == D_8020AD5C->unk152 ||
+               D_8020AD5C->unk190 < D_8020AD5C->unk150 ||
+               D_8020AD5C->unk152 < D_8020AD5C->unk190) {
+        switch (D_8020AD5C->unk124) {
+        case 0:
+        case 5:
+            slot = 0;
+            if (D_8020AD64->unk49 & 0xB) {
+                D_8020AD64->unk49 &= 0xF4;
+                slot = 2;
+            } else if (D_8020AD74->unk70 != 0) {
+                slot = 0xE;
+            } else if (D_8020FED4 != 0 &&
+                       (D_8020AD74->unk2F0 & 0x40000)) {
+                slot = 2;
+            }
+            if (D_8020AD64->unk30 == 0) {
+                slot = 8;
+            }
+            break;
+        case 1:
+            slot = 4;
+            if (D_8020AD64->unk49 & 0xB) {
+                D_8020AD64->unk49 &= 0xF4;
+                slot = 6;
+            } else if (D_8020AD74->unk70 != 0) {
+                slot = 0x10;
+            } else if (D_8020FED4 != 0 &&
+                       (D_8020AD74->unk2F0 & 0x40000)) {
+                slot = 6;
+            }
+            if (D_8020AD64->unk30 == 0) {
+                slot = 8;
+            }
+            break;
+        case 2:
+            slot = 8;
+            break;
+        case 3:
+            slot = 0xA;
+            break;
+        case 4:
+            slot = 0xC;
+            break;
+        }
+    } else {
+        slot = 8;
+    }
+    if (((D_8020AD64->unk14 == 9 || D_8020AD64->unk14 == 0x1B ||
+          D_8020AD64->unk14 == 0x23 || D_8020AD64->unk14 == 0x31 ||
+          D_8020AD64->unk14 == 0x35 || D_8020AD64->unk4 == 0x4A ||
+          D_8020AD64->unk4 == 0x4B)) &&
+        (D_8020AD64->unk14 != 9 || D_8020AD5C->unk2AC != 0)) {
+        if (D_8020AD74->unk7D & 0x7F) {
+            D_8020AD64->unk88 =
+                (s16)(s32)((f32)D_8020AD64->unk88 + 180.0f);
+            if ((f32)D_8020AD64->unk88 >= 360.0f) {
+                D_8020AD64->unk88 =
+                    (s16)(s32)((f32)D_8020AD64->unk88 - 360.0f);
+            }
+        } else {
+            D_8020AD5C->unk28 += 180.0f;
+            if (D_8020AD5C->unk28 >= 360.0f) {
+                D_8020AD5C->unk28 -= 360.0f;
+            }
+        }
+    }
+    {
+        s32 special = D_8020AD64->unk14 == 9 ||
+                      D_8020AD64->unk14 == 0x1B ||
+                      D_8020AD64->unk14 == 0x23 ||
+                      D_8020AD64->unk14 == 0x31 ||
+                      D_8020AD64->unk14 == 0x35;
+        s32 flipped = D_8020AD64->unk25 & 0x80;
+
+        if (special && (D_8020AD64->unk14 != 9 ||
+                        D_8020AD5C->unk2AC != 0)) {
+            facing ^= 0x80;
+        } else if (!special &&
+                   (D_8020AD64->unk4 == 0x4A ||
+                    D_8020AD64->unk4 == 0x4B)) {
+            facing ^= 0x80;
+        }
+        D_8020AD64->unk25 &= 0x7F;
+        if (((D_8020AD64->unk26 ^ facing) & 0x80) ==
+            (flipped ? 0x80 : 0)) {
+            slot += 1;
+        }
+    }
+    if (((u8 *)D_8020AD64)[0x2EE] != 0 &&
+        (slot < 8 || (slot >= 0xE && slot < 0x12))) {
+        func_800ED978(0x158);
+        ((u8 *)D_8020AD64)[0x2EE] = 0;
+        return 0;
+    }
+    ((u8 *)D_8020AD64)[0x2EE] = 0;
+    D_8020AD64->unk8A = D_8020AD64->unk4;
+    D_8020AD64->unk94 = (s32)D_8020AD5C->unk28;
+    action = (D_8020FED4 != 0 ? D_80131F7C : D_801310B4)
+                 [D_8020AD64->unk42 * 0x16 + slot];
+    for (i = 0; D_80130998[i] != 0xFFF; i += 4) {
+        if (action == D_80130998[i] &&
+            !(D_8020AD64->unk26 & 0x80)) {
+            action = D_80130998[i + 1];
+            D_8020AD5C->unk28 =
+                (f32)((f64)D_8020AD5C->unk28 + 180.0);
+            if (360.0 <= (f64)D_8020AD5C->unk28) {
+                D_8020AD5C->unk28 =
+                    (f32)((f64)D_8020AD5C->unk28 - 360.0);
+            }
+        }
+    }
+    if (((action >= 0x2B && action < 0x43) || action == 0x51 ||
+         action == 0x52 || action == 0x56 ||
+         (action >= 0x58 && action < 0x5D)) &&
+        D_8020AD64->unk14 == 0xB && D_8020AD5C->unk100 > 0.0f) {
+        if (D_8020AD64->unk79 & 0x10) {
+            D_8020AD64->unk79 &= 0xEF;
+            gamePlaySound(0x80);
+        } else {
+            sound = (*(u8 **)((char *)D_8020AD68 + 4))[action];
+            if (sound != 0 && sound != 0xFF) {
+                gamePlaySound(sound);
+            }
+        }
+        sound = (*(u8 **)((char *)D_8020AD68 + 8))[action];
+        if (sound != 0 && sound != 0xFF) {
+            gamePlaySound(sound);
+        }
+        return 0;
+    }
+    func_800ED978(action);
+    if (D_8020AD64->unk4 == 0x4F && D_8020AD64->unk8A == 0x51) {
+        D_8020AD5C->unk28 = (f32)((f64)D_8020AD5C->unk28 + 180.0);
+        if (360.0 <= (f64)D_8020AD5C->unk28) {
+            D_8020AD5C->unk28 =
+                (f32)((f64)D_8020AD5C->unk28 - 360.0);
+        }
+    }
+    D_8020AD64->unk49 |= 0x80;
+    if (action == 0x138 || action == 0x13A || action == 0x15D ||
+        action == 0x15E) {
+        D_8020AD5C->unk104 |= 0x100;
+        return 0;
+    }
+    if (D_8020AD5C->unk104 & 0x800) {
+        D_8020AD5C->unk104 |= 0x200;
+        *(s32 *)((char *)D_8020AD64 + 0x428) = 0x3C;
+    return 0;
+    }
+}
+#else
 #pragma GLOBAL_ASM("asm/nonmatchings/f64440/func_800FC52C.s")
+#endif
 
 /* NON_MATCHING candidate (wave188 w4) -- NOT matched. Piece: src/f64440.c.
  * Best known diff: 54 (near-misses).
