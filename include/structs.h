@@ -237,27 +237,70 @@ typedef struct TilemapDesc {
  * alias only; cells/tile_recs must not be read as a cell map. */
 typedef TilemapDesc TextureDesc;
 
-/* Sprite descriptor (wave190): the 0x18-byte pool entries
- * gameSpriteDescInit fills from a TilemapDesc (texture,
- * palette + 2*index, tex_width, unk12 & 3) for the RDP
- * texture-rectangle command gameEmitSpriteDraw emits; pool
+/* Sprite descriptor (wave190, fields wave191): the 0x18-byte
+ * pool entries gameSpriteDescInit fills from a TilemapDesc
+ * (texture, palette + 2*index, tex_width, unk12 & 3) for the
+ * sprite command gameEmitSpriteDraw emits; pool
  * gameSpriteDescPool / count gameSpriteDescCount / capacity
- * gameSpriteDescCapacity.  Only texture/palette/tex_width are
- * proven; the rest keep offset names. */
+ * gameSpriteDescCapacity.  width/height are the constant
+ * extents gameQueueSpriteDraw callers pass (0x10x0x10,
+ * 0x20x0x30, ...), format is the constant 2 (CI) and
+ * texel_size TilemapDesc.unk12 & 3 at the gameEmitSpriteDraw
+ * call site, left/top the texture-space origin callers pass.
+ * right/bottom are tentative (the matching source-rectangle
+ * corner slots); gameSpriteDescInit does not write them. */
 typedef struct SpriteDesc {
     u8 *texture;        /* +0x00 */
     u16 *palette;       /* +0x04 */
     s16 tex_width;      /* +0x08, from TilemapDesc.tex_width */
-    s16 unkA;           /* +0x0A */
-    s16 unkC;           /* +0x0C */
-    u8 unkE;            /* +0x0E */
-    u8 unkF;            /* +0x0F, TilemapDesc.unk12 & 3 at the
-                           gameEmitSpriteDraw call site */
-    s16 unk10;          /* +0x10 */
-    s16 unk12;          /* +0x12 */
-    s16 unk14;          /* +0x14, not written by gameSpriteDescInit */
-    s16 unk16;          /* +0x16, not written by gameSpriteDescInit */
+    s16 width;          /* +0x0A */
+    s16 height;         /* +0x0C */
+    u8 format;          /* +0x0E, 2 = CI at the only call site */
+    u8 texel_size;      /* +0x0F, TilemapDesc.unk12 & 3 */
+    s16 left;           /* +0x10, texture-space origin x */
+    s16 top;            /* +0x12, texture-space origin y */
+    s16 right;          /* +0x14, tentative; not written by
+                           gameSpriteDescInit */
+    s16 bottom;         /* +0x16, tentative; not written by
+                           gameSpriteDescInit */
 } SpriteDesc;           /* 0x18 bytes on the 32-bit target */
+
+/* Sprite queue entry (wave191): the 0x18-byte gameSpriteQueue
+ * entries gameQueueSpriteDraw fills and gameEmitQueuedSprites
+ * feeds to gameEmitSpriteDraw.  x/y are rewritten by
+ * gameQueueSpriteDraw from the caller position, width/height
+ * and scale_x/scale_y (0x400 = 1.0); palette_index is scaled
+ * by 0x10 there (16 colours per index at the emit site);
+ * flags carries the layer in bits 2..7 (matched against
+ * gameEmitQueuedSprites' argument), flip bits 0/1 and a
+ * palette byte in bits 8..15 at the emit site.  The generic
+ * Struct_D_80129F40 view of the same layout stays for the
+ * unrelated 0x18-byte objects that borrow it. */
+typedef struct SpriteQueueEntry {
+    void *layer;        /* +0x00, TilemapLayer; NULL desc skips */
+    s16 x;              /* +0x04 */
+    s16 y;              /* +0x06 */
+    s16 width;          /* +0x08 */
+    s16 height;         /* +0x0A */
+    s16 left;           /* +0x0C, texture-space origin x */
+    s16 top;            /* +0x0E, texture-space origin y */
+    s16 palette_index;  /* +0x10, stored scaled by 0x10 */
+    s16 flags;          /* +0x12, layer/flip/palette byte */
+    s16 scale_x;        /* +0x14, 0x400 = 1.0 */
+    s16 scale_y;        /* +0x16, 0x400 = 1.0 */
+} SpriteQueueEntry;     /* 0x18 bytes on the 32-bit target */
+FD_STATIC_ASSERT(fd_assert_sprite_queue_entry_size,
+                 sizeof(SpriteQueueEntry) == 0x18 || sizeof(void *) != 4);
+
+/* Nested text-archive inner entry (wave191): the {offset, size}
+ * pairs at the head of each gameTextArchiveTable archive;
+ * gameLoadTextArchiveStream LZ-decompresses the glyph stream
+ * at archive_start + offset with the given compressed size
+ * (docs/data-tilemap-chunks.md). */
+typedef struct TextArchiveEntry {
+    s32 offset;         /* +0x00, from the archive start */
+    s32 size;           /* +0x04, compressed size; 0 = empty */
+} TextArchiveEntry;     /* 0x8 bytes */
 FD_STATIC_ASSERT(fd_assert_sprite_desc_size,
                  sizeof(SpriteDesc) == 0x18 || sizeof(void *) != 4);
 
@@ -381,7 +424,10 @@ typedef struct Struct_801224C0 {
     u8 pad_F8[0x8];
     f32 unk100;                       /* +0x100 */ /* 12 obs */
     s32 unk104;                       /* +0x104 */ /* 49 obs, alt: u32 */
-    u8 pad_108[0xC];
+    s32 model_archive;                /* +0x108, gameModelChunkTableB chunk
+                                         (tentative model/graphics archive;
+                                         offset-table head, func_800B103C) */
+    u8 pad_10C[0x8];
     s32 unk114;                       /* +0x114 */ /* 5 obs */
     u8 pad_118[0x8];
     s32 unk120;                       /* +0x120 */ /* 3 obs, alt: u32 */
@@ -414,7 +460,8 @@ typedef struct Struct_801224C0 {
     s16 unk176;                       /* +0x176 */ /* 1 obs */
     s32 unk178;                       /* +0x178 */ /* 1 obs */
     s32 unk17C;                       /* +0x17C */ /* wave172: accessed s32/int in func_800B0E40/800B1004 */
-    s32 unk180;                       /* +0x180 */ /* 2 obs */
+    s32 model_chunk;                  /* +0x180, gameModelChunkTableA chunk
+                                         (tentative model/graphics) */
     u8 pad_184[0x4];
     s16 unk188;                       /* +0x188 */ /* 7 obs */
     u8 pad_18A[0x2];
@@ -1142,10 +1189,10 @@ typedef struct Struct_D_80123120 {
     s32 unk4;                         /* +0x4 */ /* 1 obs */
 } Struct_D_80123120; /* emitted size 0x8, lower bound only */
 
-/* D_80127564: 2 field obs, 0 offset conflicts */
+/* gameLayerChunkTableA: 2 field obs, 0 offset conflicts */
 typedef struct Struct_D_80127564 {
-    s32 unk0;                         /* +0x0 */ /* 1 obs */
-    s32 unk4;                         /* +0x4 */ /* 1 obs */
+    s32 start;                        /* +0x0, ROM offset */
+    s32 end;                          /* +0x4, ROM offset; size = end - start */
 } Struct_D_80127564; /* emitted size 0x8, lower bound only */
 
 /* D_801288C4: 7 field obs, 0 offset conflicts */
@@ -1220,10 +1267,10 @@ typedef struct Struct_D_8012A160 {
     u8 unk2;                          /* +0x2 */ /* 1 obs */
 } Struct_D_8012A160; /* emitted size 0x3, lower bound only */
 
-/* D_8012A330: 2 field obs, 0 offset conflicts */
+/* gameModelChunkTableA: 2 field obs, 0 offset conflicts */
 typedef struct Struct_D_8012A330 {
-    s32 unk0;                         /* +0x0 */ /* 1 obs */
-    s32 unk4;                         /* +0x4 */ /* 1 obs */
+    s32 start;                        /* +0x0, ROM offset */
+    s32 end;                          /* +0x4, ROM offset; size = end - start */
 } Struct_D_8012A330; /* emitted size 0x8, lower bound only */
 
 /* D_8012A3D8: 2 field obs, 0 offset conflicts */
@@ -1232,10 +1279,10 @@ typedef struct Struct_D_8012A3D8 {
     s32 unk4;                         /* +0x4 */ /* 1 obs */
 } Struct_D_8012A3D8; /* emitted size 0x8, lower bound only */
 
-/* D_8012A5A8: 2 field obs, 0 offset conflicts */
+/* gameModelChunkTableB: 2 field obs, 0 offset conflicts */
 typedef struct Struct_D_8012A5A8 {
-    s32 unk0;                         /* +0x0 */ /* 1 obs */
-    s32 unk4;                         /* +0x4 */ /* 1 obs */
+    s32 start;                        /* +0x0, ROM offset */
+    s32 end;                          /* +0x4, ROM offset; size = end - start */
 } Struct_D_8012A5A8; /* emitted size 0x8, lower bound only */
 
 /* D_8012A650: 2 field obs, 0 offset conflicts */
@@ -1308,22 +1355,22 @@ typedef struct Struct_D_8012CBC8 {
 
 /* D_8012CF48: 2 field obs, 0 offset conflicts */
 typedef struct Struct_D_8012CF48 {
-    s32 unk0;                         /* +0x0 */ /* 1 obs */
-    s32 unk4;                         /* +0x4 */ /* 1 obs */
+    s32 start;                        /* +0x0, ROM offset */
+    s32 end;                          /* +0x4, ROM offset; size = end - start */
 } Struct_D_8012CF48; /* emitted size 0x8, lower bound only */
 
-/* D_8012CF90: 4 field obs, 0 offset conflicts */
+/* gameTextRectTable: 4 field obs, 0 offset conflicts */
 typedef struct Struct_D_8012CF90 {
-    s32 unk0;                         /* +0x0 */ /* 1 obs */
-    s32 unk4;                         /* +0x4 */ /* 1 obs */
-    s32 unk8;                         /* +0x8 */ /* 1 obs */
-    s32 unkC;                         /* +0xC */ /* 1 obs */
+    s32 w;                            /* +0x0, rect width (gameClearTextRect) */
+    s32 h;                            /* +0x4, rect height */
+    s32 cursor_x;                     /* +0x8, gameDrawBlinkingCursor x */
+    s32 cursor_y;                     /* +0xC, gameDrawBlinkingCursor y */
 } Struct_D_8012CF90; /* emitted size 0x10, lower bound only */
 
-/* D_8012D0E4: 2 field obs, 0 offset conflicts */
+/* gameTextArchiveTable: 2 field obs, 0 offset conflicts */
 typedef struct Struct_D_8012D0E4 {
-    s32 unk0;                         /* +0x0 */ /* 1 obs */
-    s32 unk4;                         /* +0x4 */ /* 1 obs */
+    s32 start;                        /* +0x0, ROM offset */
+    s32 end;                          /* +0x4, ROM offset; size = end - start */
 } Struct_D_8012D0E4; /* emitted size 0x8, lower bound only */
 
 /* D_8012E720: 6 field obs, 0 offset conflicts */

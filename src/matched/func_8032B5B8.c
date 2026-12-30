@@ -15,7 +15,7 @@ void gameWaitFrames(s32);
 void gameLzDecompress(char *, s32, s32);
 void func_800AC384(s32);
 void func_800ADA54(s32 *);
-void func_800C1F70(s32 *, s32, s32, s32, s32, s32, s32);
+void gameDrawTextOrTiles(s32 *, s32, s32, s32, s32, s32, s32);
 void func_80326CF4(s32 *, s32, s32);
 void func_803303A8(s32, s32);
 void func_8033048C(void);
@@ -26,29 +26,29 @@ s32 func_8032B5B8(void) {
     s32 ret;
     s32 i;
     func_800ADA54(gameTextLayer0); gameLzDecompress(D_8D6B10, *D_8016B320, D_8D6E00 - D_8D6B10);
-    func_800C1F70(gameTextLayer0, 6, 4, 0x80C9, 0, 0, 0x9000);
+    gameDrawTextOrTiles(gameTextLayer0, 6, 4, 0x80C9, 0, 0, 0x9000);
     if (D_8020C038 == 0) {
-        func_800C1F70(gameTextLayer0, 0x1C, 3, 0x84C, 6, 4, 0);
+        gameDrawTextOrTiles(gameTextLayer0, 0x1C, 3, 0x84C, 6, 4, 0);
     } else {
-        func_800C1F70(gameTextLayer0, 0x1C, 3, 0x852, 6, 4, 0);
+        gameDrawTextOrTiles(gameTextLayer0, 0x1C, 3, 0x852, 6, 4, 0);
     }
     func_803303A8(D_8020C038, 1);
     func_8033048C();
-    func_800C1F70(gameTextLayer0, 6, 6, 0x80CC, 0, 0, 0);
+    gameDrawTextOrTiles(gameTextLayer0, 6, 6, 0x80CC, 0, 0, 0);
     sum = D_8035EBA8.d + D_8035EBA8.a + D_8035EBA8.b + D_8035EBA8.c;
-    func_800C1F70(gameTextLayer0, 0x11, 6, sum + 0xE000, 3, 1, 0);
-    func_800C1F70(gameTextLayer0, 0x14, 6, 0x634, 1, 2, 0);
-    func_800C1F70(gameTextLayer0, 0x15, 6, 0xE064, 3, 1, 0x9000);
-    func_800C1F70(gameTextLayer0, 6, 8, 0x80CD, 0, 0, 0);
+    gameDrawTextOrTiles(gameTextLayer0, 0x11, 6, sum + 0xE000, 3, 1, 0);
+    gameDrawTextOrTiles(gameTextLayer0, 0x14, 6, 0x634, 1, 2, 0);
+    gameDrawTextOrTiles(gameTextLayer0, 0x15, 6, 0xE064, 3, 1, 0x9000);
+    gameDrawTextOrTiles(gameTextLayer0, 6, 8, 0x80CD, 0, 0, 0);
     sum = D_8035EBA8.i + D_8035EBA8.e + D_8035EBA8.f + D_8035EBA8.g + D_8035EBA8.h;
-    func_800C1F70(gameTextLayer0, 0x11, 8, sum + 0xE000, 3, 1, 0);
-    func_800C1F70(gameTextLayer0, 0x14, 8, 0x634, 1, 2, 0);
-    func_800C1F70(gameTextLayer0, 0x15, 8, 0xE055, 3, 1, 0x9000);
-    func_800C1F70(gameTextLayer0, 6, 0xA, 0x80CE, 0, 0, 0);
-    func_800C1F70(gameTextLayer0, 0x11, 0xA, D_8035EBA8.j + 0xE000, 3, 1, 0);
-    func_800C1F70(gameTextLayer0, 0x14, 0xA, 0x634, 1, 2, 0);
-    func_800C1F70(gameTextLayer0, 0x15, 0xA, 0xE00F, 3, 1, 0x9000);
-    func_800C1F70(gameTextLayer0, 4, 0x15, D_803551D0[D_8035E788], 0, 3, 0);
+    gameDrawTextOrTiles(gameTextLayer0, 0x11, 8, sum + 0xE000, 3, 1, 0);
+    gameDrawTextOrTiles(gameTextLayer0, 0x14, 8, 0x634, 1, 2, 0);
+    gameDrawTextOrTiles(gameTextLayer0, 0x15, 8, 0xE055, 3, 1, 0x9000);
+    gameDrawTextOrTiles(gameTextLayer0, 6, 0xA, 0x80CE, 0, 0, 0);
+    gameDrawTextOrTiles(gameTextLayer0, 0x11, 0xA, D_8035EBA8.j + 0xE000, 3, 1, 0);
+    gameDrawTextOrTiles(gameTextLayer0, 0x14, 0xA, 0x634, 1, 2, 0);
+    gameDrawTextOrTiles(gameTextLayer0, 0x15, 0xA, 0xE00F, 3, 1, 0x9000);
+    gameDrawTextOrTiles(gameTextLayer0, 4, 0x15, D_803551D0[D_8035E788], 0, 3, 0);
     func_80326CF4(D_80354FD4, D_8035E788, 0);
     i = 0;
     while (1) {
@@ -89,7 +89,7 @@ s32 func_8032B5B8(void) {
                 }
                 func_80326CF4(D_80354FD4, var_a1, 0);
                 if (var_s0 != 0x80) {
-                    func_800C1F70(gameTextLayer0, 4, 0x15, D_803551D0[D_8035E788], 0, 3, 0);
+                    gameDrawTextOrTiles(gameTextLayer0, 4, 0x15, D_803551D0[D_8035E788], 0, 3, 0);
                 }
             }
             i++;

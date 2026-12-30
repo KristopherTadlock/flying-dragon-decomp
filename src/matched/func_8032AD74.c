@@ -12,12 +12,12 @@ extern s32 gameTextLayer0;
 extern s32 D_8020C038;
 void gameWaitFrames(s32);
 void func_800AC384(s32);
-void func_800C1F70(s32 *, s32, s32, s32, s32, s32, s32);
+void gameDrawTextOrTiles(s32 *, s32, s32, s32, s32, s32, s32);
 void func_8031F450(void);
 s32 func_8032AD74(void) {
     s32 v;
     s32 ret;
-    func_800C1F70(&gameTextLayer0, 4, 0x17, 0x8018, 0, 3, 0);
+    gameDrawTextOrTiles(&gameTextLayer0, 4, 0x17, 0x8018, 0, 3, 0);
     while (1) {
         gameWaitFrames(0);
         if (D_8020C038 == 0) {

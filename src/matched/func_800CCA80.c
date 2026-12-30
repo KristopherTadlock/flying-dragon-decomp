@@ -7,5 +7,5 @@
 
 
 void func_800CCA80(void) {
-    func_800C2300(&gameTextLayer0, 4, 0x14, 2, 0xC, 0);
+    gameStepTextStream(&gameTextLayer0, 4, 0x14, 2, 0xC, 0);
 }

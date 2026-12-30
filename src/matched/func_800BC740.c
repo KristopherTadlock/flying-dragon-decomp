@@ -7,5 +7,5 @@
 
 
 void func_800BC740(void) {
-    func_800C2300(&gameTextLayer0, 4, 0x14, 2, 1, 0);
+    gameStepTextStream(&gameTextLayer0, 4, 0x14, 2, 1, 0);
 }

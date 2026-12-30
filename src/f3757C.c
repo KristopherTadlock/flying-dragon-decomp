@@ -3,13 +3,13 @@
 #include "globals.h"
 #include "prototypes.h"
 void gameSetTextArchiveStream_func_800CC97C(s32, s32, s32, s32, s32);
-s32 func_800C2300_func_800CC9E0(s32, s32, s32, s32, s32, s32);
+s32 gameStepTextStream_func_800CC9E0(s32, s32, s32, s32, s32, s32);
 void gameSetTextArchiveStream_func_800CCA1C(s32, s32, s32, s32, s32);
-s32 func_800C2300_func_800CCA80(s32, s32, s32, s32, s32, s32);
+s32 gameStepTextStream_func_800CCA80(s32, s32, s32, s32, s32, s32);
 void gameSetTextArchiveStream_func_800CCABC(s32, s32, s32, s32, s32);
-s32 func_800C2300_func_800CCB20(s32, s32, s32, s32, s32, s32);
+s32 gameStepTextStream_func_800CCB20(s32, s32, s32, s32, s32, s32);
 void gameSetTextArchiveStream_func_800CCB5C(s32, s32, s32, s32, s32);
-s32 func_800C2300_func_800CCBC0(s32, s32, s32, s32, s32, s32);
+s32 gameStepTextStream_func_800CCBC0(s32, s32, s32, s32, s32, s32);
 void func_800CCD38_func_800CCBFC(void);
 s32 func_800CCDAC_func_800CCBFC(void);
 s32 gameWaitFrames_func_800CCBFC();
@@ -23,7 +23,7 @@ void func_800AC92C_func_800CCBFC(void);
 void func_800ADA54_func_800CCBFC(char*);
 void gameLoadFontChunk_func_800CCBFC(void);
 void gameSetTextArchiveStream_func_800CCD38(s32, s32, s32, s32, s32);
-s32 func_800C2300_func_800CCDAC(s32, s32, s32, s32, s32, s32);
+s32 gameStepTextStream_func_800CCDAC(s32, s32, s32, s32, s32, s32);
 
 /* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
    shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
@@ -40,7 +40,7 @@ void func_800CC97C(void) {
 
 
 void func_800CC9E0(void) {
-    func_800C2300_func_800CC9E0(((s32*)&gameTextLayer0), 4, 0x14, 2, 12, 0);
+    gameStepTextStream_func_800CC9E0(((s32*)&gameTextLayer0), 4, 0x14, 2, 12, 0);
 }
 
 /* Converted wave175 w1 tranche 5: local typedefs/externs replaced by
@@ -56,7 +56,7 @@ void func_800CCA1C(void) {
 
 
 void func_800CCA80(void) {
-    func_800C2300_func_800CCA80(&gameTextLayer0, 4, 0x14, 2, 0xC, 0);
+    gameStepTextStream_func_800CCA80(&gameTextLayer0, 4, 0x14, 2, 0xC, 0);
 }
 
 /* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
@@ -74,7 +74,7 @@ void func_800CCABC(void) {
    shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
 
-void func_800CCB20(void){ func_800C2300_func_800CCB20(&gameTextLayer0,4,0x14,2,1,0); }
+void func_800CCB20(void){ gameStepTextStream_func_800CCB20(&gameTextLayer0,4,0x14,2,1,0); }
 
 /* Converted wave179 w1 tranche 9: local struct/extern views replaced
    by shared headers; unanchored/named fields via canonical unkXX or
@@ -92,7 +92,7 @@ void func_800CCB5C(void) {
 
 
 void func_800CCBC0(void) {
-    func_800C2300_func_800CCBC0(((char*)&gameTextLayer0), 4, 0x14, 2, 1, 0);
+    gameStepTextStream_func_800CCBC0(((char*)&gameTextLayer0), 4, 0x14, 2, 1, 0);
 }
 
 /* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
@@ -158,5 +158,5 @@ void func_800CCD38(void){ int v; if(D_8020C288==0) v=D_8020FFDC-9; else v=D_8020
 
 
 s32 func_800CCDAC(void) {
-    func_800C2300_func_800CCDAC(&gameTextLayer0, 4, 0x14, 2, 1, 0);
+    gameStepTextStream_func_800CCDAC(&gameTextLayer0, 4, 0x14, 2, 1, 0);
 }

@@ -11,12 +11,12 @@ extern s32 D_803659D0;
 extern s32 D_8035A7AC;
 extern char gameTextLayer0[];
 extern s32 D_8035A900[];
-extern u16 *D_802092B0;
+extern u16 *gameTextStreamPtr;
 void gameSetTextArchiveStream(char *, s32, s32, s32, s32);
-void func_800C2F50(char *, s32, s32, s32);
+void gameClearTextRect(char *, s32, s32, s32);
 void gameWaitFrames(s32);
 void func_80343D70(s32);
-s32 func_800C2300(char *, s32, s32, s32, s32, s32);
+s32 gameStepTextStream(char *, s32, s32, s32, s32, s32);
 void func_80340890(u16);
 typedef struct { s16 f0; u16 f2; } Arg;
 void func_8034071C(Arg arg) {
@@ -46,15 +46,15 @@ void func_8034071C(Arg arg) {
         break;
     }
     gameSetTextArchiveStream(gameTextLayer0, 4, 0x14, arg.f2, 4);
-    func_800C2F50(gameTextLayer0, 4, 0x14, 5);
+    gameClearTextRect(gameTextLayer0, 4, 0x14, 5);
     D_8035A900[5] = 1;
     while (1) {
         gameWaitFrames(1);
         func_80343D70(0);
-        if (func_800C2300(gameTextLayer0, 4, 0x14, 0, 4, 0) != 0) {
+        if (gameStepTextStream(gameTextLayer0, 4, 0x14, 0, 4, 0) != 0) {
             break;
         }
-        if (*D_802092B0 != 0xFFFB) {
+        if (*gameTextStreamPtr != 0xFFFB) {
             D_8035A900[5] = 1;
         } else {
             D_8035A900[5] = 0;

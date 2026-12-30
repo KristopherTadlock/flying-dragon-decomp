@@ -5,7 +5,7 @@ extern u16 D_80354D1C[];
 extern s32 D_8035EAF8[];
 extern s32 D_8035EB5C;
 extern s32 D_8035EBA4;
-void func_800C1F70(s32 *, s32, s32, s32, s32, s32, s32);
+void gameDrawTextOrTiles(s32 *, s32, s32, s32, s32, s32, s32);
 s32 func_80339D50(s32);
 s32 func_80339E00(s32, s32, s32);
 s32 func_8033A01C(s32, s32, s32);
@@ -47,25 +47,25 @@ void func_80335D3C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
         break;
     }
     idx = func_80339D50(total);
-    func_800C1F70(gameTextLayer0, 0x1A, 4, D_80354D1C[idx], 2, 2, 0);
+    gameDrawTextOrTiles(gameTextLayer0, 0x1A, 4, D_80354D1C[idx], 2, 2, 0);
     if (D_8035EAF8[0] != 0xFF) {
-        func_800C1F70(gameTextLayer0, 0xC, 6, D_8035EAF8[0] + 0xE000, 2, 1, 0);
+        gameDrawTextOrTiles(gameTextLayer0, 0xC, 6, D_8035EAF8[0] + 0xE000, 2, 1, 0);
     } else {
-        func_800C1F70(gameTextLayer0, 0xC, 6, 0x40A, 2, 2, 0);
+        gameDrawTextOrTiles(gameTextLayer0, 0xC, 6, 0x40A, 2, 2, 0);
     }
     if (D_8035EAF8[1] != 0xFF) {
-        func_800C1F70(gameTextLayer0, 0x11, 6, D_8035EAF8[1] + 0xE000, 2, 1, 0);
+        gameDrawTextOrTiles(gameTextLayer0, 0x11, 6, D_8035EAF8[1] + 0xE000, 2, 1, 0);
     } else {
-        func_800C1F70(gameTextLayer0, 0x11, 6, 0x40A, 2, 2, 0);
+        gameDrawTextOrTiles(gameTextLayer0, 0x11, 6, 0x40A, 2, 2, 0);
     }
     if (D_8035EAF8[2] != 0xFF) {
-        func_800C1F70(gameTextLayer0, 0x16, 6, D_8035EAF8[2] + 0xE000, 2, 1, 0);
+        gameDrawTextOrTiles(gameTextLayer0, 0x16, 6, D_8035EAF8[2] + 0xE000, 2, 1, 0);
     } else {
-        func_800C1F70(gameTextLayer0, 0x16, 6, 0x40A, 2, 2, 0);
+        gameDrawTextOrTiles(gameTextLayer0, 0x16, 6, 0x40A, 2, 2, 0);
     }
     if (D_8035EAF8[3] != 0xFF) {
-        func_800C1F70(gameTextLayer0, 0x1B, 6, D_8035EAF8[3] + 0xE000, 2, 1, 0);
+        gameDrawTextOrTiles(gameTextLayer0, 0x1B, 6, D_8035EAF8[3] + 0xE000, 2, 1, 0);
     } else {
-        func_800C1F70(gameTextLayer0, 0x1B, 6, 0x40A, 2, 2, 0);
+        gameDrawTextOrTiles(gameTextLayer0, 0x1B, 6, 0x40A, 2, 2, 0);
     }
 }

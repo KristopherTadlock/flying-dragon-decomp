@@ -7,24 +7,29 @@
 #include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
 
-s32 func_800C2FA0(s32 arg0, s32 arg1) {
+/* Blinking text cursor (wave191, tentative name): draws glyph
+ * 0xCA for 10 frames, blank (0xFFFA) for 10, at the
+ * gameTextRectTable[arg1] cursor position; returns 1 (and draws
+ * blank) when the pad bits in 8013F974 are pressed, 0 while
+ * blinking.  arg1 < 0 returns 1 immediately. */
+s32 gameDrawBlinkingCursor(s32 arg0, s32 arg1) {
     s32 a;
     s32 b;
     Struct_D_801295B8 buf;
     if (arg1 < 0) {
         return 1;
     }
-    a = (*((s32*)((char*)(((char*)&D_8012CF90+(arg1)*16))+0x8)));
-    b = (*((s32*)((char*)(((char*)&D_8012CF90+(arg1)*16))+0xC)));
+    a = (((Struct_D_8012CF90*)&gameTextRectTable)[arg1].cursor_x);
+    b = (((Struct_D_8012CF90*)&gameTextRectTable)[arg1].cursor_y);
     if ((*((s32*)&D_8013F974)) & 0xC000C000) {
         (*((u16*)((char*)(&(buf))))) = 0xFFFA;
         (*((u16*)((char*)(&(buf))+0x2))) = 0xFFFC;
         gameDrawGlyphStream(arg0, a, b, &(((u16*)((char*)(&(buf))))[0]));
         return 1;
     }
-    D_802092EC++;
-    D_802092EC %= 20;
-    if (D_802092EC < 10) {
+    gameTextBlinkCounter++;
+    gameTextBlinkCounter %= 20;
+    if (gameTextBlinkCounter < 10) {
         (*((u16*)((char*)(&(buf))))) = 0xCA;
         (*((u16*)((char*)(&(buf))+0x2))) = 0xFFFC;
         gameDrawGlyphStream(arg0, a, b, &(((u16*)((char*)(&(buf))))[0]));

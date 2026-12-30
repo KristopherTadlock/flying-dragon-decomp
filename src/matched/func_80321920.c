@@ -26,7 +26,7 @@ extern void func_800ABA5C(void);
 extern void func_800AC384(s32);
 extern void func_800ACA94(void);
 extern void func_800ADA54(s32 *);
-extern void func_800C1F70(s32 *, s32, s32, s32, s32, s32, s32);
+extern void gameDrawTextOrTiles(s32 *, s32, s32, s32, s32, s32, s32);
 extern void func_80321CB0(s32);
 extern void func_80321D50(void);
 extern void func_80322108(void);
@@ -39,15 +39,15 @@ s32 func_80321920(void) {
     func_80099650(0xC);
     func_8009F9A8(6);
     func_800ADA54(&gameTextLayer1);
-    func_800C1F70(&gameTextLayer0, 0xF, 2, 0x8181, 0, 0, 0);
+    gameDrawTextOrTiles(&gameTextLayer0, 0xF, 2, 0x8181, 0, 0, 0);
     func_80322108();
     if (D_8020AAA4 & 0x80) {
-        func_800C1F70(&gameTextLayer0, 0xC, 0xE, 0xA44, 4, 4, 0);
+        gameDrawTextOrTiles(&gameTextLayer0, 0xC, 0xE, 0xA44, 4, 4, 0);
     } else {
-        func_800C1F70(&gameTextLayer0, 0xC, 0xE, 0xA40, 4, 4, 0);
+        gameDrawTextOrTiles(&gameTextLayer0, 0xC, 0xE, 0xA40, 4, 4, 0);
     }
-    func_800C1F70(&gameTextLayer0, 0x10, 0xE, 0xA78, 4, 4, 0);
-    func_800C1F70(&gameTextLayer0, 0x14, 0xE, 0xB40, 8, 4, 0);
+    gameDrawTextOrTiles(&gameTextLayer0, 0x10, 0xE, 0xA78, 4, 4, 0);
+    gameDrawTextOrTiles(&gameTextLayer0, 0x14, 0xE, 0xB40, 8, 4, 0);
     func_80321D50();
     func_800AB9B4();
     D_802082A4 = D_802082BC = 1;
@@ -77,10 +77,10 @@ s32 func_80321920(void) {
             D_80122450.unkA = 0xF0;
             D_80122450.unkC = D_80122450.unkD = D_80122450.unkE = 0;
             D_80122450.unkF = 0xC0;
-            func_800C1F70(&gameTextLayer1, 0xC, 0x10, 0x80BE, 0, 0, 0);
+            gameDrawTextOrTiles(&gameTextLayer1, 0xC, 0x10, 0x80BE, 0, 0, 0);
             timer = 0;
-            func_800C1F70(&gameTextLayer1, 0x11, 0x12, 0x80BF, 0, 0, 0);
-            func_800C1F70(&gameTextLayer1, 0x11, 0x14, 0x80C0, 0, 0, 0);
+            gameDrawTextOrTiles(&gameTextLayer1, 0x11, 0x12, 0x80BF, 0, 0, 0);
+            gameDrawTextOrTiles(&gameTextLayer1, 0x11, 0x14, 0x80C0, 0, 0, 0);
             func_80321CB0(0);
             state++;
             break;

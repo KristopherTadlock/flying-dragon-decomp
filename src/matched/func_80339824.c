@@ -13,7 +13,7 @@ extern s32 D_8035EAF8;
 extern s32 D_8035EAFC;
 extern s32 D_8035EB00;
 extern s32 D_8035EB04;
-void func_800C1F70(s32 *, s32, s32, s32, s32, s32, s32 *);
+void gameDrawTextOrTiles(s32 *, s32, s32, s32, s32, s32, s32 *);
 void func_8033A944(s32, s32, s32, s32, s32, s32, s32);
 s32 func_8033A01C(s32, s32, s32);
 s32 func_80339D50(s32);
@@ -53,25 +53,25 @@ void func_80339824(void) {
     sum = func_8033A01C(1, D_8020FFE8 - 9, id1) + sum;
     sum = func_8033A01C(1, D_8020FFE8 - 9, id2) + sum;
     sum = func_8033A01C(1, D_8020FFE8 - 9, id3) + sum;
-    func_800C1F70(&gameTextLayer0, 0x13, 0x10, D_80354D1C[func_80339D50(sum)], 2, 2, 0);
+    gameDrawTextOrTiles(&gameTextLayer0, 0x13, 0x10, D_80354D1C[func_80339D50(sum)], 2, 2, 0);
     if (D_8035EAF8 != 0xFF) {
-        func_800C1F70(&gameTextLayer0, 0x17, 0x10, D_8035EAF8 + 0xE000, 2, 1, 0);
+        gameDrawTextOrTiles(&gameTextLayer0, 0x17, 0x10, D_8035EAF8 + 0xE000, 2, 1, 0);
     } else {
-        func_800C1F70(&gameTextLayer0, 0x17, 0x10, 0x40A, 2, 2, 0);
+        gameDrawTextOrTiles(&gameTextLayer0, 0x17, 0x10, 0x40A, 2, 2, 0);
     }
     if (D_8035EAFC != 0xFF) {
-        func_800C1F70(&gameTextLayer0, 0x1B, 0x10, D_8035EAFC + 0xE000, 2, 1, 0);
+        gameDrawTextOrTiles(&gameTextLayer0, 0x1B, 0x10, D_8035EAFC + 0xE000, 2, 1, 0);
     } else {
-        func_800C1F70(&gameTextLayer0, 0x1B, 0x10, 0x40A, 2, 2, 0);
+        gameDrawTextOrTiles(&gameTextLayer0, 0x1B, 0x10, 0x40A, 2, 2, 0);
     }
     if (D_8035EB00 != 0xFF) {
-        func_800C1F70(&gameTextLayer0, 0x1F, 0x10, D_8035EB00 + 0xE000, 2, 1, 0);
+        gameDrawTextOrTiles(&gameTextLayer0, 0x1F, 0x10, D_8035EB00 + 0xE000, 2, 1, 0);
     } else {
-        func_800C1F70(&gameTextLayer0, 0x1F, 0x10, 0x40A, 2, 2, 0);
+        gameDrawTextOrTiles(&gameTextLayer0, 0x1F, 0x10, 0x40A, 2, 2, 0);
     }
     if (D_8035EB04 != 0xFF) {
-        func_800C1F70(&gameTextLayer0, 0x23, 0x10, D_8035EB04 + 0xE000, 2, 1, 0);
+        gameDrawTextOrTiles(&gameTextLayer0, 0x23, 0x10, D_8035EB04 + 0xE000, 2, 1, 0);
     } else {
-        func_800C1F70(&gameTextLayer0, 0x23, 0x10, 0x40A, 2, 2, 0);
+        gameDrawTextOrTiles(&gameTextLayer0, 0x23, 0x10, 0x40A, 2, 2, 0);
     }
 }

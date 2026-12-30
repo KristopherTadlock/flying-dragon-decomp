@@ -20,7 +20,7 @@ void func_800C4EBC(int arg0, int arg1, int arg2) {
         gameWaitFrames(1);
         switch (state) {
         case 0:
-            if (func_800C2300(((char*)&gameTextLayer0), (*((s32*)((char*)(&D_8020A730)))), D_8020A734, D_8020A738, D_8020A73C, D_8020A740) != 0) {
+            if (gameStepTextStream(((char*)&gameTextLayer0), (*((s32*)((char*)(&D_8020A730)))), D_8020A734, D_8020A738, D_8020A73C, D_8020A740) != 0) {
                 state++;
             }
             break;

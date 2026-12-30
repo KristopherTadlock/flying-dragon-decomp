@@ -306,7 +306,13 @@
     "func_8031B510": "gameLoadTextureDescSlot",
     "func_8031CC5C": "gameOv1SettingsLoop",
     "func_80367E4C": "gameLoadOv0CellmapLayers",
-    "func_80368574": "gameLoadOv0LayerChunk"
+    "func_80368574": "gameLoadOv0LayerChunk",
+    "func_800A1C10": "gameLoadPlayerModels",
+    "func_800C1F70": "gameDrawTextOrTiles",
+    "func_800C2300": "gameStepTextStream",
+    "func_800C2F50": "gameClearTextRect",
+    "func_800C2FA0": "gameDrawBlinkingCursor",
+    "func_800C3080": "gameDrawGlyphDelayed"
   },
   "globals": {
     "D_80000300": "osTvType",
@@ -333,6 +339,16 @@
     "D_80208290": "gameTextLayer0",
     "D_802082A8": "gameTextLayer1",
     "D_802092E0": "gameTextCursorX",
-    "D_802092E4": "gameTextCursorY"
+    "D_802092E4": "gameTextCursorY",
+    "D_80127564": "gameLayerChunkTableA",
+    "D_801276A0": "gameLayerChunkTableB",
+    "D_8012A330": "gameModelChunkTableA",
+    "D_8012A5A8": "gameModelChunkTableB",
+    "D_8012CF90": "gameTextRectTable",
+    "D_8012D0E4": "gameTextArchiveTable",
+    "D_802092B0": "gameTextStreamPtr",
+    "D_802092B4": "gameTextStreamBase",
+    "D_802092E8": "gameTextGlyphDelay",
+    "D_802092EC": "gameTextBlinkCounter"
   }
 }

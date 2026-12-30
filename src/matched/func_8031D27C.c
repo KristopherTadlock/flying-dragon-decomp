@@ -4,7 +4,7 @@ extern s32 D_8035FA5C;
 extern s32 D_8035F3A8;
 extern s32 gameTextLayer0;
 extern u16 D_80352A38[];
-void func_800C1F70(s32 *, s32, s32, s32, s32, s32, s32);
+void gameDrawTextOrTiles(s32 *, s32, s32, s32, s32, s32, s32);
 void func_8031D27C(s32 a0) {
     if (a0 & 0x100) {
         D_8035FA5C = 0;
@@ -55,5 +55,5 @@ void func_8031D27C(s32 a0) {
             }
         }
     }
-    func_800C1F70(&gameTextLayer0, 20, 6, D_80352A38[D_8035F3A8], 0, 0, 0);
+    gameDrawTextOrTiles(&gameTextLayer0, 20, 6, D_80352A38[D_8035F3A8], 0, 0, 0);
 }

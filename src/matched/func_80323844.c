@@ -4,7 +4,7 @@ extern s32 D_8035FA34;
 extern s32 D_8035FA4C;
 extern s32 gameTextLayer0;
 void func_80323980(void);
-void func_800C1F70(s32 *, s32, s32, s32, s32, s32, s32);
+void gameDrawTextOrTiles(s32 *, s32, s32, s32, s32, s32, s32);
 void func_803247BC(s32);
 void func_803239E4(void);
 s32 func_80323AE4(void);
@@ -14,9 +14,9 @@ s32 func_80323844(void) {
         switch (D_8035FA4C) {
         case 0: func_80323980(); break;
         case 1:
-            func_800C1F70(&gameTextLayer0, 12, 13, 0x80B8, 0, 0, 0);
-            func_800C1F70(&gameTextLayer0, 12, 15, 0x80B9, 0, 0, 0);
-            func_800C1F70(&gameTextLayer0, 12, 17, 0x80BA, 0, 0, 0);
+            gameDrawTextOrTiles(&gameTextLayer0, 12, 13, 0x80B8, 0, 0, 0);
+            gameDrawTextOrTiles(&gameTextLayer0, 12, 15, 0x80B9, 0, 0, 0);
+            gameDrawTextOrTiles(&gameTextLayer0, 12, 17, 0x80BA, 0, 0, 0);
             func_803247BC(0);
             D_8035FA4C++;
             break;

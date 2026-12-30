@@ -123,6 +123,13 @@ void gameLoadTextureDescChunk(int arg0) {
 
 
 
+/* Screen setup (screen unidentified, wave191): called from
+ * func 800A2A18 mode 0 when 80129064[8016B444] is set.  Sets a
+ * func 8009BB2C mode from 8012A088, loads font + the tilemap at
+ * ROM 0x8C80A0 into 8016B4A0 (second layer only when
+ * !(8013FA0C & 1), overwriting the same layer), runs
+ * func 800A50C8(8016B444), installs per-frame callback
+ * func 800A51F8 in 8012905C and enables text layer 0. */
 void func_800A4F5C(void) {
     int n;
     if (D_8012A088 != 0) {
@@ -147,12 +154,12 @@ void func_800A4F5C(void) {
    Exception-view casts where the canonical decl differs from the
    local view this function was matched with. */
 
-void func_800C1F70_func_800A50C8();
+void gameDrawTextOrTiles_func_800A50C8();
 void func_800A516C_func_800A50C8();
 void func_800A50C8_func_800A50C8(int arg0) {
     arg0 = D_80129114[arg0];
-    func_800C1F70_func_800A50C8(((char*)&gameTextLayer0), 0x16, 3, D_80129164[arg0], 0, 8, 0);
-    func_800C1F70_func_800A50C8(((char*)&gameTextLayer0), 5, 0x13, D_801291B0[arg0], 0, 8, 0);
+    gameDrawTextOrTiles_func_800A50C8(((char*)&gameTextLayer0), 0x16, 3, D_80129164[arg0], 0, 8, 0);
+    gameDrawTextOrTiles_func_800A50C8(((char*)&gameTextLayer0), 5, 0x13, D_801291B0[arg0], 0, 8, 0);
     func_800A516C_func_800A50C8(arg0);
 }
 

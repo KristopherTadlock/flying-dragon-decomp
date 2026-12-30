@@ -11,20 +11,20 @@ void gameLoadModelChunks(char *arg0, int arg1) {
     char *p;
     int start;
     int diff;
-    p = ((char*)&D_8012A330 + (arg1) * 8);
-    start = (*((s32*)((char*)(p))));
-    diff = (*((s32*)((char*)(p)+0x4))) - start;
+    p = ((char*)&gameModelChunkTableA + (arg1) * 8);
+    start = (((Struct_D_8012A330*)p)->start);
+    diff = (((Struct_D_8012A330*)p)->end) - start;
     if (diff != 0) {
-        (*((s32*)((char*)(arg0)+0x180))) = gameLzDecompress(start, 0, diff);
+        (((Struct_801224C0*)arg0)->model_chunk) = gameLzDecompress(start, 0, diff);
     } else {
-        (*((s32*)((char*)(arg0)+0x180))) = 0;
+        (((Struct_801224C0*)arg0)->model_chunk) = 0;
     }
-    (*((s32*)((char*)(arg0)+0x108))) = 0;
+    (((Struct_801224C0*)arg0)->model_archive) = 0;
     if (p < ((char*)&D_8012A3D8)) {
-        start = (*((s32*)((char*)(((char*)&D_8012A5A8+(arg1)*8)))));
-        diff = (*((s32*)((char*)(((char*)&D_8012A5A8+(arg1)*8))+0x4))) - start;
+        start = (((Struct_D_8012A5A8*)((char*)&gameModelChunkTableB+(arg1)*8))->start);
+        diff = (((Struct_D_8012A5A8*)((char*)&gameModelChunkTableB+(arg1)*8))->end) - start;
         if (diff != 0) {
-            (*((s32*)((char*)(arg0)+0x108))) = gameLzDecompress(start, 0, diff);
+            (((Struct_801224C0*)arg0)->model_archive) = gameLzDecompress(start, 0, diff);
         }
     }
 }

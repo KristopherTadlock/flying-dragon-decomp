@@ -6,7 +6,7 @@
 
 void gameWaitFrames(int);
 void gameUnloadFontChunk(void);
-int func_800C2300(int *, int, int, int, int, int);
+int gameStepTextStream(int *, int, int, int, int, int);
 void func_800C4D24(int, int);
 void func_800FF440(void);
 void func_800C4B54(int arg0, int arg1, int arg2) {
@@ -21,7 +21,7 @@ void func_800C4B54(int arg0, int arg1, int arg2) {
             } else {
                 gameWaitFrames(1);
             }
-            if (func_800C2300(&gameTextLayer0, D_8020A730, D_8020A734, D_8020A738, D_8020A73C, D_8020A740) != 0) {
+            if (gameStepTextStream(&gameTextLayer0, D_8020A730, D_8020A734, D_8020A738, D_8020A73C, D_8020A740) != 0) {
                 break;
             }
             if ((D_8020C038 == 0 ? D_8013F974 : D_8013F980) & 0x1000) {

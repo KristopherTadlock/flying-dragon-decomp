@@ -90,7 +90,7 @@ void func_800A0D60(void);                                       /* definition, 1
 void func_800A10B0(char*);                                      /* modal-prototype, 1 protos (0 unspecified); */
 void func_800A1760(s32);                                        /* definition, 0 protos (0 unspecified); */
 void func_800A1870(void);                                       /* definition, 1 protos (0 unspecified); */
-void func_800A1C10(s32);                                        /* definition, 0 protos (0 unspecified); */
+void gameLoadPlayerModels(s32);                                        /* definition, 0 protos (0 unspecified); */
 void func_800A1CF4(); /* wave180w3 v5: unspecified - dead-arg caller(s) x1 in converted set; was void func_800A1CF4(u8*); */
 void func_800A1EE4(void);                                       /* definition, 0 protos (0 unspecified); */
 void func_800A2180(s32, s32, s32, s32);                         /* modal-prototype, 5 protos (3 unspecified); */
@@ -403,16 +403,16 @@ s32 func_800C1870(char*,s32);  /* wave180w3 v2: definition-literal(converted); w
 void func_800C1A64(char*);  /* wave180w3 v2: definition-literal(converted); was void(void*) */
 s32 func_800C1AF0(char*);  /* wave180w3 v2: definition-literal(converted); was s32(void*) */
 void func_800C1BE4(Struct_8020FE80*);  /* wave180w3 v2: definition-literal(converted); was void(void*) */
-void func_800C1F70(s32, s32, s32, s32, s32, s32, s32*);         /* definition, 95 protos (6 unspecified); conflicts: arg-types; */
+void gameDrawTextOrTiles(s32, s32, s32, s32, s32, s32, s32*);         /* definition, 95 protos (6 unspecified); conflicts: arg-types; */
 s32 gameLoadTextArchiveStream(s32, s32);                                    /* definition, 3 protos (1 unspecified); conflicts: return-type,arg-count; */
 void gameSetTextArchiveStream(s32, s32, s32, s32, s32);                    /* definition, 19 protos (8 unspecified); conflicts: arg-types; */
-s32 func_800C2300(s32, s32, s32, s32, s32, s32);                /* definition, 17 protos (9 unspecified); conflicts: return-type,arg-types; */
+s32 gameStepTextStream(s32, s32, s32, s32, s32, s32);                /* definition, 17 protos (9 unspecified); conflicts: return-type,arg-types; */
 s32 func_800C2360(s32, s32, s32, s32, s32, s32);                /* modal-prototype, 2 protos (1 unspecified); */
 s32 gameCopyTextArchiveStream(u16*, s32, s32);                              /* definition, 1 protos (1 unspecified); */
 s32 func_800C2AB8(u16*);                                        /* definition, 0 protos (0 unspecified); */
-void func_800C2F50(s32, s32, s32, s32);                         /* definition, 2 protos (0 unspecified); conflicts: arg-types; */
-s32 func_800C2FA0(s32, s32);                                    /* definition, 0 protos (0 unspecified); */
-s32 func_800C3080(s32, u16, s32);                               /* definition, 0 protos (0 unspecified); */
+void gameClearTextRect(s32, s32, s32, s32);                         /* definition, 2 protos (0 unspecified); conflicts: arg-types; */
+s32 gameDrawBlinkingCursor(s32, s32);                                    /* definition, 0 protos (0 unspecified); */
+s32 gameDrawGlyphDelayed(s32, u16, s32);                               /* definition, 0 protos (0 unspecified); */
 s32 gameDrawGlyphAtCursor();                                            /* unspecified-only, 1 protos (1 unspecified); */
 s32 gameDrawNumberTiles();                                            /* unspecified-only, 1 protos (1 unspecified); */
 void func_800C3940(s32);                                        /* definition, 0 protos (0 unspecified); */

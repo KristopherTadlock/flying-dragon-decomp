@@ -10,10 +10,10 @@ void gameSpriteDescInit(char *s, int a1, int a2, short a3, short a4, short a5, u
     ((SpriteDesc *)s)->texture = (u8 *)a1;
     ((SpriteDesc *)s)->palette = (u16 *)a2;
     ((SpriteDesc *)s)->tex_width = a3;
-    ((SpriteDesc *)s)->unkA = a4;
-    ((SpriteDesc *)s)->unkC = a5;
-    ((SpriteDesc *)s)->unkE = a6;
-    ((SpriteDesc *)s)->unkF = a7;
-    ((SpriteDesc *)s)->unk10 = a8;
-    ((SpriteDesc *)s)->unk12 = a9;
+    ((SpriteDesc *)s)->width = a4;
+    ((SpriteDesc *)s)->height = a5;
+    ((SpriteDesc *)s)->format = a6;
+    ((SpriteDesc *)s)->texel_size = a7;
+    ((SpriteDesc *)s)->left = a8;
+    ((SpriteDesc *)s)->top = a9;
 }

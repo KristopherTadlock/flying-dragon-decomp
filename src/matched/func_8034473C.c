@@ -9,7 +9,7 @@ extern s32 D_80357B58[];
 void func_800AC384(s32);
 void func_800A1CF4(volatile s32 *);
 void gameTilemapFillRect(s32 *, s32, s32, s32, s32, s32);
-void func_800C1F70(s32 *, s32, s32, s32, s32, s32, s32);
+void gameDrawTextOrTiles(s32 *, s32, s32, s32, s32, s32, s32);
 void func_8034473C(void) {
     if (D_8035FAD8 == 0 && (D_8013F97C & 0x03000300)) {
         func_800AC384(0x1F);
@@ -24,5 +24,5 @@ void func_8034473C(void) {
         func_800A1CF4(D_8020FE80);
     }
     gameTilemapFillRect(&gameTextLayer0, 12, 19, 18, 2, 0xFFFF);
-    func_800C1F70(&gameTextLayer0, 12, 19, D_80357B58[D_8035FAE0], 0, 0, 0);
+    gameDrawTextOrTiles(&gameTextLayer0, 12, 19, D_80357B58[D_8035FAE0], 0, 0, 0);
 }

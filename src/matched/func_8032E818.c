@@ -20,7 +20,7 @@ extern void func_80333D80(void);
 extern void func_8009B2A4(s32, s32);
 extern void func_803326B0(void);
 extern void gameTilemapFillRect(char *, s32, s32, s32, s32, s32);
-extern void func_800C1F70(char *, s32, s32, s32, s32, s32, s32);
+extern void gameDrawTextOrTiles(char *, s32, s32, s32, s32, s32, s32);
 extern void func_800AC384(s32);
 void func_8032E818(s32 arg0, s16 arg1) {
     s32 *state;
@@ -47,9 +47,9 @@ void func_8032E818(s32 arg0, s16 arg1) {
         break;
     case 2:
         gameTilemapFillRect(gameTextLayer0, 4, 5, 0x22, 4, 0xFFFF);
-        func_800C1F70(gameTextLayer0, 4, 5, 0x803A, 0, 3, 0);
+        gameDrawTextOrTiles(gameTextLayer0, 4, 5, 0x803A, 0, 3, 0);
         gameTilemapFillRect(gameTextLayer0, 4, 0x17, 0x22, 4, 0xFFFF);
-        func_800C1F70(gameTextLayer0, 4, 0x17, 0x803A, 0, 3, 0);
+        gameDrawTextOrTiles(gameTextLayer0, 4, 0x17, 0x803A, 0, 3, 0);
         D_80122450 = 0;
         func_800AC384(0xB8);
         (*state)++;

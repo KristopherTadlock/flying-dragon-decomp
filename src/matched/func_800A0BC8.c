@@ -15,6 +15,12 @@ int gameClearSpriteQueue();
 int func_80098A80();
 int gameAllocSpritePools();
 int func_800A0D60();
+/* Screen setup (screen unidentified, wave191): font chunk plus the
+ * 3-layer tilemap at ROM 0x91EE20 into layers 8016B170/B188/B1A0,
+ * layer chunks B[0x1F]/B[0x20] into 8016B340/B358, sprite queue
+ * cleared, draw callback func 800A0D60 registered, sprite pools
+ * allocated (0xFA0 descs / 0xC8 queue).  Only caller found:
+ * ov1 func 80340654. */
 void func_800A0BC8(void) {
     int v;
     func_80122300();

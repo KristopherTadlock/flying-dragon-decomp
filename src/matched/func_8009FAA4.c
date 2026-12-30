@@ -11,7 +11,7 @@
 
 int gameLoadLayerChunkA(int arg0, int arg1) {
     int temp;
-    temp = gameLzDecompress(((Struct_D_80127564*)&D_80127564)[arg0].unk0, 0, ((Struct_D_80127564*)&D_80127564)[arg0].unk4 - ((Struct_D_80127564*)&D_80127564)[arg0].unk0);
+    temp = gameLzDecompress(((Struct_D_80127564*)&gameLayerChunkTableA)[arg0].start, 0, ((Struct_D_80127564*)&gameLayerChunkTableA)[arg0].end - ((Struct_D_80127564*)&gameLayerChunkTableA)[arg0].start);
     gameTilemapLayerInit(arg1, temp, 0, 0, D_80122420, D_80122424, 0, 0, 0x400, 0x400);
     return temp;
 }

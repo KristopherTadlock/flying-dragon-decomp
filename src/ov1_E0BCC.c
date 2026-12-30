@@ -45,14 +45,14 @@ void func_8034CEDC(void) {
 
 
 extern s32 gameTextLayer0_func_8034CF94;
-void func_800C1F70_func_8034CF94(s32 *, s32, s32, s32, s32, s32, s32);
+void gameDrawTextOrTiles_func_8034CF94(s32 *, s32, s32, s32, s32, s32, s32);
 void func_8034CF94(void) {
-    func_800C1F70_func_8034CF94(&gameTextLayer0_func_8034CF94, 11, 5, 0x819F, 0, 0, 0x9000);
-    func_800C1F70_func_8034CF94(&gameTextLayer0_func_8034CF94, 13, 5, 0x819B, 0, 0, 0x7000);
-    func_800C1F70_func_8034CF94(&gameTextLayer0_func_8034CF94, 25, 5, 0x819F, 0, 0, 0x9000);
-    func_800C1F70_func_8034CF94(&gameTextLayer0_func_8034CF94, 14, 8, 0x819C, 0, 0, 0x7000);
-    func_800C1F70_func_8034CF94(&gameTextLayer0_func_8034CF94, 18, 10, 0x819D, 0, 0, 0x7000);
-    func_800C1F70_func_8034CF94(&gameTextLayer0_func_8034CF94, 5, 14, 0x811D, 0, 0, 0x7000);
+    gameDrawTextOrTiles_func_8034CF94(&gameTextLayer0_func_8034CF94, 11, 5, 0x819F, 0, 0, 0x9000);
+    gameDrawTextOrTiles_func_8034CF94(&gameTextLayer0_func_8034CF94, 13, 5, 0x819B, 0, 0, 0x7000);
+    gameDrawTextOrTiles_func_8034CF94(&gameTextLayer0_func_8034CF94, 25, 5, 0x819F, 0, 0, 0x9000);
+    gameDrawTextOrTiles_func_8034CF94(&gameTextLayer0_func_8034CF94, 14, 8, 0x819C, 0, 0, 0x7000);
+    gameDrawTextOrTiles_func_8034CF94(&gameTextLayer0_func_8034CF94, 18, 10, 0x819D, 0, 0, 0x7000);
+    gameDrawTextOrTiles_func_8034CF94(&gameTextLayer0_func_8034CF94, 5, 14, 0x811D, 0, 0, 0x7000);
 }
 
 

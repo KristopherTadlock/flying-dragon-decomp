@@ -92,8 +92,8 @@ extern s32 D_80123128;                              /* 1 decls; */
 extern s32 D_8012312C;                              /* 9 decls; */
 extern s32 D_80123134;                              /* 13 decls; */
 extern u8 D_80123138;                               /* 3 decls; conflicts: width; */
-extern Struct_D_80127564 D_80127564;                /* 2 decls; conflicts: struct-vs-scalar/array-view; */
-extern s32 D_801276A0[][2];                         /* 1 decls; */
+extern Struct_D_80127564 gameLayerChunkTableA;                /* 2 decls; conflicts: struct-vs-scalar/array-view; */
+extern s32 gameLayerChunkTableB[][2];                         /* 1 decls; */
 extern char D_80128018[];                           /* 1 decls; */
 extern Struct_D_801288C4 D_801288C4;                /* 1 decls; */
 extern u8 D_80128B14[];                             /* 1 decls; */
@@ -146,9 +146,9 @@ extern u8 D_8012A15C[];                             /* 1 decls; */
 extern Struct_D_8012A160 D_8012A160;                /* 1 decls; */
 extern s32 D_8012A2C8[];                            /* 1 decls; */
 extern s16 D_8012A324[];                            /* 1 decls; */
-extern Struct_D_8012A330 D_8012A330;                /* 1 decls; */
+extern Struct_D_8012A330 gameModelChunkTableA;                /* 1 decls; */
 extern Struct_D_8012A3D8 D_8012A3D8;                /* 1 decls; */
-extern Struct_D_8012A5A8 D_8012A5A8;                /* 1 decls; */
+extern Struct_D_8012A5A8 gameModelChunkTableB;                /* 1 decls; */
 extern Struct_D_8012A650 D_8012A650;                /* 1 decls; */
 extern Struct_D_8012A788 D_8012A788;                /* 1 decls; */
 extern Struct_D_8012A820 D_8012A820;                /* 1 decls; */
@@ -228,8 +228,8 @@ extern s32 D_8012CF24;                              /* 1 decls; */
 extern char D_8012CF30[];                           /* 1 decls; */
 extern char D_8012CF3C;                             /* 1 decls; */
 extern Struct_D_8012CF48 D_8012CF48;                /* 1 decls; */
-extern Struct_D_8012CF90 D_8012CF90;                /* 2 decls; */
-extern Struct_D_8012D0E4 D_8012D0E4;                /* 1 decls; */
+extern Struct_D_8012CF90 gameTextRectTable;                /* 2 decls; */
+extern Struct_D_8012D0E4 gameTextArchiveTable;                /* 1 decls; */
 extern s32 D_8012D144[];                            /* 1 decls; */
 extern u16 *D_8012D9C8[];                           /* 1 decls; */
 extern u8 D_8012DA4C[][4];                          /* 1 decls; */
@@ -753,13 +753,13 @@ extern u8 D_80209280[];                             /* 2 decls; */
 extern s32 D_80209290[];                            /* 3 decls; */
 extern Struct_D_80209298 *D_80209298;               /* 1 decls; */
 extern void *D_802092A0;                            /* 1 decls; */
-extern void *D_802092B0;                            /* 3 decls; conflicts: pointer-vs-value; */
-extern s32 D_802092B4;                              /* 3 decls; conflicts: pointer-vs-value; */
+extern void *gameTextStreamPtr;                            /* 3 decls; conflicts: pointer-vs-value; */
+extern s32 gameTextStreamBase;                              /* 3 decls; conflicts: pointer-vs-value; */
 extern s32 D_802092B8;                              /* 2 decls; */
 extern s32 gameTextCursorX;                              /* 2 decls; */
 extern s32 gameTextCursorY;                              /* 2 decls; */
-extern s32 D_802092E8;                              /* 3 decls; */
-extern s32 D_802092EC;                              /* 3 decls; */
+extern s32 gameTextGlyphDelay;                              /* 3 decls; */
+extern s32 gameTextBlinkCounter;                              /* 3 decls; */
 extern s32 *D_802092F0;                             /* 1 decls; */
 extern s32 D_802092F4;                              /* 1 decls; */
 extern s32 D_802092F8;                              /* 1 decls; */

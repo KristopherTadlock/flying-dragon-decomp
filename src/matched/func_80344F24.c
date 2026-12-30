@@ -2,7 +2,7 @@ typedef int s32;
 extern char gameTextLayer0[];
 extern s32 D_80357B30[];
 extern void gameTilemapFillRect(char *, s32, s32, s32, s32, s32);
-extern void func_800C1F70(char *, s32, s32, s32, s32, s32, s32);
+extern void gameDrawTextOrTiles(char *, s32, s32, s32, s32, s32, s32);
 void func_80344F24(s32 a0, s32 a1, s32 a2, s32 a3)
 {
     s32 x;
@@ -17,7 +17,7 @@ void func_80344F24(s32 a0, s32 a1, s32 a2, s32 a3)
         if (rem == 0 && a3 == 0 && i > 0) {
             break;
         }
-        func_800C1F70(gameTextLayer0, a0 + x, a1, D_80357B30[rem], 0, 0, 0);
+        gameDrawTextOrTiles(gameTextLayer0, a0 + x, a1, D_80357B30[rem], 0, 0, 0);
         x -= 2;
         i++;
     }

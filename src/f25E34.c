@@ -11,33 +11,33 @@ s32 gameWaitFrames_func_800BC344();
 s32 func_800AB910_func_800BC344(s32);
 s32 func_800AB9B4_func_800BC344(void);
 void gameSetTextArchiveStream_func_800BC344(s32, s32, s32, s32, s32);
-s32 func_800C2300_func_800BC3C4(s32, s32, s32, s32, s32, s32);
+s32 gameStepTextStream_func_800BC3C4(s32, s32, s32, s32, s32, s32);
 s32 func_800BB768_func_800BC400();
 s32 gameWaitFrames_func_800BC400();
 s32 func_800AB910_func_800BC400(s32);
 s32 func_800AB9B4_func_800BC400(void);
 void gameSetTextArchiveStream_func_800BC400(s32, s32, s32, s32, s32);
-s32 func_800C2300_func_800BC4B0(s32, s32, s32, s32, s32, s32);
+s32 gameStepTextStream_func_800BC4B0(s32, s32, s32, s32, s32, s32);
 s32 gameWaitFrames_func_800BC4EC();
 s32 func_800AB910_func_800BC4EC(s32);
 s32 func_800AB9B4_func_800BC4EC(void);
 void gameSetTextArchiveStream_func_800BC4EC(s32, s32, s32, s32, s32);
-s32 func_800C2300_func_800BC53C(s32, s32, s32, s32, s32, s32);
+s32 gameStepTextStream_func_800BC53C(s32, s32, s32, s32, s32, s32);
 s32 gameWaitFrames_func_800BC578();
 s32 func_800AB910_func_800BC578(s32);
 s32 func_800AB9B4_func_800BC578(void);
 void gameSetTextArchiveStream_func_800BC578(s32, s32, s32, s32, s32);
-s32 func_800C2300_func_800BC630(s32, s32, s32, s32, s32, s32);
+s32 gameStepTextStream_func_800BC630(s32, s32, s32, s32, s32, s32);
 s32 gameWaitFrames_func_800BC66C();
 s32 func_800AB910_func_800BC66C(s32);
 s32 func_800AB9B4_func_800BC66C(void);
 void gameSetTextArchiveStream_func_800BC66C(s32, s32, s32, s32, s32);
-s32 func_800C2300_func_800BC740(s32, s32, s32, s32, s32, s32);
+s32 gameStepTextStream_func_800BC740(s32, s32, s32, s32, s32, s32);
 s32 gameWaitFrames_func_800BC77C();
 s32 func_800AB910_func_800BC77C(s32);
 s32 func_800AB9B4_func_800BC77C(void);
 void gameSetTextArchiveStream_func_800BC77C(s32, s32, s32, s32, s32);
-s32 func_800C2300_func_800BC830(s32, s32, s32, s32, s32, s32);
+s32 gameStepTextStream_func_800BC830(s32, s32, s32, s32, s32, s32);
 s32 func_8009B2A4_func_800BC86C();
 s32 func_8009B2A4_func_800BD030();
 s32 func_800B95F0_func_800BD088(s32, s32);
@@ -401,7 +401,7 @@ void func_800BC344(void) {
 
 
 void func_800BC3C4(void) {
-    func_800C2300_func_800BC3C4(((char*)&gameTextLayer0), 4, 0x14, 2, 0xC, 0);
+    gameStepTextStream_func_800BC3C4(((char*)&gameTextLayer0), 4, 0x14, 2, 0xC, 0);
 }
 
 /* Converted wave179 w1 tranche 9: local struct/extern views replaced
@@ -431,7 +431,7 @@ void func_800BC400(void) {
 
 
 void func_800BC4B0(void) {
-    func_800C2300_func_800BC4B0(&gameTextLayer0, 4, 0x14, 2, 0xC, 0);
+    gameStepTextStream_func_800BC4B0(&gameTextLayer0, 4, 0x14, 2, 0xC, 0);
 }
 
 /* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
@@ -452,7 +452,7 @@ void func_800BC4EC(void) {
    shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
 
-void func_800BC53C(void) { func_800C2300_func_800BC53C(&gameTextLayer0, 4, 0x14, 2, 0xC, 0); }
+void func_800BC53C(void) { gameStepTextStream_func_800BC53C(&gameTextLayer0, 4, 0x14, 2, 0xC, 0); }
 
 /* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
    shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped).
@@ -485,7 +485,7 @@ void func_800BC578(void) {
 
 
 void func_800BC630(void) {
-    func_800C2300_func_800BC630(((s32*)&gameTextLayer0), 4, 0x14, 2, 1, 0);
+    gameStepTextStream_func_800BC630(((s32*)&gameTextLayer0), 4, 0x14, 2, 1, 0);
 }
 
 /* Converted wave175 w1 tranche 5: local typedefs/externs replaced by
@@ -518,7 +518,7 @@ void func_800BC66C(void) {
 
 
 void func_800BC740(void) {
-    func_800C2300_func_800BC740(&gameTextLayer0, 4, 0x14, 2, 1, 0);
+    gameStepTextStream_func_800BC740(&gameTextLayer0, 4, 0x14, 2, 1, 0);
 }
 
 /* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
@@ -541,7 +541,7 @@ void func_800BC77C(void) {
    shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
 
-void func_800BC830(void){ func_800C2300_func_800BC830(&gameTextLayer0,4,0x14,2,1,0); }
+void func_800BC830(void){ gameStepTextStream_func_800BC830(&gameTextLayer0,4,0x14,2,1,0); }
 
 /* Converted wave176 w1 tranche 6: local typedefs/externs replaced by
    shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */

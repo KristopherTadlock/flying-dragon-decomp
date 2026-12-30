@@ -11,7 +11,7 @@ extern s32 D_8013F97C;
 extern void func_800A0374(s32);
 extern void gameLoadOv0LayerChunk(s32, s32 *);
 extern void func_800ADA54(s32 *);
-extern void func_800C1F70(s32 *, s32, s32, s32, s32, s32, s32);
+extern void gameDrawTextOrTiles(s32 *, s32, s32, s32, s32, s32, s32);
 extern void gameDrawGlyphStream(s32 *, s32, s32, u16 *);
 extern void func_800995AC(s32, s32);
 extern void func_800AC384(s32);
@@ -27,14 +27,14 @@ s32 func_8036DA50(s32 arg0) {
     func_800ADA54(&gameTextLayer1);
     switch (arg0) {
     case 0:
-        func_800C1F70(&gameTextLayer1, 3, 1, 0x104, 0xE, 1, 0);
-        func_800C1F70(&gameTextLayer1, 3, 2, 0x118, 0xE, 1, 0);
-        func_800C1F70(&gameTextLayer1, 3, 3, 0x12C, 0xE, 1, 0);
+        gameDrawTextOrTiles(&gameTextLayer1, 3, 1, 0x104, 0xE, 1, 0);
+        gameDrawTextOrTiles(&gameTextLayer1, 3, 2, 0x118, 0xE, 1, 0);
+        gameDrawTextOrTiles(&gameTextLayer1, 3, 3, 0x12C, 0xE, 1, 0);
         break;
     case 1:
-        func_800C1F70(&gameTextLayer1, 3, 1, 0x140, 0xE, 1, 0);
-        func_800C1F70(&gameTextLayer1, 3, 2, 0x154, 0xE, 1, 0);
-        func_800C1F70(&gameTextLayer1, 3, 3, 0x168, 0xE, 1, 0);
+        gameDrawTextOrTiles(&gameTextLayer1, 3, 1, 0x140, 0xE, 1, 0);
+        gameDrawTextOrTiles(&gameTextLayer1, 3, 2, 0x154, 0xE, 1, 0);
+        gameDrawTextOrTiles(&gameTextLayer1, 3, 3, 0x168, 0xE, 1, 0);
         break;
     }
     gameDrawGlyphStream(&gameTextLayer0, 10, 10, &D_80373B44);

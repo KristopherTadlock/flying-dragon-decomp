@@ -159,6 +159,10 @@ int gameRomDmaRead(int a0, int a1, int a2) {
 s32 gameLzDecompress(s32, s32, s32);
 void gameTilemapLayerInit(char *, void *, s16, s16, s16, s16, s16, s16, s16, s16);
 
+/* Wave191: the func_800A5D14 D_80129298 != 4 counterpart of
+ * func_800973C4 (same D_8013FA10 layer, 1-layer 10x8 tilemap at
+ * ROM 0x637740); also called from func_800DB698/func_800E903C and
+ * unmatched asm.  Screen unidentified, name left alone. */
 #ifdef NON_MATCHING
 void func_80097248(void) {
     s32 loaded;
@@ -212,6 +216,10 @@ void func_8009732C(void) {
 
 int gameLzDecompress_func_800973C4(char *, int, int);
 void gameTilemapLayerInit_func_800973C4(char *, int, int, int, int, int, int, int, int, int);
+/* Layer load for func 800A5D14's 80129298 == 4 case (wave191):
+ * tilemap at ROM 0x8CD050 into layer 8013FA10, then the cellmap
+ * at ROM 0x8D1BD0 LZ-decompressed into that layer's cells;
+ * 8013FA24 = 1. */
 void func_800973C4_func_800973C4(void) {
     int v;
     if (&D_8013FA10) {} v = gameLzDecompress_func_800973C4(D_8CD050, 0, D_8D1210 - D_8CD050); gameTilemapLayerInit_func_800973C4(D_8013FA10, v, 0, 0, D_80122420, D_80122424, 0, 0, 0x400, 0x400); gameLzDecompress_func_800973C4(D_8D1BD0, *(*((s32**)&D_8013FA20)), D_8D1E20 - D_8D1BD0);

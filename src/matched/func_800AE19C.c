@@ -7,11 +7,11 @@
 
 
 Gfx *gameEmitQueuedSprites(Gfx *arg0, int arg1) {
-    Struct_D_80129F40 *p; int i; int u; int arg2;
-    p = gameSpriteQueue;
+    SpriteQueueEntry *p; int i; int u; int arg2;
+    p = (SpriteQueueEntry *)gameSpriteQueue;
     for (i = 0; i < (arg2 = gameSpriteQueueCount); i++, p++) {
-        u = (p->unk12 >> 2) & 0x3F;
-        if (u == arg1) arg0 = (Gfx *)gameEmitSpriteDraw((int)arg0, p->unk0, p->unk4, p->unk6, p->unk8, p->unkA, p->unkC, p->unkE, p->unk10, p->unk12, p->unk14, p->unk16);
+        u = (p->flags >> 2) & 0x3F;
+        if (u == arg1) arg0 = (Gfx *)gameEmitSpriteDraw((int)arg0, p->layer, p->x, p->y, p->width, p->height, p->left, p->top, p->palette_index, p->flags, p->scale_x, p->scale_y);
     }
     return arg0;
 }

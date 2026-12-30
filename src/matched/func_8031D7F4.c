@@ -2,7 +2,7 @@ typedef signed char s8;typedef unsigned char u8;typedef short s16;typedef unsign
 extern s32 gameTextLayer0;
 extern u16 D_80352A70[];
 extern s32 D_8035F8B0;
-void func_800C1F70(s32 *, s32, s32, s32, s32, s32, s32);
+void gameDrawTextOrTiles(s32 *, s32, s32, s32, s32, s32, s32);
 void func_8031D7F4(s32 arg0) {
     if (arg0 & 0x200) {
         if (D_8035F8B0 == 0) {
@@ -15,5 +15,5 @@ void func_8031D7F4(s32 arg0) {
             D_8035F8B0 = 3;
         }
     }
-    func_800C1F70(&gameTextLayer0, 0x13, 0xC, D_80352A70[D_8035F8B0], 0, 0, 0);
+    gameDrawTextOrTiles(&gameTextLayer0, 0x13, 0xC, D_80352A70[D_8035F8B0], 0, 0, 0);
 }

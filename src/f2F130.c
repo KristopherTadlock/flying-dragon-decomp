@@ -200,7 +200,7 @@ void func_800C4AA8(s32 arg0, s32 arg1) {
 
 void gameWaitFrames_func_800C4B54(int);
 void gameUnloadFontChunk_func_800C4B54(void);
-int func_800C2300_func_800C4B54(int *, int, int, int, int, int);
+int gameStepTextStream_func_800C4B54(int *, int, int, int, int, int);
 void func_800C4D24_func_800C4B54(int, int);
 void func_800FF440_func_800C4B54(void);
 void func_800C4B54_func_800C4B54(int arg0, int arg1, int arg2) {
@@ -215,7 +215,7 @@ void func_800C4B54_func_800C4B54(int arg0, int arg1, int arg2) {
             } else {
                 gameWaitFrames_func_800C4B54(1);
             }
-            if (func_800C2300_func_800C4B54(&gameTextLayer0, D_8020A730, D_8020A734, D_8020A738, D_8020A73C, D_8020A740) != 0) {
+            if (gameStepTextStream_func_800C4B54(&gameTextLayer0, D_8020A730, D_8020A734, D_8020A738, D_8020A73C, D_8020A740) != 0) {
                 break;
             }
             if ((D_8020C038 == 0 ? D_8013F974 : D_8013F980) & 0x1000) {
@@ -302,7 +302,7 @@ void func_800C4EBC(int arg0, int arg1, int arg2) {
         gameWaitFrames_func_800C4EBC(1);
         switch (state) {
         case 0:
-            if (func_800C2300(((char*)&gameTextLayer0), (*((s32*)((char*)(&D_8020A730)))), D_8020A734, D_8020A738, D_8020A73C, D_8020A740) != 0) {
+            if (gameStepTextStream(((char*)&gameTextLayer0), (*((s32*)((char*)(&D_8020A730)))), D_8020A734, D_8020A738, D_8020A73C, D_8020A740) != 0) {
                 state++;
             }
             break;

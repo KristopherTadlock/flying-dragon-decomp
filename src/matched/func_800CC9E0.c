@@ -9,5 +9,5 @@
 
 
 void func_800CC9E0(void) {
-    func_800C2300(((s32*)&gameTextLayer0), 4, 0x14, 2, 12, 0);
+    gameStepTextStream(((s32*)&gameTextLayer0), 4, 0x14, 2, 12, 0);
 }

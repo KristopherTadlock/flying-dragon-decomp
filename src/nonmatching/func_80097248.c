@@ -19,6 +19,10 @@
 s32 gameLzDecompress(s32, s32, s32);
 void gameTilemapLayerInit(char *, void *, s16, s16, s16, s16, s16, s16, s16, s16);
 
+/* Wave191: the func_800A5D14 D_80129298 != 4 counterpart of
+ * func_800973C4 (same D_8013FA10 layer, 1-layer 10x8 tilemap at
+ * ROM 0x637740); also called from func_800DB698/func_800E903C and
+ * unmatched asm.  Screen unidentified, name left alone. */
 #ifdef NON_MATCHING
 void func_80097248(void) {
     s32 loaded;

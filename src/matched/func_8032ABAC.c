@@ -9,7 +9,7 @@ extern s32 D_8035EB5C;
 void gameClearSpriteQueue(void);
 void func_800ADA54(s32 *);
 void gameLzDecompress(char *, s32, s32);
-void func_800C1F70(s32 *, s32, s32, s32, s32, s32, s32);
+void gameDrawTextOrTiles(s32 *, s32, s32, s32, s32, s32, s32);
 void func_803289C4(void);
 void func_803304F4(s32, s32);
 void func_80331BF8(s32);
@@ -17,15 +17,15 @@ void func_8033B754(s32);
 void func_8032ABAC(s32 arg0) {
     gameClearSpriteQueue();
     func_800ADA54(&gameTextLayer0); gameLzDecompress(D_8D7A00, *D_8016B320, D_8D7D10 - D_8D7A00);
-    func_800C1F70(&gameTextLayer0, 3, 10, 0x51E, 2, 2, 0);
-    func_800C1F70(&gameTextLayer0, 35, 10, 0x520, 2, 2, 0);
+    gameDrawTextOrTiles(&gameTextLayer0, 3, 10, 0x51E, 2, 2, 0);
+    gameDrawTextOrTiles(&gameTextLayer0, 35, 10, 0x520, 2, 2, 0);
     D_8016B36C = 1;
     func_803289C4();
-    func_800C1F70(&gameTextLayer0, 5, 10, 0x8161, 0, 0, 0x9000);
-    func_800C1F70(&gameTextLayer0, 5, 13, 0x232, 2, 2, 0);
-    func_800C1F70(&gameTextLayer0, 5, 15, 0x22A, 2, 2, 0);
-    func_800C1F70(&gameTextLayer0, 5, 17, 0x230, 2, 2, 0);
-    func_800C1F70(&gameTextLayer0, 5, 19, 0x230, 2, 2, 0);
+    gameDrawTextOrTiles(&gameTextLayer0, 5, 10, 0x8161, 0, 0, 0x9000);
+    gameDrawTextOrTiles(&gameTextLayer0, 5, 13, 0x232, 2, 2, 0);
+    gameDrawTextOrTiles(&gameTextLayer0, 5, 15, 0x22A, 2, 2, 0);
+    gameDrawTextOrTiles(&gameTextLayer0, 5, 17, 0x230, 2, 2, 0);
+    gameDrawTextOrTiles(&gameTextLayer0, 5, 19, 0x230, 2, 2, 0);
     if (D_8020C038 == 0) {
         func_803304F4(D_8035EB5C, 255);
     } else {

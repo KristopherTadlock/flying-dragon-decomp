@@ -10,7 +10,7 @@ s16* gameTilemapSetCell_func_800C1F70(Struct_D_801342CC*,s32,s32,u16);
 s32 func_800C2360_func_800C1F70(s32, s32, s32, s32, s32, s32);
 void func_801223E8_func_800C1F70(s32);
 s32 gameLoadTextArchiveStream_func_800C2270(s32, s32);
-void func_800C2F50_func_800C2270(s32, s32, s32, s32);
+void gameClearTextRect_func_800C2270(s32, s32, s32, s32);
 s32 func_800C2360_func_800C2300(s32, s32, s32, s32, s32, s32);
 void func_801223E8_func_800C2300(s32);
 s32 gameLoadTextArchiveStream_func_800C2A1C(s32, s32);
@@ -29,20 +29,26 @@ s32 gameDrawGlyphAtCursor_func_800C3080();
 
 
 
-void func_800C1F70(s32 a0, s32 a1, s32 a2, s32 a3, s32 arg4, s32 arg5, s32 *arg6) {
+/* Draw dispatch on a3's top nibble (wave191, tentative name):
+ * 0xC000 = text-archive stream (gameSetTextArchiveStream_func_800C1F70, step
+ * func 800C2360 once per frame until done, free the stream base);
+ * 0xE000 = gameDrawNumberTiles_func_800C1F70; a3 < 0x8000 = tile-rectangle fill
+ * via gameTilemapSetCell_func_800C1F70; otherwise copy the stream to 80209510
+ * and step it to completion.  (a1, a2) is the text cursor. */
+void gameDrawTextOrTiles(s32 a0, s32 a1, s32 a2, s32 a3, s32 arg4, s32 arg5, s32 *arg6) {
     s32 i;
     s32 j;
     s32 v0;
     D_802092F0 = D_802092F4 = arg6;
     if ((a3 & 0xF000) == 0xC000) {
         gameSetTextArchiveStream_func_800C1F70(a0, a1, a2, a3, arg5);
-        if (D_802092B4 == 0) {
+        if (gameTextStreamBase == 0) {
             return;
         }
         do {
             gameWaitFrames_func_800C1F70(1);
         } while (func_800C2360_func_800C1F70(a0, a1, a2, arg4, arg5, D_802092F4) == 0);
-        func_801223E8_func_800C1F70(D_802092B4);
+        func_801223E8_func_800C1F70(gameTextStreamBase);
     } else if ((a3 & 0xF000) == 0xE000) {
         a3 &= 0x1FFF;
         gameDrawNumberTiles_func_800C1F70(a0, a1, a2, a3, arg4, arg5, arg6);
@@ -58,9 +64,9 @@ void func_800C1F70(s32 a0, s32 a1, s32 a2, s32 a3, s32 arg4, s32 arg5, s32 *arg6
         D_80209510[v0] = 0xFFFC;
         gameTextCursorX = a1;
         gameTextCursorY = a2;
-        D_802092E8 = 0;
-        D_802092EC = 0;
-        D_802092B0 = D_80209510;
+        gameTextGlyphDelay = 0;
+        gameTextBlinkCounter = 0;
+        gameTextStreamPtr = D_80209510;
         do {
         } while (func_800C2360_func_800C1F70(a0, a1, a2, 0, -1, D_802092F4) == 0);
     }
@@ -73,12 +79,12 @@ void func_800C1F70(s32 a0, s32 a1, s32 a2, s32 a3, s32 arg4, s32 arg5, s32 *arg6
 int func_80122324_func_800C21BC(int); void gameRomDmaRead_func_800C21BC(int, int, int); void func_801223E8_func_800C21BC(int); int gameLzDecompress_func_800C21BC(int, int, int);
 int gameLoadTextArchiveStream_func_800C21BC(int a0, int a1) {
     int buf; Struct_D_8012D0E4 *e; int start; int size;
-    e = &(((Struct_D_8012D0E4*)&D_8012D0E4)[a0]); start = (e->unk0); size = (e->unk4) - start; buf = 0;
+    e = &(((Struct_D_8012D0E4*)&gameTextArchiveTable)[a0]); start = (e->start); size = (e->end) - start; buf = 0;
     if (size != 0) {
         buf = func_80122324_func_800C21BC(size);
         gameRomDmaRead_func_800C21BC(start, buf, size);
-        start = (*((s32*)((char*)(((Struct_D_8012D0E4 *)(buf + a1 * 8)))))) + (e->unk0);
-        size = (*((s32*)((char*)(((Struct_D_8012D0E4 *)(buf + a1 * 8)))+0x4)));
+        start = (((TextArchiveEntry *)(buf + a1 * 8))->offset) + (e->start);
+        size = (((TextArchiveEntry *)(buf + a1 * 8))->size);
         func_801223E8_func_800C21BC(buf);
         
         if (size != 0) buf = gameLzDecompress_func_800C21BC(start, 0, size);
@@ -93,13 +99,13 @@ int gameLoadTextArchiveStream_func_800C21BC(int a0, int a1) {
 void gameSetTextArchiveStream(int a,int b,int c,int d,int e){
 int v;
 v=gameLoadTextArchiveStream_func_800C2270(D_8012D144[e],d&0x3FFF);
-D_802092B0=D_802092B4=v;
+gameTextStreamPtr=gameTextStreamBase=v;
 gameTextCursorX=b;
 gameTextCursorY=c;
-D_802092E8=0;
-D_802092EC=0;
+gameTextGlyphDelay=0;
+gameTextBlinkCounter=0;
 D_802092B8=0;
-func_800C2F50_func_800C2270(a,b,c,e);
+gameClearTextRect_func_800C2270(a,b,c,e);
 }
 
 /* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
@@ -107,14 +113,17 @@ func_800C2F50_func_800C2270(a,b,c,e);
 
 
 
-int func_800C2300(int a, int b, int c, int d, int e, int f) {
+/* One step of the current text stream (wave191): no stream base
+ * counts as done; frees gameTextStreamBase when func 800C2360
+ * reports completion. */
+int gameStepTextStream(int a, int b, int c, int d, int e, int f) {
     int v;
-    if (!D_802092B4) {
+    if (!gameTextStreamBase) {
         return 1;
     }
     v = func_800C2360_func_800C2300(a, b, c, d, e, f);
     if (v) {
-        func_801223E8_func_800C2300(D_802092B4);
+        func_801223E8_func_800C2300(gameTextStreamBase);
     }
     return v;
 }
@@ -184,31 +193,37 @@ s32 gameLookupGlyphEntry(u16 *arg0, s32 arg1) {
    local view this function was matched with. */
 
 
-void func_800C2F50(int a,int b,int c,int d){if(d>=0){Struct_D_8012CF90*e=&(((Struct_D_8012CF90*)&D_8012CF90)[d]);int x=e->unk0;int y=e->unk4;if(x)gameTilemapFillRect_func_800C2F50(a,b,c,x,y,0xFFFF);}}
+/* Clear (fill 0xFFFF) the gameTextRectTable[d] w x h rect at (b, c) on layer a. */
+void gameClearTextRect(int a,int b,int c,int d){if(d>=0){Struct_D_8012CF90*e=&(((Struct_D_8012CF90*)&gameTextRectTable)[d]);int x=e->w;int y=e->h;if(x)gameTilemapFillRect_func_800C2F50(a,b,c,x,y,0xFFFF);}}
 
 /* Converted wave180 w1 tranche 10: local struct/extern views replaced
    by shared headers; unanchored/named fields via canonical unkXX or
    byte-offset exception views. Local prototypes kept. */
 
 
-s32 func_800C2FA0(s32 arg0, s32 arg1) {
+/* Blinking text cursor (wave191, tentative name): draws glyph
+ * 0xCA for 10 frames, blank (0xFFFA) for 10, at the
+ * gameTextRectTable[arg1] cursor position; returns 1 (and draws
+ * blank) when the pad bits in 8013F974 are pressed, 0 while
+ * blinking.  arg1 < 0 returns 1 immediately. */
+s32 gameDrawBlinkingCursor(s32 arg0, s32 arg1) {
     s32 a;
     s32 b;
     Struct_D_801295B8 buf;
     if (arg1 < 0) {
         return 1;
     }
-    a = (*((s32*)((char*)(((char*)&D_8012CF90+(arg1)*16))+0x8)));
-    b = (*((s32*)((char*)(((char*)&D_8012CF90+(arg1)*16))+0xC)));
+    a = (((Struct_D_8012CF90*)&gameTextRectTable)[arg1].cursor_x);
+    b = (((Struct_D_8012CF90*)&gameTextRectTable)[arg1].cursor_y);
     if ((*((s32*)&D_8013F974)) & 0xC000C000) {
         (*((u16*)((char*)(&(buf))))) = 0xFFFA;
         (*((u16*)((char*)(&(buf))+0x2))) = 0xFFFC;
         gameDrawGlyphStream_func_800C2FA0(arg0, a, b, &(((u16*)((char*)(&(buf))))[0]));
         return 1;
     }
-    D_802092EC++;
-    D_802092EC %= 20;
-    if (D_802092EC < 10) {
+    gameTextBlinkCounter++;
+    gameTextBlinkCounter %= 20;
+    if (gameTextBlinkCounter < 10) {
         (*((u16*)((char*)(&(buf))))) = 0xCA;
         (*((u16*)((char*)(&(buf))+0x2))) = 0xFFFC;
         gameDrawGlyphStream_func_800C2FA0(arg0, a, b, &(((u16*)((char*)(&(buf))))[0]));
@@ -225,16 +240,19 @@ s32 func_800C2FA0(s32 arg0, s32 arg1) {
 
 
 
-s32 func_800C3080(s32 arg0, u16 arg1, s32 arg2) {
+/* Delayed glyph draw (wave191): while gameTextGlyphDelay is
+ * nonzero, counts it down and returns 0; pad input clears the
+ * delay.  At zero, draws via gameDrawGlyphAtCursor_func_800C3080, returns 1. */
+s32 gameDrawGlyphDelayed(s32 arg0, u16 arg1, s32 arg2) {
     u32 x = arg1;
     if ((D_8013F974 & 0xC000C000) || ((D_8013F97C | D_8013F984) & 0xC000)) {
-        D_802092E8 = 0;
+        gameTextGlyphDelay = 0;
     }
-    if (D_802092E8 == 0) {
+    if (gameTextGlyphDelay == 0) {
         gameDrawGlyphAtCursor_func_800C3080(arg0, x, arg2);
         return 1;
     }
-    D_802092E8--;
+    gameTextGlyphDelay--;
     return 0;
 }
 

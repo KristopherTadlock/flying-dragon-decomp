@@ -13,6 +13,13 @@
 
 
 
+/* Screen setup (screen unidentified, wave191): func 800A2A18 mode 4
+ * (also func 800A3378).  Installs per-frame callback func 800A5CA4,
+ * loads func 800973C4 (80129298 == 4) or func 80097248, font, the
+ * texture_desc chunk at ROM 0x4D0370 into 8016B340 and the tilemap
+ * at ROM 0x89DEE0 into a fresh layer at 8016B4D8; text-layer
+ * enables and the optional 8016B4CC callback follow the mode
+ * globals. */
 void func_800A5D14(void) {
     int v;
     int start;

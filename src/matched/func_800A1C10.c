@@ -8,7 +8,12 @@
 
 
 
-void func_800A1C10(int arg0) {
+/* Load both players' model chunks (wave191, tentative name):
+ * for each of the two Struct_801224C0 player objects with
+ * unk0 != -1, loads its character overlay (func 8011D310 /
+ * func 8011D2B8 by unk2C2) and gameLoadModelChunks by character
+ * index unk4. */
+void gameLoadPlayerModels(int arg0) {
     Struct_801224C0 *p;
     int i;
     D_8013F868 = 0;

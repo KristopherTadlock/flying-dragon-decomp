@@ -16,14 +16,21 @@
 
 
 
+/* Screen setup (screen unidentified, wave191): font chunk, layer
+ * chunks A[0]/A[8020FED4+4]/A[8]/A[9] into 8016B1D0/B1B8/B1E8/
+ * B200; nonzero arg0 also LZ-decompresses A[arg0] as a cellmap into
+ * the A[0] layer's cells.  Sprite queue cleared, draw callback
+ * func 8009FD04 registered, sprite pools allocated (0xBB8/0x64).
+ * Callers: ov1 func 80321920 (arg0=6), func 8034503C (arg0=7) and
+ * unmatched ov1 asm. */
 void func_8009F9A8(int arg0) {
     int temp;
     func_80122300();
     gameLoadFontChunk();
     gameLoadLayerChunkA(0, &D_8016B1D0);
     if (arg0 != 0) {
-        temp = ((s32 (*)[2])&D_80127564)[arg0][1] - ((s32 (*)[2])&D_80127564)[arg0][0];
-        gameLzDecompress(((s32 (*)[2])&D_80127564)[arg0][0], *D_8016B1E0, temp);
+        temp = ((s32 (*)[2])&gameLayerChunkTableA)[arg0][1] - ((s32 (*)[2])&gameLayerChunkTableA)[arg0][0];
+        gameLzDecompress(((s32 (*)[2])&gameLayerChunkTableA)[arg0][0], *D_8016B1E0, temp);
     }
     gameLoadLayerChunkA(D_8020FED4 + 4, &D_8016B1B8);
     gameLoadLayerChunkA(8, &D_8016B1E8);

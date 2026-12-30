@@ -11,7 +11,7 @@ extern s32 func_800AB910(s32);
 extern s32 func_800AB9B4(void);
 extern s32 func_800AC384(u32);
 extern void gameSetTextArchiveStream(s32 *, s32, s32, s32, s32);
-extern s32 func_800C2300(s32 *, s32, s32, s32, s32, s32);
+extern s32 gameStepTextStream(s32 *, s32, s32, s32, s32, s32);
 extern void func_8033B754(s32);
 extern s32 func_8034BED0(void);
 s32 func_8034BB70(void) {
@@ -25,7 +25,7 @@ s32 func_8034BB70(void) {
         break;
     case 1:
         if (D_80209170 != 0xFF) {
-            result = func_800C2300(&gameTextLayer0, 4, 0x14, 2, 0xB, 0);
+            result = gameStepTextStream(&gameTextLayer0, 4, 0x14, 2, 0xB, 0);
         } else {
             result = 1;
         }
@@ -43,7 +43,7 @@ s32 func_8034BB70(void) {
         }
         break;
     case 2:
-        result = func_800C2300(&gameTextLayer0, 4, 0x14, 2, 0xB, 0);
+        result = gameStepTextStream(&gameTextLayer0, 4, 0x14, 2, 0xB, 0);
         break;
     case 3:
         result = 1;

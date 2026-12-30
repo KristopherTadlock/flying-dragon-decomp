@@ -16,8 +16,8 @@ extern s32 D_8013F984;
 void func_803405D8(void);
 void func_8034163C(s32);
 void func_803418AC(s32, s32);
-void func_800C2F50(char *, s32, s32, s32);
-void func_800C1F70(char *, s32, s32, s32, s32, s32, s32);
+void gameClearTextRect(char *, s32, s32, s32);
+void gameDrawTextOrTiles(char *, s32, s32, s32, s32, s32, s32);
 void func_80340890(u16);
 void gameWaitFrames(s32);
 void func_80343D70(s32);
@@ -34,9 +34,9 @@ s32 func_80341DD4(s32 *arg0, s32 *arg1, s32 arg2) {
     func_8034163C(arg2);
     code = idx + 0x28;
     func_803418AC(code, 0);
-    func_800C2F50(gameTextLayer0, 4, 0x14, 5);
+    gameClearTextRect(gameTextLayer0, 4, 0x14, 5);
     p = &D_80356748[idx];
-    func_800C1F70(gameTextLayer0, 4, 0x14, *p + 0x8000, 0, 4, 0);
+    gameDrawTextOrTiles(gameTextLayer0, 4, 0x14, *p + 0x8000, 0, 4, 0);
     func_80340890(*p);
     while (1) {
         gameWaitFrames(1);
@@ -78,8 +78,8 @@ s32 func_80341DD4(s32 *arg0, s32 *arg1, s32 arg2) {
             }
             *arg0 = D_803568D8[arg2][idx].f10;
             func_803418AC(code, 0);
-            func_800C2F50(gameTextLayer0, 4, 0x14, 5);
-            func_800C1F70(gameTextLayer0, 4, 0x14, D_80356748[idx] + 0x8000, 0, 4, 0);
+            gameClearTextRect(gameTextLayer0, 4, 0x14, 5);
+            gameDrawTextOrTiles(gameTextLayer0, 4, 0x14, D_80356748[idx] + 0x8000, 0, 4, 0);
             func_80340890(D_80356748[idx]);
         }
     }

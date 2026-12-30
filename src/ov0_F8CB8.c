@@ -333,7 +333,7 @@ extern u8 D_803758CC_func_80370938[];
 extern u8 D_803758F0_func_80370938[];
 void gameTilemapFillRect_func_80370938();
 void func_800ADBC8_func_80370938();
-void func_800C1F70_func_80370938();
+void gameDrawTextOrTiles_func_80370938();
 void func_80370938(S_func_80370938 *a0) {
     s32 i;
     Elem_func_80370938 *e;
@@ -363,7 +363,7 @@ void func_80370938(S_func_80370938 *a0) {
         } else if (e->f0 == 0xFD) {
             func_800ADBC8_func_80370938(gameTextLayer0_func_80370938, e->f8, e->f9, D_803758F0_func_80370938);
         } else {
-            func_800C1F70_func_80370938(gameTextLayer0_func_80370938, e->f8, e->f9, e->fA, e->fC, e->fD, e->fE);
+            gameDrawTextOrTiles_func_80370938(gameTextLayer0_func_80370938, e->f8, e->f9, e->fA, e->fC, e->fD, e->fE);
         }
     }
 }

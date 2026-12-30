@@ -10,7 +10,7 @@ extern void gameClearSpriteQueue(void);
 extern void func_80098A80(s32, s32);
 extern void gameWaitFrames(s32);
 extern void func_800A0374(s32);
-extern void func_800C1F70(char *, s32, s32, s32, s32, s32, s32);
+extern void gameDrawTextOrTiles(char *, s32, s32, s32, s32, s32, s32);
 extern void func_8033C7CC(s32);
 extern void func_8033BA70(char *, s32, s32);
 extern void func_8033B754(s32);
@@ -28,7 +28,7 @@ void func_8033C6E8(s32 a0)
     func_80098A80(0, 0);
     gameWaitFrames(1);
     func_800A0374(6);
-    func_800C1F70(gameTextLayer0, 4, 0x17, 0x8010, 0, 3, 0);
+    gameDrawTextOrTiles(gameTextLayer0, 4, 0x17, 0x8010, 0, 3, 0);
     func_8033C7CC(a0);
     func_8033BA70(D_8035651C, D_8035AD0C, 0);
     func_8033B754(0);

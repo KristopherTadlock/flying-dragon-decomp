@@ -9,11 +9,11 @@
 void gameSetTextArchiveStream(int a,int b,int c,int d,int e){
 int v;
 v=gameLoadTextArchiveStream(D_8012D144[e],d&0x3FFF);
-D_802092B0=D_802092B4=v;
+gameTextStreamPtr=gameTextStreamBase=v;
 gameTextCursorX=b;
 gameTextCursorY=c;
-D_802092E8=0;
-D_802092EC=0;
+gameTextGlyphDelay=0;
+gameTextBlinkCounter=0;
 D_802092B8=0;
-func_800C2F50(a,b,c,e);
+gameClearTextRect(a,b,c,e);
 }

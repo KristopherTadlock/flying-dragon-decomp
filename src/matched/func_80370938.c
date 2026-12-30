@@ -12,7 +12,7 @@ extern u8 D_803758CC[];
 extern u8 D_803758F0[];
 void gameTilemapFillRect();
 void func_800ADBC8();
-void func_800C1F70();
+void gameDrawTextOrTiles();
 void func_80370938(S *a0) {
     s32 i;
     Elem *e;
@@ -42,7 +42,7 @@ void func_80370938(S *a0) {
         } else if (e->f0 == 0xFD) {
             func_800ADBC8(gameTextLayer0, e->f8, e->f9, D_803758F0);
         } else {
-            func_800C1F70(gameTextLayer0, e->f8, e->f9, e->fA, e->fC, e->fD, e->fE);
+            gameDrawTextOrTiles(gameTextLayer0, e->f8, e->f9, e->fA, e->fC, e->fD, e->fE);
         }
     }
 }

@@ -151,14 +151,21 @@ void func_8009F9A0(void) {
 
 
 
+/* Screen setup (screen unidentified, wave191): font chunk, layer
+ * chunks A[0]/A[8020FED4+4]/A[8]/A[9] into 8016B1D0/B1B8/B1E8/
+ * B200; nonzero arg0 also LZ-decompresses A[arg0] as a cellmap into
+ * the A[0] layer's cells.  Sprite queue cleared, draw callback
+ * func 8009FD04 registered, sprite pools allocated (0xBB8/0x64).
+ * Callers: ov1 func 80321920 (arg0=6), func 8034503C (arg0=7) and
+ * unmatched ov1 asm. */
 void func_8009F9A8(int arg0) {
     int temp;
     func_80122300_func_8009F9A8();
     gameLoadFontChunk_func_8009F9A8();
     gameLoadLayerChunkA_func_8009F9A8(0, &D_8016B1D0);
     if (arg0 != 0) {
-        temp = ((s32 (*)[2])&D_80127564)[arg0][1] - ((s32 (*)[2])&D_80127564)[arg0][0];
-        gameLzDecompress_func_8009F9A8(((s32 (*)[2])&D_80127564)[arg0][0], *D_8016B1E0, temp);
+        temp = ((s32 (*)[2])&gameLayerChunkTableA)[arg0][1] - ((s32 (*)[2])&gameLayerChunkTableA)[arg0][0];
+        gameLzDecompress_func_8009F9A8(((s32 (*)[2])&gameLayerChunkTableA)[arg0][0], *D_8016B1E0, temp);
     }
     gameLoadLayerChunkA_func_8009F9A8(D_8020FED4 + 4, &D_8016B1B8);
     gameLoadLayerChunkA_func_8009F9A8(8, &D_8016B1E8);
@@ -180,7 +187,7 @@ void func_8009F9A8(int arg0) {
 
 int gameLoadLayerChunkA(int arg0, int arg1) {
     int temp;
-    temp = gameLzDecompress_func_8009FAA4(((Struct_D_80127564*)&D_80127564)[arg0].unk0, 0, ((Struct_D_80127564*)&D_80127564)[arg0].unk4 - ((Struct_D_80127564*)&D_80127564)[arg0].unk0);
+    temp = gameLzDecompress_func_8009FAA4(((Struct_D_80127564*)&gameLayerChunkTableA)[arg0].start, 0, ((Struct_D_80127564*)&gameLayerChunkTableA)[arg0].end - ((Struct_D_80127564*)&gameLayerChunkTableA)[arg0].start);
     gameTilemapLayerInit_func_8009FAA4(arg1, temp, 0, 0, D_80122420, D_80122424, 0, 0, 0x400, 0x400);
     return temp;
 }
@@ -356,7 +363,7 @@ void func_8009FD04_func_8009FD04(void) {
  * gameLoadFontChunk(), layer chunks 0 (&D_8016B310) and
  * 0x26 (&D_8016B328) via gameLoadLayerChunkB, zeroes
  * D_8012246C/D_80122470, sets D_80122474 = 0x18. If idx is
- * nonnegative, LZ-decompresses the D_801276A0[idx+1]
+ * nonnegative, LZ-decompresses the gameLayerChunkTableB[idx+1]
  * start/end pair into *D_8016B320. Then D_8016B36C = 0,
  * layer chunk A 5 (&D_8016B1B8), B 0x1F (&D_8016B340),
  * B 0x20 (&D_8016B358), D_8013F59C = 1, and
@@ -396,8 +403,8 @@ void func_800A0374(s32 idx) {
     D_80122470 = 0;
     D_80122474 = 0x18;
     if (idx >= 0) {
-        gameLzDecompress(D_801276A0[idx + 1][0], *D_8016B320,
-                         D_801276A0[idx + 1][1] - D_801276A0[idx + 1][0]);
+        gameLzDecompress(gameLayerChunkTableB[idx + 1][0], *D_8016B320,
+                         gameLayerChunkTableB[idx + 1][1] - gameLayerChunkTableB[idx + 1][0]);
     }
     D_8016B36C = 0;
     gameLoadLayerChunkA(5, (s32)&D_8016B1B8);
@@ -434,7 +441,7 @@ void func_800A0374(s32 idx) {
 
 int gameLoadLayerChunkB(int a0, int a1) {
     int v;
-    v = gameLzDecompress_func_800A056C(D_801276A0[a0][0], 0, D_801276A0[a0][1] - D_801276A0[a0][0]);
+    v = gameLzDecompress_func_800A056C(gameLayerChunkTableB[a0][0], 0, gameLayerChunkTableB[a0][1] - gameLayerChunkTableB[a0][0]);
     gameTilemapLayerInit_func_800A056C(a1, v, 0, 0, D_80122420, D_80122424, 0, 0, 0x400, 0x400);
     return v;
 }
@@ -534,6 +541,12 @@ int gameClearSpriteQueue_func_800A0BC8();
 int func_80098A80_func_800A0BC8();
 int gameAllocSpritePools_func_800A0BC8();
 int func_800A0D60_func_800A0BC8();
+/* Screen setup (screen unidentified, wave191): font chunk plus the
+ * 3-layer tilemap at ROM 0x91EE20 into layers 8016B170/B188/B1A0,
+ * layer chunks B[0x1F]/B[0x20] into 8016B340/B358, sprite queue
+ * cleared, draw callback func 800A0D60 registered, sprite pools
+ * allocated (0xFA0 descs / 0xC8 queue).  Only caller found:
+ * ov1 func 80340654. */
 void func_800A0BC8_func_800A0BC8(void) {
     int v;
     func_80122300_func_800A0BC8();

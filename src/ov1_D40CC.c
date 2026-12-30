@@ -130,10 +130,10 @@ void func_803402CC(void)
 extern s32 gameTextLayer0_func_803405D8[];
 extern s32 D_8020C038_func_803405D8;
 extern u16 D_8021106C_func_803405D8[];
-extern void func_800C1F70_func_803405D8(s32 *, s32, s32, s32, s32, s32, s32);
+extern void gameDrawTextOrTiles_func_803405D8(s32 *, s32, s32, s32, s32, s32, s32);
 extern void func_80343BB8_func_803405D8(s32 *, s32, s32, s32, s32, s32, s32);
 void func_803405D8(void) {
-    func_800C1F70_func_803405D8(gameTextLayer0_func_803405D8, 0x18, 0xE, 0x80F8, 0, 0, 0);
+    gameDrawTextOrTiles_func_803405D8(gameTextLayer0_func_803405D8, 0x18, 0xE, 0x80F8, 0, 0, 0);
     func_80343BB8_func_803405D8(gameTextLayer0_func_803405D8, 0x1F, 0xE, D_8021106C_func_803405D8[D_8020C038_func_803405D8], 4, 1, 0);
 }
 
@@ -191,12 +191,12 @@ extern s32 D_803659D0_func_8034071C;
 extern s32 D_8035A7AC_func_8034071C;
 extern char gameTextLayer0_func_8034071C[];
 extern s32 D_8035A900_func_8034071C[];
-extern u16 *D_802092B0_func_8034071C;
+extern u16 *gameTextStreamPtr_func_8034071C;
 void gameSetTextArchiveStream_func_8034071C(char *, s32, s32, s32, s32);
-void func_800C2F50_func_8034071C(char *, s32, s32, s32);
+void gameClearTextRect_func_8034071C(char *, s32, s32, s32);
 void gameWaitFrames_func_8034071C(s32);
 void func_80343D70_func_8034071C(s32);
-s32 func_800C2300(char *, s32, s32, s32, s32, s32);
+s32 gameStepTextStream(char *, s32, s32, s32, s32, s32);
 void func_80340890_func_8034071C(u16);
 typedef struct { s16 f0; u16 f2; } Arg_func_8034071C;
 void func_8034071C(Arg_func_8034071C arg) {
@@ -226,15 +226,15 @@ void func_8034071C(Arg_func_8034071C arg) {
         break;
     }
     gameSetTextArchiveStream_func_8034071C(gameTextLayer0_func_8034071C, 4, 0x14, arg.f2, 4);
-    func_800C2F50_func_8034071C(gameTextLayer0_func_8034071C, 4, 0x14, 5);
+    gameClearTextRect_func_8034071C(gameTextLayer0_func_8034071C, 4, 0x14, 5);
     D_8035A900_func_8034071C[5] = 1;
     while (1) {
         gameWaitFrames_func_8034071C(1);
         func_80343D70_func_8034071C(0);
-        if (func_800C2300(gameTextLayer0_func_8034071C, 4, 0x14, 0, 4, 0) != 0) {
+        if (gameStepTextStream(gameTextLayer0_func_8034071C, 4, 0x14, 0, 4, 0) != 0) {
             break;
         }
-        if (*D_802092B0_func_8034071C != 0xFFFB) {
+        if (*gameTextStreamPtr_func_8034071C != 0xFFFB) {
             D_8035A900_func_8034071C[5] = 1;
         } else {
             D_8035A900_func_8034071C[5] = 0;

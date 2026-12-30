@@ -9,7 +9,7 @@
 
 int gameLoadLayerChunkB(int a0, int a1) {
     int v;
-    v = gameLzDecompress(D_801276A0[a0][0], 0, D_801276A0[a0][1] - D_801276A0[a0][0]);
+    v = gameLzDecompress(gameLayerChunkTableB[a0][0], 0, gameLayerChunkTableB[a0][1] - gameLayerChunkTableB[a0][0]);
     gameTilemapLayerInit(a1, v, 0, 0, D_80122420, D_80122424, 0, 0, 0x400, 0x400);
     return v;
 }

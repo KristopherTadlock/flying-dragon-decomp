@@ -5,7 +5,7 @@ extern s32 D_80352AD4[];
 extern u16 D_80352AF4[];
 extern s32 D_8035FA18;
 extern s32 D_8035FA1C;
-extern void func_800C1F70(s32, s32, s32, s32, s32, s32, s32);
+extern void gameDrawTextOrTiles(s32, s32, s32, s32, s32, s32, s32);
 extern void func_8031E948(s32, s32);
 extern s32 D_8035F8B8[][2][9];
 void func_8031EC1C(s32 arg0, s32 arg1) {
@@ -26,7 +26,7 @@ void func_8031EC1C(s32 arg0, s32 arg1) {
     for (i = 0; i < 8; i++) {
         for (j = 0; j < 8; j++) {
             if (D_80352AD4[i] == D_8035F8B8[D_8020FED4][arg0][j]) {
-                func_800C1F70((s32)gameTextLayer0, sel, i * 2 + 0xA, D_80352AF4[j], 0, 0, 0);
+                gameDrawTextOrTiles((s32)gameTextLayer0, sel, i * 2 + 0xA, D_80352AF4[j], 0, 0, 0);
             }
         }
     }

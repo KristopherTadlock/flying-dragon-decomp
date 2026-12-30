@@ -49,7 +49,7 @@ extern u16 D_803755F0_func_8036F910[];
 extern u16 D_803755F8_func_8036F910[];
 extern s16 D_80375600_func_8036F910[];
 extern s16 D_80375608_func_8036F910[];
-extern void func_800C1F70_func_8036F910(s32 *, s32, s32, s32, s32, s32, s32);
+extern void gameDrawTextOrTiles_func_8036F910(s32 *, s32, s32, s32, s32, s32, s32);
 extern void gameDrawGlyphStream_func_8036F910(s32 *, s32, s32, u16 *);
 extern void func_80370938_func_8036F910(S_func_8036F910 *);
 extern void func_80370B40_func_8036F910(S_func_8036F910 *);
@@ -73,22 +73,22 @@ void func_8036F910(S_func_8036F910 *a0) {
     a0->unk62 = 12;
     D_802082A4_func_8036F910 = 0;
     if ((a0->unk24 & 2) == 0) {
-        func_800C1F70_func_8036F910(&gameTextLayer0_func_8036F910, 8, 4, 0x80C1, 0, 0, 0);
+        gameDrawTextOrTiles_func_8036F910(&gameTextLayer0_func_8036F910, 8, 4, 0x80C1, 0, 0, 0);
         if (D_8020C038_func_8036F910 == 0) {
             gameDrawGlyphStream_func_8036F910(&gameTextLayer0_func_8036F910, 8, 6, D_803755F0_func_8036F910);
         } else {
             gameDrawGlyphStream_func_8036F910(&gameTextLayer0_func_8036F910, 8, 6, D_803755F8_func_8036F910);
         }
     } else {
-        func_800C1F70_func_8036F910(&gameTextLayer0_func_8036F910, 8, 0x18, 0x80C6, 0, 0, 0);
+        gameDrawTextOrTiles_func_8036F910(&gameTextLayer0_func_8036F910, 8, 0x18, 0x80C6, 0, 0, 0);
         if (D_8020C038_func_8036F910 == 0) {
             gameDrawGlyphStream_func_8036F910(&gameTextLayer0_func_8036F910, 8, 4, D_803755F0_func_8036F910);
         } else {
             gameDrawGlyphStream_func_8036F910(&gameTextLayer0_func_8036F910, 8, 4, D_803755F8_func_8036F910);
         }
     }
-    func_800C1F70_func_8036F910(&gameTextLayer0_func_8036F910, 5, 0x1A, 0x8001, 0, 0, 0);
-    func_800C1F70_func_8036F910(&gameTextLayer0_func_8036F910, 0x16, 0x1A, 0x8000, 0, 0, 0);
+    gameDrawTextOrTiles_func_8036F910(&gameTextLayer0_func_8036F910, 5, 0x1A, 0x8001, 0, 0, 0);
+    gameDrawTextOrTiles_func_8036F910(&gameTextLayer0_func_8036F910, 0x16, 0x1A, 0x8000, 0, 0, 0);
     a0->unk30 = D_80375600_func_8036F910[a0->unk24];
     a0->unk32 = D_80375608_func_8036F910[a0->unk24];
     func_80370938_func_8036F910(a0);

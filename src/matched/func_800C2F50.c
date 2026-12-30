@@ -8,4 +8,5 @@
 #include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
 
-void func_800C2F50(int a,int b,int c,int d){if(d>=0){Struct_D_8012CF90*e=&(((Struct_D_8012CF90*)&D_8012CF90)[d]);int x=e->unk0;int y=e->unk4;if(x)gameTilemapFillRect(a,b,c,x,y,0xFFFF);}}
+/* Clear (fill 0xFFFF) the gameTextRectTable[d] w x h rect at (b, c) on layer a. */
+void gameClearTextRect(int a,int b,int c,int d){if(d>=0){Struct_D_8012CF90*e=&(((Struct_D_8012CF90*)&gameTextRectTable)[d]);int x=e->w;int y=e->h;if(x)gameTilemapFillRect(a,b,c,x,y,0xFFFF);}}

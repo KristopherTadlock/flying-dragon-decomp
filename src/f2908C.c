@@ -18,7 +18,7 @@ s32 gameWaitFrames_func_800BF7A8();
 s32 func_800AB910_func_800BF7A8(s32);
 s32 func_800AB9B4_func_800BF7A8(void);
 void gameSetTextArchiveStream_func_800BF7A8(s32, s32, s32, s32, s32);
-s32 func_800C2300_func_800BF84C(s32, s32, s32, s32, s32, s32);
+s32 gameStepTextStream_func_800BF84C(s32, s32, s32, s32, s32, s32);
 void func_800C0258_func_800C0130(void);
 void func_800C027C_func_800C0130(void);
 s32 func_8009B2A4_func_800C0130();
@@ -353,7 +353,7 @@ void func_800BF7A8(void) {
 int func_800BF84C(void) {
     int r = 0;
     if (D_80209184 == 0) {
-        r = func_800C2300_func_800BF84C(&gameTextLayer0, 4, 4, 2, 0xD, 0);
+        r = gameStepTextStream_func_800BF84C(&gameTextLayer0, 4, 4, 2, 0xD, 0);
     }
     if (r != 0) {
         D_80209184 = 1;

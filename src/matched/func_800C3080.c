@@ -7,15 +7,18 @@
 
 
 
-s32 func_800C3080(s32 arg0, u16 arg1, s32 arg2) {
+/* Delayed glyph draw (wave191): while gameTextGlyphDelay is
+ * nonzero, counts it down and returns 0; pad input clears the
+ * delay.  At zero, draws via gameDrawGlyphAtCursor, returns 1. */
+s32 gameDrawGlyphDelayed(s32 arg0, u16 arg1, s32 arg2) {
     u32 x = arg1;
     if ((D_8013F974 & 0xC000C000) || ((D_8013F97C | D_8013F984) & 0xC000)) {
-        D_802092E8 = 0;
+        gameTextGlyphDelay = 0;
     }
-    if (D_802092E8 == 0) {
+    if (gameTextGlyphDelay == 0) {
         gameDrawGlyphAtCursor(arg0, x, arg2);
         return 1;
     }
-    D_802092E8--;
+    gameTextGlyphDelay--;
     return 0;
 }

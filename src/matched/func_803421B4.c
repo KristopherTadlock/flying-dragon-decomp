@@ -3,7 +3,7 @@ struct B { u8 unk0; char pad[3]; s32 unk4; char pad2[4]; };
 struct A { s32 unk0; char pad[0x2C]; struct B unk30[1]; char pad2[0x4B0 - 0x30 - 0xC]; };
 extern char gameTextLayer0;
 void gameTilemapFillRect(char *, s32, s32, s32, s32, s32);
-void func_800C1F70(char *, s32, s32, s32, s32, s32, s32);
+void gameDrawTextOrTiles(char *, s32, s32, s32, s32, s32, s32);
 void func_80343BB8(char *, s32, s32, s32, s32, s32, s32);
 void func_803420C8(s32, s32, s32);
 void func_803421B4(struct A *arg0, s32 arg1, s32 arg2) {
@@ -14,7 +14,7 @@ void func_803421B4(struct A *arg0, s32 arg1, s32 arg2) {
   w = arg0[arg0->unk0].unk30[i].unk4;
   if (v != 0xFF) {
    gameTilemapFillRect(&gameTextLayer0, 4, y, 0x20, 2, 0xFFFF);
-   func_800C1F70(&gameTextLayer0, 4, y, v + 0x8000, 0, 5, 0);
+   gameDrawTextOrTiles(&gameTextLayer0, 4, y, v + 0x8000, 0, 5, 0);
    func_80343BB8(&gameTextLayer0, 0x20, y, w, 4, 1, 0);
   } else {
    gameTilemapFillRect(&gameTextLayer0, 4, y, 0x1D, 2, 0xFFFF);

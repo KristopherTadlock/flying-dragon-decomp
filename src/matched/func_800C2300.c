@@ -7,14 +7,17 @@
 
 
 
-int func_800C2300(int a, int b, int c, int d, int e, int f) {
+/* One step of the current text stream (wave191): no stream base
+ * counts as done; frees gameTextStreamBase when func 800C2360
+ * reports completion. */
+int gameStepTextStream(int a, int b, int c, int d, int e, int f) {
     int v;
-    if (!D_802092B4) {
+    if (!gameTextStreamBase) {
         return 1;
     }
     v = func_800C2360(a, b, c, d, e, f);
     if (v) {
-        func_801223E8(D_802092B4);
+        func_801223E8(gameTextStreamBase);
     }
     return v;
 }

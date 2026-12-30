@@ -438,3 +438,72 @@ and `make verify` byte-identical ROM
 (SHA-1 5472fe1dcaaacaecba8d1bed8eab4a2146e58665). Combined
 unchanged 1433/1862 C-matched (77.0%), 395192/843124 bytes
 (46.9%) + 39 asm-documented + 68 NON_MATCHING (integrated after tranche7).
+
+## Wave191 tranche 7
+
+6 more functions and 10 globals renamed, same mechanism as
+wave184/185/187/188/189/190 (`docs/renames.json` is the map, now
+313 functions + 35 globals; inventory/registries/piece filenames
+keep address names). All names are descriptive `game*` names, not
+claimed original; tentative where noted.
+
+Text stream: `func_800C1F70` -> `gameDrawTextOrTiles` (tentative;
+dispatch on the mode nibble: text-archive stream stepped per
+frame, number tiles, tile-rectangle fill, or copied stream),
+`func_800C2300` -> `gameStepTextStream` (steps `func_800C2360`,
+frees the stream base on completion), `func_800C2F50` ->
+`gameClearTextRect` (fills the table rect with `0xFFFF`),
+`func_800C2FA0` -> `gameDrawBlinkingCursor` (tentative; glyph
+`0xCA`/blank 10 frames each at the table cursor position, pad
+input ends it), `func_800C3080` -> `gameDrawGlyphDelayed`
+(counts `gameTextGlyphDelay` down before drawing at the cursor).
+`func_800A1C10` -> `gameLoadPlayerModels` (tentative; both
+player objects' character overlay + `gameLoadModelChunks`).
+
+Globals: `D_802092B0` -> `gameTextStreamPtr` (current glyph
+stream read pointer), `D_802092B4` -> `gameTextStreamBase`
+(owned stream base, freed on completion), `D_802092E8` ->
+`gameTextGlyphDelay`, `D_802092EC` -> `gameTextBlinkCounter`,
+`D_80127564`/`D_801276A0` -> `gameLayerChunkTableA`/`B` (the
+`gameLoadLayerChunkA`/`B` ROM-extent tables), `D_8012A330`/
+`D_8012A5A8` -> `gameModelChunkTableA`/`B` (tentative, the
+21-entry `gameLoadModelChunks` tables), `D_8012D0E4` ->
+`gameTextArchiveTable` (12 nested text archives), `D_8012CF90`
+-> `gameTextRectTable` (tentative; rect size + cursor position
+per text window).
+
+Screen-setup loaders left alone in wave190 were re-checked
+against callers and the tilemap inventory and still not renamed:
+no caller or chunk identifies the screen. Their proven behaviour
+is now documented at each definition instead (`func_800A0BC8`,
+`func_8009F9A8`, `func_800A4F5C`, `func_800A5D14`,
+`func_800973C4`, NON_MATCHING `func_80097248`).
+
+Struct fields: `SpriteDesc` remaining fields named
+(`width`/`height`/`format`/`texel_size`/`left`/`top` proven by
+the `gameQueueSpriteDraw` caller constants and the
+`gameEmitSpriteDraw` call site; `right`/`bottom` tentative,
+not written by `gameSpriteDescInit`), used by
+`gameSpriteDescInit`. New `SpriteQueueEntry` view of the
+`gameSpriteQueue` entries (`layer`/`x`/`y`/`width`/`height`/
+`left`/`top`/`palette_index`/`flags`/`scale_x`/`scale_y`),
+used by `gameQueueSpriteDraw`/`gameEmitQueuedSprites`; the
+generic `Struct_D_80129F40` stays for unrelated borrowers.
+Pair-table entries `Struct_D_80127564`/`Struct_D_8012A330`/
+`Struct_D_8012A5A8`/`Struct_D_8012CF48`/`Struct_D_8012D0E4`
+fields renamed `start`/`end` (ROM offsets), used by the layer,
+model, texture-desc and text-archive loaders; new
+`TextArchiveEntry` (`offset`/`size`) for the nested archive
+inner pairs in `gameLoadTextArchiveStream`.
+`Struct_D_8012CF90` fields renamed `w`/`h`/`cursor_x`/`cursor_y`.
+Player object `Struct_801224C0`: `unk180` -> `model_chunk` and
+the `+0x108` pad split out as `model_archive` (both tentative
+model/graphics, from `gameLoadModelChunks`; `model_archive` is
+the offset-table archive `func_800B103C` indexes), used by
+`gameLoadModelChunks` via inline casts.
+
+Verification (wave191): gen_src regenerated, `make split` clean,
+and `make verify` byte-identical ROM
+(SHA-1 5472fe1dcaaacaecba8d1bed8eab4a2146e58665). Combined
+unchanged 1433/1862 C-matched (77.0%), 395192/843124 bytes
+(46.9%) + 39 asm-documented + 78 NON_MATCHING (integrated after tranche8).
