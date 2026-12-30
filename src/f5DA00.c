@@ -110,7 +110,7 @@ extern s32 D_80130224[];
 
 #ifdef NON_MATCHING
 void func_800F3054(s32 idx, s32 slot) {
-    u8 *rec = D_8020FE80 + 1400 * D_8020C038 + 0x505E;
+    u8 *rec = (u8 *)&D_8020FE80 + 1400 * D_8020C038 + 0x505E;
     u8 key = D_8013023C[slot - 9];
     u8 *dst;
     s32 i;
@@ -121,7 +121,7 @@ void func_800F3054(s32 idx, s32 slot) {
         }
         rec += 0x38;
     }
-    dst = D_8020B780 + 1116 * idx;
+    dst = (u8 *)D_8020B780 + 1116 * idx;
     *(s32 *)(dst + 0x2F8) = D_80130224[slot];
     if (slot == 0x10) {
         *(s32 *)(dst + 0x420) = 0x1E;
@@ -382,16 +382,14 @@ void func_800F344C(void) {
  * then gameEndMatchEventLog(), func_800F4C64(),
  * D_8020C050 = 0, and func_800B4ADC() unless
  * D_8020FED8 == 1 and D_8020C104 == 0. Globals
- * gameFrameCount, D_801302A0, gamePadHeld, gamePad2Held and
- * D_8020C234 are absent from globals.h, local externs.
+ * D_801302A0 and D_8020C234 are absent from globals.h, local
+ * externs (gameFrameCount/gamePadHeld/gamePad2Held via globals.h).
  * Fields by offset.
  */
 
 #ifdef NON_MATCHING
 extern s32 gameFrameCount;
 extern s32 D_801302A0[];
-extern s32 gamePadHeld;
-extern s32 gamePad2Held;
 extern s32 D_8020C234;
 
 #define F3A18_SPECIAL(x)                                               \
