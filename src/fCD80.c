@@ -3,7 +3,7 @@
 #include "globals.h"
 #include "prototypes.h"
 s32 gameWaitFrames_func_800A278C();
-void func_80098E8C_func_800A278C();
+void gameResetScreenFadeAndRumble_func_800A278C();
 void func_800A52B0_func_800A278C(void);
 void osSetThreadPri_func_800A278C(Struct_D_80134320*, int);
 
@@ -24,7 +24,7 @@ void func_800A278C(s32 arg0) {
             gameWaitFrames_func_800A278C(D_8016B450);
             if (!(D_8016B458 & 1) && (gamePadPressed & 0x10001000)) {
                 if (arg0 != 0xB) {
-                    func_80098E8C_func_800A278C();
+                    gameResetScreenFadeAndRumble_func_800A278C();
                 }
                 D_8016B440 = D_8016B43E - D_8016B430 + 1;
                 D_8016B454 = D_8016B440;

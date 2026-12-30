@@ -158,7 +158,7 @@ s32 func_800B3578(void) {
    by shared headers; unanchored/named fields via canonical unkXX or
    byte-offset exception views. Local prototypes kept. */
 
-void func_80098E8C_func_800B35FC();
+void gameResetScreenFadeAndRumble_func_800B35FC();
 void osSetThreadPri_func_800B35FC();
 void func_800B6688_func_800B35FC();
 s32 func_800C8BE8_func_800B35FC();
@@ -171,7 +171,7 @@ void func_800C7D1C_func_800B35FC();
 void func_800FFA98_func_800B35FC();
 s32 func_800B35FC_func_800B35FC(s32 arg) {
     s32 ret;
-    func_80098E8C_func_800B35FC(arg);
+    gameResetScreenFadeAndRumble_func_800B35FC(arg);
     D_8016B514 = 0;
     D_80209048 = 1;
     osSetThreadPri_func_800B35FC(0, 0xF);

@@ -15,7 +15,7 @@
 void func_800A2A18(void) {
     int local;
     local = gameScreenFadeState;
-    func_80098E8C();
+    gameResetScreenFadeAndRumble();
     if (D_8016B44C == 1) {
         func_800A1870();
     } else {

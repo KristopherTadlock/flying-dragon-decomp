@@ -21,7 +21,7 @@ extern u8 D_8035EE00[][100];
 extern s32 D_803659AC;
 extern void gameWaitFrames(s32);
 extern void func_80098A80(s32, s32);
-extern void func_80098E8C(void);
+extern void gameResetScreenFadeAndRumble(void);
 extern void func_800A0374(s32);
 extern void gameLoadSequence(s32);
 extern void gameStartLoadedSequence(void);
@@ -40,7 +40,7 @@ extern void func_80349410(s32, s32, s32, s32);
 
 void func_80349AC0(s32 arg0, s32 arg1) {
     s32 i;
-    func_80098E8C();
+    gameResetScreenFadeAndRumble();
     gameClearSpriteQueue();
     func_80098A80(0, 0);
     gameWaitFrames(0);

@@ -38,7 +38,7 @@ s32 gameWaitFrames_func_800A9630();
 void func_80098A80_func_800A9630();
 s32 gameRand_func_800A9630(void);
 s32 gameSetScreenFadeState_func_800A9630(s32);
-void func_80098E8C_func_800A9630();
+void gameResetScreenFadeAndRumble_func_800A9630();
 void gameSetVideoMode_func_800A9630(s32, s32, f32, f32);
 void func_800A2180_func_800A9630(s32, s32, s32, s32);
 s32 gameLoadSequence_func_800A9630(s32);
@@ -750,7 +750,7 @@ void func_800A9384(void) {
  * (no prototype in include/prototypes.h)
  *
  * Round/fighter reset-and-wait for fighter idx (records of 0x2D8
- * bytes at D_801224C0): calls func_80098E8C(idx), func_800C8BE8 and
+ * bytes at D_801224C0): calls gameResetScreenFadeAndRumble(idx), func_800C8BE8 and
  * func_800A8830, zeroes the f32s at fighter+0x28/+0x20/+0x18 (the
  * latter two by copying +0x28, as in the asm), stores arg1 at
  * D_8020B784 + idx*0x45C, saves and sets -1 in the other fighter's
@@ -775,7 +775,7 @@ void func_800A9470(s32 idx, s16 arg1) {
     char *other = (char *)D_801224C0 + (idx ^ 1) * 0x2D8;
     s32 saved;
     char *obj;
-    func_80098E8C(idx);
+    gameResetScreenFadeAndRumble(idx);
     func_800C8BE8();
     func_800A8830();
     *(f32 *)(fighter + 0x28) = 0.0f;
@@ -863,7 +863,7 @@ void func_800A9630(s32 arg0) {
     }
     s0 = b->unk3A * 0x64 + s0;
     a2 = (((u8 *)&D_801224C0[arg0])[0x2C2] & 0xF) * 4;
-    func_80098E8C_func_800A9630();
+    gameResetScreenFadeAndRumble_func_800A9630();
     func_80098A80_func_800A9630(0, 0);
     gameLoadSequence_func_800A9630(0x32);
     gameWaitFrames_func_800A9630(1);

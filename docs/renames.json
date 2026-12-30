@@ -400,7 +400,12 @@
     "func_800ADBC8": "gameDrawTilemapStream",
     "func_800ADC70": "gameDrawTilemapNumber",
     "func_800AF450": "gameLoadTilemapLayer",
-    "func_800AF820": "gameFreeTilemapLayers"
+    "func_800AF820": "gameFreeTilemapLayers",
+    "func_80097248": "gameLoadPaletteCycleLayer",
+    "func_800972F4": "gameFreePaletteCycleLayer",
+    "func_8009732C": "gameCycleLayerPalette",
+    "func_800973C4": "gameLoadPaletteCycleLayerWithCellmap",
+    "func_80098E8C": "gameResetScreenFadeAndRumble"
   },
   "globals": {
     "D_80000300": "osTvType",
@@ -530,6 +535,9 @@
     "D_80129F30": "gameTilemapLayerSlot2",
     "D_80129F4C": "gameTilemapDigitTiles",
     "D_8016B500": "gameStaticTilemapLayer0",
-    "D_8016B530": "gameStaticTilemapLayer1"
+    "D_8016B530": "gameStaticTilemapLayer1",
+    "D_8013FA10": "gamePaletteCycleLayer",
+    "D_8013FA20": "gamePaletteCycleLayerDesc",
+    "D_8013FA24": "gamePaletteCycleState"
   }
 }

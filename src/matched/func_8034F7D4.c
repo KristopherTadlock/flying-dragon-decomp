@@ -3,7 +3,7 @@ typedef struct { char pad[0x4000]; } W;
 s32 gameWaitFrames();
 s32 gameLzDecompress();
 s32 gameSetScreenFadeState();
-s32 func_80098E8C();
+s32 gameResetScreenFadeAndRumble();
 s32 gamePlaySound();
 s32 gameClearTilemapLayer();
 s32 gameClearSpriteQueue();
@@ -38,7 +38,7 @@ void func_8034F7D4(void) {
     loc.a50 = (s32) &D_8DB3A0 - (s32) &D_8DB060;
 loop_1:
     if (loc.a64 != 0) {
-        func_80098E8C();
+        gameResetScreenFadeAndRumble();
     }
     gameClearSpriteQueue();
     gameClearTilemapLayer(&gameTextLayer0);

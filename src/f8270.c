@@ -354,10 +354,10 @@ void func_8009FD04_func_8009FD04(void) {
  * allocations cast on assignment, addresses cast to s32
  * for the chunk loaders, D_8013F694/D_8013F698 byte views
  * through casts); no global is redeclared.
- * func_80098E8C's header prototype is unspecified; the asm
+ * gameResetScreenFadeAndRumble's header prototype is unspecified; the asm
  * passes idx through in a0.
  *
- * Screen/setup sequence: func_80098E8C(idx),
+ * Screen/setup sequence: gameResetScreenFadeAndRumble(idx),
  * gameClearSpriteQueue(), gameHeapReset(), two 0x9C40
  * allocations via gameMalloc into D_8016B370/D_8016B374,
  * gameLoadFontChunk(), layer chunks 0 (&D_8016B310) and
@@ -391,7 +391,7 @@ void func_800A0374(s32 idx) {
     char *pal = D_8013F5A0;
     s32 i;
 
-    func_80098E8C(idx);
+    gameResetScreenFadeAndRumble(idx);
     gameClearSpriteQueue();
     gameHeapReset();
     D_8016B370 = (void *)gameMalloc(0x9C40);

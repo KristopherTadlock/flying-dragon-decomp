@@ -12,10 +12,10 @@ void gameWaitFrameCounterChange(); /* wave180w3 v5: unspecified - dead-arg calle
 s32 gameRomDmaRead(s32, s32, s32);                               /* definition, 4 protos (2 unspecified); conflicts: return-type,arg-types; */
 s32 gameLzDecompress(s32, s32, s32);                               /* modal-prototype, 24 protos (3 unspecified); conflicts: return-type,arg-types; */
 void func_80096B24(Struct_D_801288C4*,s32,Struct_8020FE80*);  /* wave180w3 v2: modal-literal(converted decls x1); was void(void*,s32,void*) */
-void func_80097248(); /* wave180w3 v5: unspecified - dead-arg caller(s) x1 in converted set; was void func_80097248(void); */
-void func_800972F4(void);                                       /* definition, 1 protos (0 unspecified); */
-void func_8009732C(void);                                       /* definition, 1 protos (0 unspecified); */
-void func_800973C4(void);                                       /* definition, 1 protos (0 unspecified); */
+void gameLoadPaletteCycleLayer(); /* wave180w3 v5: unspecified - dead-arg caller(s) x1 in converted set; was void gameLoadPaletteCycleLayer(void); */
+void gameFreePaletteCycleLayer(void);                                       /* definition, 1 protos (0 unspecified); */
+void gameCycleLayerPalette(void);                                       /* definition, 1 protos (0 unspecified); */
+void gameLoadPaletteCycleLayerWithCellmap(void);                                       /* definition, 1 protos (0 unspecified); */
 void gameComputeLightDirection(char*,s8*,u8*);  /* wave180w3 v2: definition-literal(converted); was void(void*,s8*,u8*) */
 void func_80097880(void);                                       /* modal-prototype, 3 protos (1 unspecified); conflicts: arg-count; */
 void func_80097A98(); /* wave180w3 v6: unspecified - caller arg-count variation in converted set */
@@ -31,7 +31,7 @@ s32 gameChancePercent(s32);                                         /* definitio
 void gameRemapPadButtons(s16*, s16*, s16*, s16*);                     /* definition, 1 protos (0 unspecified); conflicts: arg-types; */
 void func_80098E40(char*,s32,s32); /* wave180w3 v7: definition-literal (brace/semicolon layout missed by v2 parser) */
 s32 gameSetScreenFadeState(s32);                                         /* definition, 12 protos (4 unspecified); conflicts: return-type,arg-types; */
-void func_80098E8C(); /* wave180w3 v6: unspecified - caller arg-count variation in converted set */
+void gameResetScreenFadeAndRumble(); /* wave180w3 v6: unspecified - caller arg-count variation in converted set */
 void gameSetupOrthoProjection(void);                                       /* definition, 0 protos (0 unspecified); */
 void gameFadeInBlocking(s32, s32);                                   /* definition, 16 protos (1 unspecified); */
 void gameFadeOutBlocking(s32);                                        /* definition, 19 protos (2 unspecified); */

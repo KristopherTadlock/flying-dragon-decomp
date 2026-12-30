@@ -3,14 +3,14 @@
 #pragma GLOBAL_ASM("asm/nonmatchings/ov0/func_803659F0.s")
 
        
-extern s32 gameScreenFadeMode_func_803663D0; extern s32 D_8013FA24_func_803663D0; extern s32 D_802082C0_func_803663D0; extern s32 D_802082BC_func_803663D0; extern s32 D_802082A4_func_803663D0;
+extern s32 gameScreenFadeMode_func_803663D0; extern s32 gamePaletteCycleState_func_803663D0; extern s32 D_802082C0_func_803663D0; extern s32 D_802082BC_func_803663D0; extern s32 D_802082A4_func_803663D0;
 extern u8 D_8016B328_func_803663D0; extern u8 D_8012246C_func_803663D0; extern u8 D_80122470_func_803663D0; extern u8 D_80122474_func_803663D0;
 extern s32 D_80123134_func_803663D0; extern s32 D_8016B370_func_803663D0; extern s32 D_8016B374_func_803663D0;
 void func_80098A80_func_803663D0(); void func_80098AF0_func_803663D0(s32); void gameClearSpriteQueue_func_803663D0(void); void gameHeapReset_func_803663D0(void);
 void gameLoadOv0LayerChunk_func_803663D0(s32, void *); void gameLoadOv0CellmapLayers_func_803663D0(void); void func_80368600(void);
 void gameAllocSpritePools_func_803663D0(s32, s32, s32); s32 gameMalloc(s32); void gameLoadFontChunk_func_803663D0(void);
 void func_803663D0(void) {
-    D_802082A4_func_803663D0 = D_802082BC_func_803663D0 = D_802082C0_func_803663D0 = D_8013FA24_func_803663D0 = gameScreenFadeMode_func_803663D0 = 0;
+    D_802082A4_func_803663D0 = D_802082BC_func_803663D0 = D_802082C0_func_803663D0 = gamePaletteCycleState_func_803663D0 = gameScreenFadeMode_func_803663D0 = 0;
     func_80098A80_func_803663D0(0, 0, &D_802082C0_func_803663D0, &D_802082BC_func_803663D0);
     func_80098AF0_func_803663D0(0);
     gameClearSpriteQueue_func_803663D0();
@@ -31,7 +31,7 @@ void func_803663D0(void) {
 #pragma GLOBAL_ASM("asm/nonmatchings/ov0/func_803664C4.s")
 
        
-extern s32 gameScreenFadeMode_func_80366904; extern s32 D_8013FA24_func_80366904; extern s32 D_80372868_func_80366904; extern s32 D_80372864_func_80366904; extern s32 D_8037286C_func_80366904; extern s32 D_80372874_func_80366904;
+extern s32 gameScreenFadeMode_func_80366904; extern s32 gamePaletteCycleState_func_80366904; extern s32 D_80372868_func_80366904; extern s32 D_80372864_func_80366904; extern s32 D_8037286C_func_80366904; extern s32 D_80372874_func_80366904;
 extern s32 D_802082C0_func_80366904; extern s32 D_802082BC_func_80366904; extern s32 D_802082A4_func_80366904; extern s32 D_8016B338_func_80366904;
 extern u8 D_80375C80_func_80366904; extern u8 D_8012246C_func_80366904; extern u8 D_80122470_func_80366904; extern u8 D_80122474_func_80366904;
 extern s32 D_80123134_func_80366904; extern u32 D_80372860_func_80366904;
@@ -39,7 +39,7 @@ void func_80098A80_func_80366904(); void func_80098AF0_func_80366904(s32); void 
 void gameLoadOv0LayerChunk_func_80366904(s32, void *); void func_80368600_func_80366904(void);
 void gameFadeInBlocking_func_80366904(s32, s32); void gameWaitFrames_func_80366904(s32); void gameFadeOutBlocking_func_80366904(s32);
 void func_80366904(void) {
-    D_802082A4_func_80366904 = D_802082BC_func_80366904 = D_802082C0_func_80366904 = D_80372874_func_80366904 = D_8037286C_func_80366904 = D_80372864_func_80366904 = D_80372868_func_80366904 = D_8013FA24_func_80366904 = gameScreenFadeMode_func_80366904 = 0;
+    D_802082A4_func_80366904 = D_802082BC_func_80366904 = D_802082C0_func_80366904 = D_80372874_func_80366904 = D_8037286C_func_80366904 = D_80372864_func_80366904 = D_80372868_func_80366904 = gamePaletteCycleState_func_80366904 = gameScreenFadeMode_func_80366904 = 0;
     D_8016B338_func_80366904 = 0;
     func_80098A80_func_80366904(0, 0, &D_80372868_func_80366904, &D_80372864_func_80366904);
     func_80098AF0_func_80366904(0);

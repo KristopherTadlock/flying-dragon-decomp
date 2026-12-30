@@ -30,7 +30,7 @@ void func_800B2C98(void) {
     if (D_8020FEF0 < 2) {
         gameLoadIndexedTextureDesc(1);
         p = func_800C0A68(1);
-        func_80098E8C();
+        gameResetScreenFadeAndRumble();
         func_800C1A64((*((s32*)((char*)(p)+0x10))));
         hi = gameRand() % 5;
         (D_8013FCE8.unkC) = 0;
@@ -72,7 +72,7 @@ void func_800B2C98(void) {
         D_8013F96C = 0;
         func_800B37E4();
         D_801224A4 |= 0x80000000;
-        func_80098E8C();
+        gameResetScreenFadeAndRumble();
         gameWaitFrames(0);
         func_800C07EC(1);
     }

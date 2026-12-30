@@ -41,7 +41,7 @@ void func_800B3CD0_func_800B4FB8(s32, s32, s32, s32, s32);
 void func_800B44D0_func_800B5A34();
 void func_800B4FB8_func_800B5A34(s32);
 s32 func_80098AF0_func_800B5A34(s32);
-void func_80098E8C_func_800B5A34();
+void gameResetScreenFadeAndRumble_func_800B5A34();
 void gameSetVideoMode_func_800B5A34(s32, s32, f32, f32);
 void func_800A9384_func_800B5A34(void);
 void gameStopSequence_func_800B5A34(void);
@@ -595,7 +595,7 @@ void func_800B5A34(s32 arg0) {
                     D_8020C03C &= 0x7F;
                     func_800ACA94_func_800B5A34();
                     gameStopSequence_func_800B5A34();
-                    func_80098E8C_func_800B5A34();
+                    gameResetScreenFadeAndRumble_func_800B5A34();
                     if (D_8020FED4 == 0) {
                         gameSetVideoMode_func_800B5A34(0, 0, 1.0f, 1.0f);
                     }

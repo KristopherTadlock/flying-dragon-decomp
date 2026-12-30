@@ -52,7 +52,7 @@ void func_800A9630(s32 arg0) {
     }
     s0 = b->unk3A * 0x64 + s0;
     a2 = (((u8 *)&D_801224C0[arg0])[0x2C2] & 0xF) * 4;
-    func_80098E8C();
+    gameResetScreenFadeAndRumble();
     func_80098A80(0, 0);
     gameLoadSequence(0x32);
     gameWaitFrames(1);

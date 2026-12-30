@@ -947,3 +947,56 @@ draw-parameter blocks), `func_800AF3EC` (frees through
 `D_8016B544` (guards freeing slot 0, exact meaning unproven),
 the `D_80208330`/`D_80208344`/`D_80208358` draw-parameter
 blocks (field meanings not yet proven individually).
+
+## Wave198 tranche 14
+
+5 more functions and 3 globals renamed, same mechanism as
+wave184-197 (`docs/renames.json` is the map, now 406 functions +
+131 globals; inventory/registries/piece filenames keep address
+names). All names are descriptive `game*` names, not claimed
+original. Every name below is proven by the matched body, its
+matched callers, or the documented NON_MATCHING body read from
+the asm; no tentative names this tranche. Selection: the
+palette-cycling tilemap layer at `D_8013FA10` plus the screen
+fade/rumble reset its callers share. The screen that layer
+belongs to is still unidentified (wave190-192); these names claim
+only the mechanical behaviour, not the screen.
+
+Functions: `func_80097248` -> `gameLoadPaletteCycleLayer`
+(NON_MATCHING; guarded by `D_8012249C`, zeroes the overlay
+position and `D_80122464`, `gameLzDecompress`es the tilemap at
+ROM 0x637740 into `gamePaletteCycleLayer` via
+`gameTilemapLayerInit` at screen size with 0x400 extents, sets
+the cycle state to 1), `func_800973C4` ->
+`gameLoadPaletteCycleLayerWithCellmap` (the mode-4 variant in
+`func_800A5D14`: tilemap at ROM 0x8CD050 into the same layer,
+then the cellmap at ROM 0x8D1BD0 decompressed into the
+descriptor's cells, cycle state 1), `func_8009732C` ->
+`gameCycleLayerPalette` (swaps the descriptor palette's first
+16 colours with the 16-colour block at `state * 16`, advances
+the state, wrapping 0xE back to 1; `gameWaitFrames` calls it
+every frame while the state is 1..0xD), `func_800972F4` ->
+`gameFreePaletteCycleLayer` (when the state is nonzero, zeroes
+it and `gameFree`s the descriptor), `func_80098E8C` ->
+`gameResetScreenFadeAndRumble` (waits a frame, zeroes the
+overlay position and `D_80122464`, sets `gameScreenFadeState`
+to -1, `gameStopRumbleMotors`, waits a frame; called at screen
+transitions throughout the matched and overlay code).
+
+Globals: `D_8013FA10` -> `gamePaletteCycleLayer` (the 0x18-byte
+`TilemapLayer` both loaders initialise), `D_8013FA20` ->
+`gamePaletteCycleLayerDesc` (its +0x10 descriptor word: palette
+at +8 cycled by `gameCycleLayerPalette`, cells at +0 filled by
+the cellmap loader, freed by `gameFreePaletteCycleLayer`),
+`D_8013FA24` -> `gamePaletteCycleState` (its +0x14 word: 0 =
+disabled/freed, 1..0xD = palette cycle index advanced by
+`gameCycleLayerPalette`, 0xE = enabled with no cycling, set by
+`func_800A5D14` when the cycle is not wanted).
+
+Left alone: `D_80122464` (zeroed by both the loader and the
+reset, scaled into a model scale by `func_800B25BC`; exact
+meaning unproven), `D_8012249C` (guards the loader and the
+fade starters; exact meaning unproven), `func_80098A80`/
+`func_80098AF0` (callback setters, as wave195), the
+`func_800975C8`/`func_80097720` s16-quad adjusters (record type
+unproven; only asm caller `func_8009D6C4`).

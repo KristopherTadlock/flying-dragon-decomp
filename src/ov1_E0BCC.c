@@ -30,15 +30,15 @@ loop:
 
        
 extern s32 D_802082BC_func_8034CEDC; extern s32 D_802082C0_func_8034CEDC; extern s32 D_802082A4_func_8034CEDC;
-extern void func_80098E8C_func_8034CEDC(void); extern void gameClearSpriteQueue_func_8034CEDC(void);
+extern void gameResetScreenFadeAndRumble_func_8034CEDC(void); extern void gameClearSpriteQueue_func_8034CEDC(void);
 extern void func_80098A80_func_8034CEDC(s32, s32); extern void gameWaitFrames_func_8034CEDC(s32);
 extern void func_8034CF94_func_8034CEDC(void); extern void func_8034D094_func_8034CEDC(void);
 extern void func_800A59BC_func_8034CEDC(s32, s32, s32, s32, s32, void (*)(void), void (*)(void), s32, s32);
 void func_8034CEDC(void) {
-    func_80098E8C_func_8034CEDC(); D_802082A4_func_8034CEDC = D_802082BC_func_8034CEDC = 0; gameClearSpriteQueue_func_8034CEDC();
+    gameResetScreenFadeAndRumble_func_8034CEDC(); D_802082A4_func_8034CEDC = D_802082BC_func_8034CEDC = 0; gameClearSpriteQueue_func_8034CEDC();
     func_80098A80_func_8034CEDC(0, 0); gameWaitFrames_func_8034CEDC(0);
     func_800A59BC_func_8034CEDC(4, 0, 0, 0, 0, func_8034CF94_func_8034CEDC, func_8034D094_func_8034CEDC, 0, 0);
-    func_80098E8C_func_8034CEDC(); D_802082A4_func_8034CEDC = D_802082C0_func_8034CEDC = 0; gameClearSpriteQueue_func_8034CEDC();
+    gameResetScreenFadeAndRumble_func_8034CEDC(); D_802082A4_func_8034CEDC = D_802082C0_func_8034CEDC = 0; gameClearSpriteQueue_func_8034CEDC();
     func_80098A80_func_8034CEDC(0, 0); gameWaitFrames_func_8034CEDC(0);
 }
 

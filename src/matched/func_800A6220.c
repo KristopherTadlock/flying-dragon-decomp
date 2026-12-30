@@ -50,8 +50,8 @@ s32 func_800A6220(s32 arg0, s32 arg1, s32 arg2, void (*arg3)(void), s32 (*arg4)(
     D_8012A084 = 0;
     func_80098A80(0, 0);
     gameClearSpriteQueue();
-    D_802082A4 = D_802082BC = D_802082C0 = D_8013FA24 = 0;
-    func_80098E8C();
+    D_802082A4 = D_802082BC = D_802082C0 = gamePaletteCycleState = 0;
+    gameResetScreenFadeAndRumble();
     gameWaitFrames(1);
     gameHeapReset();
     return 0;

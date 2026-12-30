@@ -95,7 +95,7 @@ void __osPfsCheckSum(char *idPage, u16 *sum, u16 *invSum) {
 #endif
 
 /* NON_MATCHING candidate (wave197 w4) -- NOT matched. Piece: src/f786B0.c.
- * __osPfsRepairId (func_8010DCE0, renames.json; libultra,
+ * __osPfsRepairId (__osPfsRepairId, renames.json; libultra,
  * tentative). Prototype s32 __osPfsRepairId(char*,char*,
  * char*) in prototypes.h. Rebuilds the pak ID page in
  * out: word 0 = -1, word 4 = osGetCount(), words

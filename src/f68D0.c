@@ -114,11 +114,11 @@ void gameSubmitGfxTask(void *task, void *arg1, s32 arg2, s32 index,
 #pragma GLOBAL_ASM("asm/nonmatchings/f68D0/func_8009C314.s")
 
 /* NON_MATCHING candidate (wave197 w4) -- NOT matched. Piece: src/f68D0.c.
- * No prototype in prototypes.h; D_801696C8/D_801696D0,
- * the D_127xxx texture addresses and D_8012242C..
- * D_80122438 are absent from globals.h, local externs.
+ * No prototype in prototypes.h; gameGfxPtr/D_801696D0,
+ * the D_127xxx texture addresses and gameScissorLeft..
+ * gameScissorBottom are absent from globals.h, local externs.
  * Emits display-list words through the cursor at
- * D_801696C8 (each emit stores two words and advances
+ * gameGfxPtr (each emit stores two words and advances
  * it by 8): BC000006/0, 03800010/&D_801696D0,
  * 06000000/D_127D98, then by arg0 (jtbl_801349D0,
  * other values emit nothing here) 06000000 with
@@ -129,15 +129,15 @@ void gameSubmitGfxTask(void *task, void *arg1, s32 arg2, s32 index,
  * D_8013FB70)), and F8000000 with the low bytes of
  * D_8013FB78/D_8013FB7C/D_8013FB80/D_8013FB84 packed
  * big-endian. Finally ED000000|(((s32)((f32)(u32)
- * D_8012242C*4.0f)&0xFFF)<<12)|((s32)((f32)(u32)
- * D_80122430*4.0f)&0xFFF) and the same packing of
- * D_80122434-1/D_80122438-1. The unsigned-to-float
+ * gameScissorLeft*4.0f)&0xFFF)<<12)|((s32)((f32)(u32)
+ * gameScissorTop*4.0f)&0xFFF) and the same packing of
+ * gameScissorRight-1/gameScissorBottom-1. The unsigned-to-float
  * conversions are the asm's bgez/add-2^32 sequences;
  * the divisions carry the usual break-on-zero checks.
  */
 
 #ifdef NON_MATCHING
-extern s32 *D_801696C8;
+extern s32 *gameGfxPtr;
 extern char D_801696D0;
 extern char D_127A78;
 extern char D_127B18;
@@ -145,16 +145,16 @@ extern char D_127BB8;
 extern char D_127C58;
 extern char D_127CF8;
 extern char D_127D98;
-extern s32 D_8012242C;
-extern s32 D_80122430;
-extern s32 D_80122434;
-extern s32 D_80122438;
+extern s32 gameScissorLeft;
+extern s32 gameScissorTop;
+extern s32 gameScissorRight;
+extern s32 gameScissorBottom;
 
 #define EMIT(word0, word1)                                             \
     do {                                                               \
-        s32 *cmd = D_801696C8;                                         \
+        s32 *cmd = gameGfxPtr;                                         \
                                                                        \
-        D_801696C8 = cmd + 2;                                          \
+        gameGfxPtr = cmd + 2;                                          \
         cmd[0] = (word0);                                              \
         cmd[1] = (word1);                                              \
     } while (0)
@@ -194,10 +194,10 @@ void func_8009C7A4(s32 arg0) {
     }
     EMIT(
         0xED000000 |
-            (((s32)((f32)(u32)D_8012242C * 4.0f) & 0xFFF) << 12) |
-            ((s32)((f32)(u32)D_80122430 * 4.0f) & 0xFFF),
-        (((s32)((f32)(u32)(D_80122434 - 1) * 4.0f) & 0xFFF) << 12) |
-            ((s32)((f32)(u32)(D_80122438 - 1) * 4.0f) & 0xFFF));
+            (((s32)((f32)(u32)gameScissorLeft * 4.0f) & 0xFFF) << 12) |
+            ((s32)((f32)(u32)gameScissorTop * 4.0f) & 0xFFF),
+        (((s32)((f32)(u32)(gameScissorRight - 1) * 4.0f) & 0xFFF) << 12) |
+            ((s32)((f32)(u32)(gameScissorBottom - 1) * 4.0f) & 0xFFF));
 }
 #undef EMIT
 #else

@@ -53,7 +53,7 @@ s32 __osPfsNextInode(Struct_Copy104_4 *arg0, u8 *arg1, Struct_Copy2_2 *arg2, Str
 }
 
 /* NON_MATCHING candidate (wave197 w4) -- NOT matched. Piece: src/f71B30.c.
- * osPfsReadWriteFile (func_80107124, renames.json;
+ * osPfsReadWriteFile (osPfsReadWriteFile, renames.json;
  * libultra, confident). No prototype in prototypes.h;
  * __osPfsNextInode's header prototype takes struct
  * pointers, cast here. Validates fileNo in

@@ -4,7 +4,7 @@
 #include "prototypes.h"
 s32 gameWaitFrames_func_800A5BBC();
 void func_80098A80_func_800A5BBC();
-void func_80098E8C_func_800A5BBC();
+void gameResetScreenFadeAndRumble_func_800A5BBC();
 void func_800A2180_func_800A5BBC(s32, s32, s32, s32);
 void gameClearSpriteQueue_func_800A5BBC();
 void gameHeapReset_func_800A5BBC(void);
@@ -12,8 +12,8 @@ s32 func_800A5EDC_func_800A5CA4();
 void gameClearSpriteQueue_func_800A5CA4();
 void func_800A5CA4_func_800A5D14(void);
 s32 gameLzDecompress_func_800A5D14(s32, s32, s32);
-void func_80097248_func_800A5D14();
-void func_800973C4_func_800A5D14(void);
+void gameLoadPaletteCycleLayer_func_800A5D14();
+void gameLoadPaletteCycleLayerWithCellmap_func_800A5D14(void);
 s32 func_800A5EDC_func_800A5D14();
 void gameTilemapLayerInit_func_800A5D14(char*,void*,s16,s16,s16,s16,s16,s16,s16,s16);
 void gameLoadFontChunk_func_800A5D14(void);
@@ -21,7 +21,7 @@ void* gameMalloc_func_800A5D14(s32);
 s32 gameWaitFrames_func_800A6220();
 void func_80098A80_func_800A6220();
 s32 gameSetScreenFadeState_func_800A6220(s32);
-void func_80098E8C_func_800A6220();
+void gameResetScreenFadeAndRumble_func_800A6220();
 void func_800A2180_func_800A6220(s32, s32, s32, s32);
 void func_800A561C_func_800A6220(void);
 void gameClearSpriteQueue_func_800A6220();
@@ -29,7 +29,7 @@ void gameLoadFontChunk_func_800A6220(void);
 void gameHeapReset_func_800A6220(void);
 s32 gameWaitFrames_func_800A6424();
 void func_80098A80_func_800A6424();
-void func_80098E8C_func_800A6424();
+void gameResetScreenFadeAndRumble_func_800A6424();
 void gameFadeOutBlocking_func_800A6424(s32);
 void func_800A2180_func_800A6424(s32, s32, s32, s32);
 void func_800A561C_func_800A6424(void);
@@ -57,11 +57,11 @@ int func_800A5BBC(int arg0, int arg1, int arg2, int arg3, int arg4) {
     D_8016B4B8[1] = arg1;
     D_8016B4B8[2] = arg2;
     func_800A2180_func_800A5BBC(D_8012929C + arg0 - 9, 0x16, 3, 0);
-    func_80098E8C_func_800A5BBC();
-    D_802082A4 = D_802082BC = D_802082C0 = D_8013FA24 = 0;
+    gameResetScreenFadeAndRumble_func_800A5BBC();
+    D_802082A4 = D_802082BC = D_802082C0 = gamePaletteCycleState = 0;
     func_80098A80_func_800A5BBC(0, 0, &D_802082BC);
     gameClearSpriteQueue_func_800A5BBC();
-    func_80098E8C_func_800A5BBC();
+    gameResetScreenFadeAndRumble_func_800A5BBC();
     gameWaitFrames_func_800A5BBC(1);
     gameHeapReset_func_800A5BBC();
     return 0;
@@ -108,14 +108,14 @@ void func_800A5D14(void) {
     int size;
     D_8012905C = func_800A5CA4_func_800A5D14;
     if (D_80129298 == 4) {
-        func_800973C4_func_800A5D14();
+        gameLoadPaletteCycleLayerWithCellmap_func_800A5D14();
     } else {
-        func_80097248_func_800A5D14();
+        gameLoadPaletteCycleLayer_func_800A5D14();
     }
     if (D_80129298 == 3 && D_8016B4DC != 0) {
-        D_8013FA24 = 1;
+        gamePaletteCycleState = 1;
     } else {
-        D_8013FA24 = 0xE;
+        gamePaletteCycleState = 0xE;
     }
     gameLoadFontChunk_func_800A5D14();
     start = (int) D_4D0370;
@@ -282,8 +282,8 @@ s32 func_800A6220(s32 arg0, s32 arg1, s32 arg2, void (*arg3)(void), s32 (*arg4)(
     D_8012A084 = 0;
     func_80098A80_func_800A6220(0, 0);
     gameClearSpriteQueue_func_800A6220();
-    D_802082A4 = D_802082BC = D_802082C0 = D_8013FA24 = 0;
-    func_80098E8C_func_800A6220();
+    D_802082A4 = D_802082BC = D_802082C0 = gamePaletteCycleState = 0;
+    gameResetScreenFadeAndRumble_func_800A6220();
     gameWaitFrames_func_800A6220(1);
     gameHeapReset_func_800A6220();
     return 0;
@@ -326,7 +326,7 @@ s32 func_800A6424(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void (*arg4)(), s32 (*
     }
     gameUnloadFontChunk_func_800A6424();
     gameFadeOutBlocking_func_800A6424(0x11);
-    func_80098E8C_func_800A6424();
+    gameResetScreenFadeAndRumble_func_800A6424();
     if (arg3 != 0) {
         D_8016B4B8[0] = 0x11;
         D_8016B4B8[1] = 0;
@@ -354,7 +354,7 @@ s32 func_800A6424(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void (*arg4)(), s32 (*
     func_80098A80_func_800A6424(0, 0);
     gameClearSpriteQueue_func_800A6424();
     D_802082A4 = D_802082BC = D_802082C0 = 0;
-    func_80098E8C_func_800A6424();
+    gameResetScreenFadeAndRumble_func_800A6424();
     gameWaitFrames_func_800A6424(1);
     gameHeapReset_func_800A6424();
     return 0;

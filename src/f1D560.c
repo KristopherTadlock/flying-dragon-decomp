@@ -17,7 +17,7 @@ void gameWaitFrameCounterChange_func_800B2C98();
 void func_80097A98_func_800B2C98();
 s32 gameRand_func_800B2C98(void);
 s32 gameSetScreenFadeState_func_800B2C98(s32);
-void func_80098E8C_func_800B2C98();
+void gameResetScreenFadeAndRumble_func_800B2C98();
 void func_800B37E4_func_800B2C98(void);
 void func_800B3844_func_800B2C98(s32);
 void gameLoadIndexedTextureDesc_func_800B2C98(s32);
@@ -174,7 +174,7 @@ void func_800B2C98(void) {
     if (D_8020FEF0 < 2) {
         gameLoadIndexedTextureDesc_func_800B2C98(1);
         p = func_800C0A68_func_800B2C98(1);
-        func_80098E8C_func_800B2C98();
+        gameResetScreenFadeAndRumble_func_800B2C98();
         func_800C1A64_func_800B2C98((*((s32*)((char*)(p)+0x10))));
         hi = gameRand_func_800B2C98() % 5;
         (D_8013FCE8.unkC) = 0;
@@ -216,7 +216,7 @@ void func_800B2C98(void) {
         D_8013F96C = 0;
         func_800B37E4_func_800B2C98();
         D_801224A4 |= 0x80000000;
-        func_80098E8C_func_800B2C98();
+        gameResetScreenFadeAndRumble_func_800B2C98();
         gameWaitFrames_func_800B2C98(0);
         func_800C07EC_func_800B2C98(1);
     }

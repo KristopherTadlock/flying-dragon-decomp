@@ -463,9 +463,9 @@ extern char gameFrameMsgQueue[];                           /* 2 decls; */
 extern Struct_D_8013F9F0 D_8013F9F0;                /* 1 decls; */
 extern s32 D_8013FA00;                              /* 1 decls; */
 extern s32 D_8013FA0C;                              /* 14 decls; */
-extern char D_8013FA10[];                           /* 1 decls; */
-extern s32 D_8013FA20;                              /* 3 decls; conflicts: pointer-vs-value,struct-vs-scalar/array-view; */
-extern s32 D_8013FA24;                              /* 11 decls; */
+extern char gamePaletteCycleLayer[];                           /* 1 decls; */
+extern s32 gamePaletteCycleLayerDesc;                              /* 3 decls; conflicts: pointer-vs-value,struct-vs-scalar/array-view; */
+extern s32 gamePaletteCycleState;                              /* 11 decls; */
 extern Struct_D_8013FA28 D_8013FA28;                /* 1 decls; */
 extern s32 D_8013FB20;                              /* 1 decls; */
 extern s32 D_8013FB3C;                              /* 4 decls; */

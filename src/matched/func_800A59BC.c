@@ -32,7 +32,7 @@ int func_800A59BC(int arg0, int arg1, int arg2, int arg3, int arg4, int arg5, in
         D_8016B4DC = 0;
         func_800A2180(arg2 + 0x187, 0x16, 1, 0);
         D_80123138 = 0xFF;
-        func_80098E8C();
+        gameResetScreenFadeAndRumble();
         func_800A5BBC(arg2, arg3, arg4, arg7, arg8);
         break;
     case 2:
@@ -54,11 +54,11 @@ int func_800A59BC(int arg0, int arg1, int arg2, int arg3, int arg4, int arg5, in
         func_800A2180(0x1B2, 0x16, 3, 0);
         break;
     }
-    func_80098E8C();
+    gameResetScreenFadeAndRumble();
     func_80098A80(0, 0);
     gameClearSpriteQueue();
-    D_802082A4 = D_802082BC = D_802082C0 = D_8013FA24 = 0;
-    func_80098E8C();
+    D_802082A4 = D_802082BC = D_802082C0 = gamePaletteCycleState = 0;
+    gameResetScreenFadeAndRumble();
     gameWaitFrames(1);
     gameHeapReset();
     return 0;

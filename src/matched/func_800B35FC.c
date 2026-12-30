@@ -5,7 +5,7 @@
 #include "structs.h"
 #include "globals.h"
 
-void func_80098E8C();
+void gameResetScreenFadeAndRumble();
 void osSetThreadPri();
 void func_800B6688();
 s32 func_800C8BE8();
@@ -18,7 +18,7 @@ void func_800C7D1C();
 void func_800FFA98();
 s32 func_800B35FC(s32 arg) {
     s32 ret;
-    func_80098E8C(arg);
+    gameResetScreenFadeAndRumble(arg);
     D_8016B514 = 0;
     D_80209048 = 1;
     osSetThreadPri(0, 0xF);

@@ -128,7 +128,7 @@ void func_800B5A34(s32 arg0) {
                     D_8020C03C &= 0x7F;
                     func_800ACA94();
                     gameStopSequence();
-                    func_80098E8C();
+                    gameResetScreenFadeAndRumble();
                     if (D_8020FED4 == 0) {
                         gameSetVideoMode(0, 0, 1.0f, 1.0f);
                     }

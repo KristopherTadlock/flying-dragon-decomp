@@ -3,7 +3,7 @@
 #include "globals.h"
 #include "prototypes.h"
 s32 gameStickDirectionMask_func_80096450(s8, s8);
-void func_8009732C_func_80096450(void);
+void gameCycleLayerPalette_func_80096450(void);
 s32 gameRand_func_80096450(void);
 void gameUpdateScreenFade_func_80096450(void);
 s32 osRecvMesg_func_80096450(Struct_D_80129F40*,s32*,s32);
@@ -68,8 +68,8 @@ s32 gameWaitFrames(s32 arg0) {
     if (gameScreenFadeMode != 0) {
         gameUpdateScreenFade_func_80096450();
     }
-    if (D_8013FA24 != 0 && D_8013FA24 < 0xE) {
-        func_8009732C_func_80096450();
+    if (gamePaletteCycleState != 0 && gamePaletteCycleState < 0xE) {
+        gameCycleLayerPalette_func_80096450();
     }
     return arg0;
 }
@@ -135,7 +135,7 @@ int gameRomDmaRead(int a0, int a1, int a2) {
 }
 
 /* NON_MATCHING candidate (wave197 w4) -- NOT matched. Piece: src/f1050.c.
- * gameLzDecompress (func_800967CC, renames.json).
+ * gameLzDecompress (gameLzDecompress, renames.json).
  * Prototype s32 gameLzDecompress(s32, s32, s32) in
  * prototypes.h; D_8013FD78 (the 0x800-byte DMA staging
  * buffer) is absent from globals.h, local extern.
@@ -257,7 +257,7 @@ s32 gameLzDecompress(s32 arg0, s32 arg1, s32 arg2) {
  * Best known diff: none recorded (not in docs/near-misses.md).
  *
  * Game code, no canonical name; semantics read from the asm.
- * void func_80097248(void)  (include/prototypes.h has it
+ * void gameLoadPaletteCycleLayer(void)  (include/prototypes.h has it
  * unspecified; gameScreenOverlay is a struct in include/globals.h, cast
  * to the asm's s16 view. gameTilemapLayerInit is prototyped there with
  * s16 stack arguments but the asm stores full words, so it is
@@ -266,8 +266,8 @@ s32 gameLzDecompress(s32 arg0, s32 arg1, s32 arg2) {
  * One-time init guarded by D_8012249C: zeroes the two s16 at
  * gameScreenOverlay and the word D_80122464, loads the 0x2920-byte
  * block at 0x637740 via gameLzDecompress(0x637740, 0, 0x2920),
- * passes its result with D_8013FA10, gameScreenWidth, gameScreenHeight and
- * two 0x400 extents to gameTilemapLayerInit, then sets D_8013FA24 = 1.
+ * passes its result with gamePaletteCycleLayer, gameScreenWidth, gameScreenHeight and
+ * two 0x400 extents to gameTilemapLayerInit, then sets gamePaletteCycleState = 1.
  * The 0x63xxxx addresses are literal in the asm (ROM offsets).
  */
 
@@ -275,11 +275,11 @@ s32 gameLzDecompress(s32, s32, s32);
 void gameTilemapLayerInit(char *, void *, s16, s16, s16, s16, s16, s16, s16, s16);
 
 /* Wave191: the func_800A5D14 D_80129298 != 4 counterpart of
- * func_800973C4 (same D_8013FA10 layer, 1-layer 10x8 tilemap at
+ * gameLoadPaletteCycleLayerWithCellmap (same gamePaletteCycleLayer layer, 1-layer 10x8 tilemap at
  * ROM 0x637740); also called from func_800DB698/func_800E903C and
  * unmatched asm.  Screen unidentified, name left alone. */
 #ifdef NON_MATCHING
-void func_80097248(void) {
+void gameLoadPaletteCycleLayer(void) {
     s32 loaded;
     if (D_8012249C != 0) {
         return;
@@ -289,32 +289,32 @@ void func_80097248(void) {
     D_80122464 = 0;
     loaded = gameLzDecompress(0x637740, 0, 0x63A060 - 0x637740);
     ((void (*)(char *, void *, s32, s32, s32, s32, s32, s32, s32, s32))gameTilemapLayerInit)(
-        D_8013FA10, (void *)loaded, 0, 0, gameScreenWidth, gameScreenHeight, 0, 0, 0x400, 0x400);
-    D_8013FA24 = 1;
+        gamePaletteCycleLayer, (void *)loaded, 0, 0, gameScreenWidth, gameScreenHeight, 0, 0, 0x400, 0x400);
+    gamePaletteCycleState = 1;
 }
 #else
-#pragma GLOBAL_ASM("asm/nonmatchings/f1050/func_80097248.s")
+#pragma GLOBAL_ASM("asm/nonmatchings/f1050/gameLoadPaletteCycleLayer.s")
 #endif
 
 /* Converted wave172 w1 tranche 2: local typedefs/externs replaced by
    shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
 
-void func_800972F4(void) { if (D_8013FA24 != 0) { D_8013FA24 = 0; gameFree_func_800972F4(D_8013FA20); } }
+void gameFreePaletteCycleLayer(void) { if (gamePaletteCycleState != 0) { gamePaletteCycleState = 0; gameFree_func_800972F4(gamePaletteCycleLayerDesc); } }
 
 /* Converted wave179 w1 tranche 9: local struct/extern views replaced
    by shared headers; unanchored/named fields via canonical unkXX or
    byte-offset exception views. Local prototypes kept. */
 
-void func_8009732C(void) {
+void gameCycleLayerPalette(void) {
     unsigned short *a;
     unsigned short *b;
     int i;
-    a = (*((u16**)((char*)((*((char**)&D_8013FA20)))+0x8)));
-    b = a + D_8013FA24 * 16;
-    D_8013FA24++;
-    if (D_8013FA24 >= 0xE) {
-        D_8013FA24 = 1;
+    a = (*((u16**)((char*)((*((char**)&gamePaletteCycleLayerDesc)))+0x8)));
+    b = a + gamePaletteCycleState * 16;
+    gamePaletteCycleState++;
+    if (gamePaletteCycleState >= 0xE) {
+        gamePaletteCycleState = 1;
     }
     for (i = 0; i < 16; i++) {
         unsigned short temp;
@@ -335,10 +335,10 @@ void gameTilemapLayerInit_func_800973C4(char *, int, int, int, int, int, int, in
  * tilemap at ROM 0x8CD050 into layer 8013FA10, then the cellmap
  * at ROM 0x8D1BD0 LZ-decompressed into that layer's cells;
  * 8013FA24 = 1. */
-void func_800973C4_func_800973C4(void) {
+void gameLoadPaletteCycleLayerWithCellmap_func_800973C4(void) {
     int v;
-    if (&D_8013FA10) {} v = gameLzDecompress_func_800973C4(D_8CD050, 0, D_8D1210 - D_8CD050); gameTilemapLayerInit_func_800973C4(D_8013FA10, v, 0, 0, gameScreenWidth, gameScreenHeight, 0, 0, 0x400, 0x400); gameLzDecompress_func_800973C4(D_8D1BD0, *(*((s32**)&D_8013FA20)), D_8D1E20 - D_8D1BD0);
-    D_8013FA24 = 1;
+    if (&gamePaletteCycleLayer) {} v = gameLzDecompress_func_800973C4(D_8CD050, 0, D_8D1210 - D_8CD050); gameTilemapLayerInit_func_800973C4(gamePaletteCycleLayer, v, 0, 0, gameScreenWidth, gameScreenHeight, 0, 0, 0x400, 0x400); gameLzDecompress_func_800973C4(D_8D1BD0, *(*((s32**)&gamePaletteCycleLayerDesc)), D_8D1E20 - D_8D1BD0);
+    gamePaletteCycleState = 1;
 }
 
 /* Converted wave179 w1 tranche 9: local struct/extern views replaced
@@ -819,7 +819,7 @@ int gameSetScreenFadeState(int a) {
 
 
 
-void func_80098E8C(void) {
+void gameResetScreenFadeAndRumble(void) {
     gameWaitFrameCounterChange_func_80098E8C(1);
     (*((u16*)((char*)(&gameScreenOverlay)))) = (*((u16*)((char*)(&gameScreenOverlay)+0x2))) = 0;
     D_80122464 = 0;

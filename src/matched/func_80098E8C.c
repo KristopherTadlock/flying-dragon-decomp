@@ -8,7 +8,7 @@
 
 
 
-void func_80098E8C(void) {
+void gameResetScreenFadeAndRumble(void) {
     gameWaitFrameCounterChange(1);
     (*((u16*)((char*)(&gameScreenOverlay)))) = (*((u16*)((char*)(&gameScreenOverlay)+0x2))) = 0;
     D_80122464 = 0;

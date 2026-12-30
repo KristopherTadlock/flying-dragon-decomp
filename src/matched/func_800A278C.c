@@ -17,7 +17,7 @@ void func_800A278C(s32 arg0) {
             gameWaitFrames(D_8016B450);
             if (!(D_8016B458 & 1) && (gamePadPressed & 0x10001000)) {
                 if (arg0 != 0xB) {
-                    func_80098E8C();
+                    gameResetScreenFadeAndRumble();
                 }
                 D_8016B440 = D_8016B43E - D_8016B430 + 1;
                 D_8016B454 = D_8016B440;

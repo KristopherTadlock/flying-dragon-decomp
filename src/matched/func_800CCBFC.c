@@ -35,7 +35,7 @@ void func_800CCBFC(void) {
     }
     v = D_8012E6FC[a];
     v = v + b * 100;
-    func_80098E8C();
+    gameResetScreenFadeAndRumble();
     func_80098A80(0, 0);
     gameLoadSequence(0x32);
     gameWaitFrames(1);

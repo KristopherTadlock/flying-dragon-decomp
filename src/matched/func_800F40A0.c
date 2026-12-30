@@ -20,7 +20,7 @@ void func_800F40A0(void) {
                         func_800ED978(0);
                     }
                     if (D_8020FED4 != 0) {
-                        func_800972F4();
+                        gameFreePaletteCycleLayer();
                         D_8020C2D0 = 1;
                     } else {
                         gameStartFadeFromColor(0x1E, D_8020C2D8);

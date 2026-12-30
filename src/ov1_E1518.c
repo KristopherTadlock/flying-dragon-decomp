@@ -126,7 +126,7 @@ typedef struct { char pad[0x4000]; } W_func_8034F7D4;
 s32 gameWaitFrames_func_8034F7D4();
 s32 gameLzDecompress_func_8034F7D4();
 s32 gameSetScreenFadeState_func_8034F7D4();
-s32 func_80098E8C_func_8034F7D4();
+s32 gameResetScreenFadeAndRumble_func_8034F7D4();
 s32 gamePlaySound_func_8034F7D4();
 s32 gameClearTilemapLayer_func_8034F7D4();
 s32 gameClearSpriteQueue_func_8034F7D4();
@@ -161,7 +161,7 @@ void func_8034F7D4(void) {
     loc_func_8034F7D4.a50 = (s32) &D_8DB3A0 - (s32) &D_8DB060;
 loop_1:
     if (loc_func_8034F7D4.a64 != 0) {
-        func_80098E8C_func_8034F7D4();
+        gameResetScreenFadeAndRumble_func_8034F7D4();
     }
     gameClearSpriteQueue_func_8034F7D4();
     gameClearTilemapLayer_func_8034F7D4(&gameTextLayer0_func_8034F7D4);

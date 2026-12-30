@@ -38,8 +38,8 @@ s32 gameWaitFrames(s32 arg0) {
     if (gameScreenFadeMode != 0) {
         gameUpdateScreenFade();
     }
-    if (D_8013FA24 != 0 && D_8013FA24 < 0xE) {
-        func_8009732C();
+    if (gamePaletteCycleState != 0 && gamePaletteCycleState < 0xE) {
+        gameCycleLayerPalette();
     }
     return arg0;
 }

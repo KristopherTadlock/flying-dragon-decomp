@@ -213,3 +213,6 @@ gameTilemapLayerSlot2 = 0x80129F30;
 gameTilemapDigitTiles = 0x80129F4C;
 gameStaticTilemapLayer0 = 0x8016B500;
 gameStaticTilemapLayer1 = 0x8016B530;
+gamePaletteCycleLayer = 0x8013FA10;
+gamePaletteCycleLayerDesc = 0x8013FA20;
+gamePaletteCycleState = 0x8013FA24;

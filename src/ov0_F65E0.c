@@ -85,7 +85,7 @@ extern Dest_func_8036DD14 D_80373BA8_func_8036DD14;
 extern B_func_8036DD14 D_80373BBC_func_8036DD14;
 extern u8 D_8016B3D0_func_8036DD14[];
 s32 gameSetScreenFadeState_func_8036DD14(s32);
-void func_80098E8C_func_8036DD14(void);
+void gameResetScreenFadeAndRumble_func_8036DD14(void);
 void func_800A1CF4_func_8036DD14(void *);
 s32 func_800AEC04_func_8036DD14(s32, s32, s32);
 void longjmp_func_8036DD14(void *, s32);
@@ -110,10 +110,10 @@ s32 func_8036DD14(void) {
         if (result != -1) break;
         gameSetScreenFadeState_func_8036DD14(2);
         if (func_800AEC04_func_8036DD14(0x12C, 0, 0) & 0x4000) {
-            func_80098E8C_func_8036DD14();
+            gameResetScreenFadeAndRumble_func_8036DD14();
             break;
         }
-        func_80098E8C_func_8036DD14();
+        gameResetScreenFadeAndRumble_func_8036DD14();
     }
     if (result < -1) {
         code = -result;
@@ -153,12 +153,12 @@ s32 func_8036DD14(void) {
         if (idx < 0) {
             gameSetScreenFadeState_func_8036DD14(2);
             func_800AEC04_func_8036DD14(0x12D, 0, 0);
-            func_80098E8C_func_8036DD14();
+            gameResetScreenFadeAndRumble_func_8036DD14();
             longjmp_func_8036DD14(D_8016B3D0_func_8036DD14, 1);
         }
         gameSetScreenFadeState_func_8036DD14(2);
         func_800AEC04_func_8036DD14(D_8020C038_func_8036DD14 == 0 ? 0x22 : 0x2A, 0, 0);
-        func_80098E8C_func_8036DD14();
+        gameResetScreenFadeAndRumble_func_8036DD14();
         if (func_8036B4DC(D_8020C038_func_8036DD14) == 0) longjmp_func_8036DD14(D_8016B3D0_func_8036DD14, 1);
     }
     return result;

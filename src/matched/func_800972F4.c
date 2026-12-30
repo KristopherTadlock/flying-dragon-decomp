@@ -6,4 +6,4 @@
 #include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
 
-void func_800972F4(void) { if (D_8013FA24 != 0) { D_8013FA24 = 0; gameFree(D_8013FA20); } }
+void gameFreePaletteCycleLayer(void) { if (gamePaletteCycleState != 0) { gamePaletteCycleState = 0; gameFree(gamePaletteCycleLayerDesc); } }

@@ -8,7 +8,7 @@
 
 void func_800A1870(void) {
     int a1;
-    D_802082A4 = D_802082BC = D_8013FA24 = 0;
+    D_802082A4 = D_802082BC = gamePaletteCycleState = 0;
     a1 = D_80128B14[D_8020FE80.unk174];
     if (!(D_8020FE80.unk58 == 1 && D_8020C104 == 0 || D_8012249C != 0)) {
         D_8016B410 = (Struct_D_801288C4 *)&D_80128018[a1 * 148];

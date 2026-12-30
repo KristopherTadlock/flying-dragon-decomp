@@ -26,7 +26,7 @@ void func_800A3378(void) {
     }
     switch (v & 0xFF) {
     case 0:
-        func_80098E8C();
+        gameResetScreenFadeAndRumble();
         break;
     case 1:
         gameSetScreenFadeState(1);

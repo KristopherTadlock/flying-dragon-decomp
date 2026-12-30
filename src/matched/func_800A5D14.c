@@ -26,14 +26,14 @@ void func_800A5D14(void) {
     int size;
     D_8012905C = func_800A5CA4;
     if (D_80129298 == 4) {
-        func_800973C4();
+        gameLoadPaletteCycleLayerWithCellmap();
     } else {
-        func_80097248();
+        gameLoadPaletteCycleLayer();
     }
     if (D_80129298 == 3 && D_8016B4DC != 0) {
-        D_8013FA24 = 1;
+        gamePaletteCycleState = 1;
     } else {
-        D_8013FA24 = 0xE;
+        gamePaletteCycleState = 0xE;
     }
     gameLoadFontChunk();
     start = (int) D_4D0370;

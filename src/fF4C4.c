@@ -47,7 +47,7 @@ void func_800A4CD4(void) {
     D_8013FB3C = 0;
     D_8013FA00 = 0;
     gameScreenFadeMode = 0;
-    D_8013FA24 = 0;
+    gamePaletteCycleState = 0;
     D_8016B514 = 0;
     D_8013FA0C = 0;
     D_8013FCD4 = 0;

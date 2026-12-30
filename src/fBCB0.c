@@ -47,7 +47,7 @@ void gameUpdatePadButtons(int arg0) {
 
 void func_800A1870(void) {
     int a1;
-    D_802082A4 = D_802082BC = D_8013FA24 = 0;
+    D_802082A4 = D_802082BC = gamePaletteCycleState = 0;
     a1 = D_80128B14[D_8020FE80.unk174];
     if (!(D_8020FE80.unk58 == 1 && D_8020C104 == 0 || D_8012249C != 0)) {
         D_8016B410 = (Struct_D_801288C4 *)&D_80128018[a1 * 148];
@@ -290,7 +290,7 @@ void func_800A1EE4(void) { func_8009B2A4_func_800A1EE4(0, 3); }
  * For each 0x14-byte record at gamePakRecords, sets D_8020C038 to
  * the index and, while the record's first word is 4 or 10,
  * runs gameSetScreenFadeState(1), func_800AEC04(index * 100 + 102 or
- * + 104, 0, 0) and func_80098E8C, then gameRequestControllerQuery(index +
+ * + 104, 0, 0) and gameResetScreenFadeAndRumble, then gameRequestControllerQuery(index +
  * 1); for type 10, when func_800AEC04 returns 1 it copies
  * 0x20 bytes from D_80129580 to D_80181E00, stores the index
  * at D_80181DF8 and calls gameSubmitPakRequest(10, &D_80181DF8),
@@ -298,7 +298,7 @@ void func_800A1EE4(void) { func_8009B2A4_func_800A1EE4(0, 3); }
  * D_8020C038; unless gamePakRecords u16+4 == 1, runs
  * gameSetScreenFadeState(1) and func_800AEC04(1, 0, 0), waits with
  * gameWaitFrames(1) until that u16 is 1 and gamePadHeld has
- * bit 0x1000 or 0x8000 set, then calls func_80098E8C and
+ * bit 0x1000 or 0x8000 set, then calls gameResetScreenFadeAndRumble and
  * func_800AF3EC.
  */
 
@@ -322,7 +322,7 @@ void func_800A1F08(void) {
             if (*(s32 *)rec == 4) {
                 gameSetScreenFadeState(1);
                 func_800AEC04(i * 100 + 102, 0, 0);
-                func_80098E8C();
+                gameResetScreenFadeAndRumble();
             } else {
                 s32 j;
 
@@ -336,7 +336,7 @@ void func_800A1F08(void) {
                 } else {
                     func_800AEC04(10, 0, 0);
                 }
-                func_80098E8C();
+                gameResetScreenFadeAndRumble();
             }
             gameRequestControllerQuery(i + 1);
         }
@@ -355,7 +355,7 @@ void func_800A1F08(void) {
             break;
         }
     }
-    func_80098E8C();
+    gameResetScreenFadeAndRumble();
     func_800AF3EC();
 }
 #else

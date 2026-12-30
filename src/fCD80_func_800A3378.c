@@ -3,7 +3,7 @@
 #include "globals.h"
 #include "prototypes.h"
 s32 gameSetScreenFadeState_func_800A3378(s32);
-void func_80098E8C_func_800A3378();
+void gameResetScreenFadeAndRumble_func_800A3378();
 void gameFadeInBlocking_func_800A3378(s32, s32);
 void gameFadeOutBlocking_func_800A3378(s32);
 void func_800A3F98_func_800A3378(void);
@@ -34,7 +34,7 @@ void func_800A3378(void) {
     }
     switch (v & 0xFF) {
     case 0:
-        func_80098E8C_func_800A3378();
+        gameResetScreenFadeAndRumble_func_800A3378();
         break;
     case 1:
         gameSetScreenFadeState_func_800A3378(1);

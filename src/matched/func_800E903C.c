@@ -42,7 +42,7 @@ void func_800E903C(void) {
         if (v == 0 && D_8020AD64->unk32 == 0 && (D_8020AD74->unk79 & 8)) {
             if (D_8020C2CC == 0) {
                 if (D_8020FED4 != 0) {
-                    func_80097248(D_8020AD64);
+                    gameLoadPaletteCycleLayer(D_8020AD64);
                     D_8020AD5C->unk138 = D_8020AD6C->unk138 = 0;
                 } else {
                     gameStartFadeToColor(5, 0x1E, D_8020AD6C->unk4);

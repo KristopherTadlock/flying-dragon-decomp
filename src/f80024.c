@@ -14,7 +14,7 @@ int func_80115424(int *arg0, int arg1, int arg2) {
 }
 
 /* NON_MATCHING candidate (wave197 w4) -- NOT matched. Piece: src/f80024.c.
- * __alFxHandler (func_8011543C, renames.json; libultra audio,
+ * __alFxHandler (__alFxHandler, renames.json; libultra audio,
  * tentative). No prototype in prototypes.h; __alFxProcess/
  * __alFxUpdate/__alFxSend have no prototypes there either,
  * local externs (func_80114E18 is in prototypes.h). Installed

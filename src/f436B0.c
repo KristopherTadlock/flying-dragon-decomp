@@ -15,7 +15,7 @@ s32 func_800DB5B0_func_800DB614();
 s32 gamePlaySound_func_800DB614();
 void func_800DE5E0_func_800DB698(void);
 void func_800DED20_func_800DB698();
-void func_80097248_func_800DB698();
+void gameLoadPaletteCycleLayer_func_800DB698();
 void gameStartFadeToColor_func_800DB698(s32, s32, s32);
 s32 gamePlaySound_func_800DB698();
 s32 func_800DB5B0_func_800DB80C();
@@ -732,7 +732,7 @@ void func_800DB698(int arg0) {
         func_800DE5E0_func_800DB698();
         func_800DED20_func_800DB698();
         if (D_8020C2D0 == 0) {
-            if (D_8020FED4 != 0) func_80097248_func_800DB698(); else gameStartFadeToColor_func_800DB698(5, 0x1E, D_8020AD6C->unk4);
+            if (D_8020FED4 != 0) gameLoadPaletteCycleLayer_func_800DB698(); else gameStartFadeToColor_func_800DB698(5, 0x1E, D_8020AD6C->unk4);
             D_8020C2D0 = 0x1E;
         }
     }

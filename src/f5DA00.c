@@ -7,7 +7,7 @@ void func_800F3300_func_800F344C(s32, s32);
 void func_800D7EBC_func_800F344C(char*);
 void func_800F3054_func_800F344C(s32, s32);
 void func_80115F60_func_800F344C(s32, s32);
-void func_800972F4_func_800F40A0(void);
+void gameFreePaletteCycleLayer_func_800F40A0(void);
 void gameStartFadeFromColor_func_800F40A0(s32, s32);
 void func_800DC350_func_800F40A0();
 s32 func_800ED978_func_800F40A0();
@@ -361,7 +361,7 @@ void func_800F40A0(void) {
                         func_800ED978_func_800F40A0(0);
                     }
                     if (D_8020FED4 != 0) {
-                        func_800972F4_func_800F40A0();
+                        gameFreePaletteCycleLayer_func_800F40A0();
                         D_8020C2D0 = 1;
                     } else {
                         gameStartFadeFromColor_func_800F40A0(0x1E, D_8020C2D8);

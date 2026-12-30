@@ -24,7 +24,7 @@ void gameWaitFrames(s32);
 void func_800A0374(s32);
 void gameClearTilemapLayer(char *);
 void gameLzDecompress(char *, s32, s32);
-void func_80098E8C(void);
+void gameResetScreenFadeAndRumble(void);
 void func_803289C4(void);
 void func_80328FEC(void);
 void gameFadeInBlocking(s32, s32);
@@ -46,7 +46,7 @@ void func_803287F4(s32 arg0) {
             }
         }
     } else if (arg0 == 1) {
-        func_80098E8C();
+        gameResetScreenFadeAndRumble();
         gameClearSpriteQueue();
         func_80098A80(0, 0);
         gameWaitFrames(0);
