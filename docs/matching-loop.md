@@ -1627,3 +1627,21 @@ token-vs-compressed decision). NM23
 +10 (228). Readability22 +5 (448+152).
 Verify byte-identical, local only,
 push/JP-PAL merge pending Michael.
+
+Wave 207: +1 EXACT func_8032EFC8 2012B
+ov1 (2nd consecutive exact wave;
+permuter occupancy lever + volatile
+type audit, neither alone sufficient;
+dead-if artifact load-bearing, noted).
+Combined 1461/1884 (77.5%), 423108/
+864948 (48.9%) +39 asm +238 NON_MATCHING.
+EFE44 fresh 2044/2172 bd1661 (unmerged
+cases), 3A140 exact len/frame bd1330,
+audio pair TU/IPA-bound confirmed.
+Stage chunks 1340192B/50 build-wired
+(token serializer storage form; LZ
+decision a-prime, encoder research
+ceiling noted). NM24 +10 (238).
+Readability23 +5 (453+152). Verify
+byte-identical, local only, push/JP-PAL
+merge pending Michael.
