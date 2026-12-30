@@ -1698,7 +1698,7 @@ SECTIONS
         overlay6_TEXT_SIZE = ABSOLUTE(overlay6_TEXT_END - overlay6_TEXT_START);
         overlay6_DATA_START = .;
         build/src/ov6.o(.data);
-        build/assets/B942D0.o(.data);
+        build/generated/char_data_ov6.o(.data);
         . = ALIGN(., 16);
         overlay6_DATA_END = .;
         overlay6_DATA_SIZE = ABSOLUTE(overlay6_DATA_END - overlay6_DATA_START);
@@ -1736,7 +1736,7 @@ SECTIONS
         overlay7_TEXT_SIZE = ABSOLUTE(overlay7_TEXT_END - overlay7_TEXT_START);
         overlay7_DATA_START = .;
         build/src/ov7.o(.data);
-        build/assets/B973F0.o(.data);
+        build/generated/char_data_ov7.o(.data);
         . = ALIGN(., 16);
         overlay7_DATA_END = .;
         overlay7_DATA_SIZE = ABSOLUTE(overlay7_DATA_END - overlay7_DATA_START);
@@ -1774,7 +1774,7 @@ SECTIONS
         overlay8_TEXT_SIZE = ABSOLUTE(overlay8_TEXT_END - overlay8_TEXT_START);
         overlay8_DATA_START = .;
         build/src/ov8.o(.data);
-        build/assets/B9A510.o(.data);
+        build/generated/char_data_ov8.o(.data);
         . = ALIGN(., 16);
         overlay8_DATA_END = .;
         overlay8_DATA_SIZE = ABSOLUTE(overlay8_DATA_END - overlay8_DATA_START);
@@ -1812,7 +1812,7 @@ SECTIONS
         overlay9_TEXT_SIZE = ABSOLUTE(overlay9_TEXT_END - overlay9_TEXT_START);
         overlay9_DATA_START = .;
         build/src/ov9.o(.data);
-        build/assets/B9CF40.o(.data);
+        build/generated/char_data_ov9.o(.data);
         . = ALIGN(., 16);
         overlay9_DATA_END = .;
         overlay9_DATA_SIZE = ABSOLUTE(overlay9_DATA_END - overlay9_DATA_START);
@@ -1850,7 +1850,7 @@ SECTIONS
         overlay10_TEXT_SIZE = ABSOLUTE(overlay10_TEXT_END - overlay10_TEXT_START);
         overlay10_DATA_START = .;
         build/src/ov10.o(.data);
-        build/assets/B9F970.o(.data);
+        build/generated/char_data_ov10.o(.data);
         . = ALIGN(., 16);
         overlay10_DATA_END = .;
         overlay10_DATA_SIZE = ABSOLUTE(overlay10_DATA_END - overlay10_DATA_START);
@@ -1888,7 +1888,7 @@ SECTIONS
         overlay11_TEXT_SIZE = ABSOLUTE(overlay11_TEXT_END - overlay11_TEXT_START);
         overlay11_DATA_START = .;
         build/src/ov11.o(.data);
-        build/assets/BA2A80.o(.data);
+        build/generated/char_data_ov11.o(.data);
         . = ALIGN(., 16);
         overlay11_DATA_END = .;
         overlay11_DATA_SIZE = ABSOLUTE(overlay11_DATA_END - overlay11_DATA_START);
@@ -1926,7 +1926,7 @@ SECTIONS
         overlay12_TEXT_SIZE = ABSOLUTE(overlay12_TEXT_END - overlay12_TEXT_START);
         overlay12_DATA_START = .;
         build/src/ov12.o(.data);
-        build/assets/BA5B90.o(.data);
+        build/generated/char_data_ov12.o(.data);
         . = ALIGN(., 16);
         overlay12_DATA_END = .;
         overlay12_DATA_SIZE = ABSOLUTE(overlay12_DATA_END - overlay12_DATA_START);
@@ -1964,7 +1964,7 @@ SECTIONS
         overlay13_TEXT_SIZE = ABSOLUTE(overlay13_TEXT_END - overlay13_TEXT_START);
         overlay13_DATA_START = .;
         build/src/ov13.o(.data);
-        build/assets/BA8850.o(.data);
+        build/generated/char_data_ov13.o(.data);
         . = ALIGN(., 16);
         overlay13_DATA_END = .;
         overlay13_DATA_SIZE = ABSOLUTE(overlay13_DATA_END - overlay13_DATA_START);
@@ -2002,7 +2002,7 @@ SECTIONS
         overlay14_TEXT_SIZE = ABSOLUTE(overlay14_TEXT_END - overlay14_TEXT_START);
         overlay14_DATA_START = .;
         build/src/ov14.o(.data);
-        build/assets/BAB510.o(.data);
+        build/generated/char_data_ov14.o(.data);
         . = ALIGN(., 16);
         overlay14_DATA_END = .;
         overlay14_DATA_SIZE = ABSOLUTE(overlay14_DATA_END - overlay14_DATA_START);
@@ -2040,7 +2040,7 @@ SECTIONS
         overlay15_TEXT_SIZE = ABSOLUTE(overlay15_TEXT_END - overlay15_TEXT_START);
         overlay15_DATA_START = .;
         build/src/ov15.o(.data);
-        build/assets/BADE50.o(.data);
+        build/generated/char_data_ov15.o(.data);
         . = ALIGN(., 16);
         overlay15_DATA_END = .;
         overlay15_DATA_SIZE = ABSOLUTE(overlay15_DATA_END - overlay15_DATA_START);
@@ -2078,7 +2078,7 @@ SECTIONS
         overlay16_TEXT_SIZE = ABSOLUTE(overlay16_TEXT_END - overlay16_TEXT_START);
         overlay16_DATA_START = .;
         build/src/ov16.o(.data);
-        build/assets/BB0790.o(.data);
+        build/generated/char_data_ov16.o(.data);
         . = ALIGN(., 16);
         overlay16_DATA_END = .;
         overlay16_DATA_SIZE = ABSOLUTE(overlay16_DATA_END - overlay16_DATA_START);
@@ -2116,7 +2116,7 @@ SECTIONS
         overlay17_TEXT_SIZE = ABSOLUTE(overlay17_TEXT_END - overlay17_TEXT_START);
         overlay17_DATA_START = .;
         build/src/ov17.o(.data);
-        build/assets/BB3BA0.o(.data);
+        build/generated/char_data_ov17.o(.data);
         . = ALIGN(., 16);
         overlay17_DATA_END = .;
         overlay17_DATA_SIZE = ABSOLUTE(overlay17_DATA_END - overlay17_DATA_START);
@@ -2154,7 +2154,7 @@ SECTIONS
         overlay18_TEXT_SIZE = ABSOLUTE(overlay18_TEXT_END - overlay18_TEXT_START);
         overlay18_DATA_START = .;
         build/src/ov18.o(.data);
-        build/assets/BB6FB0.o(.data);
+        build/generated/char_data_ov18.o(.data);
         . = ALIGN(., 16);
         overlay18_DATA_END = .;
         overlay18_DATA_SIZE = ABSOLUTE(overlay18_DATA_END - overlay18_DATA_START);
@@ -2192,7 +2192,7 @@ SECTIONS
         overlay19_TEXT_SIZE = ABSOLUTE(overlay19_TEXT_END - overlay19_TEXT_START);
         overlay19_DATA_START = .;
         build/src/ov19.o(.data);
-        build/assets/BB9D10.o(.data);
+        build/generated/char_data_ov19.o(.data);
         . = ALIGN(., 16);
         overlay19_DATA_END = .;
         overlay19_DATA_SIZE = ABSOLUTE(overlay19_DATA_END - overlay19_DATA_START);
@@ -2230,7 +2230,7 @@ SECTIONS
         overlay20_TEXT_SIZE = ABSOLUTE(overlay20_TEXT_END - overlay20_TEXT_START);
         overlay20_DATA_START = .;
         build/src/ov20.o(.data);
-        build/assets/BBCA70.o(.data);
+        build/generated/char_data_ov20.o(.data);
         . = ALIGN(., 16);
         overlay20_DATA_END = .;
         overlay20_DATA_SIZE = ABSOLUTE(overlay20_DATA_END - overlay20_DATA_START);
@@ -2268,7 +2268,7 @@ SECTIONS
         overlay21_TEXT_SIZE = ABSOLUTE(overlay21_TEXT_END - overlay21_TEXT_START);
         overlay21_DATA_START = .;
         build/src/ov21.o(.data);
-        build/assets/BBF700.o(.data);
+        build/generated/char_data_ov21.o(.data);
         . = ALIGN(., 16);
         overlay21_DATA_END = .;
         overlay21_DATA_SIZE = ABSOLUTE(overlay21_DATA_END - overlay21_DATA_START);
@@ -2306,7 +2306,7 @@ SECTIONS
         overlay24_TEXT_SIZE = ABSOLUTE(overlay24_TEXT_END - overlay24_TEXT_START);
         overlay24_DATA_START = .;
         build/src/ov24.o(.data);
-        build/assets/BC2390.o(.data);
+        build/generated/char_data_ov24.o(.data);
         . = ALIGN(., 16);
         overlay24_DATA_END = .;
         overlay24_DATA_SIZE = ABSOLUTE(overlay24_DATA_END - overlay24_DATA_START);
@@ -2344,7 +2344,7 @@ SECTIONS
         overlay25_TEXT_SIZE = ABSOLUTE(overlay25_TEXT_END - overlay25_TEXT_START);
         overlay25_DATA_START = .;
         build/src/ov25.o(.data);
-        build/assets/BC51A0.o(.data);
+        build/generated/char_data_ov25.o(.data);
         . = ALIGN(., 16);
         overlay25_DATA_END = .;
         overlay25_DATA_SIZE = ABSOLUTE(overlay25_DATA_END - overlay25_DATA_START);
@@ -2382,7 +2382,7 @@ SECTIONS
         overlay26_TEXT_SIZE = ABSOLUTE(overlay26_TEXT_END - overlay26_TEXT_START);
         overlay26_DATA_START = .;
         build/src/ov26.o(.data);
-        build/assets/BC7FB0.o(.data);
+        build/generated/char_data_ov26.o(.data);
         . = ALIGN(., 16);
         overlay26_DATA_END = .;
         overlay26_DATA_SIZE = ABSOLUTE(overlay26_DATA_END - overlay26_DATA_START);
@@ -2420,7 +2420,7 @@ SECTIONS
         overlay27_TEXT_SIZE = ABSOLUTE(overlay27_TEXT_END - overlay27_TEXT_START);
         overlay27_DATA_START = .;
         build/src/ov27.o(.data);
-        build/assets/BCAB90.o(.data);
+        build/generated/char_data_ov27.o(.data);
         . = ALIGN(., 16);
         overlay27_DATA_END = .;
         overlay27_DATA_SIZE = ABSOLUTE(overlay27_DATA_END - overlay27_DATA_START);
@@ -2458,7 +2458,7 @@ SECTIONS
         overlay28_TEXT_SIZE = ABSOLUTE(overlay28_TEXT_END - overlay28_TEXT_START);
         overlay28_DATA_START = .;
         build/src/ov28.o(.data);
-        build/assets/BCD770.o(.data);
+        build/generated/char_data_ov28.o(.data);
         . = ALIGN(., 16);
         overlay28_DATA_END = .;
         overlay28_DATA_SIZE = ABSOLUTE(overlay28_DATA_END - overlay28_DATA_START);
@@ -2496,7 +2496,7 @@ SECTIONS
         overlay29_TEXT_SIZE = ABSOLUTE(overlay29_TEXT_END - overlay29_TEXT_START);
         overlay29_DATA_START = .;
         build/src/ov29.o(.data);
-        build/assets/BD0360.o(.data);
+        build/generated/char_data_ov29.o(.data);
         . = ALIGN(., 16);
         overlay29_DATA_END = .;
         overlay29_DATA_SIZE = ABSOLUTE(overlay29_DATA_END - overlay29_DATA_START);
@@ -2534,7 +2534,7 @@ SECTIONS
         overlay30_TEXT_SIZE = ABSOLUTE(overlay30_TEXT_END - overlay30_TEXT_START);
         overlay30_DATA_START = .;
         build/src/ov30.o(.data);
-        build/assets/BD2F50.o(.data);
+        build/generated/char_data_ov30.o(.data);
         . = ALIGN(., 16);
         overlay30_DATA_END = .;
         overlay30_DATA_SIZE = ABSOLUTE(overlay30_DATA_END - overlay30_DATA_START);
@@ -2572,7 +2572,7 @@ SECTIONS
         overlay31_TEXT_SIZE = ABSOLUTE(overlay31_TEXT_END - overlay31_TEXT_START);
         overlay31_DATA_START = .;
         build/src/ov31.o(.data);
-        build/assets/BD5CF0.o(.data);
+        build/generated/char_data_ov31.o(.data);
         . = ALIGN(., 16);
         overlay31_DATA_END = .;
         overlay31_DATA_SIZE = ABSOLUTE(overlay31_DATA_END - overlay31_DATA_START);
@@ -2610,7 +2610,7 @@ SECTIONS
         overlay32_TEXT_SIZE = ABSOLUTE(overlay32_TEXT_END - overlay32_TEXT_START);
         overlay32_DATA_START = .;
         build/src/ov32.o(.data);
-        build/assets/BD8A90.o(.data);
+        build/generated/char_data_ov32.o(.data);
         . = ALIGN(., 16);
         overlay32_DATA_END = .;
         overlay32_DATA_SIZE = ABSOLUTE(overlay32_DATA_END - overlay32_DATA_START);
@@ -2648,7 +2648,7 @@ SECTIONS
         overlay33_TEXT_SIZE = ABSOLUTE(overlay33_TEXT_END - overlay33_TEXT_START);
         overlay33_DATA_START = .;
         build/src/ov33.o(.data);
-        build/assets/BDB6D0.o(.data);
+        build/generated/char_data_ov33.o(.data);
         . = ALIGN(., 16);
         overlay33_DATA_END = .;
         overlay33_DATA_SIZE = ABSOLUTE(overlay33_DATA_END - overlay33_DATA_START);
@@ -2686,7 +2686,7 @@ SECTIONS
         overlay34_TEXT_SIZE = ABSOLUTE(overlay34_TEXT_END - overlay34_TEXT_START);
         overlay34_DATA_START = .;
         build/src/ov34.o(.data);
-        build/assets/BDE310.o(.data);
+        build/generated/char_data_ov34.o(.data);
         . = ALIGN(., 16);
         overlay34_DATA_END = .;
         overlay34_DATA_SIZE = ABSOLUTE(overlay34_DATA_END - overlay34_DATA_START);
@@ -2724,7 +2724,7 @@ SECTIONS
         overlay35_TEXT_SIZE = ABSOLUTE(overlay35_TEXT_END - overlay35_TEXT_START);
         overlay35_DATA_START = .;
         build/src/ov35.o(.data);
-        build/assets/BE0F30.o(.data);
+        build/generated/char_data_ov35.o(.data);
         . = ALIGN(., 16);
         overlay35_DATA_END = .;
         overlay35_DATA_SIZE = ABSOLUTE(overlay35_DATA_END - overlay35_DATA_START);
@@ -2762,7 +2762,7 @@ SECTIONS
         overlay38_TEXT_SIZE = ABSOLUTE(overlay38_TEXT_END - overlay38_TEXT_START);
         overlay38_DATA_START = .;
         build/src/ov38.o(.data);
-        build/assets/BE3B50.o(.data);
+        build/generated/char_data_ov38.o(.data);
         . = ALIGN(., 16);
         overlay38_DATA_END = .;
         overlay38_DATA_SIZE = ABSOLUTE(overlay38_DATA_END - overlay38_DATA_START);
@@ -2800,7 +2800,7 @@ SECTIONS
         overlay39_TEXT_SIZE = ABSOLUTE(overlay39_TEXT_END - overlay39_TEXT_START);
         overlay39_DATA_START = .;
         build/src/ov39.o(.data);
-        build/assets/BE66F0.o(.data);
+        build/generated/char_data_ov39.o(.data);
         . = ALIGN(., 16);
         overlay39_DATA_END = .;
         overlay39_DATA_SIZE = ABSOLUTE(overlay39_DATA_END - overlay39_DATA_START);
@@ -2838,7 +2838,7 @@ SECTIONS
         overlay40_TEXT_SIZE = ABSOLUTE(overlay40_TEXT_END - overlay40_TEXT_START);
         overlay40_DATA_START = .;
         build/src/ov40.o(.data);
-        build/assets/BE9290.o(.data);
+        build/generated/char_data_ov40.o(.data);
         . = ALIGN(., 16);
         overlay40_DATA_END = .;
         overlay40_DATA_SIZE = ABSOLUTE(overlay40_DATA_END - overlay40_DATA_START);
@@ -2876,7 +2876,7 @@ SECTIONS
         overlay41_TEXT_SIZE = ABSOLUTE(overlay41_TEXT_END - overlay41_TEXT_START);
         overlay41_DATA_START = .;
         build/src/ov41.o(.data);
-        build/assets/BEBCF0.o(.data);
+        build/generated/char_data_ov41.o(.data);
         . = ALIGN(., 16);
         overlay41_DATA_END = .;
         overlay41_DATA_SIZE = ABSOLUTE(overlay41_DATA_END - overlay41_DATA_START);
@@ -2914,7 +2914,7 @@ SECTIONS
         overlay42_TEXT_SIZE = ABSOLUTE(overlay42_TEXT_END - overlay42_TEXT_START);
         overlay42_DATA_START = .;
         build/src/ov42.o(.data);
-        build/assets/BEE750.o(.data);
+        build/generated/char_data_ov42.o(.data);
         . = ALIGN(., 16);
         overlay42_DATA_END = .;
         overlay42_DATA_SIZE = ABSOLUTE(overlay42_DATA_END - overlay42_DATA_START);
@@ -2952,7 +2952,7 @@ SECTIONS
         overlay43_TEXT_SIZE = ABSOLUTE(overlay43_TEXT_END - overlay43_TEXT_START);
         overlay43_DATA_START = .;
         build/src/ov43.o(.data);
-        build/assets/BF1220.o(.data);
+        build/generated/char_data_ov43.o(.data);
         . = ALIGN(., 16);
         overlay43_DATA_END = .;
         overlay43_DATA_SIZE = ABSOLUTE(overlay43_DATA_END - overlay43_DATA_START);
@@ -2990,7 +2990,7 @@ SECTIONS
         overlay44_TEXT_SIZE = ABSOLUTE(overlay44_TEXT_END - overlay44_TEXT_START);
         overlay44_DATA_START = .;
         build/src/ov44.o(.data);
-        build/assets/BF3CF0.o(.data);
+        build/generated/char_data_ov44.o(.data);
         . = ALIGN(., 16);
         overlay44_DATA_END = .;
         overlay44_DATA_SIZE = ABSOLUTE(overlay44_DATA_END - overlay44_DATA_START);
@@ -3028,7 +3028,7 @@ SECTIONS
         overlay45_TEXT_SIZE = ABSOLUTE(overlay45_TEXT_END - overlay45_TEXT_START);
         overlay45_DATA_START = .;
         build/src/ov45.o(.data);
-        build/assets/BF6670.o(.data);
+        build/generated/char_data_ov45.o(.data);
         . = ALIGN(., 16);
         overlay45_DATA_END = .;
         overlay45_DATA_SIZE = ABSOLUTE(overlay45_DATA_END - overlay45_DATA_START);
@@ -3066,7 +3066,7 @@ SECTIONS
         overlay46_TEXT_SIZE = ABSOLUTE(overlay46_TEXT_END - overlay46_TEXT_START);
         overlay46_DATA_START = .;
         build/src/ov46.o(.data);
-        build/assets/BF8FF0.o(.data);
+        build/generated/char_data_ov46.o(.data);
         . = ALIGN(., 16);
         overlay46_DATA_END = .;
         overlay46_DATA_SIZE = ABSOLUTE(overlay46_DATA_END - overlay46_DATA_START);
@@ -3104,7 +3104,7 @@ SECTIONS
         overlay47_TEXT_SIZE = ABSOLUTE(overlay47_TEXT_END - overlay47_TEXT_START);
         overlay47_DATA_START = .;
         build/src/ov47.o(.data);
-        build/assets/BFBAB0.o(.data);
+        build/generated/char_data_ov47.o(.data);
         . = ALIGN(., 16);
         overlay47_DATA_END = .;
         overlay47_DATA_SIZE = ABSOLUTE(overlay47_DATA_END - overlay47_DATA_START);

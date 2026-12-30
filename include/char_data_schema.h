@@ -7,7 +7,9 @@
    as CHAR_SZ_<chunk> byte-size macros before including. */
 #ifndef CHAR_DATA_SCHEMA_H
 #define CHAR_DATA_SCHEMA_H
+#ifdef CHAR_DATA_HOST_CHECK
 #include <stddef.h>
+#endif
 typedef signed char s8; typedef unsigned char u8;
 typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;

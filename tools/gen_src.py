@@ -586,7 +586,10 @@ def main():
             if num >= 6:
                 # Character-overlay data overlaps overlay4/5 VRAM; as a
                 # data subsegment splat would emit duplicate D_ symbols
-                # per entry. Keep it an extracted bin blob.
+                # per entry. Keep the bin subsegment for split/extent
+                # purposes only: the build links generated CharData C
+                # instead (tools/gen_char_data.py --emit-c, fix_ld.py
+                # swaps the ld line; docs/data-char-overlay-schema.md).
                 ov_data_subs.append(f"      - [{cur:#X}, bin]".replace("0X", "0x"))
             else:
                 ov_data_subs.append(f"      - [{cur:#X}, data]".replace("0X", "0x"))

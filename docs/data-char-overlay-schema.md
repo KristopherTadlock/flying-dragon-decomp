@@ -197,20 +197,50 @@ five ~368 B tables (`unk4` 368..384, `unkEC/118/124/14C` 368) plus
    4..592, unkBC 84..784, unkC0 128..1452, unk130 724..1044).
 5. HEAD chunk and pair/rebase identity were not in wave-182.
 
-## Integration recipe (when Michael approves repo edits)
+## Build integration (wave205 W4, implemented)
 
-1. Generate 19 even-overlay data sources from the IR (one array per chunk,
-   canonical order, descriptor as `&chunk` initializers); odd overlays are
-   the same source linked at 0x803B1C00 — pointer initializers rebase
-   automatically, which is exactly the observed +0x3400 word diffs.
-2. Splat: replace each `bin` data subsegment with data subsegments in
-   canonical order; symbol names must be per-overlay (overlapping VRAM),
-   as already done for init functions (`ov<N>_...`).
-3. Keep `s32` chunks as s32 storage until a consumer proves u8/f32/record
-   stride; s16/ptr/word kinds are safe to land as-is. Zero chunks
-   (`unk8`, `unk154`) can be `0` initializers.
-4. Verify with `make verify` (full-ROM SHA-1) per overlay batch;
-   serializer.py is the pre-check that the typed form is lossless.
+All 38 overlays / 397,152 B now build from generated C instead of the
+raw `assets/<ROM>.bin` blobs; `make split && make verify` is
+byte-identical (SHA-1 `5472fe1d…e58665`). Wiring:
+
+1. `tools/gen_char_data.py --repo . --emit-c generated` (Makefile stamp
+   rule, depends on baserom/yaml/init sources) emits
+   `generated/char_data_ov<N>.c` per overlay (gitignored, like every
+   other `generated/` file): `CHAR_SZ_*` defines + one
+   `CharData ov<N>_char_data` struct instantiation from
+   `include/char_data_schema.h`, 83 chunks in canonical order.
+   Pointer entries (10,706, all element-aligned in their chunk) are
+   `(CharPtr)&ov<N>_char_data.<chunk>[i]` initializers and the
+   descriptor is derived from chunk offsets, so the linker rebases
+   every pointer to the overlay's VRAM base — the even/odd +0x3400
+   identity falls out of linking the same values at both bases.
+   `word` chunks use the `CharWord` union (pointer entries as above,
+   numeric entries `(CharPtr)(s32)<val>`); all-zero chunks
+   (`unk8`, `unk154`, `unk158` in 2 overlays) are `{0}` — safe because
+   the single struct object lands in `.data`, never `.bss`.
+   With `--emit-c` the tool does not rewrite the header/inventory
+   next to it, so a build never dirties the tree.
+2. The yaml keeps each overlay's `bin` subsegment (a `data`
+   subsegment would make splat emit duplicate `D_` symbols across
+   the overlapping-VRAM overlays), so split still extracts
+   `assets/<ROM>.bin` — but nothing links it: `tools/fix_ld.py`
+   swaps each `build/assets/<ROM>.o(.data)` line in
+   `flyingdragon.ld` for `build/generated/char_data_ov<N>.o(.data)`
+   (asserting all 38), and the Makefile's `BIN_OBJS` keeps only
+   ipl3 / asset pool / tail pad. Generated sources compile directly
+   with IDO 5.3 (`-G0 -O2 -mips2`); `.data` size is exact (every
+   overlay size is a multiple of 16, so IDO section padding is nil).
+3. `include/char_data_schema.h` guards `<stddef.h>` behind
+   `CHAR_DATA_HOST_CHECK`: IDO as invoked has no system include
+   path, and only the host layout check needs `offsetof`.
+
+Remaining gap: this is storage-typed source, not yet semantic —
+`s32` chunks stay s32 until a consumer proves u8/f32/record stride,
+s16 vs u16 is unproven, and chunk extents may include intra-chunk
+padding/secondary tables (see caveats). The extracted
+`assets/<ROM>.bin` files still appear on split (unused); removing
+them needs a splat subsegment type that emits no symbols, which
+does not exist today.
 
 Caveats: chunk extent may include intra-chunk padding/secondary tables
 (unkC0/unkCC already show a pointer section + numeric section);

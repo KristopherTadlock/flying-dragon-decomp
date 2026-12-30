@@ -20,10 +20,20 @@ ASM_OBJS := $(patsubst asm/%.s,$(BUILD)/asm/%.o,$(wildcard asm/*.s asm/data/*.s)
 # C objects matched with IDO 5.3 (docs/compiler-fingerprint.md); ROM order
 # is in flyingdragon.ld, order here is only for make.
 C_OBJS := $(patsubst src/%.c,$(BUILD)/src/%.o,$(wildcard src/*.c))
-BIN_OBJS := $(BUILD)/assets/ipl3.o $(BUILD)/assets/102610.o $(BUILD)/assets/BC2390.o $(BUILD)/assets/BC51A0.o $(BUILD)/assets/BC7FB0.o $(BUILD)/assets/BCAB90.o $(BUILD)/assets/BCD770.o $(BUILD)/assets/BD0360.o $(BUILD)/assets/BD2F50.o $(BUILD)/assets/BD5CF0.o $(BUILD)/assets/BD8A90.o $(BUILD)/assets/BDB6D0.o $(BUILD)/assets/BDE310.o $(BUILD)/assets/BE0F30.o $(BUILD)/assets/BE3B50.o $(BUILD)/assets/BE66F0.o $(BUILD)/assets/BE9290.o $(BUILD)/assets/BEBCF0.o $(BUILD)/assets/BEE750.o $(BUILD)/assets/BF1220.o $(BUILD)/assets/BF3CF0.o $(BUILD)/assets/BF6670.o $(BUILD)/assets/BF8FF0.o $(BUILD)/assets/BFBAB0.o $(BUILD)/assets/BFE190.o $(BUILD)/assets/B942D0.o $(BUILD)/assets/B973F0.o $(BUILD)/assets/B9A510.o $(BUILD)/assets/B9CF40.o $(BUILD)/assets/B9F970.o $(BUILD)/assets/BA2A80.o $(BUILD)/assets/BA5B90.o $(BUILD)/assets/BA8850.o $(BUILD)/assets/BAB510.o $(BUILD)/assets/BADE50.o $(BUILD)/assets/BB0790.o $(BUILD)/assets/BB3BA0.o $(BUILD)/assets/BB6FB0.o $(BUILD)/assets/BB9D10.o $(BUILD)/assets/BBCA70.o $(BUILD)/assets/BBF700.o
-OBJS := $(ASM_OBJS) $(C_OBJS) $(BIN_OBJS)
-BIN_OBJS := $(BUILD)/assets/ipl3.o $(BUILD)/assets/102610.o $(BUILD)/assets/BC2390.o $(BUILD)/assets/BC51A0.o $(BUILD)/assets/BC7FB0.o $(BUILD)/assets/BCAB90.o $(BUILD)/assets/BCD770.o $(BUILD)/assets/BD0360.o $(BUILD)/assets/BD2F50.o $(BUILD)/assets/BD5CF0.o $(BUILD)/assets/BD8A90.o $(BUILD)/assets/BDB6D0.o $(BUILD)/assets/BDE310.o $(BUILD)/assets/BE0F30.o $(BUILD)/assets/BE3B50.o $(BUILD)/assets/BE66F0.o $(BUILD)/assets/BE9290.o $(BUILD)/assets/BEBCF0.o $(BUILD)/assets/BEE750.o $(BUILD)/assets/BF1220.o $(BUILD)/assets/BF3CF0.o $(BUILD)/assets/BF6670.o $(BUILD)/assets/BF8FF0.o $(BUILD)/assets/BFBAB0.o $(BUILD)/assets/BFE190.o $(BUILD)/assets/B942D0.o $(BUILD)/assets/B973F0.o $(BUILD)/assets/B9A510.o $(BUILD)/assets/B9CF40.o $(BUILD)/assets/B9F970.o $(BUILD)/assets/BA2A80.o $(BUILD)/assets/BA5B90.o $(BUILD)/assets/BA8850.o $(BUILD)/assets/BAB510.o $(BUILD)/assets/BADE50.o $(BUILD)/assets/BB0790.o $(BUILD)/assets/BB3BA0.o $(BUILD)/assets/BB6FB0.o $(BUILD)/assets/BB9D10.o $(BUILD)/assets/BBCA70.o $(BUILD)/assets/BBF700.o
-OBJS := $(ASM_OBJS) $(C_OBJS) $(BIN_OBJS)
+# Raw bin blobs still linked as-is: ipl3, the asset pool, tail pad.
+# Character-overlay data (38 overlays, 397152 B) is NOT here: it is
+# generated C, see CHAR_OBJS below and docs/data-char-overlay-schema.md.
+BIN_OBJS := $(BUILD)/assets/ipl3.o $(BUILD)/assets/102610.o $(BUILD)/assets/BFE190.o
+# Character-overlay data: generated/char_data_ov<N>.c (gitignored,
+# regenerated from baserom.z64 by tools/gen_char_data.py --emit-c)
+# instantiates CharData (include/char_data_schema.h); pointer entries
+# are &member[i] initializers the linker rebases per overlay VRAM.
+# tools/fix_ld.py swaps each overlay's bin line in flyingdragon.ld
+# for build/generated/char_data_ov<N>.o(.data) after split.
+CHAR_OVS := 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 24 25 26 27 28 29 30 31 32 33 34 35 38 39 40 41 42 43 44 45 46 47
+CHAR_C := $(foreach n,$(CHAR_OVS),generated/char_data_ov$(n).c)
+CHAR_OBJS := $(patsubst generated/%.c,$(BUILD)/generated/%.o,$(CHAR_C))
+OBJS := $(ASM_OBJS) $(C_OBJS) $(BIN_OBJS) $(CHAR_OBJS)
 
 IDO_CC ?= $(HOME)/workspace/tools/ido/5.3/cc
 IDO_FLAGS := -c -G0 -O2 -mips2 -non_shared -Wab,-r4300_mul -I include
@@ -43,6 +53,20 @@ $(BUILD)/asm/%.o: asm/%.s
 $(BUILD)/src/%.o: src/%.c
 	@mkdir -p $(dir $@)
 	IDO_CC=$(IDO_CC) $(PYTHON) tools/compile_src.py $@ $<
+
+# One generator run emits all 38 sources; stamp keeps parallel make
+# from running it once per overlay. The .c rule re-runs it only if a
+# generated source was deleted while the stamp survived.
+generated/.char_data.stamp: tools/gen_char_data.py include/char_data_schema.h baserom.z64 flyingdragon.yaml $(wildcard src/matched/ov*_func_803*.c)
+	$(PYTHON) tools/gen_char_data.py --repo . --emit-c generated
+	@touch $@
+
+$(CHAR_C): generated/.char_data.stamp
+	@test -f $@ || $(PYTHON) tools/gen_char_data.py --repo . --emit-c generated
+
+$(BUILD)/generated/%.o: generated/%.c include/char_data_schema.h
+	@mkdir -p $(dir $@)
+	$(IDO_CC) $(IDO_FLAGS) -o $@ $<
 
 $(BUILD)/assets/%.o: assets/%.bin
 	@mkdir -p $(dir $@)
