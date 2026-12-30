@@ -15,8 +15,8 @@ extern s32 D_8035ACF4;
 void gameWaitFrames(s32);
 void func_80098E70(s32);
 void func_800A59BC(s32, s32, s32, s32, s32, void *, void *, s32, s32);
-void func_800AB910(s32);
-void func_800AB9B4(void);
+void gameLoadSequence(s32);
+void gameStartLoadedSequence(void);
 void func_8034C328(void);
 void func_8034C404(void);
 void func_8034C6EC(void);
@@ -35,9 +35,9 @@ void func_8034C1E4(s32 arg0, s32 arg1, s32 arg2) {
         y = D_8020FE80[91];
         z = D_8020FE80[92];
     }
-    func_800AB910(0x2E);
+    gameLoadSequence(0x2E);
     gameWaitFrames(1);
-    func_800AB9B4();
+    gameStartLoadedSequence();
     gameTextSubstIndexA = D_80209170[0] = arg0;
     gameTextSubstIndexB = arg1;
     func_800A59BC(2, 0, x, y, z, func_8034C328, func_8034C404, 0, 0);

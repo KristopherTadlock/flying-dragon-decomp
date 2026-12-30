@@ -7,10 +7,10 @@
 
 int func_800AF1B4(unsigned char a){
 switch(a){
-case 1:return D_8013F97C;
-case 2:return D_8013F984;
-case 3:return D_8013F97C|D_8013F984;
-case 4:return D_8020C038==0?D_8013F97C:D_8013F984;
+case 1:return gamePadPressed;
+case 2:return gamePad2Pressed;
+case 3:return gamePadPressed|gamePad2Pressed;
+case 4:return D_8020C038==0?gamePadPressed:gamePad2Pressed;
 default:return 0;
 }
 }

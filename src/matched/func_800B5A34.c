@@ -34,9 +34,9 @@ void func_800B5A34(s32 arg0) {
     s32 sp4C;
     char *temp_v0;
     if (arg0 != 0) {
-        sp60 = (*((s32*)&D_8013F984));
+        sp60 = (*((s32*)&gamePad2Pressed));
     } else {
-        sp60 = (*((s32*)&D_8013F97C));
+        sp60 = (*((s32*)&gamePadPressed));
     }
     if (D_8020C070 == 0) {
         temp_v0 = (char *)(((char*)&D_8020B780) + arg0 * 0x45C);
@@ -50,7 +50,7 @@ void func_800B5A34(s32 arg0) {
                 D_8020C038 = arg0;
                 D_8020C040 = 0;
                 D_8020C03C |= 0x80;
-                sp5C = buttons = D_80122488;
+                sp5C = buttons = gameFrameCount;
                 sp58 = D_8020C05C;
                 sp54 = D_8020C060;
                 D_80122490 = 2;
@@ -60,7 +60,7 @@ void func_800B5A34(s32 arg0) {
                 } else {
                     var_s3 = 0;
                     do {
-                        buttons = D_80122488;
+                        buttons = gameFrameCount;
                         if (buttons & 8) {
                             if (D_8013FA0C == 0) {
                                 func_800B3F88(9, 8, 0x14);
@@ -84,9 +84,9 @@ void func_800B5A34(s32 arg0) {
                         }
                         func_800B44D0(0);
                         if (arg0 != 0) {
-                            sp60 = (*((s32*)&D_8013F984));
+                            sp60 = (*((s32*)&gamePad2Pressed));
                         } else {
-                            sp60 = (*((s32*)&D_8013F97C));
+                            sp60 = (*((s32*)&gamePadPressed));
                         }
                         if (sp60 & 0x4000) {
                                         break;
@@ -127,16 +127,16 @@ void func_800B5A34(s32 arg0) {
                     D_80122490 = 0;
                     D_8020C03C &= 0x7F;
                     func_800ACA94();
-                    func_800ABA5C();
+                    gameStopSequence();
                     func_80098E8C();
                     if (D_8020FED4 == 0) {
-                        func_8009BB2C(0, 0, 1.0f, 1.0f);
+                        gameSetVideoMode(0, 0, 1.0f, 1.0f);
                     }
                     gameClearSpriteQueue();
                     longjmp(((char*)&D_8016B3D0), -1);
                 }
                 D_8016B514 = sp4C;
-                D_80122488 = sp5C;
+                gameFrameCount = sp5C;
                 D_8020C05C = sp58;
                 D_8020C060 = sp54;
                 D_80122490 = 0;

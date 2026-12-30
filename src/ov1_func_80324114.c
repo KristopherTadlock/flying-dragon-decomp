@@ -17,7 +17,7 @@ extern u16 D_8035A938_func_80324114[];
 extern Block_func_80324114 D_8035344C_func_80324114[];
 extern Block_func_80324114 D_8020A818_func_80324114;
 extern Entry_func_80324114 D_8020A880_func_80324114[];
-extern s32 D_8013F97C_func_80324114;
+extern s32 gamePadPressed_func_80324114;
 extern void func_8031F6C0_func_80324114(s32, s32, s32, s32);
 extern s32 gameRand_func_80324114(void);
 extern void func_8031F22C_func_80324114(s32, s32, s32, s32);
@@ -63,7 +63,7 @@ s32 func_80324114(void) {
         break;
     case 4:
         ++D_8035FB18_func_80324114;
-            if ((D_8013F97C_func_80324114 & 0x8000) || D_8035FB18_func_80324114 == 0x5A) {
+            if ((gamePadPressed_func_80324114 & 0x8000) || D_8035FB18_func_80324114 == 0x5A) {
             ret = 0;
         }
         break;

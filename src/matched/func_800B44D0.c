@@ -12,7 +12,7 @@ void func_800B44D0(void) {
     gameWaitFrames();
     gameClearSpriteQueue();
     if (D_8020C03C & 0x80) {
-        if (D_80122488 & 1) {
+        if (gameFrameCount & 1) {
             func_800AADA8();
         }
     }

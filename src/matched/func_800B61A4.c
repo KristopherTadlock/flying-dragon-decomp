@@ -27,7 +27,7 @@ s32 func_800B61A4(s32 a0) {
     s32 s2;
     s2 = 0;
     if ((*((s32*)((char*)(&D_8020FE80)+0x54))) == 0) {
-        func_8009BB2C(0, 0, 1.0f, 1.0f);
+        gameSetVideoMode(0, 0, 1.0f, 1.0f);
     }
     if ((*((s32*)((char*)(&D_8020FE80)+0x58))) == 3) {
         return func_8009B2A4(0, 0x13);
@@ -72,9 +72,9 @@ s32 func_800B61A4(s32 a0) {
     (p->unkC) = 10;
     do {
         func_800B44D0(1);
-        if ((mask0 & D_8013F974) != 0 && (p->unkC) != 0) {
+        if ((mask0 & gamePadHeld) != 0 && (p->unkC) != 0) {
             if (s3 != 0) {
-                if ((mask1 & D_8013F974) != 0) {
+                if ((mask1 & gamePadHeld) != 0) {
                     (*((s32*)((char*)(p)+0x8))) = 0;
                     (*((s32*)((char*)(p)+0x4)))++;
                     if (s2 == 0) {

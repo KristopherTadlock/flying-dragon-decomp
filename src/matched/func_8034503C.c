@@ -1,13 +1,13 @@
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef float f32; typedef double f64;
-extern s32 D_8013F97C; extern s32 D_8013F984; extern char gameTextLayer0[];
+extern s32 gamePadPressed; extern s32 gamePad2Pressed; extern char gameTextLayer0[];
 extern s32 D_802082A4; extern s32 D_802082C0; extern s32 D_8020AAA4; extern s32 D_8020AAA8;
 extern s32 D_8020ACD0; extern s32 D_8020ACD4; extern s32 D_8020ACDC; extern s32 D_8020ACE0;
 extern s32 D_8020ACE4; extern s32 D_8020ACE8; extern s32 D_8020C038;
 extern u16 D_80353834[]; extern s32 D_803574AC[]; extern u16 D_803574D8[];
 extern s32 D_8035E12C; extern s32 D_8035E134;
 void gameWaitFrames(s32); void func_80098A80(s32, s32); void func_800995AC(s32, s32);
-void func_80099650(s32); void func_8009F9A8(s32); void func_800AB910(s32);
-void func_800AB9B4(void); void func_800ABA5C(void); void gameClearSpriteQueue(void);
+void func_80099650(s32); void func_8009F9A8(s32); void gameLoadSequence(s32);
+void gameStartLoadedSequence(void); void gameStopSequence(void); void gameClearSpriteQueue(void);
 void gameDrawTextOrTiles(char *, s32, s32, s32, s32, s32, s32);
 void func_8031EFC8(s32); void func_8031F22C(s32, s32, s32, s32);
 void func_80324688(void); void func_8033B358(void);
@@ -19,7 +19,7 @@ void func_8034503C(void) {
     D_8035E134 = D_8020ACD4;
     D_8020AAA4 = D_8020ACE0;
     D_8020AAA8 = D_8020ACE4;
-    func_800ABA5C();
+    gameStopSequence();
     gameWaitFrames(0);
     func_80099650(0xC);
     gameClearSpriteQueue();
@@ -45,9 +45,9 @@ void func_8034503C(void) {
     }
     func_803462DC(0, D_8035E12C, D_8020AAA4);
     func_80324688();
-    func_800AB910(0x10);
+    gameLoadSequence(0x10);
     gameWaitFrames(1);
-    func_800AB9B4();
+    gameStartLoadedSequence();
     D_802082A4 = 1;
     func_800995AC(1, 0xC);
     func_8033B358();
@@ -55,9 +55,9 @@ void func_8034503C(void) {
     while (1) {
         gameWaitFrames(0);
         if (D_8020C038 == 0) {
-            v = D_8013F97C;
+            v = gamePadPressed;
         } else {
-            v = D_8013F984;
+            v = gamePad2Pressed;
         }
         v = func_803454F0(D_8020ACE8, v);
         D_8020ACE8 = v;

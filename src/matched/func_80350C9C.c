@@ -14,8 +14,8 @@ extern s32 D_803659E0;
 extern s32 D_803659E4;
 extern char D_80215BC0[];
 extern char D_8020FE80[];
-extern s32 D_8013F97C;
-extern s32 D_8013F984;
+extern s32 gamePadPressed;
+extern s32 gamePad2Pressed;
 void func_800ADA54(s32 *);
 void gameLzDecompress(char *, s32, s32);
 void gameDrawGlyphStream(s32 *, s32, s32, u16 *);
@@ -63,7 +63,7 @@ loop_3:
     func_80351188(0);
 loop_12:
     gameWaitFrames(1);
-    v = arg0 == 0 ? D_8013F97C : D_8013F984;
+    v = arg0 == 0 ? gamePadPressed : gamePad2Pressed;
     if (!(v & 0x4004)) {
         if ((v & 0x300) && arg3 != 0) {
             gamePlaySound(0x1F);

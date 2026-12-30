@@ -6,6 +6,6 @@
 #include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
 
-int func_800ABA80(void) {
-    return alSeqpGetState(&D_802008D0);
+int gameGetSequenceState(void) {
+    return alSeqpGetState(&gameSeqPlayer);
 }

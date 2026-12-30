@@ -19,9 +19,9 @@ s16 func_800CE32C(void) {
         (*((u8*)&(D_8020AD60->unk1AA))) = D_8020AD60->unk47;
         D_8020AD60->s_unk1AB.unk1AB = D_8020AD60->unk46;
         if (D_8020AE9C != 0) {
-            D_8020AD60->unk1D0 = (*((u32*)&D_8013F974)) >> 0x10;
+            D_8020AD60->unk1D0 = (*((u32*)&gamePadHeld)) >> 0x10;
         } else {
-            D_8020AD60->unk1D0 = (*((u32*)&D_8013F974));
+            D_8020AD60->unk1D0 = (*((u32*)&gamePadHeld));
         }
         func_800CE428(&D_8020AD60);
         func_800CE4EC();

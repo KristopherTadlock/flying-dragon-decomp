@@ -40,7 +40,7 @@ void func_800B6460(void) {
         }
     }
     a3 = 0;
-    if (D_80122488 & 2) {
+    if (gameFrameCount & 2) {
         if (D_801224AC != 0) {
             a3 = 0x17;
             if (D_801224AC != 1) goto ac_else;

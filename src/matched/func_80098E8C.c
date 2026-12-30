@@ -9,10 +9,10 @@
 
 
 void func_80098E8C(void) {
-    func_800966C8(1);
+    gameWaitFrameCounterChange(1);
     (*((u16*)((char*)(&D_80122450)))) = (*((u16*)((char*)(&D_80122450)+0x2))) = 0;
     D_80122464 = 0;
     D_8012312C = -1;
     func_800AADA8();
-    func_800966C8(1);
+    gameWaitFrameCounterChange(1);
 }

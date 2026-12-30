@@ -25,5 +25,5 @@ void func_8009CB00(s32 arg0) {
         { Gfx *_g = D_801696C8++; _g->w0 = 0x06000000; _g->w1 = (s32) &D_127F80; }
         break;
     }
-    { Gfx *_g = D_801696C8++; _g->w0 = 0xED000000 | (((s32) ((f32) D_8012242C * 4.0f) & 0xFFF) << 12) | ((s32) ((f32) D_80122430 * 4.0f) & 0xFFF); _g->w1 = (((s32) ((f32) (D_80122434 - 1) * 4.0f) & 0xFFF) << 12) | ((s32) ((f32) (D_80122438 - 1) * 4.0f) & 0xFFF); }
+    { Gfx *_g = D_801696C8++; _g->w0 = 0xED000000 | (((s32) ((f32) gameScissorLeft * 4.0f) & 0xFFF) << 12) | ((s32) ((f32) gameScissorTop * 4.0f) & 0xFFF); _g->w1 = (((s32) ((f32) (gameScissorRight - 1) * 4.0f) & 0xFFF) << 12) | ((s32) ((f32) (gameScissorBottom - 1) * 4.0f) & 0xFFF); }
 }

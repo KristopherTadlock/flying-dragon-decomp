@@ -6,9 +6,9 @@
 
 Struct_D_801295B8 *alHeapAlloc(int, int, int *, int, int);
 void gameRomDmaRead(int, Struct_D_801295B8 *, int);
-void func_800AB6E4(int arg0) {
+void gameLoadSequenceTable(int arg0) {
     int size;
-    gameRomDmaRead(arg0, D_801295B8 = alHeapAlloc(0, 0, D_801841F0, 1, 4), 4);
-    size = D_801295B8->unk2 * 8 + 4;
-    gameRomDmaRead(arg0, D_801295B8 = alHeapAlloc(0, 0, D_801841F0, 1, size), size);
+    gameRomDmaRead(arg0, gameSequenceTable = alHeapAlloc(0, 0, gameAudioHeap, 1, 4), 4);
+    size = gameSequenceTable->unk2 * 8 + 4;
+    gameRomDmaRead(arg0, gameSequenceTable = alHeapAlloc(0, 0, gameAudioHeap, 1, size), size);
 }

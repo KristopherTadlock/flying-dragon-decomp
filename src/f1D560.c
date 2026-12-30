@@ -13,7 +13,7 @@ void func_800B2A68_func_800B2C3C(void);
 void func_800B2EA8_func_800B2C3C(char*,char,char);
 char* func_800B2F00_func_800B2C3C();
 s32 gameWaitFrames_func_800B2C98();
-void func_800966C8_func_800B2C98();
+void gameWaitFrameCounterChange_func_800B2C98();
 void func_80097A98_func_800B2C98();
 s32 gameRand_func_800B2C98(void);
 s32 func_80098E70_func_800B2C98(s32);
@@ -142,7 +142,7 @@ void func_800B2C3C(void) {
         D_80209004 = 1;
         func_800B2A68_func_800B2C3C();
         func_800B2EA8_func_800B2C3C(func_800B2F00_func_800B2C3C(8), 0x63, 8);
-        D_80208FBC = D_80122488;
+        D_80208FBC = gameFrameCount;
     }
 }
 
@@ -196,7 +196,7 @@ void func_800B2C98(void) {
             func_80098E70_func_800B2C98(0);
             while (1) {
                 D_801224A4 &= ~0xFF;
-                func_800966C8_func_800B2C98(1);
+                gameWaitFrameCounterChange_func_800B2C98(1);
                 D_8020904C += 1;
                 if (func_800B3578() != 0) {
                     break;
@@ -207,7 +207,7 @@ void func_800B2C98(void) {
                 func_800FFA98_func_800B2C98();
                 func_80097A98_func_800B2C98();
                 osSetThreadPri_func_800B2C98(0, 5);
-                if ((*((s32*)&D_8013F974)) & 0x10001000) {
+                if ((*((s32*)&gamePadHeld)) & 0x10001000) {
                     break;
                 }
             }
@@ -230,7 +230,7 @@ void func_800B2EA8(char *arg0, char arg1, char arg2) {
     (*((char*)((char*)(arg0)))) = arg1;
     (*((char*)((char*)(arg0)+0x1))) = arg2;
     (*((s16*)((char*)(arg0)+0x2))) = D_8020C050;
-    (*((s32*)((char*)(arg0)+0x4))) = D_80122488;
+    (*((s32*)((char*)(arg0)+0x4))) = gameFrameCount;
 }
 
 /* Converted wave179 w1 tranche 9: local struct/extern views replaced

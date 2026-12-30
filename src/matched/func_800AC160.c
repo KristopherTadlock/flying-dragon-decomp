@@ -9,7 +9,7 @@
 
 
 
-s32 func_800AC160(unsigned char a0,int a1){
-alSndpSetSound(((s32*)&D_80200A50),D_80200AB8[a0][a1]);
-alSndpGetState(((s32*)&D_80200A50));
+s32 gameGetSoundState(unsigned char a0,int a1){
+alSndpSetSound(((s32*)&gameSndPlayer),gameSoundIds[a0][a1]);
+alSndpGetState(((s32*)&gameSndPlayer));
 }

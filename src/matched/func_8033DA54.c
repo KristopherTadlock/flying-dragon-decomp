@@ -27,8 +27,8 @@ void func_8033F868(void);
 void func_8033D930(s32, s32);
 void func_8033D804(s32);
 void func_8033D8C4(s32);
-void func_800AB910(s32);
-void func_800AB9B4(void);
+void gameLoadSequence(s32);
+void gameStartLoadedSequence(void);
 s32 func_8033DA54(s32 arg0, s32 arg1) {
     u16 pad;
     s32 i;
@@ -116,8 +116,8 @@ s32 func_8033DA54(s32 arg0, s32 arg1) {
             if (i != 0) {
                 off = arg0 * 0xC;
                 i = 0;
-                func_800AB910(0x31);
-                func_800AB9B4();
+                gameLoadSequence(0x31);
+                gameStartLoadedSequence();
                 continue;
             }
         }

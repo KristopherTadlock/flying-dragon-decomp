@@ -1,6 +1,6 @@
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef float f32; typedef double f64;
-extern s32 D_8013F97C;
-extern s32 D_8013F984;
+extern s32 gamePadPressed;
+extern s32 gamePad2Pressed;
 extern s32 *D_8016B320;
 extern s32 gameTextLayer0[];
 extern s32 D_8020C038;
@@ -54,9 +54,9 @@ s32 func_8032B5B8(void) {
     while (1) {
         gameWaitFrames(0);
         if (D_8020C038 == 0) {
-            var_s0 = D_8013F97C;
+            var_s0 = gamePadPressed;
         } else {
-            var_s0 = D_8013F984;
+            var_s0 = gamePad2Pressed;
         }
         if (var_s0 & 0x8000) {
             gamePlaySound(0x1F);

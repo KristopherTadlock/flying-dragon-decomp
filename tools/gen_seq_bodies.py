@@ -7,8 +7,8 @@ byte-stream compression directives, then proves the structured data alone
 reproduces the exact ROM bytes of every sequence blob.
 
 Format, derived from the matched/identified player code (this is ALSeq,
-not ALCSeq as earlier docs guessed: func_800AB7E0 creates the player with
-alSeqpNew-like func_801096C0, func_800AB9B4 calls alSeqNew func_8010A05C):
+not ALCSeq as earlier docs guessed: gameInitMusicPlayer creates the player with
+alSeqpNew-like func_801096C0, gameStartLoadedSequence calls alSeqNew func_8010A05C):
 
   __alSeqGetByte   func_80109C40  every stream byte goes through here.
                    0xFE <off_hi> <off_lo> <count> is a backreference: the

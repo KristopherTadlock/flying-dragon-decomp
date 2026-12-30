@@ -18,9 +18,9 @@ extern s32 D_8035ACF0;
 extern s32 D_8035ACB4;
 extern s32 D_8035ACAC;
 extern void func_800CB6A0(s32, Local *);
-extern void func_800AB910(s32);
+extern void gameLoadSequence(s32);
 extern void gameWaitFrames(s32);
-extern void func_800AB9B4(void);
+extern void gameStartLoadedSequence(void);
 extern void gameSetTextArchiveStream(char *, s32, s32, s32, s32);
 extern void func_8033E048(s32, s32, s32, s32);
 extern void gamePlaySound(s32);
@@ -32,20 +32,20 @@ void func_8034C6EC(void) {
         switch (local.unk4) {
         case 0:
         case 1:
-            func_800AB910(0x26);
+            gameLoadSequence(0x26);
             break;
         case 2:
-            func_800AB910(0x27);
+            gameLoadSequence(0x27);
             break;
         case 3:
-            func_800AB910(0x28);
+            gameLoadSequence(0x28);
             break;
         default:
-            func_800AB910(0x29);
+            gameLoadSequence(0x29);
             break;
         }
         gameWaitFrames(1);
-        func_800AB9B4();
+        gameStartLoadedSequence();
         gameSetTextArchiveStream(gameTextLayer0, 4, 0x14, 0xC13C, 0xB);
         func_8033E048(gameTextSubstIndexB, 0x80, 0x50, 0x3F);
         D_8035E158.f5FC = 0x400;

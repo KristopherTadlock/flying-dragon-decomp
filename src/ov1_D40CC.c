@@ -45,9 +45,9 @@ extern s32 D_803659C8_func_803402CC;
 extern s32 D_803659CC_func_803402CC;
 extern s32 D_803659D0_func_803402CC;
 extern void gameWaitFrames_func_803402CC(s32);
-extern void func_800AB910_func_803402CC(s32);
-extern void func_800AB9B4_func_803402CC(void);
-extern void func_800ABA5C_func_803402CC(void);
+extern void gameLoadSequence_func_803402CC(s32);
+extern void gameStartLoadedSequence_func_803402CC(void);
+extern void gameStopSequence_func_803402CC(void);
 extern void gameLoadSoundBank_func_803402CC(s32, s32);
 extern void gamePlaySound_func_803402CC(s32);
 extern void func_80340654_func_803402CC(void);
@@ -88,12 +88,12 @@ void func_803402CC(void)
     D_8035FB44_func_803402CC = func_8034331C_func_803402CC();
     D_8035FB5C_func_803402CC = func_8034358C_func_803402CC();
     D_8035A7B4_func_803402CC = 0;
-    func_800ABA5C_func_803402CC();
+    gameStopSequence_func_803402CC();
     gameWaitFrames_func_803402CC(1);
-    func_800AB910_func_803402CC(3);
+    gameLoadSequence_func_803402CC(3);
     gameLoadSoundBank_func_803402CC(1, 0x1F);
     func_80340654_func_803402CC();
-    func_800AB9B4_func_803402CC();
+    gameStartLoadedSequence_func_803402CC();
     gamePlaySound_func_803402CC(0x2C);
     func_8034071C_func_803402CC(D_80356678_func_803402CC[D_803659C0_func_803402CC].x[D_803659B8_func_803402CC]);
     v = func_80340B80_func_803402CC();
@@ -122,7 +122,7 @@ void func_803402CC(void)
     D_8020C114_func_803402CC[D_8020C038_func_803402CC] = D_803659C0_func_803402CC;
     D_8020C118_func_803402CC[D_8020C038_func_803402CC] = D_803659C4_func_803402CC;
     D_8020C11C_func_803402CC[D_8020C038_func_803402CC] = D_803659C8_func_803402CC;
-    func_800ABA5C_func_803402CC();
+    gameStopSequence_func_803402CC();
     gameWaitFrames_func_803402CC(1);
 }
 

@@ -21,7 +21,7 @@ s32 gameDrawBlinkingCursor(s32 arg0, s32 arg1) {
     }
     a = (((Struct_D_8012CF90*)&gameTextRectTable)[arg1].cursor_x);
     b = (((Struct_D_8012CF90*)&gameTextRectTable)[arg1].cursor_y);
-    if ((*((s32*)&D_8013F974)) & 0xC000C000) {
+    if ((*((s32*)&gamePadHeld)) & 0xC000C000) {
         (*((u16*)((char*)(&(buf))))) = 0xFFFA;
         (*((u16*)((char*)(&(buf))+0x2))) = 0xFFFC;
         gameDrawGlyphStream(arg0, a, b, &(((u16*)((char*)(&(buf))))[0]));

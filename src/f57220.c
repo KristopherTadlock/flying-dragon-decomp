@@ -1214,7 +1214,7 @@ void func_800F2D5C(void) {
    externs via shared headers. Local prototypes kept. */
 int func_800F2DB0(Struct_800F2DB0S *arg0) {
     int var;
-    if (func_80098BAC(D_801301E4[arg0->fE4 * 8 + (arg0->fE8 & 7)]) != 0) {
+    if (gameChancePercent(D_801301E4[arg0->fE4 * 8 + (arg0->fE8 & 7)]) != 0) {
         var = 0;
     } else {
         var = 1;

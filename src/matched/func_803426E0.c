@@ -8,8 +8,8 @@ extern char D_80356A54[];
 extern char D_80356A68[];
 extern char D_80356A7C[];
 extern char D_80356A90[];
-extern s32 D_8013F97C;
-extern s32 D_8013F984;
+extern s32 gamePadPressed;
+extern s32 gamePad2Pressed;
 extern s32 D_8020C038;
 void gameWaitFrames(s32);
 void gamePlaySound(s32);
@@ -45,9 +45,9 @@ s32 func_803426E0(volatile s32 arg0, s32 *arg1) {
         gameWaitFrames(1);
         func_80343D70(0);
         if (D_8020C038 == 0) {
-            input = D_8013F97C;
+            input = gamePadPressed;
         } else {
-            input = D_8013F984;
+            input = gamePad2Pressed;
         }
         if (input & 0x8000) {
             gamePlaySound(0x1F);

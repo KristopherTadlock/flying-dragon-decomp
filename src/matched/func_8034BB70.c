@@ -7,8 +7,8 @@ extern s32 D_8035ACA4;
 extern s32 D_8035ACAC;
 extern s32 D_8035ACCC;
 extern s32 D_8035ACE4;
-extern s32 func_800AB910(s32);
-extern s32 func_800AB9B4(void);
+extern s32 gameLoadSequence(s32);
+extern s32 gameStartLoadedSequence(void);
 extern s32 gamePlaySound(u32);
 extern void gameSetTextArchiveStream(s32 *, s32, s32, s32, s32);
 extern s32 gameStepTextStream(s32 *, s32, s32, s32, s32, s32);
@@ -57,18 +57,18 @@ s32 func_8034BB70(void) {
         D_8035ACCC++;
         if (D_8035ACA4 == 0) {
             if (D_8035ACCC == 0x8C) {
-                func_800AB910(0x36);
+                gameLoadSequence(0x36);
             }
             if (D_8035ACCC == 0x96) {
-                func_800AB9B4();
+                gameStartLoadedSequence();
                 D_8035ACCC = 0xFF;
             }
         } else {
             if (D_8035ACCC == 0xFA) {
-                func_800AB910(0x36);
+                gameLoadSequence(0x36);
             }
             if (D_8035ACCC == 0xFE) {
-                func_800AB9B4();
+                gameStartLoadedSequence();
                 D_8035ACCC = 0xFF;
             }
         }

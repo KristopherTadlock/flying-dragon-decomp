@@ -6,7 +6,7 @@ typedef struct { char pad[8]; u16 *unk8; } Inner;
 typedef struct { char pad[0x10]; Inner *unk10; } Outer;
 extern Small D_80148E08[]; extern Big D_801490C8[];
 extern Gfx *D_801696C8; extern s32 D_801696CC;
-extern u16 D_80122450; extern u32 D_80122488; extern s32 D_80123134;
+extern u16 D_80122450; extern u32 gameFrameCount; extern s32 D_80123134;
 extern Outer *D_80129F28;
 extern s32 D_802082A4; extern s32 D_802082BC;
 extern char gameTextLayer0[]; extern char gameTextLayer1[];
@@ -55,7 +55,7 @@ void func_8031B744(void) {
         if (D_80351574 != 0) {
             D_801696C8 = gameEmitSpriteDraw(D_801696C8, D_80351578, (s16)(D_8035AC8C * 4), (s16)(D_8035AC8E * 4), D_8035AC90, D_8035AC92, D_8035AC94, D_8035AC96, D_8035AC98, D_8035AC9A, D_8035AC9C, D_8035AC9E);
             D_801696C8 = gameEmitSpriteDraw(D_801696C8, D_8035157C, (s16)(D_8035ACA0 * 4), (s16)(D_8035ACA2 * 4), D_8035ACA8, D_8035ACB0, D_8035ACB8, D_8035ACC0, D_8035ACC8, D_8035ACD0, D_8035ACD8, D_8035ACE0);
-            if (D_80122488 % 3U == 0) {
+            if (gameFrameCount % 3U == 0) {
                 u = D_80351578->unk10->unk8 + 0xF;
                 tmp = *u;
                 for (i = 0; i < 0xE; i++) { u[0] = u[-1]; u--; }

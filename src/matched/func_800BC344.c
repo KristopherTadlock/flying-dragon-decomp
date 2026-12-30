@@ -12,9 +12,9 @@
 
 
 void func_800BC344(void) {
-    func_800AB910(D_8012C498[(*((u8*)&D_802091EC))]);
+    gameLoadSequence(D_8012C498[(*((u8*)&D_802091EC))]);
     gameWaitFrames(1);
-    func_800AB9B4();
+    gameStartLoadedSequence();
     {
         int v;
         v = D_8012C46C[(*((u8*)&D_802091EC))];

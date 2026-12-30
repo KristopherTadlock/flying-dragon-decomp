@@ -11,8 +11,8 @@ extern Entry D_803568D8[][8];
 extern u16 D_80356748[];
 extern char gameTextLayer0[];
 extern s32 D_8020C038;
-extern s32 D_8013F97C;
-extern s32 D_8013F984;
+extern s32 gamePadPressed;
+extern s32 gamePad2Pressed;
 void func_803405D8(void);
 void func_8034163C(s32);
 void func_803418AC(s32, s32);
@@ -42,9 +42,9 @@ s32 func_80341DD4(s32 *arg0, s32 *arg1, s32 arg2) {
         gameWaitFrames(1);
         func_80343D70(0);
         if (D_8020C038 == 0) {
-            v = D_8013F97C;
+            v = gamePadPressed;
         } else {
-            v = D_8013F984;
+            v = gamePad2Pressed;
         }
         if (v & 0x8000) {
             gamePlaySound(0x1F);

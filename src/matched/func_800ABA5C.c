@@ -6,6 +6,6 @@
 #include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
 
-void func_800ABA5C(void) {
-    alSeqpStop(&D_802008D0);
+void gameStopSequence(void) {
+    alSeqpStop(&gameSeqPlayer);
 }

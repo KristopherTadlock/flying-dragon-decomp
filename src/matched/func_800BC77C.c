@@ -9,9 +9,9 @@
 void func_800BC77C(void) {
     int x;
     int v;
-    func_800AB910(D_8012CB78[*D_80209218]);
+    gameLoadSequence(D_8012CB78[*D_80209218]);
     gameWaitFrames(1);
-    func_800AB9B4();
+    gameStartLoadedSequence();
     x = *D_80209210 - 9;
     v = D_8012C994[x][*D_80209204];
     gameSetTextArchiveStream(&gameTextLayer0, 4, 0x14, v + 0xC000, 1);

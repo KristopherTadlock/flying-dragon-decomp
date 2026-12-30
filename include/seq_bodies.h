@@ -8,8 +8,8 @@
  *
  * Correction to earlier docs: the format is ALSeq, not ALCSeq.  The
  * player is created by alSeqpNew-like alSeqpNew (matched
- * func_800AB7E0) and sequences are started with alSeqNew func_8010A05C
- * (matched func_800AB9B4).  Grammar, from __alSeqNextEvent
+ * gameInitMusicPlayer) and sequences are started with alSeqNew func_8010A05C
+ * (matched gameStartLoadedSequence).  Grammar, from __alSeqNextEvent
  * __alSeqNextEvent / __alSeqGetVarLen __alSeqGetVarLen / __alSeqGetByte
  * func_80109C40:
  *

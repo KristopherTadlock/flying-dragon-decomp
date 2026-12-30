@@ -10,16 +10,16 @@
 
 
 
-void func_800ABF74(u8 arg0) {
+void gameStopSoundBank(u8 arg0) {
     u32 i;
-    if (((char**)&D_80200AA8)[arg0] != 0 && (*((s16*)((char*)(((char**)&D_80200AA8)[arg0])+0xE))) != 0) {
+    if (((char**)&gameSoundBanks)[arg0] != 0 && (*((s16*)((char*)(((char**)&gameSoundBanks)[arg0])+0xE))) != 0) {
         i = 0; do {
-            alSndpSetSound(((char*)&D_80200A50), D_80200AB8[arg0][i]);
-            if (func_800AC160(arg0, i) == 1) {
-                alSndpStop(((char*)&D_80200A50));
+            alSndpSetSound(((char*)&gameSndPlayer), gameSoundIds[arg0][i]);
+            if (gameGetSoundState(arg0, i) == 1) {
+                alSndpStop(((char*)&gameSndPlayer));
                 gameWaitFrames(1);
             }
             i++;
-        } while (i < (u32) (*((s16*)((char*)(((char**)&D_80200AA8)[arg0])+0xE))));
+        } while (i < (u32) (*((s16*)((char*)(((char**)&gameSoundBanks)[arg0])+0xE))));
     }
 }

@@ -25,17 +25,17 @@ void func_800A1760(int arg0) {
     int b;
     int c;
     gameWaitFrames_func_800A1760(arg0);
-    if (D_8020FED8 == 1 && D_8020C104 == 0 && ((*((s32*)&D_8013F974)) & 0x10001000)) {
-        a = (*((s32*)&D_8013F970));
-        b = (*((s32*)&D_8013F974));
-        c = (*((s32*)&D_8013F97C));
-        (*((s32*)&D_8013F970)) &= 0x33F033F0;
-        (*((s32*)&D_8013F974)) &= 0x33F033F0;
-        (*((s32*)&D_8013F97C)) &= 0x33F033F0;
+    if (D_8020FED8 == 1 && D_8020C104 == 0 && ((*((s32*)&gamePadHeld)) & 0x10001000)) {
+        a = (*((s32*)&gamePadHeldPrev));
+        b = (*((s32*)&gamePadHeld));
+        c = (*((s32*)&gamePadPressed));
+        (*((s32*)&gamePadHeldPrev)) &= 0x33F033F0;
+        (*((s32*)&gamePadHeld)) &= 0x33F033F0;
+        (*((s32*)&gamePadPressed)) &= 0x33F033F0;
         func_80098BE4_func_800A1760(((char*)&D_8020AE88), &D_8020AE8A, ((char*)&D_8020AE8C), &D_8020AE8E);
-        (*((s32*)&D_8013F970)) = a;
-        (*((s32*)&D_8013F974)) = b;
-        (*((s32*)&D_8013F97C)) = c;
+        (*((s32*)&gamePadHeldPrev)) = a;
+        (*((s32*)&gamePadHeld)) = b;
+        (*((s32*)&gamePadPressed)) = c;
         return;
     }
     func_80098BE4_func_800A1760(((char*)&D_8020AE88), &D_8020AE8A, ((char*)&D_8020AE8C), &D_8020AE8E);

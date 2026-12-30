@@ -7,8 +7,8 @@ void func_80098A80_func_800A59BC();
 void func_80098E8C_func_800A59BC();
 void func_800A2180_func_800A59BC(s32, s32, s32, s32);
 s32 func_800A5BBC_func_800A59BC(s32, s32, s32, s32, s32);
-s32 func_800AB910_func_800A59BC(s32);
-s32 func_800AB9B4_func_800A59BC(void);
+s32 gameLoadSequence_func_800A59BC(s32);
+s32 gameStartLoadedSequence_func_800A59BC(void);
 void gameClearSpriteQueue_func_800A59BC();
 void func_80122300_func_800A59BC(void);
 
@@ -50,16 +50,16 @@ int func_800A59BC(int arg0, int arg1, int arg2, int arg3, int arg4, int arg5, in
         func_800A2180_func_800A59BC(0x1B1, 0x16, 1, 0);
         return 0;
     case 3:
-        func_800AB910_func_800A59BC(0x2E);
+        gameLoadSequence_func_800A59BC(0x2E);
         gameWaitFrames_func_800A59BC(1);
-        func_800AB9B4_func_800A59BC();
+        gameStartLoadedSequence_func_800A59BC();
         D_8016B4DC = arg1;
         func_800A2180_func_800A59BC(0x1B1, 0x16, 3, 0);
         break;
     case 4:
-        func_800AB910_func_800A59BC(0x2D);
+        gameLoadSequence_func_800A59BC(0x2D);
         gameWaitFrames_func_800A59BC(1);
-        func_800AB9B4_func_800A59BC();
+        gameStartLoadedSequence_func_800A59BC();
         D_8016B4DC = 1;
         func_800A2180_func_800A59BC(0x1B2, 0x16, 3, 0);
         break;

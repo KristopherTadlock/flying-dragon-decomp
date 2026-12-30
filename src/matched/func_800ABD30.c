@@ -7,11 +7,11 @@
 #include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
 
-void func_800ABD30(unsigned char arg0) {
+void gameDeallocateSoundBank(unsigned char arg0) {
     unsigned int i;
-    if (((char**)&D_80200AA8)[arg0] != 0) {
-        for (i = 0; i < (*((s16*)((char*)(((char**)&D_80200AA8)[arg0])+0xE))); i++) {
-            alSndpDeallocate(((char*)&D_80200A50), D_80200AB8[arg0][i]);
+    if (((char**)&gameSoundBanks)[arg0] != 0) {
+        for (i = 0; i < (*((s16*)((char*)(((char**)&gameSoundBanks)[arg0])+0xE))); i++) {
+            alSndpDeallocate(((char*)&gameSndPlayer), gameSoundIds[arg0][i]);
         }
     }
 }

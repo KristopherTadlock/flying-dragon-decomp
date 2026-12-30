@@ -5,7 +5,7 @@
 #include "globals.h"
 #include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
-float func_80098888(float arg0, float arg1, float arg2) {
+float gameMoveAngleTowardDeg(float arg0, float arg1, float arg2) {
     float d;
     float ad;
     float r;

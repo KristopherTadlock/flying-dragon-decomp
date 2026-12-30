@@ -1,6 +1,6 @@
 typedef int s32;
-extern s32 D_8013F97C;
-extern s32 D_8013F984;
+extern s32 gamePadPressed;
+extern s32 gamePad2Pressed;
 extern s32 D_8035FB24;
 extern s32 D_8035FADC;
 extern s32 D_8035FAD0;
@@ -13,7 +13,7 @@ s32 func_80323BFC(void) {
     s32 ret;
     s32 var;
     ret = 1;
-    var = D_8013F97C | D_8013F984;
+    var = gamePadPressed | gamePad2Pressed;
     if (var & 0x8000) {
         func_80323D78();
     }

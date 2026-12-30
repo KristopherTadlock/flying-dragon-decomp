@@ -3,10 +3,10 @@
 #include "globals.h"
 #include "prototypes.h"
 void func_800DA304_func_800DA328(s32*);
-s32 func_800AB9B4_func_800DA328(void);
+s32 gameStartLoadedSequence_func_800DA328(void);
 s32 gamePlaySound_func_800DA328();
-s32 func_800AB9B4_func_800DACC0(void);
-s32 func_800AB9B4_func_800DAEC4(void);
+s32 gameStartLoadedSequence_func_800DACC0(void);
+s32 gameStartLoadedSequence_func_800DAEC4(void);
 s32 gamePlaySound_func_800DAFB8();
 void func_800B21DC_func_800DAFB8(char*,s32,s32,s32,s32,s32,s32,s32);
 void func_800DAFB8_func_800DB2D8(s32);
@@ -170,7 +170,7 @@ void func_800DA328(void) {
                 gamePlaySound_func_800DA328(0xB9);
                 D_8020AD64->unk2F0 &= bit ^ 0xFFFFFFFF;
                 if (bit == 0x80) {
-                    func_800AB9B4_func_800DA328();
+                    gameStartLoadedSequence_func_800DA328();
                 }
             }
         }
@@ -468,7 +468,7 @@ void func_800DACC0(char *a0, char *a1) {
         if (((*((s32*)((char*)(a0)+0x2F0))) & mask) && (*((s32*)((char*)(p)+0x37C))) < 0) {
             (*((s32*)((char*)(p)+0x37C))) = 0;
             if (mask == 0x80) {
-                func_800AB9B4_func_800DACC0();
+                gameStartLoadedSequence_func_800DACC0();
                 (*((u8*)((char*)(D_8020AD6C)+0x2B9))) = 0;
             }
             if (!((*((s32*)((char*)(a0)+0x2F4))) & mask)) {
@@ -512,7 +512,7 @@ void func_800DAEC4(char *arg0, char *arg1) {
         if (((*((s32*)((char*)(arg0)+0x2F0))) & mask) && (*((s32*)((char*)(p)+0x37C))) < 0) {
             (*((s32*)((char*)(p)+0x37C))) = 0;
             if (mask == 0x80) {
-                func_800AB9B4_func_800DAEC4();
+                gameStartLoadedSequence_func_800DAEC4();
                 (*((u8*)((char*)(D_8020AD6C)+0x2B9))) = 0;
             }
             if (!((*((s32*)((char*)(arg0)+0x2F4))) & mask)) {
@@ -1039,9 +1039,9 @@ int func_800DD56C(int arg0) {
         v = p->unk190;
         if (v >= 2 && v < 5) {
             if (D_8020AE9C != 0) {
-                w = ((u32)D_8013F974) >> 0x10;
+                w = ((u32)gamePadHeld) >> 0x10;
             } else {
-                w = ((u32)D_8013F974);
+                w = ((u32)gamePadHeld);
             }
             if (w & 8) arg0 |= 8;
             if (w & 1) arg0 |= 4;

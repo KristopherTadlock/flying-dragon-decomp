@@ -5,7 +5,7 @@
 #include "globals.h"
 #include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
-float func_80098794(float a, float b, float c) {
+float gameMoveTowardF(float a, float b, float c) {
     float d = b - a;
     if (a < b) {
         if (d <= c) {

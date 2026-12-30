@@ -4,8 +4,8 @@ extern s32 D_802082C0;
 extern s32 D_802082BC;
 extern s32 D_802082A4;
 extern s32 D_8020FED4;
-extern s32 D_80122420;
-extern s32 D_80122424;
+extern s32 gameScreenWidth;
+extern s32 gameScreenHeight;
 extern s32 D_80351570;
 extern s32 D_8035156C;
 extern s32 D_80351574;
@@ -35,12 +35,12 @@ void func_8031B15C(void) {
     if (!D_8020FED4) {
         gameLoadOv1LayerChunk(0, D_8035A7E8);
         p = gameLoadOv1LayerChunk(1, D_8035A920);
-        gameTilemapLayerInit(D_8035AA10, p + 0x18, 0, 0, D_80122420, D_80122424, 0, 0, 0x400, 0x400);
+        gameTilemapLayerInit(D_8035AA10, p + 0x18, 0, 0, gameScreenWidth, gameScreenHeight, 0, 0, 0x400, 0x400);
         gameLoadOv1LayerChunk(2, D_8035AC48);
         gameLoadOv1LayerChunk(3, D_8035AC60);
     } else {
         p = gameLoadOv1LayerChunk(4, D_8035A7E8);
-        gameTilemapLayerInit(D_8035A920, p + 0x18, 0, 0, D_80122420, D_80122424, 0, 0, 0x400, 0x400);
+        gameTilemapLayerInit(D_8035A920, p + 0x18, 0, 0, gameScreenWidth, gameScreenHeight, 0, 0, 0x400, 0x400);
         gameLoadOv1LayerChunk(5, D_8035AA10);
         gameLoadOv1LayerChunk(6, D_8035AC48);
         gameLoadOv1LayerChunk(7, D_8035AC60);

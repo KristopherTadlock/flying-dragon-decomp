@@ -9,7 +9,7 @@
 
 
 
-int func_800ABA28(void) {
-    alSeqpSetVol(((s32*)&D_802008D0), 0x6590);
-    return alSeqpPlay(((s32*)&D_802008D0));
+int gamePlaySequence(void) {
+    alSeqpSetVol(((s32*)&gameSeqPlayer), 0x6590);
+    return alSeqpPlay(((s32*)&gameSeqPlayer));
 }

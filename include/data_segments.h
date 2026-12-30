@@ -43,7 +43,7 @@ FD_STATIC_ASSERT(fd_assert_char_names_size, sizeof(CharNameTable) == 210);
 /* -------------------------------------------------------- audio directory */
 /* Main .data ROM 0x94358-0x943F4.  17 ROM start/end pairs (empty pair,
  * B1 bank pair, sample/sequence pair, repeating), then one u32 and the
- * music descriptor D_801297E4 (ROM 0x943E4, matched func_800AB7E0).
+ * music descriptor D_801297E4 (ROM 0x943E4, matched gameInitMusicPlayer).
  * Ambiguity: {data_start, descriptor.bank_start} also reads as an 18th
  * pair (0x98E970, 0xAE3100) completing a 6th group; the descriptor symbol
  * is authoritative from matched code, so the non-overlapping reading below

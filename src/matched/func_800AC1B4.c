@@ -8,11 +8,11 @@
 
 
 
-int func_800AC1B4(unsigned char arg0) {
+int gameFindPlayingSound(unsigned char arg0) {
     int i;
-    for (i = 0; i < (unsigned int)(*((s16*)((char*)(((char**)&D_80200AA8)[arg0])+0xE))); i++) {
-        alSndpSetSound(((char*)&D_80200A50), D_80200AB8[arg0][i]);
-        if (alSndpGetState(((char*)&D_80200A50)) == 1) {
+    for (i = 0; i < (unsigned int)(*((s16*)((char*)(((char**)&gameSoundBanks)[arg0])+0xE))); i++) {
+        alSndpSetSound(((char*)&gameSndPlayer), gameSoundIds[arg0][i]);
+        if (alSndpGetState(((char*)&gameSndPlayer)) == 1) {
             return i;
         }
     }

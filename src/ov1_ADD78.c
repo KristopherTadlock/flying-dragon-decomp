@@ -139,8 +139,8 @@ extern s32 D_802082C0_func_8031B15C;
 extern s32 D_802082BC_func_8031B15C;
 extern s32 D_802082A4_func_8031B15C;
 extern s32 D_8020FED4_func_8031B15C;
-extern s32 D_80122420_func_8031B15C;
-extern s32 D_80122424_func_8031B15C;
+extern s32 gameScreenWidth_func_8031B15C;
+extern s32 gameScreenHeight_func_8031B15C;
 extern s32 D_80351570_func_8031B15C;
 extern s32 D_8035156C_func_8031B15C;
 extern s32 D_80351574_func_8031B15C;
@@ -170,12 +170,12 @@ void func_8031B15C(void) {
     if (!D_8020FED4_func_8031B15C) {
         gameLoadOv1LayerChunk_func_8031B15C(0, D_8035A7E8_func_8031B15C);
         p = gameLoadOv1LayerChunk_func_8031B15C(1, D_8035A920_func_8031B15C);
-        gameTilemapLayerInit_func_8031B15C(D_8035AA10_func_8031B15C, p + 0x18, 0, 0, D_80122420_func_8031B15C, D_80122424_func_8031B15C, 0, 0, 0x400, 0x400);
+        gameTilemapLayerInit_func_8031B15C(D_8035AA10_func_8031B15C, p + 0x18, 0, 0, gameScreenWidth_func_8031B15C, gameScreenHeight_func_8031B15C, 0, 0, 0x400, 0x400);
         gameLoadOv1LayerChunk_func_8031B15C(2, D_8035AC48_func_8031B15C);
         gameLoadOv1LayerChunk_func_8031B15C(3, D_8035AC60_func_8031B15C);
     } else {
         p = gameLoadOv1LayerChunk_func_8031B15C(4, D_8035A7E8_func_8031B15C);
-        gameTilemapLayerInit_func_8031B15C(D_8035A920_func_8031B15C, p + 0x18, 0, 0, D_80122420_func_8031B15C, D_80122424_func_8031B15C, 0, 0, 0x400, 0x400);
+        gameTilemapLayerInit_func_8031B15C(D_8035A920_func_8031B15C, p + 0x18, 0, 0, gameScreenWidth_func_8031B15C, gameScreenHeight_func_8031B15C, 0, 0, 0x400, 0x400);
         gameLoadOv1LayerChunk_func_8031B15C(5, D_8035AA10_func_8031B15C);
         gameLoadOv1LayerChunk_func_8031B15C(6, D_8035AC48_func_8031B15C);
         gameLoadOv1LayerChunk_func_8031B15C(7, D_8035AC60_func_8031B15C);
@@ -210,8 +210,8 @@ extern void func_80122300_func_8031B340(void);
 extern s32 gameLoadOv1LayerChunk_func_8031B340(s32, char *);
 extern char D_8035A920_func_8031B340[];
 extern char D_8035AC48_func_8031B340[];
-extern s32 D_80122420_func_8031B340;
-extern s32 D_80122424_func_8031B340;
+extern s32 gameScreenWidth_func_8031B340;
+extern s32 gameScreenHeight_func_8031B340;
 extern char D_8035AC60_func_8031B340[];
 extern s32 gameTilemapLayerInit_func_8031B340(char *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern s32 D_8020FED4_func_8031B340;
@@ -233,7 +233,7 @@ void func_8031B340(void) {
     func_80122300_func_8031B340();
     v = gameLoadOv1LayerChunk_func_8031B340(0xA, D_8035A920_func_8031B340);
     v = gameLoadOv1LayerChunk_func_8031B340(0xC, D_8035AC48_func_8031B340);
-    gameTilemapLayerInit_func_8031B340(D_8035AC60_func_8031B340, v + 0x18, 0, 0, D_80122420_func_8031B340, D_80122424_func_8031B340, 0, 0, 0x400, 0x400);
+    gameTilemapLayerInit_func_8031B340(D_8035AC60_func_8031B340, v + 0x18, 0, 0, gameScreenWidth_func_8031B340, gameScreenHeight_func_8031B340, 0, 0, 0x400, 0x400);
     idx = D_8020FED4_func_8031B340 * 3;
     d = D_803528E4_func_8031B340[idx].unk4 - D_803528E4_func_8031B340[idx].unk0;
     gameLzDecompress_func_8031B340(D_803528E4_func_8031B340[idx].unk0, *D_8035AC70_func_8031B340, d);
@@ -247,12 +247,12 @@ void func_8031B340(void) {
 
        
 typedef struct { s32 unk0; s32 unk4; } Ent_func_8031B484;
-extern Ent_func_8031B484 D_80352914_func_8031B484[]; extern s32 D_80122420_func_8031B484; extern s32 D_80122424_func_8031B484;
+extern Ent_func_8031B484 D_80352914_func_8031B484[]; extern s32 gameScreenWidth_func_8031B484; extern s32 gameScreenHeight_func_8031B484;
 extern s32 gameLzDecompress_func_8031B484(s32, s32, s32);
 extern void gameTilemapLayerInit_func_8031B484(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 s32 gameLoadOv1LayerChunk(s32 arg0, s32 arg1) {
     s32 v = gameLzDecompress_func_8031B484(D_80352914_func_8031B484[arg0].unk0, 0, D_80352914_func_8031B484[arg0].unk4 - D_80352914_func_8031B484[arg0].unk0);
-    gameTilemapLayerInit_func_8031B484(arg1, v, 0, 0, D_80122420_func_8031B484, D_80122424_func_8031B484, 0, 0, 0x400, 0x400);
+    gameTilemapLayerInit_func_8031B484(arg1, v, 0, 0, gameScreenWidth_func_8031B484, gameScreenHeight_func_8031B484, 0, 0, 0x400, 0x400);
     return v;
 }
 
@@ -342,7 +342,7 @@ typedef struct { char pad[8]; u16 *unk8; } Inner_func_8031B744;
 typedef struct { char pad[0x10]; Inner_func_8031B744 *unk10; } Outer_func_8031B744;
 extern Small_func_8031B744 D_80148E08_func_8031B744[]; extern Big_func_8031B744 D_801490C8_func_8031B744[];
 extern Gfx_func_8031B744 *D_801696C8_func_8031B744; extern s32 D_801696CC_func_8031B744;
-extern u16 D_80122450_func_8031B744; extern u32 D_80122488_func_8031B744; extern s32 D_80123134_func_8031B744;
+extern u16 D_80122450_func_8031B744; extern u32 gameFrameCount_func_8031B744; extern s32 D_80123134_func_8031B744;
 extern Outer_func_8031B744 *D_80129F28_func_8031B744;
 extern s32 D_802082A4_func_8031B744; extern s32 D_802082BC_func_8031B744;
 extern char gameTextLayer0_func_8031B744[]; extern char gameTextLayer1_func_8031B744[];
@@ -391,7 +391,7 @@ void func_8031B744(void) {
         if (D_80351574_func_8031B744 != 0) {
             D_801696C8_func_8031B744 = gameEmitSpriteDraw(D_801696C8_func_8031B744, D_80351578_func_8031B744, (s16)(D_8035AC8C_func_8031B744 * 4), (s16)(D_8035AC8E_func_8031B744 * 4), D_8035AC90_func_8031B744, D_8035AC92_func_8031B744, D_8035AC94_func_8031B744, D_8035AC96_func_8031B744, D_8035AC98_func_8031B744, D_8035AC9A_func_8031B744, D_8035AC9C_func_8031B744, D_8035AC9E_func_8031B744);
             D_801696C8_func_8031B744 = gameEmitSpriteDraw(D_801696C8_func_8031B744, D_8035157C_func_8031B744, (s16)(D_8035ACA0_func_8031B744 * 4), (s16)(D_8035ACA2_func_8031B744 * 4), D_8035ACA8_func_8031B744, D_8035ACB0_func_8031B744, D_8035ACB8_func_8031B744, D_8035ACC0_func_8031B744, D_8035ACC8_func_8031B744, D_8035ACD0_func_8031B744, D_8035ACD8_func_8031B744, D_8035ACE0_func_8031B744);
-            if (D_80122488_func_8031B744 % 3U == 0) {
+            if (gameFrameCount_func_8031B744 % 3U == 0) {
                 u = D_80351578_func_8031B744->unk10->unk8 + 0xF;
                 tmp = *u;
                 for (i = 0; i < 0xE; i++) { u[0] = u[-1]; u--; }
@@ -730,8 +730,8 @@ void gameOv1SettingsLoop(void) {
     frame = 0;
     while (1) {
         gameWaitFrames_func_8031CC5C(0);
-        pad0 = D_8013F97C;
-        pad1 = D_8013F984;
+        pad0 = gamePadPressed;
+        pad1 = gamePad2Pressed;
         if ((pad0 & 0xC000) || (pad1 & 0xC000)) {
             break;
         }

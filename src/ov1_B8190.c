@@ -31,8 +31,8 @@ void func_80324390(void) {
 
 typedef struct { s32 unk0; s32 unk4; s32 unk8; s32 unkC; u8 pad[8]; } Entry_func_80324414;
 extern Entry_func_80324414 D_8020A880_func_80324414[];
-extern s32 D_8013F97C_func_80324414;
-extern s32 D_8013F984_func_80324414;
+extern s32 gamePadPressed_func_80324414;
+extern s32 gamePad2Pressed_func_80324414;
 extern s32 D_8020AE9C_func_80324414;
 extern s32 D_8020FED4_func_80324414;
 extern s32 D_8035FA34_func_80324414;
@@ -75,7 +75,7 @@ void func_80324414(void) {
         if (found == 0) break;
     }
     func_8031F22C_func_80324414(2, v, D_8035FA34_func_80324414 & 0x7F, D_8020FED4_func_80324414 + 2);
-    if (((D_8013F97C_func_80324414 | D_8013F984_func_80324414) & 0x8000) || D_8035FAD0_func_80324414 == 0x3C) {
+    if (((gamePadPressed_func_80324414 | gamePad2Pressed_func_80324414) & 0x8000) || D_8035FAD0_func_80324414 == 0x3C) {
         D_8020A880_func_80324414[D_8035FA34_func_80324414 & 0x7F].unk0 = v;
         D_8020A880_func_80324414[D_8035FA34_func_80324414 & 0x7F].unk4 = 1;
         D_8020A880_func_80324414[D_8035FA34_func_80324414 & 0x7F].unk8 = 1;
@@ -264,15 +264,15 @@ s32 func_80325794(s32 a0) {
 
 
 
-extern s32 D_8013F97C_func_80325C2C;
-extern s32 D_8013F984_func_80325C2C;
+extern s32 gamePadPressed_func_80325C2C;
+extern s32 gamePad2Pressed_func_80325C2C;
 extern s32 D_8035FB28_func_80325C2C;
 extern s32 D_8020A874_func_80325C2C;
 extern s32 D_8035FAD0_func_80325C2C;
 extern void gamePlaySound_func_80325C2C(s32);
 extern void func_80325D38_func_80325C2C(s32);
 s32 func_80325C2C(s32 arg0) {
-    s32 v = D_8013F97C_func_80325C2C | D_8013F984_func_80325C2C;
+    s32 v = gamePadPressed_func_80325C2C | gamePad2Pressed_func_80325C2C;
     if (v & 0xC00) {
         if (D_8035FB28_func_80325C2C != 0x80) {
         gamePlaySound_func_80325C2C(0x1F);

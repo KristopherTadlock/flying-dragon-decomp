@@ -9,18 +9,18 @@
 
 
 
-void func_800ABAA4(void) {
+void gameInitSoundPlayer(void) {
     int s[3];
     s[0] = 0xC8;
     s[1] = 0x40;
-    s[2] = (int)((s32*)&D_801841F0);
-    func_8010AC14(&D_80200A50, s);
-    D_801FE340 = alHeapAlloc(0, 0, ((s32*)&D_801841F0), 1, 0x2500);
-    D_801FE344 = alHeapAlloc(0, 0, ((s32*)&D_801841F0), 1, 0x1000);
-    D_801FE348 = alHeapAlloc(0, 0, ((s32*)&D_801841F0), 1, 0x1010);
-    D_801FE34C = alHeapAlloc(0, 0, ((s32*)&D_801841F0), 1, 0x1010);
-    (*((s32*)&D_80200AB8)) = alHeapAlloc(0, 0, ((s32*)&D_801841F0), 1, 0x64);
-    D_80200ABC = alHeapAlloc(0, 0, ((s32*)&D_801841F0), 1, 0x64);
-    D_80200AC0 = alHeapAlloc(0, 0, ((s32*)&D_801841F0), 1, 0x64);
-    D_80200AC4 = alHeapAlloc(0, 0, ((s32*)&D_801841F0), 1, 0x64);
+    s[2] = (int)((s32*)&gameAudioHeap);
+    func_8010AC14(&gameSndPlayer, s);
+    D_801FE340 = alHeapAlloc(0, 0, ((s32*)&gameAudioHeap), 1, 0x2500);
+    D_801FE344 = alHeapAlloc(0, 0, ((s32*)&gameAudioHeap), 1, 0x1000);
+    D_801FE348 = alHeapAlloc(0, 0, ((s32*)&gameAudioHeap), 1, 0x1010);
+    D_801FE34C = alHeapAlloc(0, 0, ((s32*)&gameAudioHeap), 1, 0x1010);
+    (*((s32*)&gameSoundIds)) = alHeapAlloc(0, 0, ((s32*)&gameAudioHeap), 1, 0x64);
+    D_80200ABC = alHeapAlloc(0, 0, ((s32*)&gameAudioHeap), 1, 0x64);
+    D_80200AC0 = alHeapAlloc(0, 0, ((s32*)&gameAudioHeap), 1, 0x64);
+    D_80200AC4 = alHeapAlloc(0, 0, ((s32*)&gameAudioHeap), 1, 0x64);
 }

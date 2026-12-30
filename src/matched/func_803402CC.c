@@ -43,9 +43,9 @@ extern s32 D_803659C8;
 extern s32 D_803659CC;
 extern s32 D_803659D0;
 extern void gameWaitFrames(s32);
-extern void func_800AB910(s32);
-extern void func_800AB9B4(void);
-extern void func_800ABA5C(void);
+extern void gameLoadSequence(s32);
+extern void gameStartLoadedSequence(void);
+extern void gameStopSequence(void);
 extern void gameLoadSoundBank(s32, s32);
 extern void gamePlaySound(s32);
 extern void func_80340654(void);
@@ -86,12 +86,12 @@ void func_803402CC(void)
     D_8035FB44 = func_8034331C();
     D_8035FB5C = func_8034358C();
     D_8035A7B4 = 0;
-    func_800ABA5C();
+    gameStopSequence();
     gameWaitFrames(1);
-    func_800AB910(3);
+    gameLoadSequence(3);
     gameLoadSoundBank(1, 0x1F);
     func_80340654();
-    func_800AB9B4();
+    gameStartLoadedSequence();
     gamePlaySound(0x2C);
     func_8034071C(D_80356678[D_803659C0].x[D_803659B8]);
     v = func_80340B80();
@@ -120,6 +120,6 @@ void func_803402CC(void)
     D_8020C114[D_8020C038] = D_803659C0;
     D_8020C118[D_8020C038] = D_803659C4;
     D_8020C11C[D_8020C038] = D_803659C8;
-    func_800ABA5C();
+    gameStopSequence();
     gameWaitFrames(1);
 }

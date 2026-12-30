@@ -14,9 +14,9 @@
 void func_800BC578(void) {
     int v;
     int x;
-    func_800AB910(D_8012C574[*D_80209204]);
+    gameLoadSequence(D_8012C574[*D_80209204]);
     gameWaitFrames(1);
-    func_800AB9B4();
+    gameStartLoadedSequence();
     if (D_8020C294 == 0) {
         v = 0;
     } else {

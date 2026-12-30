@@ -77,7 +77,7 @@ void func_800A5CA4(void) {
     if (D_8016B4D0 != 0) {
         D_8016B440 = D_8016B4D0();
     } else {
-        D_8016B440 = D_8013F974 & 0xC000;
+        D_8016B440 = gamePadHeld & 0xC000;
     }
     if (D_8016B4DC != 0) {
         func_800A5EDC_func_800A5CA4();

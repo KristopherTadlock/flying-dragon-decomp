@@ -51,13 +51,13 @@ extern s32 osResetType;                              /* 1 decls; */ /* canonical
 extern char D_8000031C[];                           /* 1 decls; */
 extern char osAppNMIBuffer[];                           /* 1 decls; */ /* canonical name for D_8000031C (wave184) */
 extern s32 D_8010BC70;                              /* 1 decls; */
-extern s32 D_80122420;                              /* 15 decls; */
-extern s32 D_80122424;                              /* 15 decls; */
-extern s32 D_80122428;                              /* 2 decls; */
-extern u32 D_8012242C;                              /* 3 decls; conflicts: signedness/type; */
-extern u32 D_80122430;                              /* 3 decls; conflicts: array-vs-scalar; */
-extern u32 D_80122434;                              /* 4 decls; conflicts: signedness/type,array-vs-scalar; */
-extern u32 D_80122438;                              /* 4 decls; conflicts: signedness/type,array-vs-scalar; */
+extern s32 gameScreenWidth;                              /* 15 decls; */
+extern s32 gameScreenHeight;                              /* 15 decls; */
+extern s32 gameHiResMode;                              /* 2 decls; */
+extern u32 gameScissorLeft;                              /* 3 decls; conflicts: signedness/type; */
+extern u32 gameScissorTop;                              /* 3 decls; conflicts: array-vs-scalar; */
+extern u32 gameScissorRight;                              /* 4 decls; conflicts: signedness/type,array-vs-scalar; */
+extern u32 gameScissorBottom;                              /* 4 decls; conflicts: signedness/type,array-vs-scalar; */
 extern Struct_D_80122450 D_80122450;                /* 24 decls; conflicts: width,signedness/type,struct-vs-scalar/array-view; */
 extern s32 D_80122460;                              /* 13 decls; */
 extern s32 D_80122464;                              /* 2 decls; */
@@ -69,7 +69,7 @@ extern s32 D_80122478;                              /* 1 decls; */
 extern void (*D_8012247C)(s32*);                    /* 2 decls; conflicts: pointer-vs-value; */
 extern s32 D_80122480;                              /* 1 decls; */
 extern s32 D_80122484;                              /* 1 decls; */
-extern s32 D_80122488;                              /* 9 decls; conflicts: signedness/type; */
+extern s32 gameFrameCount;                              /* 9 decls; conflicts: signedness/type; */
 extern s32 D_80122490;                              /* 1 decls; */
 extern s32 D_80122494;                              /* 1 decls; */
 extern s32 D_80122498;                              /* 1 decls; */
@@ -82,7 +82,7 @@ extern void *D_801224B8;                            /* 2 decls; */
 extern s32 D_801224BC;                              /* 1 decls; */
 extern Struct_801224C0 *D_801224C0;                 /* 43 decls; conflicts: pointer-vs-value,struct-vs-scalar/array-view; */
 extern s32 D_801224C4;                              /* 3 decls; */
-extern Struct_D_801224CC D_801224CC;                /* 1 decls; */
+extern Struct_D_801224CC gameStickDirectionTable;                /* 1 decls; */
 extern Struct_D_8012263C D_8012263C;                /* 1 decls; */
 extern u8 D_80122910[];                             /* 2 decls; */
 extern Struct_D_80122990 D_80122990;                /* 1 decls; */
@@ -117,15 +117,15 @@ extern volatile s32 D_801295A8;                     /* 1 decls; volatile-in-some
 extern volatile s32 D_801295AC;                     /* 1 decls; volatile-in-some-decls; */
 extern s8 D_801295B0;                               /* 1 decls; */
 extern void *D_801295B4;                            /* 1 decls; */
-extern Struct_D_801295B8 *D_801295B8;               /* 3 decls; conflicts: pointer-vs-value,struct-vs-scalar/array-view; */
+extern Struct_D_801295B8 *gameSequenceTable;               /* 3 decls; conflicts: pointer-vs-value,struct-vs-scalar/array-view; */
 extern s32 D_801295BC;                              /* 1 decls; */
 extern u32 D_801295C0;                              /* 1 decls; */
 extern f32 D_801295E0[];                            /* 1 decls; */
 extern Struct_D_801297E4 D_801297E4;                /* 1 decls; */
-extern Struct_D_801297F4 D_801297F4;                /* 1 decls; */
-extern Struct_D_801298F4 D_801298F4;                /* 1 decls; */
+extern Struct_D_801297F4 gameSoundTableLow;                /* 1 decls; */
+extern Struct_D_801298F4 gameSoundTableHigh;                /* 1 decls; */
 extern u8 D_80129B54[];                             /* 2 decls; */
-extern u8 D_80129B84[];                             /* 1 decls; */
+extern u8 gameSoundBankCurrent[];                             /* 1 decls; */
 extern u8 D_80129B86;                               /* 1 decls; */
 extern u8 D_80129B87;                               /* 1 decls; */
 extern s32 D_80129F28;                              /* 5 decls; conflicts: pointer-vs-value,struct-vs-scalar/array-view; */
@@ -447,14 +447,14 @@ extern void *D_8013F880;                            /* 1 decls; */
 extern s32 D_8013F960;                              /* 1 decls; */
 extern s32 D_8013F968;                              /* 1 decls; */
 extern s32 D_8013F96C;                              /* 3 decls; */
-extern u32 D_8013F970;                              /* 2 decls; conflicts: signedness/type; */
-extern u32 D_8013F974;                              /* 16 decls; conflicts: signedness/type; */
+extern u32 gamePadHeldPrev;                              /* 2 decls; conflicts: signedness/type; */
+extern u32 gamePadHeld;                              /* 16 decls; conflicts: signedness/type; */
 extern u16 D_8013F976;                              /* 1 decls; */
 extern s32 D_8013F978;                              /* 1 decls; */
-extern u32 D_8013F97C;                              /* 39 decls; conflicts: signedness/type; */
-extern u32 D_8013F980;                              /* 6 decls; conflicts: signedness/type; */
+extern u32 gamePadPressed;                              /* 39 decls; conflicts: signedness/type; */
+extern u32 gamePad2Held;                              /* 6 decls; conflicts: signedness/type; */
 extern u16 D_8013F982;                              /* 1 decls; */
-extern u32 D_8013F984;                              /* 27 decls; conflicts: signedness/type; */
+extern u32 gamePad2Pressed;                              /* 27 decls; conflicts: signedness/type; */
 extern s8 D_8013F988;                               /* 1 decls; */
 extern s8 D_8013F989;                               /* 1 decls; */
 extern s8 D_8013F98A;                               /* 1 decls; */
@@ -605,7 +605,7 @@ extern Struct_D_80182000 D_80182000;                /* 7 decls; conflicts: array
 extern s32 D_80182028[];                            /* 1 decls; */
 extern char D_80182038[];                           /* 1 decls; */
 extern char D_801841E8[];                           /* 1 decls; */
-extern s32 D_801841F0[];                            /* 5 decls; conflicts: array-vs-scalar; */
+extern s32 gameAudioHeap[];                            /* 5 decls; conflicts: array-vs-scalar; */
 extern char D_80184200;                             /* 1 decls; */
 extern s32 D_801FE320;                              /* 1 decls; */
 extern s32 D_801FE324;                              /* 1 decls; */
@@ -623,19 +623,19 @@ extern char D_801FE368;                             /* 1 decls; */
 extern char D_801FE380;                             /* 1 decls; */
 extern char D_801FE384;                             /* 1 decls; */
 extern char D_801FE688[];                           /* 1 decls; */
-extern char D_80200838;                             /* 2 decls; conflicts: array-vs-scalar; */
-extern Struct_D_80200888 D_80200888;                /* 1 decls; */
-extern Struct_D_802008B0 D_802008B0;                /* 1 decls; */
-extern void *D_802008D0;                            /* 5 decls; conflicts: array-vs-scalar,struct-vs-scalar/array-view; */
-extern char D_80200950;                             /* 1 decls; */
-extern s32 D_80200A48;                              /* 3 decls; conflicts: pointer-vs-value; */
-extern s32 D_80200A50;                              /* 7 decls; conflicts: array-vs-scalar; */
-extern void *D_80200AA8;                            /* 4 decls; */
-extern s16 *D_80200AB8[];                           /* 7 decls; conflicts: pointer-vs-value,array-vs-scalar; */
+extern char gameAudioGlobals;                             /* 2 decls; conflicts: array-vs-scalar; */
+extern Struct_D_80200888 gameSynConfig;                /* 1 decls; */
+extern Struct_D_802008B0 gameSeqpConfig;                /* 1 decls; */
+extern void *gameSeqPlayer;                            /* 5 decls; conflicts: array-vs-scalar,struct-vs-scalar/array-view; */
+extern char gameSequence;                             /* 1 decls; */
+extern s32 gameSequenceBuffer;                              /* 3 decls; conflicts: pointer-vs-value; */
+extern s32 gameSndPlayer;                              /* 7 decls; conflicts: array-vs-scalar; */
+extern void *gameSoundBanks;                            /* 4 decls; */
+extern s16 *gameSoundIds[];                           /* 7 decls; conflicts: pointer-vs-value,array-vs-scalar; */
 extern s32 D_80200ABC;                              /* 1 decls; */
 extern s32 D_80200AC0;                              /* 1 decls; */
 extern s32 D_80200AC4;                              /* 1 decls; */
-extern Struct_D_80200AC8 D_80200AC8;                /* 1 decls; */
+extern Struct_D_80200AC8 gameSoundParams;                /* 1 decls; */
 extern Struct_D_80200AD8 D_80200AD8;                /* 3 decls; conflicts: struct-vs-scalar/array-view; */
 extern Struct_D_80200AE8 D_80200AE8;                /* 1 decls; */
 extern Struct_D_80200AFC D_80200AFC;                /* 1 decls; */

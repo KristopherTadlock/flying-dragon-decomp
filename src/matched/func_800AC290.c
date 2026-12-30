@@ -7,13 +7,13 @@
 
 
 
-void func_800AC290(int arg0) {
+void gameStopSoundsWithTag(int arg0) {
     int i;
     unsigned char *p;
     p = D_80129B54;
     for (i = 0; i != 0x2d; i++) {
-        if (arg0 == *p && func_800AC160(0, i) != 0) {
-            func_800ABF20(0, i);
+        if (arg0 == *p && gameGetSoundState(0, i) != 0) {
+            gameStopSound(0, i);
         }
         p++;
     }

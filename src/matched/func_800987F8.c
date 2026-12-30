@@ -5,7 +5,7 @@
 #include "globals.h"
 #include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
-f32 func_800987F8(f32 arg0, f32 arg1, f32 arg2) {
+f32 gameStepAngleDeg(f32 arg0, f32 arg1, f32 arg2) {
     f32 fv0;
     arg0 += arg2;
     if (arg0 > 360.0f) {

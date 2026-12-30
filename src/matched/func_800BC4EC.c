@@ -10,8 +10,8 @@
 
 
 void func_800BC4EC(void) {
-    func_800AB910(0x11);
+    gameLoadSequence(0x11);
     gameWaitFrames(1);
-    func_800AB9B4();
+    gameStartLoadedSequence();
     gameSetTextArchiveStream(&gameTextLayer0, 4, 0x14, 0xC013, 0xC);
 }

@@ -22,7 +22,7 @@ void func_800A278C(s32 arg0) {
         func_800A52B0_func_800A278C();
         if (D_8012312C != -1) {
             gameWaitFrames_func_800A278C(D_8016B450);
-            if (!(D_8016B458 & 1) && (D_8013F97C & 0x10001000)) {
+            if (!(D_8016B458 & 1) && (gamePadPressed & 0x10001000)) {
                 if (arg0 != 0xB) {
                     func_80098E8C_func_800A278C();
                 }
@@ -32,7 +32,7 @@ void func_800A278C(s32 arg0) {
             }
             if (D_8016B45C != 0) {
                 if (D_8016B430 < D_8016B45C) {
-                    if (D_8013F97C & 0x10001000) {
+                    if (gamePadPressed & 0x10001000) {
                         D_8016B464 = 1;
                         osSetThreadPri_func_800A278C(0, 0xF);
                         while (D_8016B430 < D_8016B45C) {
@@ -45,7 +45,7 @@ void func_800A278C(s32 arg0) {
                         D_8016B45C = 1;
                     }
                 } else if (D_8016B430 < D_8016B460) {
-                    if (D_8013F97C & 0x10001000) {
+                    if (gamePadPressed & 0x10001000) {
                         D_8016B464 = 1;
                         osSetThreadPri_func_800A278C(0, 0xF);
                         while (D_8016B430 < D_8016B460) {
@@ -56,7 +56,7 @@ void func_800A278C(s32 arg0) {
                         D_8016B464 = 0;
                         D_8016B45C = 1;
                     }
-                } else if (D_8013F97C & 0x10001000) {
+                } else if (gamePadPressed & 0x10001000) {
                     D_8016B45C = 1;
                 }
             }

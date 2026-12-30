@@ -42,9 +42,9 @@ void func_800B44D0_func_800B5A34();
 void func_800B4FB8_func_800B5A34(s32);
 s32 func_80098AF0_func_800B5A34(s32);
 void func_80098E8C_func_800B5A34();
-void func_8009BB2C_func_800B5A34(s32, s32, f32, f32);
+void gameSetVideoMode_func_800B5A34(s32, s32, f32, f32);
 void func_800A9384_func_800B5A34(void);
-void func_800ABA5C_func_800B5A34(void);
+void gameStopSequence_func_800B5A34(void);
 void func_800ACA94_func_800B5A34(void);
 void gameTilemapFillRect_func_800B5A34(char*,s32,s32,s32,s32,u16);
 void func_800ADBC8_func_800B5A34(void*, s32, s32, void*);
@@ -81,7 +81,7 @@ void gameDrawGlyphStream_func_800B60D8(s32*, s32, s32, u16*);
 void func_800B44D0_func_800B61A4();
 void func_800B60D8_func_800B61A4(s32);
 s32 func_8009B2A4_func_800B61A4();
-void func_8009BB2C_func_800B61A4(s32, s32, f32, f32);
+void gameSetVideoMode_func_800B61A4(s32, s32, f32, f32);
 void gameLoadFontChunk_func_800B61A4(void);
 void gameUnloadFontChunk_func_800B61A4(void);
 void gameLoadIndexedTextureDesc_func_800B61A4(s32);
@@ -123,7 +123,7 @@ void func_800B44D0(void) {
     gameWaitFrames_func_800B44D0();
     gameClearSpriteQueue_func_800B44D0();
     if (D_8020C03C & 0x80) {
-        if (D_80122488 & 1) {
+        if (gameFrameCount & 1) {
             func_800AADA8_func_800B44D0();
         }
     }
@@ -501,9 +501,9 @@ void func_800B5A34(s32 arg0) {
     s32 sp4C;
     char *temp_v0;
     if (arg0 != 0) {
-        sp60 = (*((s32*)&D_8013F984));
+        sp60 = (*((s32*)&gamePad2Pressed));
     } else {
-        sp60 = (*((s32*)&D_8013F97C));
+        sp60 = (*((s32*)&gamePadPressed));
     }
     if (D_8020C070 == 0) {
         temp_v0 = (char *)(((char*)&D_8020B780) + arg0 * 0x45C);
@@ -517,7 +517,7 @@ void func_800B5A34(s32 arg0) {
                 D_8020C038 = arg0;
                 D_8020C040 = 0;
                 D_8020C03C |= 0x80;
-                sp5C = buttons = D_80122488;
+                sp5C = buttons = gameFrameCount;
                 sp58 = D_8020C05C;
                 sp54 = D_8020C060;
                 D_80122490 = 2;
@@ -527,7 +527,7 @@ void func_800B5A34(s32 arg0) {
                 } else {
                     var_s3 = 0;
                     do {
-                        buttons = D_80122488;
+                        buttons = gameFrameCount;
                         if (buttons & 8) {
                             if (D_8013FA0C == 0) {
                                 func_800B3F88_func_800B5A34(9, 8, 0x14);
@@ -551,9 +551,9 @@ void func_800B5A34(s32 arg0) {
                         }
                         func_800B44D0_func_800B5A34(0);
                         if (arg0 != 0) {
-                            sp60 = (*((s32*)&D_8013F984));
+                            sp60 = (*((s32*)&gamePad2Pressed));
                         } else {
-                            sp60 = (*((s32*)&D_8013F97C));
+                            sp60 = (*((s32*)&gamePadPressed));
                         }
                         if (sp60 & 0x4000) {
                                         break;
@@ -594,16 +594,16 @@ void func_800B5A34(s32 arg0) {
                     D_80122490 = 0;
                     D_8020C03C &= 0x7F;
                     func_800ACA94_func_800B5A34();
-                    func_800ABA5C_func_800B5A34();
+                    gameStopSequence_func_800B5A34();
                     func_80098E8C_func_800B5A34();
                     if (D_8020FED4 == 0) {
-                        func_8009BB2C_func_800B5A34(0, 0, 1.0f, 1.0f);
+                        gameSetVideoMode_func_800B5A34(0, 0, 1.0f, 1.0f);
                     }
                     gameClearSpriteQueue_func_800B5A34();
                     longjmp_func_800B5A34(((char*)&D_8016B3D0), -1);
                 }
                 D_8016B514 = sp4C;
-                D_80122488 = sp5C;
+                gameFrameCount = sp5C;
                 D_8020C05C = sp58;
                 D_8020C060 = sp54;
                 D_80122490 = 0;
@@ -753,7 +753,7 @@ s32 func_800B61A4(s32 a0) {
     s32 s2;
     s2 = 0;
     if ((*((s32*)((char*)(&D_8020FE80)+0x54))) == 0) {
-        func_8009BB2C_func_800B61A4(0, 0, 1.0f, 1.0f);
+        gameSetVideoMode_func_800B61A4(0, 0, 1.0f, 1.0f);
     }
     if ((*((s32*)((char*)(&D_8020FE80)+0x58))) == 3) {
         return func_8009B2A4_func_800B61A4(0, 0x13);
@@ -798,9 +798,9 @@ s32 func_800B61A4(s32 a0) {
     (p->unkC) = 10;
     do {
         func_800B44D0_func_800B61A4(1);
-        if ((mask0 & D_8013F974) != 0 && (p->unkC) != 0) {
+        if ((mask0 & gamePadHeld) != 0 && (p->unkC) != 0) {
             if (s3 != 0) {
-                if ((mask1 & D_8013F974) != 0) {
+                if ((mask1 & gamePadHeld) != 0) {
                     (*((s32*)((char*)(p)+0x8))) = 0;
                     (*((s32*)((char*)(p)+0x4)))++;
                     if (s2 == 0) {
@@ -863,7 +863,7 @@ void func_800B6460(void) {
         }
     }
     a3 = 0;
-    if (D_80122488 & 2) {
+    if (gameFrameCount & 2) {
         if (D_801224AC != 0) {
             a3 = 0x17;
             if (D_801224AC != 1) goto ac_else;
@@ -998,7 +998,7 @@ void func_800B6CDC(void) {
     if (D_8020FF3C > 0 && D_8020FF3C < 5 && !(D_8020C274 & 2)) {
         gameTilemapSetCell_func_800B6CDC(((char*)&D_8016B500), 0xB, 3, D_8012AE1C[idx]);
     }
-    if (!(D_80122488 & 7)) {
+    if (!(gameFrameCount & 7)) {
         D_8012AE1C[0] = (D_8012AE1C[0] + 1) & 3;
     }
 }

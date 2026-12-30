@@ -17,9 +17,9 @@ void func_800BC400(void) {
     int x;
     int y;
     x = func_800BB768();
-    func_800AB910(D_8012C4F0[(*((s32*)((char*)(((char*)&D_8012C3C4+(x)*12)))))]);
+    gameLoadSequence(D_8012C4F0[(*((s32*)((char*)(((char*)&D_8012C3C4+(x)*12)))))]);
     gameWaitFrames(1);
-    func_800AB9B4();
+    gameStartLoadedSequence();
     y = D_8012C4C4[(*((s32*)((char*)(((char*)&D_8012C3C4+(x)*12)))))];
     gameSetTextArchiveStream(((char*)&gameTextLayer0), 4, 0x14, y + 0xC000, 0xC);
 }

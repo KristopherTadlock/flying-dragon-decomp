@@ -192,7 +192,7 @@ void func_800C4AA8(s32 arg0, s32 arg1) {
     gameSetTextArchiveStream_func_800C4AA8(((char*)&gameTextLayer0), 4, 0x14, arg0, 0);
     D_8020A730 = 4; D_8020A734 = 0x14; D_8020A738 = 2; D_8020A73C = 0;
     D_8020A740 = 0; D_8020A744 = arg1;
-    if ((D_8020C038 == 0 ? D_8013F974 : D_8013F980) & 0x1000) D_8020A72C = 1;
+    if ((D_8020C038 == 0 ? gamePadHeld : gamePad2Held) & 0x1000) D_8020A72C = 1;
 }
 
 /* Converted wave173 w1 tranche 3: local typedefs/externs replaced by
@@ -218,7 +218,7 @@ void func_800C4B54_func_800C4B54(int arg0, int arg1, int arg2) {
             if (gameStepTextStream_func_800C4B54(&gameTextLayer0, D_8020A730, D_8020A734, D_8020A738, D_8020A73C, D_8020A740) != 0) {
                 break;
             }
-            if ((D_8020C038 == 0 ? D_8013F974 : D_8013F980) & 0x1000) {
+            if ((D_8020C038 == 0 ? gamePadHeld : gamePad2Held) & 0x1000) {
                 D_8020A72C = 1;
                 break;
             }
@@ -276,7 +276,7 @@ void func_800C4D24_func_800C4D24(int arg0, int arg1) {
         (*((f32*)((char*)(&D_8013F880)+0x4))) = (*((f32*)((char*)(&D_8013F790)+0x10)));
         func_800A48C4_func_800C4D24();
         func_80097A98_func_800C4D24();
-        v = D_8020C038 == 0 ? (*((s32*)&D_8013F974)) : (*((s32*)&D_8013F980));
+        v = D_8020C038 == 0 ? (*((s32*)&gamePadHeld)) : (*((s32*)&gamePad2Held));
         if (v & 0x1000) {
             D_8020A72C = 1;
         }

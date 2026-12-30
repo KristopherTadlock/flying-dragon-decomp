@@ -7,8 +7,8 @@
 #include "types.h"
 #include "structs.h" /* Gfx */
 s32 gameWaitFrames(); /* wave180w3 v6: unspecified - caller arg-count variation in converted set */
-s32 func_800965DC(s8, s8);                                      /* definition, 1 protos (0 unspecified); */
-void func_800966C8(); /* wave180w3 v5: unspecified - dead-arg caller(s) x3 in converted set; was void func_800966C8(void); */
+s32 gameStickDirectionMask(s8, s8);                                      /* definition, 1 protos (0 unspecified); */
+void gameWaitFrameCounterChange(); /* wave180w3 v5: unspecified - dead-arg caller(s) x3 in converted set; was void gameWaitFrameCounterChange(void); */
 s32 gameRomDmaRead(s32, s32, s32);                               /* definition, 4 protos (2 unspecified); conflicts: return-type,arg-types; */
 s32 gameLzDecompress(s32, s32, s32);                               /* modal-prototype, 24 protos (3 unspecified); conflicts: return-type,arg-types; */
 void func_80096B24(Struct_D_801288C4*,s32,Struct_8020FE80*);  /* wave180w3 v2: modal-literal(converted decls x1); was void(void*,s32,void*) */
@@ -20,14 +20,14 @@ void func_8009746C(char*,s8*,u8*);  /* wave180w3 v2: definition-literal(converte
 void func_80097880(void);                                       /* modal-prototype, 3 protos (1 unspecified); conflicts: arg-count; */
 void func_80097A98(); /* wave180w3 v6: unspecified - caller arg-count variation in converted set */
 f32 func_80098708(f32, f32, f32, s32);                          /* definition, 0 protos (0 unspecified); */
-f32 func_80098794(f32, f32, f32);                               /* definition, 0 protos (0 unspecified); */
-f32 func_800987F8(f32, f32, f32);                               /* definition, 0 protos (0 unspecified); */
-f32 func_80098888(f32, f32, f32);                               /* definition, 0 protos (0 unspecified); */
+f32 gameMoveTowardF(f32, f32, f32);                               /* definition, 0 protos (0 unspecified); */
+f32 gameStepAngleDeg(f32, f32, f32);                               /* definition, 0 protos (0 unspecified); */
+f32 gameMoveAngleTowardDeg(f32, f32, f32);                               /* definition, 0 protos (0 unspecified); */
 void func_80098A80(); /* wave180w3 v5: unspecified - dead-arg caller(s) x1 in converted set; was void func_80098A80(s32, s32); */
 s32 func_80098AF0(s32);                                         /* definition, 1 protos (0 unspecified); conflicts: return-type,arg-types; */
 s32 gameRand(void);                                        /* definition, 22 protos (5 unspecified); conflicts: return-type,arg-count; */
 s32 gameRandBelow(s32);                                         /* definition, 4 protos (3 unspecified); */
-s32 func_80098BAC(s32);                                         /* definition, 2 protos (0 unspecified); conflicts: arg-types; */
+s32 gameChancePercent(s32);                                         /* definition, 2 protos (0 unspecified); conflicts: arg-types; */
 void func_80098BE4(s16*, s16*, s16*, s16*);                     /* definition, 1 protos (0 unspecified); conflicts: arg-types; */
 void func_80098E40(char*,s32,s32); /* wave180w3 v7: definition-literal (brace/semicolon layout missed by v2 parser) */
 s32 func_80098E70(s32);                                         /* definition, 12 protos (4 unspecified); conflicts: return-type,arg-types; */
@@ -65,7 +65,7 @@ void func_8009B75C(char*);  /* wave181w1 v8: definition-literal (tranche-10 defi
 void func_8009B8E0(char*);  /* wave181w1 v8: definition-literal (tranche-10 definition) */
 void func_8009BA34(char*,char*);  /* wave180w3 v2: definition-literal(converted); was void(char*,void*) */
 void func_8009BAEC(s32);                                        /* definition, 1 protos (1 unspecified); */
-void func_8009BB2C(s32, s32, f32, f32);                         /* definition, 5 protos (0 unspecified); */
+void gameSetVideoMode(s32, s32, f32, f32);                         /* definition, 5 protos (0 unspecified); */
 void func_8009BCD0(void);                                       /* definition, 1 protos (0 unspecified); */
 s32 func_8009BD00();                                            /* unspecified-only, 1 protos (1 unspecified); */
 void func_8009C120(s32);                                        /* definition, 1 protos (0 unspecified); conflicts: arg-types; */
@@ -162,28 +162,28 @@ void func_800AAC44(void);                                       /* definition, 0
 void func_800AAD48(s32, u16, u16);                              /* definition, 2 protos (0 unspecified); conflicts: arg-types; */
 void func_800AADA8(void);                                       /* definition, 2 protos (1 unspecified); */
 s32 func_800AADE4(s32,char*);  /* wave180w3 v2: definition-literal(converted); was s32(s32,void*) */
-void func_800AAE30(void);                                       /* definition, 1 protos (0 unspecified); */
+void gameInitAudio(void);                                       /* definition, 1 protos (0 unspecified); */
 u32 func_800AAFF0(s32, s32);                                    /* wave190: definition signature (audio DMA node cache); was void(void) modal */
 void* func_800AB18C(Struct_D_80200AD8**);  /* wave180w3 v2: definition-literal(converted); was void*(void**) */
 void func_800AB284(void);                                       /* definition, 0 protos (0 unspecified); */
-void func_800AB350(void);                                       /* modal-prototype, 1 protos (0 unspecified); */
-void func_800AB6E4(s32);                                        /* definition, 1 protos (1 unspecified); */
-void func_800AB78C(s32);                                        /* definition, 1 protos (0 unspecified); conflicts: arg-types; */
-void func_800AB7E0(u8);                                         /* definition, 1 protos (0 unspecified); conflicts: arg-types; */
-s32 func_800AB910(s32);                                         /* definition, 23 protos (5 unspecified); conflicts: return-type,arg-types; */
-s32 func_800AB9B4(void);                                        /* definition, 26 protos (8 unspecified); conflicts: return-type,arg-types; */
-s32 func_800ABA28(void);                                        /* definition, 0 protos (0 unspecified); */
-void func_800ABA5C(void);                                       /* definition, 8 protos (0 unspecified); */
-s32 func_800ABA80(void);                                        /* definition, 2 protos (0 unspecified); */
-void func_800ABAA4(void);                                       /* definition, 1 protos (0 unspecified); */
-void func_800ABC0C(u8, u8);                                     /* modal-prototype, 1 protos (0 unspecified); */
-void func_800ABD30(u8);                                         /* definition, 1 protos (0 unspecified); */
-void func_800ABF20(u8, s32);                                    /* definition, 2 protos (1 unspecified); */
-void func_800ABF74(u8);                                         /* definition, 1 protos (0 unspecified); */
+void gameAudioThread(void);                                       /* modal-prototype, 1 protos (0 unspecified); */
+void gameLoadSequenceTable(s32);                                        /* definition, 1 protos (1 unspecified); */
+void gameStartAudioThread(s32);                                        /* definition, 1 protos (0 unspecified); conflicts: arg-types; */
+void gameInitMusicPlayer(u8);                                         /* definition, 1 protos (0 unspecified); conflicts: arg-types; */
+s32 gameLoadSequence(s32);                                         /* definition, 23 protos (5 unspecified); conflicts: return-type,arg-types; */
+s32 gameStartLoadedSequence(void);                                        /* definition, 26 protos (8 unspecified); conflicts: return-type,arg-types; */
+s32 gamePlaySequence(void);                                        /* definition, 0 protos (0 unspecified); */
+void gameStopSequence(void);                                       /* definition, 8 protos (0 unspecified); */
+s32 gameGetSequenceState(void);                                        /* definition, 2 protos (0 unspecified); */
+void gameInitSoundPlayer(void);                                       /* definition, 1 protos (0 unspecified); */
+void gameLoadSoundBankEntry(u8, u8);                                     /* modal-prototype, 1 protos (0 unspecified); */
+void gameDeallocateSoundBank(u8);                                         /* definition, 1 protos (0 unspecified); */
+void gameStopSound(u8, s32);                                    /* definition, 2 protos (1 unspecified); */
+void gameStopSoundBank(u8);                                         /* definition, 1 protos (0 unspecified); */
 void gameStopAllSounds(void);                                       /* definition, 1 protos (0 unspecified); */
-s32 func_800AC160(u8,s32); /* wave180w3 v6: return value used by caller(s); definition return edit exact */
-s32 func_800AC1B4(u8);                                          /* definition, 0 protos (0 unspecified); */
-void func_800AC290(s32);                                        /* definition, 1 protos (0 unspecified); */
+s32 gameGetSoundState(u8,s32); /* wave180w3 v6: return value used by caller(s); definition return edit exact */
+s32 gameFindPlayingSound(u8);                                          /* definition, 0 protos (0 unspecified); */
+void gameStopSoundsWithTag(s32);                                        /* definition, 1 protos (0 unspecified); */
 void gameLoadSoundBank(u8, u8);                                     /* definition, 9 protos (1 unspecified); conflicts: arg-types; */
 s32 gamePlaySound(); /* wave180w3 v5: unspecified - dead-arg caller(s) x3 in converted set; was s32 gamePlaySound(u32); */
 void func_800AC66C(void);                                       /* definition, 0 protos (0 unspecified); */
@@ -195,7 +195,7 @@ void func_800AC924(void);                                       /* definition, 0
 void func_800AC92C(void);                                       /* definition, 1 protos (0 unspecified); */
 void func_800AC92C_stub(void);                                  /* definition, 0 protos (0 unspecified); */
 void func_800ACA94(void);                                       /* definition, 7 protos (0 unspecified); */
-void func_800ACAC0(void);                                       /* definition, 1 protos (1 unspecified); */
+void gameUseStaticSpritePools(void);                                       /* definition, 1 protos (1 unspecified); */
 void gameAllocSpritePools(s32, s32, s32);                              /* definition, 4 protos (1 unspecified); */
 void gameTilemapDescRebase(s32*);                                       /* definition, 1 protos (1 unspecified); */
 void gameTilemapLayerInit(char*,void*,s16,s16,s16,s16,s16,s16,s16,s16);  /* wave180w3 v2: definition-literal(converted); was void(void*,void*,s16,s16,s16,s16,s16,s16,s16,s16) */
@@ -1020,7 +1020,7 @@ u32 func_8010A2E4(Struct_8010A2E4S*, f32, u32);  /* wave183 w1 v10: definition-l
 f32 func_8010A3E0(char**,s32,u32);  /* wave180w3 v2: definition-literal(converted); was f32(void**,s32,u32) */
 s32 __alSeqNextDelta(char*,s32*);  /* wave181w1 v8: definition-literal (tranche-10 definition) */
 void alSeqpSetSeq(char*, s32);                                 /* definition, 1 protos (1 unspecified); */
-s32 alSeqpPlay(char*); /* wave180w3: return value used by func_800ABA28; definition return void->s32 exact */
+s32 alSeqpPlay(char*); /* wave180w3: return value used by gamePlaySequence; definition return void->s32 exact */
 s32 alSeqpGetState(char*);  /* wave181w1 v8: definition-literal (tranche-10 definition) */
 s32 func_8010AC14();                                            /* unspecified-only, 1 protos (1 unspecified); */
 s32 alSndpAllocate(char*,char*);  /* wave180w3 v2: definition-literal(converted); was s32(void*,void*) */

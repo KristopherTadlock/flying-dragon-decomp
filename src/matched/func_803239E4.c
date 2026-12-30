@@ -1,6 +1,6 @@
 typedef int s32;
-extern s32 D_8013F97C;
-extern s32 D_8013F984;
+extern s32 gamePadPressed;
+extern s32 gamePad2Pressed;
 extern s32 D_8035FA54;
 extern s32 D_8035FB10;
 extern s32 D_8035FADC;
@@ -9,7 +9,7 @@ void gamePlaySound(s32);
 void func_803247BC(s32);
 void func_803239E4(void) {
     s32 buttons;
-    buttons = D_8013F97C | D_8013F984;
+    buttons = gamePadPressed | gamePad2Pressed;
     if (buttons & 0x800) {
         gamePlaySound(0x1F);
         func_803247BC(1);

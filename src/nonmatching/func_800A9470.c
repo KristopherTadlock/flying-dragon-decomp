@@ -14,7 +14,7 @@
  * func_80098E70(0), then loops {func_800FF440; func_800FFA98;
  * func_800DC350(idx, idx)} until the object at D_8020AD5C reports
  * done -- its +0x17C word is -1, or equals its +0x188 s16 masked
- * with 0x7FFF, or (after func_800B5A34(idx)) D_8013F97C has either
+ * with 0x7FFF, or (after func_800B5A34(idx)) gamePadPressed has either
  * 0x10001000 bit -- setting bit 0x20000000 at obj+0x104 on exit.
  * Finally clears D_8013F96C, restores the other fighter's first
  * word (base re-read) and calls gameStopAllSounds. D_8020B784 is not
@@ -55,7 +55,7 @@ void func_800A9470(s32 idx, s16 arg1) {
             break;
         }
         func_800B5A34(idx);
-        if ((D_8013F97C & 0x10001000) != 0) {
+        if ((gamePadPressed & 0x10001000) != 0) {
             obj = (char *)D_8020AD5C;
             *(s32 *)(obj + 0x104) |= 0x20000000;
             break;

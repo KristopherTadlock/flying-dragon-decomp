@@ -296,15 +296,15 @@ extern int osTvType_func_8009BB2C;
 
 
 
-void func_8009BB2C(int arg0, int arg1, float arg2, float arg3) {
-    (*((s32*)&D_8012242C)) = ((s32*)&D_80122430)[0] = 0;
+void gameSetVideoMode(int arg0, int arg1, float arg2, float arg3) {
+    (*((s32*)&gameScissorLeft)) = ((s32*)&gameScissorTop)[0] = 0;
     if (arg0 != 0) {
         if (osViGetCurrentMode() != 11) {
-            D_80122428 = 1;
+            gameHiResMode = 1;
             ((s32*)&D_80123120)[0] = 0x802D4000;
             ((s32*)&D_80123120)[1] = 0x8036A000;
-            D_80122420 = ((s32*)&D_80122434)[0] = 0x280;
-            D_80122424 = ((s32*)&D_80122438)[0] = 0x1E0;
+            gameScreenWidth = ((s32*)&gameScissorRight)[0] = 0x280;
+            gameScreenHeight = ((s32*)&gameScissorBottom)[0] = 0x1E0;
             if (osTvType_func_8009BB2C == 1) {
                 osViSetMode_func_8009BB2C(D_80133480);
             } else {
@@ -314,11 +314,11 @@ void func_8009BB2C(int arg0, int arg1, float arg2, float arg3) {
         }
     } else {
         if (osViGetCurrentMode() != 2) {
-            D_80122428 = 0;
+            gameHiResMode = 0;
             ((s32*)&D_80123120)[0] = 0x803B5000;
             ((s32*)&D_80123120)[1] = 0x803DA800;
-            D_80122420 = ((s32*)&D_80122434)[0] = 0x140;
-            D_80122424 = ((s32*)&D_80122438)[0] = 0xF0;
+            gameScreenWidth = ((s32*)&gameScissorRight)[0] = 0x140;
+            gameScreenHeight = ((s32*)&gameScissorBottom)[0] = 0xF0;
             if (osTvType_func_8009BB2C == 1) {
                 osViSetMode_func_8009BB2C(D_801331B0);
             } else {

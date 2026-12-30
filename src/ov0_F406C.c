@@ -34,7 +34,7 @@ void func_8036C85C(s32 arg0, s32 arg1, s32 arg2) {
 extern s32 D_80376014_func_8036CDDC;
 extern s32 D_80376020_func_8036CDDC;
 extern s32 D_80376024_func_8036CDDC;
-extern s32 D_8013F97C_func_8036CDDC;
+extern s32 gamePadPressed_func_8036CDDC;
 extern void func_8036CF58_func_8036CDDC(void);
 extern void gameWaitFrames_func_8036CDDC(s32);
 extern void func_8036D36C_func_8036CDDC(void);
@@ -45,15 +45,15 @@ s32 func_8036CDDC(void) {
     while (1) {
         gameWaitFrames_func_8036CDDC(1);
         func_8036D36C_func_8036CDDC();
-        if (D_8013F97C_func_8036CDDC & 0x8000) {
+        if (gamePadPressed_func_8036CDDC & 0x8000) {
             gamePlaySound_func_8036CDDC(0x1F);
             return 1;
         }
-        if (D_8013F97C_func_8036CDDC & 0x4000) {
+        if (gamePadPressed_func_8036CDDC & 0x4000) {
             gamePlaySound_func_8036CDDC(0x1F);
             return 0;
         }
-        if (D_8013F97C_func_8036CDDC & 0x800) {
+        if (gamePadPressed_func_8036CDDC & 0x800) {
             if (D_80376020_func_8036CDDC != 0) {
                 gamePlaySound_func_8036CDDC(0x1F);
                 D_80376020_func_8036CDDC--;
@@ -63,7 +63,7 @@ s32 func_8036CDDC(void) {
                 func_8036D178_func_8036CDDC();
             }
         }
-        if (D_8013F97C_func_8036CDDC & 0x400) {
+        if (gamePadPressed_func_8036CDDC & 0x400) {
             if (D_80376020_func_8036CDDC != 9) {
                 gamePlaySound_func_8036CDDC(0x1F);
                 D_80376020_func_8036CDDC++;

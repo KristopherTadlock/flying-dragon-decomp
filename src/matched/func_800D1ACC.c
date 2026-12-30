@@ -10,7 +10,7 @@ void func_800D1ACC(void) {
     s32 d0;
     s32 a1;
     s32 idx;
-    idx = ((D_8020AD74->unk174 << 3) & 0xF8) + (D_80122488 & 7);
+    idx = ((D_8020AD74->unk174 << 3) & 0xF8) + (gameFrameCount & 7);
     a1 = D_8012F688[idx] / 2 - 1;
     if (a1 < 0) {
         a1 = 0;

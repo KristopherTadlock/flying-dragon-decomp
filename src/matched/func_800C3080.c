@@ -12,7 +12,7 @@
  * delay.  At zero, draws via gameDrawGlyphAtCursor, returns 1. */
 s32 gameDrawGlyphDelayed(s32 arg0, u16 arg1, s32 arg2) {
     u32 x = arg1;
-    if ((D_8013F974 & 0xC000C000) || ((D_8013F97C | D_8013F984) & 0xC000)) {
+    if ((gamePadHeld & 0xC000C000) || ((gamePadPressed | gamePad2Pressed) & 0xC000)) {
         gameTextGlyphDelay = 0;
     }
     if (gameTextGlyphDelay == 0) {

@@ -6,7 +6,7 @@
 #include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
 
-int func_80098BAC(int arg0) {
+int gameChancePercent(int arg0) {
     if (arg0 < gameRandBelow(0x64)) {
         return 1;
     }

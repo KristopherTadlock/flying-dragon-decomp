@@ -11,7 +11,7 @@
  * One-time init guarded by D_8012249C: zeroes the two s16 at
  * D_80122450 and the word D_80122464, loads the 0x2920-byte
  * block at 0x637740 via gameLzDecompress(0x637740, 0, 0x2920),
- * passes its result with D_8013FA10, D_80122420, D_80122424 and
+ * passes its result with D_8013FA10, gameScreenWidth, gameScreenHeight and
  * two 0x400 extents to gameTilemapLayerInit, then sets D_8013FA24 = 1.
  * The 0x63xxxx addresses are literal in the asm (ROM offsets).
  */
@@ -34,7 +34,7 @@ void func_80097248(void) {
     D_80122464 = 0;
     loaded = gameLzDecompress(0x637740, 0, 0x63A060 - 0x637740);
     ((void (*)(char *, void *, s32, s32, s32, s32, s32, s32, s32, s32))gameTilemapLayerInit)(
-        D_8013FA10, (void *)loaded, 0, 0, D_80122420, D_80122424, 0, 0, 0x400, 0x400);
+        D_8013FA10, (void *)loaded, 0, 0, gameScreenWidth, gameScreenHeight, 0, 0, 0x400, 0x400);
     D_8013FA24 = 1;
 }
 #else

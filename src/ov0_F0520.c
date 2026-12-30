@@ -1,8 +1,8 @@
 #include "common.h"
 
        
-extern s32 D_8013F97C_func_80367990;
-extern s32 D_8013F984_func_80367990;
+extern s32 gamePadPressed_func_80367990;
+extern s32 gamePad2Pressed_func_80367990;
 extern u8 gameTextLayer0_func_80367990[];
 extern s32 D_80372874_func_80367990;
 extern s32 D_80372878_func_80367990;
@@ -140,8 +140,8 @@ s32 func_80367990(void) {
         D_80373990_func_80367990 = 0x11;
         D_80373994_func_80367990 = 1;
     }
-    D_80375D88_func_80367990 = D_8013F97C_func_80367990;
-    return D_8013F97C_func_80367990 | D_8013F984_func_80367990;
+    D_80375D88_func_80367990 = gamePadPressed_func_80367990;
+    return gamePadPressed_func_80367990 | gamePad2Pressed_func_80367990;
 }
 
        
@@ -235,14 +235,14 @@ void func_803680B0(s32 a0, s32 a1, f32 a2, s32 a3) {
        
 typedef struct { s32 f0; s32 f4; } S_func_80368574;
 extern S_func_80368574 D_803739F0_func_80368574[];
-extern s32 D_80122420_func_80368574;
-extern s32 D_80122424_func_80368574;
+extern s32 gameScreenWidth_func_80368574;
+extern s32 gameScreenHeight_func_80368574;
 s32 gameLzDecompress_func_80368574(s32, s32, s32);
 void gameTilemapLayerInit_func_80368574(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 s32 gameLoadOv0LayerChunk(s32 a0, s32 a1) {
     s32 v;
     v = gameLzDecompress_func_80368574(D_803739F0_func_80368574[a0].f0, 0, D_803739F0_func_80368574[a0].f4 - D_803739F0_func_80368574[a0].f0);
-    gameTilemapLayerInit_func_80368574(a1, v, 0, 0, D_80122420_func_80368574, D_80122424_func_80368574, 0, 0, 0x400, 0x400);
+    gameTilemapLayerInit_func_80368574(a1, v, 0, 0, gameScreenWidth_func_80368574, gameScreenHeight_func_80368574, 0, 0, 0x400, 0x400);
     return v;
 }
 

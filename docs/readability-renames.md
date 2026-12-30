@@ -562,3 +562,97 @@ clean, and `make verify` byte-identical ROM
 (SHA-1 5472fe1dcaaacaecba8d1bed8eab4a2146e58665). Combined
 unchanged 1433/1862 C-matched (77.0%), 395192/843124 bytes
 (46.9%) + 39 asm-documented + 78 NON_MATCHING.
+
+## Wave193 tranche 9
+
+27 more functions and 29 globals renamed, same mechanism as
+wave184/185/187/188/189/190/191/192 (`docs/renames.json` is the
+map, now 347 functions + 75 globals; inventory/registries/piece
+filenames keep address names). All names are descriptive `game*`
+names, not claimed original. Every name below is proven by the
+matched body, its matched callers, or (for the two asm-only
+audio functions) the libultra calls in the split asm; no
+tentative names this tranche.
+
+Input/video/math: `func_800965DC` -> `gameStickDirectionMask`
+(atan2 x 57.2958 deg + magnitude, 23-entry table lookup;
+sole caller `gameWaitFrames` ORs the mask into the pad state,
+second stick shifted <<16), `func_800966C8` ->
+`gameWaitFrameCounterChange` (blocks on the frame queue until
+`D_80122494` changes), `func_80098794` -> `gameMoveTowardF`,
+`func_800987F8` -> `gameStepAngleDeg` (step + 360 wrap + snap),
+`func_80098888` -> `gameMoveAngleTowardDeg` (difference wrapped
+by the -180/360/180/360 doubles at `D_80134800`..), 
+`func_80098BAC` -> `gameChancePercent` (`arg < gameRandBelow(100)`),
+`func_8009BB2C` -> `gameSetVideoMode` (640x480 vs 320x240,
+`osViSetMode` by `osTvType`, X/Y scale).
+
+Audio init/thread: `func_800AAE30` -> `gameInitAudio`
+(`alHeapInit`, `osAiSetFrequency(0x5622)`, `alInit`),
+`func_800AB350` -> `gameAudioThread` (asm-only; `alAudioFrame`,
+`osAiSetNextBuffer`), `func_800AB78C` -> `gameStartAudioThread`
+(`osCreateThread` id 5 / pri 0x32 + `osStartThread`),
+`func_800AB7E0` -> `gameInitMusicPlayer` (`alSeqpNew`, music
+bank DMA + `alBnkfNew` + `alSeqpSetBank`; only caller
+`gameThreadEntry`), `func_800ABAA4` -> `gameInitSoundPlayer`
+(sndp config {0xC8, 0x40, heap} + per-channel bank buffers).
+
+Music sequence: `func_800AB6E4` -> `gameLoadSequenceTable`
+(S1 header DMA, size = count*8+4), `func_800AB910` ->
+`gameLoadSequence` (stop, wait state 0, DMA entry into the
+sequence buffer), `func_800AB9B4` -> `gameStartLoadedSequence`
+(`alSeqNew` + `alSeqpSetSeq` + play), `func_800ABA28` ->
+`gamePlaySequence` (volume 0x6590 + `alSeqpPlay`),
+`func_800ABA5C` -> `gameStopSequence`, `func_800ABA80` ->
+`gameGetSequenceState`.
+
+Sound bank/effects: `func_800ABC0C` -> `gameLoadSoundBankEntry`
+(NON_MATCHING; bank DMA + `alBnkfNew` + `alSndpAllocate` loop,
+called by `gameLoadSoundBank`), `func_800ABD30` ->
+`gameDeallocateSoundBank`, `func_800ABDE0` -> `gameStartSound`
+(asm-only; `alSndpSetSound/SetVol/SetPitch/SetPan/Play` from
+`gameSoundParams`, called by `gamePlaySound`), `func_800ABF20`
+-> `gameStopSound`, `func_800ABF74` -> `gameStopSoundBank`,
+`func_800AC160` -> `gameGetSoundState`, `func_800AC1B4` ->
+`gameFindPlayingSound` (first index with state 1, else -1),
+`func_800AC290` -> `gameStopSoundsWithTag` (channel-0 sounds
+whose tag byte in `D_80129B54` equals the argument),
+`func_800ACAC0` -> `gameUseStaticSpritePools` (static sprite
+pool/queue buffers, player count 2; cf. `gameAllocSpritePools`).
+
+Globals: screen `D_80122420`/`24` -> `gameScreenWidth`/`Height`
+(0x140/0xF0 or 0x280/0x1E0, `guOrtho` right/top), `D_80122428`
+-> `gameHiResMode`, scissor `D_8012242C`/`30`/`34`/`38` ->
+`gameScissorLeft`/`Top`/`Right`/`Bottom` (the 0xED Gfx
+operands), `D_80122488` -> `gameFrameCount` (incremented by
+`gameWaitFrames`), `D_801224CC` -> `gameStickDirectionTable`.
+Pad state, all derived in `gameWaitFrames`: `D_8013F970` ->
+`gamePadHeldPrev`, `D_8013F974` -> `gamePadHeld` (P1 low half,
+P2 <<16), `D_8013F97C` -> `gamePadPressed` (`~prev & held`),
+`D_8013F980` -> `gamePad2Held`, `D_8013F984` ->
+`gamePad2Pressed`. Audio: `D_801841F0` -> `gameAudioHeap`,
+`D_80200838` -> `gameAudioGlobals` (`alInit` target),
+`D_80200888` -> `gameSynConfig`, `D_802008B0` ->
+`gameSeqpConfig`, `D_802008D0` -> `gameSeqPlayer`,
+`D_80200950` -> `gameSequence`, `D_80200A48` ->
+`gameSequenceBuffer`, `D_801295B8` -> `gameSequenceTable`,
+`D_80200A50` -> `gameSndPlayer`, `D_80200AA8` ->
+`gameSoundBanks`, `D_80200AB8` -> `gameSoundIds`,
+`D_80129B84` -> `gameSoundBankCurrent` (per-channel bank index
+checked by `gameLoadSoundBank`), `D_80200AC8` ->
+`gameSoundParams`, `D_801297F4`/`D_801298F4` ->
+`gameSoundTableLow`/`High` (sound ids <0x20 and 0x80..0xCC in
+`gamePlaySound`).
+
+Struct fields (26): new `StickDirectionEntry` view
+`mag_min`/`mag_max`/`angle_min`/`mask` (generic
+`Struct_D_801224CC` kept for unrelated borrowers) (table values read from
+ROM: magnitude bands 0-15/14-70/69-999, angle floors
+336..0, pad masks); `gameSoundParams`
+`index`/`volume`/`pitch`/`pan` (asm offsets +0/+4/+8/+0xC feed
+the sound index, `alSndpSetVol`, `alSndpSetPitch`,
+`alSndpSetPan`) and the same `index`/`volume`/`pitch` in both
+sound tables; `gameSynConfig` ALSynConfig fields
+`maxVVoices`/`maxPVoices`/`maxUpdates`/`dmaproc`/`heap`/
+`outputRate`/`fxType`/`params`; `gameSeqpConfig`
+`maxChannels`/`maxEvents`/`maxVoices`/`heap`.

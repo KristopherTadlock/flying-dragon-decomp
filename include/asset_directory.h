@@ -22,7 +22,7 @@
 /* ------------------------------------------------- audio bank directory */
 /* Main .data ROM 0x94264-0x943F4 (VRAM D_80129664), 400 bytes.
  * 32 stride-12 bank descriptors followed by the 16-byte music descriptor
- * D_801297E4 (ROM 0x943E4).  Consumer func_800ABC0C indexes
+ * D_801297E4 (ROM 0x943E4).  Consumer gameLoadSoundBankEntry indexes
  * D_80129664[arg1] with stride 12: DMAs bank_start..bank_end via
  * gameRomDmaRead, then calls alBnkfNew func_80109934(loaded, pool_base),
  * which adds pool_base to every ADPCM wavetable sample_base
@@ -42,7 +42,7 @@ FD_STATIC_ASSERT(fd_assert_bank_desc_size, sizeof(BankDescriptor) == 12);
 
 #define FD_BANK_DESCRIPTOR_COUNT 32
 
-/* Music descriptor D_801297E4, indexed [arg0] by func_800AB7E0 (arg0 = 0
+/* Music descriptor D_801297E4, indexed [arg0] by gameInitMusicPlayer (arg0 = 0
  * at the only call site).  Same first two fields as BankDescriptor, but
  * the third word is the S1 sequence file and a fourth word carries the
  * music sample-pool base (== bank_end), passed to alBnkfNew. */

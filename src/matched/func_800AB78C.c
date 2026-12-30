@@ -9,7 +9,7 @@
 
 
 
-void func_800AB78C(int a0) {
-    osCreateThread(D_801FE688, 5, func_800AB350, a0, ((char*)&D_80200838), 0x32);
+void gameStartAudioThread(int a0) {
+    osCreateThread(D_801FE688, 5, gameAudioThread, a0, ((char*)&gameAudioGlobals), 0x32);
     osStartThread(D_801FE688);
 }

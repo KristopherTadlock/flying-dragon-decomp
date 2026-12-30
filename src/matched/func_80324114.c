@@ -15,7 +15,7 @@ extern u16 D_8035A938[];
 extern Block D_8035344C[];
 extern Block D_8020A818;
 extern Entry D_8020A880[];
-extern s32 D_8013F97C;
+extern s32 gamePadPressed;
 extern void func_8031F6C0(s32, s32, s32, s32);
 extern s32 gameRand(void);
 extern void func_8031F22C(s32, s32, s32, s32);
@@ -61,7 +61,7 @@ s32 func_80324114(void) {
         break;
     case 4:
         ++D_8035FB18;
-            if ((D_8013F97C & 0x8000) || D_8035FB18 == 0x5A) {
+            if ((gamePadPressed & 0x8000) || D_8035FB18 == 0x5A) {
             ret = 0;
         }
         break;

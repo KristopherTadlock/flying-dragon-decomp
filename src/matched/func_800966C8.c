@@ -8,7 +8,7 @@
 
 
 
-void func_800966C8(void) {
+void gameWaitFrameCounterChange(void) {
     s32 x;
     x = D_80122494;
     gameWaitFrames();

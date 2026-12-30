@@ -8,8 +8,8 @@ typedef float f32;
 typedef double f64;
 typedef struct { s32 unk0; s32 unk4; s32 unk8; s32 unkC; u8 pad[8]; } Entry;
 extern Entry D_8020A880[];
-extern s32 D_8013F97C;
-extern s32 D_8013F984;
+extern s32 gamePadPressed;
+extern s32 gamePad2Pressed;
 extern s32 D_8020AE9C;
 extern s32 D_8020FED4;
 extern s32 D_8035FA34;
@@ -52,7 +52,7 @@ void func_80324414(void) {
         if (found == 0) break;
     }
     func_8031F22C(2, v, D_8035FA34 & 0x7F, D_8020FED4 + 2);
-    if (((D_8013F97C | D_8013F984) & 0x8000) || D_8035FAD0 == 0x3C) {
+    if (((gamePadPressed | gamePad2Pressed) & 0x8000) || D_8035FAD0 == 0x3C) {
         D_8020A880[D_8035FA34 & 0x7F].unk0 = v;
         D_8020A880[D_8035FA34 & 0x7F].unk4 = 1;
         D_8020A880[D_8035FA34 & 0x7F].unk8 = 1;

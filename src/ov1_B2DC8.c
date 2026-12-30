@@ -151,8 +151,8 @@ void func_8031F530(s32 arg0, s32 arg1, s32 arg2) {
 #pragma GLOBAL_ASM("asm/nonmatchings/ov1_B2DC8/func_8031FD4C.s")
 
        
-extern s32 D_8013F97C_func_803201C0;
-extern s32 D_8013F984_func_803201C0;
+extern s32 gamePadPressed_func_803201C0;
+extern s32 gamePad2Pressed_func_803201C0;
 extern s32 D_8020AAA4_func_803201C0;
 extern s32 D_8020AAA8_func_803201C0;
 extern s32 D_8020FED4_func_803201C0;
@@ -185,9 +185,9 @@ s32 func_803201C0(s32 arg0) {
     }
     if (v != 0) {
         if (arg0 == 0) {
-            a2 = D_8013F97C_func_803201C0;
+            a2 = gamePadPressed_func_803201C0;
         } else {
-            a2 = D_8013F984_func_803201C0;
+            a2 = gamePad2Pressed_func_803201C0;
         }
         if (a2 & 0x300) {
             func_80320588_func_803201C0(a2, arg0);
@@ -424,8 +424,8 @@ void func_803217D8(void) {
 
 struct S_func_80321920 { u16 unk0; s16 unk2; s16 unk4; s16 unk6; s16 unk8; s16 unkA; u8 unkC; u8 unkD; u8 unkE; u8 unkF; };
 extern struct S_func_80321920 D_80122450_func_80321920;
-extern s32 D_8013F97C_func_80321920;
-extern s32 D_8013F984_func_80321920;
+extern s32 gamePadPressed_func_80321920;
+extern s32 gamePad2Pressed_func_80321920;
 extern s32 gameTextLayer0_func_80321920;
 extern s32 D_802082A4_func_80321920;
 extern s32 gameTextLayer1_func_80321920;
@@ -436,9 +436,9 @@ extern void gameWaitFrames_func_80321920(s32);
 extern void func_800995AC_func_80321920(s32, s32);
 extern void func_80099650_func_80321920(s32);
 extern void func_8009F9A8_func_80321920(s32);
-extern void func_800AB910_func_80321920(s32);
-extern void func_800AB9B4_func_80321920(void);
-extern void func_800ABA5C_func_80321920(void);
+extern void gameLoadSequence_func_80321920(s32);
+extern void gameStartLoadedSequence_func_80321920(void);
+extern void gameStopSequence_func_80321920(void);
 extern void gamePlaySound_func_80321920(s32);
 extern void func_800ACA94_func_80321920(void);
 extern void func_800ADA54_func_80321920(s32 *);
@@ -451,7 +451,7 @@ s32 func_80321920(void) {
     s32 timer;
     s32 input;
     s32 result[1];
-    func_800AB910_func_80321920(0x10);
+    gameLoadSequence_func_80321920(0x10);
     func_80099650_func_80321920(0xC);
     func_8009F9A8_func_80321920(6);
     func_800ADA54_func_80321920(&gameTextLayer1_func_80321920);
@@ -465,7 +465,7 @@ s32 func_80321920(void) {
     gameDrawTextOrTiles_func_80321920(&gameTextLayer0_func_80321920, 0x10, 0xE, 0xA78, 4, 4, 0);
     gameDrawTextOrTiles_func_80321920(&gameTextLayer0_func_80321920, 0x14, 0xE, 0xB40, 8, 4, 0);
     func_80321D50_func_80321920();
-    func_800AB9B4_func_80321920();
+    gameStartLoadedSequence_func_80321920();
     D_802082A4_func_80321920 = D_802082BC_func_80321920 = 1;
     func_800995AC_func_80321920(1, 0xC);
     D_8035E77C_func_80321920 = 0;
@@ -479,7 +479,7 @@ s32 func_80321920(void) {
             break;
         case 0:
             timer++;
-            input = D_8013F97C_func_80321920 | D_8013F984_func_80321920;
+            input = gamePadPressed_func_80321920 | gamePad2Pressed_func_80321920;
             if ((input & 0x9000) || timer == 0x4000) {
                 state++;
             }
@@ -501,7 +501,7 @@ s32 func_80321920(void) {
             state++;
             break;
         case 2:
-            input = D_8013F97C_func_80321920 | D_8013F984_func_80321920;
+            input = gamePadPressed_func_80321920 | gamePad2Pressed_func_80321920;
             if (input & 0xC00) {
                 gamePlaySound_func_80321920(0x1F);
                 func_80321CB0_func_80321920(1);
@@ -527,7 +527,7 @@ s32 func_80321920(void) {
         func_80321D50_func_80321920();
     }
     func_800ACA94_func_80321920();
-    func_800ABA5C_func_80321920();
+    gameStopSequence_func_80321920();
     return result[0];
 }
 
@@ -701,10 +701,10 @@ void func_803227C4(s32 a0, s32 a1, s32 a2) {
 #pragma GLOBAL_ASM("asm/nonmatchings/ov1_B2DC8/func_803229C0.s")
 
        
-extern s32 D_8035FA3C_func_80322DD8; extern s32 D_8013F97C_func_80322DD8; extern s32 D_8035FA20_func_80322DD8; extern s32 D_8020FED4_func_80322DD8; extern s32 D_8035FAD4_func_80322DD8; extern s32 D_8035FA34_func_80322DD8;
+extern s32 D_8035FA3C_func_80322DD8; extern s32 gamePadPressed_func_80322DD8; extern s32 D_8035FA20_func_80322DD8; extern s32 D_8020FED4_func_80322DD8; extern s32 D_8035FAD4_func_80322DD8; extern s32 D_8035FA34_func_80322DD8;
 void func_80322F90_func_80322DD8(s32); void func_803230C8_func_80322DD8(s32); void func_803231FC_func_80322DD8(s32); void func_80326550(s32); s32 func_803233F8_func_80322DD8(s32); void func_80323504_func_80322DD8(s32); s32 gameRand_func_80322DD8(void); void func_8031F22C_func_80322DD8(s32, s32, s32, s32);
 s32 func_80322DD8(void) { s32 buttons; s32 ret; s32 v; ret = 0;
-    buttons = D_8013F97C_func_80322DD8;
+    buttons = gamePadPressed_func_80322DD8;
     if (D_8035FA3C_func_80322DD8 == 0) {
         if (buttons & 0x100) func_80322F90_func_80322DD8(buttons);
         if (buttons & 0x200) func_803230C8_func_80322DD8(buttons);
@@ -1089,8 +1089,8 @@ void func_80323980(void) {
 }
 
 
-extern s32 D_8013F97C_func_803239E4;
-extern s32 D_8013F984_func_803239E4;
+extern s32 gamePadPressed_func_803239E4;
+extern s32 gamePad2Pressed_func_803239E4;
 extern s32 D_8035FA54_func_803239E4;
 extern s32 D_8035FB10_func_803239E4;
 extern s32 D_8035FADC_func_803239E4;
@@ -1099,7 +1099,7 @@ void gamePlaySound_func_803239E4(s32);
 void func_803247BC_func_803239E4(s32);
 void func_803239E4(void) {
     s32 buttons;
-    buttons = D_8013F97C_func_803239E4 | D_8013F984_func_803239E4;
+    buttons = gamePadPressed_func_803239E4 | gamePad2Pressed_func_803239E4;
     if (buttons & 0x800) {
         gamePlaySound_func_803239E4(0x1F);
         func_803247BC_func_803239E4(1);
@@ -1161,8 +1161,8 @@ s32 func_80323B50(void) {
 }
 
 
-extern s32 D_8013F97C_func_80323BFC;
-extern s32 D_8013F984_func_80323BFC;
+extern s32 gamePadPressed_func_80323BFC;
+extern s32 gamePad2Pressed_func_80323BFC;
 extern s32 D_8035FB24_func_80323BFC;
 extern s32 D_8035FADC_func_80323BFC;
 extern s32 D_8035FAD0_func_80323BFC;
@@ -1175,7 +1175,7 @@ s32 func_80323BFC(void) {
     s32 ret;
     s32 var;
     ret = 1;
-    var = D_8013F97C_func_80323BFC | D_8013F984_func_80323BFC;
+    var = gamePadPressed_func_80323BFC | gamePad2Pressed_func_80323BFC;
     if (var & 0x8000) {
         func_80323D78_func_80323BFC();
     }

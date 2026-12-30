@@ -21,7 +21,7 @@ void func_800DA328(void) {
                 gamePlaySound(0xB9);
                 D_8020AD64->unk2F0 &= bit ^ 0xFFFFFFFF;
                 if (bit == 0x80) {
-                    func_800AB9B4();
+                    gameStartLoadedSequence();
                 }
             }
         }

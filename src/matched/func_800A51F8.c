@@ -15,9 +15,9 @@ void func_800A51F8(void) {
             D_8012905C = 0;
             D_802082A4 = D_8016B4B4 = 0;
             if (D_8012A088 != 0) {
-                func_8009BB2C(0, 1, 1.0f, 1.0f);
+                gameSetVideoMode(0, 1, 1.0f, 1.0f);
             } else {
-                func_8009BB2C(0, 2, 1.0f, 1.0f);
+                gameSetVideoMode(0, 2, 1.0f, 1.0f);
             }
         }
     }

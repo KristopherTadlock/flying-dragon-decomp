@@ -8,8 +8,8 @@ extern s32 D_8037286C_func_8036DA50;
 extern s32 D_802082BC_func_8036DA50;
 extern s32 D_802082A4_func_8036DA50;
 extern s32 D_8020C038_func_8036DA50;
-extern s32 D_8013F984_func_8036DA50;
-extern s32 D_8013F97C_func_8036DA50;
+extern s32 gamePad2Pressed_func_8036DA50;
+extern s32 gamePadPressed_func_8036DA50;
 extern void func_800A0374_func_8036DA50(s32);
 extern void gameLoadOv0LayerChunk_func_8036DA50(s32, s32 *);
 extern void func_800ADA54_func_8036DA50(s32 *);
@@ -44,7 +44,7 @@ s32 func_8036DA50(s32 arg0) {
     func_800995AC_func_8036DA50(1, 12);
     var_s0 = 1;
     while (1) {
-        var_v0 = D_8020C038_func_8036DA50 == 0 ? D_8013F97C_func_8036DA50 : D_8013F984_func_8036DA50;
+        var_v0 = D_8020C038_func_8036DA50 == 0 ? gamePadPressed_func_8036DA50 : gamePad2Pressed_func_8036DA50;
         if (var_v0 & 0x8000) {
             break;
         }

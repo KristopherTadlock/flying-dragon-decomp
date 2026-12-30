@@ -39,10 +39,10 @@ void func_80098A80_func_800A9630();
 s32 gameRand_func_800A9630(void);
 s32 func_80098E70_func_800A9630(s32);
 void func_80098E8C_func_800A9630();
-void func_8009BB2C_func_800A9630(s32, s32, f32, f32);
+void gameSetVideoMode_func_800A9630(s32, s32, f32, f32);
 void func_800A2180_func_800A9630(s32, s32, s32, s32);
-s32 func_800AB910_func_800A9630(s32);
-s32 func_800AB9B4_func_800A9630(void);
+s32 gameLoadSequence_func_800A9630(s32);
+s32 gameStartLoadedSequence_func_800A9630(void);
 s32 gamePlaySound_func_800A9DE8();
 void func_800AC91C_func_800A9DE8();
 
@@ -260,7 +260,7 @@ void func_800A73C0_func_800A73C0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 /* Converted wave175 w1 tranche 5: local typedefs/externs replaced by
    shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
-void func_800A75B4(void){int y=D_8013F974;int x=D_8020C104;if(x!=0&&x<0xff&&(y&0x10001000))D_8020C104=0xff;}
+void func_800A75B4(void){int y=gamePadHeld;int x=D_8020C104;if(x!=0&&x<0xff&&(y&0x10001000))D_8020C104=0xff;}
 
 /* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
    shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped).
@@ -499,7 +499,7 @@ void func_800A8BB8(void) {
  * records at D_8020AEA8, clears ten words at +0x1F4 of each record,
  * sets byte +0x86 of each record to 0xFF and +0x87 to 0, calls
  * func_800A98FC (the mode-dependent table fill), then zeroes
- * D_80122488 and D_8020C05C.
+ * gameFrameCount and D_8020C05C.
  */
 
 void func_800A98FC(void); /* no prototype in include/prototypes.h */
@@ -528,7 +528,7 @@ void func_800A8DA8(void) {
         base[e * 0x2FC + 0x86] = (char)0xFF;
     }
     func_800A98FC();
-    D_80122488 = 0;
+    gameFrameCount = 0;
     D_8020C05C = 0;
 }
 #else
@@ -758,7 +758,7 @@ void func_800A9384(void) {
  * func_80098E70(0), then loops {func_800FF440; func_800FFA98;
  * func_800DC350(idx, idx)} until the object at D_8020AD5C reports
  * done -- its +0x17C word is -1, or equals its +0x188 s16 masked
- * with 0x7FFF, or (after func_800B5A34(idx)) D_8013F97C has either
+ * with 0x7FFF, or (after func_800B5A34(idx)) gamePadPressed has either
  * 0x10001000 bit -- setting bit 0x20000000 at obj+0x104 on exit.
  * Finally clears D_8013F96C, restores the other fighter's first
  * word (base re-read) and calls gameStopAllSounds. D_8020B784 is not
@@ -799,7 +799,7 @@ void func_800A9470(s32 idx, s16 arg1) {
             break;
         }
         func_800B5A34(idx);
-        if ((D_8013F97C & 0x10001000) != 0) {
+        if ((gamePadPressed & 0x10001000) != 0) {
             obj = (char *)D_8020AD5C;
             *(s32 *)(obj + 0x104) |= 0x20000000;
             break;
@@ -833,7 +833,7 @@ void func_800A9630(s32 arg0) {
     s32 v0;
     s32 a2;
     if (D_8020FED4 == 0) {
-        func_8009BB2C_func_800A9630(0, 0, 1.0f, 1.0f);
+        gameSetVideoMode_func_800A9630(0, 0, 1.0f, 1.0f);
     }
     if (D_8020FED4 == 0) {
         b = &D_8020B780[arg0];
@@ -845,7 +845,7 @@ void func_800A9630(s32 arg0) {
             s0 += 0x64;
         } else {
             a2 = (gameRand_func_800A9630() & 1) ? 1 : 2;
-            v0 = arg0 ? D_8013F980 : D_8013F974;
+            v0 = arg0 ? gamePad2Held : gamePadHeld;
             if (v0 == 0xE) {
                 a2 = 0;
             }
@@ -865,13 +865,13 @@ void func_800A9630(s32 arg0) {
     a2 = (((u8 *)&D_801224C0[arg0])[0x2C2] & 0xF) * 4;
     func_80098E8C_func_800A9630();
     func_80098A80_func_800A9630(0, 0);
-    func_800AB910_func_800A9630(0x32);
+    gameLoadSequence_func_800A9630(0x32);
     gameWaitFrames_func_800A9630(1);
-    func_800AB9B4_func_800A9630();
+    gameStartLoadedSequence_func_800A9630();
     func_800A2180_func_800A9630(s0, 6, a2, 0);
-    func_800AB910_func_800A9630(0x36);
+    gameLoadSequence_func_800A9630(0x36);
     gameWaitFrames_func_800A9630(1);
-    func_800AB9B4_func_800A9630();
+    gameStartLoadedSequence_func_800A9630();
     func_80098E70_func_800A9630(1);
 }
 

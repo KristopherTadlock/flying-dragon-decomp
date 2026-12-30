@@ -1,10 +1,10 @@
 typedef int s32;
-extern s32 D_8013F97C; extern s32 D_8035FB14;
+extern s32 gamePadPressed; extern s32 D_8035FB14;
 void func_80344F24(s32,s32,s32,s32);
 void func_80344B44(void)
 {
-    if (D_8013F97C & 0x03000300) {
-        if (D_8013F97C & 0x02000200) {
+    if (gamePadPressed & 0x03000300) {
+        if (gamePadPressed & 0x02000200) {
             D_8035FB14--;
             if (D_8035FB14 < 0) D_8035FB14 = 0x65;
         } else {

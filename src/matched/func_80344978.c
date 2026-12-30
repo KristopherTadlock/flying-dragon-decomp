@@ -2,9 +2,9 @@ typedef int s32;
 extern s32 D_8035FB14;
 extern s32 D_802082A4;
 extern s32 gameTextLayer0;
-extern s32 D_8013F97C;
+extern s32 gamePadPressed;
 extern s32 D_80357DA0[];
-extern void func_800ABA5C(void);
+extern void gameStopSequence(void);
 extern void func_80099650(s32);
 extern void func_800A0374(s32);
 extern void gameDrawTextOrTiles(s32 *, s32, s32, s32, s32, s32, s32);
@@ -17,7 +17,7 @@ extern void func_800ACA94(void);
 
 void func_80344978(void) {
     D_8035FB14 = 0;
-    func_800ABA5C();
+    gameStopSequence();
     func_80099650(0xC);
     D_802082A4 = 0;
     func_800A0374(7);
@@ -34,10 +34,10 @@ void func_80344978(void) {
     while (1) {
         gameWaitFrames(1);
         func_80344B44();
-        if (D_8013F97C & 0x80008000) {
+        if (gamePadPressed & 0x80008000) {
             gamePlaySound(D_80357DA0[D_8035FB14]);
         }
-        if (D_8013F97C & 0x40004000) {
+        if (gamePadPressed & 0x40004000) {
             break;
         }
     }

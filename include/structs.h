@@ -317,7 +317,7 @@ FD_STATIC_ASSERT(fd_assert_sprite_desc_size,
  * gameTextLayer0's desc word is D_802082A0 (the font chunk base
  * gameUnloadFontChunk frees).  The eight s16 parameters are stored
  * verbatim by gameTilemapLayerInit (font-layer callers pass
- * 0,0,D_80122420,D_80122424,0,0,0x400,0x400); only desc/enabled
+ * 0,0,gameScreenWidth,gameScreenHeight,0,0,0x400,0x400); only desc/enabled
  * are proven, so the s16s keep offset names. */
 typedef struct TilemapLayer {
     s16 unk0;           /* +0x00 */
@@ -1165,6 +1165,14 @@ typedef struct Struct_D_801224CC {
     f32 unk8;                         /* +0x8 */ /* 1 obs */
     s32 unkC;                         /* +0xC */ /* 1 obs */
 } Struct_D_801224CC; /* emitted size 0x10, lower bound only */
+/* gameStickDirectionTable entry view (wave193): the generic
+   Struct_D_801224CC stays for unrelated borrowers. */
+typedef struct StickDirectionEntry {
+    f32 mag_min;                     /* +0x0 */
+    f32 mag_max;                     /* +0x4 */
+    f32 angle_min;                   /* +0x8 */
+    s32 mask;                        /* +0xC */
+} StickDirectionEntry;
 
 /* D_8012263C: 4 field obs, 0 offset conflicts */
 typedef struct Struct_D_8012263C {
@@ -1220,7 +1228,7 @@ typedef struct Struct_D_80129040 {
     s32 unk4;                         /* +0x4 */ /* 1 obs */
 } Struct_D_80129040; /* emitted size 0x8, lower bound only */
 
-/* D_801295B8: 3 field obs, 0 offset conflicts */
+/* gameSequenceTable: 3 field obs, 0 offset conflicts */
 typedef struct Struct_D_801295B8 {
     s16 unk0;                         /* +0x0 */ /* 1 obs */
     s16 unk2;                         /* +0x2 */ /* 2 obs */
@@ -1234,20 +1242,20 @@ typedef struct Struct_D_801297E4 {
     s32 unkC;                         /* +0xC */ /* 1 obs */
 } Struct_D_801297E4; /* emitted size 0x10, lower bound only */
 
-/* D_801297F4: 3 field obs, 0 offset conflicts */
+/* gameSoundTableLow: 3 field obs, 0 offset conflicts */
 typedef struct Struct_D_801297F4 {
-    u8 unk0;                          /* +0x0 */ /* 1 obs */
+    u8 index;                          /* +0x0 */ /* 1 obs */
     u8 pad_1[0x1];
-    s16 unk2;                         /* +0x2 */ /* 1 obs */
-    f32 unk4;                         /* +0x4 */ /* 1 obs */
+    s16 volume;                         /* +0x2 */ /* 1 obs */
+    f32 pitch;                         /* +0x4 */ /* 1 obs */
 } Struct_D_801297F4; /* emitted size 0x8, lower bound only */
 
-/* D_801298F4: 3 field obs, 0 offset conflicts */
+/* gameSoundTableHigh: 3 field obs, 0 offset conflicts */
 typedef struct Struct_D_801298F4 {
-    u8 unk0;                          /* +0x0 */ /* 1 obs */
+    u8 index;                          /* +0x0 */ /* 1 obs */
     u8 pad_1[0x1];
-    s16 unk2;                         /* +0x2 */ /* 1 obs */
-    f32 unk4;                         /* +0x4 */ /* 1 obs */
+    s16 volume;                         /* +0x2 */ /* 1 obs */
+    f32 pitch;                         /* +0x4 */ /* 1 obs */
 } Struct_D_801298F4; /* emitted size 0x8, lower bound only */
 
 /* gameSpriteQueue: 22 field obs, 1 offset conflicts */
@@ -1772,40 +1780,40 @@ typedef struct Struct_D_80182000 {
     u16 unk18;                        /* +0x18 */ /* 1 obs */
 } Struct_D_80182000; /* emitted size 0x1A, lower bound only */
 
-/* D_80200888: 9 field obs, 0 offset conflicts */
+/* gameSynConfig: 9 field obs, 0 offset conflicts */
 typedef struct Struct_D_80200888 {
-    s32 unk0;                         /* +0x0 */ /* 1 obs */
-    s32 unk4;                         /* +0x4 */ /* 1 obs */
-    s32 unk8;                         /* +0x8 */ /* 1 obs */
+    s32 maxVVoices;                         /* +0x0 */ /* 1 obs */
+    s32 maxPVoices;                         /* +0x4 */ /* 1 obs */
+    s32 maxUpdates;                         /* +0x8 */ /* 1 obs */
     s32 unkC;                         /* +0xC */ /* 1 obs */
-    void *unk10;                      /* +0x10 */ /* 1 obs */
-    void *unk14;                      /* +0x14 */ /* 1 obs */
-    s32 unk18;                        /* +0x18 */ /* 1 obs */
-    u8 unk1C;                         /* +0x1C */ /* 1 obs */
+    void *dmaproc;                      /* +0x10 */ /* 1 obs */
+    void *heap;                      /* +0x14 */ /* 1 obs */
+    s32 outputRate;                        /* +0x18 */ /* 1 obs */
+    u8 fxType;                         /* +0x1C */ /* 1 obs */
     u8 pad_1D[0x3];
-    s32 unk20;                        /* +0x20 */ /* 1 obs */
+    s32 params;                        /* +0x20 */ /* 1 obs */
 } Struct_D_80200888; /* emitted size 0x24, lower bound only */
 
-/* D_802008B0: 8 field obs, 0 offset conflicts */
+/* gameSeqpConfig: 8 field obs, 0 offset conflicts */
 typedef struct Struct_D_802008B0 {
-    s32 unk0;                         /* +0x0 */ /* 1 obs */
-    s32 unk4;                         /* +0x4 */ /* 1 obs */
-    u8 unk8;                          /* +0x8 */ /* 1 obs */
+    s32 maxChannels;                         /* +0x0 */ /* 1 obs */
+    s32 maxEvents;                         /* +0x4 */ /* 1 obs */
+    u8 maxVoices;                          /* +0x8 */ /* 1 obs */
     u8 unk9;                          /* +0x9 */ /* 1 obs */
     u8 pad_A[0x2];
-    char *unkC;                       /* +0xC */ /* 1 obs */
+    char *heap;                       /* +0xC */ /* 1 obs */
     s32 unk10;                        /* +0x10 */ /* 1 obs */
     s32 unk14;                        /* +0x14 */ /* 1 obs */
     s32 unk18;                        /* +0x18 */ /* 1 obs */
 } Struct_D_802008B0; /* emitted size 0x1C, lower bound only */
 
-/* D_80200AC8: 4 field obs, 0 offset conflicts */
+/* gameSoundParams: 4 field obs, 0 offset conflicts */
 typedef struct Struct_D_80200AC8 {
-    s32 unk0;                         /* +0x0 */ /* 1 obs */
-    s16 unk4;                         /* +0x4 */ /* 1 obs */
+    s32 index;                         /* +0x0 */ /* 1 obs */
+    s16 volume;                         /* +0x4 */ /* 1 obs */
     u8 pad_6[0x2];
-    f32 unk8;                         /* +0x8 */ /* 1 obs */
-    u8 unkC;                          /* +0xC */ /* 1 obs */
+    f32 pitch;                         /* +0x8 */ /* 1 obs */
+    u8 pan;                          /* +0xC */ /* 1 obs */
 } Struct_D_80200AC8; /* emitted size 0xD, lower bound only */
 
 /* D_80200AD8: 6 field obs, 3 offset conflicts */

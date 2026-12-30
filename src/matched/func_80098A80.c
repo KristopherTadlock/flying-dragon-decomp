@@ -17,6 +17,6 @@ void func_80098A80(s32 arg0, s32 arg1) {
     osSetThreadPri(((char*)&D_80146C50), 10);
     D_80123134 = 0;
     osSetIntMask(v);
-    func_800ACAC0();
+    gameUseStaticSpritePools();
     D_80122468 = 0;
 }

@@ -5,7 +5,7 @@
 #include "globals.h"
 #include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
-void func_800ACAC0(void) {
+void gameUseStaticSpritePools(void) {
     gameSpriteDescCapacity = 0x4B0;
     gameSpriteDescPool = (int)D_80200D60;
     gameSpriteQueueCapacity = 0x32;

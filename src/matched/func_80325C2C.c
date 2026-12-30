@@ -8,15 +8,15 @@ typedef float f32;
 typedef double f64;
 
 
-extern s32 D_8013F97C;
-extern s32 D_8013F984;
+extern s32 gamePadPressed;
+extern s32 gamePad2Pressed;
 extern s32 D_8035FB28;
 extern s32 D_8020A874;
 extern s32 D_8035FAD0;
 extern void gamePlaySound(s32);
 extern void func_80325D38(s32);
 s32 func_80325C2C(s32 arg0) {
-    s32 v = D_8013F97C | D_8013F984;
+    s32 v = gamePadPressed | gamePad2Pressed;
     if (v & 0xC00) {
         if (D_8035FB28 != 0x80) {
         gamePlaySound(0x1F);

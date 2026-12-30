@@ -1,6 +1,6 @@
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef float f32; typedef double f64;
-extern s32 D_8013F97C;
-extern s32 D_8013F984;
+extern s32 gamePadPressed;
+extern s32 gamePad2Pressed;
 extern s32 D_8020AAA4;
 extern s32 D_8020AAA8;
 extern s32 D_8020FED4;
@@ -33,9 +33,9 @@ s32 func_803201C0(s32 arg0) {
     }
     if (v != 0) {
         if (arg0 == 0) {
-            a2 = D_8013F97C;
+            a2 = gamePadPressed;
         } else {
-            a2 = D_8013F984;
+            a2 = gamePad2Pressed;
         }
         if (a2 & 0x300) {
             func_80320588(a2, arg0);

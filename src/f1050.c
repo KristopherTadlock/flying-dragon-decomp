@@ -2,7 +2,7 @@
 #include "structs.h"
 #include "globals.h"
 #include "prototypes.h"
-s32 func_800965DC_func_80096450(s8, s8);
+s32 gameStickDirectionMask_func_80096450(s8, s8);
 void func_8009732C_func_80096450(void);
 s32 gameRand_func_80096450(void);
 void func_8009ACEC_func_80096450(void);
@@ -17,24 +17,24 @@ void func_801223E8_func_800972F4(s32);
 f32 sqrtf_func_8009746C(f32);
 f32 cosf_func_8009746C(f32);
 f32 sinf_func_8009746C(f32);
-void func_800ACAC0_func_80098A80(void);
+void gameUseStaticSpritePools_func_80098A80(void);
 s32 osSetIntMask_func_80098A80();
 void osSetThreadPri_func_80098A80(Struct_D_80134320*, int);
 s32 osSetIntMask_func_80098AF0();
 s32 guRandom_func_80098B28(void);
 s32 gameRand_func_80098B58(void);
-void func_800966C8_func_80098E8C();
+void gameWaitFrameCounterChange_func_80098E8C();
 void func_800AADA8_func_80098E8C(void);
 void guLookAt_func_80098EDC(void*,f32,f32,f32,f32,f32,f32,f32,f32,f32);
 s32 guOrtho_func_80098EDC(void*, f32, f32, f32, f32, f32, f32, f32);
 s32 guMtxIdent_func_80098EDC(s32);
 s32 gameWaitFrames_func_800995AC();
 s32 gameWaitFrames_func_80099650();
-void func_800966C8_func_80099650();
+void gameWaitFrameCounterChange_func_80099650();
 
 /* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
    shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped).
-   Requires proposals/globals-f974-u32.diff (D_8013F974/97C/980/984 u32). */
+   Requires proposals/globals-f974-u32.diff (gamePadHeld/97C/980/984 u32). */
 
 
 
@@ -52,18 +52,18 @@ s32 gameWaitFrames(s32 arg0) {
         v1 = D_80122498;
     } while (v1 < arg0);
     D_80122498 = 0;
-    D_8013F974 &= 0xFF3FFF3F;
+    gamePadHeld &= 0xFF3FFF3F;
     arg0 = v1 - arg0;
-    D_8013F974 |= func_800965DC_func_80096450(D_8013F988, D_8013F989);
-    D_8013F974 |= func_800965DC_func_80096450(D_8013F98A, D_8013F98B) << 0x10;
-    D_8013F980 = D_8013F974 >> 0x10;
-    D_8013F97C = ~D_8013F970 & D_8013F974;
-    D_8013F970 = D_8013F974;
-    D_8013F984 = D_8013F97C >> 0x10;
+    gamePadHeld |= gameStickDirectionMask_func_80096450(D_8013F988, D_8013F989);
+    gamePadHeld |= gameStickDirectionMask_func_80096450(D_8013F98A, D_8013F98B) << 0x10;
+    gamePad2Held = gamePadHeld >> 0x10;
+    gamePadPressed = ~gamePadHeldPrev & gamePadHeld;
+    gamePadHeldPrev = gamePadHeld;
+    gamePad2Pressed = gamePadPressed >> 0x10;
     gameRand_func_80096450();
-    D_80122488++;
+    gameFrameCount++;
     if ((*((void (**)(s32*))&D_8012247C)) != 0) {
-        (*((void (**)(s32*))&D_8012247C))(&D_80122488);
+        (*((void (**)(s32*))&D_8012247C))(&gameFrameCount);
     }
     if (D_80122460 != 0) {
         func_8009ACEC_func_80096450();
@@ -80,18 +80,18 @@ s32 gameWaitFrames(s32 arg0) {
 float gameAtan2f_func_800965DC(float, float);
 float sqrtf_func_800965DC(float, float);
 
-int func_800965DC_func_800965DC(signed char arg0, signed char arg1) {
+int gameStickDirectionMask_func_800965DC(signed char arg0, signed char arg1) {
     float z;
     float x;
     float y;
     float w;
-    Struct_D_801224CC *p;
+    StickDirectionEntry *p;
     int result;
     x = arg0;
     y = arg1;
     z = (float)((double)gameAtan2f_func_800965DC(y, x) * D_801347D0);
     w = sqrtf_func_800965DC(x * x + y * y, x);
-    p = &D_801224CC; result = 0; while (1) { if (p->unk0 < w && w < p->unk4 && p->unk8 <= z) { result = p->unkC; break; } p++; if (p == (Struct_D_801224CC *)&D_8012263C) break; }
+    p = (StickDirectionEntry *)&gameStickDirectionTable; result = 0; while (1) { if (p->mag_min < w && w < p->mag_max && p->angle_min <= z) { result = p->mask; break; } p++; if (p == (StickDirectionEntry *)&D_8012263C) break; }
     return result;
 }
 
@@ -101,7 +101,7 @@ int func_800965DC_func_800965DC(signed char arg0, signed char arg1) {
 
 
 
-void func_800966C8(void) {
+void gameWaitFrameCounterChange(void) {
     s32 x;
     x = D_80122494;
     gameWaitFrames_func_800966C8();
@@ -151,7 +151,7 @@ int gameRomDmaRead(int a0, int a1, int a2) {
  * One-time init guarded by D_8012249C: zeroes the two s16 at
  * D_80122450 and the word D_80122464, loads the 0x2920-byte
  * block at 0x637740 via gameLzDecompress(0x637740, 0, 0x2920),
- * passes its result with D_8013FA10, D_80122420, D_80122424 and
+ * passes its result with D_8013FA10, gameScreenWidth, gameScreenHeight and
  * two 0x400 extents to gameTilemapLayerInit, then sets D_8013FA24 = 1.
  * The 0x63xxxx addresses are literal in the asm (ROM offsets).
  */
@@ -174,7 +174,7 @@ void func_80097248(void) {
     D_80122464 = 0;
     loaded = gameLzDecompress(0x637740, 0, 0x63A060 - 0x637740);
     ((void (*)(char *, void *, s32, s32, s32, s32, s32, s32, s32, s32))gameTilemapLayerInit)(
-        D_8013FA10, (void *)loaded, 0, 0, D_80122420, D_80122424, 0, 0, 0x400, 0x400);
+        D_8013FA10, (void *)loaded, 0, 0, gameScreenWidth, gameScreenHeight, 0, 0, 0x400, 0x400);
     D_8013FA24 = 1;
 }
 #else
@@ -222,7 +222,7 @@ void gameTilemapLayerInit_func_800973C4(char *, int, int, int, int, int, int, in
  * 8013FA24 = 1. */
 void func_800973C4_func_800973C4(void) {
     int v;
-    if (&D_8013FA10) {} v = gameLzDecompress_func_800973C4(D_8CD050, 0, D_8D1210 - D_8CD050); gameTilemapLayerInit_func_800973C4(D_8013FA10, v, 0, 0, D_80122420, D_80122424, 0, 0, 0x400, 0x400); gameLzDecompress_func_800973C4(D_8D1BD0, *(*((s32**)&D_8013FA20)), D_8D1E20 - D_8D1BD0);
+    if (&D_8013FA10) {} v = gameLzDecompress_func_800973C4(D_8CD050, 0, D_8D1210 - D_8CD050); gameTilemapLayerInit_func_800973C4(D_8013FA10, v, 0, 0, gameScreenWidth, gameScreenHeight, 0, 0, 0x400, 0x400); gameLzDecompress_func_800973C4(D_8D1BD0, *(*((s32**)&D_8013FA20)), D_8D1E20 - D_8D1BD0);
     D_8013FA24 = 1;
 }
 
@@ -458,7 +458,7 @@ f32 func_80098708(f32 arg0, f32 arg1, f32 arg2, s32 arg3) {
 /* Converted wave179 w1 tranche 9: local typedefs/externs replaced by
    shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
-float func_80098794(float a, float b, float c) {
+float gameMoveTowardF(float a, float b, float c) {
     float d = b - a;
     if (a < b) {
         if (d <= c) {
@@ -476,7 +476,7 @@ float func_80098794(float a, float b, float c) {
 /* Converted wave179 w1 tranche 9: local typedefs/externs replaced by
    shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
-f32 func_800987F8(f32 arg0, f32 arg1, f32 arg2) {
+f32 gameStepAngleDeg(f32 arg0, f32 arg1, f32 arg2) {
     f32 fv0;
     arg0 += arg2;
     if (arg0 > 360.0f) {
@@ -501,7 +501,7 @@ f32 func_800987F8(f32 arg0, f32 arg1, f32 arg2) {
 /* Converted wave171 w6 pilot: local typedefs/externs replaced by
    shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
-float func_80098888(float arg0, float arg1, float arg2) {
+float gameMoveAngleTowardDeg(float arg0, float arg1, float arg2) {
     float d;
     float ad;
     float r;
@@ -587,7 +587,7 @@ void func_80098A80(s32 arg0, s32 arg1) {
     osSetThreadPri_func_80098A80(((char*)&D_80146C50), 10);
     D_80123134 = 0;
     osSetIntMask_func_80098A80(v);
-    func_800ACAC0_func_80098A80();
+    gameUseStaticSpritePools_func_80098A80();
     D_80122468 = 0;
 }
 
@@ -624,7 +624,7 @@ int gameRandBelow(int a0) {
    shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
 
-int func_80098BAC(int arg0) {
+int gameChancePercent(int arg0) {
     if (arg0 < gameRandBelow(0x64)) {
         return 1;
     }
@@ -705,12 +705,12 @@ int func_80098E70(int a) {
 
 
 void func_80098E8C(void) {
-    func_800966C8_func_80098E8C(1);
+    gameWaitFrameCounterChange_func_80098E8C(1);
     (*((u16*)((char*)(&D_80122450)))) = (*((u16*)((char*)(&D_80122450)+0x2))) = 0;
     D_80122464 = 0;
     D_8012312C = -1;
     func_800AADA8_func_80098E8C();
-    func_800966C8_func_80098E8C(1);
+    gameWaitFrameCounterChange_func_80098E8C(1);
 }
 
 /* Converted wave171 w6 pilot: local typedefs/externs replaced by
@@ -720,13 +720,13 @@ void func_80098E8C(void) {
 
 
 void func_80098EDC(void) {
-    guOrtho_func_80098EDC(&D_8013F6C8, 0.0f, (f32) D_80122420, 0.0f, (f32) D_80122424, -1.0f, 10.0f, 1.0f);
+    guOrtho_func_80098EDC(&D_8013F6C8, 0.0f, (f32) gameScreenWidth, 0.0f, (f32) gameScreenHeight, -1.0f, 10.0f, 1.0f);
     guLookAt_func_80098EDC(&D_8013F710, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f);
     { Gfx *_g = D_801696C8++; _g->w0 = 0x01030040; _g->w1 = (s32) &D_8013F6C8; }
     { Gfx *_g = D_801696C8++; _g->w0 = 0x01010040; _g->w1 = (s32) &D_8013F710; }
     guMtxIdent_func_80098EDC(&D_8013F750);
     { Gfx *_g = D_801696C8++; _g->w0 = 0x01020040; _g->w1 = (s32) &D_13F750; }
-    { Gfx *_g = D_801696C8++; _g->w0 = 0xED000000 | (((s32) ((f32) D_8012242C * 4.0f) & 0xFFF) << 12) | ((s32) ((f32) D_80122430 * 4.0f) & 0xFFF); _g->w1 = (((s32) ((f32) D_80122434 * 4.0f) & 0xFFF) << 12) | ((s32) ((f32) D_80122438 * 4.0f) & 0xFFF); }
+    { Gfx *_g = D_801696C8++; _g->w0 = 0xED000000 | (((s32) ((f32) gameScissorLeft * 4.0f) & 0xFFF) << 12) | ((s32) ((f32) gameScissorTop * 4.0f) & 0xFFF); _g->w1 = (((s32) ((f32) gameScissorRight * 4.0f) & 0xFFF) << 12) | ((s32) ((f32) gameScissorBottom * 4.0f) & 0xFFF); }
 }
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f1050/func_80099130.s")
@@ -827,8 +827,8 @@ void func_800995AC(int arg0, int arg1) {
     D_80122450.unk2 = 0;
     D_80122450.unk4 = 0;
     D_80122450.unk6 = 0;
-    D_80122450.unk8 = D_80122420;
-    D_80122450.unkA = D_80122424;
+    D_80122450.unk8 = gameScreenWidth;
+    D_80122450.unkA = gameScreenHeight;
     (*((char*)&(D_80122450.unkC))) = 0;
     (*((char*)&(D_80122450.unkD))) = 0;
     (*((char*)&(D_80122450.unkE))) = 0;
@@ -859,8 +859,8 @@ void func_80099650(int arg0) {
         D_80122450.unk2 = 0;
         D_80122450.unk4 = 0;
         D_80122450.unk6 = 0;
-        D_80122450.unk8 = D_80122420;
-        D_80122450.unkA = D_80122424;
+        D_80122450.unk8 = gameScreenWidth;
+        D_80122450.unkA = gameScreenHeight;
         D_80122450.unkC = D_80122450.unkD = D_80122450.unkE = 0;
         D_80122450.unk0 = 0xFF;
         i = 0;
@@ -871,7 +871,7 @@ void func_80099650(int arg0) {
         } while (i < 0xFF);
         D_80122450.unk0 = 0;
         D_8012312C = -1;
-        func_800966C8_func_80099650(1);
+        gameWaitFrameCounterChange_func_80099650(1);
         D_80123134 = saved;
     }
 }

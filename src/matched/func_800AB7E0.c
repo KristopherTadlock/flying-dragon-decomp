@@ -13,25 +13,25 @@
 
 
 
-void func_800AB7E0(u8 arg0) {
+void gameInitMusicPlayer(u8 arg0) {
     Struct_D_801297E4 *p;
     int size;
-    (*((void**)&D_80200A48)) = alHeapAlloc(0, 0, ((char*)&D_801841F0), 1, 0x10000);
-    (D_802008B0.unk0) = 0x20;
-    (D_802008B0.unk4) = 0x40;
-    (D_802008B0.unk8) = 0x10;
-    (D_802008B0.unkC) = ((char*)&D_801841F0);
-    (D_802008B0.unk10) = 0;
-    (D_802008B0.unk14) = 0;
-    (D_802008B0.unk18) = 0;
-    (D_802008B0.unk9) = 0;
-    alSeqpNew(((char*)&D_802008D0), &D_802008B0);
+    (*((void**)&gameSequenceBuffer)) = alHeapAlloc(0, 0, ((char*)&gameAudioHeap), 1, 0x10000);
+    (gameSeqpConfig.maxChannels) = 0x20;
+    (gameSeqpConfig.maxEvents) = 0x40;
+    (gameSeqpConfig.maxVoices) = 0x10;
+    (gameSeqpConfig.heap) = ((char*)&gameAudioHeap);
+    (gameSeqpConfig.unk10) = 0;
+    (gameSeqpConfig.unk14) = 0;
+    (gameSeqpConfig.unk18) = 0;
+    (gameSeqpConfig.unk9) = 0;
+    alSeqpNew(((char*)&gameSeqPlayer), &gameSeqpConfig);
     p = &(((Struct_D_801297E4*)&D_801297E4)[arg0]);
-    func_800AB6E4((p->unk8));
-    func_80109A38((*((s32*)&D_801295B8)), (p->unk8));
+    gameLoadSequenceTable((p->unk8));
+    func_80109A38((*((s32*)&gameSequenceTable)), (p->unk8));
     size = (p->unk4) - (p->unk0);
-    (*((char**)&D_801295B4)) = alHeapAlloc(0, 0, ((char*)&D_801841F0), 1, size);
+    (*((char**)&D_801295B4)) = alHeapAlloc(0, 0, ((char*)&gameAudioHeap), 1, size);
     gameRomDmaRead((p->unk0), (*((char**)&D_801295B4)), size);
     alBnkfNew((*((char**)&D_801295B4)), (p->unkC));
-    alSeqpSetBank(((char*)&D_802008D0), (*((s32*)((char*)(D_801295B4)+0x4))));
+    alSeqpSetBank(((char*)&gameSeqPlayer), (*((s32*)((char*)(D_801295B4)+0x4))));
 }

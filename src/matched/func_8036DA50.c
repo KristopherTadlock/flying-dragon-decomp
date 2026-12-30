@@ -6,8 +6,8 @@ extern s32 D_8037286C;
 extern s32 D_802082BC;
 extern s32 D_802082A4;
 extern s32 D_8020C038;
-extern s32 D_8013F984;
-extern s32 D_8013F97C;
+extern s32 gamePad2Pressed;
+extern s32 gamePadPressed;
 extern void func_800A0374(s32);
 extern void gameLoadOv0LayerChunk(s32, s32 *);
 extern void func_800ADA54(s32 *);
@@ -42,7 +42,7 @@ s32 func_8036DA50(s32 arg0) {
     func_800995AC(1, 12);
     var_s0 = 1;
     while (1) {
-        var_v0 = D_8020C038 == 0 ? D_8013F97C : D_8013F984;
+        var_v0 = D_8020C038 == 0 ? gamePadPressed : gamePad2Pressed;
         if (var_v0 & 0x8000) {
             break;
         }

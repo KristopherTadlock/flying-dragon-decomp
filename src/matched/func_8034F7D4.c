@@ -10,8 +10,8 @@ s32 gameClearSpriteQueue();
 s32 gameDrawTextOrTiles();
 s32 func_80350910();
 s32 func_80350C9C();
-extern s32 D_8013F97C;
-extern s32 D_8013F984;
+extern s32 gamePadPressed;
+extern s32 gamePad2Pressed;
 extern s32 * D_8016B320;
 extern s32 gameTextLayer0;
 extern s32 D_8020C038;
@@ -125,9 +125,9 @@ loop_1:
 loop_11:
     gameWaitFrames(0);
     if (D_8020C038 == 0) {
-        loc.temp_v0 = D_8013F97C;
+        loc.temp_v0 = gamePadPressed;
     } else {
-        loc.temp_v0 = D_8013F984;
+        loc.temp_v0 = gamePad2Pressed;
     }
     if (loc.temp_v0 & 0x4000) {
         gamePlaySound(0xC9);

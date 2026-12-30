@@ -23,8 +23,8 @@ void func_8032EA28(void) {
 
 
 typedef struct { u8 pad[0x10]; s32 *p; } Seg_func_8032EA9C;
-extern s32 D_8013F97C_func_8032EA9C;
-extern s32 D_8013F984_func_8032EA9C;
+extern s32 gamePadPressed_func_8032EA9C;
+extern s32 gamePad2Pressed_func_8032EA9C;
 extern Seg_func_8032EA9C D_8016B310_func_8032EA9C;
 extern s32 gameTextLayer0_func_8032EA9C;
 extern s32 D_8020C038_func_8032EA9C;
@@ -79,9 +79,9 @@ s32 func_8032EA9C(void) {
     while (1) {
         gameWaitFrames_func_8032EA9C(0);
         if (D_8020C038_func_8032EA9C == 0) {
-            buttons = D_8013F97C_func_8032EA9C;
+            buttons = gamePadPressed_func_8032EA9C;
         } else {
-            buttons = D_8013F984_func_8032EA9C;
+            buttons = gamePad2Pressed_func_8032EA9C;
         }
         if (buttons & 0x8000) {
             gamePlaySound_func_8032EA9C(0x1F);

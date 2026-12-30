@@ -29,8 +29,8 @@ void func_8033F868_func_8033DA54(void);
 void func_8033D930_func_8033DA54(s32, s32);
 void func_8033D804_func_8033DA54(s32);
 void func_8033D8C4_func_8033DA54(s32);
-void func_800AB910_func_8033DA54(s32);
-void func_800AB9B4_func_8033DA54(void);
+void gameLoadSequence_func_8033DA54(s32);
+void gameStartLoadedSequence_func_8033DA54(void);
 s32 func_8033DA54(s32 arg0, s32 arg1) {
     u16 pad;
     s32 i;
@@ -118,8 +118,8 @@ s32 func_8033DA54(s32 arg0, s32 arg1) {
             if (i != 0) {
                 off = arg0 * 0xC;
                 i = 0;
-                func_800AB910_func_8033DA54(0x31);
-                func_800AB9B4_func_8033DA54();
+                gameLoadSequence_func_8033DA54(0x31);
+                gameStartLoadedSequence_func_8033DA54();
                 continue;
             }
         }

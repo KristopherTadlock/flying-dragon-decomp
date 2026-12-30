@@ -14,7 +14,7 @@ void func_801223E8_func_800AF3EC(s32);
 /* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
    shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
-void func_800ACAC0(void) {
+void gameUseStaticSpritePools(void) {
     gameSpriteDescCapacity = 0x4B0;
     gameSpriteDescPool = (int)D_80200D60;
     gameSpriteQueueCapacity = 0x32;
@@ -385,8 +385,8 @@ void gameLoadFontChunk(void) {
     int v;
     D_802082A4 = D_802082BC = 0;
     v = gameLzDecompress_func_800AE8FC((int)&D_8B46A0, 0, &D_8C7DC0 - &D_8B46A0);
-    gameTilemapLayerInit_func_800AE8FC(&gameTextLayer0, v, 0, 0, D_80122420, D_80122424, 0, 0, 0x400, 0x400);
-    gameTilemapLayerInit_func_800AE8FC(&gameTextLayer1, v + 0x18, 0, 0, D_80122420, D_80122424, 0, 0, 0x400, 0x400);
+    gameTilemapLayerInit_func_800AE8FC(&gameTextLayer0, v, 0, 0, gameScreenWidth, gameScreenHeight, 0, 0, 0x400, 0x400);
+    gameTilemapLayerInit_func_800AE8FC(&gameTextLayer1, v + 0x18, 0, 0, gameScreenWidth, gameScreenHeight, 0, 0, 0x400, 0x400);
     D_802082C0 = 1;
 }
 
@@ -509,10 +509,10 @@ void gameDrawGlyphStream(s32 *layer, s32 x, s32 y, u16 *stream) {
 
 int func_800AF1B4(unsigned char a){
 switch(a){
-case 1:return D_8013F97C;
-case 2:return D_8013F984;
-case 3:return D_8013F97C|D_8013F984;
-case 4:return D_8020C038==0?D_8013F97C:D_8013F984;
+case 1:return gamePadPressed;
+case 2:return gamePad2Pressed;
+case 3:return gamePadPressed|gamePad2Pressed;
+case 4:return D_8020C038==0?gamePadPressed:gamePad2Pressed;
 default:return 0;
 }
 }

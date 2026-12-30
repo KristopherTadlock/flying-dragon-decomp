@@ -11,7 +11,7 @@ void gameLoadFontChunk(void) {
     int v;
     D_802082A4 = D_802082BC = 0;
     v = gameLzDecompress((int)&D_8B46A0, 0, &D_8C7DC0 - &D_8B46A0);
-    gameTilemapLayerInit(&gameTextLayer0, v, 0, 0, D_80122420, D_80122424, 0, 0, 0x400, 0x400);
-    gameTilemapLayerInit(&gameTextLayer1, v + 0x18, 0, 0, D_80122420, D_80122424, 0, 0, 0x400, 0x400);
+    gameTilemapLayerInit(&gameTextLayer0, v, 0, 0, gameScreenWidth, gameScreenHeight, 0, 0, 0x400, 0x400);
+    gameTilemapLayerInit(&gameTextLayer1, v + 0x18, 0, 0, gameScreenWidth, gameScreenHeight, 0, 0, 0x400, 0x400);
     D_802082C0 = 1;
 }

@@ -51,8 +51,8 @@ void gameOv1SettingsLoop(void) {
     frame = 0;
     while (1) {
         func_80096450(0);
-        pad0 = D_8013F97C;
-        pad1 = D_8013F984;
+        pad0 = gamePadPressed;
+        pad1 = gamePad2Pressed;
         if ((pad0 & 0xC000) || (pad1 & 0xC000)) {
             break;
         }

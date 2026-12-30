@@ -1,6 +1,6 @@
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef float f32; typedef double f64;
-extern s32 D_8013F97C;
-extern s32 D_8013F984;
+extern s32 gamePadPressed;
+extern s32 gamePad2Pressed;
 extern u8 gameTextLayer0[];
 extern s32 D_80372874;
 extern s32 D_80372878;
@@ -138,6 +138,6 @@ s32 func_80367990(void) {
         D_80373990 = 0x11;
         D_80373994 = 1;
     }
-    D_80375D88 = D_8013F97C;
-    return D_8013F97C | D_8013F984;
+    D_80375D88 = gamePadPressed;
+    return gamePadPressed | gamePad2Pressed;
 }

@@ -14,9 +14,9 @@ int func_800DD56C(int arg0) {
         v = p->unk190;
         if (v >= 2 && v < 5) {
             if (D_8020AE9C != 0) {
-                w = ((u32)D_8013F974) >> 0x10;
+                w = ((u32)gamePadHeld) >> 0x10;
             } else {
-                w = ((u32)D_8013F974);
+                w = ((u32)gamePadHeld);
             }
             if (w & 8) arg0 |= 8;
             if (w & 1) arg0 |= 4;

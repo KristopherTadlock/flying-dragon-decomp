@@ -10,5 +10,5 @@ void func_800B2EA8(char *arg0, char arg1, char arg2) {
     (*((char*)((char*)(arg0)))) = arg1;
     (*((char*)((char*)(arg0)+0x1))) = arg2;
     (*((s16*)((char*)(arg0)+0x2))) = D_8020C050;
-    (*((s32*)((char*)(arg0)+0x4))) = D_80122488;
+    (*((s32*)((char*)(arg0)+0x4))) = gameFrameCount;
 }

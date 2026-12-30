@@ -37,13 +37,13 @@ void func_800CCBFC(void) {
     v = v + b * 100;
     func_80098E8C();
     func_80098A80(0, 0);
-    func_800AB910(0x32);
+    gameLoadSequence(0x32);
     gameWaitFrames(1);
-    func_800AB9B4();
+    gameStartLoadedSequence();
     func_800A2180(v, 6, (x & 7) * 4, 0);
-    func_800AB910(0x36);
+    gameLoadSequence(0x36);
     gameWaitFrames(1);
-    func_800AB9B4();
+    gameStartLoadedSequence();
     func_80098E70(1);
     gameLoadFontChunk();
     func_800ADA54(&gameTextLayer0);

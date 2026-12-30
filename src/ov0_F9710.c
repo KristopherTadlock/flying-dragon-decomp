@@ -4,8 +4,8 @@
 struct E_func_80370B80 { u8 pad[4]; u16 f4; u16 f6; u8 pad8[0xC]; };
 struct S_func_80370B80 { u8 pad[0x15C]; s32 f15C; u8 pad160[8]; s32 f168; };
 extern struct E_func_80370B80 D_80182000_func_80370B80[];
-extern s32 D_8013F97C_func_80370B80;
-extern s32 D_8013F984_func_80370B80;
+extern s32 gamePadPressed_func_80370B80;
+extern s32 gamePad2Pressed_func_80370B80;
 extern u8 gameTextLayer0_func_80370B80[];
 extern s32 D_802082A4_func_80370B80;
 extern s32 D_802082BC_func_80370B80;
@@ -49,9 +49,9 @@ s32 func_80370B80(void) {
 loop:
     while (1) {
         if (D_8020C038_func_80370B80 == 0) {
-            input = D_8013F97C_func_80370B80;
+            input = gamePadPressed_func_80370B80;
         } else {
-            input = D_8013F984_func_80370B80;
+            input = gamePad2Pressed_func_80370B80;
         }
         if (input & 0x8000) {
             break;

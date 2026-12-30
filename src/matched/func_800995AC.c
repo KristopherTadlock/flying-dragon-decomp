@@ -13,8 +13,8 @@ void func_800995AC(int arg0, int arg1) {
     D_80122450.unk2 = 0;
     D_80122450.unk4 = 0;
     D_80122450.unk6 = 0;
-    D_80122450.unk8 = D_80122420;
-    D_80122450.unkA = D_80122424;
+    D_80122450.unk8 = gameScreenWidth;
+    D_80122450.unkA = gameScreenHeight;
     (*((char*)&(D_80122450.unkC))) = 0;
     (*((char*)&(D_80122450.unkD))) = 0;
     (*((char*)&(D_80122450.unkE))) = 0;

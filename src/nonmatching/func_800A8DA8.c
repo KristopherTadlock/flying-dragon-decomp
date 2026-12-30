@@ -9,7 +9,7 @@
  * records at D_8020AEA8, clears ten words at +0x1F4 of each record,
  * sets byte +0x86 of each record to 0xFF and +0x87 to 0, calls
  * func_800A98FC (the mode-dependent table fill), then zeroes
- * D_80122488 and D_8020C05C.
+ * gameFrameCount and D_8020C05C.
  */
 
 void func_800A98FC(void); /* no prototype in include/prototypes.h */
@@ -38,7 +38,7 @@ void func_800A8DA8(void) {
         base[e * 0x2FC + 0x86] = (char)0xFF;
     }
     func_800A98FC();
-    D_80122488 = 0;
+    gameFrameCount = 0;
     D_8020C05C = 0;
 }
 #else

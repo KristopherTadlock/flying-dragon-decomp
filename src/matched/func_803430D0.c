@@ -6,8 +6,8 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 typedef double f64;
-extern s32 D_8013F97C;
-extern s32 D_8013F984;
+extern s32 gamePadPressed;
+extern s32 gamePad2Pressed;
 extern s32 D_8020C038;
 extern s32 D_8035665C;
 void gameWaitFrames(s32);
@@ -22,9 +22,9 @@ s32 func_803430D0(void) {
         gameWaitFrames(1);
         func_80343D70(0);
         if (D_8020C038 == 0) {
-            v = D_8013F97C;
+            v = gamePadPressed;
         } else {
-            v = D_8013F984;
+            v = gamePad2Pressed;
         }
         if (v & 0x8000) {
             gamePlaySound(0x1F);

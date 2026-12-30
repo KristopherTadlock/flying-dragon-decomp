@@ -57,7 +57,7 @@ void func_800B6CDC(void) {
     if (D_8020FF3C > 0 && D_8020FF3C < 5 && !(D_8020C274 & 2)) {
         gameTilemapSetCell(((char*)&D_8016B500), 0xB, 3, D_8012AE1C[idx]);
     }
-    if (!(D_80122488 & 7)) {
+    if (!(gameFrameCount & 7)) {
         D_8012AE1C[0] = (D_8012AE1C[0] + 1) & 3;
     }
 }

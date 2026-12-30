@@ -11,7 +11,7 @@ Segments:
     passing the discovery criteria below; ov1 table extended back to its
     consumer-proven base D_803528E4).
   * Audio bank directory ROM 0x94264-0x943F4: 32 stride-12
-    BankDescriptors (D_80129664, consumer func_800ABC0C) + the 16-byte
+    BankDescriptors (D_80129664, consumer gameLoadSoundBankEntry) + the 16-byte
     music descriptor D_801297E4.  Entry[2] is the ADPCM sample-pool base
     passed to alBnkfNew (func_80109934); for SFX entries it equals
     bank_end.  This supersedes wave 184's misphased pair reading of

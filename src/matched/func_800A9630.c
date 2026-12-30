@@ -22,7 +22,7 @@ void func_800A9630(s32 arg0) {
     s32 v0;
     s32 a2;
     if (D_8020FED4 == 0) {
-        func_8009BB2C(0, 0, 1.0f, 1.0f);
+        gameSetVideoMode(0, 0, 1.0f, 1.0f);
     }
     if (D_8020FED4 == 0) {
         b = &D_8020B780[arg0];
@@ -34,7 +34,7 @@ void func_800A9630(s32 arg0) {
             s0 += 0x64;
         } else {
             a2 = (gameRand() & 1) ? 1 : 2;
-            v0 = arg0 ? D_8013F980 : D_8013F974;
+            v0 = arg0 ? gamePad2Held : gamePadHeld;
             if (v0 == 0xE) {
                 a2 = 0;
             }
@@ -54,12 +54,12 @@ void func_800A9630(s32 arg0) {
     a2 = (((u8 *)&D_801224C0[arg0])[0x2C2] & 0xF) * 4;
     func_80098E8C();
     func_80098A80(0, 0);
-    func_800AB910(0x32);
+    gameLoadSequence(0x32);
     gameWaitFrames(1);
-    func_800AB9B4();
+    gameStartLoadedSequence();
     func_800A2180(s0, 6, a2, 0);
-    func_800AB910(0x36);
+    gameLoadSequence(0x36);
     gameWaitFrames(1);
-    func_800AB9B4();
+    gameStartLoadedSequence();
     func_80098E70(1);
 }

@@ -14,7 +14,7 @@ int func_800BF84C(void) {
     if (r != 0) {
         D_80209184 = 1;
     }
-    if (D_8013F974 & 0x10001000) {
+    if (gamePadHeld & 0x10001000) {
         return 1;
     }
     if (D_80209184 != 0) {

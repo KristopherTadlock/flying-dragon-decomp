@@ -133,8 +133,8 @@ s32 gameClearSpriteQueue_func_8034F7D4();
 s32 gameDrawTextOrTiles_func_8034F7D4();
 s32 func_80350910_func_8034F7D4();
 s32 func_80350C9C_func_8034F7D4();
-extern s32 D_8013F97C_func_8034F7D4;
-extern s32 D_8013F984_func_8034F7D4;
+extern s32 gamePadPressed_func_8034F7D4;
+extern s32 gamePad2Pressed_func_8034F7D4;
 extern s32 * D_8016B320_func_8034F7D4;
 extern s32 gameTextLayer0_func_8034F7D4;
 extern s32 D_8020C038_func_8034F7D4;
@@ -248,9 +248,9 @@ loop_1:
 loop_11:
     gameWaitFrames_func_8034F7D4(0);
     if (D_8020C038_func_8034F7D4 == 0) {
-        loc_func_8034F7D4.temp_v0 = D_8013F97C_func_8034F7D4;
+        loc_func_8034F7D4.temp_v0 = gamePadPressed_func_8034F7D4;
     } else {
-        loc_func_8034F7D4.temp_v0 = D_8013F984_func_8034F7D4;
+        loc_func_8034F7D4.temp_v0 = gamePad2Pressed_func_8034F7D4;
     }
     if (loc_func_8034F7D4.temp_v0 & 0x4000) {
         gamePlaySound_func_8034F7D4(0xC9);

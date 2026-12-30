@@ -6,7 +6,7 @@ s32 gameWaitFrames_func_800CC4C0();
 s32 func_8009B2A4_func_800CC4C0();
 void func_800A1CF4_func_800CC4C0();
 s32 func_800A6424_func_800CC4C0(s32,s32,s32,s32,void (*)(),s32 (*)(),void (*)(),s32 (*)());
-void func_800ABA5C_func_800CC4C0(void);
+void gameStopSequence_func_800CC4C0(void);
 void func_800CC97C_func_800CC4C0(void);
 void func_800CC9E0_func_800CC4C0(void);
 void func_800CCA1C_func_800CC4C0(void);
@@ -48,7 +48,7 @@ void func_800CC4C0(void) {
     D_8020ACE0 = 0;
     D_8020ACE4 = 0x80;
     D_8020ACD8 = 0xB;
-    func_800ABA5C_func_800CC4C0();
+    gameStopSequence_func_800CC4C0();
     gameWaitFrames_func_800CC4C0(0);
     while (1) {
         func_8009B2A4_func_800CC4C0(1, 0x47);

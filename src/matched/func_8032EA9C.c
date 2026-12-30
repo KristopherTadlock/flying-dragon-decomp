@@ -7,8 +7,8 @@ typedef unsigned int u32;
 typedef float f32;
 typedef double f64;
 typedef struct { u8 pad[0x10]; s32 *p; } Seg;
-extern s32 D_8013F97C;
-extern s32 D_8013F984;
+extern s32 gamePadPressed;
+extern s32 gamePad2Pressed;
 extern Seg D_8016B310;
 extern s32 gameTextLayer0;
 extern s32 D_8020C038;
@@ -63,9 +63,9 @@ s32 func_8032EA9C(void) {
     while (1) {
         gameWaitFrames(0);
         if (D_8020C038 == 0) {
-            buttons = D_8013F97C;
+            buttons = gamePadPressed;
         } else {
-            buttons = D_8013F984;
+            buttons = gamePad2Pressed;
         }
         if (buttons & 0x8000) {
             gamePlaySound(0x1F);

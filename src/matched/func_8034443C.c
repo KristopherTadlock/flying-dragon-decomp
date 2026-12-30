@@ -1,6 +1,6 @@
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef float f32; typedef double f64;
 typedef struct { s32 unk0; s32 unk4; } Pair;
-extern s32 D_8013F97C;
+extern s32 gamePadPressed;
 extern s32 gameTextLayer0;
 extern s32 D_802082A4;
 extern s32 D_8020AE9C;
@@ -15,7 +15,7 @@ extern void func_800995AC(s32, s32);
 extern void func_80099650(s32);
 extern void func_800A0374(s32);
 extern void func_800A1CF4(char *);
-extern void func_800ABA5C(void);
+extern void gameStopSequence(void);
 extern void gameLoadSoundBank(s32, s32);
 extern void gamePlaySound(s32);
 extern void func_800ACA94(void);
@@ -36,7 +36,7 @@ void func_8034443C(void) {
     D_8035FB14 = 0;
     prev = 0xFF;
     D_8020AE9C = 0;
-    func_800ABA5C();
+    gameStopSequence();
     func_80099650(0xC);
     D_802082A4 = 0;
     func_800A0374(7);
@@ -55,13 +55,13 @@ void func_8034443C(void) {
         gameWaitFrames(1);
         func_8034473C();
         func_80344884();
-        if (D_8013F97C & 0x0C000C00) {
+        if (gamePadPressed & 0x0C000C00) {
             gamePlaySound(0x1F);
             D_8035FAD8 ^= 1;
             func_8031EE1C((D_8035FAD8 ^ 1) + 0x11, 1);
             func_8031EE1C(D_8035FAD8 + 0x11, 0);
         }
-        if (D_8013F97C & 0x80008000) {
+        if (gamePadPressed & 0x80008000) {
             Pair *p;
             p = D_80357458[D_8035FAE0];
             if (prev != p[D_8035FB14].unk0) {
@@ -82,7 +82,7 @@ void func_8034443C(void) {
                 gamePlaySound(a);
             }
         }
-    } while (!(D_8013F97C & 0x40004000));
+    } while (!(gamePadPressed & 0x40004000));
     gamePlaySound(0xC9);
     func_800ACA94();
     D_8020FED4 = saved;

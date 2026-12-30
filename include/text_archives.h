@@ -57,7 +57,7 @@
  * and copy into 0x200-byte buffers at D_80209710[depth]; spliced
  * streams end in 0xFF80 (gameCopyTextArchiveStream appends it),
  * which never occurs in the archive data.  Entry also returns
- * done at once when the pad state D_8013F974 has bits
+ * done at once when the pad state gamePadHeld has bits
  * 0x10001000 set and the last argument is non-negative.
  */
 #ifndef FD_TEXT_ARCHIVES_H

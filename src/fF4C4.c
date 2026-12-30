@@ -11,11 +11,11 @@ void* func_80122324_func_800A4EC8(s32);
 void func_800A50C8_func_800A4F5C(s32);
 void func_800A51F8_func_800A4F5C(void);
 s32 gameLzDecompress_func_800A4F5C(s32, s32, s32);
-void func_8009BB2C_func_800A4F5C(s32, s32, f32, f32);
+void gameSetVideoMode_func_800A4F5C(s32, s32, f32, f32);
 void gameTilemapLayerInit_func_800A4F5C(char*,void*,s16,s16,s16,s16,s16,s16,s16,s16);
 void gameLoadFontChunk_func_800A4F5C(void);
 void gameLoadTextureDescChunk_func_800A516C();
-void func_8009BB2C_func_800A51F8(s32, s32, f32, f32);
+void gameSetVideoMode_func_800A51F8(s32, s32, f32, f32);
 void func_80097A98_func_800A52B0();
 void func_800A4178_func_800A52B0(char*,s32);
 void func_800A4258_func_800A52B0(char*,s32);
@@ -133,15 +133,15 @@ void gameLoadTextureDescChunk(int arg0) {
 void func_800A4F5C(void) {
     int n;
     if (D_8012A088 != 0) {
-        func_8009BB2C_func_800A4F5C(0, 1, 1.0f, 1.0f);
+        gameSetVideoMode_func_800A4F5C(0, 1, 1.0f, 1.0f);
     } else {
-        func_8009BB2C_func_800A4F5C(0, 3, 1.0f, 1.0f);
+        gameSetVideoMode_func_800A4F5C(0, 3, 1.0f, 1.0f);
     }
     gameLoadFontChunk_func_800A4F5C();
     n = gameLzDecompress_func_800A4F5C((int)D_8C80A0, 0, D_8CB870 - D_8C80A0);
-    gameTilemapLayerInit_func_800A4F5C(D_8016B4A0, n, 0, 0, D_80122420, D_80122424, 0, 0, 0x400, 0x400);
+    gameTilemapLayerInit_func_800A4F5C(D_8016B4A0, n, 0, 0, gameScreenWidth, gameScreenHeight, 0, 0, 0x400, 0x400);
     if (!(D_8013FA0C & 1)) {
-        gameTilemapLayerInit_func_800A4F5C(D_8016B4A0, n + 0x18, 0, 0, D_80122420, D_80122424, 0, 0, 0x400, 0x400);
+        gameTilemapLayerInit_func_800A4F5C(D_8016B4A0, n + 0x18, 0, 0, gameScreenWidth, gameScreenHeight, 0, 0, 0x400, 0x400);
     }
     func_800A50C8_func_800A4F5C(D_8016B444);
     D_8012905C = func_800A51F8_func_800A4F5C;
@@ -194,9 +194,9 @@ void func_800A51F8(void) {
             D_8012905C = 0;
             D_802082A4 = D_8016B4B4 = 0;
             if (D_8012A088 != 0) {
-                func_8009BB2C_func_800A51F8(0, 1, 1.0f, 1.0f);
+                gameSetVideoMode_func_800A51F8(0, 1, 1.0f, 1.0f);
             } else {
-                func_8009BB2C_func_800A51F8(0, 2, 1.0f, 1.0f);
+                gameSetVideoMode_func_800A51F8(0, 2, 1.0f, 1.0f);
             }
         }
     }

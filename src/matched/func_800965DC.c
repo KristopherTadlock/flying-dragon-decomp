@@ -7,17 +7,17 @@
 float gameAtan2f(float, float);
 float sqrtf(float, float);
 
-int func_800965DC(signed char arg0, signed char arg1) {
+int gameStickDirectionMask(signed char arg0, signed char arg1) {
     float z;
     float x;
     float y;
     float w;
-    Struct_D_801224CC *p;
+    StickDirectionEntry *p;
     int result;
     x = arg0;
     y = arg1;
     z = (float)((double)gameAtan2f(y, x) * D_801347D0);
     w = sqrtf(x * x + y * y, x);
-    p = &D_801224CC; result = 0; while (1) { if (p->unk0 < w && w < p->unk4 && p->unk8 <= z) { result = p->unkC; break; } p++; if (p == (Struct_D_801224CC *)&D_8012263C) break; }
+    p = (StickDirectionEntry *)&gameStickDirectionTable; result = 0; while (1) { if (p->mag_min < w && w < p->mag_max && p->angle_min <= z) { result = p->mask; break; } p++; if (p == (StickDirectionEntry *)&D_8012263C) break; }
     return result;
 }

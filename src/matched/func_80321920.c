@@ -8,8 +8,8 @@ typedef float f32;
 typedef double f64;
 struct S { u16 unk0; s16 unk2; s16 unk4; s16 unk6; s16 unk8; s16 unkA; u8 unkC; u8 unkD; u8 unkE; u8 unkF; };
 extern struct S D_80122450;
-extern s32 D_8013F97C;
-extern s32 D_8013F984;
+extern s32 gamePadPressed;
+extern s32 gamePad2Pressed;
 extern s32 gameTextLayer0;
 extern s32 D_802082A4;
 extern s32 gameTextLayer1;
@@ -20,9 +20,9 @@ extern void gameWaitFrames(s32);
 extern void func_800995AC(s32, s32);
 extern void func_80099650(s32);
 extern void func_8009F9A8(s32);
-extern void func_800AB910(s32);
-extern void func_800AB9B4(void);
-extern void func_800ABA5C(void);
+extern void gameLoadSequence(s32);
+extern void gameStartLoadedSequence(void);
+extern void gameStopSequence(void);
 extern void gamePlaySound(s32);
 extern void func_800ACA94(void);
 extern void func_800ADA54(s32 *);
@@ -35,7 +35,7 @@ s32 func_80321920(void) {
     s32 timer;
     s32 input;
     s32 result[1];
-    func_800AB910(0x10);
+    gameLoadSequence(0x10);
     func_80099650(0xC);
     func_8009F9A8(6);
     func_800ADA54(&gameTextLayer1);
@@ -49,7 +49,7 @@ s32 func_80321920(void) {
     gameDrawTextOrTiles(&gameTextLayer0, 0x10, 0xE, 0xA78, 4, 4, 0);
     gameDrawTextOrTiles(&gameTextLayer0, 0x14, 0xE, 0xB40, 8, 4, 0);
     func_80321D50();
-    func_800AB9B4();
+    gameStartLoadedSequence();
     D_802082A4 = D_802082BC = 1;
     func_800995AC(1, 0xC);
     D_8035E77C = 0;
@@ -63,7 +63,7 @@ s32 func_80321920(void) {
             break;
         case 0:
             timer++;
-            input = D_8013F97C | D_8013F984;
+            input = gamePadPressed | gamePad2Pressed;
             if ((input & 0x9000) || timer == 0x4000) {
                 state++;
             }
@@ -85,7 +85,7 @@ s32 func_80321920(void) {
             state++;
             break;
         case 2:
-            input = D_8013F97C | D_8013F984;
+            input = gamePadPressed | gamePad2Pressed;
             if (input & 0xC00) {
                 gamePlaySound(0x1F);
                 func_80321CB0(1);
@@ -111,6 +111,6 @@ s32 func_80321920(void) {
         func_80321D50();
     }
     func_800ACA94();
-    func_800ABA5C();
+    gameStopSequence();
     return result[0];
 }

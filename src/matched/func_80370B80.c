@@ -2,8 +2,8 @@ typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef uns
 struct E { u8 pad[4]; u16 f4; u16 f6; u8 pad8[0xC]; };
 struct S { u8 pad[0x15C]; s32 f15C; u8 pad160[8]; s32 f168; };
 extern struct E D_80182000[];
-extern s32 D_8013F97C;
-extern s32 D_8013F984;
+extern s32 gamePadPressed;
+extern s32 gamePad2Pressed;
 extern u8 gameTextLayer0[];
 extern s32 D_802082A4;
 extern s32 D_802082BC;
@@ -47,9 +47,9 @@ s32 func_80370B80(void) {
 loop:
     while (1) {
         if (D_8020C038 == 0) {
-            input = D_8013F97C;
+            input = gamePadPressed;
         } else {
-            input = D_8013F984;
+            input = gamePad2Pressed;
         }
         if (input & 0x8000) {
             break;

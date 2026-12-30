@@ -10,8 +10,8 @@ extern s32 D_8035770C[];
 extern s32 D_8035ACF0;
 s32 gameStepTextStream(void *, s32, s32, s32, s32, s32);
 void gameSetTextArchiveStream(void *, s32, s32, s32, s32);
-s32 func_800AB910(s32);
-s32 func_800AB9B4(void);
+s32 gameLoadSequence(s32);
+s32 gameStartLoadedSequence(void);
 void func_8033B754(s32);
 s32 func_8034C894(void) {
     s32 result;
@@ -56,10 +56,10 @@ s32 func_8034C894(void) {
     if (D_8035ACF0 != 0xFF) {
         D_8035ACF0++;
         if (D_8035ACF0 == 0x8C) {
-            func_800AB910(0x36);
+            gameLoadSequence(0x36);
         }
         if (D_8035ACF0 == 0x96) {
-            func_800AB9B4();
+            gameStartLoadedSequence();
             D_8035ACF0 = 0xFF;
         }
     }

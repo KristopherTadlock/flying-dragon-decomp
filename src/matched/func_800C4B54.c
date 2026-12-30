@@ -24,7 +24,7 @@ void func_800C4B54(int arg0, int arg1, int arg2) {
             if (gameStepTextStream(&gameTextLayer0, D_8020A730, D_8020A734, D_8020A738, D_8020A73C, D_8020A740) != 0) {
                 break;
             }
-            if ((D_8020C038 == 0 ? D_8013F974 : D_8013F980) & 0x1000) {
+            if ((D_8020C038 == 0 ? gamePadHeld : gamePad2Held) & 0x1000) {
                 D_8020A72C = 1;
                 break;
             }

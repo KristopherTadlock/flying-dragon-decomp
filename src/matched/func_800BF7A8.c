@@ -19,12 +19,12 @@ void func_800BF7A8(void) {
         v = D_8020FFE8;
     }
     if (v == 0x14) {
-        func_800AB910(0x13);
+        gameLoadSequence(0x13);
     } else {
-        func_800AB910(D_8012CCC4[v]);
+        gameLoadSequence(D_8012CCC4[v]);
     }
     gameWaitFrames(1);
-    func_800AB9B4();
+    gameStartLoadedSequence();
     gameSetTextArchiveStream(((char*)&gameTextLayer0), 4, 4, 0xC014, 0xD);
     D_80209184 = 0;
     D_80209188 = 0x168;

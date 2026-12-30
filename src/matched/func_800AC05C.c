@@ -15,11 +15,11 @@ void gameStopAllSounds(void) {
     unsigned char i;
     unsigned int j;
     for (i = 0; i < 4; i++) {
-        if (((char**)&D_80200AA8)[i] != 0) {
-            for (j = 0; j < (*((s16*)((char*)(((char**)&D_80200AA8)[i])+0xE))); j++) {
-                alSndpSetSound(&D_80200A50, D_80200AB8[i][j]);
-                if (func_800AC160(i, j) == 1) {
-                    alSndpStop(&D_80200A50);
+        if (((char**)&gameSoundBanks)[i] != 0) {
+            for (j = 0; j < (*((s16*)((char*)(((char**)&gameSoundBanks)[i])+0xE))); j++) {
+                alSndpSetSound(&gameSndPlayer, gameSoundIds[i][j]);
+                if (gameGetSoundState(i, j) == 1) {
+                    alSndpStop(&gameSndPlayer);
                     gameWaitFrames(1);
                 }
             }

@@ -25,9 +25,9 @@ void func_800A0BC8(void) {
     int v;
     func_80122300();
     gameLoadFontChunk(); v = gameLzDecompress(D_0091EE20, 0, D_00925C40 - D_0091EE20);
-    gameTilemapLayerInit(((char*)&D_8016B170), v, 0, 0, D_80122420, D_80122424, 0, 0, 0x400, 0x400);
-    gameTilemapLayerInit(((char*)&D_8016B188), v + 0x18, 0, 0, D_80122420, D_80122424, 0, 0, 0x400, 0x400);
-    gameTilemapLayerInit(((char*)&D_8016B1A0), v + 0x30, 0, 0, D_80122420, D_80122424, 0, 0, 0x400, 0x400);
+    gameTilemapLayerInit(((char*)&D_8016B170), v, 0, 0, gameScreenWidth, gameScreenHeight, 0, 0, 0x400, 0x400);
+    gameTilemapLayerInit(((char*)&D_8016B188), v + 0x18, 0, 0, gameScreenWidth, gameScreenHeight, 0, 0, 0x400, 0x400);
+    gameTilemapLayerInit(((char*)&D_8016B1A0), v + 0x30, 0, 0, gameScreenWidth, gameScreenHeight, 0, 0, 0x400, 0x400);
     gameLoadLayerChunkB(0x1F, ((char*)&D_8016B340));
     gameLoadLayerChunkB(0x20, ((char*)&D_8016B358));
     D_8012246C = D_80122470 = D_80122474 = 0;

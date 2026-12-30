@@ -19,7 +19,7 @@ void func_800DAEC4(char *arg0, char *arg1) {
         if (((*((s32*)((char*)(arg0)+0x2F0))) & mask) && (*((s32*)((char*)(p)+0x37C))) < 0) {
             (*((s32*)((char*)(p)+0x37C))) = 0;
             if (mask == 0x80) {
-                func_800AB9B4();
+                gameStartLoadedSequence();
                 (*((u8*)((char*)(D_8020AD6C)+0x2B9))) = 0;
             }
             if (!((*((s32*)((char*)(arg0)+0x2F4))) & mask)) {

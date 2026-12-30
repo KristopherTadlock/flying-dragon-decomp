@@ -16,8 +16,8 @@ void func_80099650(int arg0) {
         D_80122450.unk2 = 0;
         D_80122450.unk4 = 0;
         D_80122450.unk6 = 0;
-        D_80122450.unk8 = D_80122420;
-        D_80122450.unkA = D_80122424;
+        D_80122450.unk8 = gameScreenWidth;
+        D_80122450.unkA = gameScreenHeight;
         D_80122450.unkC = D_80122450.unkD = D_80122450.unkE = 0;
         D_80122450.unk0 = 0xFF;
         i = 0;
@@ -28,7 +28,7 @@ void func_80099650(int arg0) {
         } while (i < 0xFF);
         D_80122450.unk0 = 0;
         D_8012312C = -1;
-        func_800966C8(1);
+        gameWaitFrameCounterChange(1);
         D_80123134 = saved;
     }
 }

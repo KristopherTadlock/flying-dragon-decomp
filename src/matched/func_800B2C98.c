@@ -52,7 +52,7 @@ void func_800B2C98(void) {
             func_80098E70(0);
             while (1) {
                 D_801224A4 &= ~0xFF;
-                func_800966C8(1);
+                gameWaitFrameCounterChange(1);
                 D_8020904C += 1;
                 if (func_800B3578() != 0) {
                     break;
@@ -63,7 +63,7 @@ void func_800B2C98(void) {
                 func_800FFA98();
                 func_80097A98();
                 osSetThreadPri(0, 5);
-                if ((*((s32*)&D_8013F974)) & 0x10001000) {
+                if ((*((s32*)&gamePadHeld)) & 0x10001000) {
                     break;
                 }
             }

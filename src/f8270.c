@@ -188,7 +188,7 @@ void func_8009F9A8(int arg0) {
 int gameLoadLayerChunkA(int arg0, int arg1) {
     int temp;
     temp = gameLzDecompress_func_8009FAA4(((Struct_D_80127564*)&gameLayerChunkTableA)[arg0].start, 0, ((Struct_D_80127564*)&gameLayerChunkTableA)[arg0].end - ((Struct_D_80127564*)&gameLayerChunkTableA)[arg0].start);
-    gameTilemapLayerInit_func_8009FAA4(arg1, temp, 0, 0, D_80122420, D_80122424, 0, 0, 0x400, 0x400);
+    gameTilemapLayerInit_func_8009FAA4(arg1, temp, 0, 0, gameScreenWidth, gameScreenHeight, 0, 0, 0x400, 0x400);
     return temp;
 }
 
@@ -442,7 +442,7 @@ void func_800A0374(s32 idx) {
 int gameLoadLayerChunkB(int a0, int a1) {
     int v;
     v = gameLzDecompress_func_800A056C(gameLayerChunkTableB[a0][0], 0, gameLayerChunkTableB[a0][1] - gameLayerChunkTableB[a0][0]);
-    gameTilemapLayerInit_func_800A056C(a1, v, 0, 0, D_80122420, D_80122424, 0, 0, 0x400, 0x400);
+    gameTilemapLayerInit_func_800A056C(a1, v, 0, 0, gameScreenWidth, gameScreenHeight, 0, 0, 0x400, 0x400);
     return v;
 }
 
@@ -551,9 +551,9 @@ void func_800A0BC8_func_800A0BC8(void) {
     int v;
     func_80122300_func_800A0BC8();
     gameLoadFontChunk_func_800A0BC8(); v = gameLzDecompress_func_800A0BC8(D_0091EE20, 0, D_00925C40 - D_0091EE20);
-    gameTilemapLayerInit_func_800A0BC8(((char*)&D_8016B170), v, 0, 0, D_80122420, D_80122424, 0, 0, 0x400, 0x400);
-    gameTilemapLayerInit_func_800A0BC8(((char*)&D_8016B188), v + 0x18, 0, 0, D_80122420, D_80122424, 0, 0, 0x400, 0x400);
-    gameTilemapLayerInit_func_800A0BC8(((char*)&D_8016B1A0), v + 0x30, 0, 0, D_80122420, D_80122424, 0, 0, 0x400, 0x400);
+    gameTilemapLayerInit_func_800A0BC8(((char*)&D_8016B170), v, 0, 0, gameScreenWidth, gameScreenHeight, 0, 0, 0x400, 0x400);
+    gameTilemapLayerInit_func_800A0BC8(((char*)&D_8016B188), v + 0x18, 0, 0, gameScreenWidth, gameScreenHeight, 0, 0, 0x400, 0x400);
+    gameTilemapLayerInit_func_800A0BC8(((char*)&D_8016B1A0), v + 0x30, 0, 0, gameScreenWidth, gameScreenHeight, 0, 0, 0x400, 0x400);
     gameLoadLayerChunkB_func_800A0BC8(0x1F, ((char*)&D_8016B340));
     gameLoadLayerChunkB_func_800A0BC8(0x20, ((char*)&D_8016B358));
     D_8012246C = D_80122470 = D_80122474 = 0;
