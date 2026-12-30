@@ -348,7 +348,300 @@ void func_800F9E58(void) {
     } while (p != end);
 }
 
+/* NON_MATCHING candidate (wave204 w2) -- NOT matched. Piece: src/f64440.c.
+ * func_800F9EA0, 1632B. No prototype in prototypes.h;
+ * definition void(void). Match-state reset: zeroes the
+ * s16s at D_8020AE88/AE8A/AE8C/AE8E (declared u8/char in
+ * globals.h, stored with sh in asm), a long list of s32
+ * globals in the D_8020C038..D_8020C100 and
+ * D_8020C180..D_8020C26E ranges (s16 D_8020C260, bytes
+ * D_8020C262..D_8020C26E), the s32 ranges
+ * D_8020C190..D_8020C1D0 and D_8020C1D0..D_8020C210 by
+ * pointer loop, and the s16 pairs D_8020C118/C110/C114/
+ * C11C (zero) and D_8020C10C (3, 3). Then, for each of
+ * the two fighters (B = D_8020B780 stride 0x45C until
+ * D_8020C038, R = D_8020AEA8 stride 0x2FC, S =
+ * &D_8020FE80 stride 9): clears R bytes +0x25C..+0x27B
+ * and +0x27C..+0x29B, sets R bytes +0x2C6..+0x2E5 and
+ * +0x2E6..+0x2EF to 0xFF, copies 9 bytes S+0x114.. to
+ * R+0xA9.. and S+0x126.. to R+0xB2.., zeroes s32s at
+ * B+0xA0..+0xEC step 4 (+0x9C base) and B+0xF4..+0x140
+ * step 4, and eight groups of s32s at B+0x2FC/+0x300/
+ * +0x304/+0x308 and B+0x37C/+0x380/+0x384/+0x388,
+ * each group stepping 0x10. Then for each R again:
+ * zeroes s32s R+0xBC..R+0x110 step 4, s16 R+0x154,
+ * s32s R+0x178/R+0x17C, and four groups of s32s at
+ * R+0x114/+0x118/+0x11C/+0x120 (step 0x10) with s16s
+ * at R+0x156/+0x158/+0x15A/+0x15C (step 8). Finally
+ * zeroes s32 globals D_8020C270..D_8020C300 (with the
+ * D_8020C2E8/C2F0/C2F8 pairs) and calls func_800F98D8,
+ * func_800F9960, func_800F9A60, func_800F9B34,
+ * func_800F9BFC and func_800F9E58. Globals absent from
+ * globals.h are local externs. Fields by offset.
+ */
+
+#ifdef NON_MATCHING
+extern s32 D_8020AE90;
+extern s32 D_8020AE94;
+extern s32 D_8020AE98;
+extern s32 D_8020C058;
+extern s32 D_8020C074;
+extern s32 D_8020C078;
+extern s32 D_8020C0BC;
+extern s32 D_8020C0C4;
+extern s32 D_8020C0CC;
+extern s32 D_8020C0D0;
+extern s32 D_8020C0D8;
+extern s32 D_8020C0DC;
+extern s32 D_8020C0E0;
+extern s32 D_8020C0E4;
+extern s32 D_8020C0E8;
+extern s32 D_8020C0EC;
+extern s32 D_8020C0F8;
+extern s32 D_8020C0FC;
+extern s32 D_8020C100;
+extern s32 D_8020C180;
+extern s32 D_8020C188;
+extern s32 D_8020C234;
+extern s32 D_8020C23C;
+extern s32 D_8020C240;
+extern s32 D_8020C244;
+extern s32 D_8020C248;
+extern s32 D_8020C24C;
+extern s32 D_8020C258;
+extern s32 D_8020C270;
+extern s32 D_8020C284;
+extern s32 D_8020C28C;
+extern s32 D_8020C290;
+extern s32 D_8020C2C4;
+extern s32 D_8020C300;
+extern s8 D_8020C266;
+extern s8 D_8020C267;
+extern s8 D_8020C26A;
+extern s32 D_8020C2E8[];
+extern s32 D_8020C2F0[];
+
+void func_800F9EA0(void) {
+    char *p;
+    char *b;
+    char *r;
+    char *s;
+    s32 i;
+
+    *(s16 *)&D_8020AE88 = 0;
+    *(s16 *)&D_8020AE8A = 0;
+    *(s16 *)&D_8020AE8C = 0;
+    *(s16 *)&D_8020AE8E = 0;
+    D_8020C038 = 0;
+    D_8020AE9C = 0;
+    D_8020C048 = 0;
+    D_8020C04C = 0;
+    D_8020C040 = 0;
+    D_8020C050 = 0;
+    D_8020C054 = 0;
+    D_8020C058 = 0;
+    D_8020C05C = 0;
+    D_8020C060 = 0;
+    D_8020C064 = 0;
+    ((s32 *)&D_8020C068)[0] = 0;
+    ((s32 *)&D_8020C068)[1] = 0;
+    D_8020AE90 = 0;
+    D_8020AE94 = 0;
+    D_8020AE98 = 0;
+    D_8020C070 = 0;
+    D_8020C074 = 0;
+    D_8020C078 = 0;
+    D_8020C07C = 0;
+    D_8020C080 = 0;
+    D_8020C084 = 0;
+    D_8020C088 = 0;
+    D_8020C08C = 0;
+    D_8020C090 = 0;
+    D_8020C094 = 0;
+    D_8020C09C = 0;
+    D_8020C0A0 = 0;
+    D_8020C0A4 = 0;
+    D_8020C0A8 = 0;
+    D_8020C0AC = 0;
+    D_8020C0B0 = 0;
+    D_8020C0B4 = 0;
+    D_8020C0B8 = 0;
+    D_8020C0BC = 0;
+    D_8020C0C0 = 0;
+    D_8020C0C4 = 0;
+    D_8020C0C8 = 0;
+    D_8020C0CC = 0;
+    D_8020C0D0 = 0;
+    D_8020C0D4 = 0;
+    D_8020C0D8 = 0;
+    D_8020C0DC = 0;
+    D_8020C0E0 = 0;
+    D_8020C0E4 = 0;
+    D_8020C0E8 = 0;
+    D_8020C0EC = 0;
+    D_8020C0F0 = 0;
+    D_8020C0F4 = 0;
+    D_8020C0F8 = 0;
+    D_8020C0FC = 0;
+    D_8020C100 = 0;
+    D_8020C180 = 0;
+    D_8020C184 = 0;
+    D_8020C188 = 0;
+    for (p = (char *)D_8020C190; p < (char *)D_8020C1D0; p += 4) {
+            *(s32 *)p = 0;
+        }
+    for (p = (char *)D_8020C1D0; p < (char *)&D_8020C210; p += 4) {
+            *(s32 *)p = 0;
+        }
+    D_8020C210 = 0;
+    D_8020C214 = 0;
+    D_8020C218 = 0;
+    D_8020C21C = 0;
+    D_8020C220 = 0;
+    D_8020C224 = 0;
+    D_8020C228 = 0;
+    D_8020C22C = 0;
+    D_8020C230 = 0;
+    D_8020C234 = 0;
+    D_8020C238 = 0;
+    D_8020C23C = 0;
+    D_8020C240 = 0;
+    D_8020C244 = 0;
+    D_8020C248 = 0;
+    D_8020C24C = 0;
+    D_8020C250 = 0;
+    D_8020C254 = 0;
+    D_8020C258 = 0;
+    D_8020C25C = 0;
+    D_8020C260 = 0;
+    D_8020C262 = 0;
+    D_8020C263 = 0;
+    D_8020C264 = 0;
+    D_8020C265 = 0;
+    D_8020C266 = 0;
+    D_8020C267 = 0;
+    D_8020C268 = 0;
+    D_8020C269 = 0;
+    D_8020C26A = 0;
+    D_8020C26B = 0;
+    D_8020C26C = 0;
+    D_8020C26D = 0;
+    D_8020C26E = 0;
+    D_8020C118[0] = 0;
+    D_8020C118[1] = 0;
+    D_8020C110[0] = 0;
+    D_8020C114[0] = 0;
+    D_8020C110[1] = 0;
+    D_8020C114[1] = 0;
+    D_8020C10C[0] = 3;
+    D_8020C11C[0] = 0;
+    D_8020C10C[1] = 3;
+    D_8020C11C[1] = 0;
+    for (b = (char *)D_8020B780, r = (char *)D_8020AEA8,
+                 s = (char *)&D_8020FE80;
+             (u32)b < (u32)&D_8020C038; b += 0x45C, r += 0x2FC, s += 9) {
+            for (i = 1; i <= 0x20; i++) {
+                r[i + 0x25B] = 0;
+                r[i + 0x27B] = 0;
+                r[i + 0x2C5] = 0xFF;
+            }
+            for (i = 1; i <= 0xA; i++) {
+                r[i + 0x2E5] = 0xFF;
+            }
+            for (i = 0; i < 9; i++) {
+                r[0xA9 + i] = s[0x114 + i];
+                r[0xB2 + i] = s[0x126 + i];
+            }
+            for (i = 1; i <= 0x14; i++) {
+                *(s32 *)(b + i * 4 + 0x9C) = 0;
+                *(s32 *)(b + i * 4 + 0xF0) = 0;
+            }
+            for (i = 0; i < 8; i++) {
+                *(s32 *)(b + i * 0x10 + 0x300) = 0;
+                *(s32 *)(b + i * 0x10 + 0x380) = 0;
+                *(s32 *)(b + i * 0x10 + 0x304) = 0;
+                *(s32 *)(b + i * 0x10 + 0x308) = 0;
+                *(s32 *)(b + i * 0x10 + 0x384) = 0;
+                *(s32 *)(b + i * 0x10 + 0x388) = 0;
+                *(s32 *)(b + i * 0x10 + 0x2FC) = 0;
+                *(s32 *)(b + i * 0x10 + 0x37C) = 0;
+            }
+        }
+    for (r = (char *)D_8020AEA8; r != (char *)D_8020B4A0; r += 0x2FC) {
+            *(s32 *)(r + 0xBC) = 0;
+            *(s32 *)(r + 0xC0) = 0;
+            *(s32 *)(r + 0xC4) = 0;
+            *(s32 *)(r + 0xC8) = 0;
+            *(s32 *)(r + 0xCC) = 0;
+            *(s32 *)(r + 0xD0) = 0;
+            *(s32 *)(r + 0xD4) = 0;
+            *(s32 *)(r + 0xD8) = 0;
+            *(s32 *)(r + 0xDC) = 0;
+            *(s32 *)(r + 0xE0) = 0;
+            *(s32 *)(r + 0xE4) = 0;
+            *(s32 *)(r + 0xE8) = 0;
+            *(s32 *)(r + 0xEC) = 0;
+            *(s32 *)(r + 0xF0) = 0;
+            *(s32 *)(r + 0xF4) = 0;
+            *(s32 *)(r + 0xF8) = 0;
+            *(s32 *)(r + 0xFC) = 0;
+            *(s32 *)(r + 0x100) = 0;
+            *(s32 *)(r + 0x104) = 0;
+            *(s32 *)(r + 0x108) = 0;
+            *(s32 *)(r + 0x10C) = 0;
+            *(s32 *)(r + 0x110) = 0;
+            *(s16 *)(r + 0x154) = 0;
+            *(s32 *)(r + 0x178) = 0;
+            *(s32 *)(r + 0x17C) = 0;
+            for (i = 0; i < 4; i++) {
+                *(s32 *)(r + i * 0x10 + 0x114) = 0;
+                *(s16 *)(r + i * 8 + 0x156) = 0;
+                *(s32 *)(r + i * 0x10 + 0x118) = 0;
+                *(s16 *)(r + i * 8 + 0x158) = 0;
+                *(s32 *)(r + i * 0x10 + 0x11C) = 0;
+                *(s16 *)(r + i * 8 + 0x15A) = 0;
+                *(s32 *)(r + i * 0x10 + 0x120) = 0;
+                *(s16 *)(r + i * 8 + 0x15C) = 0;
+            }
+        }
+    D_8020C270 = 0;
+    D_8020C274 = 0;
+    D_8020C278 = 0;
+    D_8020C27C = 0;
+    D_8020C280 = 0;
+    D_8020C284 = 0;
+    D_8020C288 = 0;
+    D_8020C28C = 0;
+    D_8020C290 = 0;
+    D_8020C294 = 0;
+    D_8020C298 = 0;
+    D_8020C2C0 = 0;
+    D_8020C2C4 = 0;
+    D_8020C2C8 = 0;
+    D_8020C2CC = 0;
+    D_8020C2D0 = 0;
+    D_8020C2D4 = 0;
+    D_8020C2D8 = 0;
+    D_8020C2DC = 0;
+    D_8020C2E0 = 0;
+    D_8020C2E4 = 0;
+    D_8020C2E8[0] = 0;
+    D_8020C2E8[1] = 0;
+    D_8020C2F0[0] = 0;
+    D_8020C2F0[1] = 0;
+    D_8020C2F8[0] = 0;
+    D_8020C2F8[1] = 0;
+    D_8020C300 = 0;
+    func_800F98D8();
+    func_800F9960();
+    func_800F9A60();
+    func_800F9B34();
+    func_800F9BFC();
+    func_800F9E58();
+}
+#else
 #pragma GLOBAL_ASM("asm/nonmatchings/f64440/func_800F9EA0.s")
+#endif
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f64440/func_800FA500.s")
 
@@ -1004,7 +1297,222 @@ void func_800FE840(void) {
 
 int func_800FE9A4(char*a){int i;int j;int k;u8 key;key=(*((char**)((char*)(a)+0x74)))[0x2ec];for(i=0;i<5;i++){for(j=0;j<7;j++){if(D_80131090[i][j]==key)break;}if(j!=7)break;}if(i==5)return 0;for(k=0;k<3;k++)((u8*)((char*)(a)+0x58))[k]=D_80132F18[i][j][k];(*((s32*)((char*)(a)+0x6C)))=0;return 1;}
 
+/* NON_MATCHING candidate (wave204 w2) -- NOT matched. Piece: src/f64440.c.
+ * func_800FEA60, 1740B. No prototype in prototypes.h;
+ * definition void(void *, s32, s32) per its callers.
+ * A = arg0. When byte A+0x2B8 or byte A+0x2B9 is nonzero:
+ * func_800B03E4(A), gameStageMatchEventSnapshotFighter(A)
+ * when D_80208FA0 and D_80122490 are zero, and decrements
+ * each nonzero byte; returns. Else when arg1 != s32 A+0,
+ * returns. Else clears s32 A+0x104 bits 0xC0000000 and:
+ * when arg2 != s32 A+8, runs the move-change sequence
+ * func_800AFCA0(A, arg2, 0), snapshot when D_80208FA0 and
+ * D_80122490 are zero, gamePreparePlayerModel(A),
+ * func_800B06C0(A, arg2, 0), func_800B085C, func_80100EDC,
+ * func_800FF3E8, func_800B0E40, func_800B1184,
+ * func_800B03E4 (all on A), sets byte A+0x2C3 =
+ * (*(u8 **)(A + 0x1CC))[arg2] & 7, func_800FF12C(A, arg2),
+ * and when that byte is 1, or 3 with s32 D_8020AD64+0x190
+ * == 1, or 5 with it != 3, or 7: zeroes byte A+0x2C3
+ * unless it is 7, then func_800B1184, func_800B1004,
+ * func_80100EDC, func_800FF3E8, func_800B0E40,
+ * func_800B03E4, func_800B035C (all on A) and
+ * func_800B2BD0(A) when D_80208FA0 == 0. When
+ * arg2 == s32 A+8 and s32 A+0x104 bit 0x20000000 is clear:
+ * func_800B035C(A), snapshot when D_80208FA0 and
+ * D_80122490 are zero, func_800B1184(A); when byte A+0x2AD
+ * is nonzero decrements it and calls func_800B03E4(A);
+ * else when byte A+0x2B8/A+0x2B9 is nonzero calls
+ * func_800B03E4(A) and returns; else func_800B1004,
+ * func_80100EDC, func_800FF3E8 (all on A),
+ * func_800FF12C(A, s32 A+8) when s32 A+0x190 == 0 and
+ * D_8012A084 == 0, func_800B0E40(A), func_800B03E4(A).
+ * Finally, when s32 A+0x104 bit 0x20000000 is clear, it
+ * may adjust the f32 angle at A+0x28 (wrapped by
+ * subtracting 360.0 when >= 360.0; ROM f64 constants
+ * D_80136C60/C68/C78/C80/C88/C90 are 360/180/360/180/
+ * 360/360): only when the frame target (s32 A+0x18C, or
+ * s32 A+0x18C - 1 for the s32 A+4 / s32 A+0x2D0
+ * combinations in the code, split by D_8020FED4) equals
+ * s32 A+0x190. Then, with flags =
+ * (*(u16 **)(A + 0x1C8))[s32 A+0x2D0]: adds 180.0 when
+ * ((s32 A+0x188 & 0x3FFF in 0x49..0x4D and s32 A+0x2D0
+ * outside that range) or s32 A+0x2D0 == 0x4F) and flags
+ * lacks 0x1000, or when not that case and flags has
+ * 0x1000; when flags has 0x2000 adds 90.0/270.0 (s32
+ * A+0x2D0 == 0x42/0x41 and D_8013FA0C == 0) or
+ * func_8009A498(A); and when s32 A+8 appears in the
+ * 8-byte-entry s16 list at *(char **)(D_8020AD68 + 0xD8)
+ * (terminated by 0xFFF), adds the f32 at entry + 4.
+ * D_80208FA0 is absent from globals.h, local extern.
+ * Fields by offset.
+ */
+
+#ifdef NON_MATCHING
+extern s32 D_80208FA0;
+
+#define FEA60_WRAP(v)                                                  \
+    ((360.0 <= (f64)(v)) ? (f32)((f64)(v) - 360.0) : (v))
+
+void func_800FEA60(void *arg0, s32 arg1, s32 arg2) {
+    char *a = (char *)arg0;
+    s32 target;
+    u16 flags;
+    char *entry;
+    f32 angle;
+
+    if (a[0x2B8] != 0 || a[0x2B9] != 0) {
+        func_800B03E4((Struct_801224C0 *)arg0);
+        if (D_80208FA0 == 0 && D_80122490 == 0) {
+            gameStageMatchEventSnapshotFighter((Struct_801224C0 *)arg0);
+        }
+        if (a[0x2B8] != 0) {
+            a[0x2B8]--;
+        }
+        if (a[0x2B9] != 0) {
+            a[0x2B9]--;
+        }
+        return;
+    }
+    if (arg1 != *(s32 *)a) {
+        return;
+    }
+    *(s32 *)(a + 0x104) &= 0x3FFFFFFF;
+    if (arg2 != *(s32 *)(a + 8)) {
+        func_800AFCA0(arg0, arg2, 0);
+        if (D_80208FA0 == 0 && D_80122490 == 0) {
+            gameStageMatchEventSnapshotFighter((Struct_801224C0 *)arg0);
+        }
+        gamePreparePlayerModel((Struct_D_8020836C *)arg0);
+        func_800B06C0(arg0, arg2, 0);
+        func_800B085C(a);
+        func_80100EDC(a);
+        func_800FF3E8(a);
+        func_800B0E40(a);
+        func_800B1184((Struct_801224C0 *)arg0);
+        func_800B03E4((Struct_801224C0 *)arg0);
+        a[0x2C3] = (char)((*(u8 **)(a + 0x1CC))[arg2] & 7);
+        func_800FF12C(a, arg2);
+        if ((u8)a[0x2C3] == 1 ||
+            ((u8)a[0x2C3] == 3 &&
+             *(s32 *)((char *)D_8020AD64 + 0x190) == 1) ||
+            ((u8)a[0x2C3] == 5 &&
+             *(s32 *)((char *)D_8020AD64 + 0x190) != 3) ||
+            (u8)a[0x2C3] == 7) {
+            if ((u8)a[0x2C3] != 7) {
+                a[0x2C3] = 0;
+            }
+            func_800B1184((Struct_801224C0 *)arg0);
+            func_800B1004(a);
+            func_80100EDC(a);
+            func_800FF3E8(a);
+            func_800B0E40(a);
+            func_800B03E4((Struct_801224C0 *)arg0);
+            func_800B035C(a);
+            if (D_80208FA0 == 0) {
+                func_800B2BD0((Struct_801224C0 *)arg0);
+            }
+        }
+    } else if (!(*(s32 *)(a + 0x104) & 0x20000000)) {
+        func_800B035C(a);
+        if (D_80208FA0 == 0 && D_80122490 == 0) {
+            gameStageMatchEventSnapshotFighter((Struct_801224C0 *)arg0);
+        }
+        func_800B1184((Struct_801224C0 *)arg0);
+        if (a[0x2AD] != 0) {
+            a[0x2AD]--;
+        } else if (a[0x2B8] != 0 || a[0x2B9] != 0) {
+            func_800B03E4((Struct_801224C0 *)arg0);
+            return;
+        } else {
+            func_800B1004(a);
+            func_80100EDC(a);
+            func_800FF3E8(a);
+            if (*(s32 *)(a + 0x190) == 0 && D_8012A084 == 0) {
+                func_800FF12C(a, *(s32 *)(a + 8));
+            }
+            func_800B0E40(a);
+        }
+        func_800B03E4((Struct_801224C0 *)arg0);
+    }
+    if (*(s32 *)(a + 0x104) & 0x20000000) {
+        return;
+    }
+    if (D_8020FED4 == 0) {
+        if ((*(s32 *)(a + 4) == 3 && *(s32 *)(a + 0x2D0) == 0xB3) ||
+            (*(s32 *)(a + 4) == 4 && *(s32 *)(a + 0x2D0) == 0x8A) ||
+            (*(s32 *)(a + 4) == 0x14 && *(s32 *)(a + 0x2D0) == 0x6B)) {
+            target = *(s32 *)(a + 0x18C);
+        } else {
+            target = *(s32 *)(a + 0x18C) - 1;
+        }
+    } else if (*(s32 *)(a + 0x2D0) == 0x131 ||
+               *(s32 *)(a + 0x2D0) == 0x133 ||
+               *(s32 *)(a + 0x2D0) == 0x13B ||
+               *(s32 *)(a + 0x2D0) == 0x13D ||
+               *(s32 *)(a + 0x2D0) == 0x15C ||
+               *(s32 *)(a + 0x2D0) == 0x15E ||
+               (D_8013FA0C != 0 && *(s32 *)(a + 0x2D0) == 0xF5) ||
+               (*(s32 *)(a + 4) == 0xA &&
+                (*(s32 *)(a + 0x2D0) == 0x76 ||
+                 *(s32 *)(a + 0x2D0) == 0x81)) ||
+               (*(s32 *)(a + 4) == 0xB &&
+                (*(s32 *)(a + 0x2D0) == 0x7E ||
+                 *(s32 *)(a + 0x2D0) == 0x71 ||
+                 *(s32 *)(a + 0x2D0) == 0x78)) ||
+               (*(s32 *)(a + 4) == 0xD &&
+                (*(s32 *)(a + 0x2D0) == 0x82 ||
+                 *(s32 *)(a + 0x2D0) == 0x83 ||
+                 *(s32 *)(a + 0x2D0) == 0x84 ||
+                 *(s32 *)(a + 0x2D0) == 0x87 ||
+                 *(s32 *)(a + 0x2D0) == 0x94)) ||
+               (*(s32 *)(a + 4) == 0xC && *(s32 *)(a + 0x2D0) == 0x98) ||
+               (*(s32 *)(a + 4) == 0xE && *(s32 *)(a + 0x2D0) == 0x81)) {
+        target = *(s32 *)(a + 0x18C);
+    } else {
+        target = *(s32 *)(a + 0x18C) - 1;
+    }
+    if (target != *(s32 *)(a + 0x190)) {
+        return;
+    }
+    flags = (*(u16 **)(a + 0x1C8))[*(s32 *)(a + 0x2D0)];
+    if (((*(s32 *)(a + 0x188) & 0x3FFF) >= 0x49 &&
+         (*(s32 *)(a + 0x188) & 0x3FFF) < 0x4E &&
+         (*(s32 *)(a + 0x2D0) < 0x49 || *(s32 *)(a + 0x2D0) >= 0x4E)) ||
+        *(s32 *)(a + 0x2D0) == 0x4F) {
+        if (!(flags & 0x1000)) {
+            angle = (f32)((f64) * (f32 *)(a + 0x28) + 180.0);
+            *(f32 *)(a + 0x28) = FEA60_WRAP(angle);
+            flags = (*(u16 **)(a + 0x1C8))[*(s32 *)(a + 0x2D0)];
+        }
+    } else if (flags & 0x1000) {
+        angle = (f32)((f64) * (f32 *)(a + 0x28) + 180.0);
+        *(f32 *)(a + 0x28) = FEA60_WRAP(angle);
+        flags = (*(u16 **)(a + 0x1C8))[*(s32 *)(a + 0x2D0)];
+    }
+    if (flags & 0x2000) {
+        if (D_8013FA0C == 0 &&
+            (*(s32 *)(a + 0x2D0) == 0x42 || *(s32 *)(a + 0x2D0) == 0x41)) {
+            angle = *(f32 *)(a + 0x28) +
+                    (*(s32 *)(a + 0x2D0) == 0x42 ? 90.0f : 270.0f);
+        } else {
+            angle = func_8009A498(a) + *(f32 *)(a + 0x28);
+        }
+        *(f32 *)(a + 0x28) = FEA60_WRAP(angle);
+    }
+    entry = *(char **)((char *)D_8020AD68 + 0xD8);
+    while (*(s16 *)entry != 0xFFF) {
+        if (*(s32 *)(a + 8) == *(s16 *)entry) {
+            angle = *(f32 *)(entry + 4) + *(f32 *)(a + 0x28);
+            *(f32 *)(a + 0x28) = FEA60_WRAP(angle);
+            return;
+        }
+        entry += 8;
+    }
+}
+#else
 #pragma GLOBAL_ASM("asm/nonmatchings/f64440/func_800FEA60.s")
+#endif
 
 /* Converted wave179 w1 tranche 9: local struct/extern views replaced
    by shared headers; unanchored/named fields via canonical unkXX or
