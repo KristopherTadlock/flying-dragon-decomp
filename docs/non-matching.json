@@ -1710,5 +1710,136 @@
   "caveats": [
    "D_80129F64/D_8012A00C/D_8012A06C/D_80208358..D_8020836A not in include/globals.h, local externs"
   ]
+ },
+ {
+  "name": "func_8011543C",
+  "canonical": "__alFxHandler",
+  "confidence": "tentative (libultra audio, renames.json)",
+  "piece": "src/f80024.c",
+  "size": 832,
+  "best_diff": null,
+  "validation": "IDO 5.3 -O2: compiled 808B, raw diff 191/202 words; jal sequence identical (__alFxProcess, func_80114E18, __alFxUpdate, __alFxProcess, __alFxProcess, __alFxSend, __alFxProcess)",
+  "caveats": [
+   "no prototype in include/prototypes.h; __alFxProcess/__alFxUpdate/__alFxSend also absent, local externs",
+   "first call is indirect through word *(word fx)+4 (jalr, not in jal sequence)"
+  ]
+ },
+ {
+  "name": "func_800A5EDC",
+  "canonical": null,
+  "confidence": "game code, semantics from asm",
+  "piece": "src/f107BC.c",
+  "size": 836,
+  "best_diff": null,
+  "validation": "IDO 5.3 -O2: compiled 856B, raw diff 207/209 words; jal sequence identical (func_800CDCD0, gameQueueSpriteDraw, gamePlaySound, func_800A3F98, sinf, func_800CDCD0, gameQueueSpriteDraw)",
+  "caveats": [
+   "unspecified s32 prototype in include/prototypes.h; asm return is leftover state, clean C returns 0",
+   "switch decoded from jtbl_80134BB8 (0/1, 2/3, 4 returns); pi/180.0 doubles D_80134BD8/D_80134BD0 written as literals"
+  ]
+ },
+ {
+  "name": "func_800D26BC",
+  "canonical": null,
+  "confidence": "game code, semantics from asm",
+  "piece": "src/f3B9F0.c",
+  "size": 844,
+  "best_diff": null,
+  "validation": "IDO 5.3 -O2: compiled 720B, raw diff 180/180 words; jal sequence identical (func_800CE1A0, func_800CE1A0, func_800CE1A0, func_800D4868, func_800D1ACC)",
+  "caveats": [
+   "unspecified s32 prototype in include/prototypes.h; asm return is leftover state, clean C returns 0",
+   "D_80130440/D_80130454/D_801304E0/D_8020FED4 not in include/globals.h, local externs",
+   "D_8020ADxx header struct pointers cast to char*"
+  ]
+ },
+ {
+  "name": "func_8010DCE0",
+  "canonical": "__osPfsRepairId",
+  "confidence": "tentative (libultra, renames.json)",
+  "piece": "src/f786B0.c",
+  "size": 848,
+  "best_diff": null,
+  "validation": "IDO 5.3 -O2: compiled 832B, raw diff 187/208 words; jal sequence identical (osGetCount, __osPfsWriteProbe, __osPfsWriteProbe, __osPfsReadRam, __osPfsWriteRam, __osPfsReadRam, __osPfsWriteProbe, __osPfsReadRam, __osPfsWriteProbe, __osPfsCheckSum, __osPfsWriteRam, __osPfsReadRam)",
+  "caveats": [
+   "pages table {1,3,4,6} is a static local in clean C; asm builds it on the stack"
+  ]
+ },
+ {
+  "name": "func_800967CC",
+  "canonical": "gameLzDecompress",
+  "confidence": "game code, renames.json",
+  "piece": "src/f1050.c",
+  "size": 856,
+  "best_diff": null,
+  "validation": "IDO 5.3 -O2: compiled 788B, raw diff 197/197 words; jal sequence identical (gameRomDmaRead, gameMalloc, gameRomDmaRead, gameRomDmaRead, gameRomDmaRead, gameRomDmaRead)",
+  "caveats": [
+   "D_8013FD78 staging buffer not in include/globals.h, local extern",
+   "REFILL/GETBYTE macros fold refill-on-exhaustion into call sites; header exhaustion is the arg2 < 6 early return"
+  ]
+ },
+ {
+  "name": "func_800BD520",
+  "canonical": null,
+  "confidence": "game code, semantics from asm",
+  "piece": "src/f25E34.c",
+  "size": 856,
+  "best_diff": null,
+  "validation": "IDO 5.3 -O2: compiled 832B, raw diff 86/208 words; jal sequence identical (func_800A985C, func_800BAEC4, func_800BAEC4, func_800A1CF4)",
+  "caveats": [
+   "no prototype in include/prototypes.h",
+   "D_80209224/D_80209228/D_8020C0CC/D_80209110/D_8020B1A4/D_8020FFE0 not in include/globals.h, local externs"
+  ]
+ },
+ {
+  "name": "func_8009C7A4",
+  "canonical": null,
+  "confidence": "game code, semantics from asm",
+  "piece": "src/f68D0.c",
+  "size": 860,
+  "best_diff": null,
+  "validation": "IDO 5.3 -O2: compiled 848B, raw diff 205/212 words; no jal in either",
+  "caveats": [
+   "no prototype in include/prototypes.h",
+   "D_801696C8/D_801696D0, D_127xxx addresses and D_8012242C..D_80122438 not in include/globals.h, local externs",
+   "switch decoded from jtbl_801349D0; EMIT macro for the display-list cursor"
+  ]
+ },
+ {
+  "name": "func_800DF4B0",
+  "canonical": null,
+  "confidence": "game code, semantics from asm",
+  "piece": "src/f436B0.c",
+  "size": 876,
+  "best_diff": null,
+  "validation": "IDO 5.3 -O2: compiled 788B, raw diff 191/197 words; jal sequence identical (func_800CD208, func_800F558C, func_800E06B8, func_800EE5F4, func_800DFBE8, func_800DF81C, func_800E696C, func_800E04EC, func_800E0354, func_800E043C, func_800EC630)",
+  "caveats": [
+   "D_8020AE00/D_8020AE04/D_8020FED4 not in include/globals.h, local externs; func_800EC630 has no prototype, local extern",
+   "D_8020ADxx header struct pointers cast to char*"
+  ]
+ },
+ {
+  "name": "func_800E696C",
+  "canonical": null,
+  "confidence": "game code, semantics from asm",
+  "piece": "src/f4C228.c",
+  "size": 880,
+  "best_diff": null,
+  "validation": "IDO 5.3 -O2: compiled 696B, raw diff 174/174 words; jal sequence identical (func_800F5500, func_800ED978, func_800ED978, func_800ED978)",
+  "caveats": [
+   "switch decoded from jtbl_801365B8; 90.0 double D_801365F0 written as literal",
+   "id local uninitialized in asm on value-0 dispatch paths; clean C uses 0",
+   "D_8020ADxx header struct pointers cast to char*"
+  ]
+ },
+ {
+  "name": "func_80107124",
+  "canonical": "osPfsReadWriteFile",
+  "confidence": "confident (libultra, renames.json)",
+  "piece": "src/f71B30.c",
+  "size": 880,
+  "best_diff": null,
+  "validation": "IDO 5.3 -O2: compiled 868B, raw diff 211/217 words; jal multiset identical, read/write block order differs (__osPfsVerifyId, __osPfsWriteProbe, __osPfsReadRam, __osPfsNextInode, __osPfsNextInode, __osPfsWriteProbe, __osPfsReadRam, __osPfsWriteRam, __osPfsWriteProbe, __osPfsWriteRam)",
+  "caveats": [
+   "no prototype in include/prototypes.h; __osPfsNextInode header prototype takes struct pointers, cast"
+  ]
  }
 ]
