@@ -1127,7 +1127,220 @@ void func_800E4380(void) {
 #pragma GLOBAL_ASM("asm/nonmatchings/f4C228/func_800E4380.s")
 #endif
 
+/* NON_MATCHING candidate (wave202 w2) -- NOT matched. Piece: src/f4C228.c.
+ * func_800E4808, 1416B. Prototype void(void) in
+ * prototypes.h matches; s32 D_8020FEF4 absent from
+ * globals.h, local extern. Unless D_8020C050 & 0x80,
+ * func_800D5F2C(D_8020FF90 ? 4 : 2). Byte
+ * D_8020AD60+0xA3 & 0x40: f32 +0x20 = (f32)((f64)f32
+ * +0x20 / 6.0), f32 +0x18 += f32 +0x20, and when s32
+ * D_8020AD5C+0x104 >> 30 is nonzero, s32
+ * D_8020AD64+0x410 = D_8020FED4 ? 0x14 : 0x28. Byte
+ * D_8020AD64+0x29 &= 0x77, s32 D_8020AD5C+0x104 &=
+ * ~0x40000. s16 D_8020AD64+0x30 == 0 sets byte +0x25
+ * bit 0x20 and returns. With byte D_8020AD64+0x44
+ * nonzero: s16 D_8020AD5C+0x188 = s16 D_8020AD64+4 |
+ * 0x8000, byte +0x44--, and unless D_8020FED4 == 0,
+ * D_8020FEF4 != 0, s16 D_8020AD60+0xC == 0x190, byte
+ * +0xA3 lacks 0x40 and one of func_800EEE94(ptr
+ * D_8020AD68+0x7C), func_800F06C0(ptr +0x8C),
+ * func_800EEE94(ptr +0x80) returns 1 (which returns
+ * at once): byte D_8020AD60+0x44 & 0x20 clear and s16
+ * D_8020AD64+4 == 0xBD calls func_800ED978(0xAB) and
+ * sets byte +0x4D = 2; bit set and 0xB9 <= s16 +4 <
+ * 0xBD calls func_800ED978(0xAA), byte +0x4D = 4, s32
+ * +0x64 = 0; then func_800F1520() and, unless it
+ * returned 1, func_800DFBE8() run with results unused.
+ * With byte +0x44 == 0: func_800D2574(); when byte
+ * D_8020AD60+0x45 lacks 0x40 and s32 D_8020AD64+0x164
+ * == 0, s16 +4 in 0xB9..0xBD calls func_800ED978(0x18
+ * + s16 +4 - 0xB9). Otherwise mode = byte +0x4D:
+ * mode 4/5 presets action 0x1C/0x1B and new mode 4/5,
+ * other modes action 0; unless mode is not 4/5 and s32
+ * +0x164 == 0, facing is updated: dir = (byte
+ * D_8020AD60+0x76 & 0x10) * 8 must match the inverse
+ * of byte +0x26 bit 0x80 or it returns after byte +0x25
+ * &= 0xE7, else byte +0x26 bit 0x80 becomes dir ^ 0x80
+ * and mode is reloaded. s16 +0x14 == 0x16 presets
+ * action 0x1C, new mode 4. pick = mode 0/2 ? 1 : mode
+ * 1 ? 0xC : mode 3 ? 2 : mode 4 ? 3 : mode 5 ? 0xB :
+ * dir (or an uninitialized stack word on the s32
+ * +0x164 == 0 path). pick 1/3/0xB selects action 0x19,
+ * new mode 2; pick 2 action 0x1A, new mode 3; pick
+ * 7/0xC action 0x18, new mode 1; pick 0 the same as
+ * pick 1 except mode 4/5 makes no call; pick
+ * 4/5/6/8/9/0xA makes no call; larger pick calls with
+ * the preset action/new mode (uninitialized stack
+ * words when nothing preset them). A call is
+ * func_800ED978(action), storing new mode to byte
+ * +0x4D when it returns 1. Byte +0x25 &= 0xE7 ends
+ * the byte +0x44 == 0 path.
+ */
+
+#ifdef NON_MATCHING
+extern s32 D_8020FEF4;
+
+void func_800E4808(void) {
+    char *ad5c = (char *)D_8020AD5C;
+    char *ad60 = (char *)D_8020AD60;
+    char *ad64 = (char *)D_8020AD64;
+    char *ad68 = (char *)D_8020AD68;
+    s32 action;
+    s32 newMode;
+    s32 pick;
+
+    if (!(D_8020C050 & 0x80)) {
+        if (D_8020FF90 != 0) {
+            func_800D5F2C(4);
+        } else {
+            func_800D5F2C(2);
+        }
+    }
+    if (ad60[0xA3] & 0x40) {
+        *(f32 *)(ad60 + 0x20) =
+            (f32)((f64)*(f32 *)(ad60 + 0x20) / 6.0);
+        *(f32 *)(ad60 + 0x18) += *(f32 *)(ad60 + 0x20);
+        if ((u32)*(s32 *)(ad5c + 0x104) >> 30) {
+            *(s32 *)(ad64 + 0x410) = D_8020FED4 != 0 ? 0x14 : 0x28;
+        }
+    }
+    ad64[0x29] &= 0x77;
+    *(s32 *)(ad5c + 0x104) &= 0xFFFBFFFF;
+    if (*(s16 *)(ad64 + 0x30) == 0) {
+        ad64[0x25] |= 0x20;
+        return;
+    }
+    if (ad64[0x44] != 0) {
+        *(s16 *)(ad5c + 0x188) = *(s16 *)(ad64 + 4) | 0x8000;
+        ad64[0x44] -= 1;
+        if (D_8020FED4 != 0 || D_8020FEF4 == 0 ||
+            *(s16 *)(ad60 + 0xC) != 0x190 || (ad60[0xA3] & 0x40) ||
+            (func_800EEE94(*(void **)(ad68 + 0x7C)) != 1 &&
+             func_800F06C0(*(void **)(ad68 + 0x8C)) != 1 &&
+             func_800EEE94(*(void **)(ad68 + 0x80)) != 1)) {
+            if (!(ad60[0x44] & 0x20)) {
+                if (*(s16 *)(ad64 + 4) == 0xBD) {
+                    func_800ED978(0xAB);
+                    ad64[0x4D] = 2;
+                }
+            } else if (*(s16 *)(ad64 + 4) >= 0xB9 &&
+                       *(s16 *)(ad64 + 4) < 0xBD) {
+                func_800ED978(0xAA);
+                ad64[0x4D] = 4;
+                *(s32 *)(ad64 + 0x64) = 0;
+            }
+            if (func_800F1520() != 1) {
+                func_800DFBE8();
+            }
+        }
+        return;
+    }
+    func_800D2574();
+    if (!(ad60[0x45] & 0x40) && *(s32 *)(ad64 + 0x164) == 0) {
+        if (*(s16 *)(ad64 + 4) >= 0xB9 && *(s16 *)(ad64 + 4) <= 0xBD) {
+            func_800ED978(0x18 + *(s16 *)(ad64 + 4) - 0xB9);
+        }
+        ad64[0x25] &= 0xE7;
+        return;
+    }
+    {
+        u8 mode = (u8)ad64[0x4D];
+        s32 facing = (ad64[0x26] & 0x80) ? 0 : 0x80;
+
+        if (mode == 4) {
+            action = 0x1C;
+            newMode = 4;
+        } else if (mode == 5) {
+            action = 0x1B;
+            newMode = 5;
+        } else {
+            action = 0;
+            if (*(s32 *)(ad64 + 0x164) == 0) {
+                goto select;
+            }
+        }
+        pick = (ad60[0x76] & 0x10) * 8;
+        if ((pick ^ facing) & 0x80) {
+            ad64[0x25] &= 0xE7;
+            return;
+        }
+        ad64[0x26] = (ad64[0x26] & 0x7F) | ((pick & 0x80) ^ 0x80);
+        mode = (u8)ad64[0x4D];
+    select:
+        if (*(s16 *)(ad64 + 0x14) == 0x16) {
+            action = 0x1C;
+            newMode = 4;
+        }
+        switch (mode) {
+        case 0:
+        case 2:
+            pick = 1;
+            break;
+        case 1:
+            pick = 0xC;
+            break;
+        case 3:
+            pick = 2;
+            break;
+        case 4:
+            pick = 3;
+            break;
+        case 5:
+            pick = 0xB;
+            break;
+        default:
+            break;
+        }
+        switch (pick) {
+        case 0:
+            if (mode == 4 || mode == 5) {
+                ad64[0x25] &= 0xE7;
+                return;
+            }
+            action = 0x19;
+            newMode = 2;
+            break;
+        case 1:
+        case 3:
+        case 0xB:
+            if (mode != 4 && mode != 5) {
+                action = 0x19;
+                newMode = 2;
+            }
+            break;
+        case 2:
+            if (mode != 4 && mode != 5) {
+                action = 0x1A;
+                newMode = 3;
+            }
+            break;
+        case 7:
+        case 0xC:
+            if (mode != 4 && mode != 5) {
+                action = 0x18;
+                newMode = 1;
+            }
+            break;
+        case 4:
+        case 5:
+        case 6:
+        case 8:
+        case 9:
+        case 0xA:
+            ad64[0x25] &= 0xE7;
+            return;
+        default:
+            break;
+        }
+        if (func_800ED978(action) == 1) {
+            ad64[0x4D] = (char)newMode;
+        }
+        ad64[0x25] &= 0xE7;
+    }
+}
+#else
 #pragma GLOBAL_ASM("asm/nonmatchings/f4C228/func_800E4808.s")
+#endif
 
 /* Converted wave172 w1 tranche 2: local typedefs/externs replaced by
    shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
@@ -2280,4 +2493,151 @@ check:
     }
 }
 
+/* NON_MATCHING candidate (wave202 w2) -- NOT matched. Piece: src/f4C228.c.
+ * func_800E984C, 1320B. Prototype void(void) in
+ * prototypes.h matches; all globals/callees declared in
+ * the shared headers. Sets byte D_8020AD64+0x35 bit 8,
+ * s32 D_8020AD5C+0x104 bit 0x40000, clears byte +0x19
+ * bit 0x20 and byte +0x25 bits 0x18, zeroes s16
+ * D_8020AD60+0x3E, calls func_800DC350(D_8020AE9C, byte
+ * D_8020AD64+0x37, D_8020AD64) and copies byte
+ * D_8020AD74+0x38 to D_8020AD64+0x38. When s32
+ * D_8020AD5C+0x104 has bit 0x100000: func_800DC480(),
+ * func_800F83C4(0) when s16 D_8020AD64+0x14 is 0x1A or
+ * 0x24, func_800DC480(), clears bit 0x100000, and unless
+ * D_8020C050 & 0x80 runs func_800DC480(), func_800D5F2C(
+ * s16 D_8020AD60+0x84 * 3) unless byte D_8020AD74+0x79
+ * & 8, func_800DC480(), func_800DACC0(AD64, AD60),
+ * func_800DB350(AD64, s16 AD60+0x84, AD74, AD60),
+ * func_800D6B40(0), func_800D673C for each of AD64/AD74
+ * whose s16 +0x30 is 0 (with AD5C/AD6C), then when s16
+ * AD64+0x30 is still 0 sets D_8020C2C0 = 1 and plays
+ * sound 0x45. If then s16 +0x30/+0x32 are 0 and byte
+ * AD74+0x79 & 8 and D_8020C2CC == 0: gameLoadPalette-
+ * CycleLayer() plus s32 AD6C+0x138 = AD5C+0x138 = 0
+ * when D_8020FED4 nonzero, else gameStartFadeToColor(5,
+ * 0x1E, s32 AD6C+4); D_8020C2CC = 1, D_8020C2D0 = 0x1E,
+ * D_8020C2D4 = D_8020AEA0, D_8020C2D8 = s32 AD6C+4,
+ * func_800CD438(D_8020AE9C ^ 1), s32 AD5C+0x13C = 0
+ * copied as a byte to AD64+0x58, s32 AD5C+0x138 = 0
+ * copied to s32 AD64+0x5C. Otherwise, when s16 AD64+0x30
+ * is 0 and byte AD74+0x79 lacks bit 8, func_800F330C(
+ * D_8020AE9C ^ 1). Bit 0x100000 is cleared again. Then,
+ * when s32 AD5C+0x18C == s32 +0x190 and byte AD64+0x4A
+ * & 4: f32 AD5C+0x28 = f32 +0x258 + 180.0f, wrapped by
+ * -360.0f at >= 360.0f; byte AD64+0x26 ^= 0x80;
+ * func_800E1628(); byte +0x4A &= ~4; when byte +0x7D &
+ * 0x80, byte +0x26 ^= 0x80 again, f32 AD5C+0x28 +=
+ * 180.0f with the same wrap, byte +0x7D &= ~0x80;
+ * bytes AD64/AD74+0x35 &= ~0xC, bytes +0x4A &= ~8, s32
+ * AD5C/AD6C+0x104 &= ~0x40000. Otherwise s16 AD64+0x8A =
+ * s16 +4 and s32 AD64+0x94 = (s32)f32 AD5C+0x28.
+ */
+
+#ifdef NON_MATCHING
+void func_800E984C(void) {
+    char *ad5c = (char *)D_8020AD5C;
+    char *ad60 = (char *)D_8020AD60;
+    char *ad64 = (char *)D_8020AD64;
+    char *ad6c = (char *)D_8020AD6C;
+    char *ad74 = (char *)D_8020AD74;
+
+    ad64[0x35] |= 8;
+    *(s32 *)(ad5c + 0x104) |= 0x40000;
+    ad64[0x19] &= 0xDF;
+    ad64[0x25] &= 0xE7;
+    *(s16 *)(ad60 + 0x3E) = 0;
+    func_800DC350(D_8020AE9C, (u8)ad64[0x37], ad64);
+    ad64[0x38] = ad74[0x38];
+    if (*(s32 *)(ad5c + 0x104) & 0x100000) {
+        s16 hp;
+
+        func_800DC480();
+        if (*(s16 *)(ad64 + 0x14) == 0x1A ||
+            *(s16 *)(ad64 + 0x14) == 0x24) {
+            func_800F83C4(0);
+        }
+        func_800DC480();
+        *(s32 *)(ad5c + 0x104) &= 0xFFEFFFFF;
+        if (!(D_8020C050 & 0x80)) {
+            func_800DC480();
+            if (!(ad74[0x79] & 8)) {
+                func_800D5F2C(*(s16 *)(ad60 + 0x84) * 3);
+            }
+            func_800DC480();
+            func_800DACC0(ad64, ad60);
+            func_800DB350(ad64, *(s16 *)(ad60 + 0x84), ad74, ad60);
+            func_800D6B40(0);
+            if (*(s16 *)(ad64 + 0x30) == 0) {
+                func_800D673C((Struct_800D673CA *)ad64,
+                              (Struct_800D673CB *)ad5c);
+            }
+            if (*(s16 *)(ad74 + 0x30) == 0) {
+                func_800D673C((Struct_800D673CA *)ad74,
+                              (Struct_800D673CB *)ad6c);
+            }
+            hp = *(s16 *)(ad64 + 0x30);
+            if (hp == 0) {
+                D_8020C2C0 = 1;
+                gamePlaySound(0x45);
+                hp = *(s16 *)(ad64 + 0x30);
+            }
+            if (hp == 0 && *(s16 *)(ad64 + 0x32) == 0 &&
+                (ad74[0x79] & 8)) {
+                if (D_8020C2CC == 0) {
+                    if (D_8020FED4 != 0) {
+                        gameLoadPaletteCycleLayer();
+                        *(s32 *)(ad6c + 0x138) = 0;
+                        *(s32 *)(ad5c + 0x138) =
+                            *(s32 *)(ad6c + 0x138);
+                    } else {
+                        gameStartFadeToColor(5, 0x1E,
+                                             *(s32 *)(ad6c + 4));
+                    }
+                    D_8020C2CC = 1;
+                    D_8020C2D0 = 0x1E;
+                    D_8020C2D4 = D_8020AEA0;
+                    D_8020C2D8 = *(s32 *)(ad6c + 4);
+                    func_800CD438(D_8020AE9C ^ 1);
+                    *(s32 *)(ad5c + 0x13C) = 0;
+                    ad64[0x58] = (char)*(s32 *)(ad5c + 0x13C);
+                    *(s32 *)(ad5c + 0x138) = 0;
+                    *(s32 *)(ad64 + 0x5C) = *(s32 *)(ad5c + 0x138);
+                }
+            } else if (hp == 0 && !(ad74[0x79] & 8)) {
+                func_800F330C(D_8020AE9C ^ 1);
+            }
+        }
+        *(s32 *)(ad5c + 0x104) &= 0xFFEFFFFF;
+    }
+    if (*(s32 *)(ad5c + 0x18C) == *(s32 *)(ad5c + 0x190) &&
+        (ad64[0x4A] & 4)) {
+        *(f32 *)(ad5c + 0x28) = *(f32 *)(ad5c + 0x258) + 180.0f;
+        if (*(f32 *)(ad5c + 0x28) >= 360.0f) {
+            *(f32 *)(ad5c + 0x28) -= 360.0f;
+        }
+        ad64[0x26] ^= 0x80;
+        func_800E1628();
+        ad64[0x4A] &= 0xFB;
+        if (ad64[0x7D] & 0x80) {
+            ad64[0x26] ^= 0x80;
+            *(f32 *)(ad5c + 0x28) += 180.0f;
+            if (*(f32 *)(ad5c + 0x28) >= 360.0f) {
+                *(f32 *)(ad5c + 0x28) -= 360.0f;
+            }
+            ad64[0x7D] &= 0x7F;
+        }
+        ad64[0x35] &= 0xF3;
+        ad74[0x35] &= 0xF3;
+        ad64[0x4A] &= 0xF7;
+        ad74[0x4A] &= 0xF7;
+        *(s32 *)(ad5c + 0x104) &= 0xFFFBFFFF;
+        *(s32 *)(ad6c + 0x104) &= 0xFFFBFFFF;
+    } else {
+        *(s16 *)(ad64 + 0x8A) = *(s16 *)(ad64 + 4);
+        *(s32 *)(ad64 + 0x94) = (s32)*(f32 *)(ad5c + 0x28);
+    }
+}
+#else
 #pragma GLOBAL_ASM("asm/nonmatchings/f4C228/func_800E984C.s")
+#endif
