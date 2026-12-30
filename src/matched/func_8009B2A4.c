@@ -17,11 +17,11 @@ int func_8009B2A4(int arg0, int arg1) {
     if (s->unk0 != 0) {
     osInvalICache(s->unk4, s->unk8 - s->unk4);
     osInvalDCache(s->unkC, s->unk10 - s->unkC);
-    osPiStartDma(D_80181DB0, 0, 0, s->unk1C, s->unk0, s->unk20 - s->unk1C, ((char*)&D_80181D98));
+    osPiStartDma(D_80181DB0, 0, 0, s->unk1C, s->unk0, s->unk20 - s->unk1C, ((char*)&gameDmaMsgQueue));
     if (s->unk14 != 0) {
         bzero(s->unk14, s->unk18 - s->unk14);
     }
-    osRecvMesg(((char*)&D_80181D98), 0, 1);
+    osRecvMesg(((char*)&gameDmaMsgQueue), 0, 1);
         return (*(s32 (**)(s32))&s->unk24)(arg1);
     }
     return 0;

@@ -7,11 +7,11 @@
 #include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
 
-void func_8009B70C(char *a0, int a1) {
+void gameSchedNotifyClients(char *a0, int a1) {
     char *s0;
-    s0 = (*((char**)((char*)(a0)+0x668)));
+    s0 = (char*)((GameScheduler*)a0)->clientList;
     while (s0 != 0) {
-        osSendMesg((*((void**)((char*)(s0)+0x4))), a1, 0);
-        s0 = (*((char**)((char*)(s0))));
+        osSendMesg(((GameSchedClient*)s0)->queue, a1, 0);
+        s0 = (char*)((GameSchedClient*)s0)->next;
     }
 }

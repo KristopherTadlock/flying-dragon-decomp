@@ -9,12 +9,12 @@
  
   
  
-void func_8009B8E0(char *arg0) {
+void gameSchedGfxTaskThread(char *arg0) {
     void *sp44; char *sp40;
     sp44 = 0; sp40 = 0;
     while (1) {
         osRecvMesg(((char*)((char*)(arg0)+0x3C)), &sp40, 1);
-        func_8009BA34(arg0, sp40);
+        gameSchedWaitFramebufferFree(arg0, sp40);
         if ((*((s32*)((char*)(arg0)+0x670))) != 0) {
             (*((char**)((char*)(arg0)+0x674))) = sp40;
             osRecvMesg(((char*)((char*)(arg0)+0x11C)), (char **)&sp44, 1);

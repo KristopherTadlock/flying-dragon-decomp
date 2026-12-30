@@ -97,6 +97,46 @@ typedef struct OSTask {
     u32 yield_data_size;              /* +0x3C */
 } OSTask;
 
+/* Game scheduler (wave195 tranche11): 0x67C bytes at gameScheduler,
+   offsets proven by gameSchedCreate (queue/thread creation),
+   gameSchedEventThread (retraceQueue, message-type words),
+   gameSchedAudioTaskThread/gameSchedGfxTaskThread (cmd queues,
+   cur/waiting task slots, unblankPending) and the client-list
+   helpers. Client message types: retraceMsgType=1, eventMsgType=3
+   (the second event; render thread treats 3 as reset prep). */
+typedef struct GameSchedClient {
+    struct GameSchedClient *next;     /* +0x0 */
+    void *queue;                      /* +0x4 OSMesgQueue notified */
+} GameSchedClient;
+typedef struct GameScheduler {
+    s16 retraceMsgType;               /* +0x0 =1 */
+    s16 eventMsgType;                 /* +0x2 =3 */
+    OSMesgQueue audioCmdQueue;        /* +0x4 */
+    void *audioCmdMsgBuf[8];          /* +0x1C */
+    OSMesgQueue gfxCmdQueue;          /* +0x3C */
+    void *gfxCmdMsgBuf[8];            /* +0x54 */
+    OSMesgQueue retraceQueue;         /* +0x74 */
+    void *retraceMsgBuf[8];           /* +0x8C */
+    OSMesgQueue spQueue;              /* +0xAC SP-done events */
+    void *spMsgBuf[8];                /* +0xC4 */
+    OSMesgQueue dpQueue;              /* +0xE4 DP-done events */
+    void *dpMsgBuf[8];                /* +0xFC */
+    OSMesgQueue waitQueue;            /* +0x11C audio/gfx rendezvous */
+    void *waitMsgBuf[8];              /* +0x134 */
+    u8 pad_154[0x4];
+    OSThread eventThread;             /* +0x158 pri 0x78 */
+    u8 pad_288[0x80];
+    OSThread audioTaskThread;         /* +0x308 pri 0x6E */
+    u8 pad_438[0x80];
+    OSThread gfxTaskThread;           /* +0x4B8 pri 0x64 */
+    u8 pad_5E8[0x80];
+    GameSchedClient *clientList;      /* +0x668 */
+    void *curGfxTask;                 /* +0x66C */
+    void *curAudioTask;               /* +0x670 */
+    void *waitingGfxTask;             /* +0x674 gfx task waiting on audio */
+    s32 unblankPending;               /* +0x678 osViBlack(0) after 1st gfx task */
+} GameScheduler; /* 0x67C bytes */
+
 /* libultra VI context (wave187 tranche3): two 0x30-byte contexts
    (current/next) proven by __osViInit (state/retraceCount/
    framebuffer/mode/control initialisation), osViSetMode,
@@ -1210,10 +1250,10 @@ typedef struct Struct_D_80122990 {
     u8 unk24[0x4];                    /* +0x24 */ /* int ()() *, 1 obs */
 } Struct_D_80122990; /* emitted size 0x28, lower bound only */
 
-/* D_80123120: 2 field obs, 0 offset conflicts */
+/* gameFramebuffers: 2 field obs, 0 offset conflicts */
 typedef struct Struct_D_80123120 {
-    s32 unk0;                         /* +0x0 */ /* 1 obs */
-    s32 unk4;                         /* +0x4 */ /* 1 obs */
+    s32 framebuffer0;                 /* +0x0 */ /* wave195: gameFramebuffers[0] */
+    s32 framebuffer1;                 /* +0x4 */ /* wave195: gameFramebuffers[1] */
 } Struct_D_80123120; /* emitted size 0x8, lower bound only */
 
 /* gameLayerChunkTableA: 2 field obs, 0 offset conflicts */

@@ -2,38 +2,38 @@
  * Best known diff: none recorded (not in docs/near-misses.md).
  *
  * Game code, no canonical name; semantics read from the asm.
- * void func_8009C1A8(void *task, void *arg1, s32 arg2,
+ * void gameSubmitGfxTask(void *task, void *arg1, s32 arg2,
  *                    s32 index, s32 flags)
- * (matches include/prototypes.h. D_80123128/D_801696CC are
- * s32, D_801718B0 is char[], D_80146C10 is s32, D_80146E04/06
- * are s16 and D_80123120 is a struct in include/globals.h --
+ * (matches include/prototypes.h. gameFramebufferIndex/gameGfxBufferIndex are
+ * s32, D_801718B0 is char[], gameRenderMsgQueue is s32, D_80146E04/06
+ * are s16 and gameFramebuffers is a struct in include/globals.h --
  * addresses/values cast at the use site, no local externs for
- * them. D_8012313C, D_801818B0, D_80208380, D_80146E00 and the
+ * them. D_8012313C, D_801818B0, D_80208380, gameGfxCmdQueue and the
  * asm-documented func_80115FD0/func_801160A0 are not in the
  * headers, local externs below.)
  *
  * Fills the 0x58-byte task record at task (all s32 fields):
- * +0x00=0, +0x08=flags, +0x0C=D_80123120[D_80123128] word,
+ * +0x00=0, +0x08=flags, +0x0C=gameFramebuffers[gameFramebufferIndex] word,
  * +0x10=1, +0x14=0, +0x18=func_80115FD0, +0x1C=its length to
  * func_801160A0, +0x20/+0x28=the two words of the 8-byte entry
  * D_8012313C[index], +0x24=0x1000, +0x2C=0x800, +0x30=
  * D_801818B0, +0x34=0x400, +0x38=D_801718B0, +0x3C=D_801818B0,
  * +0x40=arg1, +0x44=arg2, +0x48=D_80208380, +0x4C=0xC00,
- * +0x50=&D_80146C10, +0x54=&D_80146E04 if flags & 0x40 else
- * &D_80146E06. Sends it with osSendMesg(*(char **)D_80146E00-
- * word, task, 1), flips D_80123128 if flags & 0x40, and
- * advances D_801696CC = (D_801696CC + 1) & 7.
+ * +0x50=&gameRenderMsgQueue, +0x54=&D_80146E04 if flags & 0x40 else
+ * &D_80146E06. Sends it with osSendMesg(*(char **)gameGfxCmdQueue-
+ * word, task, 1), flips gameFramebufferIndex if flags & 0x40, and
+ * advances gameGfxBufferIndex = (gameGfxBufferIndex + 1) & 7.
  */
 
 extern s32 D_8012313C[];
 extern char D_801818B0[];
 extern char D_80208380[];
-extern s32 D_80146E00;
+extern s32 gameGfxCmdQueue;
 extern char func_80115FD0[];
 extern char func_801160A0[];
 
 #ifdef NON_MATCHING
-void func_8009C1A8(void *task, void *arg1, s32 arg2, s32 index,
+void gameSubmitGfxTask(void *task, void *arg1, s32 arg2, s32 index,
                    s32 flags) {
     s32 *t = (s32 *)task;
     t[0x10 / 4] = 1;
@@ -53,16 +53,16 @@ void func_8009C1A8(void *task, void *arg1, s32 arg2, s32 index,
     t[0x48 / 4] = (s32)D_80208380;
     t[0x4C / 4] = 0xC00;
     t[0x00 / 4] = 0;
-    t[0x50 / 4] = (s32)&D_80146C10;
+    t[0x50 / 4] = (s32)&gameRenderMsgQueue;
     t[0x08 / 4] = flags;
     t[0x54 / 4] = (s32)((flags & 0x40) ? &D_80146E04 : &D_80146E06);
-    t[0x0C / 4] = *(s32 *)((char *)&D_80123120 + D_80123128 * 4);
-    osSendMesg((char *)D_80146E00, task, 1);
+    t[0x0C / 4] = *(s32 *)((char *)&gameFramebuffers + gameFramebufferIndex * 4);
+    osSendMesg((char *)gameGfxCmdQueue, task, 1);
     if ((flags & 0x40) != 0) {
-        D_80123128 ^= 1;
+        gameFramebufferIndex ^= 1;
     }
-    D_801696CC = (D_801696CC + 1) & 7;
+    gameGfxBufferIndex = (gameGfxBufferIndex + 1) & 7;
 }
 #else
-#pragma GLOBAL_ASM("asm/nonmatchings/f68D0/func_8009C1A8.s")
+#pragma GLOBAL_ASM("asm/nonmatchings/f68D0/gameSubmitGfxTask.s")
 #endif

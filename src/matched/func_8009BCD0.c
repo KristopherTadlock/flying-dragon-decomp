@@ -9,5 +9,5 @@ void func_8009BCD0(void) {
     D_80146E04 = 2;
     D_80146E06 = 4;
     gameScreenFadeState = -1;
-    D_801696CC = 0;
+    gameGfxBufferIndex = 0;
 }

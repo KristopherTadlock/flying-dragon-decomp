@@ -7,18 +7,18 @@
 
 
 
-void func_8009B578(char *a0) {
+void gameSchedEventThread(char *a0) {
     int x;
     x = 0;
     while (1) {
-        osRecvMesg(a0 + 0x74, &x, 1);
-        D_80123110++;
+        osRecvMesg(a0 + 0x74, &x, 1); /* &sched->retraceQueue */
+        gameSchedEventCount++;
         switch (x) {
         case 0x29A:
-            func_8009B70C(a0, a0);
+            gameSchedNotifyClients(a0, a0); /* &sched->retraceMsgType */
             break;
         case 0x29D:
-            func_8009B70C(a0, a0 + 2);
+            gameSchedNotifyClients(a0, a0 + 2); /* &sched->eventMsgType */
             break;
         }
     }

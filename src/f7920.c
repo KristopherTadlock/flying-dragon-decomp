@@ -2,7 +2,7 @@
 #include "structs.h"
 #include "globals.h"
 #include "prototypes.h"
-void func_8009C1A8_func_8009D438(void*, void*, s32, s32, s32);
+void gameSubmitGfxTask_func_8009D438(void*, void*, s32, s32, s32);
 void func_8009C314_func_8009D438(s32);
 void osWritebackDCacheAll_func_8009D438(void);
 
@@ -59,25 +59,25 @@ void func_8009D438(void *arg0, s32 arg1) {
     Gfx *g;
     s32 saved;
     Gfx *base;
-    saved = D_801696CC;
+    saved = gameGfxBufferIndex;
     if (arg1 == 0x40) {
         if ((*((u16*)&gameScreenOverlay)) == 0xFF) goto block_else;
     } else if ((*((u16*)&gameScreenOverlay)) != 0) {
         goto block_else;
     }
     {
-        base = (Gfx *)((char*)&D_80169980 + (D_80123128) * 640);
+        base = (Gfx *)((char*)&D_80169980 + (gameFramebufferIndex) * 640);
         gameGfxPtr = base;
         func_8009C314_func_8009D438(0);
         g = gameGfxPtr; gameGfxPtr = g + 1; (*((u32*)((char*)(g)))) = 0xE9000000; (*((u32*)((char*)(g)+0x4))) = 0;
         g = gameGfxPtr; gameGfxPtr = g + 1; (*((u32*)((char*)(g)))) = 0xB8000000; (*((u32*)((char*)(g)+0x4))) = 0;
         osWritebackDCacheAll_func_8009D438();
-        func_8009C1A8_func_8009D438(((char*)&D_801698D0 + (D_80123128) * 88), base, ((s32)((char *)gameGfxPtr - (char *)base) >> 3) * 8, 4, arg1);
+        gameSubmitGfxTask_func_8009D438(((char*)&D_801698D0 + (gameFramebufferIndex) * 88), base, ((s32)((char *)gameGfxPtr - (char *)base) >> 3) * 8, 4, arg1);
     }
     goto block_end;
 block_else:
     {
-        base = (Gfx *)((char*)&D_80169F30 + (D_80123128) * 2240);
+        base = (Gfx *)((char*)&D_80169F30 + (gameFramebufferIndex) * 2240);
         gameGfxPtr = base;
         func_8009C314_func_8009D438(0);
         if (arg1 == 0x40) {
@@ -90,8 +90,8 @@ block_else:
         g = gameGfxPtr; gameGfxPtr = g + 1; (*((u32*)((char*)(g)))) = 0xE9000000; (*((u32*)((char*)(g)+0x4))) = 0;
         g = gameGfxPtr; gameGfxPtr = g + 1; (*((u32*)((char*)(g)))) = 0xB8000000; (*((u32*)((char*)(g)+0x4))) = 0;
         osWritebackDCacheAll_func_8009D438();
-        func_8009C1A8_func_8009D438(((char*)&D_80169E80 + (D_80123128) * 88), base, ((s32)((char *)gameGfxPtr - (char *)base) >> 3) * 8, 4, arg1);
+        gameSubmitGfxTask_func_8009D438(((char*)&D_80169E80 + (gameFramebufferIndex) * 88), base, ((s32)((char *)gameGfxPtr - (char *)base) >> 3) * 8, 4, arg1);
     }
 block_end:
-    D_801696CC = saved;
+    gameGfxBufferIndex = saved;
 }

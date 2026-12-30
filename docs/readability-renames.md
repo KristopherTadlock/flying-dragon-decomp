@@ -727,3 +727,86 @@ borrowers such as `func_800CA220`); `gameScreenOverlay` is
 declared with this type in `include/globals.h` so field access
 keeps the exact pre-rename form (cast-form access changed IDO
 scheduling in seven functions).
+
+## Wave195 tranche 11
+
+14 more functions and 14 globals renamed, same mechanism as
+wave184-194 (`docs/renames.json` is the map, now 385 functions +
+99 globals; inventory/registries/piece filenames keep address
+names). All names are descriptive `game*` names, not claimed
+original. Every name below is proven by the matched body, its
+matched callers, or (for the two asm-only functions) the split
+asm plus every matched caller; no tentative names this tranche.
+Selection: the scheduler/render cluster around `gameThreadEntry`.
+
+Scheduler: `func_8009B390` -> `gameSchedCreate` (creates the six
+message queues, VI manager/mode/black, retrace + SP/DP/second
+event messages, and the event/audio-task/gfx-task threads at
+priorities 0x78/0x6E/0x64; sole caller `gameThreadEntry` with
+`&gameScheduler`), `func_8009B568` -> `gameSchedAudioCmdQueue`
+(+0x4, the queue `gameSchedAudioTaskThread` receives on; called
+by `gameAudioThread`), `func_8009B570` -> `gameSchedGfxCmdQueue`
+(+0x3C, received on by `gameSchedGfxTaskThread`; stored by
+`gameRenderThread` as `gameGfxCmdQueue`), `func_8009B578` ->
+`gameSchedEventThread` (retrace/second-event messages broadcast
+to clients as message types 1/3), `func_8009B634` ->
+`gameSchedAddClient` / `func_8009B684` ->
+`gameSchedRemoveClient` / `func_8009B70C` ->
+`gameSchedNotifyClients` (client list at +0x668, nodes are
+{next, queue}; registered by the render, audio and main threads
+and temporarily by the framebuffer wait), `func_8009B75C` ->
+`gameSchedAudioTaskThread` (audio RSP tasks, yields a running
+gfx task), `func_8009B8E0` -> `gameSchedGfxTaskThread` (gfx RSP
+tasks, framebuffer swap, first-task unblank), `func_8009BA34`
+-> `gameSchedWaitFramebufferFree` (waits via a temporary client
+while the task framebuffer is current/next), `func_8009BAEC`
+-> `gameSchedSetRetracePeriod` (`osViSetEvent` on the scheduler
+retrace queue, period stored to `gameRetracePeriod`).
+
+Render: `func_8009BD00` -> `gameRenderThread` (asm-only;
+registers a scheduler client, builds display lists on retrace,
+submits gfx tasks, increments `gameRetraceCount`),
+`func_8009C120` -> `gameStartRenderThread` (thread id 6, pri
+10), `func_8009C1A8` -> `gameSubmitGfxTask` (NON_MATCHING;
+fills the 0x58-byte task record incl. OSTask at +0x10,
+framebuffer `gameFramebuffers[gameFramebufferIndex]`, sends to
+`gameGfxCmdQueue`, toggles the framebuffer index on swap,
+advances `gameGfxBufferIndex` mod 8).
+
+Globals: `D_80140580` -> `gameScheduler`, `D_801405F4` ->
+`gameSchedRetraceQueue` (scheduler +0x74), `D_801295B0` ->
+`gameRetracePeriod` (read by `gameAudioThread` to size audio
+frames), `D_80123110` -> `gameSchedEventCount`,
+`D_80123120` -> `gameFramebuffers`, `D_80123128` ->
+`gameFramebufferIndex`, `D_80146C10` -> `gameRenderMsgQueue`,
+`D_80146C50` -> `gameRenderThreadStruct`, `D_80146E00` ->
+`gameGfxCmdQueue`, `D_801696CC` -> `gameGfxBufferIndex`,
+`D_80148E08` -> `gameGfxTaskStructs` (8 x 0x58 task records),
+`D_801490C8` -> `gameGfxBuffers` (8 x 0x4000 display-list
+buffers, ending at `gameGfxPtr`), `D_8013F9B0` ->
+`gameFrameMsgQueue` (main thread's scheduler-client queue,
+received on by `gameWaitFrames`), `D_80181D98` ->
+`gameDmaMsgQueue` (PI DMA completion queue of
+`gameRomDmaRead`/overlay loader).
+
+Struct fields (26): new `GameScheduler` view
+(retraceMsgType/eventMsgType, audio/gfx/retrace/sp/dp/wait
+queues + message buffers, event/audioTask/gfxTask threads,
+clientList/curGfxTask/curAudioTask/waitingGfxTask/
+unblankPending, 0x67C bytes) and `GameSchedClient`
+(next/queue) in `include/structs.h`; `gameScheduler` is
+declared with this type in `include/globals.h`.
+The client-list helpers use the named fields (inline casts, no
+locals, to keep IDO codegen byte-identical); `gameSchedCreate`,
+the queue getters, `gameSchedEventThread` and the task threads
+keep their offset forms (field form changed IDO scheduling and
+function size in the first three, verified by ROM diff). `Struct_D_80123120.unk0/unk4` renamed
+`framebuffer0`/`framebuffer1`.
+
+Left alone: `func_8009BCD0` (completion-message values +
+fade/gfx-index reset, no single proven role), `func_8009C174`
+(no caller found; receives on `gameRenderMsgQueue`),
+`func_80098A80`/`func_80098AF0` (callback setters whose two
+callbacks' distinct roles are not yet proven), `D_80122494`
+(render-thread counter waited on by
+`gameWaitFrameCounterChange`, exact meaning unproven).

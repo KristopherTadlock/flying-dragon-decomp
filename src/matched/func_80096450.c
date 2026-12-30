@@ -18,7 +18,7 @@ s32 gameWaitFrames(s32 arg0) {
         arg0 = 1;
     }
     do {
-        v1 = osRecvMesg(D_8013F9B0, 0, 1);
+        v1 = osRecvMesg(gameFrameMsgQueue, 0, 1);
         v1 = gameRetraceCount;
     } while (v1 < arg0);
     gameRetraceCount = 0;

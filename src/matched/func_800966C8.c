@@ -14,7 +14,7 @@ void gameWaitFrameCounterChange(void) {
     gameWaitFrames();
     if (x == D_80122494) {
         do {
-            osRecvMesg(D_8013F9B0, 0, 1);
+            osRecvMesg(gameFrameMsgQueue, 0, 1);
         } while (x == D_80122494);
     }
 }

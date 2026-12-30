@@ -9,7 +9,7 @@
 
 
 
-void func_8009C120(int arg0) {
-    osCreateThread(&D_80146C50, 6, func_8009BD00, arg0, &D_80148E08, 10);
-    osStartThread(&D_80146C50);
+void gameStartRenderThread(int arg0) {
+    osCreateThread(&gameRenderThreadStruct, 6, gameRenderThread, arg0, &gameGfxTaskStructs, 10);
+    osStartThread(&gameRenderThreadStruct);
 }

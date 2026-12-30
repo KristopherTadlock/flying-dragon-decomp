@@ -7,7 +7,7 @@
 
 #define NULL 0
 #define M2C_FIELD(p,t,o) (*(t) ((char *) (p) + (o)))
-int func_8009C1A8(); /* extern */
+int gameSubmitGfxTask(); /* extern */
 int func_8009C314();                     /* extern */
 int func_8009CB00();                     /* extern */
 int func_8009D438();              /* extern */
@@ -26,8 +26,8 @@ void func_8009FD04(void) {
     char *temp_v1;
 
     osSetThreadPri(0, 0xA);
-    (*((void**)&gameGfxPtr)) = (D_801696CC << 0xE) + ((char*)&D_801490C8);
-    sp44 = (D_801696CC * 0x58) + ((char*)&D_80148E08);
+    (*((void**)&gameGfxPtr)) = (gameGfxBufferIndex << 0xE) + ((char*)&gameGfxBuffers);
+    sp44 = (gameGfxBufferIndex * 0x58) + ((char*)&gameGfxTaskStructs);
     func_8009CB00(3);
     if ((D_80129F28 != 0) && (D_8020833E & 0xFC)) {
         (*((void**)&gameGfxPtr)) = gameEmitSpriteDraw((*((void**)&gameGfxPtr)), D_80129F28, (s16) (D_80208330 * 4), (s16) (D_80208332 * 4), (s32) D_80208334, (s32) D_80208336, (s32) D_80208338, (s32) D_8020833A, (s32) D_8020833C, (s32) D_8020833E, (s32) D_80208340, (s32) D_80208342);
@@ -49,11 +49,11 @@ void func_8009FD04(void) {
     M2C_FIELD(temp_v1, s32 *, 4) = 0;
     M2C_FIELD(temp_v1, s32 *, 0) = 0xB8000000;
     osWritebackDCacheAll();
-    temp_a1 = (D_801696CC << 0xE) + ((char*)&D_801490C8);
-    func_8009C1A8(sp44, temp_a1, ((s32) ((char *) (*((void**)&gameGfxPtr)) - temp_a1) >> 3) * 8, 6, 0);
+    temp_a1 = (gameGfxBufferIndex << 0xE) + ((char*)&gameGfxBuffers);
+    gameSubmitGfxTask(sp44, temp_a1, ((s32) ((char *) (*((void**)&gameGfxPtr)) - temp_a1) >> 3) * 8, 6, 0);
     if (D_8016B24C != 0) {
-        (*((void**)&gameGfxPtr)) = (D_801696CC << 0xE) + ((char*)&D_801490C8);
-        sp44 = (D_801696CC * 0x58) + ((char*)&D_80148E08);
+        (*((void**)&gameGfxPtr)) = (gameGfxBufferIndex << 0xE) + ((char*)&gameGfxBuffers);
+        sp44 = (gameGfxBufferIndex * 0x58) + ((char*)&gameGfxTaskStructs);
         func_8009C314(0);
         func_8009FB30();
         temp_v1 = (*((void**)&gameGfxPtr));
@@ -65,11 +65,11 @@ void func_8009FD04(void) {
         M2C_FIELD(temp_v1, s32 *, 4) = 0;
         M2C_FIELD(temp_v1, s32 *, 0) = 0xB8000000;
         osWritebackDCacheAll();
-        temp_a1 = (D_801696CC << 0xE) + ((char*)&D_801490C8);
-        func_8009C1A8(sp44, temp_a1, ((s32) ((char *) (*((void**)&gameGfxPtr)) - temp_a1) >> 3) * 8, 4, 0);
+        temp_a1 = (gameGfxBufferIndex << 0xE) + ((char*)&gameGfxBuffers);
+        gameSubmitGfxTask(sp44, temp_a1, ((s32) ((char *) (*((void**)&gameGfxPtr)) - temp_a1) >> 3) * 8, 4, 0);
     }
-    (*((void**)&gameGfxPtr)) = (D_801696CC << 0xE) + ((char*)&D_801490C8);
-    sp44 = (D_801696CC * 0x58) + ((char*)&D_80148E08);
+    (*((void**)&gameGfxPtr)) = (gameGfxBufferIndex << 0xE) + ((char*)&gameGfxBuffers);
+    sp44 = (gameGfxBufferIndex * 0x58) + ((char*)&gameGfxTaskStructs);
     func_8009CB00(3);
     if (D_802082A4 != 0) {
         (*((void**)&gameGfxPtr)) = gameTilemapLayerRender((*((void**)&gameGfxPtr)), ((char*)&gameTextLayer0));
@@ -83,14 +83,14 @@ void func_8009FD04(void) {
     M2C_FIELD(temp_v1, s32 *, 4) = 0;
     M2C_FIELD(temp_v1, s32 *, 0) = 0xB8000000;
     osWritebackDCacheAll();
-    temp_a1 = (D_801696CC << 0xE) + ((char*)&D_801490C8);
-    func_8009C1A8(sp44, temp_a1, ((s32) ((char *) (*((void**)&gameGfxPtr)) - temp_a1) >> 3) * 8, 6, 0);
+    temp_a1 = (gameGfxBufferIndex << 0xE) + ((char*)&gameGfxBuffers);
+    gameSubmitGfxTask(sp44, temp_a1, ((s32) ((char *) (*((void**)&gameGfxPtr)) - temp_a1) >> 3) * 8, 6, 0);
     if ((*((u16*)&gameScreenOverlay)) == 1) {
         func_8009D438(((u16*)&gameScreenOverlay), 0);
     }
     if (D_802082BC != 0) {
-        (*((void**)&gameGfxPtr)) = (D_801696CC << 0xE) + ((char*)&D_801490C8);
-        sp44 = (D_801696CC * 0x58) + ((char*)&D_80148E08);
+        (*((void**)&gameGfxPtr)) = (gameGfxBufferIndex << 0xE) + ((char*)&gameGfxBuffers);
+        sp44 = (gameGfxBufferIndex * 0x58) + ((char*)&gameGfxTaskStructs);
         func_8009CB00(3);
         if ((D_80129F28 != 0) && !(D_8020833E & 0xFC)) {
             (*((void**)&gameGfxPtr)) = gameEmitSpriteDraw((*((void**)&gameGfxPtr)), D_80129F28, (s16) (D_80208330 * 4), (s16) (D_80208332 * 4), (s32) D_80208334, (s32) D_80208336, (s32) D_80208338, (s32) D_8020833A, (s32) D_8020833C, (s32) D_8020833E, (s32) D_80208340, (s32) D_80208342);
@@ -110,8 +110,8 @@ void func_8009FD04(void) {
         M2C_FIELD(temp_v1, s32 *, 4) = 0;
         M2C_FIELD(temp_v1, s32 *, 0) = 0xB8000000;
         osWritebackDCacheAll();
-        temp_a1 = (D_801696CC << 0xE) + ((char*)&D_801490C8);
-        func_8009C1A8(sp44, temp_a1, ((s32) ((char *) (*((void**)&gameGfxPtr)) - temp_a1) >> 3) * 8, 6, 0);
+        temp_a1 = (gameGfxBufferIndex << 0xE) + ((char*)&gameGfxBuffers);
+        gameSubmitGfxTask(sp44, temp_a1, ((s32) ((char *) (*((void**)&gameGfxPtr)) - temp_a1) >> 3) * 8, 6, 0);
     }
     func_8009D438(((u16*)&gameScreenOverlay), 0x40);
     if (D_80123134 != 0) {

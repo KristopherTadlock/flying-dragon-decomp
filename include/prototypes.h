@@ -54,23 +54,23 @@ void gameUpdateScreenFade(void);                                       /* defini
 void func_8009AD84(s16, s16, s32, u8, u8, u8, u8);              /* modal-prototype, 1 protos (0 unspecified); */
 void gameThreadEntry(s32);                                        /* definition, 1 protos (0 unspecified); conflicts: arg-count; */
 s32 func_8009B2A4(); /* wave180w3 v5: unspecified - dead-arg caller(s) x2 in converted set; was s32 func_8009B2A4(s32, s32); */
-void func_8009B390(char*,u8,u8);  /* wave180w3 v2: definition-literal(converted); was void(void*,u8,u8) */
-s32 func_8009B568(s32);                                         /* definition, 0 protos (0 unspecified); */
-void* func_8009B570(void*);                                     /* definition, 0 protos (0 unspecified); */
-void func_8009B578(char*);                                      /* definition, 1 protos (1 unspecified); */
-s32 func_8009B634(char*,Gfx*,s32);  /* wave181w1 v8: definition-literal (tranche-10 definition) */
-void func_8009B684(char*,char*);  /* wave180w3 v2: definition-literal(converted); was void(void*,void*) */
-void func_8009B70C(char*,s32);  /* wave180w3 v2: definition-literal(converted); was void(void*,s32) */
-void func_8009B75C(char*);  /* wave181w1 v8: definition-literal (tranche-10 definition) */
-void func_8009B8E0(char*);  /* wave181w1 v8: definition-literal (tranche-10 definition) */
-void func_8009BA34(char*,char*);  /* wave180w3 v2: definition-literal(converted); was void(char*,void*) */
-void func_8009BAEC(s32);                                        /* definition, 1 protos (1 unspecified); */
+void gameSchedCreate(char*,u8,u8);  /* wave180w3 v2: definition-literal(converted); was void(void*,u8,u8) */
+s32 gameSchedAudioCmdQueue(s32);                                         /* definition, 0 protos (0 unspecified); */
+void* gameSchedGfxCmdQueue(void*);                                     /* definition, 0 protos (0 unspecified); */
+void gameSchedEventThread(char*);                                      /* definition, 1 protos (1 unspecified); */
+s32 gameSchedAddClient(char*,Gfx*,s32);  /* wave181w1 v8: definition-literal (tranche-10 definition) */
+void gameSchedRemoveClient(char*,char*);  /* wave180w3 v2: definition-literal(converted); was void(void*,void*) */
+void gameSchedNotifyClients(char*,s32);  /* wave180w3 v2: definition-literal(converted); was void(void*,s32) */
+void gameSchedAudioTaskThread(char*);  /* wave181w1 v8: definition-literal (tranche-10 definition) */
+void gameSchedGfxTaskThread(char*);  /* wave181w1 v8: definition-literal (tranche-10 definition) */
+void gameSchedWaitFramebufferFree(char*,char*);  /* wave180w3 v2: definition-literal(converted); was void(char*,void*) */
+void gameSchedSetRetracePeriod(s32);                                        /* definition, 1 protos (1 unspecified); */
 void gameSetVideoMode(s32, s32, f32, f32);                         /* definition, 5 protos (0 unspecified); */
 void func_8009BCD0(void);                                       /* definition, 1 protos (0 unspecified); */
-s32 func_8009BD00();                                            /* unspecified-only, 1 protos (1 unspecified); */
-void func_8009C120(s32);                                        /* definition, 1 protos (0 unspecified); conflicts: arg-types; */
+s32 gameRenderThread();                                            /* unspecified-only, 1 protos (1 unspecified); */
+void gameStartRenderThread(s32);                                        /* definition, 1 protos (0 unspecified); conflicts: arg-types; */
 s16 func_8009C174(void);                                        /* definition, 0 protos (0 unspecified); */
-void func_8009C1A8(void*, void*, s32, s32, s32);                /* modal-prototype, 6 protos (1 unspecified); conflicts: arg-types; */
+void gameSubmitGfxTask(void*, void*, s32, s32, s32);                /* modal-prototype, 6 protos (1 unspecified); conflicts: arg-types; */
 void func_8009C314(s32);                                        /* modal-prototype, 3 protos (1 unspecified); */
 void func_8009CB00(s32);                                        /* definition, 5 protos (1 unspecified); */
 void func_8009CFE4(s32);                                        /* definition, 0 protos (0 unspecified); */

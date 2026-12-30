@@ -9,6 +9,6 @@
 short func_8009C174(void) {
     short *p;
     p = 0;
-    osRecvMesg(&D_80146C10, &p, 1);
+    osRecvMesg(&gameRenderMsgQueue, &p, 1);
     return *p;
 }

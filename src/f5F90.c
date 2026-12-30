@@ -2,9 +2,9 @@
 #include "structs.h"
 #include "globals.h"
 #include "prototypes.h"
-void func_8009B578_func_8009B390(char*);
-void func_8009B75C_func_8009B390(char*);
-void func_8009B8E0_func_8009B390(char*);
+void gameSchedEventThread_func_8009B390(char*);
+void gameSchedAudioTaskThread_func_8009B390(char*);
+void gameSchedGfxTaskThread_func_8009B390(char*);
 void osCreateMesgQueue_func_8009B390(char*,s32,s32);
 void osCreateViManager_func_8009B390(s32);
 void osViSetMode_func_8009B390(char*);
@@ -13,23 +13,23 @@ void osViSetEvent_func_8009B390(s32, s32, s32);
 void osSetEventMesg_func_8009B390(s32, s32, s32);
 void osCreateThread_func_8009B390(Struct_D_8013431C*,s32,s32,s32,s32,s32);
 void osStartThread_func_8009B390(Struct_D_80134320*);
-void func_8009B70C_func_8009B578(char*,s32);
+void gameSchedNotifyClients_func_8009B578(char*,s32);
 s32 osRecvMesg_func_8009B578(Struct_D_80129F40*,s32*,s32);
 s32 osSetIntMask_func_8009B634();
 s32 osSetIntMask_func_8009B684();
 s32 osSendMesg_func_8009B70C(char*,void*,s32);
-void func_8009BA34_func_8009B8E0(char*,char*);
+void gameSchedWaitFramebufferFree_func_8009B8E0(char*,char*);
 s32 osRecvMesg_func_8009B8E0(Struct_D_80129F40*,s32*,s32);
 void osViBlack_func_8009B8E0(u8);
 s32 osSendMesg_func_8009B8E0(char*,void*,s32);
 void osSpTaskLoad_func_8009B8E0(char*);
 void osSpTaskStartGo_func_8009B8E0(s32);
 void osViSwapBuffer_func_8009B8E0(s32);
-s32 func_8009B634_func_8009BA34(char*,Gfx*,s32);
-void func_8009B684_func_8009BA34(char*,char*);
+s32 gameSchedAddClient_func_8009BA34(char*,Gfx*,s32);
+void gameSchedRemoveClient_func_8009BA34(char*,char*);
 s32 osRecvMesg_func_8009BA34(Struct_D_80129F40*,s32*,s32);
 void osViSetEvent_func_8009BAEC(s32, s32, s32);
-void func_8009BAEC_func_8009BB2C(s32);
+void gameSchedSetRetracePeriod_func_8009BB2C(s32);
 void osViSetSpecialFeatures_func_8009BB2C(s32);
 void osViSetMode_func_8009BB2C(char*);
 void osViSetXScale_func_8009BB2C(f32);
@@ -50,7 +50,7 @@ void osViSetYScale_func_8009BB2C(f32);
 
 
 
-void func_8009B390(char *a, unsigned char arg1, unsigned char arg2) {
+void gameSchedCreate(char *a, unsigned char arg1, unsigned char arg2) {
     (*((s32*)((char*)(a)+0x66C))) = 0;
     (*((s32*)((char*)(a)+0x670))) = 0;
     (*((s32*)((char*)(a)+0x674))) = 0;
@@ -71,43 +71,43 @@ void func_8009B390(char *a, unsigned char arg1, unsigned char arg2) {
     osSetEventMesg_func_8009B390(4, ((char*)((char*)(a)+0xAC)), 0x29B);
     osSetEventMesg_func_8009B390(9, ((char*)((char*)(a)+0xE4)), 0x29C);
     osSetEventMesg_func_8009B390(14, ((char*)((char*)(a)+0x74)), 0x29D);
-    osCreateThread_func_8009B390(((char*)((char*)(a)+0x158)), 0x13, func_8009B578_func_8009B390, a, D_80142C10, 0x78);
+    osCreateThread_func_8009B390(((char*)((char*)(a)+0x158)), 0x13, gameSchedEventThread_func_8009B390, a, D_80142C10, 0x78);
     osStartThread_func_8009B390(((char*)((char*)(a)+0x158)));
-    osCreateThread_func_8009B390(((char*)((char*)(a)+0x308)), 0x12, func_8009B75C_func_8009B390, a, D_80144C10, 0x6E);
+    osCreateThread_func_8009B390(((char*)((char*)(a)+0x308)), 0x12, gameSchedAudioTaskThread_func_8009B390, a, D_80144C10, 0x6E);
     osStartThread_func_8009B390(((char*)((char*)(a)+0x308)));
-    osCreateThread_func_8009B390(((char*)((char*)(a)+0x4B8)), 0x11, func_8009B8E0_func_8009B390, a, ((char*)&D_80146C10), 0x64);
+    osCreateThread_func_8009B390(((char*)((char*)(a)+0x4B8)), 0x11, gameSchedGfxTaskThread_func_8009B390, a, ((char*)&gameRenderMsgQueue), 0x64);
     osStartThread_func_8009B390(((char*)((char*)(a)+0x4B8)));
 }
 
 /* Converted wave177 w1 tranche 7: local typedefs/externs replaced by
    shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
-int func_8009B568(int arg0) {
-    return arg0 + 4;
+int gameSchedAudioCmdQueue(int arg0) {
+    return arg0 + 4; /* &sched->audioCmdQueue */
 }
 
 /* Converted wave177 w1 tranche 7: local typedefs/externs replaced by
    shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
-void *func_8009B570(void *a0) { return (char *)a0 + 0x3C; }
+void *gameSchedGfxCmdQueue(void *a0) { return (char *)a0 + 0x3C; /* &sched->gfxCmdQueue */ }
 
 /* Converted wave175 w1 tranche 5: local typedefs/externs replaced by
    shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
 
 
-void func_8009B578(char *a0) {
+void gameSchedEventThread(char *a0) {
     int x;
     x = 0;
     while (1) {
-        osRecvMesg_func_8009B578(a0 + 0x74, &x, 1);
-        D_80123110++;
+        osRecvMesg_func_8009B578(a0 + 0x74, &x, 1); /* &sched->retraceQueue */
+        gameSchedEventCount++;
         switch (x) {
         case 0x29A:
-            func_8009B70C_func_8009B578(a0, a0);
+            gameSchedNotifyClients_func_8009B578(a0, a0); /* &sched->retraceMsgType */
             break;
         case 0x29D:
-            func_8009B70C_func_8009B578(a0, a0 + 2);
+            gameSchedNotifyClients_func_8009B578(a0, a0 + 2); /* &sched->eventMsgType */
             break;
         }
     }
@@ -118,12 +118,12 @@ void func_8009B578(char *a0) {
    byte-offset exception views. Local prototypes kept. */
 
 
-int func_8009B634(char *a0, Gfx *a1, int a2) {
+int gameSchedAddClient(char *a0, Gfx *a1, int a2) {
     int x;
     x = osSetIntMask_func_8009B634(1);
-    (*((s32*)((char*)(a1)+0x4))) = a2;
-    (*((s32*)((char*)(a1)))) = (int)(*((Gfx**)((char*)(a0)+0x668)));
-    (*((Gfx**)((char*)(a0)+0x668))) = a1;
+    ((GameSchedClient*)a1)->queue = (void*)a2;
+    ((GameSchedClient*)a1)->next = ((GameScheduler*)a0)->clientList;
+    ((GameScheduler*)a0)->clientList = (GameSchedClient*)a1;
     return osSetIntMask_func_8009B634(x);
 }
 
@@ -132,24 +132,24 @@ int func_8009B634(char *a0, Gfx *a1, int a2) {
    byte-offset exception views. Local prototypes kept. */
 
 
-void func_8009B684(char *arg0, char *arg1) {
+void gameSchedRemoveClient(char *arg0, char *arg1) {
     char *cur;
     char *prev;
     int v;
-    cur = (*((char**)((char*)(arg0)+0x668)));
+    cur = (char*)((GameScheduler*)arg0)->clientList;
     prev = 0;
     v = osSetIntMask_func_8009B684(1);
     while (cur != 0) {
         if (cur == arg1) {
             if (prev != 0) {
-                (*((char**)((char*)(prev)))) = (*((char**)((char*)(arg1))));
+                ((GameSchedClient*)prev)->next = ((GameSchedClient*)arg1)->next;
             } else {
-                (*((char**)((char*)(arg0)+0x668))) = (*((char**)((char*)(arg1))));
+                ((GameScheduler*)arg0)->clientList = ((GameSchedClient*)arg1)->next;
             }
             break;
         }
         prev = cur;
-        cur = (*((char**)((char*)(cur))));
+        cur = (char*)((GameSchedClient*)cur)->next;
     }
     osSetIntMask_func_8009B684(v);
 }
@@ -159,12 +159,12 @@ void func_8009B684(char *arg0, char *arg1) {
    byte-offset exception views. Local prototypes kept. */
 
 
-void func_8009B70C(char *a0, int a1) {
+void gameSchedNotifyClients(char *a0, int a1) {
     char *s0;
-    s0 = (*((char**)((char*)(a0)+0x668)));
+    s0 = (char*)((GameScheduler*)a0)->clientList;
     while (s0 != 0) {
-        osSendMesg_func_8009B70C((*((void**)((char*)(s0)+0x4))), a1, 0);
-        s0 = (*((char**)((char*)(s0))));
+        osSendMesg_func_8009B70C(((GameSchedClient*)s0)->queue, a1, 0);
+        s0 = (char*)((GameSchedClient*)s0)->next;
     }
 }
 
@@ -179,7 +179,7 @@ void osSpTaskYield_func_8009B75C(void);
 s32 osSpTaskYielded_func_8009B75C(void *);
 void osSpTaskLoad_func_8009B75C(void *);
 void osSpTaskStartGo_func_8009B75C(void *);
-void func_8009B75C_func_8009B75C(char *obj) {
+void gameSchedAudioTaskThread_func_8009B75C(char *obj) {
     char *sp54;
     char *sp50;
     s32 state;
@@ -226,12 +226,12 @@ void func_8009B75C_func_8009B75C(char *obj) {
  
   
  
-void func_8009B8E0(char *arg0) {
+void gameSchedGfxTaskThread(char *arg0) {
     void *sp44; char *sp40;
     sp44 = 0; sp40 = 0;
     while (1) {
         osRecvMesg_func_8009B8E0(((char*)((char*)(arg0)+0x3C)), &sp40, 1);
-        func_8009BA34_func_8009B8E0(arg0, sp40);
+        gameSchedWaitFramebufferFree_func_8009B8E0(arg0, sp40);
         if ((*((s32*)((char*)(arg0)+0x670))) != 0) {
             (*((char**)((char*)(arg0)+0x674))) = sp40;
             osRecvMesg_func_8009B8E0(((char*)((char*)(arg0)+0x11C)), (char **)&sp44, 1);
@@ -258,16 +258,16 @@ void func_8009B8E0(char *arg0) {
 
 
 
-void func_8009BA34(char *arg0, char *arg1) {
+void gameSchedWaitFramebufferFree(char *arg0, char *arg1) {
     int sp44;
     char sp3C[8];
     int x;
     sp44 = 0;
     x = (*((s32*)((char*)(arg1)+0xC)));
     while (osViGetCurrentFramebuffer() == x || osViGetNextFramebuffer() == x) {
-        func_8009B634_func_8009BA34(arg0, &sp3C, arg0 + 0x11C);
+        gameSchedAddClient_func_8009BA34(arg0, &sp3C, arg0 + 0x11C);
         osRecvMesg_func_8009BA34(arg0 + 0x11C, &sp44, 1);
-        func_8009B684_func_8009BA34(arg0, &sp3C);
+        gameSchedRemoveClient_func_8009BA34(arg0, &sp3C);
     }
 }
 
@@ -275,12 +275,12 @@ void func_8009BA34(char *arg0, char *arg1) {
    shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
 
-void func_8009BAEC(int arg0) {
+void gameSchedSetRetracePeriod(int arg0) {
     if (arg0 == 0) {
         arg0 = 2;
     }
-    osViSetEvent_func_8009BAEC(&D_801405F4, 0x29A, arg0);
-    D_801295B0 = arg0;
+    osViSetEvent_func_8009BAEC(&gameSchedRetraceQueue, 0x29A, arg0);
+    gameRetracePeriod = arg0;
 }
 
 /* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
@@ -301,8 +301,8 @@ void gameSetVideoMode(int arg0, int arg1, float arg2, float arg3) {
     if (arg0 != 0) {
         if (osViGetCurrentMode() != 11) {
             gameHiResMode = 1;
-            ((s32*)&D_80123120)[0] = 0x802D4000;
-            ((s32*)&D_80123120)[1] = 0x8036A000;
+            ((s32*)&gameFramebuffers)[0] = 0x802D4000;
+            ((s32*)&gameFramebuffers)[1] = 0x8036A000;
             gameScreenWidth = ((s32*)&gameScissorRight)[0] = 0x280;
             gameScreenHeight = ((s32*)&gameScissorBottom)[0] = 0x1E0;
             if (osTvType_func_8009BB2C == 1) {
@@ -315,8 +315,8 @@ void gameSetVideoMode(int arg0, int arg1, float arg2, float arg3) {
     } else {
         if (osViGetCurrentMode() != 2) {
             gameHiResMode = 0;
-            ((s32*)&D_80123120)[0] = 0x803B5000;
-            ((s32*)&D_80123120)[1] = 0x803DA800;
+            ((s32*)&gameFramebuffers)[0] = 0x803B5000;
+            ((s32*)&gameFramebuffers)[1] = 0x803DA800;
             gameScreenWidth = ((s32*)&gameScissorRight)[0] = 0x140;
             gameScreenHeight = ((s32*)&gameScissorBottom)[0] = 0xF0;
             if (osTvType_func_8009BB2C == 1) {
@@ -329,5 +329,5 @@ void gameSetVideoMode(int arg0, int arg1, float arg2, float arg3) {
     }
     osViSetXScale_func_8009BB2C(arg2);
     osViSetYScale_func_8009BB2C(arg3);
-    func_8009BAEC_func_8009BB2C(arg1);
+    gameSchedSetRetracePeriod_func_8009BB2C(arg1);
 }

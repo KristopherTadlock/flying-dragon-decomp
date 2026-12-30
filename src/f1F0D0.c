@@ -1237,7 +1237,7 @@ void func_800B7DFC(int arg0) {
  * Best known diff: none recorded.
  * No prototype in prototypes.h. D_8020B780 header struct
  * array and D_8020BBDC header struct cast to char*;
- * D_8012B9E8/D_8012C0E0 header u16* arrays; D_80208290
+ * D_8012B9E8/D_8012C0E0 header u16* arrays; gameTextLayer0
  * absent from globals.h, local extern.
  * Builds a glyph line for string index at x = 8: prefills
  * min(count, 15) slots with 0xFFFA and a 0xFFFC terminator,
@@ -1249,12 +1249,12 @@ void func_800B7DFC(int arg0) {
  * to 0xDF/0xDE/0xE2/0xDB/0xDC/0xE0. When at least 16
  * glyphs were copied, pads with 0xFFF9 up to slot 28 and
  * terminates with 0xFFFC. ORs 0x5000 into the first count
- * slots and draws with gameDrawGlyphStream(&D_80208290, 8,
+ * slots and draws with gameDrawGlyphStream(&gameTextLayer0, 8,
  * 8, buf).
  */
 
 #ifdef NON_MATCHING
-extern s32 D_80208290;
+extern s32 gameTextLayer0;
 
 void func_800B81E0(s32 index, s32 count) {
     u16 buf[0x26];
@@ -1310,7 +1310,7 @@ void func_800B81E0(s32 index, s32 count) {
     for (i = 0; i < count; i++) {
         buf[i] |= 0x5000;
     }
-    gameDrawGlyphStream(&D_80208290, 8, 8, buf);
+    gameDrawGlyphStream(&gameTextLayer0, 8, 8, buf);
 }
 #else
 #pragma GLOBAL_ASM("asm/nonmatchings/f1F0D0/func_800B81E0.s")

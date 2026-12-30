@@ -5,6 +5,6 @@
 #include "globals.h"
 #include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
-int func_8009B568(int arg0) {
-    return arg0 + 4;
+int gameSchedAudioCmdQueue(int arg0) {
+    return arg0 + 4; /* &sched->audioCmdQueue */
 }

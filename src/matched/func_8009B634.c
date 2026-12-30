@@ -7,11 +7,11 @@
 #include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
 
-int func_8009B634(char *a0, Gfx *a1, int a2) {
+int gameSchedAddClient(char *a0, Gfx *a1, int a2) {
     int x;
     x = osSetIntMask(1);
-    (*((s32*)((char*)(a1)+0x4))) = a2;
-    (*((s32*)((char*)(a1)))) = (int)(*((Gfx**)((char*)(a0)+0x668)));
-    (*((Gfx**)((char*)(a0)+0x668))) = a1;
+    ((GameSchedClient*)a1)->queue = (void*)a2;
+    ((GameSchedClient*)a1)->next = ((GameScheduler*)a0)->clientList;
+    ((GameScheduler*)a0)->clientList = (GameSchedClient*)a1;
     return osSetIntMask(x);
 }

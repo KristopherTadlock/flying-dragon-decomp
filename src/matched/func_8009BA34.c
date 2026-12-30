@@ -11,15 +11,15 @@
 
 
 
-void func_8009BA34(char *arg0, char *arg1) {
+void gameSchedWaitFramebufferFree(char *arg0, char *arg1) {
     int sp44;
     char sp3C[8];
     int x;
     sp44 = 0;
     x = (*((s32*)((char*)(arg1)+0xC)));
     while (osViGetCurrentFramebuffer() == x || osViGetNextFramebuffer() == x) {
-        func_8009B634(arg0, &sp3C, arg0 + 0x11C);
+        gameSchedAddClient(arg0, &sp3C, arg0 + 0x11C);
         osRecvMesg(arg0 + 0x11C, &sp44, 1);
-        func_8009B684(arg0, &sp3C);
+        gameSchedRemoveClient(arg0, &sp3C);
     }
 }

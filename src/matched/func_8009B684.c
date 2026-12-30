@@ -7,24 +7,24 @@
 #include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
 
-void func_8009B684(char *arg0, char *arg1) {
+void gameSchedRemoveClient(char *arg0, char *arg1) {
     char *cur;
     char *prev;
     int v;
-    cur = (*((char**)((char*)(arg0)+0x668)));
+    cur = (char*)((GameScheduler*)arg0)->clientList;
     prev = 0;
     v = osSetIntMask(1);
     while (cur != 0) {
         if (cur == arg1) {
             if (prev != 0) {
-                (*((char**)((char*)(prev)))) = (*((char**)((char*)(arg1))));
+                ((GameSchedClient*)prev)->next = ((GameSchedClient*)arg1)->next;
             } else {
-                (*((char**)((char*)(arg0)+0x668))) = (*((char**)((char*)(arg1))));
+                ((GameScheduler*)arg0)->clientList = ((GameSchedClient*)arg1)->next;
             }
             break;
         }
         prev = cur;
-        cur = (*((char**)((char*)(cur))));
+        cur = (char*)((GameSchedClient*)cur)->next;
     }
     osSetIntMask(v);
 }

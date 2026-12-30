@@ -12,7 +12,7 @@ void osSpTaskYield(void);
 s32 osSpTaskYielded(void *);
 void osSpTaskLoad(void *);
 void osSpTaskStartGo(void *);
-void func_8009B75C(char *obj) {
+void gameSchedAudioTaskThread(char *obj) {
     char *sp54;
     char *sp50;
     s32 state;

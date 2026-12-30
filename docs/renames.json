@@ -370,7 +370,21 @@
     "func_8009746C": "gameComputeLightDirection",
     "func_800A4400": "gameClampAddU8",
     "func_800A4440": "gameUpdateLights",
-    "func_80098708": "gameMoveTowardFGated"
+    "func_80098708": "gameMoveTowardFGated",
+    "func_8009B390": "gameSchedCreate",
+    "func_8009B568": "gameSchedAudioCmdQueue",
+    "func_8009B570": "gameSchedGfxCmdQueue",
+    "func_8009B578": "gameSchedEventThread",
+    "func_8009B634": "gameSchedAddClient",
+    "func_8009B684": "gameSchedRemoveClient",
+    "func_8009B70C": "gameSchedNotifyClients",
+    "func_8009B75C": "gameSchedAudioTaskThread",
+    "func_8009B8E0": "gameSchedGfxTaskThread",
+    "func_8009BA34": "gameSchedWaitFramebufferFree",
+    "func_8009BAEC": "gameSchedSetRetracePeriod",
+    "func_8009BD00": "gameRenderThread",
+    "func_8009C120": "gameStartRenderThread",
+    "func_8009C1A8": "gameSubmitGfxTask"
   },
   "globals": {
     "D_80000300": "osTvType",
@@ -457,6 +471,20 @@
     "D_8013F590": "gameFadeCounter",
     "D_8013F594": "gameFadeDuration",
     "D_8013F598": "gameFadeColorIndex",
-    "D_801696C8": "gameGfxPtr"
+    "D_801696C8": "gameGfxPtr",
+    "D_80140580": "gameScheduler",
+    "D_801405F4": "gameSchedRetraceQueue",
+    "D_801295B0": "gameRetracePeriod",
+    "D_80123110": "gameSchedEventCount",
+    "D_80123120": "gameFramebuffers",
+    "D_80123128": "gameFramebufferIndex",
+    "D_80146C10": "gameRenderMsgQueue",
+    "D_80146C50": "gameRenderThreadStruct",
+    "D_80146E00": "gameGfxCmdQueue",
+    "D_801696CC": "gameGfxBufferIndex",
+    "D_80148E08": "gameGfxTaskStructs",
+    "D_801490C8": "gameGfxBuffers",
+    "D_8013F9B0": "gameFrameMsgQueue",
+    "D_80181D98": "gameDmaMsgQueue"
   }
 }

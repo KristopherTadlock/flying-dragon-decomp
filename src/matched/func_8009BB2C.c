@@ -20,8 +20,8 @@ void gameSetVideoMode(int arg0, int arg1, float arg2, float arg3) {
     if (arg0 != 0) {
         if (osViGetCurrentMode() != 11) {
             gameHiResMode = 1;
-            ((s32*)&D_80123120)[0] = 0x802D4000;
-            ((s32*)&D_80123120)[1] = 0x8036A000;
+            ((s32*)&gameFramebuffers)[0] = 0x802D4000;
+            ((s32*)&gameFramebuffers)[1] = 0x8036A000;
             gameScreenWidth = ((s32*)&gameScissorRight)[0] = 0x280;
             gameScreenHeight = ((s32*)&gameScissorBottom)[0] = 0x1E0;
             if (osTvType == 1) {
@@ -34,8 +34,8 @@ void gameSetVideoMode(int arg0, int arg1, float arg2, float arg3) {
     } else {
         if (osViGetCurrentMode() != 2) {
             gameHiResMode = 0;
-            ((s32*)&D_80123120)[0] = 0x803B5000;
-            ((s32*)&D_80123120)[1] = 0x803DA800;
+            ((s32*)&gameFramebuffers)[0] = 0x803B5000;
+            ((s32*)&gameFramebuffers)[1] = 0x803DA800;
             gameScreenWidth = ((s32*)&gameScissorRight)[0] = 0x140;
             gameScreenHeight = ((s32*)&gameScissorBottom)[0] = 0xF0;
             if (osTvType == 1) {
@@ -48,5 +48,5 @@ void gameSetVideoMode(int arg0, int arg1, float arg2, float arg3) {
     }
     osViSetXScale(arg2);
     osViSetYScale(arg3);
-    func_8009BAEC(arg1);
+    gameSchedSetRetracePeriod(arg1);
 }
