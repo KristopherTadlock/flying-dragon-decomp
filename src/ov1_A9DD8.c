@@ -138,7 +138,43 @@ void func_803180F0(void) {
 
 #pragma GLOBAL_ASM("asm/nonmatchings/ov1_A9DD8/func_80318A6C.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/ov1_A9DD8/func_80318F28.s")
+      typedef signed long long s64_func_80318F28; typedef unsigned long long u64_func_80318F28;  
+typedef struct Struct_D_80122450_func_80318F28 {
+    s16 unk0;                         /* +0x0 */
+    s16 unk2;                         /* +0x2 */
+    s16 unk4;                         /* +0x4 */
+    s16 unk6;                         /* +0x6 */
+    s16 unk8;                         /* +0x8 */
+    s16 unkA;                         /* +0xA */
+    u8 unkC;                          /* +0xC */
+    u8 unkD;                          /* +0xD */
+    u8 unkE;                          /* +0xE */
+    u8 unkF;                          /* +0xF */
+} Struct_D_80122450_func_80318F28;
+extern Struct_D_80122450_func_80318F28 gameScreenOverlay_func_80318F28;
+void gameWaitFrames_func_80318F28(s32);
+
+void func_80318F28(void) {
+    s32 i;
+    gameScreenOverlay_func_80318F28.unk0 = 0xFF;
+    gameScreenOverlay_func_80318F28.unk2 = 0;
+    gameScreenOverlay_func_80318F28.unk4 = 0;
+    gameScreenOverlay_func_80318F28.unk6 = 0;
+    gameScreenOverlay_func_80318F28.unk8 = 0x140;
+    gameScreenOverlay_func_80318F28.unkA = 0xF0;
+    gameScreenOverlay_func_80318F28.unkC = gameScreenOverlay_func_80318F28.unkD = gameScreenOverlay_func_80318F28.unkE = gameScreenOverlay_func_80318F28.unkF = 0;
+    i = 0;
+    do {
+        gameScreenOverlay_func_80318F28.unkC = gameScreenOverlay_func_80318F28.unkD = gameScreenOverlay_func_80318F28.unkE = gameScreenOverlay_func_80318F28.unkF = i;
+        gameWaitFrames_func_80318F28(0);
+        i += 0x40;
+        if (i < 0xC0) continue;
+        break;
+    } while (1);
+    gameScreenOverlay_func_80318F28.unkC = gameScreenOverlay_func_80318F28.unkD = gameScreenOverlay_func_80318F28.unkE = gameScreenOverlay_func_80318F28.unkF = 0xFF;
+    gameWaitFrames_func_80318F28(0);
+    gameScreenOverlay_func_80318F28.unk0 = 0;
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/ov1_A9DD8/func_80318FD4.s")
 
