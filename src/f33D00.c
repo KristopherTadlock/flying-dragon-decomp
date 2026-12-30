@@ -7,30 +7,30 @@ s32 func_800C9100_func_800C9148();
 void gameWriteMatchEventEffectSpawn_func_800C9654(u16,u16,u16,char*,s32,s32,s32,f32,s32,s32);
 void gameWriteMatchEventEffectSpawn_func_800C9730(u16,u16,u16,char*,s32,s32,s32,f32,s32,s32);
 s32 func_800C9654_func_800C97D8();
-s32 func_800C9730_func_800C97F8(char*,s32);
-s32 func_800C9730_func_800C9818(char*,s32);
-s32 func_800C9730_func_800C9838(char*,s32);
+s32 gameStepEffectObjectHeadingWithSpawnId_func_800C97F8(char*,s32);
+s32 gameStepEffectObjectHeadingWithSpawnId_func_800C9818(char*,s32);
+s32 gameStepEffectObjectHeadingWithSpawnId_func_800C9838(char*,s32);
 s32 func_800C9654_func_800C9858();
-s32 func_800C9730_func_800C98B8(char*,s32);
-s32 func_800C9730_func_800C98D8(char*,s32);
+s32 gameStepEffectObjectHeadingWithSpawnId_func_800C98B8(char*,s32);
+s32 gameStepEffectObjectHeadingWithSpawnId_func_800C98D8(char*,s32);
 s32 func_800C9654_func_800C98F8();
 s32 func_800C9654_func_800C9918();
 void gameSpawnEffectWithMatchEventLog_func_800C9918(u16, u16, u16, s32, s32, s32, s32, f32, s32, s32);
 s32 func_800C9490_func_800C9A08(char*,s32,s32,s32,s32);
 s32 func_800C9490_func_800C9A38(char*,s32,s32,s32,s32);
-s32 func_800C9730_func_800C9A68(char*,s32);
+s32 gameStepEffectObjectHeadingWithSpawnId_func_800C9A68(char*,s32);
 s32 func_800C9490_func_800C9A88(char*,s32,s32,s32,s32);
 s32 func_800C9490_func_800C9AB8(char*,s32,s32,s32,s32);
 s32 gamePlaySound_func_800C9AE8();
 void gameWriteMatchEventEffectSpawn_func_800C9AE8(u16,u16,u16,char*,s32,s32,s32,f32,s32,s32);
 void gameSpawnTrackedEffect_func_800C9AE8(Struct_800C8CD8A*, s32, u16, s16, s16, s16, Struct_800C8CD8S16*);
-s32 func_800C9730_func_800C9C28(char*,s32);
+s32 gameStepEffectObjectHeadingWithSpawnId_func_800C9C28(char*,s32);
 s32 func_800C9700_func_800C9C48(char*);
 s32 func_800C9654_func_800C9C68();
 s32 func_800C9490_func_800C9D5C(char*,s32,s32,s32,s32);
-s32 func_800C9730_func_800C9DE4(char*,s32);
+s32 gameStepEffectObjectHeadingWithSpawnId_func_800C9DE4(char*,s32);
 s32 func_800C9490_func_800C9E04(char*,s32,s32,s32,s32);
-s32 func_800C9730_func_800C9E34(char*,s32);
+s32 gameStepEffectObjectHeadingWithSpawnId_func_800C9E34(char*,s32);
 void gameSpawnTrackedEffect_func_800C9E34(Struct_800C8CD8A*, s32, u16, s16, s16, s16, Struct_800C8CD8S16*);
 
 /* Converted wave179 w1 tranche 9: local struct/extern views replaced
@@ -70,7 +70,7 @@ int func_800C9180(int arg0) {
    by shared headers; unanchored/named fields via canonical unkXX or
    byte-offset exception views. Local prototypes kept. */
 
-int func_800C918C(char *arg0) {
+int gameCopyCharacterIdBytesToEffectObject(char *arg0) {
     int i;
     int *p;
     unsigned char *src;
@@ -205,14 +205,14 @@ s32 func_800C920C(char *rec) {
    by shared headers; unanchored/named fields via canonical unkXX or
    byte-offset exception views. Local prototypes kept. */
 
-void func_800CA190_func_800C93D0();
-int func_800C93D0_func_800C93D0(char *a0) {
+void gameComputeEffectPositionFromFighter_func_800C93D0();
+int gameOffsetEffectObjectXZFromFighter_func_800C93D0(char *a0) {
     char in[16];
     char out[16];
     (*((f32*)((char*)(&(in))))) = 15.0f;
     (*((f32*)((char*)(&(in))+0x8))) = 0.0f;
     (*((f32*)((char*)(&(in))+0x4))) = 0.0f;
-    func_800CA190_func_800C93D0((*((s32*)((char*)(a0)+0x70))), &in, &out, (*((s32*)((char*)(a0)+0x20))));
+    gameComputeEffectPositionFromFighter_func_800C93D0((*((s32*)((char*)(a0)+0x70))), &in, &out, (*((s32*)((char*)(a0)+0x20))));
     (*((f32*)((char*)(a0)+0x34))) = (*((f32*)((char*)(&(out)))));
     (*((f32*)((char*)(a0)+0x3C))) = (*((f32*)((char*)(&(out))+0x8)));
     return 1;
@@ -240,7 +240,7 @@ int func_800C947C(unsigned short *a0) { *a0 &= ~2; return 1; }
 
 void gameSpawnEffectWithMatchEventLog_func_800C9490(int,int,int,int,int,int,void*,float,int,int);
 void gameWriteMatchEventEffectSpawn_func_800C9490(unsigned short,unsigned short,int,int,int,int,int,float,int,int);
-int func_800C9FE8_func_800C9490();
+int gameAdvanceEffectObjectAlongHeading_func_800C9490();
 
 int func_800C9490_func_800C9490(char *arg0, int arg1, int arg2, int arg3, int arg4) {
     char *v1;
@@ -277,7 +277,7 @@ int func_800C9490_func_800C9490(char *arg0, int arg1, int arg2, int arg3, int ar
             }
         }
     }
-    if (func_800C9FE8_func_800C9490(arg0) == 0 || ((*((u16*)((char*)(arg0)))) & 0x5000) != 0) {
+    if (gameAdvanceEffectObjectAlongHeading_func_800C9490(arg0) == 0 || ((*((u16*)((char*)(arg0)))) & 0x5000) != 0) {
         (*((u16*)((char*)(v1)+0x14))) = 0xFFFF;
         (*((u16*)((char*)(arg0)))) |= 0x1000;
         if (gameMatchPlaybackState == 0) {
@@ -323,9 +323,9 @@ int func_800C9700(char *arg0) {
 
  
 
-s32 func_800C9730(char *arg0, s32 arg1) {
+s32 gameStepEffectObjectHeadingWithSpawnId(char *arg0, s32 arg1) {
     (*((s32*)((char*)(arg0)+0x40))) = arg1;
-    if (func_800C9FE8(arg0, arg1) == 0 || ((*((u16*)((char*)(arg0)))) & 0x5000) != 0) {
+    if (gameAdvanceEffectObjectAlongHeading(arg0, arg1) == 0 || ((*((u16*)((char*)(arg0)))) & 0x5000) != 0) {
         (*((u16*)((char*)(arg0)))) |= 0x1000;
         (*((u16*)((char*)((*((char**)((char*)(arg0)+0x74))))+0x14))) = 0xFFFF;
         if (gameMatchPlaybackState == 0)
@@ -348,20 +348,20 @@ int func_800C97D8(void *arg0) {
 
 
 int func_800C97F8(int arg0) {
-    return func_800C9730_func_800C97F8(arg0, 100);
+    return gameStepEffectObjectHeadingWithSpawnId_func_800C97F8(arg0, 100);
 }
 
 /* Converted wave179 w1 tranche 9: local typedefs/externs replaced by
    shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
 
-int func_800C9818(int a) { return func_800C9730_func_800C9818(a, 0x75); }
+int func_800C9818(int a) { return gameStepEffectObjectHeadingWithSpawnId_func_800C9818(a, 0x75); }
 
 /* Converted wave179 w1 tranche 9: local typedefs/externs replaced by
    shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
 
-void func_800C9838(void *arg0) { func_800C9730_func_800C9838(arg0, 0x7B); }
+void func_800C9838(void *arg0) { gameStepEffectObjectHeadingWithSpawnId_func_800C9838(arg0, 0x7B); }
 
 /* Converted wave179 w1 tranche 9: local struct/extern views replaced
    by shared headers; unanchored/named fields via canonical unkXX or
@@ -384,14 +384,14 @@ void func_800C9858(char *a) {
 
 
 void func_800C98B8(int arg0) {
-    func_800C9730_func_800C98B8(arg0, 100);
+    gameStepEffectObjectHeadingWithSpawnId_func_800C98B8(arg0, 100);
 }
 
 /* Converted wave179 w1 tranche 9: local typedefs/externs replaced by
    shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
 
-int func_800C98D8(int a0) { return func_800C9730_func_800C98D8(a0, 0x8B); }
+int func_800C98D8(int a0) { return gameStepEffectObjectHeadingWithSpawnId_func_800C98D8(a0, 0x8B); }
 
 /* Converted wave179 w1 tranche 9: local typedefs/externs replaced by
    shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
@@ -455,7 +455,7 @@ int func_800C9A38(int a) { return func_800C9490_func_800C9A38(a, 5, 0x7b, 3, 3);
 
 
 int func_800C9A68(int arg0) {
-    return func_800C9730_func_800C9A68(arg0, 10);
+    return gameStepEffectObjectHeadingWithSpawnId_func_800C9A68(arg0, 10);
 }
 
 /* Converted wave179 w1 tranche 9: local typedefs/externs replaced by
@@ -505,7 +505,7 @@ s32 func_800C9AE8(char*arg0){
    shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
 
-int func_800C9C28(int a) { return func_800C9730_func_800C9C28(a, 0); }
+int func_800C9C28(int a) { return gameStepEffectObjectHeadingWithSpawnId_func_800C9C28(a, 0); }
 
 /* Converted wave179 w1 tranche 9: local typedefs/externs replaced by
    shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
@@ -524,7 +524,7 @@ void func_800C9C68(void) {
 /* Converted wave181 w2 tranche 11: swap == operands p/q unk1E (beam swap==).
    Shared headers only; local prototypes kept. */
 
- int func_800C9C88(Struct_D_8020A7DC *a) { Struct_D_8016B470 *p; Struct_D_8016B470 *q; int i; if (func_800C9730(a, 0) != 0 && (*((u8*)((char*)((*((Struct_801224C0**)((char*)(a)+0x70))))+0x2C1))) == 0) { return 1; } q = (*((Struct_D_8016B470**)((char*)(a)+0x74))); i = 0; if (D_801224C0 == (*((Struct_801224C0**)((char*)(a)+0x70)))) { p = D_8020A7E0; } else { p = D_8020A7E4; } for (; i < 7; i++, p++) { if (p != q && (*((u16*)((char*)(p)+0x14))) != 0xFFFF && (*((u16*)((char*)(q)+0x1E))) == (*((u16*)((char*)(p)+0x1E)))) { break; } } if (i != 7) { (*((u16*)((char*)(p)+0x14))) = 0xFFFF; (*((u16*)((char*)((*((char**)((char*)(p)))))))) |= 0x1000; } (*((u16*)((char*)(q)+0x14))) = 0xFFFF; return 0; }
+ int func_800C9C88(Struct_D_8020A7DC *a) { Struct_D_8016B470 *p; Struct_D_8016B470 *q; int i; if (gameStepEffectObjectHeadingWithSpawnId(a, 0) != 0 && (*((u8*)((char*)((*((Struct_801224C0**)((char*)(a)+0x70))))+0x2C1))) == 0) { return 1; } q = (*((Struct_D_8016B470**)((char*)(a)+0x74))); i = 0; if (D_801224C0 == (*((Struct_801224C0**)((char*)(a)+0x70)))) { p = D_8020A7E0; } else { p = D_8020A7E4; } for (; i < 7; i++, p++) { if (p != q && (*((u16*)((char*)(p)+0x14))) != 0xFFFF && (*((u16*)((char*)(q)+0x1E))) == (*((u16*)((char*)(p)+0x1E)))) { break; } } if (i != 7) { (*((u16*)((char*)(p)+0x14))) = 0xFFFF; (*((u16*)((char*)((*((char**)((char*)(p)))))))) |= 0x1000; } (*((u16*)((char*)(q)+0x14))) = 0xFFFF; return 0; }
 
 /* Converted wave179 w1 tranche 9: local struct/extern views replaced
    by shared headers; unanchored/named fields via canonical unkXX or
@@ -552,7 +552,7 @@ int func_800C9D5C(char *arg0) {
    shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
 
-int func_800C9DE4(int a0) { return func_800C9730_func_800C9DE4(a0, 0xA); }
+int func_800C9DE4(int a0) { return gameStepEffectObjectHeadingWithSpawnId_func_800C9DE4(a0, 0xA); }
 
 /* Converted wave179 w1 tranche 9: local typedefs/externs replaced by
    shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
@@ -572,7 +572,7 @@ void func_800C9E34(char *a) {
     if ((*((f32*)((char*)(a)+0x38))) < 0.0f) {
         gameSpawnTrackedEffect_func_800C9E34(a, 0x25, 0, 0x96, 6, 16, D_80135C10);
     }
-    func_800C9730_func_800C9E34(a, 10);
+    gameStepEffectObjectHeadingWithSpawnId_func_800C9E34(a, 10);
 }
 
 /* Converted wave179 w1 tranche 9: local struct/extern views replaced

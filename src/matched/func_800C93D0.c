@@ -5,14 +5,14 @@
 #include "structs.h"
 #include "globals.h"
 
-void func_800CA190();
-int func_800C93D0(char *a0) {
+void gameComputeEffectPositionFromFighter();
+int gameOffsetEffectObjectXZFromFighter(char *a0) {
     char in[16];
     char out[16];
     (*((f32*)((char*)(&(in))))) = 15.0f;
     (*((f32*)((char*)(&(in))+0x8))) = 0.0f;
     (*((f32*)((char*)(&(in))+0x4))) = 0.0f;
-    func_800CA190((*((s32*)((char*)(a0)+0x70))), &in, &out, (*((s32*)((char*)(a0)+0x20))));
+    gameComputeEffectPositionFromFighter((*((s32*)((char*)(a0)+0x70))), &in, &out, (*((s32*)((char*)(a0)+0x20))));
     (*((f32*)((char*)(a0)+0x34))) = (*((f32*)((char*)(&(out)))));
     (*((f32*)((char*)(a0)+0x3C))) = (*((f32*)((char*)(&(out))+0x8)));
     return 1;

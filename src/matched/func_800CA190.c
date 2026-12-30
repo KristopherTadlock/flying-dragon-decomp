@@ -6,7 +6,7 @@
 #include "globals.h"
 
 void gameAddYRotatedVectorOffset(int, Struct_D_8012C3C4 *, float, char *);
-void func_800CA190(char *arg0, int arg1, Struct_D_8012C3C4 *arg2, float arg3) {
+void gameComputeEffectPositionFromFighter(char *arg0, int arg1, Struct_D_8012C3C4 *arg2, float arg3) {
     if ((*((s32*)((char*)(arg0)+0x1D0))) & 0x10) {
         (*((f32*)((char*)(arg2)))) = (*((f32*)((char*)(arg0)+0x18)));
         (*((f32*)((char*)(arg2)+0x8))) = (*((f32*)((char*)(arg0)+0x20)));

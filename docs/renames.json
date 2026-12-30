@@ -452,7 +452,12 @@
     "func_800C7B80": "gameUpdateEffectRecordStream",
     "func_800C7F5C": "gameUpdateAllEffectObjectTransforms",
     "func_800C8CD8": "gameSpawnTrackedEffect",
-    "func_800C8EB0": "gameAddYRotatedVectorOffset"
+    "func_800C8EB0": "gameAddYRotatedVectorOffset",
+    "func_800C918C": "gameCopyCharacterIdBytesToEffectObject",
+    "func_800C93D0": "gameOffsetEffectObjectXZFromFighter",
+    "func_800C9730": "gameStepEffectObjectHeadingWithSpawnId",
+    "func_800C9FE8": "gameAdvanceEffectObjectAlongHeading",
+    "func_800CA190": "gameComputeEffectPositionFromFighter"
   },
   "globals": {
     "D_80000300": "osTvType",

@@ -20,14 +20,14 @@
  * extra = 0):
  *   0: arg8 == -1 sets arg8 = 0, arg9 = D_8013FB3C.
  *      Else arg8 = 0 and, if arg9 != 0: arg9 ==
- *      D_8013FB3C runs func_800CA190(arg5, arg3, arg7)
+ *      D_8013FB3C runs gameComputeEffectPositionFromFighter(arg5, arg3, arg7)
  *      [arg7 in the a3 slot], else func_8011D3B8(arg9,
  *      buf) and, if arg3 != 0, gameAddYRotatedVectorOffset(arg3, buf,
  *      arg7), then arg9 = 0; both set arg3 = buf and the
  *      s32 at arg3+0xC is kept in a local the asm stores
  *      but never reads. arg9 == 0 leaves arg3 alone.
  *   0x2000, and 0x6000 with flags |= 0x4000 first: arg9
- *      == D_8013FB3C runs func_800CA190(arg5, arg3, buf,
+ *      == D_8013FB3C runs gameComputeEffectPositionFromFighter(arg5, arg3, buf,
  *      slot f32 +4) and arg3 = buf; else arg7 = 0.0f and
  *      arg9 = 0 if arg8 != 0.
  *   0x8000, and 0xC000 with flags |= 0x4000 first: flags
@@ -126,7 +126,7 @@ s32 gameSpawnEffect(s32 arg0, s32 arg1, u16 arg2, void *arg3, s32 arg4,
             arg8 = 0;
             if (arg9 != 0) {
                 if (arg9 == D_8013FB3C) {
-                    func_800CA190((char *)arg5, (s32)arg3,
+                    gameComputeEffectPositionFromFighter((char *)arg5, (s32)arg3,
                                   (Struct_D_8012C3C4 *)*(s32 *)&arg7, arg7);
                     unused = *(s32 *)((char *)arg3 + 0xC);
                 } else {
@@ -146,7 +146,7 @@ s32 gameSpawnEffect(s32 arg0, s32 arg1, u16 arg2, void *arg3, s32 arg4,
         /* fallthrough */
     case 0x2000:
         if (arg9 == D_8013FB3C) {
-            func_800CA190((char *)arg5, (s32)arg3,
+            gameComputeEffectPositionFromFighter((char *)arg5, (s32)arg3,
                           (Struct_D_8012C3C4 *)buf, *(f32 *)(slot + 4));
             arg3 = buf;
         } else {

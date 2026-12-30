@@ -7,5 +7,5 @@
 
 
 int func_800C9A68(int arg0) {
-    return func_800C9730(arg0, 10);
+    return gameStepEffectObjectHeadingWithSpawnId(arg0, 10);
 }

@@ -58,7 +58,7 @@ void gameUpdateEffectObjectTransform(char *arg0) {
             }
             gameAddYRotatedVectorOffset(&(((f32*)((char*)(arg0)+0x34))[0]), &(((f32*)((char*)(&(spB))))[0]), var_fv0);
         } else {
-            func_800CA190(spCC, &(((f32*)((char*)(arg0)+0x34))[0]), &(((f32*)((char*)(&(spB))))[0]), (*((f32*)((char*)(arg0)+0x20))));
+            gameComputeEffectPositionFromFighter(spCC, &(((f32*)((char*)(arg0)+0x34))[0]), &(((f32*)((char*)(&(spB))))[0]), (*((f32*)((char*)(arg0)+0x20))));
         }
         if (D_8013FB3C == (*((s32*)((char*)(temp_s1)+0x4)))) {
             func_8011DD88(temp_s1, (*((f32*)((char*)(&(spB))))) - (*((f32*)((char*)(arg0)+0x2C))), (*((f32*)((char*)(&(spB))+0x4))), (*((f32*)((char*)(&(spB))+0x8))) - (*((f32*)((char*)(arg0)+0x30))));

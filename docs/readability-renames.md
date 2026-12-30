@@ -1598,3 +1598,82 @@ byte-identical ROM
 (SHA-1 5472fe1dcaaacaecba8d1bed8eab4a2146e58665). Combined
 unchanged 1460/1884 C-matched (77.5%), 421096/864948 bytes
 (48.7%) + 39 asm-documented + 228 NON_MATCHING.
+
+## Wave208 tranche 24
+
+5 more functions renamed, no globals, same mechanism as
+wave184-207 (`docs/renames.json` is the map, now 458 functions +
+152 globals; inventory/registries/piece filenames keep address
+names). All names are descriptive `game*` names, not claimed
+original. Every name below is proven by the matched body or its
+matched/NON_MATCHING callers; no tentative names this tranche.
+Selection: the effect-object helper/callback cluster just past
+`gameSpawnEffectWithMatchEventLog`, named only for what the
+bodies prove -- what the three copied bytes mean, and which
+specific effects the heading-step wrappers belong to, are
+deliberately not claimed.
+
+Functions: `func_800C918C` ->
+`gameCopyCharacterIdBytesToEffectObject` (matched: sets flag
+bits 0x440 on the effect object, copies the three bytes at
+`D_80135BD0 + 3 * character_id` -- the fighter at +0x70, its
+`unk4` character id -- into the object at +0x58..+0x5A, and
+returns 1, the keep-alive callback result; the same three-byte
+copy runs in `func_800C920C` right after it allocates an
+object), `func_800C93D0` ->
+`gameOffsetEffectObjectXZFromFighter` (matched: computes a
+position from the fighter at +0x70 with a (15, 0, 0) input
+vector and the object's +0x20 angle via
+`gameComputeEffectPositionFromFighter`, stores the resulting
+x/z into the object at +0x34/+0x3C, and returns 1),
+`func_800C9730` -> `gameStepEffectObjectHeadingWithSpawnId`
+(matched: stores its argument at +0x40 -- the effect id
+`gameAdvanceEffectObjectAlongHeading` spawns, masked to
+0x3FF, when the object drops below y=0 -- steps the heading,
+and on finish, or when flag bits 0x5000 are set, sets flag
+0x1000, marks the tracked record at +0x74 free (+0x14 =
+0xFFFF), writes the zeroed type-2 match-event record unless in
+playback, and returns 0; otherwise returns 1; the matched
+one-line wrappers pass it ids 0, 10, 100, 0x75, 0x7B and
+0x8B), `func_800C9FE8` ->
+`gameAdvanceEffectObjectAlongHeading` (matched: the tracked
+record at +0x74 holds step/remaining/angle floats at +8; a
+zero step returns 1 at once, otherwise the object's x/z at
++0x34/+0x3C advance by the step along the angle in degrees,
+the remaining distance drops by the step's magnitude clamped
+at 0, and if the object's y at +0x38 falls below 0 it is
+clamped to 0, the remaining distance is zeroed, and the
++0x40 effect id is spawned via
+`gameSpawnEffectWithMatchEventLog` when nonzero; returns
+whether any distance remains), `func_800CA190` ->
+`gameComputeEffectPositionFromFighter` (matched: seeds the
+output vector's x/z from the fighter's +0x18/+0x20 fields,
+adding +0x1B8/+0x1C0 unless the fighter's +0x1D0 word has bit
+0x10, sets the output y to the negation of the fighter's
++0x100 field, then adds the input vector Y-rotated by the
+angle argument via `gameAddYRotatedVectorOffset`; called by
+`gameUpdateEffectObjectTransform`, `gameSpawnEffect`,
+`gameTickEffectSpawner` and
+`gameOffsetEffectObjectXZFromFighter` to place effect
+objects relative to a fighter).
+
+Left alone: `D_8020C050` (as wave200-207), the type-4
+writer/handler pair `func_800B2BD0`/`func_800B3508` (as
+wave202-207: what the fighter's `unk2C3` countdown means is
+not yet proven), the snapshot tail triple
+`D_8020C2B4`/`D_8020C2AC`/`D_8020C2B0` (exact meaning
+unproven), the interp delta fields `D_80208FC8`..`D_80208FEC`
+(they are the +8..+0x2C fields of
+`gameMatchPlaybackSnapshotInterp`, not separate globals), and
+the neighbouring effect callbacks `func_800C9490` /
+`func_800C9654` / `func_800C9700` and the display-list emitter
+`func_800C90C8` (which specific effects they serve is not yet
+proven).
+
+Verification (wave208): gen_src regenerated (stale churn in
+`src/f79D14.c`/`src/f79E60.c`/`src/f7A530.c`/`src/f7E640.c`
+reverted), `make split` clean, and `make verify`
+byte-identical ROM
+(SHA-1 5472fe1dcaaacaecba8d1bed8eab4a2146e58665). Combined
+unchanged 1461/1884 C-matched (77.5%), 423108/864948 bytes
+(48.9%) + 39 asm-documented + 238 NON_MATCHING.

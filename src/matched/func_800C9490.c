@@ -7,7 +7,7 @@
 
 void gameSpawnEffectWithMatchEventLog(int,int,int,int,int,int,void*,float,int,int);
 void gameWriteMatchEventEffectSpawn(unsigned short,unsigned short,int,int,int,int,int,float,int,int);
-int func_800C9FE8();
+int gameAdvanceEffectObjectAlongHeading();
 
 int func_800C9490(char *arg0, int arg1, int arg2, int arg3, int arg4) {
     char *v1;
@@ -44,7 +44,7 @@ int func_800C9490(char *arg0, int arg1, int arg2, int arg3, int arg4) {
             }
         }
     }
-    if (func_800C9FE8(arg0) == 0 || ((*((u16*)((char*)(arg0)))) & 0x5000) != 0) {
+    if (gameAdvanceEffectObjectAlongHeading(arg0) == 0 || ((*((u16*)((char*)(arg0)))) & 0x5000) != 0) {
         (*((u16*)((char*)(v1)+0x14))) = 0xFFFF;
         (*((u16*)((char*)(arg0)))) |= 0x1000;
         if (gameMatchPlaybackState == 0) {

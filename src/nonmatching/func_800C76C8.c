@@ -13,7 +13,7 @@
  * bit 0x1000. By code & 0xE000: 0 resolves word obj+0x14
  * via func_8011DE64; on a D_8013FB3C match with word
  * obj+0x18 and s16 obj+4 both zero it uses obj+0x34 as the
- * data pointer (calling func_800CA190(word obj+0x70,
+ * data pointer (calling gameComputeEffectPositionFromFighter(word obj+0x70,
  * obj+0x34, buffer, float arg+4) and setting the resolved
  * value to D_8013FB3C when u16 obj+0 has bit 0x10, else
  * pointing at the stack buffer), otherwise
@@ -88,7 +88,7 @@ s32 gameTickEffectSpawner(char *arg) {
                        *(s16 *)(obj + 4) == 0) {
                 data = obj + 0x34;
                 if (*(u16 *)obj & 0x10) {
-                    func_800CA190(*(char **)(obj + 0x70),
+                    gameComputeEffectPositionFromFighter(*(char **)(obj + 0x70),
                                   (s32)(obj + 0x34), (void *)buffer,
                                   amount);
                     resolved = D_8013FB3C;

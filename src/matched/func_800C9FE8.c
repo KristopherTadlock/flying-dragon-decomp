@@ -8,7 +8,7 @@
 f32 cosf(f32, f32);
 f32 sinf(f32);
 void gameSpawnEffectWithMatchEventLog(s32, s32, s32, s32, s32, s32, char *, f32, s32, s32);
-s32 func_800C9FE8(char *arg0) {
+s32 gameAdvanceEffectObjectAlongHeading(char *arg0) {
     f32 *p;
     s32 ret;
     p = &(*((f32*)((char*)((*((char**)((char*)(arg0)+0x74))))+0x8)));

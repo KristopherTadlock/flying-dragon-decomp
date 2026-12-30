@@ -20,7 +20,7 @@ f32 cosf_func_800C8270(f32);
 f32 sinf_func_800C8270(f32);
 s32 func_8011DE64_func_800C8270(s32);
 void gameAddYRotatedVectorOffset_func_800C86D0(char*,char*,f32);
-void func_800CA190_func_800C86D0(char*,s32,Struct_D_8012C3C4*,f32);
+void gameComputeEffectPositionFromFighter_func_800C86D0(char*,s32,Struct_D_8012C3C4*,f32);
 void guRotateF_func_800C86D0(f32 (*)[4],f32,f32,f32,f32);
 void guMtxCatF_func_800C86D0(f32 (*)[4],f32 (*)[4],f32 (*)[4]);
 void guRotateRPYF_func_800C86D0(f32 (*)[4],f32,f32,f32);
@@ -467,14 +467,14 @@ void func_800C6FCC(char *arg0, s16 arg1, char *rec) {
  * extra = 0):
  *   0: arg8 == -1 sets arg8 = 0, arg9 = D_8013FB3C.
  *      Else arg8 = 0 and, if arg9 != 0: arg9 ==
- *      D_8013FB3C runs func_800CA190(arg5, arg3, arg7)
+ *      D_8013FB3C runs gameComputeEffectPositionFromFighter(arg5, arg3, arg7)
  *      [arg7 in the a3 slot], else func_8011D3B8(arg9,
  *      buf) and, if arg3 != 0, gameAddYRotatedVectorOffset(arg3, buf,
  *      arg7), then arg9 = 0; both set arg3 = buf and the
  *      s32 at arg3+0xC is kept in a local the asm stores
  *      but never reads. arg9 == 0 leaves arg3 alone.
  *   0x2000, and 0x6000 with flags |= 0x4000 first: arg9
- *      == D_8013FB3C runs func_800CA190(arg5, arg3, buf,
+ *      == D_8013FB3C runs gameComputeEffectPositionFromFighter(arg5, arg3, buf,
  *      slot f32 +4) and arg3 = buf; else arg7 = 0.0f and
  *      arg9 = 0 if arg8 != 0.
  *   0x8000, and 0xC000 with flags |= 0x4000 first: flags
@@ -573,7 +573,7 @@ s32 gameSpawnEffect(s32 arg0, s32 arg1, u16 arg2, void *arg3, s32 arg4,
             arg8 = 0;
             if (arg9 != 0) {
                 if (arg9 == D_8013FB3C) {
-                    func_800CA190((char *)arg5, (s32)arg3,
+                    gameComputeEffectPositionFromFighter((char *)arg5, (s32)arg3,
                                   (Struct_D_8012C3C4 *)*(s32 *)&arg7, arg7);
                     unused = *(s32 *)((char *)arg3 + 0xC);
                 } else {
@@ -593,7 +593,7 @@ s32 gameSpawnEffect(s32 arg0, s32 arg1, u16 arg2, void *arg3, s32 arg4,
         /* fallthrough */
     case 0x2000:
         if (arg9 == D_8013FB3C) {
-            func_800CA190((char *)arg5, (s32)arg3,
+            gameComputeEffectPositionFromFighter((char *)arg5, (s32)arg3,
                           (Struct_D_8012C3C4 *)buf, *(f32 *)(slot + 4));
             arg3 = buf;
         } else {
@@ -649,7 +649,7 @@ s32 gameSpawnEffect(s32 arg0, s32 arg1, u16 arg2, void *arg3, s32 arg4,
  * bit 0x1000. By code & 0xE000: 0 resolves word obj+0x14
  * via func_8011DE64; on a D_8013FB3C match with word
  * obj+0x18 and s16 obj+4 both zero it uses obj+0x34 as the
- * data pointer (calling func_800CA190(word obj+0x70,
+ * data pointer (calling gameComputeEffectPositionFromFighter(word obj+0x70,
  * obj+0x34, buffer, float arg+4) and setting the resolved
  * value to D_8013FB3C when u16 obj+0 has bit 0x10, else
  * pointing at the stack buffer), otherwise
@@ -724,7 +724,7 @@ s32 gameTickEffectSpawner(char *arg) {
                        *(s16 *)(obj + 4) == 0) {
                 data = obj + 0x34;
                 if (*(u16 *)obj & 0x10) {
-                    func_800CA190(*(char **)(obj + 0x70),
+                    gameComputeEffectPositionFromFighter(*(char **)(obj + 0x70),
                                   (s32)(obj + 0x34), (void *)buffer,
                                   amount);
                     resolved = D_8013FB3C;
@@ -1301,7 +1301,7 @@ void gameUpdateEffectObjectTransform(char *arg0) {
             }
             gameAddYRotatedVectorOffset_func_800C86D0(&(((f32*)((char*)(arg0)+0x34))[0]), &(((f32*)((char*)(&(spB))))[0]), var_fv0);
         } else {
-            func_800CA190_func_800C86D0(spCC, &(((f32*)((char*)(arg0)+0x34))[0]), &(((f32*)((char*)(&(spB))))[0]), (*((f32*)((char*)(arg0)+0x20))));
+            gameComputeEffectPositionFromFighter_func_800C86D0(spCC, &(((f32*)((char*)(arg0)+0x34))[0]), &(((f32*)((char*)(&(spB))))[0]), (*((f32*)((char*)(arg0)+0x20))));
         }
         if (D_8013FB3C == (*((s32*)((char*)(temp_s1)+0x4)))) {
             func_8011DD88_func_800C86D0(temp_s1, (*((f32*)((char*)(&(spB))))) - (*((f32*)((char*)(arg0)+0x2C))), (*((f32*)((char*)(&(spB))+0x4))), (*((f32*)((char*)(&(spB))+0x8))) - (*((f32*)((char*)(arg0)+0x30))));

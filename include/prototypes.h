@@ -479,15 +479,15 @@ s32 func_800C9100(); /* wave180w3 v6: unspecified - caller arg-count variation i
 s32 func_800C9124(void);                                        /* definition, 0 protos (0 unspecified); */
 s32 func_800C9148(s32);                                         /* definition, 0 protos (0 unspecified); */
 s32 func_800C9180(s32);                                         /* definition, 0 protos (0 unspecified); */
-s32 func_800C918C(char*);  /* wave180w3 v2: definition-literal(converted); was s32(void*) */
+s32 gameCopyCharacterIdBytesToEffectObject(char*);  /* wave180w3 v2: definition-literal(converted); was s32(void*) */
 s32 func_800C91E4(char*);  /* wave180w3 v2: definition-literal(converted); was s32(void*) */
-s32 func_800C93D0(char*);  /* wave180w3 v2: definition-literal(converted); was s32(void*) */
+s32 gameOffsetEffectObjectXZFromFighter(char*);  /* wave180w3 v2: definition-literal(converted); was s32(void*) */
 s32 func_800C9434(char*);  /* wave180w3 v2: definition-literal(converted); was s32(void*) */
 s32 func_800C947C(u16*);                                        /* definition, 0 protos (0 unspecified); */
 s32 func_800C9490(char*,s32,s32,s32,s32);  /* wave180w3 v2: definition-literal(converted); was s32(void*,s32,s32,s32,s32) */
 s32 func_800C9654(); /* wave180w3 v6: unspecified - caller arg-count variation in converted set */
 s32 func_800C9700(char*);  /* wave180w3 v2: definition-literal(converted); was s32(void*) */
-s32 func_800C9730(char*,s32);  /* wave180w3 v2: definition-literal(converted); was s32(void*,s32) */
+s32 gameStepEffectObjectHeadingWithSpawnId(char*,s32);  /* wave180w3 v2: definition-literal(converted); was s32(void*,s32) */
 s32 func_800C97D8(void*);                                       /* definition, 0 protos (0 unspecified); */
 s32 func_800C97F8(s32);                                         /* definition, 0 protos (0 unspecified); */
 s32 func_800C9818(s32);                                         /* definition, 0 protos (0 unspecified); */
@@ -511,8 +511,8 @@ s32 func_800C9DE4(s32);                                         /* definition, 0
 void func_800C9E04(s32);                                        /* definition, 0 protos (0 unspecified); */
 void func_800C9E34(char*);  /* wave180w3 v2: definition-literal(converted); was void(void*) */
 s32 func_800C9E98(char*);  /* wave180w3 v2: definition-literal(converted); was s32(void*) */
-s32 func_800C9FE8(); /* wave180w3 v5: unspecified - dead-arg caller(s) x1 in converted set; was s32 func_800C9FE8(void*); */
-void func_800CA190(char*,s32,Struct_D_8012C3C4*,f32);  /* wave181w1 v8: definition-literal (tranche-10 definition) */
+s32 gameAdvanceEffectObjectAlongHeading(); /* wave180w3 v5: unspecified - dead-arg caller(s) x1 in converted set; was s32 gameAdvanceEffectObjectAlongHeading(void*); */
+void gameComputeEffectPositionFromFighter(char*,s32,Struct_D_8012C3C4*,f32);  /* wave181w1 v8: definition-literal (tranche-10 definition) */
 void func_800CA220(char*,s32,Struct_D_80122450*);  /* wave181w1 v8: definition-literal (tranche-10 definition) */
 s32 func_800CA4A0(void*);                                       /* definition, 0 protos (0 unspecified); */
 s32 func_800CA930(void);                                        /* definition, 0 protos (0 unspecified); */

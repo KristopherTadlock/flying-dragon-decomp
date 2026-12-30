@@ -6,4 +6,4 @@
 #include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
 
-int func_800C9DE4(int a0) { return func_800C9730(a0, 0xA); }
+int func_800C9DE4(int a0) { return gameStepEffectObjectHeadingWithSpawnId(a0, 0xA); }
