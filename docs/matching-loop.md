@@ -1645,3 +1645,22 @@ ceiling noted). NM24 +10 (238).
 Readability23 +5 (453+152). Verify
 byte-identical, local only, push/JP-PAL
 merge pending Michael.
+
+Wave 208: +2 EXACT func_803481B8 1908B
++ func_80331BF8 2248B ov1 (3rd exact
+wave; FE80 struct-direct lever
+bd353->27, bd719->24 + occupancy/
+frame fix; apply struct-direct first
+to remaining FE80 functions).
+Combined 1463/1884 (77.7%), 427264/
+864948 (49.4%) +39 asm +248 NON_MATCHING.
+Joint-anim 2833280B/53 build-wired
+byte-identical; raw bin 6884656B +
+ipl3/pad. NM25 +10 (248, 40160B);
+main bare NM pool exhausted except
+func_8009D6C4 8424B. Readability24 +5
+(458+152). gen_src rename churn can
+collide NM local externs with globals.h
+(revert churn pieces). Verify byte-
+identical, local only, push/JP-PAL
+merge pending Michael.
