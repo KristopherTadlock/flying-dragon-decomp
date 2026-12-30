@@ -1431,3 +1431,29 @@ Wave 195 plan: 4B464 permuter longer,
 B223C new angle/TU, rotation next 8,
 data gap 0x4F0420-0x637740, NON_MATCHING
 tranche12, readability tranche11.
+
+Wave 195: +1 exact func_80318F28 (172B ov1,
+PAL twin transplant, padding-only). Combined
+1436/1862 C-matched (77.1%), 396680/843124
+(47.0%) +39 asm +118 NON_MATCHING; main
+1021/1322, ov1 295/394, ov0 90/115, ov5
+14/14, char 16/16, ov4 0/1. 4B464 bd73->68,
+B223C bd6 stands (s32idx form frame -64;
+64-bit index drives coloring), A70A0 bd103.
+Rotation: 80325094 bd23 permuter (seed lost
+in /tmp restart, redo), 7 new baselines.
+Data: stage chunks 1340192B/50 extents
+byte-identical, gap 0x4F0420-0x637740
+closed; model_part trailing_off identified.
+NON_MATCHING tranche12 +10/7060B (118).
+Readability tranche11 +14/+14/+26 (385+99).
+Commits 07b67b7, e392105, 654c004, d175468;
+verify byte-identical, local only, push
+pending Michael relay approval. NOTE: /tmp
+cleared mid-wave; deliverables now to
+~/workspace/fd-wave<N>-*/. Wave 196 plan:
+80325094 fresh+permuter, 4B464 longer,
+rotation next 8, data ADPCM pools/tail bin,
+NON_MATCHING tranche13, readability
+tranche12. JP 1213/2123, PAL 1464/2130
+branches advancing, merge pending.
