@@ -464,15 +464,15 @@ s32 func_800C7B80();                                            /* unspecified-o
 void gameUpdateEffects(void);                                       /* definition, 4 protos (2 unspecified); */
 void func_800C7E20(Gfx**);                                      /* modal-prototype, 1 protos (0 unspecified); */
 void func_800C7F5C(void);                                       /* definition, 0 protos (0 unspecified); */
-void func_800C7FBC(char*);  /* wave180w3 v2: definition-literal(converted); was void(void*) */
-s32 func_800C80A8(char*);  /* wave180w3 v2: modal-literal(converted decls x1); was s32(void*) */
-s32 func_800C8270(char*);  /* wave180w3 v2: modal-literal(converted decls x1); was s32(void*) */
-void func_800C86D0(char*);  /* wave180w3 v2: modal-literal(converted decls x1); was void(void*) */
-void func_800C8B40(char*);  /* wave180w3 v2: modal-literal(converted decls x1); was void(void*) */
+void gameUpdateEffectObject(char*);  /* wave180w3 v2: definition-literal(converted); was void(void*) */
+s32 gameStepEffectObjectFrameStream(char*);  /* wave180w3 v2: modal-literal(converted decls x1); was s32(void*) */
+s32 gameStepEffectObjectMotionStream(char*);  /* wave180w3 v2: modal-literal(converted decls x1); was s32(void*) */
+void gameUpdateEffectObjectTransform(char*);  /* wave180w3 v2: modal-literal(converted decls x1); was void(void*) */
+void gameFreeEffectObject(char*);  /* wave180w3 v2: modal-literal(converted decls x1); was void(void*) */
 void func_800C8BE8(void);                                       /* definition, 3 protos (2 unspecified); */
 void func_800C8CD8(Struct_800C8CD8A*, s32, u16, s16, s16, s16, Struct_800C8CD8S16*);  /* wave183 w1 v10: definition-literal */
 void func_800C8EB0(char*,char*,f32);  /* wave180w3 v2: definition-literal(converted); was void(void*,void*,f32) */
-void func_800C8FB0(void);                                       /* definition, 1 protos (1 unspecified); */
+void gameUpdateEffectCameraYaw(void);                                       /* definition, 1 protos (1 unspecified); */
 void gameSpawnEffectWithMatchEventLog(u16, u16, u16, s32, s32, s32, s32, f32, s32, s32);/* definition, 5 protos (0 unspecified); conflicts: arg-types; */
 void func_800C90C8(Gfx**,s32);  /* wave181w1 v8: definition-literal (tranche-10 definition) */
 s32 func_800C9100(); /* wave180w3 v6: unspecified - caller arg-count variation in converted set */

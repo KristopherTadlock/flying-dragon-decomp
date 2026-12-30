@@ -22,7 +22,7 @@
 
 
 
-void func_800C86D0(char *arg0) {
+void gameUpdateEffectObjectTransform(char *arg0) {
     Struct_D_801224CC *spCC;
     f32 var_fv0;
     s32 spC4;
@@ -86,7 +86,7 @@ void func_800C86D0(char *arg0) {
         } else {
             var_fv0 = 180.0f;
         }
-        var_fv0 += D_8020A7E8;
+        var_fv0 += gameEffectCameraYaw;
         if ((*((s32*)((char*)(temp_s1)+0x4))) != 0) {
             var_fv0 -= D_8013FCCC;
             guRotateRPYF(&sp70, -D_8013FCD0, var_fv0, -(*((f32*)&D_8013FCC8)));

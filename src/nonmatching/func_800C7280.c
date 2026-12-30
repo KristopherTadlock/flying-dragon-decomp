@@ -38,8 +38,8 @@
  * gameAllocEffectObject(flags, arg3, arg4, arg5, arg6, arg7,
  * arg8, extra, arg9, frame, motion, slot +0x14), stores
  * the result at slot +0x10; 0 clears slot +8 and returns
- * 0, else result +0x1C = slot, func_800C8FB0,
- * func_800C7FBC(result), returns result.
+ * 0, else result +0x1C = slot, gameUpdateEffectCameraYaw,
+ * gameUpdateEffectObject(result), returns result.
  */
 
 #ifdef NON_MATCHING
@@ -179,8 +179,8 @@ s32 gameSpawnEffect(s32 arg0, s32 arg1, u16 arg2, void *arg3, s32 arg4,
         return 0;
     }
     *(char **)((char *)result + 0x1C) = slot;
-    func_800C8FB0();
-    func_800C7FBC((char *)result);
+    gameUpdateEffectCameraYaw();
+    gameUpdateEffectObject((char *)result);
     return (s32)*(void **)(slot + 0x10);
 }
 #else

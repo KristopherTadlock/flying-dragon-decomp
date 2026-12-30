@@ -108,14 +108,16 @@ void gameClearSpriteDescs(void) { gameSpriteDescCount = 0; }
  * 0x80000000, 0xBE000000 with flip bits from
  * *(s16 *)(entry + 6) / 0x04000400, and 0xBD000000 /
  * (x << 16) | ((y + max(-y, 0)) & 0xFFFF). Returns the
- * advanced Gfx pointer. gameSpriteDescCurrent is the s32 in
- * globals.h, cast to/from char* at use. Fields by offset.
+ * advanced Gfx pointer. gameSpriteDescCapacity/gameSpriteDescPool/gameSpriteDescCount
+ * and gameSpriteDescCurrent are absent from globals.h, local
+ * externs. Fields by offset.
  */
 
 #ifdef NON_MATCHING
 extern s32 gameSpriteDescCapacity;
 extern s32 gameSpriteDescPool;
 extern s32 gameSpriteDescCount;
+extern char *gameSpriteDescCurrent;
 
 Gfx *func_800ACC84(Gfx *gfx, void *arg1) {
     char *a = (char *)arg1;
@@ -198,7 +200,7 @@ Gfx *func_800ACC84(Gfx *gfx, void *arg1) {
             tile = *tiles;
             if (tile != 0 && tile != 0xFFFF && gameSpriteDescCount < gameSpriteDescCapacity) {
                 desc = (char *)(gameSpriteDescCount * 0x18 + gameSpriteDescPool);
-                gameSpriteDescCurrent = (s32)desc;
+                gameSpriteDescCurrent = desc;
                 gameSpriteDescCount++;
                 entry = (char *)(*(s32 *)(t + 4) + tile * 8);
                 gameSpriteDescInit(
@@ -209,7 +211,7 @@ Gfx *func_800ACC84(Gfx *gfx, void *arg1) {
                     (u8)(*(s16 *)(t + 0x12) & 3), *(s16 *)entry,
                     (s16)(*(s16 *)(entry + 2) + clipY / 4));
                 out[0] = 0x09000018;
-                out[1] = (s32)((char *)gameSpriteDescCurrent + 0x80000000);
+                out[1] = (s32)(gameSpriteDescCurrent + 0x80000000);
                 out[2] = (s32)(0xBE000000 |
                                ((*(s16 *)(entry + 6) & 1) << 8) |
                                ((*(s16 *)(entry + 6) & 2) >> 1));
@@ -818,10 +820,9 @@ void gameDrawGlyphStream(s32 *layer, s32 x, s32 y, u16 *stream) {
 /* NON_MATCHING candidate (wave203 w2) -- NOT matched. Piece: src/f176C0.c.
  * func_800AEC04, 1456B. Prototype s32(s32, s32, s32) in
  * prototypes.h matches (arg1 used as u16 *); descriptors
- * D_802082C8/D_802082E0/D_80208300/D_80208318,
- * ROM D_63A060/D_63E0F0/D_8CBB60 and callee
+ * gameTextLayer0/D_802082C8/D_802082E0/D_80208300/D_80208318,
+ * ROM D_63A060/D_63E0F0/D_8CBB60, gamePadPressed and callee
  * func_800AF248 absent from shared headers, local externs
- * (gameTextLayer0/gamePadPressed via globals.h)
  * typed to match the existing NM block in this piece
  * (gameTextLayer1/gameScreenWidth/gameScreenHeight are gameTextLayer1/
  * gameScreenWidth/gameScreenHeight in globals.h). Text-box
@@ -860,6 +861,7 @@ void gameDrawGlyphStream(s32 *layer, s32 x, s32 y, u16 *stream) {
  */
 
 #ifdef NON_MATCHING
+extern s32 gameTextLayer0[];
 extern s32 D_802082C8;
 extern s32 D_802082E0[];
 extern s32 D_80208300[];
@@ -867,6 +869,7 @@ extern s32 D_80208318[];
 extern char D_63A060[];
 extern char D_63E0F0[];
 extern char D_8CBB60[];
+extern s32 gamePadPressed;
 extern s32 func_800AF248(char *, s32 *, s32);
 
 s32 func_800AEC04(s32 arg0, s32 arg1, s32 arg2) {
@@ -901,12 +904,12 @@ s32 func_800AEC04(s32 arg0, s32 arg1, s32 arg2) {
             gameLoadFontChunk();
             D_802082C0 = 2;
         }
-        (&D_802082C8)[0] = (&gameTextLayer0)[0];
-        (&D_802082C8)[1] = (&gameTextLayer0)[1];
-        (&D_802082C8)[2] = (&gameTextLayer0)[2];
-        (&D_802082C8)[3] = (&gameTextLayer0)[3];
-        (&D_802082C8)[4] = (&gameTextLayer0)[4];
-        sub = (s32 *)(&gameTextLayer0)[4];
+        (&D_802082C8)[0] = gameTextLayer0[0];
+        (&D_802082C8)[1] = gameTextLayer0[1];
+        (&D_802082C8)[2] = gameTextLayer0[2];
+        (&D_802082C8)[3] = gameTextLayer0[3];
+        (&D_802082C8)[4] = gameTextLayer0[4];
+        sub = (s32 *)gameTextLayer0[4];
         D_802082E0[0] = sub[0];
         D_802082E0[1] = sub[1];
         D_802082E0[2] = sub[2];

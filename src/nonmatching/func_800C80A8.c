@@ -2,7 +2,7 @@
  * Best known diff: none recorded (not in docs/near-misses.md).
  *
  * Game code, no canonical name; semantics read from the asm.
- * s32 func_800C80A8(char *p) -- matches include/prototypes.h.
+ * s32 gameStepEffectObjectFrameStream(char *p) -- matches include/prototypes.h.
  * func_8011F80C/func_8011DB30 are absent from prototypes.h,
  * local unspecified externs below (flagged).
  *
@@ -27,7 +27,7 @@ extern s32 func_8011F80C();
 extern s32 func_8011DB30();
 
 #ifdef NON_MATCHING
-s32 func_800C80A8(char *p) {
+s32 gameStepEffectObjectFrameStream(char *p) {
     s16 wait = *(s16 *)(p + 2);
 
     if (wait != 0 && wait != 0xFF) {
@@ -96,5 +96,5 @@ s32 func_800C80A8(char *p) {
     }
 }
 #else
-#pragma GLOBAL_ASM("asm/nonmatchings/f313E0/func_800C80A8.s")
+#pragma GLOBAL_ASM("asm/nonmatchings/f313E0/gameStepEffectObjectFrameStream.s")
 #endif

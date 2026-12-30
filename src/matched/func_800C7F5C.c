@@ -12,7 +12,7 @@ void func_800C7F5C(void) {
     p = D_8020A7DC;
     for (i = 0; i < 0x22; i++) {
         if (p->unk0 & 0x8000) {
-            func_800C86D0(p);
+            gameUpdateEffectObjectTransform(p);
         }
         p++;
     }

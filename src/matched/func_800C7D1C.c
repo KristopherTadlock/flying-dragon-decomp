@@ -18,7 +18,7 @@ void gameUpdateEffects(void)
     int i;
 
     if (D_8020A7D8 != 0) {
-        func_800C8FB0();
+        gameUpdateEffectCameraYaw();
         func_800C7B80(0, (*((s32*)&D_8020A7EC)));
         func_800C7B80(1, (*((s32*)&D_8020A7F0)));
         func_800C7B80(2, (*((s32*)&D_8020A7F4)));
@@ -32,7 +32,7 @@ void gameUpdateEffects(void)
         q = D_8020A7DC;
         for (i = 0; i != 0x22; i++) {
             if ((q->unk0) & 0x8000) {
-                func_800C7FBC(q);
+                gameUpdateEffectObject(q);
             }
             q++;
         }

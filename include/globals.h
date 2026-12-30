@@ -790,7 +790,7 @@ extern s32 D_8020A7D8;                              /* 4 decls; conflicts: point
 extern Struct_D_8020A7DC *D_8020A7DC;               /* 6 decls; conflicts: pointer-vs-value,struct-vs-scalar/array-view; */
 extern Struct_D_8020A7E0 *D_8020A7E0;               /* 7 decls; conflicts: pointer-vs-value,struct-vs-scalar/array-view; */
 extern Struct_D_8020A7E4 *D_8020A7E4;               /* 7 decls; conflicts: pointer-vs-value,struct-vs-scalar/array-view; */
-extern f32 D_8020A7E8;                              /* 2 decls; */
+extern f32 gameEffectCameraYaw;                              /* 2 decls; */
 extern Struct_D_8020A7EC *D_8020A7EC;               /* 5 decls; conflicts: pointer-vs-value,struct-vs-scalar/array-view; */
 extern Struct_D_8020A7F0 *D_8020A7F0;               /* 5 decls; conflicts: pointer-vs-value,struct-vs-scalar/array-view; */
 extern Struct_D_8020A7F4 *D_8020A7F4;               /* 5 decls; conflicts: pointer-vs-value,struct-vs-scalar/array-view; */

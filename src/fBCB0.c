@@ -60,9 +60,9 @@ s32 gameLoadOverlay_func_800A1EE4();
  * func_800A1F08, func_800BF908, func_800C04E0,
  * func_800CA9E0, func_800F9EA0 and setjmp and globals
  * gamePadSwapPlayers, D_80128010, D_80128014, D_8012A090,
- * D_8013F9C8, D_8020AD58 and D_80215DD0 are absent from the
- * shared headers, local externs (gamePadHeld/gameFrameMsgQueue
- * via globals.h).
+ * gamePadHeld, gameFrameMsgQueue, D_8013F9C8, D_8020AD58 and
+ * D_80215DD0 are absent from the shared headers, local
+ * externs.
  */
 
 #ifdef NON_MATCHING
@@ -77,6 +77,8 @@ extern s32 gamePadSwapPlayers;
 extern s32 D_80128010;
 extern s32 D_80128014;
 extern s32 D_8012A090;
+extern s32 gamePadHeld;
+extern char gameFrameMsgQueue;
 extern s32 D_8013F9C8[];
 extern s32 D_8020AD58;
 extern s32 D_80215DD0[];
@@ -92,8 +94,8 @@ void func_800A10B0(char *arg0) {
     Gfx client;
     s32 result;
 
-    osCreateMesgQueue(gameFrameMsgQueue, (s32)D_8013F9C8, 8);
-    gameSchedAddClient(arg0, &client, (s32)gameFrameMsgQueue);
+    osCreateMesgQueue(&gameFrameMsgQueue, (s32)D_8013F9C8, 8);
+    gameSchedAddClient(arg0, &client, (s32)&gameFrameMsgQueue);
     gameResetScreenFadeAndRumble();
     gameSetVideoMode(0, 0, 1.0f, 1.0f);
     gamePadSwapPlayers = 0;
@@ -522,7 +524,7 @@ void func_800A1EE4(void) { gameLoadOverlay_func_800A1EE4(0, 3); }
  * void there but its return value is used here, so it is
  * called through a cast. gamePakRecords/D_80181DF8/D_80181E00
  * header structs cast to char*; D_80129580 header u8[];
- * gamePadHeld is the u32 in globals.h.
+ * gamePadHeld absent from globals.h, local extern.
  * Saves D_8020C038, calls gameRequestControllerQuery(0), and takes the
  * record count as 2 when gameStopRumbleMotors() & 3 == 3, else 1.
  * For each 0x14-byte record at gamePakRecords, sets D_8020C038 to
@@ -541,6 +543,8 @@ void func_800A1EE4(void) { gameLoadOverlay_func_800A1EE4(0, 3); }
  */
 
 #ifdef NON_MATCHING
+extern s32 gamePadHeld;
+
 void func_800A1F08(void) {
     s32 saved = D_8020C038;
     s32 result;

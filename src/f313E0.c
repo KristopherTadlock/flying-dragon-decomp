@@ -9,13 +9,13 @@ void func_800C6C9C_func_800C683C();
 s32 func_8011E048_func_800C683C();
 void* gameMalloc_func_800C683C(s32);
 u16* gameAllocEffectObject_func_800C6E98(s32,s32,s32,Struct_801224C0*,char*,f32,s32,s32,s32,s32,s32,s32);
-void func_800C7FBC_func_800C7D1C(char*);
-void func_800C8FB0_func_800C7D1C(void);
+void gameUpdateEffectObject_func_800C7D1C(char*);
+void gameUpdateEffectCameraYaw_func_800C7D1C(void);
 s32 gameTickEffectSpawner_func_800C7D1C();
 s32 func_800C7B80_func_800C7D1C();
-void func_800C86D0_func_800C7F5C(char*);
-void func_800C86D0_func_800C7FBC(char*);
-void func_800C8B40_func_800C7FBC(char*);
+void gameUpdateEffectObjectTransform_func_800C7F5C(char*);
+void gameUpdateEffectObjectTransform_func_800C7FBC(char*);
+void gameFreeEffectObject_func_800C7FBC(char*);
 f32 cosf_func_800C8270(f32);
 f32 sinf_func_800C8270(f32);
 s32 func_8011DE64_func_800C8270(s32);
@@ -485,8 +485,8 @@ void func_800C6FCC(char *arg0, s16 arg1, char *rec) {
  * gameAllocEffectObject(flags, arg3, arg4, arg5, arg6, arg7,
  * arg8, extra, arg9, frame, motion, slot +0x14), stores
  * the result at slot +0x10; 0 clears slot +8 and returns
- * 0, else result +0x1C = slot, func_800C8FB0,
- * func_800C7FBC(result), returns result.
+ * 0, else result +0x1C = slot, gameUpdateEffectCameraYaw,
+ * gameUpdateEffectObject(result), returns result.
  */
 
 #ifdef NON_MATCHING
@@ -626,8 +626,8 @@ s32 gameSpawnEffect(s32 arg0, s32 arg1, u16 arg2, void *arg3, s32 arg4,
         return 0;
     }
     *(char **)((char *)result + 0x1C) = slot;
-    func_800C8FB0();
-    func_800C7FBC((char *)result);
+    gameUpdateEffectCameraYaw();
+    gameUpdateEffectObject((char *)result);
     return (s32)*(void **)(slot + 0x10);
 }
 #else
@@ -983,7 +983,7 @@ void gameUpdateEffects(void)
     int i;
 
     if (D_8020A7D8 != 0) {
-        func_800C8FB0_func_800C7D1C();
+        gameUpdateEffectCameraYaw_func_800C7D1C();
         func_800C7B80_func_800C7D1C(0, (*((s32*)&D_8020A7EC)));
         func_800C7B80_func_800C7D1C(1, (*((s32*)&D_8020A7F0)));
         func_800C7B80_func_800C7D1C(2, (*((s32*)&D_8020A7F4)));
@@ -997,7 +997,7 @@ void gameUpdateEffects(void)
         q = D_8020A7DC;
         for (i = 0; i != 0x22; i++) {
             if ((q->unk0) & 0x8000) {
-                func_800C7FBC_func_800C7D1C(q);
+                gameUpdateEffectObject_func_800C7D1C(q);
             }
             q++;
         }
@@ -1020,7 +1020,7 @@ void func_800C7F5C(void) {
     p = D_8020A7DC;
     for (i = 0; i < 0x22; i++) {
         if (p->unk0 & 0x8000) {
-            func_800C86D0_func_800C7F5C(p);
+            gameUpdateEffectObjectTransform_func_800C7F5C(p);
         }
         p++;
     }
@@ -1034,25 +1034,25 @@ void func_800C7F5C(void) {
 
 
 
-void func_800C7FBC(char *arg0) {
+void gameUpdateEffectObject(char *arg0) {
     if ((*((s32*)((char*)(arg0)+0x8))) != 0) {
         if (!((*((u16*)((char*)(arg0)))) & 0x40) && (D_801224A4 & 0x40000000)) {
             if (!((*((u16*)((char*)(arg0)))) & 0x10) && (*((s16*)((char*)(arg0)+0x4))) != 0) {
-                func_800C86D0_func_800C7FBC(arg0);
+                gameUpdateEffectObjectTransform_func_800C7FBC(arg0);
             }
         } else {
             if ((*((s32 (**)(struct S *))((char*)(arg0)+0x6C))) != 0 && (*((s32 (**)(struct S *))((char*)(arg0)+0x6C)))(arg0) == 0) {
-                func_800C8B40_func_800C7FBC(arg0);
+                gameFreeEffectObject_func_800C7FBC(arg0);
                 return;
             }
-            if (func_800C80A8(arg0) != 0 && func_800C8270(arg0) != 0) {
-                func_800C86D0_func_800C7FBC(arg0);
+            if (gameStepEffectObjectFrameStream(arg0) != 0 && gameStepEffectObjectMotionStream(arg0) != 0) {
+                gameUpdateEffectObjectTransform_func_800C7FBC(arg0);
                 return;
             }
             if ((*((u16*)((char*)(arg0)))) & 0x800) {
                 (*((u16*)((char*)(arg0)))) ^= 0x6000;
             } else {
-                func_800C8B40_func_800C7FBC(arg0);
+                gameFreeEffectObject_func_800C7FBC(arg0);
             }
         }
     }
@@ -1062,7 +1062,7 @@ void func_800C7FBC(char *arg0) {
  * Best known diff: none recorded (not in docs/near-misses.md).
  *
  * Game code, no canonical name; semantics read from the asm.
- * s32 func_800C80A8(char *p) -- matches include/prototypes.h.
+ * s32 gameStepEffectObjectFrameStream(char *p) -- matches include/prototypes.h.
  * func_8011F80C/func_8011DB30 are absent from prototypes.h,
  * local unspecified externs below (flagged).
  *
@@ -1087,7 +1087,7 @@ extern s32 func_8011F80C();
 extern s32 func_8011DB30();
 
 #ifdef NON_MATCHING
-s32 func_800C80A8(char *p) {
+s32 gameStepEffectObjectFrameStream(char *p) {
     s16 wait = *(s16 *)(p + 2);
 
     if (wait != 0 && wait != 0xFF) {
@@ -1156,7 +1156,7 @@ s32 func_800C80A8(char *p) {
     }
 }
 #else
-#pragma GLOBAL_ASM("asm/nonmatchings/f313E0/func_800C80A8.s")
+#pragma GLOBAL_ASM("asm/nonmatchings/f313E0/gameStepEffectObjectFrameStream.s")
 #endif
 
 /* Converted wave180 w1 tranche 10: local struct/extern views replaced
@@ -1165,7 +1165,7 @@ s32 func_800C80A8(char *p) {
 
  
 
-s32 func_800C8270(char *arg0) {
+s32 gameStepEffectObjectMotionStream(char *arg0) {
     u16 cmd;
     f32 sp30;
     f32 sp2C;
@@ -1265,7 +1265,7 @@ s32 func_800C8270(char *arg0) {
 
 
 
-void func_800C86D0(char *arg0) {
+void gameUpdateEffectObjectTransform(char *arg0) {
     Struct_D_801224CC *spCC;
     f32 var_fv0;
     s32 spC4;
@@ -1329,7 +1329,7 @@ void func_800C86D0(char *arg0) {
         } else {
             var_fv0 = 180.0f;
         }
-        var_fv0 += D_8020A7E8;
+        var_fv0 += gameEffectCameraYaw;
         if ((*((s32*)((char*)(temp_s1)+0x4))) != 0) {
             var_fv0 -= D_8013FCCC;
             guRotateRPYF_func_800C86D0(&sp70, -D_8013FCD0, var_fv0, -(*((f32*)&D_8013FCC8)));
@@ -1363,7 +1363,7 @@ void func_800C86D0(char *arg0) {
    Shared headers only; local prototypes kept. */
 
 
-void func_800C8B40(char *arg0) {
+void gameFreeEffectObject(char *arg0) {
     s32 i;
     Struct_D_8020A7DC *p;
     if ((*((Struct_D_8012C3C4**)((char*)(arg0)+0x1C))) != 0) {
@@ -1507,8 +1507,8 @@ void func_800C8EB0(char *arg0, char *arg1, float arg2) {
    byte-offset exception views. Local prototypes kept. */
 
 
-void func_800C8FB0(void) {
-    D_8020A7E8 = gameAtan2f_func_800C8FB0((D_8013F790.unk0) - (D_8013F790.unkC), (D_8013F790.unk8) - (D_8013F790.unk14)) * D_80135BC0 - D_80135BC8;
+void gameUpdateEffectCameraYaw(void) {
+    gameEffectCameraYaw = gameAtan2f_func_800C8FB0((D_8013F790.unk0) - (D_8013F790.unkC), (D_8013F790.unk8) - (D_8013F790.unk14)) * D_80135BC0 - D_80135BC8;
 }
 
 /* Converted wave171 w6 pilot: local typedefs/externs replaced by

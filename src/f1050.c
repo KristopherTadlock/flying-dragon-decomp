@@ -258,8 +258,8 @@ s32 gameLzDecompress(s32 arg0, s32 arg1, s32 arg2) {
  * D_8012xxxx/D_8013Fxxx globals are absent from
  * globals.h, local externs below; func_8011F75C has no
  * prototype, local unspecified extern. Stage setup:
- * D_8013F9E8 = A; a run of counters (D_80122460,
- * D_8013FA24, D_80129F28/2C/30, D_8013FB10/14/40/44,
+ * D_8013F9E8 = A; a run of counters (gameScreenFadeMode,
+ * gamePaletteCycleState, gameTilemapLayerSlot0/2C/30, D_8013FB10/14/40/44,
  * D_8013FA00) zeroed; D_8013FA0C = s32 A+0x50 selects
  * D_8013F960/F964/F968 = (0xA, 0x6E, -0x20D) when its
  * bit 0 is set, else (0xD, 0x55, -0x181) with
@@ -270,12 +270,12 @@ s32 gameLzDecompress(s32 arg0, s32 arg1, s32 arg2) {
  * s16 A+0xC/+0xE/+0x10. buf = gameLzDecompress(s32
  * A+0x14, 0, s32 A+0x18 - s32 A+0x14); when s16 A+0x1C
  * is nonzero without bit 0x4000, buf != 0 and
- * D_80122428 == 0 (the asm duplicates this block for
+ * gameHiResMode == 0 (the asm duplicates this block for
  * D_8013FA0C == 1 and != 1): D_8013FA04 = s16 A+0x1C &
  * 0xFF, gameTilemapLayerInit(&D_8013F9F0, buf, 0, 0,
- * D_80122420, D_80122424, s16 A+0x1E, s16 A+0x20, s, s)
+ * gameScreenWidth, gameScreenHeight, s16 A+0x1E, s16 A+0x20, s, s)
  * with s = (s16)((0x32000 - (s16 A+0x1C & 0xFF) * 0x400)
- * / 100). When s16 A+0x24 & 0x4000 and D_80122428 == 0:
+ * / 100). When s16 A+0x24 & 0x4000 and gameHiResMode == 0:
  * v = func_8011F75C(6, arg1), D_8013FB10 = s32 v+0x10 +
  * 8, D_8013FB18 = s32 v+8 + 8, D_8013FB1C = **(s32 **)
  * (v + 8), D_8013FB34/FB38 = f32 A+0x2C/+0x30, the f32
@@ -305,21 +305,21 @@ s32 gameLzDecompress(s32 arg0, s32 arg1, s32 arg2) {
  * is void(void)) and func_80097A98(). Fields by offset.
  */
 
-extern s32 D_80122420;
-extern s32 D_80122424;
-extern s32 D_80122428;
-extern s32 D_80122460;
+extern s32 gameScreenWidth;
+extern s32 gameScreenHeight;
+extern s32 gameHiResMode;
+extern s32 gameScreenFadeMode;
 extern f32 D_801224A0;
-extern s32 D_80129F28;
-extern s32 D_80129F2C;
-extern s32 D_80129F30;
+extern s32 gameTilemapLayerSlot0;
+extern s32 gameTilemapLayerSlot1;
+extern s32 gameTilemapLayerSlot2;
 extern s32 D_8013F59C;
 extern f32 D_8013F940[];
 extern f32 D_8013F950[];
 extern s32 D_8013F964;
 extern void *D_8013F9E8;
 extern s32 D_8013FA04;
-extern s32 D_8013FA24;
+extern s32 gamePaletteCycleState;
 extern s32 D_8013FB10;
 extern s32 D_8013FB14;
 extern s32 D_8013FB18;
@@ -362,11 +362,11 @@ void func_80096B24(Struct_D_801288C4 *arg0, s32 arg1,
     f32 t;
 
     D_8013F9E8 = arg0;
-    D_80122460 = 0;
-    D_8013FA24 = 0;
-    D_80129F30 = 0;
-    D_80129F2C = 0;
-    D_80129F28 = 0;
+    gameScreenFadeMode = 0;
+    gamePaletteCycleState = 0;
+    gameTilemapLayerSlot2 = 0;
+    gameTilemapLayerSlot1 = 0;
+    gameTilemapLayerSlot0 = 0;
     D_8013FB14 = 0;
     D_8013FB10 = 0;
     D_8013FB44 = 0;
@@ -400,29 +400,29 @@ void func_80096B24(Struct_D_801288C4 *arg0, s32 arg1,
     if (D_8013FA0C == 1) {
         if (*(s16 *)(a + 0x1C) != 0 &&
             !(*(s16 *)(a + 0x1C) & 0x4000) && buf != 0 &&
-            D_80122428 == 0) {
+            gameHiResMode == 0) {
             D_8013FA04 = *(s16 *)(a + 0x1C) & 0xFF;
             scale = (0x32000 - D_8013FA04 * 0x400) / 100;
             gameTilemapLayerInit(
                 (char *)&D_8013F9F0, (void *)buf, 0, 0,
-                (s16)D_80122420, (s16)D_80122424,
+                (s16)gameScreenWidth, (s16)gameScreenHeight,
                 *(s16 *)(a + 0x1E), *(s16 *)(a + 0x20),
                 (s16)scale, (s16)scale);
         }
     } else {
         if (*(s16 *)(a + 0x1C) != 0 &&
             !(*(s16 *)(a + 0x1C) & 0x4000) && buf != 0 &&
-            D_80122428 == 0) {
+            gameHiResMode == 0) {
             D_8013FA04 = *(s16 *)(a + 0x1C) & 0xFF;
             scale = (0x32000 - D_8013FA04 * 0x400) / 100;
             gameTilemapLayerInit(
                 (char *)&D_8013F9F0, (void *)buf, 0, 0,
-                (s16)D_80122420, (s16)D_80122424,
+                (s16)gameScreenWidth, (s16)gameScreenHeight,
                 *(s16 *)(a + 0x1E), *(s16 *)(a + 0x20),
                 (s16)scale, (s16)scale);
         }
     }
-    if ((*(s16 *)(a + 0x24) & 0x4000) && D_80122428 == 0) {
+    if ((*(s16 *)(a + 0x24) & 0x4000) && gameHiResMode == 0) {
         v = func_8011F75C(6, arg1);
         D_8013FB10 = *(s32 *)(v + 0x10) + 8;
         D_8013FB18 = *(s32 *)(v + 8) + 8;

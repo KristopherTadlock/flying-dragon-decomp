@@ -436,7 +436,13 @@
     "func_800C9010": "gameSpawnEffectWithMatchEventLog",
     "func_800C79DC": "gameAllocEffectObject",
     "func_800C76C8": "gameTickEffectSpawner",
-    "func_800C7D1C": "gameUpdateEffects"
+    "func_800C7D1C": "gameUpdateEffects",
+    "func_800C7FBC": "gameUpdateEffectObject",
+    "func_800C80A8": "gameStepEffectObjectFrameStream",
+    "func_800C8270": "gameStepEffectObjectMotionStream",
+    "func_800C86D0": "gameUpdateEffectObjectTransform",
+    "func_800C8B40": "gameFreeEffectObject",
+    "func_800C8FB0": "gameUpdateEffectCameraYaw"
   },
   "globals": {
     "D_80000300": "osTvType",
@@ -589,6 +595,7 @@
     "D_80209008": "gameMatchEventSnapshotStaging0",
     "D_8020901C": "gameMatchEventSnapshotStaging1",
     "D_80208FC0": "gameMatchPlaybackSnapshotInterp",
-    "D_80209048": "gameMatchPlaybackHoldFighterUpdate"
+    "D_80209048": "gameMatchPlaybackHoldFighterUpdate",
+    "D_8020A7E8": "gameEffectCameraYaw"
   }
 }

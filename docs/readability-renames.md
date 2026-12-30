@@ -1374,3 +1374,71 @@ clean, and `make verify` byte-identical ROM
 (SHA-1 5472fe1dcaaacaecba8d1bed8eab4a2146e58665). Combined
 unchanged 1459/1884 C-matched (77.4%), 419348/864948 bytes
 (48.5%) + 39 asm-documented + 198 NON_MATCHING.
+
+## Wave205 tranche 21
+
+6 more functions and 1 global renamed, same mechanism as
+wave184-204 (`docs/renames.json` is the map, now 443 functions +
+152 globals; inventory/registries/piece filenames keep address
+names). All names are descriptive `game*` names, not claimed
+original. Every name below is proven by the matched or
+NON_MATCHING body, its matched callers, or
+`include/effect_chunks.h`; no tentative names this tranche.
+Selection: the per-object update cluster `gameUpdateEffects`
+and `gameSpawnEffect` drive, left unnamed in wave204 tranche 20.
+
+Functions: `func_800C7FBC` -> `gameUpdateEffectObject`
+(matched per-object update: `gameUpdateEffects` calls it for
+every active `0x8000`-flagged record of the `D_8020A7DC`
+effect-object pool and `gameSpawnEffect` calls it on the newly
+spawned object; it runs the object's callback at +0x6C, steps
+its frame/motion streams, and frees or transforms it),
+`func_800C80A8` -> `gameStepEffectObjectFrameStream`
+(NON_MATCHING frame-stream interpreter: counts down the wait
+s16 at +2 and interprets u16 codes from the stream pointer at
++8 -- frame/delay, loop-back, colour and byte-field commands;
+the "frame" stream of `include/effect_chunks.h`),
+`func_800C8270` -> `gameStepEffectObjectMotionStream`
+(matched motion-stream interpreter: counts down the wait s16
+at +6, interprets u16 codes from the stream pointer at +0xC,
+and applies the decoded position/rotation/scale increments to
+the object; the "motion" stream of `include/effect_chunks.h`),
+`func_800C86D0` -> `gameUpdateEffectObjectTransform` (matched:
+positions the object's model at +0x14 from its +0x34.. fields,
+builds its rotation matrix with `guRotateF`/`guRotateRPYF`/
+`guMtxCatF` -- including the camera-yaw billboard term -- and
+hands it to the model; also called for every active pool
+record by `func_800C7F5C`), `func_800C8B40` ->
+`gameFreeEffectObject` (matched: clears the object's active
+flags word at +0, releases its model at +0x14, and does the
+same for every active pool record linked to it; called by
+`gameUpdateEffectObject` when the callback or a stream ends),
+`func_800C8FB0` -> `gameUpdateEffectCameraYaw` (matched:
+recomputes `gameEffectCameraYaw` as `gameAtan2f` of the camera
+eye/target x/z deltas in `D_8013F790`, scaled and offset;
+called at the start of `gameUpdateEffects` and by
+`gameSpawnEffect` before updating the new object).
+
+Globals: `D_8020A7E8` -> `gameEffectCameraYaw` (written only
+by `gameUpdateEffectCameraYaw`, read only by
+`gameUpdateEffectObjectTransform`, where it is added to the
+object's yaw in the billboard rotation branch).
+
+Left alone: `D_8020C050` (as wave200-204), the type-4
+writer/handler pair `func_800B2BD0`/`func_800B3508` (as
+wave202-204: what the fighter's `unk2C3` countdown means is
+not yet proven), the snapshot tail triple
+`D_8020C2B4`/`D_8020C2AC`/`D_8020C2B0` (exact meaning
+unproven), the interp delta fields `D_80208FC8`..`D_80208FEC`
+(they are the +8..+0x2C fields of
+`gameMatchPlaybackSnapshotInterp`, not separate globals),
+`func_800C7B80` (per-fighter effect-slot sync called by
+`gameUpdateEffects`; exact role of its value/table fields not
+yet proven), and `func_800C7F5C` (pool-wide transform pass;
+no caller found in matched/NON_MATCHING sources).
+
+Verification (wave205): gen_src regenerated, `make split`
+clean, and `make verify` byte-identical ROM
+(SHA-1 5472fe1dcaaacaecba8d1bed8eab4a2146e58665). Combined
+unchanged 1459/1884 C-matched (77.4%), 419348/864948 bytes
+(48.5%) + 39 asm-documented + 208 NON_MATCHING.

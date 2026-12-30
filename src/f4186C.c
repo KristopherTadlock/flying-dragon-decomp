@@ -239,13 +239,13 @@ void func_800D7104(void) {
  * func_800D7224, 1908B. No prototype in prototypes.h;
  * definition void(void) (no caller in src). R =
  * D_8020AD60 (header struct pointer, cast to char*).
- * D_8013F97C is absent from globals.h, local extern;
+ * gamePadPressed is absent from globals.h, local extern;
  * func_800D6C6C has no prototype, local unspecified
  * extern; func_800B81E0/func_800B8C20/func_800B7EE4
  * use this piece's local externs. Input/command processing; returns at once
  * when D_8020C2E4 != 0. rec = (char *)D_8020B4A0 +
  * D_8020C038 * 0x170. When D_8020AE9C == D_8020C038:
- * pad = D_8013F97C >> (D_8020C038 ? 16 : 0); when
+ * pad = gamePadPressed >> (D_8020C038 ? 16 : 0); when
  * D_8020C080 != 0, byte ((char *)D_8020AEA8 +
  * D_8020C038 * 0x2FC)[0x45] & 0x40 and pad & 2:
  * D_8020C2E0 cycles 0..3, D_8020C2DC = D_8020C2E0,
@@ -294,7 +294,7 @@ void func_800D7104(void) {
  * 0xC/0xD and passes others through. Fields by offset.
  */
 
-extern u32 D_8013F97C;
+extern u32 gamePadPressed;
 extern void func_800D6C6C();
 
 #ifdef NON_MATCHING
@@ -313,7 +313,7 @@ void func_800D7224(void) {
     }
     rec = (char *)D_8020B4A0 + D_8020C038 * 0x170;
     if (D_8020AE9C == D_8020C038) {
-        pad = D_8020C038 == 0 ? D_8013F97C : D_8013F97C >> 16;
+        pad = D_8020C038 == 0 ? gamePadPressed : gamePadPressed >> 16;
         if (D_8020C080 != 0) {
             if ((((char *)D_8020AEA8 + D_8020C038 * 0x2FC)[0x45] &
                  0x40) &&

@@ -53,12 +53,12 @@
  *     mode cmd & 0xE000; frame_off/motion_off are u16 offsets
  *     into the registry base body, handed to the spawned object
  *     (gameAllocEffectObject) as its frame/motion streams.
- *   frame (func_800C80A8): cmd < 0x8000 is frame = cmd>>8,
+ *   frame (gameStepEffectObjectFrameStream): cmd < 0x8000 is frame = cmd>>8,
  *     delay = cmd & 0xFF; 0x900N loops back N u16s; 0xA3xx is a
  *     colour command with 2 parameter u16s; 0xB3xx sets a byte
  *     field; other 0x8xxx sub-ops are interpreter no-ops;
  *     0xFFFF ends the stream.
- *   motion (matched func_800C8270): 0x0000/0xFFFF end the
+ *   motion (matched gameStepEffectObjectMotionStream): 0x0000/0xFFFF end the
  *     stream; cmd & 0x8000 jumps back cmd & 0xFFF u16s; else
  *     delay = cmd & 0xFFF with s16 parameter groups in flag
  *     order 0x1000: 3, 0x2000: 4, 0x4000: 3.

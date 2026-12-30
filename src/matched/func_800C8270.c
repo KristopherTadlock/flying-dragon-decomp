@@ -8,7 +8,7 @@
 
  
 
-s32 func_800C8270(char *arg0) {
+s32 gameStepEffectObjectMotionStream(char *arg0) {
     u16 cmd;
     f32 sp30;
     f32 sp2C;

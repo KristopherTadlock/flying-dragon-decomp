@@ -236,3 +236,4 @@ gameMatchEventSnapshotStaging0 = 0x80209008;
 gameMatchEventSnapshotStaging1 = 0x8020901C;
 gameMatchPlaybackSnapshotInterp = 0x80208FC0;
 gameMatchPlaybackHoldFighterUpdate = 0x80209048;
+gameEffectCameraYaw = 0x8020A7E8;
