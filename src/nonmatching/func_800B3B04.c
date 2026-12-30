@@ -2,8 +2,8 @@
  * Best known diff: none recorded (not in docs/near-misses.md).
  *
  * Game code, no canonical name; semantics read from the asm.
- * s32 func_800B3B04(void)
- * (include/prototypes.h has an unspecified s32 func_800B3B04();
+ * s32 gameReplayMatchEventEffectSpawn(void)
+ * (include/prototypes.h has an unspecified s32 gameReplayMatchEventEffectSpawn();
  * the asm returns gameAdvanceMatchEventReadCursor's v0, but that callee's header
  * prototype is void, so the clean C calls it and returns 0 --
  * the passthrough is not representable against the header.
@@ -23,7 +23,7 @@
  */
 
 #ifdef NON_MATCHING
-s32 func_800B3B04(void) {
+s32 gameReplayMatchEventEffectSpawn(void) {
     char *rec = (char *)gameMatchEventRingReadCursor + 8;
     u16 flags = *(u16 *)rec;
     u8 hi;
@@ -50,5 +50,5 @@ s32 func_800B3B04(void) {
     return 0;
 }
 #else
-#pragma GLOBAL_ASM("asm/nonmatchings/f1DEEC/func_800B3B04.s")
+#pragma GLOBAL_ASM("asm/nonmatchings/f1DEEC/gameReplayMatchEventEffectSpawn.s")
 #endif

@@ -12,8 +12,8 @@ void osSetThreadPri_func_800A278C(Struct_D_80134320*, int);
  * in prototypes.h, but asm returns D_8016B440, so definition
  * is s32(s32, s32, s32, s32) and this patch corrects the
  * prototype to s32; D_8016B4C8, D_8013FB88,
- * D_801224C8, D_8013FB10, D_8013FB40, D_80129F28/D_80129F2C/
- * D_80129F30, D_80208FA0, D_8016B4C4, f32 D_8016B494/
+ * D_801224C8, D_8013FB10, D_8013FB40, gameTilemapLayerSlot0/gameTilemapLayerSlot1/
+ * gameTilemapLayerSlot2, gameMatchPlaybackState, D_8016B4C4, f32 D_8016B494/
  * D_8016B498 and func_8009D6C4 absent from shared headers,
  * local externs. Mode/scene setup: q = arg0/100, r =
  * arg0%100; D_8016B450 = 2, D_8016B448 = q, D_8016B44C =
@@ -24,8 +24,8 @@ void osSetThreadPri_func_800A278C(Struct_D_80134320*, int);
  * 0), D_80123134 = 0, gameHeapReset, func_800C67E0, then
  * zeroes D_802082C0, D_802082BC, D_8013FB6C, D_8013FB88,
  * D_8012249C, D_8016B4B4, D_802082A4, D_801224C8,
- * D_8013FB10, D_8013FB40, D_8013FA00, D_80129F30,
- * D_80129F2C, D_80129F28, D_8013FCD4 and D_80208FA0.
+ * D_8013FB10, D_8013FB40, D_8013FA00, gameTilemapLayerSlot2,
+ * gameTilemapLayerSlot1, gameTilemapLayerSlot0, D_8013FCD4 and gameMatchPlaybackState.
  * D_8012A084 = 1; saves D_8020C2C8 and sets it to
  * D_8016B44C ? 0 : 1; D_8012A088 = D_8012A08C = (q == 0 &&
  * 12 <= r < 20). Saves D_8020FE80+0x58/+0x174, zeroes
@@ -49,7 +49,7 @@ void osSetThreadPri_func_800A278C(Struct_D_80134320*, int);
  * D_8016B4B4 is nonzero, gameSchedSetRetracePeriod(2) and
  * clears it. gameSetVideoMode(0, 0, 1.0f, 1.0f); restores
  * D_8020FE80+0x58/+0x174, gameUpdateStateChecksum again,
- * D_80129F28 = D_802082A4 = 0, restores D_8020C2C8,
+ * gameTilemapLayerSlot0 = D_802082A4 = 0, restores D_8020C2C8,
  * gameWaitFrames(0), D_8012A084 = 0, sets D_8016B440 = 1
  * when D_8016B45C == 1, and returns D_8016B440.
  */
@@ -60,10 +60,10 @@ extern s32 D_8013FB88;
 extern s32 D_801224C8;
 extern s32 D_8013FB10;
 extern s32 D_8013FB40;
-extern s32 D_80129F28;
-extern s32 D_80129F2C;
-extern s32 D_80129F30;
-extern s32 D_80208FA0;
+extern s32 gameTilemapLayerSlot0;
+extern s32 gameTilemapLayerSlot1;
+extern s32 gameTilemapLayerSlot2;
+extern s32 gameMatchPlaybackState;
 extern s32 D_8016B4C4;
 extern f32 D_8016B494;
 extern f32 D_8016B498;
@@ -106,11 +106,11 @@ s32 func_800A2180(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     D_8013FB10 = 0;
     D_8013FB40 = 0;
     D_8013FA00 = 0;
-    D_80129F30 = 0;
-    D_80129F2C = 0;
-    D_80129F28 = 0;
+    gameTilemapLayerSlot2 = 0;
+    gameTilemapLayerSlot1 = 0;
+    gameTilemapLayerSlot0 = 0;
     D_8013FCD4 = 0;
-    D_80208FA0 = 0;
+    gameMatchPlaybackState = 0;
     D_8012A084 = 1;
     saved_c2c8 = D_8020C2C8;
     D_8020C2C8 = D_8016B44C != 0 ? 0 : 1;
@@ -182,7 +182,7 @@ s32 func_800A2180(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     *(s32 *)((char *)&D_8020FE80 + 0x58) = saved_fe58;
     *(s32 *)((char *)&D_8020FE80 + 0x174) = saved_fe174;
     gameUpdateStateChecksum(&D_8020FE80);
-    D_80129F28 = 0;
+    gameTilemapLayerSlot0 = 0;
     D_802082A4 = 0;
     D_8020C2C8 = saved_c2c8;
     gameWaitFrames(0);

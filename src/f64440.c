@@ -1109,17 +1109,17 @@ void func_800FF438(void) {}
 
 /* NON_MATCHING candidate (wave203 w2) -- NOT matched. Piece: src/f64440.c.
  * func_800FF440, 1432B. Prototype void(void) in prototypes.h
- * matches; D_8012312C/D_8013FA24/D_80208FA0 and callees
+ * matches; gameScreenFadeState/gamePaletteCycleState/gameMatchPlaybackState and callees
  * func_800FEA60/func_8011CAA0 absent from shared headers,
  * local externs. Per-frame player update: bumps D_8020C048,
  * raises thread priority around func_80097A98 (only when
  * D_8012A084 is 0) and around func_800FEA60/func_800B03E4/
- * func_800C7D1C, updates pads unless D_8012312C == -1, clears
+ * func_800C7D1C, updates pads unless gameScreenFadeState == -1, clears
  * the low byte of D_801224A4, and for both 0x2D8-stride
  * D_801224C0 records clears flag 0x400000 at +0x104 (mask
  * 0xF43FFFFF) when bytes +0x2C0/+0x2B8/+0x2B9 are all zero.
  * Then per player i (func_800DC350(i, i^1) selects P =
- * D_8020AD5C, Q = D_8020AD64): if D_8020AD40 and D_8013FA24
+ * D_8020AD5C, Q = D_8020AD64): if D_8020AD40 and gamePaletteCycleState
  * are both zero, ORs bit 3 of the u16 at *(P+0x1C8) +
  * 2*(s16)(Q+4) into D_801224A4. Unless Q byte +2 is zero or
  * Q byte +0x18 has bit 1: when P+0x104 >> 30 is nonzero,
@@ -1143,20 +1143,20 @@ void func_800FF438(void) {}
  * and P+0x19C is zero. Update calls on P: func_800B1184,
  * func_800B1004, func_80100EDC, func_800FF3E8, func_800B0E40,
  * func_800B03E4 (priority 15), func_800B035C, and
- * func_800B2BD0 unless D_80208FA0. Finally per record: if
+ * func_800B2BD0 unless gameMatchPlaybackState. Finally per record: if
  * +0x104 has bit 0x08000000 and D_8012A084 is zero, sets bit
  * 0x00800000 and calls func_8011CAA0(*(record+0xC)); if byte
  * +0x2C0 is zero, +0x104 bits 0x0C000000 are not both set
  * (checked twice in asm) and bit 0x00400000 is set, clears
  * with mask 0xF43FFFFF. gameWriteMatchEventSnapshot when
- * D_80208FA0 and D_80122490 are both zero, then
+ * gameMatchPlaybackState and D_80122490 are both zero, then
  * func_800C7D1C at priority 15. Fields by offset.
  */
 
 #ifdef NON_MATCHING
-extern s32 D_8012312C;
-extern s32 D_8013FA24;
-extern s32 D_80208FA0;
+extern s32 gameScreenFadeState;
+extern s32 gamePaletteCycleState;
+extern s32 gameMatchPlaybackState;
 extern void func_800FEA60(void *, s32, s32);
 extern void func_8011CAA0(s32);
 
@@ -1170,7 +1170,7 @@ void func_800FF440(void) {
         func_80097A98();
     }
     osSetThreadPri(0, 5);
-    if (D_8012312C != -1) {
+    if (gameScreenFadeState != -1) {
         gameUpdatePadButtons(2);
     }
     D_801224A4 &= ~0xFF;
@@ -1191,7 +1191,7 @@ void func_800FF440(void) {
         func_800DC350(i, i ^ 1);
         p = (char *)D_8020AD5C;
         q = (char *)D_8020AD64;
-        if (D_8020AD40 == 0 && D_8013FA24 == 0) {
+        if (D_8020AD40 == 0 && gamePaletteCycleState == 0) {
             D_801224A4 |=
                 *(u16 *)(*(char **)(p + 0x1C8) +
                          2 * *(s16 *)(q + 4)) & 8;
@@ -1293,7 +1293,7 @@ void func_800FF440(void) {
         func_800B03E4((Struct_801224C0 *)p);
         osSetThreadPri(0, 5);
         func_800B035C(p);
-        if (D_80208FA0 == 0) {
+        if (gameMatchPlaybackState == 0) {
             func_800B2BD0((Struct_801224C0 *)p);
         }
     }
@@ -1315,7 +1315,7 @@ void func_800FF440(void) {
         }
         rec += 0x2D8;
     }
-    if (D_80208FA0 == 0 && D_80122490 == 0) {
+    if (gameMatchPlaybackState == 0 && D_80122490 == 0) {
         gameWriteMatchEventSnapshot();
     }
     osSetThreadPri(0, 15);

@@ -5,7 +5,7 @@
 s32 gameWaitFrames_func_800A59BC();
 void func_80098A80_func_800A59BC();
 void gameResetScreenFadeAndRumble_func_800A59BC();
-void func_800A2180_func_800A59BC(s32, s32, s32, s32);
+s32 func_800A2180_func_800A59BC(s32, s32, s32, s32);
 s32 func_800A5BBC_func_800A59BC(s32, s32, s32, s32, s32);
 s32 gameLoadSequence_func_800A59BC(s32);
 s32 gameStartLoadedSequence_func_800A59BC(void);

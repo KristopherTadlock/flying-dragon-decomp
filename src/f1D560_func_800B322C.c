@@ -4,11 +4,11 @@
 #include "prototypes.h"
 void gameReadMatchEventHeader_func_800B322C(char*,u8*,u8*);
 u8 gameComputeMatchPlaybackSnapshotDelta_func_800B322C();
-void func_800B32EC_func_800B322C(void);
+void gameReplayMatchEventFighterSetup_func_800B322C(void);
 void gameReadMatchEventSnapshot_func_800B322C(void);
 void func_800B3508_func_800B322C(void);
 void gameAdvanceMatchEventReadCursor_func_800B322C(s32);
-s32 func_800B3B04_func_800B322C();
+s32 gameReplayMatchEventEffectSpawn_func_800B322C();
 
 /* Converted wave180 w1 tranche 10: local struct/extern views replaced
    by shared headers; unanchored/named fields via canonical unkXX or
@@ -31,10 +31,10 @@ int gameDispatchMatchEventRecord(void) {
         gameAdvanceMatchEventReadCursor_func_800B322C(d);
         break;
     case 1:
-        func_800B32EC_func_800B322C();
+        gameReplayMatchEventFighterSetup_func_800B322C();
         break;
     case 2:
-        func_800B3B04_func_800B322C();
+        gameReplayMatchEventEffectSpawn_func_800B322C();
         break;
     case 3:
         gameReadMatchEventSnapshot_func_800B322C();

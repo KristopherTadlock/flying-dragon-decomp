@@ -14,7 +14,7 @@ s32 func_800C9730(char *arg0, s32 arg1) {
         (*((u16*)((char*)(arg0)))) |= 0x1000;
         (*((u16*)((char*)((*((char**)((char*)(arg0)+0x74))))+0x14))) = 0xFFFF;
         if (gameMatchPlaybackState == 0)
-            func_800B3A40((*((u16*)((char*)(arg0)))), (*((u16*)((char*)((*((char**)((char*)(arg0)+0x74))))+0x16))), 0, 0, 0, 0, 0, 0.0f, 0, 0);
+            gameWriteMatchEventEffectSpawn((*((u16*)((char*)(arg0)))), (*((u16*)((char*)((*((char**)((char*)(arg0)+0x74))))+0x16))), 0, 0, 0, 0, 0, 0.0f, 0, 0);
         return 0;
     }
     return 1;

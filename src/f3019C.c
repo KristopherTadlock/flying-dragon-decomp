@@ -8,22 +8,22 @@ void func_800CB6A0_func_800C6244(s32, u8*);
 /* NON_MATCHING candidate (wave203 w2) -- NOT matched. Piece: src/f3019C.c.
  * func_800C559C, 1488B. Prototype void(s32, s32) in
  * prototypes.h matches; table D_8012DB44, globals
- * D_802092F8/D_802092FC/D_80209300/D_80209304/D_80209308,
- * descriptor D_80208290 and callee func_800C5CC8 absent from
- * shared headers, local externs. Sets D_802092F8 =
- * D_8012DB44[arg0], D_802092FC = D_8012DB44[arg1], D_80209300
+ * gameTextSubstIndexA/gameTextSubstIndexB/gameTextNumberValue/gameTextNumberWidth/gameTextNumberFlags,
+ * descriptor gameTextLayer0 and callee func_800C5CC8 absent from
+ * shared headers, local externs. Sets gameTextSubstIndexA =
+ * D_8012DB44[arg0], gameTextSubstIndexB = D_8012DB44[arg1], gameTextNumberValue
  * = 5/10/15 for D_8020917C < 4 / < 7 / otherwise (jump table
- * jtbl_80135B64), D_80209304 = 2, D_80209308 = 1, plays
- * sound 0xB8 and draws text 0xC06C. Adds D_80209300 to the
+ * jtbl_80135B64), gameTextNumberWidth = 2, gameTextNumberFlags = 1, plays
+ * sound 0xB8 and draws text 0xC06C. Adds gameTextNumberValue to the
  * u16 at D_8020FE80 + 2*D_8020C038 + 0x11EC, capped at
  * 0x270F. When byte D_8020AF4B + 764*(D_8020C038^1) has bit
  * 0x40, func_800C5CC8 fills four 0x14-byte records; each with
- * word0 != 0xFF, word2 != 0 and word3 < 10 sets D_802092F8 =
- * word1, D_80209300 = word2, D_80209304 = 2, D_80209308 = 1,
+ * word0 != 0xFF, word2 != 0 and word3 < 10 sets gameTextSubstIndexA =
+ * word1, gameTextNumberValue = word2, gameTextNumberWidth = 2, gameTextNumberFlags = 1,
  * plays 0xB9, draws 0xC06E when word1 == 0xFF else 0xC06D,
- * and when word3 != word4 sets D_80209300 = word4, plays
+ * and when word3 != word4 sets gameTextNumberValue = word4, plays
  * 0xBD and draws 0xC06F when word4 < 10 else 0xC070 (all
- * draws gameDrawTextOrTiles(&D_80208290, 4, 20, text, 0, 10,
+ * draws gameDrawTextOrTiles(&gameTextLayer0, 4, 20, text, 0, 10,
  * 0)). Then for i in {0,1}: s6 = byte D_8020FE80 +
  * 66*D_8020C038 + 6*arg0 + 0x3F90 + i; skips 0xFF; calls
  * func_800CB6A0(u16 at D_8020FE80 + 1800*D_8020C038 +
@@ -40,16 +40,16 @@ void func_800CB6A0_func_800C6244(s32, u8*);
 
 #ifdef NON_MATCHING
 extern s32 D_8012DB44[];
-extern s32 D_802092F8;
-extern s32 D_802092FC;
-extern s32 D_80209300;
-extern s32 D_80209304;
-extern s32 D_80209308;
-extern s32 D_80208290[];
+extern s32 gameTextSubstIndexA;
+extern s32 gameTextSubstIndexB;
+extern s32 gameTextNumberValue;
+extern s32 gameTextNumberWidth;
+extern s32 gameTextNumberFlags;
+extern s32 gameTextLayer0[];
 extern void func_800C5CC8(void *);
 
 #define C559C_DRAW(text)                                                \
-    gameDrawTextOrTiles((s32)D_80208290, 4, 20, (text), 0, 10, 0)
+    gameDrawTextOrTiles((s32)gameTextLayer0, 4, 20, (text), 0, 10, 0)
 #define C559C_TAIL(gate, i_is_1)                                        \
     do {                                                                \
         if ((gate) != 0) {                                              \
@@ -80,17 +80,17 @@ void func_800C559C(s32 arg0, s32 arg1) {
     s32 i;
     s32 s6 = 0xFF;
 
-    D_802092F8 = D_8012DB44[arg0];
-    D_802092FC = D_8012DB44[arg1];
-    D_80209300 = D_8020917C < 4 ? 5 : D_8020917C < 7 ? 10 : 15;
-    D_80209304 = 2;
-    D_80209308 = 1;
+    gameTextSubstIndexA = D_8012DB44[arg0];
+    gameTextSubstIndexB = D_8012DB44[arg1];
+    gameTextNumberValue = D_8020917C < 4 ? 5 : D_8020917C < 7 ? 10 : 15;
+    gameTextNumberWidth = 2;
+    gameTextNumberFlags = 1;
     gamePlaySound(0xB8);
     C559C_DRAW(0xC06C);
     idx = D_8020C038;
     {
         u16 *counter = (u16 *)(fe + 2 * idx + 0x11EC);
-        s32 total = *counter + D_80209300;
+        s32 total = *counter + gameTextNumberValue;
 
         *counter = (u16)(total < 0x270F ? total : 0x270F);
     }
@@ -105,10 +105,10 @@ void func_800C559C(s32 arg0, s32 arg1) {
             if (rec[0] == 0xFF || rec[2] == 0 || rec[3] >= 10) {
                 continue;
             }
-            D_802092F8 = rec[1];
-            D_80209300 = rec[2];
-            D_80209304 = 2;
-            D_80209308 = 1;
+            gameTextSubstIndexA = rec[1];
+            gameTextNumberValue = rec[2];
+            gameTextNumberWidth = 2;
+            gameTextNumberFlags = 1;
             if (rec[1] != 0xFF) {
                 gamePlaySound(0xB9);
                 C559C_DRAW(0xC06D);
@@ -117,7 +117,7 @@ void func_800C559C(s32 arg0, s32 arg1) {
                 C559C_DRAW(0xC06E);
             }
             if (rec[3] != rec[4]) {
-                D_80209300 = rec[4];
+                gameTextNumberValue = rec[4];
                 gamePlaySound(0xBD);
                 if (rec[4] < 10) {
                     C559C_DRAW(0xC06F);

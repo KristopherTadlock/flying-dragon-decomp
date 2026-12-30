@@ -4,8 +4,8 @@
 #include "prototypes.h"
 s32 func_800C9100_func_800C9124();
 s32 func_800C9100_func_800C9148();
-void func_800B3A40_func_800C9654(u16,u16,u16,char*,s32,s32,s32,f32,s32,s32);
-void func_800B3A40_func_800C9730(u16,u16,u16,char*,s32,s32,s32,f32,s32,s32);
+void gameWriteMatchEventEffectSpawn_func_800C9654(u16,u16,u16,char*,s32,s32,s32,f32,s32,s32);
+void gameWriteMatchEventEffectSpawn_func_800C9730(u16,u16,u16,char*,s32,s32,s32,f32,s32,s32);
 s32 func_800C9654_func_800C97D8();
 s32 func_800C9730_func_800C97F8(char*,s32);
 s32 func_800C9730_func_800C9818(char*,s32);
@@ -22,7 +22,7 @@ s32 func_800C9730_func_800C9A68(char*,s32);
 s32 func_800C9490_func_800C9A88(char*,s32,s32,s32,s32);
 s32 func_800C9490_func_800C9AB8(char*,s32,s32,s32,s32);
 s32 gamePlaySound_func_800C9AE8();
-void func_800B3A40_func_800C9AE8(u16,u16,u16,char*,s32,s32,s32,f32,s32,s32);
+void gameWriteMatchEventEffectSpawn_func_800C9AE8(u16,u16,u16,char*,s32,s32,s32,f32,s32,s32);
 void func_800C8CD8_func_800C9AE8(Struct_800C8CD8A*, s32, u16, s16, s16, s16, Struct_800C8CD8S16*);
 s32 func_800C9730_func_800C9C28(char*,s32);
 s32 func_800C9700_func_800C9C48(char*);
@@ -239,7 +239,7 @@ int func_800C947C(unsigned short *a0) { *a0 &= ~2; return 1; }
    byte-offset exception views. Local prototypes kept. */
 
 void func_800C9010_func_800C9490(int,int,int,int,int,int,void*,float,int,int);
-void func_800B3A40_func_800C9490(unsigned short,unsigned short,int,int,int,int,int,float,int,int);
+void gameWriteMatchEventEffectSpawn_func_800C9490(unsigned short,unsigned short,int,int,int,int,int,float,int,int);
 int func_800C9FE8_func_800C9490();
 
 int func_800C9490_func_800C9490(char *arg0, int arg1, int arg2, int arg3, int arg4) {
@@ -281,7 +281,7 @@ int func_800C9490_func_800C9490(char *arg0, int arg1, int arg2, int arg3, int ar
         (*((u16*)((char*)(v1)+0x14))) = 0xFFFF;
         (*((u16*)((char*)(arg0)))) |= 0x1000;
         if (gameMatchPlaybackState == 0) {
-            func_800B3A40_func_800C9490((*((u16*)((char*)(arg0)))), (*((u16*)((char*)(v1)+0x16))), 0, 0, 0, 0, 0, 0.0f, 0, 0);
+            gameWriteMatchEventEffectSpawn_func_800C9490((*((u16*)((char*)(arg0)))), (*((u16*)((char*)(v1)+0x16))), 0, 0, 0, 0, 0, 0.0f, 0, 0);
         }
         return 0;
     }
@@ -298,7 +298,7 @@ int func_800C9654(char *a0) {
     (*((u16*)((char*)((*((char**)((char*)(a0)+0x74))))+0x14))) = 0xFFFF;
     (*((u16*)((char*)(a0)))) |= 0x4000;
     if (gameMatchPlaybackState == 0) {
-        func_800B3A40_func_800C9654((*((u16*)((char*)(a0)))), (*((u16*)((char*)((*((char**)((char*)(a0)+0x74))))+0x16))), 0, 0, 0, 0, 0, 0.0f, 0, 0);
+        gameWriteMatchEventEffectSpawn_func_800C9654((*((u16*)((char*)(a0)))), (*((u16*)((char*)((*((char**)((char*)(a0)+0x74))))+0x16))), 0, 0, 0, 0, 0, 0.0f, 0, 0);
     }
         return 0;
     }
@@ -329,7 +329,7 @@ s32 func_800C9730(char *arg0, s32 arg1) {
         (*((u16*)((char*)(arg0)))) |= 0x1000;
         (*((u16*)((char*)((*((char**)((char*)(arg0)+0x74))))+0x14))) = 0xFFFF;
         if (gameMatchPlaybackState == 0)
-            func_800B3A40_func_800C9730((*((u16*)((char*)(arg0)))), (*((u16*)((char*)((*((char**)((char*)(arg0)+0x74))))+0x16))), 0, 0, 0, 0, 0, 0.0f, 0, 0);
+            gameWriteMatchEventEffectSpawn_func_800C9730((*((u16*)((char*)(arg0)))), (*((u16*)((char*)((*((char**)((char*)(arg0)+0x74))))+0x16))), 0, 0, 0, 0, 0, 0.0f, 0, 0);
         return 0;
     }
     return 1;
@@ -486,7 +486,7 @@ s32 func_800C9AE8(char*arg0){
   (*((s32*)((char*)(arg0)+0xC)))=0;
   (*((u16*)((char*)(arg0))))|=0x5000;
   if((*((u8*)((char*)(arg0)+0x5C)))==0){
-   if(gameMatchPlaybackState==0) func_800B3A40_func_800C9AE8((*((u16*)((char*)(arg0)))),(*((u16*)((char*)((*((char**)((char*)(arg0)+0x74))))+0x16))),0,0,0,0,0,0.0f,0,0);
+   if(gameMatchPlaybackState==0) gameWriteMatchEventEffectSpawn_func_800C9AE8((*((u16*)((char*)(arg0)))),(*((u16*)((char*)((*((char**)((char*)(arg0)+0x74))))+0x16))),0,0,0,0,0,0.0f,0,0);
    gamePlaySound_func_800C9AE8(0x81); gamePlaySound_func_800C9AE8(0x90); gamePlaySound_func_800C9AE8(0x96);
   }
   if((*((u8*)((char*)(arg0)+0x5E)))==0){

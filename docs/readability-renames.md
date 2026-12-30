@@ -1262,3 +1262,62 @@ clean, and `make verify` byte-identical ROM
 (SHA-1 5472fe1dcaaacaecba8d1bed8eab4a2146e58665). Combined
 unchanged 1459/1884 C-matched (77.4%), 419348/864948 bytes
 (48.5%) + 39 asm-documented + 178 NON_MATCHING.
+
+## Wave203 tranche 19
+
+5 more functions renamed, no globals, same mechanism as
+wave184-202 (`docs/renames.json` is the map, now 432 functions +
+151 globals; inventory/registries/piece filenames keep address
+names). All names are descriptive `game*` names, not claimed
+original. Every name below is proven by the matched or
+NON_MATCHING body or its matched callers; no tentative names
+this tranche. Selection: the type-1 and type-2 writer/handler
+pairs and the playback driver left alone in wave202 tranche 18.
+
+Functions: `func_800B29E0` ->
+`gameWriteMatchEventFighterSetup` (unless the log has ended,
+writes the type-1 record: fighter index, the fighter's `unk8`
+and `unk174` s16s and the `D_8013FCEC` float; its only caller
+is `func_800AFCA0`, the fighter-setup routine the handler
+re-runs), `func_800B32EC` ->
+`gameReplayMatchEventFighterSetup` (type-1 handler in
+`gameDispatchMatchEventRecord`: marks the fighter seen in
+`gameMatchPlaybackFighterMask`, restores `unk2BC`/`unk174`
+from the record, re-runs `func_800AFCA0` and
+`gamePreparePlayerModel` plus the fighter update helpers, and
+advances the read cursor), `func_800B3A40` ->
+`gameWriteMatchEventEffectSpawn` (writes the type-2 record
+holding the ten arguments of the effect spawner
+`func_800C7280`, copying the pointed-to position block into
+the record; `func_800C9010` calls it with the same arguments
+it then passes to `func_800C7280` live, only while not in
+playback), `func_800B3B04` ->
+`gameReplayMatchEventEffectSpawn` (NON_MATCHING type-2
+handler: replays the record through `func_800C7280`, or, when
+the record's flags word has bit 0x8000, stores those flags
+into the matching effect-registry entries instead, then
+advances the read cursor), `func_800B35FC` ->
+`gameRunMatchEventPlaybackUntilFrame` (playback driver: resets
+fade/rumble and both fighters' playback bytes, rewinds the
+read cursor to `gameMatchEventRingOldest`, then polls records
+and updates fighters frame by frame, releasing
+`gameMatchPlaybackHoldFighterUpdate` two frames before its
+argument and stopping once `gameMatchPlaybackFrame` reaches
+that argument with both fighters seen; leaves
+`gameMatchPlaybackState` at 2 and returns the dispatch/poll
+result).
+
+Left alone: `D_8020C050` (as wave200-202), the type-4
+writer/handler pair `func_800B2BD0`/`func_800B3508` (the
+handler only sets the fighter's `unk2C3` countdown byte to 2;
+what that countdown means is not yet proven), the snapshot
+tail triple `D_8020C2B4`/`D_8020C2AC`/`D_8020C2B0` (exact
+meaning unproven), and the interp delta fields
+`D_80208FC8`..`D_80208FEC` (they are the +8..+0x2C fields of
+`gameMatchPlaybackSnapshotInterp`, not separate globals).
+
+Verification (wave203): gen_src regenerated, `make split`
+clean, and `make verify` byte-identical ROM
+(SHA-1 5472fe1dcaaacaecba8d1bed8eab4a2146e58665). Combined
+unchanged 1459/1884 C-matched (77.4%), 419348/864948 bytes
+(48.5%) + 39 asm-documented + 188 NON_MATCHING.

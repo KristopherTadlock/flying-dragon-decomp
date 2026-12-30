@@ -7,7 +7,7 @@
 
    
     
-void func_800B32EC(void) {
+void gameReplayMatchEventFighterSetup(void) {
     u8 v;
     s16 flag;
     u8 sp2B;

@@ -4,9 +4,9 @@
  * func_800A6600, 1244B. No prototype in prototypes.h;
  * piece includes only common.h, so all globals/callees
  * are local externs with header types where they exist
- * (D_801224C8, D_8013EFD0/D_8013EFD4, D_8013F974/
- * D_8013F980 and D_8016B4E0..D_8016B4FC are absent
- * from globals.h; D_80208290/D_80122450 are records
+ * (D_801224C8, D_8013EFD0/D_8013EFD4, gamePadHeld/
+ * gamePad2Held and D_8016B4E0..D_8016B4FC are absent
+ * from globals.h; gameTextLayer0/gameScreenOverlay are records
  * accessed by offset). Credits sequence: resets fade/
  * rumble, sets D_8020C2C8/D_8012249C/D_801224C8 = 1,
  * saves D_8020FE80 words +0x54/+0x15C/+0x160/+0x168/
@@ -17,13 +17,13 @@
  * +0x15C word (player D_8020C038 == 0) or +0x168 word,
  * resets the heap, registers func_8009D6C4 with
  * func_80098A80(fn, 0), clears the sprite queue, loads
- * the font chunk, sets s16 D_80208290+4/+6 = 0xF0 and
- * bytes *(D_80208290+0x10)+0x14/+0x15 = 0x1E/0x28,
+ * the font chunk, sets s16 gameTextLayer0+4/+6 = 0xF0 and
+ * bytes *(gameTextLayer0+0x10)+0x14/+0x15 = 0x1E/0x28,
  * D_8016B4F4 = 0, registers gameCreditsEmitLines with
  * func_80098AF0, calls func_800A1870, copies
  * D_8013EFD0/D_8013EFD4 to D_8016B4F8/D_8016B4FC, sets
  * D_8016B4E8 = -1, D_8016B4EC = 0, D_802082A4 = 1 and
- * initializes the D_80122450 overlay record (type 3,
+ * initializes the gameScreenOverlay overlay record (type 3,
  * 0x140x0xF0, alpha byte +0xF = 0xFF, rest 0). Counts
  * credits entries: bytes at D_8020C120+3*i for i < 10
  * until 0xFF. With D_8020FED4 == 0 it sets video mode
@@ -33,7 +33,7 @@
  * 0xD5C/max(count,1). Screen fade state 1,
  * D_8016B4E4 = 0; while count > 0 it calls
  * func_800A6D28 each frame until the player's pad word
- * (D_8013F974 or D_8013F980) has any of 0xD000 (straight
+ * (gamePadHeld or gamePad2Held) has any of 0xD000 (straight
  * to teardown) or D_8016B4E4 reaches count. Then, while D_8016B4E8 <
  * 0x50, waits a frame at a time until the pad mask or
  * the limit ends it. Teardown: stops the sequence,
@@ -49,11 +49,11 @@
 #ifdef NON_MATCHING
 extern s32 D_8012249C;
 extern s32 D_801224C8;
-extern char D_80122450[];
+extern char gameScreenOverlay[];
 extern s32 D_8013EFD0;
 extern s32 D_8013EFD4;
-extern s32 D_8013F974;
-extern s32 D_8013F980;
+extern s32 gamePadHeld;
+extern s32 gamePad2Held;
 extern s32 D_8016B4E0;
 extern s32 D_8016B4E4;
 extern s32 D_8016B4E8;
@@ -62,7 +62,7 @@ extern s32 D_8016B4F0;
 extern s32 D_8016B4F4;
 extern s32 D_8016B4F8;
 extern s32 D_8016B4FC;
-extern char D_80208290[];
+extern char gameTextLayer0[];
 extern s32 D_802082A4;
 extern s32 D_8020AD40[];
 extern s32 D_8020AD48[];
@@ -132,10 +132,10 @@ void func_800A6600(void) {
     func_80098A80(func_8009D6C4, 0);
     gameClearSpriteQueue();
     gameLoadFontChunk();
-    *(s16 *)(D_80208290 + 4) = 0xF0;
-    *(s16 *)(D_80208290 + 6) = 0xF0;
-    (*(char **)(D_80208290 + 0x10))[0x14] = 0x1E;
-    (*(char **)(D_80208290 + 0x10))[0x15] = 0x28;
+    *(s16 *)(gameTextLayer0 + 4) = 0xF0;
+    *(s16 *)(gameTextLayer0 + 6) = 0xF0;
+    (*(char **)(gameTextLayer0 + 0x10))[0x14] = 0x1E;
+    (*(char **)(gameTextLayer0 + 0x10))[0x15] = 0x28;
     D_8016B4F4 = 0;
     func_80098AF0((s32)gameCreditsEmitLines);
     func_800A1870();
@@ -144,16 +144,16 @@ void func_800A6600(void) {
     D_8016B4E8 = -1;
     D_8016B4EC = 0;
     D_802082A4 = 1;
-    *(s16 *)(D_80122450 + 2) = 0;
-    *(s16 *)(D_80122450 + 4) = 0;
-    *(s16 *)(D_80122450 + 6) = 0;
-    *(s16 *)(D_80122450 + 8) = 0x140;
-    *(s16 *)(D_80122450 + 0xA) = 0xF0;
-    D_80122450[0xC] = 0;
-    D_80122450[0xD] = 0;
-    D_80122450[0xE] = 0;
-    D_80122450[0xF] = 0xFF;
-    *(s16 *)D_80122450 = 3;
+    *(s16 *)(gameScreenOverlay + 2) = 0;
+    *(s16 *)(gameScreenOverlay + 4) = 0;
+    *(s16 *)(gameScreenOverlay + 6) = 0;
+    *(s16 *)(gameScreenOverlay + 8) = 0x140;
+    *(s16 *)(gameScreenOverlay + 0xA) = 0xF0;
+    gameScreenOverlay[0xC] = 0;
+    gameScreenOverlay[0xD] = 0;
+    gameScreenOverlay[0xE] = 0;
+    gameScreenOverlay[0xF] = 0xFF;
+    *(s16 *)gameScreenOverlay = 3;
     while (count < 10 && (u8)D_8020C120[count * 3] != 0xFF) {
         count++;
     }
@@ -170,7 +170,7 @@ void func_800A6600(void) {
     if (count > 0) {
         for (;;) {
             func_800A6D28();
-            if ((D_8020C038 == 0 ? D_8013F974 : D_8013F980) & 0xD000) {
+            if ((D_8020C038 == 0 ? gamePadHeld : gamePad2Held) & 0xD000) {
                 goto teardown;
             }
             D_8016B4E4++;
@@ -181,7 +181,7 @@ void func_800A6600(void) {
     }
     while (D_8016B4E8 < 0x50) {
         gameWaitFrames(1);
-        if ((D_8020C038 == 0 ? D_8013F974 : D_8013F980) & 0xD000) {
+        if ((D_8020C038 == 0 ? gamePadHeld : gamePad2Held) & 0xD000) {
             break;
         }
     }
@@ -192,7 +192,7 @@ teardown:
     gameClearSpriteQueue();
     gameUnloadFontChunk();
     D_8020C104 = 0;
-    *(s16 *)D_80122450 = 0;
+    *(s16 *)gameScreenOverlay = 0;
     D_8020C2C8 = 0;
     gameResetScreenFadeAndRumble();
     gameSchedSetRetracePeriod(2);

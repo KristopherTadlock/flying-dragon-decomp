@@ -8,7 +8,7 @@
 
 
 
-void func_800B29E0(Struct_801224C0 *arg0, s32 arg1, s32 arg2) {
+void gameWriteMatchEventFighterSetup(Struct_801224C0 *arg0, s32 arg1, s32 arg2) {
     char *p;
     if (gameMatchEventLogEnded == 0) {
         p = gameAllocMatchEventRecord(0x14, arg1, arg2, arg0);

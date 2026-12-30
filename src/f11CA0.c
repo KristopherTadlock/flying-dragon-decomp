@@ -40,7 +40,7 @@ s32 gameRand_func_800A9630(void);
 s32 gameSetScreenFadeState_func_800A9630(s32);
 void gameResetScreenFadeAndRumble_func_800A9630();
 void gameSetVideoMode_func_800A9630(s32, s32, f32, f32);
-void func_800A2180_func_800A9630(s32, s32, s32, s32);
+s32 func_800A2180_func_800A9630(s32, s32, s32, s32);
 s32 gameLoadSequence_func_800A9630(s32);
 s32 gameStartLoadedSequence_func_800A9630(void);
 s32 gamePlaySound_func_800A9DE8();

@@ -12,7 +12,7 @@ int func_800C9654(char *a0) {
     (*((u16*)((char*)((*((char**)((char*)(a0)+0x74))))+0x14))) = 0xFFFF;
     (*((u16*)((char*)(a0)))) |= 0x4000;
     if (gameMatchPlaybackState == 0) {
-        func_800B3A40((*((u16*)((char*)(a0)))), (*((u16*)((char*)((*((char**)((char*)(a0)+0x74))))+0x16))), 0, 0, 0, 0, 0, 0.0f, 0, 0);
+        gameWriteMatchEventEffectSpawn((*((u16*)((char*)(a0)))), (*((u16*)((char*)((*((char**)((char*)(a0)+0x74))))+0x16))), 0, 0, 0, 0, 0, 0.0f, 0, 0);
     }
         return 0;
     }

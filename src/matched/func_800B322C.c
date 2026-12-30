@@ -23,10 +23,10 @@ int gameDispatchMatchEventRecord(void) {
         gameAdvanceMatchEventReadCursor(d);
         break;
     case 1:
-        func_800B32EC();
+        gameReplayMatchEventFighterSetup();
         break;
     case 2:
-        func_800B3B04();
+        gameReplayMatchEventEffectSpawn();
         break;
     case 3:
         gameReadMatchEventSnapshot();

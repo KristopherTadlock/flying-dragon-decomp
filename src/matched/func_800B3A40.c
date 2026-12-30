@@ -8,7 +8,7 @@
 
 
 
-void func_800B3A40(unsigned short arg0, unsigned short arg1, unsigned short arg2, char *arg3, int arg4, int arg5, int arg6, float arg7, int arg8, int arg9) {
+void gameWriteMatchEventEffectSpawn(unsigned short arg0, unsigned short arg1, unsigned short arg2, char *arg3, int arg4, int arg5, int arg6, float arg7, int arg8, int arg9) {
     char *p;
     p = gameAllocMatchEventRecord(0x3C);
     gameWriteMatchEventHeader(p, 2, 0x3C);

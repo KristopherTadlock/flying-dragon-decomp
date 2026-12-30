@@ -39,7 +39,7 @@ s32 func_800C7280_func_800C8CD8(s32, s32, u16, void*, s32, s32, void*, f32, s32,
 f32 cosf_func_800C8EB0(f32);
 f32 sinf_func_800C8EB0(f32);
 f32 gameAtan2f_func_800C8FB0(f32, f32);
-void func_800B3A40_func_800C9010(u16,u16,u16,char*,s32,s32,s32,f32,s32,s32);
+void gameWriteMatchEventEffectSpawn_func_800C9010(u16,u16,u16,char*,s32,s32,s32,f32,s32,s32);
 s32 func_800C7280_func_800C9010(s32, s32, u16, void*, s32, s32, void*, f32, s32, s32);
 
 /* Converted wave171 w6 pilot: local typedefs/externs replaced by
@@ -1518,7 +1518,7 @@ void func_800C8FB0(void) {
 
 void func_800C9010(unsigned short a, unsigned short b, unsigned short c, int d, int e, int f, int g, float h, int i, int j) {
     if (gameMatchPlaybackState == 0) {
-        func_800B3A40_func_800C9010(a, b, c, d, e, f, g, h, i, j);
+        gameWriteMatchEventEffectSpawn_func_800C9010(a, b, c, d, e, f, g, h, i, j);
     }
     func_800C7280_func_800C9010(a, b, c, d, e, f, g, h, i, j);
 }

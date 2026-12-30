@@ -252,7 +252,7 @@ void func_800B06C0(void *obj, s32 index, s32 arg2) {
 
 /* NON_MATCHING candidate (wave203 w2) -- NOT matched. Piece: src/f1A710.c.
  * func_800B085C, 1508B. Prototype void(char *) in
- * prototypes.h matches; D_80208FA0, D_8012A080, f64
+ * prototypes.h matches; gameMatchPlaybackState, D_8012A080, f64
  * D_80135628 (180.0)/D_80135630 (pi)/D_80135638 (360.0)/
  * D_80135640 (360.0) and callee func_8011CA6C absent from
  * shared headers, local externs. Animation advance for arg,
@@ -263,13 +263,13 @@ void func_800B06C0(void *obj, s32 index, s32 arg2) {
  * & 0x8000, else (flags & 4) >> 2; otherwise step = 0.
  * When arg+0x190 >= (arg+0x18C)-step and that difference is
  * >= 2 (motion case below); otherwise: if s16 arg+0x188 ==
- * -1 or D_80208FA0 is nonzero, integrates velocities
+ * -1 or gameMatchPlaybackState is nonzero, integrates velocities
  * (f32 +0x18/+0x1C/+0x20/+0x100 += +0x1B8/+0x1BC/+0x1C0/
- * +0x1C4 only when arg+0x1D0 == 1 and D_80208FA0 is zero,
+ * +0x1C4 only when arg+0x1D0 == 1 and gameMatchPlaybackState is zero,
  * else only +0x1C += +0x1BC), sets arg+0x17C = -1,
  * arg+0x19C = 0, zeroes f32 +0x1C0/+0x1BC/+0x1B8/+0x1A8/
  * +0x1AC/+0x1A4/+0x1A0, copies f32 +0x1C to +0x2B0 and
- * returns. Else (s16 +0x188 != -1, D_80208FA0 zero) returns
+ * returns. Else (s16 +0x188 != -1, gameMatchPlaybackState zero) returns
  * unless s16 +0x188 bit 0x8000; reloads the model:
  * changed = (s16 +0x188 & 0x3FFF) != arg+8 (clearing byte
  * +0x2C4 when changed), func_800AFCA0(arg, s16 +0x188 &
@@ -277,7 +277,7 @@ void func_800B06C0(void *obj, s32 index, s32 arg2) {
  * gamePreparePlayerModel(arg), arg+0x104 |= 0x80000000,
  * func_800B06C0(arg, s16 +0x188 & 0x3FFF, 0),
  * func_800B1184(arg), and when changed and D_8012A084 and
- * D_80208FA0 are both zero, func_800FF12C(arg, arg+8); loops.
+ * gameMatchPlaybackState are both zero, func_800FF12C(arg, arg+8); loops.
  * Motion: rec = *(arg+0x184) + 8*(arg+0x190), scale =
  * (f32)D_8012A080. When arg+0x10 is nonzero: if arg+0x190 <
  * 2 or arg+0x104 >> 30 is nonzero, arg+0x10 = arg+0x190 = 0
@@ -303,7 +303,7 @@ void func_800B06C0(void *obj, s32 index, s32 arg2) {
  */
 
 #ifdef NON_MATCHING
-extern s32 D_80208FA0;
+extern s32 gameMatchPlaybackState;
 extern s32 D_8012A080;
 extern f64 D_80135628;
 extern f64 D_80135630;
@@ -337,8 +337,8 @@ void func_800B085C(char *arg) {
         if (*(s32 *)(arg + 0x190) >= diff && diff >= 2) {
             goto motion;
         }
-        if (*(s16 *)(arg + 0x188) == -1 || D_80208FA0 != 0) {
-            if (*(s32 *)(arg + 0x1D0) == 1 && D_80208FA0 == 0) {
+        if (*(s16 *)(arg + 0x188) == -1 || gameMatchPlaybackState != 0) {
+            if (*(s32 *)(arg + 0x1D0) == 1 && gameMatchPlaybackState == 0) {
                 *(f32 *)(arg + 0x18) += *(f32 *)(arg + 0x1B8);
                 *(f32 *)(arg + 0x1C) += *(f32 *)(arg + 0x1BC);
                 *(f32 *)(arg + 0x20) += *(f32 *)(arg + 0x1C0);
@@ -376,7 +376,7 @@ void func_800B085C(char *arg) {
             *(s32 *)(arg + 0x104) |= 0x80000000;
             func_800B06C0(arg, *(s16 *)(arg + 0x188) & 0x3FFF, 0);
             func_800B1184((Struct_801224C0 *)arg);
-            if (changed && D_8012A084 == 0 && D_80208FA0 == 0) {
+            if (changed && D_8012A084 == 0 && gameMatchPlaybackState == 0) {
                 func_800FF12C(arg, *(s32 *)(arg + 8));
             }
         }
@@ -591,7 +591,7 @@ void gamePreparePlayerModel(Struct_D_8020836C *arg0) {
 
 /* NON_MATCHING candidate (wave201 w2) -- NOT matched. Piece: src/f1A710.c.
  * func_800B1184, 1192B. Prototype in prototypes.h matches.
- * D_8012A090/D_80208FA0 absent from globals.h and
+ * D_8012A090/gameMatchPlaybackState absent from globals.h and
  * func_800B162C/func_800C6FCC absent from prototypes.h,
  * local externs. Model-entry interpreter (see
  * include/model_chunks.h): arg0 fields by offset, time at
@@ -620,10 +620,10 @@ void gamePreparePlayerModel(Struct_D_8020836C *arg0) {
  * if low&0x8000 and time >= low&0x7FFF, id =
  * (word>>16)&0x3FFF either sets flag 0x100000 (id
  * 0x3FFF) or calls func_800C6FCC(arg0, (s16)id, entry)
- * with D_80208FA0 forced to 1 and restored, skipping
+ * with gameMatchPlaybackState forced to 1 and restored, skipping
  * 0x10 entry bytes; if !(low&0x8000) and time >= low it
  * plays sound (word>>16)&0xFFF when that is < 0xFF0,
- * D_80208FA0 != 1 and D_8012A090 != 0, and toggles the
+ * gameMatchPlaybackState != 1 and D_8012A090 != 0, and toggles the
  * byte at +0x2AC when the id is 0xFF0. Top-bit-clear
  * words with time >= word&0x7FFF set +0x198 = 1 and
  * finish: 0x40000000 set ORs flags 0x0A000000 and
@@ -640,7 +640,7 @@ void gamePreparePlayerModel(Struct_D_8020836C *arg0) {
 
 #ifdef NON_MATCHING
 extern s32 D_8012A090;
-extern s32 D_80208FA0;
+extern s32 gameMatchPlaybackState;
 extern void *func_800B162C(Struct_801224C0 *, void *, s32);
 extern void func_800C6FCC(Struct_801224C0 *, s16, void *);
 
@@ -731,11 +731,11 @@ void func_800B1184(Struct_801224C0 *arg0) {
                     if (id == 0x3FFF) {
                         *(s32 *)(a + 0x104) |= 0x100000;
                     } else {
-                        s32 saved = D_80208FA0;
+                        s32 saved = gameMatchPlaybackState;
 
-                        D_80208FA0 = 1;
+                        gameMatchPlaybackState = 1;
                         func_800C6FCC(arg0, (s16)id, entry);
-                        D_80208FA0 = saved;
+                        gameMatchPlaybackState = saved;
                         entry += 0x10;
                     }
                 } else {
@@ -744,7 +744,7 @@ void func_800B1184(Struct_801224C0 *arg0) {
                     if (time < (s32)(word & 0xFFFF)) {
                         break;
                     }
-                    if (D_80208FA0 != 1 && id < 0xFF0 && D_8012A090 != 0) {
+                    if (gameMatchPlaybackState != 1 && id < 0xFF0 && D_8012A090 != 0) {
                         gamePlaySound(id);
                     }
                     if (id == 0xFF0) {

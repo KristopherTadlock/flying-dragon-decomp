@@ -241,7 +241,7 @@ void func_800B25BC(char*,s32,s32,s32);  /* wave181w1 v8: definition-literal (tra
 void gameLoadModelChunks(char*,s32);  /* wave180w3 v2: definition-literal(converted); was void(void*,s32) */
 void gameAllocMatchEventRing(void);                                       /* definition, 0 protos (0 unspecified); */
 void gameResetMatchEventRing(void);                                       /* definition, 0 protos (0 unspecified); */
-void func_800B29E0(Struct_801224C0*,s32,s32);  /* wave180w3 v2: definition-literal(converted); was void(void*,s32,s32) */
+void gameWriteMatchEventFighterSetup(Struct_801224C0*,s32,s32);  /* wave180w3 v2: definition-literal(converted); was void(void*,s32,s32) */
 void gameWriteMatchEventSnapshot(void);                                       /* definition, 1 protos (1 unspecified); */
 void gameStageMatchEventSnapshotFighter(Struct_801224C0*);  /* wave180w3 v2: definition-literal(converted); was void(void*) */
 void func_800B2BD0(Struct_801224C0*);  /* wave180w3 v2: definition-literal(converted); was void(void*) */
@@ -253,16 +253,16 @@ char* gameAllocMatchEventRecord(); /* wave180w3 v5: unspecified - dead-arg calle
 u8 gameComputeMatchPlaybackSnapshotDelta();  /* wave181w1 v8: unspecified - missing-arg caller gameDispatchMatchEventRecord (1<2) */
 void gameApplyMatchPlaybackSnapshotDelta(void);                                       /* definition, 0 protos (0 unspecified); */
 s32 gameDispatchMatchEventRecord(void);                                        /* definition, 1 protos (1 unspecified); */
-void func_800B32EC(void);                                       /* definition, 1 protos (1 unspecified); */
+void gameReplayMatchEventFighterSetup(void);                                       /* definition, 1 protos (1 unspecified); */
 void gameReadMatchEventSnapshot(void);                                       /* definition, 1 protos (1 unspecified); */
 void func_800B3508(void);                                       /* definition, 1 protos (1 unspecified); */
 s32 gamePollMatchEventPlayback();                                            /* unspecified-only, 2 protos (2 unspecified); */
-s32 func_800B35FC(); /* wave180w3 v5: unspecified - dead-arg caller(s) x1 in converted set; was s32 func_800B35FC(s32); */
+s32 gameRunMatchEventPlaybackUntilFrame(); /* wave180w3 v5: unspecified - dead-arg caller(s) x1 in converted set; was s32 gameRunMatchEventPlaybackUntilFrame(s32); */
 void gameFinishMatchEventPlayback(void);                                       /* definition, 1 protos (1 unspecified); */
 void gameUpdateMatchPlaybackFighters(s32);                                        /* definition, 2 protos (2 unspecified); */
 void gameAdvanceMatchEventReadCursor(s32);                                        /* definition, 4 protos (3 unspecified); conflicts: arg-types; */
-void func_800B3A40(u16,u16,u16,char*,s32,s32,s32,f32,s32,s32);  /* wave180w3 v2: definition-literal(converted); was void(u16,u16,u16,void*,s32,s32,s32,f32,s32,s32) */
-s32 func_800B3B04();                                            /* unspecified-only, 1 protos (1 unspecified); */
+void gameWriteMatchEventEffectSpawn(u16,u16,u16,char*,s32,s32,s32,f32,s32,s32);  /* wave180w3 v2: definition-literal(converted); was void(u16,u16,u16,void*,s32,s32,s32,f32,s32,s32) */
+s32 gameReplayMatchEventEffectSpawn();                                            /* unspecified-only, 1 protos (1 unspecified); */
 void func_800B3CD0(s32, s32, s32, s32, s32);                    /* modal-prototype, 4 protos (2 unspecified); */
 void func_800B3F88(s32, s32, s32);                              /* modal-prototype, 4 protos (1 unspecified); */
 s32 func_800B4048(s32);                                         /* definition, 1 protos (0 unspecified); conflicts: arg-types; */

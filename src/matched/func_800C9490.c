@@ -6,7 +6,7 @@
 #include "globals.h"
 
 void func_800C9010(int,int,int,int,int,int,void*,float,int,int);
-void func_800B3A40(unsigned short,unsigned short,int,int,int,int,int,float,int,int);
+void gameWriteMatchEventEffectSpawn(unsigned short,unsigned short,int,int,int,int,int,float,int,int);
 int func_800C9FE8();
 
 int func_800C9490(char *arg0, int arg1, int arg2, int arg3, int arg4) {
@@ -48,7 +48,7 @@ int func_800C9490(char *arg0, int arg1, int arg2, int arg3, int arg4) {
         (*((u16*)((char*)(v1)+0x14))) = 0xFFFF;
         (*((u16*)((char*)(arg0)))) |= 0x1000;
         if (gameMatchPlaybackState == 0) {
-            func_800B3A40((*((u16*)((char*)(arg0)))), (*((u16*)((char*)(v1)+0x16))), 0, 0, 0, 0, 0, 0.0f, 0, 0);
+            gameWriteMatchEventEffectSpawn((*((u16*)((char*)(arg0)))), (*((u16*)((char*)(v1)+0x16))), 0, 0, 0, 0, 0, 0.0f, 0, 0);
         }
         return 0;
     }

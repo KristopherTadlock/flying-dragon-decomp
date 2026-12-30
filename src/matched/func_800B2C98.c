@@ -46,7 +46,7 @@ void func_800B2C98(void) {
         (*((f32*)((char*)(&D_8013FCB8)+0x8))) = (*((f32*)((char*)(&D_8013FCD8)+0x8)));
         D_80209050 = hi;
         D_80209030 = 0;
-        if (func_800B35FC(0, &D_8013FCE8, hi, q) == 0) {
+        if (gameRunMatchEventPlaybackUntilFrame(0, &D_8013FCE8, hi, q) == 0) {
             D_8013F96C = 1;
             D_801224A4 = 0;
             gameSetScreenFadeState(0);

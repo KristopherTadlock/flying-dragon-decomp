@@ -505,18 +505,18 @@ void gameDrawGlyphStream(s32 *layer, s32 x, s32 y, u16 *stream) {
 /* NON_MATCHING candidate (wave203 w2) -- NOT matched. Piece: src/f176C0.c.
  * func_800AEC04, 1456B. Prototype s32(s32, s32, s32) in
  * prototypes.h matches (arg1 used as u16 *); descriptors
- * D_80208290/D_802082C8/D_802082E0/D_80208300/D_80208318,
- * ROM D_63A060/D_63E0F0/D_8CBB60, D_8013F97C and callee
+ * gameTextLayer0/D_802082C8/D_802082E0/D_80208300/D_80208318,
+ * ROM D_63A060/D_63E0F0/D_8CBB60, gamePadPressed and callee
  * func_800AF248 absent from shared headers, local externs
  * typed to match the existing NM block in this piece
- * (D_802082A8/D_80122420/D_80122424 are gameTextLayer1/
+ * (gameTextLayer1/gameScreenWidth/gameScreenHeight are gameTextLayer1/
  * gameScreenWidth/gameScreenHeight in globals.h). Text-box
  * display: saves gameSetScreenFadeState(2); descriptor desc
  * {s16 x, s16 y, u16 *text, u8 pad, s8 mode, u8 kind} is
  * {4, 6, arg1, (u8)arg2, -2, 0} when arg0 == 0x270F, else
  * desc.x = (s16)arg0 and gameLoadOverlay(4, &desc) fills it.
  * When D_802082C4 is zero: allocates 0xA00, loads the font
- * chunk once (D_802082C0 = 2), clones descriptor D_80208290
+ * chunk once (D_802082C0 = 2), clones descriptor gameTextLayer0
  * into D_802082C8 with its +0x10 sub-descriptor cloned into
  * D_802082E0 whose word 0 is the allocation; then if
  * desc.kind is zero, allocates another 0xA00, clones
@@ -539,14 +539,14 @@ void gameDrawGlyphStream(s32 *layer, s32 x, s32 y, u16 *stream) {
  * func_800AF248((char *)&desc, &result, arg2) until it returns 0
  * (sound 0x1F); then func_800AF3EC(). Else switch (arg1)
  * for arg1 < 5 (jump table jtbl_80134DA8): 0 nothing; 1
- * waits until D_8013F97C & arg2, sound 0x1F, func_800AF3EC;
+ * waits until gamePadPressed & arg2, sound 0x1F, func_800AF3EC;
  * 2 waits arg2 frames, func_800AF3EC; 3 waits until
- * D_8013F97C & arg2, sound 0x1F; 4 waits arg2 frames.
+ * gamePadPressed & arg2, sound 0x1F; 4 waits arg2 frames.
  * Restores the fade state and returns result.
  */
 
 #ifdef NON_MATCHING
-extern s32 D_80208290[];
+extern s32 gameTextLayer0[];
 extern s32 D_802082C8;
 extern s32 D_802082E0[];
 extern s32 D_80208300[];
@@ -554,7 +554,7 @@ extern s32 D_80208318[];
 extern char D_63A060[];
 extern char D_63E0F0[];
 extern char D_8CBB60[];
-extern s32 D_8013F97C;
+extern s32 gamePadPressed;
 extern s32 func_800AF248(char *, s32 *, s32);
 
 s32 func_800AEC04(s32 arg0, s32 arg1, s32 arg2) {
@@ -589,12 +589,12 @@ s32 func_800AEC04(s32 arg0, s32 arg1, s32 arg2) {
             gameLoadFontChunk();
             D_802082C0 = 2;
         }
-        (&D_802082C8)[0] = D_80208290[0];
-        (&D_802082C8)[1] = D_80208290[1];
-        (&D_802082C8)[2] = D_80208290[2];
-        (&D_802082C8)[3] = D_80208290[3];
-        (&D_802082C8)[4] = D_80208290[4];
-        sub = (s32 *)D_80208290[4];
+        (&D_802082C8)[0] = gameTextLayer0[0];
+        (&D_802082C8)[1] = gameTextLayer0[1];
+        (&D_802082C8)[2] = gameTextLayer0[2];
+        (&D_802082C8)[3] = gameTextLayer0[3];
+        (&D_802082C8)[4] = gameTextLayer0[4];
+        sub = (s32 *)gameTextLayer0[4];
         D_802082E0[0] = sub[0];
         D_802082E0[1] = sub[1];
         D_802082E0[2] = sub[2];
@@ -693,7 +693,7 @@ s32 func_800AEC04(s32 arg0, s32 arg1, s32 arg2) {
         case 0:
             break;
         case 1:
-            while ((D_8013F97C & arg2) == 0) {
+            while ((gamePadPressed & arg2) == 0) {
                 gameWaitFrames(1);
             }
             gamePlaySound(0x1F);
@@ -707,7 +707,7 @@ s32 func_800AEC04(s32 arg0, s32 arg1, s32 arg2) {
             func_800AF3EC();
             break;
         case 3:
-            while ((D_8013F97C & arg2) == 0) {
+            while ((gamePadPressed & arg2) == 0) {
                 gameWaitFrames(1);
             }
             gamePlaySound(0x1F);

@@ -426,7 +426,12 @@
     "func_800B31B4": "gameApplyMatchPlaybackSnapshotDelta",
     "func_800B3578": "gamePollMatchEventPlayback",
     "func_800B37E4": "gameFinishMatchEventPlayback",
-    "func_800B3844": "gameUpdateMatchPlaybackFighters"
+    "func_800B3844": "gameUpdateMatchPlaybackFighters",
+    "func_800B29E0": "gameWriteMatchEventFighterSetup",
+    "func_800B32EC": "gameReplayMatchEventFighterSetup",
+    "func_800B3A40": "gameWriteMatchEventEffectSpawn",
+    "func_800B3B04": "gameReplayMatchEventEffectSpawn",
+    "func_800B35FC": "gameRunMatchEventPlaybackUntilFrame"
   },
   "globals": {
     "D_80000300": "osTvType",

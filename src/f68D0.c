@@ -18,13 +18,13 @@ void func_8009BCD0(void) {
 }
 
 /* NON_MATCHING candidate (wave200 w4) -- NOT matched. Piece: src/f68D0.c.
- * gameRenderThread (func_8009BD00), 1056B. Renamed globals
+ * gameRenderThread (gameRenderThread), 1056B. Renamed globals
  * gameScreenFadeState/gameRenderMsgQueue/gameGfxCmdQueue/
  * gameGfxPtr/gameGfxBufferIndex/gameGfxTaskStructs/
  * gameGfxBuffers and D_802082C4/D_802082F8/D_80122480/
  * D_80122484 are in the headers (cast at use sites);
  * D_80123130, D_80146C28, D_80146C48, D_80208300,
- * D_80122494, D_802082C8, D_8012248C, D_80122498,
+ * D_80122494, D_802082C8, D_8012248C, gameRetraceCount,
  * gameGfxCmdQueue and func_8009D144 are absent, local
  * externs. Prototype is unspecified s32 in prototypes.h.
  * Render thread: creates the 8-entry message queue at
@@ -40,7 +40,7 @@ void func_8009BCD0(void) {
  * D_80122494++. After a type-1 message that reached the
  * render/callback path: D_8012248C++, call D_80122484 if
  * set, gameUpdateRumbleMotors. Every type-1 message ends
- * with D_80122498++. Type 2: D_80123130--, D_80122494++.
+ * with gameRetraceCount++. Type 2: D_80123130--, D_80122494++.
  * Type 3: osViSetYScale(1.0f), D_80123130 += 2,
  * __osSpResetPc. Other types are ignored.
  * A render pass uses index gameGfxBufferIndex (made even
@@ -67,7 +67,7 @@ extern char D_80208300[];
 extern s32 D_80122494;
 extern char D_802082C8[];
 extern s32 D_8012248C;
-extern s32 D_80122498;
+extern s32 gameRetraceCount;
 extern s32 gameGfxCmdQueue;
 extern void func_8009D144(s32);
 
@@ -165,7 +165,7 @@ s32 gameRenderThread(void *arg0) {
                 func_8009D144(0x40);
             }
         count_message:
-            D_80122498++;
+            gameRetraceCount++;
         } else if (*msg == 2) {
             D_80123130--;
             D_80122494++;
@@ -372,10 +372,11 @@ void func_8009C314(s32 arg0) {
 #endif
 
 /* NON_MATCHING candidate (wave197 w4) -- NOT matched. Piece: src/f68D0.c.
- * No prototype in prototypes.h; gameGfxPtr (Gfx *) and
- * gameScissorLeft..gameScissorBottom (u32) are in
- * globals.h, cast at use sites; D_801696D0 and the
- * D_127xxx texture addresses are absent, local externs.
+ * No prototype in prototypes.h; gameGfxPtr (gameGfxPtr,
+ * Gfx *) and gameScissorLeft..gameScissorBottom (gameScissor*, u32)
+ * are in globals.h under their renamed names, cast at
+ * use sites; D_801696D0 and the D_127xxx texture
+ * addresses are absent, local externs.
  * Emits display-list words through the cursor at
  * gameGfxPtr (each emit stores two words and advances
  * it by 8): BC000006/0, 03800010/&D_801696D0,

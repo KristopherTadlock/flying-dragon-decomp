@@ -16,7 +16,7 @@ void gameUpdateMatchPlaybackFighters();
 void func_80097A98();
 void func_800C7D1C();
 void func_800FFA98();
-s32 func_800B35FC(s32 arg) {
+s32 gameRunMatchEventPlaybackUntilFrame(s32 arg) {
     s32 ret;
     gameResetScreenFadeAndRumble(arg);
     D_8016B514 = 0;
