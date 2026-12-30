@@ -2098,5 +2098,136 @@
    "D_8013FB88 absent from include/globals.h, local extern",
    "type 0 with sub != 0 stores uninitialized floats, as in asm"
   ]
+ },
+ {
+  "name": "func_8009BD00",
+  "canonical": "gameRenderThread",
+  "confidence": "game code, semantics from asm",
+  "piece": "src/f68D0.c",
+  "size": 1056,
+  "best_diff": null,
+  "validation": "IDO 5.3 -O2: compiled 1056B, raw diff 214/264 words; jal sequence identical (osCreateMesgQueue, gameSchedAddClient, gameSchedGfxCmdQueue, osRecvMesg, gameClearSpriteDescs, func_8009D144, func_8009CB00, func_800ACC84, osWritebackDCacheAll, gameSubmitGfxTask, func_8009CB00, gameTilemapLayerRender, osWritebackDCacheAll, gameSubmitGfxTask, gameUpdateRumbleMotors, func_8009D144, osViSetYScale, __osSpResetPc)",
+  "caveats": [
+   "D_80123130/D_80146C28/D_80146C48/D_80208300/D_80122494/D_802082C8/D_8012248C/D_80122498/gameGfxCmdQueue/func_8009D144 absent from headers, local externs",
+   "unspecified s32 prototype in include/prototypes.h",
+   "pre-existing wave197 candidate in f68D0 fails NON_MATCHING compile at HEAD (duplicate gameGfxPtr/gameScissor* externs vs globals.h); this candidate verified with those 5 lines removed in work tree only, not in patch"
+  ]
+ },
+ {
+  "name": "func_800D2154",
+  "canonical": null,
+  "confidence": "game code, semantics from asm",
+  "piece": "src/f3B9F0.c",
+  "size": 1056,
+  "best_diff": null,
+  "validation": "IDO 5.3 -O2: compiled 1068B, raw diff 208/264 words; jal sequence identical (func_800CE1E0, func_800D20D8, func_800DE5E0, func_800DED20, func_800CE1A0, func_800CE1A0, func_800D20D8, func_800CE1A0, func_800D20D8, func_800CE1A0, func_800D20D8, func_800CE1A0, func_800D20D8, func_800CE1A0, func_800D20D8, func_800D20D8, func_800CE1A0, func_800D20D8, func_800D20D8, func_800D20D8)",
+  "caveats": [
+   "no prototype in include/prototypes.h",
+   "D_80130360 absent from include/globals.h, local extern",
+   "90.0 double D_80135F10 written as literal",
+   "jump tables jtbl_80135F18/jtbl_80135F30 decoded to switches"
+  ]
+ },
+ {
+  "name": "func_800E7B64",
+  "canonical": null,
+  "confidence": "game code, semantics from asm",
+  "piece": "src/f4C228.c",
+  "size": 1084,
+  "best_diff": null,
+  "validation": "IDO 5.3 -O2: compiled 872B, raw diff 218/218 words; jal sequence identical (func_800E11A4, func_800E1628, func_800F558C, func_800F5500, func_800ED978, func_800F54F8, func_800ED978, func_800D2574)",
+  "caveats": [
+   "double constants D_80136608/D_80136610/D_80136618 written as literals"
+  ]
+ },
+ {
+  "name": "func_8010F300",
+  "canonical": "__alFxNew",
+  "confidence": "tentative (libultra audio, renames.json)",
+  "piece": "src/f79E60.c",
+  "size": 1084,
+  "best_diff": null,
+  "validation": "IDO 5.3 -O2: compiled 932B, raw diff 233/233 words; jal sequence identical (__alBusInit, alHeapAlloc, alHeapAlloc, alHeapAlloc, alHeapAlloc, alHeapAlloc, alHeapAlloc, func_8010F260)",
+  "caveats": [
+   "preset tables D_80134410/D_80134478/D_80134500/D_80134528/D_80134550/D_80134578 and __alFxHandler absent from headers, local externs",
+   "double D_80137228 written as literal",
+   "jump table jtbl_80137210 decoded to switch"
+  ]
+ },
+ {
+  "name": "func_800B6898",
+  "canonical": null,
+  "confidence": "game code, semantics from asm",
+  "piece": "src/f1F0D0.c",
+  "size": 1092,
+  "best_diff": null,
+  "validation": "IDO 5.3 -O2: compiled 1052B, raw diff 255/263 words; jal sequence identical (none)",
+  "caveats": [
+   "D_8012AB30/D_8012AB50/D_8012AB58/D_8012AB60/D_8012AB68/D_802090F0/D_80209100/D_80209068/D_8012AB70 absent from include/globals.h, local externs"
+  ]
+ },
+ {
+  "name": "func_800C7280",
+  "canonical": null,
+  "confidence": "game code, semantics from asm",
+  "piece": "src/f313E0.c",
+  "size": 1096,
+  "best_diff": null,
+  "validation": "IDO 5.3 -O2: compiled 1064B, raw diff 265/266 words; jal sequence identical (func_800CA190, func_8011D3B8, func_800C8EB0, func_800CA190, func_800C79DC, func_800C8FB0, func_800C7FBC)",
+  "caveats": [
+   "header prototype conflicts noted there; definition follows it",
+   "local s32 at arg3+0xC stored but never read, as in asm"
+  ]
+ },
+ {
+  "name": "func_800BBB78",
+  "canonical": null,
+  "confidence": "game code, semantics from asm",
+  "piece": "src/f25E34.c",
+  "size": 1120,
+  "best_diff": null,
+  "validation": "IDO 5.3 -O2: compiled 1100B, raw diff 270/275 words; jal sequence identical (func_800BB8D8, func_800BB768, func_800BB65C, gameRandBelow, func_800BAEC4, func_800BB8D8, func_800BB65C, gameRandBelow, func_800BB8D8, func_800BB65C, gameRandBelow, func_800BB8D8, func_800BB65C, func_800BB65C, gameRandBelow)",
+  "caveats": [
+   "D_80209200 absent from include/globals.h, local extern",
+   "unspecified s32 prototype; asm return is leftover state, clean C returns 0",
+   "jump table jtbl_801358B8 decoded to switch"
+  ]
+ },
+ {
+  "name": "func_800CAD78",
+  "canonical": null,
+  "confidence": "game code, semantics from asm",
+  "piece": "src/f355E0.c",
+  "size": 1120,
+  "best_diff": null,
+  "validation": "IDO 5.3 -O2: compiled 1028B, raw diff 241/257 words; jal sequence identical (gameLoadOverlay, gameLoadOverlay, func_800D7FD8, gameLoadOverlay, gameLoadOverlay, gameLoadOverlay, func_800D7FD8, gameLoadOverlay, func_800D7FD8, func_800D7FD8, gameLoadOverlay, func_800D7FD8, gameLoadOverlay, func_800D7FD8, gameLoadOverlay, func_800D7FD8)",
+  "caveats": [
+   "no prototype in include/prototypes.h; piece-local s32 func_800CAD78(); so definition returns s32 0",
+   "D_8020A88C/D_8020A940 absent from include/globals.h, local externs"
+  ]
+ },
+ {
+  "name": "func_800F2390",
+  "canonical": null,
+  "confidence": "game code, semantics from asm",
+  "piece": "src/f57220.c",
+  "size": 1124,
+  "best_diff": null,
+  "validation": "IDO 5.3 -O2: compiled 876B, raw diff 215/219 words; jal sequence identical (none)",
+  "caveats": [
+   "no prototype in include/prototypes.h"
+  ]
+ },
+ {
+  "name": "func_800E4380",
+  "canonical": null,
+  "confidence": "game code, semantics from asm",
+  "piece": "src/f4C228.c",
+  "size": 1160,
+  "best_diff": null,
+  "validation": "IDO 5.3 -O2: compiled 992B, raw diff 246/248 words; jal sequence identical (func_800F5500, func_800F5500, gameStartLoadedSequence, func_800DC480, func_800DE5E0, func_800DED20, func_800DC480, gamePlaySound, func_800ED978, func_800ED978, func_800DC480, func_800ED978, func_800DC480)",
+  "caveats": [
+   "sound 0x86 stored on both sides of s16 A+4 == 0x85 test in asm, kept as single value"
+  ]
  }
 ]

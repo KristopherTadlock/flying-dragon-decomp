@@ -831,7 +831,148 @@ fallback:
 #pragma GLOBAL_ASM("asm/nonmatchings/f4C228/func_800E3FC0.s")
 #endif
 
+/* NON_MATCHING candidate (wave200 w4) -- NOT matched. Piece: src/f4C228.c.
+ * func_800E4380, 1160B. B = D_8020AD5C, P = D_8020AD6C,
+ * A = D_8020AD64, Q = D_8020AD74 below. Returns unless
+ * all of: u32 at B+0x16C in [0x3C, 0xC9); s32 at P+0x190
+ * <= u16 at P+0x150 or u16 at P+0x152 + 1 < that s32;
+ * Q byte +0x29 lacks bit 0x80; func_800F5500(f32 +0x28,
+ * f32 +0x170) <= 30.0 for both B and P; u16 at P+0x124
+ * is 0 or 5; s16 at Q+4 is neither 0x43 nor 0x49.
+ * Parameters by s32 type at B+4: type 0xD gives sounds
+ * 0x80/0xDA, byte 0x1A, window [0x14, 0x32]; else
+ * 0x86/0x101, byte 0x41, window [0x28, 0x49] (the 0x86
+ * is stored on both sides of an s16 A+4 == 0x85 test in
+ * the asm). Returns if s32 at B+0x190 is outside the
+ * window. If s32 at Q+0x2F0 has bit 0x80: clear it,
+ * Q+0x398 = 0, gameStartLoadedSequence, P byte +0x2B9 =
+ * 0. Type 0xD subtracts 0x14 from s16 at A+0x30. Then A
+ * byte +0x38 = the parameter byte, D_801224A8 = 0, Q
+ * byte +0x37 = D_8020AE9C, A byte +0x37 = D_8020AEA0, Q
+ * byte +0x26 takes its low 7 bits with bit 0x80 from A
+ * byte +0x26 inverted, Q byte +0x35 likewise takes bit
+ * 0x80 from Q byte +0x26. D_8020FED8 == 1 with
+ * D_8020C104 == 0 increments s32 at Q+0x98. For (B, A)
+ * and (P, Q): v = (s32) f32 +0x28 stored to s32 +0x94
+ * and s16 +0x88 of the A/Q side, f32 +0x258 = (f32)(s16)
+ * v. A byte +0x35 |= 4, Q byte +0x35 |= 8, Q byte +0x7A
+ * |= 0x10, s32s at B+0x104 and P+0x104 |= 0x40000, s32s
+ * at P+0x13C/B+0x13C and P+0x138/B+0x138 zeroed (B
+ * copies P after zeroing). func_800DC480, func_800DE5E0,
+ * func_800DED20, func_800DC480. If D_8020FED4 != 0 and
+ * (s32 at A+0x2F0 & 0x20 or s32 at Q+0x2F8 & 4):
+ * gamePlaySound(0xC9), func_800ED978(0x140), return.
+ * Else f32 at P+0x100 = f32 at B+0x100,
+ * func_800ED978(sound1), func_800DC480,
+ * func_800ED978(sound2), func_800DC480.
+ */
+
+#ifdef NON_MATCHING
+void func_800E4380(void) {
+    char *b = (char *)D_8020AD5C;
+    char *p = (char *)D_8020AD6C;
+    char *a = (char *)D_8020AD64;
+    char *q = (char *)D_8020AD74;
+    s32 sound1;
+    s32 sound2;
+    s32 byte;
+    s32 lo;
+    s32 hi;
+    s32 v;
+
+    if (*(u32 *)(b + 0x16C) < 0x3C || *(u32 *)(b + 0x16C) >= 0xC9) {
+        return;
+    }
+    if (*(s32 *)(p + 0x190) > *(u16 *)(p + 0x150) &&
+        *(u16 *)(p + 0x152) + 1 >= *(s32 *)(p + 0x190)) {
+        return;
+    }
+    if ((q[0x29] & 0x80) != 0) {
+        return;
+    }
+    if (30.0 < (f64)func_800F5500(*(f32 *)(b + 0x28), *(f32 *)(b + 0x170))) {
+        return;
+    }
+    if (30.0 < (f64)func_800F5500(*(f32 *)(p + 0x28), *(f32 *)(p + 0x170))) {
+        return;
+    }
+    if (*(u16 *)(p + 0x124) != 0 && *(u16 *)(p + 0x124) != 5) {
+        return;
+    }
+    if (*(s16 *)(q + 4) == 0x43 || *(s16 *)(q + 4) == 0x49) {
+        return;
+    }
+    if (*(s32 *)(b + 4) == 0xD) {
+        sound1 = 0x80;
+        sound2 = 0xDA;
+        byte = 0x1A;
+        lo = 0x14;
+        hi = 0x32;
+    } else {
+        sound1 = 0x86;
+        sound2 = 0x101;
+        byte = 0x41;
+        lo = 0x28;
+        hi = 0x49;
+    }
+    if (*(s32 *)(b + 0x190) < lo || hi < *(s32 *)(b + 0x190)) {
+        return;
+    }
+    if ((*(s32 *)(q + 0x2F0) & 0x80) != 0) {
+        *(s32 *)(q + 0x2F0) &= ~0x80;
+        *(s32 *)(q + 0x398) = 0;
+        gameStartLoadedSequence();
+        p[0x2B9] = 0;
+    }
+    if (*(s32 *)(b + 4) == 0xD) {
+        *(s16 *)(a + 0x30) -= 0x14;
+    }
+    a[0x38] = byte;
+    D_801224A8 = 0;
+    q[0x37] = D_8020AE9C;
+    a[0x37] = D_8020AEA0;
+    q[0x26] = (q[0x26] & 0x7F) | ((a[0x26] ^ 0x80) & 0x80);
+    q[0x35] = (q[0x35] & 0x7F) | (q[0x26] & 0x80);
+    if (D_8020FED8 == 1 && D_8020C104 == 0) {
+        *(s32 *)(q + 0x98) += 1;
+    }
+    v = (s32)*(f32 *)(b + 0x28);
+    *(s32 *)(a + 0x94) = v;
+    *(s16 *)(a + 0x88) = v;
+    *(f32 *)(b + 0x258) = (f32)(s16)v;
+    v = (s32)*(f32 *)(p + 0x28);
+    *(s32 *)(q + 0x94) = v;
+    *(s16 *)(q + 0x88) = v;
+    *(f32 *)(p + 0x258) = (f32)(s16)v;
+    a[0x35] |= 4;
+    q[0x35] |= 8;
+    q[0x7A] |= 0x10;
+    *(s32 *)(b + 0x104) |= 0x40000;
+    *(s32 *)(p + 0x104) |= 0x40000;
+    *(s32 *)(p + 0x13C) = 0;
+    *(s32 *)(b + 0x13C) = *(s32 *)(p + 0x13C);
+    *(s32 *)(p + 0x138) = 0;
+    *(s32 *)(b + 0x138) = *(s32 *)(p + 0x138);
+    func_800DC480();
+    func_800DE5E0();
+    func_800DED20();
+    func_800DC480();
+    if (D_8020FED4 != 0 &&
+        ((*(s32 *)(a + 0x2F0) & 0x20) != 0 ||
+         (*(s32 *)(q + 0x2F8) & 4) != 0)) {
+        gamePlaySound(0xC9);
+        func_800ED978(0x140);
+        return;
+    }
+    *(f32 *)(p + 0x100) = *(f32 *)(b + 0x100);
+    func_800ED978(sound1);
+    func_800DC480();
+    func_800ED978(sound2);
+    func_800DC480();
+}
+#else
 #pragma GLOBAL_ASM("asm/nonmatchings/f4C228/func_800E4380.s")
+#endif
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f4C228/func_800E4808.s")
 
@@ -1457,7 +1598,125 @@ void func_800E78B4(void) {
 #pragma GLOBAL_ASM("asm/nonmatchings/f4C228/func_800E78B4.s")
 #endif
 
+/* NON_MATCHING candidate (wave200 w4) -- NOT matched. Piece: src/f4C228.c.
+ * func_800E7B64, 1084B. Double constants D_80136608 (0.2),
+ * D_80136610 (0.1) and D_80136618 (135.0) written as
+ * literals. A = D_8020AD64, B = D_8020AD5C, C = D_8020AD60
+ * below. Sets A byte +0x29 |= 0x80. If A byte +0x4A lacks
+ * bit 4, the s32 at B+8 is nonzero and the s16 state at
+ * A+4 is 0x53, copies the f32 at B+0x28 to B+0x258 and
+ * sets A byte +0x4A |= 4. State 0x54 with the s32 at
+ * B+0x190 + 3 >= the s32 at B+0x18C calls func_800E11A4
+ * and returns outright if it returns 1. State 0x57, unless
+ * D_801224A4 has bit 0x40000000, B byte +0x2B9 is nonzero
+ * or the s32 at B+0x104 has bit 0x20000000, and unless
+ * the u32 at B+0x16C is >= 0x32 while C byte +0x24 lacks
+ * bit 8: sets C byte +0x24 |= 8 and adds 0.2 (D_8020FED4
+ * nonzero) or 0.1 to the f32s at C+0x10 and C+0x18, in
+ * double. Then, unless the s32 at B+0x18C equals the s32
+ * at B+0x190 + 1 (in which case only the tail stores
+ * below run): A byte +0x29 &= 0x77, s16s at A+0x20 and
+ * A+8 zeroed, f32 at B+0x100 zeroed, and by the previous
+ * state s16 at A+0x8A: 0x53 sets the f32 at B+0x28 to
+ * B+0x258 + 180 (minus 360 if >= 360), toggles A byte
+ * +0x26 bit 0x80, calls func_800E1628, clears A byte
+ * +0x4A bit 4, and if A byte +0x7D has bit 0x80 toggles
+ * +0x26 again, adds another 180 to B+0x28 (minus 360 if
+ * >= 360) and clears +0x7D bit 0x80; 0x57/0x54 calls
+ * func_800F558C and, if func_800F5500(B+0x28, B+0x170)
+ * exceeds 135.0, func_800ED978(0x1D) and returns with no
+ * tail stores; anything else restores B+0x28 from the
+ * s32 at A+0x94 as f32. Finally state 0x57 stores 7 to
+ * the s32 at A+0x154, A byte +0x2A is zeroed around
+ * func_800F54F8 and restored before func_800ED978(0),
+ * then func_800D2574. Tail stores: s16 at A+0x8A = state
+ * at A+4, s32 at A+0x94 = (s32) f32 at B+0x28.
+ */
+
+#ifdef NON_MATCHING
+void func_800E7B64(void) {
+    char *a = (char *)D_8020AD64;
+    char *b = (char *)D_8020AD5C;
+    char *c = (char *)D_8020AD60;
+    s16 prev;
+
+    a[0x29] |= 0x80;
+    if ((a[0x4A] & 4) == 0 && *(s32 *)(b + 8) != 0 &&
+        *(s16 *)(a + 4) == 0x53) {
+        *(f32 *)(b + 0x258) = *(f32 *)(b + 0x28);
+        a[0x4A] |= 4;
+    }
+    if (*(s16 *)(a + 4) == 0x54 &&
+        *(s32 *)(b + 0x190) + 3 >= *(s32 *)(b + 0x18C)) {
+        if (func_800E11A4() == 1) {
+            return;
+        }
+    }
+    if (*(s16 *)(a + 4) == 0x57 &&
+        (D_801224A4 & 0x40000000) == 0 && b[0x2B9] == 0 &&
+        (*(s32 *)(b + 0x104) & 0x20000000) == 0 &&
+        (*(u32 *)(b + 0x16C) < 0x32 || (c[0x24] & 8) != 0)) {
+        f64 delta = D_8020FED4 != 0 ? 0.2 : 0.1;
+
+        c[0x24] |= 8;
+        *(f32 *)(c + 0x10) = (f32)((f64)*(f32 *)(c + 0x10) + delta);
+        *(f32 *)(c + 0x18) = (f32)((f64)*(f32 *)(c + 0x18) + delta);
+    }
+    if (*(s32 *)(b + 0x18C) != *(s32 *)(b + 0x190) + 1) {
+        goto tail;
+    }
+    a[0x29] &= 0x77;
+    *(s16 *)(a + 0x20) = 0;
+    *(s16 *)(a + 8) = *(s16 *)(a + 0x20);
+    *(f32 *)(b + 0x100) = 0.0f;
+    prev = *(s16 *)(a + 0x8A);
+    if (prev == 0x53) {
+        f32 angle = *(f32 *)(b + 0x258) + 180.0f;
+
+        *(f32 *)(b + 0x28) = angle;
+        if (angle >= 360.0f) {
+            *(f32 *)(b + 0x28) = angle - 360.0f;
+        }
+        a[0x26] ^= 0x80;
+        func_800E1628();
+        a[0x4A] &= ~4;
+        if ((a[0x7D] & 0x80) != 0) {
+            a[0x26] ^= 0x80;
+            *(f32 *)(b + 0x28) += 180.0f;
+            if (*(f32 *)(b + 0x28) >= 360.0f) {
+                *(f32 *)(b + 0x28) -= 360.0f;
+            }
+            a[0x7D] &= 0x7F;
+        }
+    } else if (prev == 0x57 || prev == 0x54) {
+        func_800F558C();
+        if (135.0 < (f64)func_800F5500(*(f32 *)(b + 0x28),
+                                       *(f32 *)(b + 0x170))) {
+            func_800ED978(0x1D);
+            return;
+        }
+    } else {
+        *(f32 *)(b + 0x28) = (f32)*(s32 *)(a + 0x94);
+    }
+    if (*(s16 *)(a + 4) == 0x57) {
+        *(s32 *)(a + 0x154) = 7;
+    }
+    {
+        u8 saved = a[0x2A];
+
+        a[0x2A] = 0;
+        func_800F54F8();
+        a[0x2A] = saved;
+        func_800ED978(0);
+        func_800D2574();
+    }
+tail:
+    *(s16 *)(a + 0x8A) = *(s16 *)(a + 4);
+    *(s32 *)(a + 0x94) = (s32)*(f32 *)(b + 0x28);
+}
+#else
 #pragma GLOBAL_ASM("asm/nonmatchings/f4C228/func_800E7B64.s")
+#endif
 
 /* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
    shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped).
