@@ -1570,3 +1570,23 @@ incl. D3C30 readable variant).
 Readability19 +5 (432+151). Verify
 byte-identical, local only, push/JP-PAL
 merge pending Michael approval.
+
+Wave 204: 0 exact (6th zero-exact wave,
+NM/readability progress continues).
+Combined 1459/1884 (77.4%), 419348/864948
+(48.5%) +39 asm +208 NON_MATCHING.
+D3C30 bd7 permuter dead (4353 iter, both
+outputs bd7); closers B223C bd4/418F8
+bd6/1E57C bd10/2CA94 bd13 fresh
+structural forms all dead. Rotation 8
+new best 454F0 bd589, rest bd904+.
+PHASE-CHANGE FLAG: closers parked
+pending new lever class (TU-context
+permuter); rotation band yields no new
+closers; prefer fresh m2c/manual + TU
+work over grid rounds. NM21 +10 (208);
+pre-existing whole-piece NM compile
+failures f5DA00/f176C0/fBCB0 noted.
+Readability20 +5 (437+151, effect-spawn
+cluster). Verify byte-identical, local
+only, push/JP-PAL merge pending Michael.
