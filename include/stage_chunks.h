@@ -98,4 +98,32 @@ typedef struct StageChunkInfo {
     u8 trailing_len;    /* extent bytes past the LZ stream end */
 } StageChunkInfo;
 
+/* Build integration (wave207 W4): the region builds from
+ * generated C instead of the raw asset-pool bin blob, following
+ * the wave205 char / wave206 effect pattern.  The yaml splits
+ * the asset pool at this region, tools/fix_ld.py swaps the
+ * stage_chunks bin line for
+ * build/generated/stage_chunks_data.o(.data), and
+ * tools/gen_stage_chunks.py --emit-c emits that source: one
+ * StageChunksData-shaped struct object (typedef emitted into
+ * the generated file, as with EffectChunksData) whose members
+ * are the 50 extents in ROM order, each a u32 word array of
+ * the LZ stream bytes.  The words come from the token-list
+ * serializer (lz_serialize over the parsed tokens + extra
+ * token + trailing pad), asserted byte-identical to the ROM
+ * slice in the generator -- never copied raw -- and the
+ * decompressed structure is re-asserted on every emit.  The
+ * token list stays the source form inside the generator; the
+ * linked form is the compressed storage bytes, because the
+ * exact LZ encoder is unrecovered (a greedy encoder does not
+ * reproduce the original token choices in general) and a
+ * linked token array would be ~2.6x the region size.  If an
+ * exact encoder is ever proven, only the generator's emitter
+ * changes; the yaml/Makefile/fix_ld wiring does not.  See
+ * docs/data-stage-chunks.md. */
+#define STAGE_REGION_START 0x4F0420
+#define STAGE_REGION_END 0x637740
+#define STAGE_EXTENT_COUNT 50
+#define STAGE_TOTAL_BYTES 1340192
+
 #endif /* FD_STAGE_CHUNKS_H */

@@ -1691,9 +1691,37 @@ SECTIONS
     asset_pool_ROM_END = __romPos;
     asset_pool_VRAM_END = .;
 
+    stage_chunks_ROM_START = __romPos;
+    stage_chunks_VRAM = ADDR(.stage_chunks);
+    .stage_chunks asset_pool_VRAM_END : AT(stage_chunks_ROM_START) SUBALIGN(16)
+    {
+        FILL(0x00000000);
+        stage_chunks_DATA_START = .;
+        build/generated/stage_chunks_data.o(.data);
+        stage_chunks_DATA_END = .;
+        stage_chunks_DATA_SIZE = ABSOLUTE(stage_chunks_DATA_END - stage_chunks_DATA_START);
+    }
+    __romPos += SIZEOF(.stage_chunks);
+    stage_chunks_ROM_END = __romPos;
+    stage_chunks_VRAM_END = .;
+
+    asset_pool_mid_ROM_START = __romPos;
+    asset_pool_mid_VRAM = ADDR(.asset_pool_mid);
+    .asset_pool_mid stage_chunks_VRAM_END : AT(asset_pool_mid_ROM_START) SUBALIGN(16)
+    {
+        FILL(0x00000000);
+        asset_pool_mid_DATA_START = .;
+        build/assets/asset_pool_mid.o(.data);
+        asset_pool_mid_DATA_END = .;
+        asset_pool_mid_DATA_SIZE = ABSOLUTE(asset_pool_mid_DATA_END - asset_pool_mid_DATA_START);
+    }
+    __romPos += SIZEOF(.asset_pool_mid);
+    asset_pool_mid_ROM_END = __romPos;
+    asset_pool_mid_VRAM_END = .;
+
     effect_chunks_ROM_START = __romPos;
     effect_chunks_VRAM = ADDR(.effect_chunks);
-    .effect_chunks asset_pool_VRAM_END : AT(effect_chunks_ROM_START) SUBALIGN(16)
+    .effect_chunks asset_pool_mid_VRAM_END : AT(effect_chunks_ROM_START) SUBALIGN(16)
     {
         FILL(0x00000000);
         effect_chunks_DATA_START = .;

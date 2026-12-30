@@ -20,17 +20,20 @@ ASM_OBJS := $(patsubst asm/%.s,$(BUILD)/asm/%.o,$(wildcard asm/*.s asm/data/*.s)
 # C objects matched with IDO 5.3 (docs/compiler-fingerprint.md); ROM order
 # is in flyingdragon.ld, order here is only for make.
 C_OBJS := $(patsubst src/%.c,$(BUILD)/src/%.o,$(wildcard src/*.c))
-# Raw bin blobs still linked as-is: ipl3, the asset pool on either
-# side of the effect-chunk region, tail pad.
+# Raw bin blobs still linked as-is: ipl3, the asset pool around
+# the stage and effect-chunk regions, tail pad.
 # Character-overlay data (38 overlays, 397152 B) is NOT here: it is
 # generated C, see CHAR_OBJS below and docs/data-char-overlay-schema.md.
-# Effect chunks (32 extents, 23824 B, ROM 0x866970-0x86C680) are
-# likewise generated C, see EFFECT_OBJ below and
-# docs/data-effect-chunks.md; the yaml splits the asset pool into
-# asset_pool / effect_chunks / asset_pool_tail bin segments and
-# tools/fix_ld.py swaps the effect_chunks line for the generated
-# object (assets/effect_chunks.bin is extracted but unlinked).
-BIN_OBJS := $(BUILD)/assets/ipl3.o $(BUILD)/assets/asset_pool.o $(BUILD)/assets/asset_pool_tail.o $(BUILD)/assets/BFE190.o
+# Effect chunks (32 extents, 23824 B, ROM 0x866970-0x86C680) and
+# stage chunks (50 LZ extents, 1340192 B, ROM 0x4F0420-0x637740)
+# are likewise generated C, see EFFECT_OBJ / STAGE_OBJ below and
+# docs/data-effect-chunks.md / docs/data-stage-chunks.md; the
+# yaml splits the asset pool into asset_pool / stage_chunks /
+# asset_pool_mid / effect_chunks / asset_pool_tail bin segments
+# and tools/fix_ld.py swaps the stage_chunks and effect_chunks
+# lines for the generated objects (assets/stage_chunks.bin and
+# assets/effect_chunks.bin are extracted but unlinked).
+BIN_OBJS := $(BUILD)/assets/ipl3.o $(BUILD)/assets/asset_pool.o $(BUILD)/assets/asset_pool_mid.o $(BUILD)/assets/asset_pool_tail.o $(BUILD)/assets/BFE190.o
 # Character-overlay data: generated/char_data_ov<N>.c (gitignored,
 # regenerated from baserom.z64 by tools/gen_char_data.py --emit-c)
 # instantiates CharData (include/char_data_schema.h); pointer entries
@@ -42,7 +45,9 @@ CHAR_C := $(foreach n,$(CHAR_OVS),generated/char_data_ov$(n).c)
 CHAR_OBJS := $(patsubst generated/%.c,$(BUILD)/generated/%.o,$(CHAR_C))
 EFFECT_C := generated/effect_chunks_data.c
 EFFECT_OBJ := $(BUILD)/generated/effect_chunks_data.o
-OBJS := $(ASM_OBJS) $(C_OBJS) $(BIN_OBJS) $(CHAR_OBJS) $(EFFECT_OBJ)
+STAGE_C := generated/stage_chunks_data.c
+STAGE_OBJ := $(BUILD)/generated/stage_chunks_data.o
+OBJS := $(ASM_OBJS) $(C_OBJS) $(BIN_OBJS) $(CHAR_OBJS) $(EFFECT_OBJ) $(STAGE_OBJ)
 
 IDO_CC ?= $(HOME)/workspace/tools/ido/5.3/cc
 IDO_FLAGS := -c -G0 -O2 -mips2 -non_shared -Wab,-r4300_mul -I include
@@ -80,7 +85,14 @@ generated/.effect_chunks.stamp: tools/gen_effect_chunks.py include/effect_chunks
 $(EFFECT_C): generated/.effect_chunks.stamp
 	@test -f $@ || $(PYTHON) tools/gen_effect_chunks.py --rom baserom.z64 --emit-c generated
 
-$(BUILD)/generated/%.o: generated/%.c include/char_data_schema.h include/effect_chunks.h
+generated/.stage_chunks.stamp: tools/gen_stage_chunks.py include/stage_chunks.h baserom.z64
+	$(PYTHON) tools/gen_stage_chunks.py --rom baserom.z64 --emit-c generated
+	@touch $@
+
+$(STAGE_C): generated/.stage_chunks.stamp
+	@test -f $@ || $(PYTHON) tools/gen_stage_chunks.py --rom baserom.z64 --emit-c generated
+
+$(BUILD)/generated/%.o: generated/%.c include/char_data_schema.h include/effect_chunks.h include/stage_chunks.h
 	@mkdir -p $(dir $@)
 	$(IDO_CC) $(IDO_FLAGS) -o $@ $<
 

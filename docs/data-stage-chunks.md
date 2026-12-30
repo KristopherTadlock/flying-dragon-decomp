@@ -169,3 +169,86 @@ All fields BE, offsets from chunk start; asserted in the tool's
    `BYTE-IDENTICAL: 50 unique extents, 1340192 bytes`.
 3. No yaml/build wiring (same as waves 188–194: generated asset
    form only).
+
+## Build integration (wave207 W4, implemented)
+
+All 50 extents / 1,340,192 B now build from generated C instead
+of the raw asset-pool bin blob; clean-slate `make split &&
+make verify` is byte-identical (SHA-1 `5472fe1d…e58665`).
+This is the first LZ class wired into the build, so the source
+form decision matters beyond this region:
+
+- **Chosen: token list inside the generator, compressed
+  storage bytes as generated C.** `gen_stage_chunks.py
+  --emit-c generated` (Makefile stamp rule) parses the token
+  lists, re-asserts decompressed structure
+  (`verify_structure`), re-serializes via `lz_serialize`
+  (tokens + extra token + trailing pad), asserts the result
+  byte-identical to each ROM slice, and emits
+  `generated/stage_chunks_data.c` (gitignored): one
+  `StageChunksData` struct object, 50 members in ROM order,
+  each a `u32` word array of that extent's LZ stream, with a
+  per-extent comment (ROM range, class, provenance,
+  decompressed size, token count). With `--emit-c` the tool
+  writes no JSON/inc.c/proof, so a build never dirties the
+  tree. Every extent size is a multiple of 16 and all members
+  are u32-typed (no padding); `FD_STATIC_ASSERT` pins
+  `sizeof(StageChunksData)` to `STAGE_TOTAL_BYTES`; IDO 5.3
+  `.data` is exactly 1,340,192 B. No pointer rebasing: the
+  format holds no pointers (pair table / descriptors naming
+  the extents hold ROM offsets in main data).
+- **Rejected: token-list C + build-time compressor.** The
+  token serializer is already exact, so this adds a layer
+  without adding proof: either the token C is parsed back by
+  a host tool (a second parser for a form the generator
+  already holds), or it is compiled and linked, which cannot
+  fit the region (858,938 tokens × 4 B `LzToken` = 3,435,752 B,
+  2.6× the 1,340,192 B region; the generated token C is
+  12 MB). And the token form is gitignored either way — the
+  ROM and anything extracted from it are never committed — so
+  no committed readability is gained; the auditable artifacts
+  are the generator, header, and this doc.
+- **Rejected for now: decompressed data + recompression.**
+  The exact encoder is unrecovered: a greedy longest-match
+  encoder does not reproduce the original token choices in
+  general (wave 188: 1,022 token-choice differences on the
+  font chunk), the final-token length can overshoot the
+  declared size, and 18 of these 50 extents carry an extra
+  token past the declared end that a recompressor would have
+  to reproduce by rule, not by content. A different-but-valid
+  encoding would also change extent sizes and break the
+  pair-table/descriptor ROM offsets — not a matching rebuild.
+  The decompressed payloads are also not yet typed source
+  (texture subsections, vertex/triangle fields untyped), so
+  today this would be decompressed byte arrays: no readability
+  gain over the token list, with encoder risk added. If an
+  exact encoder is ever proven across all classes, only the
+  generator's emitter changes; the wiring below does not.
+
+Wiring, following the wave205 char / wave206 effect pattern:
+
+1. The yaml splits the asset-pool `bin` segment
+   (`0x102610–0x866970`) at the stage region: `asset_pool`
+   (`0x102610–0x4F0420`), `stage_chunks`
+   (`0x4F0420–0x637740`), `asset_pool_mid`
+   (`0x637740–0x866970`), then `effect_chunks` /
+   `asset_pool_tail` as before, chained with `follows_vram`.
+   Split still extracts `assets/stage_chunks.bin`, but nothing
+   links it: `tools/fix_ld.py` swaps its
+   `build/assets/stage_chunks.o` line in `flyingdragon.ld` for
+   `build/generated/stage_chunks_data.o(.data)` (asserting the
+   yaml region start), and the Makefile's `BIN_OBJS` keeps
+   ipl3 / `asset_pool` / `asset_pool_mid` / `asset_pool_tail`
+   / tail pad.
+2. Costs at this scale: the generated C is 4.2 MB (335,048
+   words), IDO compiles it in ~7 s, and the generator run
+   (extract + structure re-assert + serialize + emit) is
+   ~20 s on a clean build, stamp-gated thereafter.
+
+Remaining gap: the linked payload is compressed storage form,
+not readable decompressed source — the token list and
+structure assertions in the generator are the audit trail,
+exactly as the effect bodies are u16 stream arrays with the
+typed commands in JSON. The extracted
+`assets/stage_chunks.bin` still appears on split (unused), as
+with char/effect.
