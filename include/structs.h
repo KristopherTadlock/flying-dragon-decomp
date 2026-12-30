@@ -1989,7 +1989,7 @@ typedef struct Struct_D_80208FB4 {
     f32 unk40;                        /* +0x40 */ /* 1 obs */
 } Struct_D_80208FB4; /* emitted size 0x44, lower bound only */
 
-/* D_80208FC0: 24 field obs, 0 offset conflicts */
+/* gameMatchPlaybackSnapshotInterp: 24 field obs, 0 offset conflicts */
 typedef struct Struct_D_80208FC0 {
     u8 unk0;                          /* +0x0 */ /* 1 obs */
     u8 unk1;                          /* +0x1 */ /* 1 obs */
@@ -2005,7 +2005,7 @@ typedef struct Struct_D_80208FC0 {
     f32 unk2C;                        /* +0x2C */ /* 3 obs */
 } Struct_D_80208FC0; /* emitted size 0x30, lower bound only */
 
-/* D_80209008: 15 field obs, 0 offset conflicts */
+/* gameMatchEventSnapshotStaging0: 15 field obs, 0 offset conflicts */
 typedef struct Struct_D_80209008 {
     f32 unk0;                         /* +0x0 */ /* 2 obs */
     f32 unk4;                         /* +0x4 */ /* 2 obs */
@@ -2020,7 +2020,7 @@ typedef struct Struct_D_80209008 {
     s16 unk24;                        /* +0x24 */ /* 1 obs */
 } Struct_D_80209008; /* emitted size 0x26, lower bound only */
 
-/* D_8020901C: 5 field obs, 0 offset conflicts */
+/* gameMatchEventSnapshotStaging1: 5 field obs, 0 offset conflicts */
 typedef struct Struct_D_8020901C {
     f32 unk0;                         /* +0x0 */ /* 1 obs */
     f32 unk4;                         /* +0x4 */ /* 1 obs */

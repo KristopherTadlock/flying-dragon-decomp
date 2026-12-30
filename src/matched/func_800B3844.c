@@ -15,7 +15,7 @@ void func_800B3844(int arg0) {
     int i;
     for (i = 0, p = D_801224C0; i < 2; i++) {
         if (p->unk2B8 != 0 || p->unk2B9 != 0) {
-            if (D_80209048 == 0) {
+            if (gameMatchPlaybackHoldFighterUpdate == 0) {
                 func_800B03E4(p);
             }
             if (p->unk2B8 != 0) {
@@ -28,20 +28,20 @@ void func_800B3844(int arg0) {
                 func_800B035C(p);
                 func_800B1004(p);
                 func_800B0E40(p);
-                if (D_80209048 == 0) {
+                if (gameMatchPlaybackHoldFighterUpdate == 0) {
                     func_800B03E4(p);
                 }
             }
             func_800B035C(p);
             func_800B1184(p);
             if (p->unk2B8 != 0) {
-                if (D_80209048 == 0) {
+                if (gameMatchPlaybackHoldFighterUpdate == 0) {
                     func_800B03E4(p);
                 }
             } else {
                 func_800B1004(p);
                 func_800B0E40(p);
-                if (D_80209048 == 0) {
+                if (gameMatchPlaybackHoldFighterUpdate == 0) {
                     func_800B03E4(p);
                 }
             }

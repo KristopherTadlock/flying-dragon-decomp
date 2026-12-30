@@ -4,7 +4,7 @@
  * Game code, no canonical name; semantics read from the asm.
  * s32 func_800B3B04(void)
  * (include/prototypes.h has an unspecified s32 func_800B3B04();
- * the asm returns func_800B3A0C's v0, but that callee's header
+ * the asm returns gameAdvanceMatchEventReadCursor's v0, but that callee's header
  * prototype is void, so the clean C calls it and returns 0 --
  * the passthrough is not representable against the header.
  * gameMatchEventRingReadCursor and D_8020A7E0 are header struct pointers, cast
@@ -19,7 +19,7 @@
  * called with the rec fields (u16s at +0/+2/+4, words at
  * +8/+0x1C/+0x20/+0x24, f32 at +0x28, words at +0x2C/+0x30).
  * Either way gameReadMatchEventHeader(gameMatchEventRingReadCursor, &hi, &lo) fills two
- * stack bytes and func_800B3A0C(lo) is called.
+ * stack bytes and gameAdvanceMatchEventReadCursor(lo) is called.
  */
 
 #ifdef NON_MATCHING
@@ -46,7 +46,7 @@ s32 func_800B3B04(void) {
                       *(s32 *)(rec + 0x30));
     }
     gameReadMatchEventHeader((char *)gameMatchEventRingReadCursor, &hi, &lo);
-    func_800B3A0C(lo);
+    gameAdvanceMatchEventReadCursor(lo);
     return 0;
 }
 #else

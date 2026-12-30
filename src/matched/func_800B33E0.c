@@ -9,7 +9,7 @@
 
 
 
-void func_800B33E0(void) {
+void gameReadMatchEventSnapshot(void) {
     Struct_801224C0 *q;
     Struct_801224C0 *r;
     u8 x;
@@ -38,13 +38,13 @@ void func_800B33E0(void) {
     D_8020C2B4 = p->unk38;
     D_8020C2AC = p->unk3C;
     D_8020C2B0 = p->unk40;
-    (*((f32*)&(D_80208FC0.unk8))) = (*((f32*)&(p->unk8)));
-    (*((f32*)&(D_80208FC0.unkC))) = (*((f32*)&(p->unkC)));
-    D_80208FC0.unk10 = p->unk10;
-    D_80208FC0.unk14 = p->unk14;
-    D_80208FC0.unk20 = p->unk20;
-    D_80208FC0.unk24 = p->unk24;
-    D_80208FC0.unk28 = p->unk28;
-    D_80208FC0.unk2C = p->unk2C;
-    func_800B3A0C(y);
+    (*((f32*)&(gameMatchPlaybackSnapshotInterp.unk8))) = (*((f32*)&(p->unk8)));
+    (*((f32*)&(gameMatchPlaybackSnapshotInterp.unkC))) = (*((f32*)&(p->unkC)));
+    gameMatchPlaybackSnapshotInterp.unk10 = p->unk10;
+    gameMatchPlaybackSnapshotInterp.unk14 = p->unk14;
+    gameMatchPlaybackSnapshotInterp.unk20 = p->unk20;
+    gameMatchPlaybackSnapshotInterp.unk24 = p->unk24;
+    gameMatchPlaybackSnapshotInterp.unk28 = p->unk28;
+    gameMatchPlaybackSnapshotInterp.unk2C = p->unk2C;
+    gameAdvanceMatchEventReadCursor(y);
 }

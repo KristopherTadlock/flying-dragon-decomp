@@ -22,16 +22,16 @@ void func_800B32EC(void) {
     } else {
         flag = 1;
     }
-    D_80208FB8 |= flag;
+    gameMatchPlaybackFighterMask |= flag;
     q = &D_801224C0[v];
     q->unk2BC = (s32)p->unk10;
     q->unk174 = p->unkC;
-    func_800AFCA0(q, p->unkA, 0, &D_80208FB8);
+    func_800AFCA0(q, p->unkA, 0, &gameMatchPlaybackFighterMask);
     gamePreparePlayerModel(q);
     func_800B06C0(q, p->unkA, 0);
     func_800B085C(q);
     func_800B0E40(q);
     func_800B1184(q);
     func_800B03E4(q);
-    func_800B3A0C(sp2A);
+    gameAdvanceMatchEventReadCursor(sp2A);
 }

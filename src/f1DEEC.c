@@ -2,7 +2,7 @@
 #include "structs.h"
 #include "globals.h"
 #include "prototypes.h"
-void func_800B3A0C_func_800B32EC(s32);
+void gameAdvanceMatchEventReadCursor_func_800B32EC(s32);
 void func_800AFCA0_func_800B32EC();
 void func_800B03E4_func_800B32EC(Struct_801224C0*);
 void func_800B06C0_func_800B32EC(void*, s32, s32);
@@ -11,9 +11,9 @@ void func_800B0E40_func_800B32EC(char*);
 void gamePreparePlayerModel_func_800B32EC(Struct_D_8020836C*);
 void func_800B1184_func_800B32EC(Struct_801224C0*);
 void gameReadMatchEventHeader_func_800B32EC(char*,u8*,u8*);
-void func_800B3A0C_func_800B33E0(s32);
+void gameAdvanceMatchEventReadCursor_func_800B33E0(s32);
 void gameReadMatchEventHeader_func_800B33E0(char*,u8*,u8*);
-void func_800B3A0C_func_800B3508(s32);
+void gameAdvanceMatchEventReadCursor_func_800B3508(s32);
 void gameReadMatchEventHeader_func_800B3508(char*,u8*,u8*);
 s32 func_800B035C_func_800B3844(char*);
 void func_800B03E4_func_800B3844(Struct_801224C0*);
@@ -43,18 +43,18 @@ void func_800B32EC(void) {
     } else {
         flag = 1;
     }
-    D_80208FB8 |= flag;
+    gameMatchPlaybackFighterMask |= flag;
     q = &D_801224C0[v];
     q->unk2BC = (s32)p->unk10;
     q->unk174 = p->unkC;
-    func_800AFCA0_func_800B32EC(q, p->unkA, 0, &D_80208FB8);
+    func_800AFCA0_func_800B32EC(q, p->unkA, 0, &gameMatchPlaybackFighterMask);
     gamePreparePlayerModel_func_800B32EC(q);
     func_800B06C0_func_800B32EC(q, p->unkA, 0);
     func_800B085C_func_800B32EC(q);
     func_800B0E40_func_800B32EC(q);
     func_800B1184_func_800B32EC(q);
     func_800B03E4_func_800B32EC(q);
-    func_800B3A0C_func_800B32EC(sp2A);
+    gameAdvanceMatchEventReadCursor_func_800B32EC(sp2A);
 }
 
 /* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
@@ -64,7 +64,7 @@ void func_800B32EC(void) {
 
 
 
-void func_800B33E0(void) {
+void gameReadMatchEventSnapshot(void) {
     Struct_801224C0 *q;
     Struct_801224C0 *r;
     u8 x;
@@ -93,15 +93,15 @@ void func_800B33E0(void) {
     D_8020C2B4 = p->unk38;
     D_8020C2AC = p->unk3C;
     D_8020C2B0 = p->unk40;
-    (*((f32*)&(D_80208FC0.unk8))) = (*((f32*)&(p->unk8)));
-    (*((f32*)&(D_80208FC0.unkC))) = (*((f32*)&(p->unkC)));
-    D_80208FC0.unk10 = p->unk10;
-    D_80208FC0.unk14 = p->unk14;
-    D_80208FC0.unk20 = p->unk20;
-    D_80208FC0.unk24 = p->unk24;
-    D_80208FC0.unk28 = p->unk28;
-    D_80208FC0.unk2C = p->unk2C;
-    func_800B3A0C_func_800B33E0(y);
+    (*((f32*)&(gameMatchPlaybackSnapshotInterp.unk8))) = (*((f32*)&(p->unk8)));
+    (*((f32*)&(gameMatchPlaybackSnapshotInterp.unkC))) = (*((f32*)&(p->unkC)));
+    gameMatchPlaybackSnapshotInterp.unk10 = p->unk10;
+    gameMatchPlaybackSnapshotInterp.unk14 = p->unk14;
+    gameMatchPlaybackSnapshotInterp.unk20 = p->unk20;
+    gameMatchPlaybackSnapshotInterp.unk24 = p->unk24;
+    gameMatchPlaybackSnapshotInterp.unk28 = p->unk28;
+    gameMatchPlaybackSnapshotInterp.unk2C = p->unk2C;
+    gameAdvanceMatchEventReadCursor_func_800B33E0(y);
 }
 
 /* Converted wave175 w1 tranche 5: local typedefs/externs replaced by
@@ -118,7 +118,7 @@ void func_800B3508(void) {
     gameReadMatchEventHeader_func_800B3508(p, &x, &y);
     q = &D_801224C0[p->unk8];
     q->unk2C3 = 2;
-    func_800B3A0C_func_800B3508(y);
+    gameAdvanceMatchEventReadCursor_func_800B3508(y);
 }
 
 /* NON_MATCHING candidate (wave187 w4) -- NOT matched. Piece: src/f1DEEC.c.
@@ -129,19 +129,19 @@ void func_800B3508(void) {
  * unspecified; gameMatchEventRingReadCursor is a struct pointer and gameMatchPlaybackFrame an
  * s32 in include/globals.h, both cast to the asm's word view.)
  *
- * Poll loop: calls func_800B322C until it returns nonzero
+ * Poll loop: calls gameDispatchMatchEventRecord until it returns nonzero
  * (returned as-is) or the unsigned counter gameMatchPlaybackFrame falls
  * below the word at (*gameMatchEventRingReadCursor)+4, in which case it returns
  * 0. Both globals are re-read on every iteration, as in the asm.
  */
 
-s32 func_800B322C(void);
+s32 gameDispatchMatchEventRecord(void);
 
 #ifdef NON_MATCHING
 s32 func_800B3578(void) {
     s32 result;
     for (;;) {
-        result = func_800B322C();
+        result = gameDispatchMatchEventRecord();
         if (result != 0) {
             return result;
         }
@@ -163,7 +163,7 @@ void osSetThreadPri_func_800B35FC();
 void func_800B6688_func_800B35FC();
 s32 func_800C8BE8_func_800B35FC();
 void func_800AFB10_func_800B35FC();
-s32 func_800B322C_func_800B35FC();
+s32 gameDispatchMatchEventRecord_func_800B35FC();
 s32 func_800B3578_func_800B35FC();
 void func_800B3844_func_800B35FC();
 void func_80097A98_func_800B35FC();
@@ -173,7 +173,7 @@ s32 func_800B35FC_func_800B35FC(s32 arg) {
     s32 ret;
     gameResetScreenFadeAndRumble_func_800B35FC(arg);
     D_8016B514 = 0;
-    D_80209048 = 1;
+    gameMatchPlaybackHoldFighterUpdate = 1;
     osSetThreadPri_func_800B35FC(0, 0xF);
     func_800B6688_func_800B35FC();
     func_800C8BE8_func_800B35FC();
@@ -184,10 +184,10 @@ s32 func_800B35FC_func_800B35FC(s32 arg) {
     (*((u8*)((char*)(D_801224C0)+0x591))) = 0;
     (D_801224C0->unk2B9) = (*((u8*)((char*)(D_801224C0)+0x591)));
     func_800AFB10_func_800B35FC(0, &D_801224C0, ~0x20000000);
-    D_80208FB8 = 0;
+    gameMatchPlaybackFighterMask = 0;
     gameMatchPlaybackState = 1;
     (*((s32*)&gameMatchEventRingReadCursor)) = gameMatchEventRingOldest;
-    ret = func_800B322C_func_800B35FC();
+    ret = gameDispatchMatchEventRecord_func_800B35FC();
     if (ret == 0) {
         for (;;) {
             gameMatchPlaybackFrame = gameMatchPlaybackFrame + 1;
@@ -196,20 +196,20 @@ s32 func_800B35FC_func_800B35FC(s32 arg) {
             if (ret != 0) {
                 break;
             }
-            if (gameMatchPlaybackFrame + 2 >= arg && D_80208FB8 == 3) {
-                D_80209048 = 0;
+            if (gameMatchPlaybackFrame + 2 >= arg && gameMatchPlaybackFighterMask == 3) {
+                gameMatchPlaybackHoldFighterUpdate = 0;
             }
             func_800B3844_func_800B35FC(1);
             func_80097A98_func_800B35FC();
             func_800C7D1C_func_800B35FC();
             func_800FFA98_func_800B35FC();
-            if (D_80208FB8 == 3 && gameMatchPlaybackFrame >= arg) {
+            if (gameMatchPlaybackFighterMask == 3 && gameMatchPlaybackFrame >= arg) {
                 break;
             }
         }
     }
     osSetThreadPri_func_800B35FC(0, 5);
-    D_80209048 = 0;
+    gameMatchPlaybackHoldFighterUpdate = 0;
     gameMatchPlaybackState = 2;
     return ret;
 }
@@ -241,7 +241,7 @@ void func_800B3844(int arg0) {
     int i;
     for (i = 0, p = D_801224C0; i < 2; i++) {
         if (p->unk2B8 != 0 || p->unk2B9 != 0) {
-            if (D_80209048 == 0) {
+            if (gameMatchPlaybackHoldFighterUpdate == 0) {
                 func_800B03E4_func_800B3844(p);
             }
             if (p->unk2B8 != 0) {
@@ -254,20 +254,20 @@ void func_800B3844(int arg0) {
                 func_800B035C_func_800B3844(p);
                 func_800B1004_func_800B3844(p);
                 func_800B0E40_func_800B3844(p);
-                if (D_80209048 == 0) {
+                if (gameMatchPlaybackHoldFighterUpdate == 0) {
                     func_800B03E4_func_800B3844(p);
                 }
             }
             func_800B035C_func_800B3844(p);
             func_800B1184_func_800B3844(p);
             if (p->unk2B8 != 0) {
-                if (D_80209048 == 0) {
+                if (gameMatchPlaybackHoldFighterUpdate == 0) {
                     func_800B03E4_func_800B3844(p);
                 }
             } else {
                 func_800B1004_func_800B3844(p);
                 func_800B0E40_func_800B3844(p);
-                if (D_80209048 == 0) {
+                if (gameMatchPlaybackHoldFighterUpdate == 0) {
                     func_800B03E4_func_800B3844(p);
                 }
             }
@@ -289,7 +289,7 @@ void func_800B3844(int arg0) {
    Exception-view casts where the canonical decl differs from the
    local view this function was matched with. */
 
-void func_800B3A0C(int a0) {
+void gameAdvanceMatchEventReadCursor(int a0) {
     (*((char**)&gameMatchEventRingReadCursor)) += a0;
     if (((char*)gameMatchEventRingReadCursor)[1] == 0) {
         (*((char**)&gameMatchEventRingReadCursor)) = (*((char**)&gameMatchEventRingBuffer));
@@ -331,7 +331,7 @@ void func_800B3A40(unsigned short arg0, unsigned short arg1, unsigned short arg2
  * Game code, no canonical name; semantics read from the asm.
  * s32 func_800B3B04(void)
  * (include/prototypes.h has an unspecified s32 func_800B3B04();
- * the asm returns func_800B3A0C's v0, but that callee's header
+ * the asm returns gameAdvanceMatchEventReadCursor's v0, but that callee's header
  * prototype is void, so the clean C calls it and returns 0 --
  * the passthrough is not representable against the header.
  * gameMatchEventRingReadCursor and D_8020A7E0 are header struct pointers, cast
@@ -346,7 +346,7 @@ void func_800B3A40(unsigned short arg0, unsigned short arg1, unsigned short arg2
  * called with the rec fields (u16s at +0/+2/+4, words at
  * +8/+0x1C/+0x20/+0x24, f32 at +0x28, words at +0x2C/+0x30).
  * Either way gameReadMatchEventHeader(gameMatchEventRingReadCursor, &hi, &lo) fills two
- * stack bytes and func_800B3A0C(lo) is called.
+ * stack bytes and gameAdvanceMatchEventReadCursor(lo) is called.
  */
 
 #ifdef NON_MATCHING
@@ -373,7 +373,7 @@ s32 func_800B3B04(void) {
                       *(s32 *)(rec + 0x30));
     }
     gameReadMatchEventHeader((char *)gameMatchEventRingReadCursor, &hi, &lo);
-    func_800B3A0C(lo);
+    gameAdvanceMatchEventReadCursor(lo);
     return 0;
 }
 #else

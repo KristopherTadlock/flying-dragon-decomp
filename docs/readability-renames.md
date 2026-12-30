@@ -1133,3 +1133,73 @@ clean, and `make verify` byte-identical ROM
 (SHA-1 5472fe1dcaaacaecba8d1bed8eab4a2146e58665). Combined
 unchanged 1459/1884 C-matched (77.4%), 419348/864948 bytes
 (48.5%) + 39 asm-documented + 158 NON_MATCHING.
+
+## Wave201 tranche 17
+
+5 more functions and 6 globals renamed, same mechanism as
+wave184-200 (`docs/renames.json` is the map, now 421 functions +
+151 globals; inventory/registries/piece filenames keep address
+names). All names are descriptive `game*` names, not claimed
+original. Every name below is proven by the matched body or its
+matched callers; no tentative names this tranche. Selection:
+the match-event snapshot record (type 3) and the playback
+dispatch left alone in wave200 tranche 16.
+
+Functions: `func_800B2A68` -> `gameWriteMatchEventSnapshot`
+(writes the 0x44-byte type-3 record: both fighters' staged
+floats/s16 from `gameMatchEventSnapshotStaging0`, each
+fighter's `unk27C` flag bit and `unk2B9` byte, and the
+`D_8020C2B4`/`D_8020C2AC`/`D_8020C2B0` triple),
+`func_800B33E0` -> `gameReadMatchEventSnapshot` (the inverse:
+restores both fighters' fields and that triple from the
+record, seeds `gameMatchPlaybackSnapshotInterp` with the
+snapshot floats, advances the read cursor),
+`func_800B2C3C` -> `gameEndMatchEventLog` (sets
+`gameMatchEventLogEnded`, writes a final snapshot record and
+the 8-byte type-0x63 end record, stamps
+`gameMatchEventLogEndFrame` with `gameFrameCount`),
+`func_800B322C` -> `gameDispatchMatchEventRecord` (switches
+on the read cursor's record type 0-4, calling the per-type
+handler; returns 0x63 on the end record, else 0),
+`func_800B3A0C` -> `gameAdvanceMatchEventReadCursor`
+(advances the read cursor by the record size, wrapping to
+the ring buffer base when the next record's size byte is 0).
+
+Globals: `D_80208FB8` -> `gameMatchPlaybackFighterMask`
+(bit 1/2 set by the type-1 handler `func_800B32EC` for
+fighter 0/1 and passed to `func_800AFCA0`; the playback
+driver `func_800B35FC` zeroes it and treats 3 as both
+fighters seen), `D_80208FBC` -> `gameMatchEventLogEndFrame`
+(the `gameFrameCount` stamp written by
+`gameEndMatchEventLog`), `D_80209008`/`D_8020901C` ->
+`gameMatchEventSnapshotStaging0`/`1` (the two 0x14-byte
+per-fighter staging blocks `func_800B2B80` fills and
+`gameWriteMatchEventSnapshot` reads through the first),
+`D_80208FC0` -> `gameMatchPlaybackSnapshotInterp`
+(`gameReadMatchEventSnapshot` seeds its +8..+0x2C floats
+from the snapshot, `func_800B2FC8` then overwrites them in
+place with the per-step delta to the next snapshot, and
+`func_800B31B4` adds those deltas to both fighters),
+`D_80209048` -> `gameMatchPlaybackHoldFighterUpdate` (set
+by `func_800B35FC` for most of playback, cleared near the
+end once both fighters are seen and at exit; gates the
+`func_800B03E4` call in `func_800B3844`).
+
+Left alone: `D_8020C050` (as wave200), the type-1/2/4
+writer/handler pairs `func_800B29E0`/`func_800B32EC`,
+`func_800B3A40`/`func_800B3B04` and
+`func_800B2BD0`/`func_800B3508` (record payload fields not
+yet proven individually), `func_800B2B80` (staging writer,
+left with the type-1 pair), `func_800B2FC8`/`func_800B31B4`
+(snapshot delta scan/apply, left for a later tranche),
+`func_800B35FC`/`func_800B3578`/`func_800B37E4`/
+`func_800B3844` (playback driver/poll/exit/update, exact
+boundaries not yet proven), and the snapshot tail triple
+`D_8020C2B4`/`D_8020C2AC`/`D_8020C2B0` (exact meaning
+unproven).
+
+Verification (wave201): gen_src regenerated, `make split`
+clean, and `make verify` byte-identical ROM
+(SHA-1 5472fe1dcaaacaecba8d1bed8eab4a2146e58665). Combined
+unchanged 1459/1884 C-matched (77.4%), 419348/864948 bytes
+(48.5%) + 39 asm-documented + 168 NON_MATCHING.

@@ -9,7 +9,7 @@ void gameWriteMatchEventHeader_func_800B2A68(char*,char,char);
 char* gameAllocMatchEventRecord_func_800B2A68();
 void gameWriteMatchEventHeader_func_800B2BD0(char*,char,char);
 char* gameAllocMatchEventRecord_func_800B2BD0();
-void func_800B2A68_func_800B2C3C(void);
+void gameWriteMatchEventSnapshot_func_800B2C3C(void);
 void gameWriteMatchEventHeader_func_800B2C3C(char*,char,char);
 char* gameAllocMatchEventRecord_func_800B2C3C();
 s32 gameWaitFrames_func_800B2C98();
@@ -71,7 +71,7 @@ void func_800B29E0(Struct_801224C0 *arg0, s32 arg1, s32 arg2) {
 
 
 
-void func_800B2A68(void) {
+void gameWriteMatchEventSnapshot(void) {
     char *o;
     Struct_801224C0 *p;
     Struct_801224C0 *q;
@@ -82,21 +82,21 @@ void func_800B2A68(void) {
         if ((p->unk27C) != 0) {
             (*((s16*)((char*)(o)+0x18))) |= 1;
         }
-        (*((f32*)((char*)(o)+0x8))) = (D_80209008.unk0);
-        (*((f32*)((char*)(o)+0xC))) = (D_80209008.unk4);
-        (*((f32*)((char*)(o)+0x10))) = (D_80209008.unk8);
-        (*((f32*)((char*)(o)+0x14))) = (D_80209008.unkC);
-        (*((s16*)((char*)(o)+0x1A))) = (D_80209008.unk10);
+        (*((f32*)((char*)(o)+0x8))) = (gameMatchEventSnapshotStaging0.unk0);
+        (*((f32*)((char*)(o)+0xC))) = (gameMatchEventSnapshotStaging0.unk4);
+        (*((f32*)((char*)(o)+0x10))) = (gameMatchEventSnapshotStaging0.unk8);
+        (*((f32*)((char*)(o)+0x14))) = (gameMatchEventSnapshotStaging0.unkC);
+        (*((s16*)((char*)(o)+0x1A))) = (gameMatchEventSnapshotStaging0.unk10);
         (*((u8*)((char*)(o)+0x1C))) = (p->unk2B9);
         (*((s16*)((char*)(o)+0x30))) = 0;
         if ((q->unk27C) != 0) {
             (*((s16*)((char*)(o)+0x30))) |= 1;
         }
-        (*((f32*)((char*)(o)+0x20))) = (D_80209008.unk14);
-        (*((f32*)((char*)(o)+0x24))) = (D_80209008.unk18);
-        (*((f32*)((char*)(o)+0x28))) = (D_80209008.unk1C);
-        (*((f32*)((char*)(o)+0x2C))) = (D_80209008.unk20);
-        (*((s16*)((char*)(o)+0x32))) = (D_80209008.unk24);
+        (*((f32*)((char*)(o)+0x20))) = (gameMatchEventSnapshotStaging0.unk14);
+        (*((f32*)((char*)(o)+0x24))) = (gameMatchEventSnapshotStaging0.unk18);
+        (*((f32*)((char*)(o)+0x28))) = (gameMatchEventSnapshotStaging0.unk1C);
+        (*((f32*)((char*)(o)+0x2C))) = (gameMatchEventSnapshotStaging0.unk20);
+        (*((s16*)((char*)(o)+0x32))) = (gameMatchEventSnapshotStaging0.unk24);
         (*((u8*)((char*)(o)+0x34))) = (q->unk2B9);
         (*((f32*)((char*)(o)+0x38))) = D_8020C2B4;
         (*((f32*)((char*)(o)+0x3C))) = D_8020C2AC;
@@ -110,7 +110,7 @@ void func_800B2A68(void) {
 
 void func_800B2B80(Struct_801224C0*a0){
 char*dst;
-dst=(a0==D_801224C0)?((char*)&D_80209008):((char*)&D_8020901C);
+dst=(a0==D_801224C0)?((char*)&gameMatchEventSnapshotStaging0):((char*)&gameMatchEventSnapshotStaging1);
 (*((f32*)((char*)(dst))))=(a0->unk28);(*((f32*)((char*)(dst)+0x4)))=(a0->unk18);(*((f32*)((char*)(dst)+0x8)))=(a0->unk20);(*((f32*)((char*)(dst)+0xC)))=(a0->unk100);(*((s16*)((char*)(dst)+0x10)))=(a0->unk10);
 }
 
@@ -137,12 +137,12 @@ void func_800B2BD0(Struct_801224C0 *arg0) {
 
 
 
-void func_800B2C3C(void) {
+void gameEndMatchEventLog(void) {
     if (gameMatchEventLogEnded == 0) {
         gameMatchEventLogEnded = 1;
-        func_800B2A68_func_800B2C3C();
+        gameWriteMatchEventSnapshot_func_800B2C3C();
         gameWriteMatchEventHeader_func_800B2C3C(gameAllocMatchEventRecord_func_800B2C3C(8), 0x63, 8);
-        D_80208FBC = gameFrameCount;
+        gameMatchEventLogEndFrame = gameFrameCount;
     }
 }
 
@@ -291,14 +291,14 @@ u8 func_800B2FC8(Struct_D_80208FA4 *arg0, s32 len) {
             arg0 = gameMatchEventRingBuffer;
         }
     }
-    D_80208FC8 = (arg0->unk8 - D_80208FC0.unk8) / (gameMatchPlaybackState ? 2 : 1);
-    D_80208FCC = (arg0->unkC - D_80208FC0.unkC) / (gameMatchPlaybackState ? 2 : 1);
-    D_80208FD0 = (arg0->unk10 - D_80208FC0.unk10) / (gameMatchPlaybackState ? 2 : 1);
-    D_80208FD4 = (arg0->unk14 - D_80208FC0.unk14) / (gameMatchPlaybackState ? 2 : 1);
-    D_80208FE0 = (arg0->unk20 - D_80208FC0.unk20) / (gameMatchPlaybackState ? 2 : 1);
-    D_80208FE4 = (arg0->unk24 - D_80208FC0.unk24) / (gameMatchPlaybackState ? 2 : 1);
-    D_80208FE8 = (arg0->unk28 - D_80208FC0.unk28) / (gameMatchPlaybackState ? 2 : 1);
-    D_80208FEC = (arg0->unk2C - D_80208FC0.unk2C) / (gameMatchPlaybackState ? 2 : 1);
+    D_80208FC8 = (arg0->unk8 - gameMatchPlaybackSnapshotInterp.unk8) / (gameMatchPlaybackState ? 2 : 1);
+    D_80208FCC = (arg0->unkC - gameMatchPlaybackSnapshotInterp.unkC) / (gameMatchPlaybackState ? 2 : 1);
+    D_80208FD0 = (arg0->unk10 - gameMatchPlaybackSnapshotInterp.unk10) / (gameMatchPlaybackState ? 2 : 1);
+    D_80208FD4 = (arg0->unk14 - gameMatchPlaybackSnapshotInterp.unk14) / (gameMatchPlaybackState ? 2 : 1);
+    D_80208FE0 = (arg0->unk20 - gameMatchPlaybackSnapshotInterp.unk20) / (gameMatchPlaybackState ? 2 : 1);
+    D_80208FE4 = (arg0->unk24 - gameMatchPlaybackSnapshotInterp.unk24) / (gameMatchPlaybackState ? 2 : 1);
+    D_80208FE8 = (arg0->unk28 - gameMatchPlaybackSnapshotInterp.unk28) / (gameMatchPlaybackState ? 2 : 1);
+    D_80208FEC = (arg0->unk2C - gameMatchPlaybackSnapshotInterp.unk2C) / (gameMatchPlaybackState ? 2 : 1);
     return 3;
 }
 
@@ -308,10 +308,10 @@ u8 func_800B2FC8(Struct_D_80208FA4 *arg0, s32 len) {
 void func_800B31B4(void) {
     Struct_801224C0 *q = D_801224C0;
     Struct_801224C0 *p = D_801224C0 + 1;
-    q->unk18 += D_80208FC0.unkC;
-    q->unk20 += D_80208FC0.unk10;
-    q->unk100 += D_80208FC0.unk14;
-    p->unk18 += D_80208FC0.unk24;
-    p->unk20 += D_80208FC0.unk28;
-    p->unk100 += D_80208FC0.unk2C;
+    q->unk18 += gameMatchPlaybackSnapshotInterp.unkC;
+    q->unk20 += gameMatchPlaybackSnapshotInterp.unk10;
+    q->unk100 += gameMatchPlaybackSnapshotInterp.unk14;
+    p->unk18 += gameMatchPlaybackSnapshotInterp.unk24;
+    p->unk20 += gameMatchPlaybackSnapshotInterp.unk28;
+    p->unk100 += gameMatchPlaybackSnapshotInterp.unk2C;
 }

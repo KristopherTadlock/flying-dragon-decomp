@@ -6,19 +6,19 @@
  * unspecified; gameMatchEventRingReadCursor is a struct pointer and gameMatchPlaybackFrame an
  * s32 in include/globals.h, both cast to the asm's word view.)
  *
- * Poll loop: calls func_800B322C until it returns nonzero
+ * Poll loop: calls gameDispatchMatchEventRecord until it returns nonzero
  * (returned as-is) or the unsigned counter gameMatchPlaybackFrame falls
  * below the word at (*gameMatchEventRingReadCursor)+4, in which case it returns
  * 0. Both globals are re-read on every iteration, as in the asm.
  */
 
-s32 func_800B322C(void);
+s32 gameDispatchMatchEventRecord(void);
 
 #ifdef NON_MATCHING
 s32 func_800B3578(void) {
     s32 result;
     for (;;) {
-        result = func_800B322C();
+        result = gameDispatchMatchEventRecord();
         if (result != 0) {
             return result;
         }

@@ -8,7 +8,7 @@
 
 
 
-void func_800B2A68(void) {
+void gameWriteMatchEventSnapshot(void) {
     char *o;
     Struct_801224C0 *p;
     Struct_801224C0 *q;
@@ -19,21 +19,21 @@ void func_800B2A68(void) {
         if ((p->unk27C) != 0) {
             (*((s16*)((char*)(o)+0x18))) |= 1;
         }
-        (*((f32*)((char*)(o)+0x8))) = (D_80209008.unk0);
-        (*((f32*)((char*)(o)+0xC))) = (D_80209008.unk4);
-        (*((f32*)((char*)(o)+0x10))) = (D_80209008.unk8);
-        (*((f32*)((char*)(o)+0x14))) = (D_80209008.unkC);
-        (*((s16*)((char*)(o)+0x1A))) = (D_80209008.unk10);
+        (*((f32*)((char*)(o)+0x8))) = (gameMatchEventSnapshotStaging0.unk0);
+        (*((f32*)((char*)(o)+0xC))) = (gameMatchEventSnapshotStaging0.unk4);
+        (*((f32*)((char*)(o)+0x10))) = (gameMatchEventSnapshotStaging0.unk8);
+        (*((f32*)((char*)(o)+0x14))) = (gameMatchEventSnapshotStaging0.unkC);
+        (*((s16*)((char*)(o)+0x1A))) = (gameMatchEventSnapshotStaging0.unk10);
         (*((u8*)((char*)(o)+0x1C))) = (p->unk2B9);
         (*((s16*)((char*)(o)+0x30))) = 0;
         if ((q->unk27C) != 0) {
             (*((s16*)((char*)(o)+0x30))) |= 1;
         }
-        (*((f32*)((char*)(o)+0x20))) = (D_80209008.unk14);
-        (*((f32*)((char*)(o)+0x24))) = (D_80209008.unk18);
-        (*((f32*)((char*)(o)+0x28))) = (D_80209008.unk1C);
-        (*((f32*)((char*)(o)+0x2C))) = (D_80209008.unk20);
-        (*((s16*)((char*)(o)+0x32))) = (D_80209008.unk24);
+        (*((f32*)((char*)(o)+0x20))) = (gameMatchEventSnapshotStaging0.unk14);
+        (*((f32*)((char*)(o)+0x24))) = (gameMatchEventSnapshotStaging0.unk18);
+        (*((f32*)((char*)(o)+0x28))) = (gameMatchEventSnapshotStaging0.unk1C);
+        (*((f32*)((char*)(o)+0x2C))) = (gameMatchEventSnapshotStaging0.unk20);
+        (*((s16*)((char*)(o)+0x32))) = (gameMatchEventSnapshotStaging0.unk24);
         (*((u8*)((char*)(o)+0x34))) = (q->unk2B9);
         (*((f32*)((char*)(o)+0x38))) = D_8020C2B4;
         (*((f32*)((char*)(o)+0x3C))) = D_8020C2AC;

@@ -9,11 +9,11 @@
 
 
 
-void func_800B2C3C(void) {
+void gameEndMatchEventLog(void) {
     if (gameMatchEventLogEnded == 0) {
         gameMatchEventLogEnded = 1;
-        func_800B2A68();
+        gameWriteMatchEventSnapshot();
         gameWriteMatchEventHeader(gameAllocMatchEventRecord(8), 0x63, 8);
-        D_80208FBC = gameFrameCount;
+        gameMatchEventLogEndFrame = gameFrameCount;
     }
 }

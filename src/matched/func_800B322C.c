@@ -13,14 +13,14 @@
 
 
 
-int func_800B322C(void) {
+int gameDispatchMatchEventRecord(void) {
     unsigned char c;
     unsigned char d;
     c = *(*((u8**)&gameMatchEventRingReadCursor));
     switch (c) {
     case 0:
         gameReadMatchEventHeader((*((u8**)&gameMatchEventRingReadCursor)), &c, &d);
-        func_800B3A0C(d);
+        gameAdvanceMatchEventReadCursor(d);
         break;
     case 1:
         func_800B32EC();
@@ -29,7 +29,7 @@ int func_800B322C(void) {
         func_800B3B04();
         break;
     case 3:
-        func_800B33E0();
+        gameReadMatchEventSnapshot();
         c = func_800B2FC8((*((u8**)&gameMatchEventRingReadCursor)));
         break;
     case 4:

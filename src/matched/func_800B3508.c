@@ -16,5 +16,5 @@ void func_800B3508(void) {
     gameReadMatchEventHeader(p, &x, &y);
     q = &D_801224C0[p->unk8];
     q->unk2C3 = 2;
-    func_800B3A0C(y);
+    gameAdvanceMatchEventReadCursor(y);
 }

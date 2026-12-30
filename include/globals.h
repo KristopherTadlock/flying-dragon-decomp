@@ -680,9 +680,9 @@ extern s32 gameMatchEventRingOldest;                              /* 3 decls; co
 extern s32 gameMatchEventRingEnd;                              /* 2 decls; conflicts: pointer-vs-value; */
 extern s32 gameMatchEventRingWriteCursor;                              /* 2 decls; conflicts: pointer-vs-value; */
 extern Struct_D_80208FB4 *gameMatchEventRingReadCursor;               /* 6 decls; conflicts: pointer-vs-value,struct-vs-scalar/array-view; */
-extern s32 D_80208FB8;                              /* 2 decls; */
-extern s32 D_80208FBC;                              /* 1 decls; */
-extern Struct_D_80208FC0 D_80208FC0;                /* 3 decls; */
+extern s32 gameMatchPlaybackFighterMask;                              /* 2 decls; */
+extern s32 gameMatchEventLogEndFrame;                              /* 1 decls; */
+extern Struct_D_80208FC0 gameMatchPlaybackSnapshotInterp;                /* 3 decls; */
 extern f32 D_80208FC8;                              /* 1 decls; */
 extern f32 D_80208FCC;                              /* 1 decls; */
 extern f32 D_80208FD0;                              /* 1 decls; */
@@ -692,10 +692,10 @@ extern f32 D_80208FE4;                              /* 1 decls; */
 extern f32 D_80208FE8;                              /* 1 decls; */
 extern f32 D_80208FEC;                              /* 1 decls; */
 extern s32 gameMatchEventLogEnded;                              /* 6 decls; */
-extern Struct_D_80209008 D_80209008;                /* 2 decls; */
-extern Struct_D_8020901C D_8020901C;                /* 1 decls; */
+extern Struct_D_80209008 gameMatchEventSnapshotStaging0;                /* 2 decls; */
+extern Struct_D_8020901C gameMatchEventSnapshotStaging1;                /* 1 decls; */
 extern s32 D_80209030;                              /* 1 decls; */
-extern s32 D_80209048;                              /* 2 decls; */
+extern s32 gameMatchPlaybackHoldFighterUpdate;                              /* 2 decls; */
 extern s32 gameMatchPlaybackFrame;                              /* 3 decls; */
 extern s32 D_80209050;                              /* 1 decls; */
 extern s32 D_80209060;                              /* 1 decls; */
