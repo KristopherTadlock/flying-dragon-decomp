@@ -2,7 +2,7 @@
 #include "structs.h"
 #include "globals.h"
 #include "prototypes.h"
-void* func_80122324_func_800B2960(s32);
+void* gameMalloc_func_800B2960(s32);
 void func_800B2EA8_func_800B29E0(char*,char,char);
 char* func_800B2F00_func_800B29E0();
 void func_800B2EA8_func_800B2A68(char*,char,char);
@@ -16,7 +16,7 @@ s32 gameWaitFrames_func_800B2C98();
 void gameWaitFrameCounterChange_func_800B2C98();
 void func_80097A98_func_800B2C98();
 s32 gameRand_func_800B2C98(void);
-s32 func_80098E70_func_800B2C98(s32);
+s32 gameSetScreenFadeState_func_800B2C98(s32);
 void func_80098E8C_func_800B2C98();
 void func_800B37E4_func_800B2C98(void);
 void func_800B3844_func_800B2C98(s32);
@@ -34,7 +34,7 @@ void osSetThreadPri_func_800B2C98(Struct_D_80134320*, int);
 
 void func_800B2960(void) {
     D_80208FA0 = D_80209004 = 0;
-    D_80208FA4 = func_80122324_func_800B2960(0x3E84);
+    D_80208FA4 = gameMalloc_func_800B2960(0x3E84);
 }
 
 /* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
@@ -193,7 +193,7 @@ void func_800B2C98(void) {
         if (func_800B35FC(0, &D_8013FCE8, hi, q) == 0) {
             D_8013F96C = 1;
             D_801224A4 = 0;
-            func_80098E70_func_800B2C98(0);
+            gameSetScreenFadeState_func_800B2C98(0);
             while (1) {
                 D_801224A4 &= ~0xFF;
                 gameWaitFrameCounterChange_func_800B2C98(1);

@@ -18,25 +18,25 @@ void func_800A8BB8(void) {
     func_80099728(gameRand() % 5);
     func_800FF440();
     func_800FFA98();
-    D_80122460 = -1;
-    (*((u16*)&(D_80122450.unk2))) = 0;
-    (*((u16*)&(D_80122450.unk4))) = 0;
-    (*((u16*)&(D_80122450.unk6))) = 0;
-    (*((u16*)&(D_80122450.unk8))) = 0x140;
-    (*((u16*)&(D_80122450.unkA))) = 0xF0;
-    D_80122450.unkC = D_80122450.unkD = D_80122450.unkE = 0;
-    D_80122450.unkF = 0xFF;
-    (*((u16*)&(D_80122450.unk0))) = 0xFF;
-    D_8012312C = 0;
+    gameScreenFadeMode = -1;
+    (*((u16*)&(gameScreenOverlay.flags))) = 0;
+    (*((u16*)&(gameScreenOverlay.x))) = 0;
+    (*((u16*)&(gameScreenOverlay.y))) = 0;
+    (*((u16*)&(gameScreenOverlay.width))) = 0x140;
+    (*((u16*)&(gameScreenOverlay.height))) = 0xF0;
+    gameScreenOverlay.red = gameScreenOverlay.green = gameScreenOverlay.blue = 0;
+    gameScreenOverlay.alpha = 0xFF;
+    (*((u16*)&(gameScreenOverlay.mode))) = 0xFF;
+    gameScreenFadeState = 0;
     v = 0xFF;
     while (1) {
         if (v < 0xD) {
             v = 0;
-            (*((u16*)&(D_80122450.unk0))) = 0;
-            D_80122460 = 0;
+            (*((u16*)&(gameScreenOverlay.mode))) = 0;
+            gameScreenFadeMode = 0;
         } else {
             v -= 0xC;
-            D_80122450.unkF = v;
+            gameScreenOverlay.alpha = v;
         }
         if (v >= 0xC4) {
             gameWaitFrames(1);

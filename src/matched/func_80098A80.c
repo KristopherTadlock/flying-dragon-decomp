@@ -13,7 +13,7 @@
 void func_80098A80(s32 arg0, s32 arg1) {
     s32 v = osSetIntMask(1);
     D_80122480 = arg0;
-    (*((s32*)&D_8012247C)) = arg1;
+    (*((s32*)&gameFrameCallback)) = arg1;
     osSetThreadPri(((char*)&D_80146C50), 10);
     D_80123134 = 0;
     osSetIntMask(v);

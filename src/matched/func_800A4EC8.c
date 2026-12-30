@@ -14,6 +14,6 @@ void gameLoadTextureDescChunk(int arg0) {
     int size;
     start = D_8012907C[arg0][0];
     size = D_8012907C[arg0][1] - start;
-    D_80129F28 = func_80122324(0x14);
+    D_80129F28 = gameMalloc(0x14);
     gameTilemapLayerInit(D_80129F28, gameLzDecompress(start, 0, size), 0, 0, 0, 0, 0, 0, 0x400, 0x400);
 }

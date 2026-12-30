@@ -4,7 +4,7 @@
 #include "prototypes.h"
 s32 gameWaitFrames_func_800CB1E0();
 void func_80098A80_func_800CB1E0();
-void func_80099650_func_800CB1E0(s32);
+void gameFadeOutBlocking_func_800CB1E0(s32);
 s32 func_8009B2A4_func_800CB1E0();
 void func_800A1CF4_func_800CB1E0();
 void gameClearSpriteQueue_func_800CB1E0();
@@ -27,12 +27,12 @@ void func_800A1CF4_func_800CC26C();
  * unspecified extern below. D_8020FE80 is a header struct,
  * cast to char*; the D_8020A818 fill runs 15 s32s up to
  * &D_8020A854 and D_8020A858 six s32s, as in the asm; the
- * s16 store to D_80122450 goes through a char* cast of
+ * s16 store to gameScreenOverlay goes through a char* cast of
  * the header struct. No global is redeclared.
  *
  * Teardown/reset sequence. If *(s32 *)(D_8020FE80+0x54) is
  * nonzero and *(s32 *)(D_8020FE80 + 4*D_8020C038 + 0xA8)
- * is zero, calls func_80098E70(2) and returns early if
+ * is zero, calls gameSetScreenFadeState(2) and returns early if
  * func_800AEC04(0x130, 0, 0) is nonzero. Then repeats:
  * D_8020A870 = 0, fills D_8020A818[0..14] and
  * D_8020A858[0..5] with 0x80, calls func_8009B2A4(1,
@@ -43,8 +43,8 @@ void func_800A1CF4_func_800CC26C();
  * D_8020A810 up to 7, then func_8009B2A4(1, 0x2D);
  * repeats while D_8020A870 is nonzero. Finally zeroes
  * D_802082C0/D_80122478/D_802082BC/D_802082A4, calls
- * gameClearSpriteQueue(), func_80099650(0xC), zeroes the
- * s16 at D_80122450, gameUnloadFontChunk(),
+ * gameClearSpriteQueue(), gameFadeOutBlocking(0xC), zeroes the
+ * s16 at gameScreenOverlay, gameUnloadFontChunk(),
  * func_80098A80(0, 0), gameWaitFrames(0), and longjmps
  * with -1 through D_8016B3D0 if *(s32 *)(D_8020FE80+0x54)
  * is nonzero.
@@ -59,7 +59,7 @@ void func_800CA9E0(void) {
 
     if (*(s32 *)(state + 0x54) != 0
         && *(s32 *)(state + 4 * D_8020C038 + 0xA8) == 0) {
-        func_80098E70(2);
+        gameSetScreenFadeState(2);
         if (func_800AEC04(0x130, 0, 0) != 0) {
             return;
         }
@@ -96,8 +96,8 @@ void func_800CA9E0(void) {
     D_802082BC = 0;
     D_802082A4 = 0;
     gameClearSpriteQueue();
-    func_80099650(0xC);
-    *(s16 *)(char *)&D_80122450 = 0;
+    gameFadeOutBlocking(0xC);
+    *(s16 *)(char *)&gameScreenOverlay = 0;
     gameUnloadFontChunk();
     func_80098A80(0, 0);
     gameWaitFrames(0);
@@ -219,8 +219,8 @@ void func_800CB1E0(void) {
     }
     D_802082A4 = D_802082BC = 0;
     gameClearSpriteQueue_func_800CB1E0();
-    func_80099650_func_800CB1E0(0xC);
-    (*((s16*)&D_80122450)) = 0;
+    gameFadeOutBlocking_func_800CB1E0(0xC);
+    (*((s16*)&gameScreenOverlay)) = 0;
     gameUnloadFontChunk_func_800CB1E0();
     func_80098A80_func_800CB1E0(0, 0);
     gameWaitFrames_func_800CB1E0(0);
@@ -368,9 +368,9 @@ s32 func_800CB560(s32 arg0) {
  * Renames checked: gameRomDmaRead is the renamed callee;
  * no renamed global used. D_8012E520 absent from
  * globals.h, local extern s32[] (ROM start/end pair).
- * Prototype conflicts flagged: func_80122324 header is
+ * Prototype conflicts flagged: gameMalloc header is
  * void*(s32) but the first asm call also sets a1 to the
- * ROM start; func_801223E8 header is void(s32), pointer
+ * ROM start; gameFree header is void(s32), pointer
  * cast below; gameRomDmaRead header is (s32,s32,s32),
  * pointer cast below.
  * For idx >= 0xC8 zeroes the 0x18-byte out record (u16
@@ -400,14 +400,14 @@ void func_800CB6A0(s32 idx, u8 *out) {
         char *blob = 0;
 
         if (size != 0) {
-            table = func_80122324(size);
+            table = gameMalloc(size);
             gameRomDmaRead(start, (s32)table, size);
         }
         entryOff = *(s32 *)(table + idx * 8) + start;
         entrySize = *(s32 *)(table + idx * 8 + 4);
-        func_801223E8((s32)table);
+        gameFree((s32)table);
         if (entrySize != 0) {
-            blob = func_80122324(entrySize);
+            blob = gameMalloc(entrySize);
             gameRomDmaRead(entryOff, (s32)blob, entrySize);
         }
         for (i = 0; i < 8; i++) {
@@ -417,7 +417,7 @@ void func_800CB6A0(s32 idx, u8 *out) {
         for (i = 0xA; i < 0x18; i++) {
             out[i] = blob[i];
         }
-        func_801223E8((s32)blob);
+        gameFree((s32)blob);
     }
     if (bad) {
         for (i = 0; i < 0x18; i++) {

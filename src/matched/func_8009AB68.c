@@ -7,26 +7,26 @@
 
 
 
-void func_8009AB68(int arg0)
+void gameStartExpandingOverlay(int arg0)
 {
     if (D_8012249C == 0) {
         if (arg0 != 0) {
-            D_80122460 = 5;
-            D_80122450.unk0 = 1;
-            D_80122450.unk2 = 1;
-            D_80122450.unk4 = 0xA0;
-            D_80122450.unk6 = 0x78;
-            D_80122450.unk8 = 0xA;
-            D_80122450.unkA = 0xA;
-            D_80122450.unkC = 0;
-            D_80122450.unkD = 0;
-            D_80122450.unkE = 0;
-            D_80122450.unkF = 0xFF;
+            gameScreenFadeMode = 5;
+            gameScreenOverlay.mode = 1;
+            gameScreenOverlay.flags = 1;
+            gameScreenOverlay.x = 0xA0;
+            gameScreenOverlay.y = 0x78;
+            gameScreenOverlay.width = 0xA;
+            gameScreenOverlay.height = 0xA;
+            gameScreenOverlay.red = 0;
+            gameScreenOverlay.green = 0;
+            gameScreenOverlay.blue = 0;
+            gameScreenOverlay.alpha = 0xFF;
             return;
         }
-        D_80122460 = 0;
-        D_80122450.unk0 = 0;
-        D_80122450.unk2 = 0;
+        gameScreenFadeMode = 0;
+        gameScreenOverlay.mode = 0;
+        gameScreenOverlay.flags = 0;
         func_800AF820();
     }
 }

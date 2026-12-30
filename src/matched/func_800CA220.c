@@ -19,13 +19,13 @@ void func_800CA220(char *arg0, s32 arg1, Struct_D_80122450 *arg2) {
     }
     switch (arg1 & 0x3FF) {
     case 0:
-        func_8009A674((*((u16*)((char*)(&((*((char (*)[2])((char*)(arg2)+0x8)))))))), (arg2->unk2), (arg2->unk0));
+        gameStartFadeToColor((*((u16*)((char*)(&((*((char (*)[2])((char*)(arg2)+0x8)))))))), (arg2->unk2), (arg2->unk0));
         break;
     case 1:
-        func_8009A904((arg2->unk2), (arg2->unk0));
+        gameStartFadeFromColor((arg2->unk2), (arg2->unk0));
         break;
     case 2:
-        func_8009AAAC((*((u16*)((char*)(&((*((char (*)[2])((char*)(arg2)+0x8)))))))), (arg2->unk2), (arg2->unk0), (arg2->unk6), (arg2->unk4), (arg2->unkA));
+        gameStartColorOverlay((*((u16*)((char*)(&((*((char (*)[2])((char*)(arg2)+0x8)))))))), (arg2->unk2), (arg2->unk0), (arg2->unk6), (arg2->unk4), (arg2->unkA));
         break;
     case 3:
     case 4:
@@ -78,7 +78,7 @@ void func_800CA220(char *arg0, s32 arg1, Struct_D_80122450 *arg2) {
                 func_800AF820((arg2->unk2));
             }
         } else {
-            func_8009AB68((*((s16*)((char*)(&((*((char (*)[2])((char*)(arg2)+0x8)))))))));
+            gameStartExpandingOverlay((*((s16*)((char*)(&((*((char (*)[2])((char*)(arg2)+0x8)))))))));
         }
         break;
     }

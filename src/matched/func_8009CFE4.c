@@ -15,27 +15,27 @@ void func_8009CFE4(s32 arg0) {
     sp2C = arg0 + 0x40;
     guMtxF2L(&D_8013F7C8, sp2C);
     if (D_8012A084 != 0 || D_8013F868 != 0) {
-        g = ((Gfx**)&D_801696C8)[0];
-        ((Gfx**)&D_801696C8)[0] = g + 1;
+        g = ((Gfx**)&gameGfxPtr)[0];
+        ((Gfx**)&gameGfxPtr)[0] = g + 1;
         (*((s32*)((char*)(g)))) = 0x03840010; (*((s32*)((char*)(g)+0x4))) = (s32)&D_8013F848;
-        g = ((Gfx**)&D_801696C8)[0];
-        ((Gfx**)&D_801696C8)[0] = g + 1;
+        g = ((Gfx**)&gameGfxPtr)[0];
+        ((Gfx**)&gameGfxPtr)[0] = g + 1;
         (*((s32*)((char*)(g)))) = 0x03820010; (*((s32*)((char*)(g)+0x4))) = (s32)&D_8013F858;
     }
-    g = ((Gfx**)&D_801696C8)[0];
-    ((Gfx**)&D_801696C8)[0] = g + 1;
+    g = ((Gfx**)&gameGfxPtr)[0];
+    ((Gfx**)&gameGfxPtr)[0] = g + 1;
     (*((s32*)((char*)(g)))) = 0xBC00000E;
     (*((s32*)((char*)(g)+0x4))) = D_8013F878;
-    g = ((Gfx**)&D_801696C8)[0];
-    ((Gfx**)&D_801696C8)[0] = g + 1;
+    g = ((Gfx**)&gameGfxPtr)[0];
+    ((Gfx**)&gameGfxPtr)[0] = g + 1;
     (*((s32*)((char*)(g)))) = 0x01030040;
     (*((s32*)((char*)(g)+0x4))) = arg0;
-    g = ((Gfx**)&D_801696C8)[0];
-    ((Gfx**)&D_801696C8)[0] = g + 1;
+    g = ((Gfx**)&gameGfxPtr)[0];
+    ((Gfx**)&gameGfxPtr)[0] = g + 1;
     (*((s32*)((char*)(g)))) = 0x01010040;
     (*((s32*)((char*)(g)+0x4))) = sp2C;
-    g = ((Gfx**)&D_801696C8)[0];
-    ((Gfx**)&D_801696C8)[0] = g + 1;
+    g = ((Gfx**)&gameGfxPtr)[0];
+    ((Gfx**)&gameGfxPtr)[0] = g + 1;
     (*((s32*)((char*)(g)+0x4))) = 0;
     (*((s32*)((char*)(g)))) = 0xE7000000;
 }

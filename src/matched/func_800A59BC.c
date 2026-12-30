@@ -60,6 +60,6 @@ int func_800A59BC(int arg0, int arg1, int arg2, int arg3, int arg4, int arg5, in
     D_802082A4 = D_802082BC = D_802082C0 = D_8013FA24 = 0;
     func_80098E8C();
     gameWaitFrames(1);
-    func_80122300();
+    gameHeapReset();
     return 0;
 }

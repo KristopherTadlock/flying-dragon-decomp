@@ -49,7 +49,7 @@ void func_800B2C98(void) {
         if (func_800B35FC(0, &D_8013FCE8, hi, q) == 0) {
             D_8013F96C = 1;
             D_801224A4 = 0;
-            func_80098E70(0);
+            gameSetScreenFadeState(0);
             while (1) {
                 D_801224A4 &= ~0xFF;
                 gameWaitFrameCounterChange(1);

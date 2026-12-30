@@ -13,10 +13,10 @@ extern void gameLoadOv0LayerChunk(s32, s32 *);
 extern void func_800ADA54(s32 *);
 extern void gameDrawTextOrTiles(s32 *, s32, s32, s32, s32, s32, s32);
 extern void gameDrawGlyphStream(s32 *, s32, s32, u16 *);
-extern void func_800995AC(s32, s32);
+extern void gameFadeInBlocking(s32, s32);
 extern void gamePlaySound(s32);
 extern void gameWaitFrames(s32);
-extern void func_80099650(s32);
+extern void gameFadeOutBlocking(s32);
 extern void func_80098A80(s32, s32);
 s32 func_8036DA50(s32 arg0) {
     u16 buf[7];
@@ -39,7 +39,7 @@ s32 func_8036DA50(s32 arg0) {
     }
     gameDrawGlyphStream(&gameTextLayer0, 10, 10, &D_80373B44);
     D_802082A4 = D_802082BC = D_8037286C = 1;
-    func_800995AC(1, 12);
+    gameFadeInBlocking(1, 12);
     var_s0 = 1;
     while (1) {
         var_v0 = D_8020C038 == 0 ? gamePadPressed : gamePad2Pressed;
@@ -67,7 +67,7 @@ s32 func_8036DA50(s32 arg0) {
         gameWaitFrames(1);
     }
     gamePlaySound(0x1F);
-    func_80099650(12);
+    gameFadeOutBlocking(12);
     D_802082A4 = D_802082BC = D_8037286C = 0;
     func_80098A80(0, 0);
     return var_s0;

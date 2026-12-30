@@ -8,12 +8,12 @@
  * unspecified extern below. D_8020FE80 is a header struct,
  * cast to char*; the D_8020A818 fill runs 15 s32s up to
  * &D_8020A854 and D_8020A858 six s32s, as in the asm; the
- * s16 store to D_80122450 goes through a char* cast of
+ * s16 store to gameScreenOverlay goes through a char* cast of
  * the header struct. No global is redeclared.
  *
  * Teardown/reset sequence. If *(s32 *)(D_8020FE80+0x54) is
  * nonzero and *(s32 *)(D_8020FE80 + 4*D_8020C038 + 0xA8)
- * is zero, calls func_80098E70(2) and returns early if
+ * is zero, calls gameSetScreenFadeState(2) and returns early if
  * func_800AEC04(0x130, 0, 0) is nonzero. Then repeats:
  * D_8020A870 = 0, fills D_8020A818[0..14] and
  * D_8020A858[0..5] with 0x80, calls func_8009B2A4(1,
@@ -24,8 +24,8 @@
  * D_8020A810 up to 7, then func_8009B2A4(1, 0x2D);
  * repeats while D_8020A870 is nonzero. Finally zeroes
  * D_802082C0/D_80122478/D_802082BC/D_802082A4, calls
- * gameClearSpriteQueue(), func_80099650(0xC), zeroes the
- * s16 at D_80122450, gameUnloadFontChunk(),
+ * gameClearSpriteQueue(), gameFadeOutBlocking(0xC), zeroes the
+ * s16 at gameScreenOverlay, gameUnloadFontChunk(),
  * func_80098A80(0, 0), gameWaitFrames(0), and longjmps
  * with -1 through D_8016B3D0 if *(s32 *)(D_8020FE80+0x54)
  * is nonzero.
@@ -40,7 +40,7 @@ void func_800CA9E0(void) {
 
     if (*(s32 *)(state + 0x54) != 0
         && *(s32 *)(state + 4 * D_8020C038 + 0xA8) == 0) {
-        func_80098E70(2);
+        gameSetScreenFadeState(2);
         if (func_800AEC04(0x130, 0, 0) != 0) {
             return;
         }
@@ -77,8 +77,8 @@ void func_800CA9E0(void) {
     D_802082BC = 0;
     D_802082A4 = 0;
     gameClearSpriteQueue();
-    func_80099650(0xC);
-    *(s16 *)(char *)&D_80122450 = 0;
+    gameFadeOutBlocking(0xC);
+    *(s16 *)(char *)&gameScreenOverlay = 0;
     gameUnloadFontChunk();
     func_80098A80(0, 0);
     gameWaitFrames(0);

@@ -10,7 +10,7 @@
 
 
 
-void func_800A1760(int arg0) {
+void gameUpdatePadButtons(int arg0) {
     int a;
     int b;
     int c;
@@ -22,11 +22,11 @@ void func_800A1760(int arg0) {
         (*((s32*)&gamePadHeldPrev)) &= 0x33F033F0;
         (*((s32*)&gamePadHeld)) &= 0x33F033F0;
         (*((s32*)&gamePadPressed)) &= 0x33F033F0;
-        func_80098BE4(((char*)&D_8020AE88), &D_8020AE8A, ((char*)&D_8020AE8C), &D_8020AE8E);
+        gameRemapPadButtons(((char*)&D_8020AE88), &D_8020AE8A, ((char*)&D_8020AE8C), &D_8020AE8E);
         (*((s32*)&gamePadHeldPrev)) = a;
         (*((s32*)&gamePadHeld)) = b;
         (*((s32*)&gamePadPressed)) = c;
         return;
     }
-    func_80098BE4(((char*)&D_8020AE88), &D_8020AE8A, ((char*)&D_8020AE8C), &D_8020AE8E);
+    gameRemapPadButtons(((char*)&D_8020AE88), &D_8020AE8A, ((char*)&D_8020AE8C), &D_8020AE8E);
 }

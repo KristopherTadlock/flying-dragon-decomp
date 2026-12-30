@@ -29,7 +29,7 @@ void func_800A8E98(void) {
     D_8020C2D0 = 0;
     D_8020C2D4 = 0;
     D_8020C050 = 0;
-    func_8009ACB8();
+    gameCancelScreenFade();
     for (i = 0; i < 2; i++) {
         Struct_801224C0 *p;
         p = &D_801224C0[i];

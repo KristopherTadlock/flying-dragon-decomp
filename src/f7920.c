@@ -22,27 +22,27 @@ void func_8009CFE4_func_8009CFE4(s32 arg0) {
     sp2C = arg0 + 0x40;
     guMtxF2L_func_8009CFE4(&D_8013F7C8, sp2C);
     if (D_8012A084 != 0 || D_8013F868 != 0) {
-        g = ((Gfx**)&D_801696C8)[0];
-        ((Gfx**)&D_801696C8)[0] = g + 1;
+        g = ((Gfx**)&gameGfxPtr)[0];
+        ((Gfx**)&gameGfxPtr)[0] = g + 1;
         (*((s32*)((char*)(g)))) = 0x03840010; (*((s32*)((char*)(g)+0x4))) = (s32)&D_8013F848;
-        g = ((Gfx**)&D_801696C8)[0];
-        ((Gfx**)&D_801696C8)[0] = g + 1;
+        g = ((Gfx**)&gameGfxPtr)[0];
+        ((Gfx**)&gameGfxPtr)[0] = g + 1;
         (*((s32*)((char*)(g)))) = 0x03820010; (*((s32*)((char*)(g)+0x4))) = (s32)&D_8013F858;
     }
-    g = ((Gfx**)&D_801696C8)[0];
-    ((Gfx**)&D_801696C8)[0] = g + 1;
+    g = ((Gfx**)&gameGfxPtr)[0];
+    ((Gfx**)&gameGfxPtr)[0] = g + 1;
     (*((s32*)((char*)(g)))) = 0xBC00000E;
     (*((s32*)((char*)(g)+0x4))) = D_8013F878;
-    g = ((Gfx**)&D_801696C8)[0];
-    ((Gfx**)&D_801696C8)[0] = g + 1;
+    g = ((Gfx**)&gameGfxPtr)[0];
+    ((Gfx**)&gameGfxPtr)[0] = g + 1;
     (*((s32*)((char*)(g)))) = 0x01030040;
     (*((s32*)((char*)(g)+0x4))) = arg0;
-    g = ((Gfx**)&D_801696C8)[0];
-    ((Gfx**)&D_801696C8)[0] = g + 1;
+    g = ((Gfx**)&gameGfxPtr)[0];
+    ((Gfx**)&gameGfxPtr)[0] = g + 1;
     (*((s32*)((char*)(g)))) = 0x01010040;
     (*((s32*)((char*)(g)+0x4))) = sp2C;
-    g = ((Gfx**)&D_801696C8)[0];
-    ((Gfx**)&D_801696C8)[0] = g + 1;
+    g = ((Gfx**)&gameGfxPtr)[0];
+    ((Gfx**)&gameGfxPtr)[0] = g + 1;
     (*((s32*)((char*)(g)+0x4))) = 0;
     (*((s32*)((char*)(g)))) = 0xE7000000;
 }
@@ -61,36 +61,36 @@ void func_8009D438(void *arg0, s32 arg1) {
     Gfx *base;
     saved = D_801696CC;
     if (arg1 == 0x40) {
-        if ((*((u16*)&D_80122450)) == 0xFF) goto block_else;
-    } else if ((*((u16*)&D_80122450)) != 0) {
+        if ((*((u16*)&gameScreenOverlay)) == 0xFF) goto block_else;
+    } else if ((*((u16*)&gameScreenOverlay)) != 0) {
         goto block_else;
     }
     {
         base = (Gfx *)((char*)&D_80169980 + (D_80123128) * 640);
-        D_801696C8 = base;
+        gameGfxPtr = base;
         func_8009C314_func_8009D438(0);
-        g = D_801696C8; D_801696C8 = g + 1; (*((u32*)((char*)(g)))) = 0xE9000000; (*((u32*)((char*)(g)+0x4))) = 0;
-        g = D_801696C8; D_801696C8 = g + 1; (*((u32*)((char*)(g)))) = 0xB8000000; (*((u32*)((char*)(g)+0x4))) = 0;
+        g = gameGfxPtr; gameGfxPtr = g + 1; (*((u32*)((char*)(g)))) = 0xE9000000; (*((u32*)((char*)(g)+0x4))) = 0;
+        g = gameGfxPtr; gameGfxPtr = g + 1; (*((u32*)((char*)(g)))) = 0xB8000000; (*((u32*)((char*)(g)+0x4))) = 0;
         osWritebackDCacheAll_func_8009D438();
-        func_8009C1A8_func_8009D438(((char*)&D_801698D0 + (D_80123128) * 88), base, ((s32)((char *)D_801696C8 - (char *)base) >> 3) * 8, 4, arg1);
+        func_8009C1A8_func_8009D438(((char*)&D_801698D0 + (D_80123128) * 88), base, ((s32)((char *)gameGfxPtr - (char *)base) >> 3) * 8, 4, arg1);
     }
     goto block_end;
 block_else:
     {
         base = (Gfx *)((char*)&D_80169F30 + (D_80123128) * 2240);
-        D_801696C8 = base;
+        gameGfxPtr = base;
         func_8009C314_func_8009D438(0);
         if (arg1 == 0x40) {
-            if ((*((u16*)&D_80122450)) == 0xFF) {
+            if ((*((u16*)&gameScreenOverlay)) == 0xFF) {
                 func_80099130_func_8009D438(arg0);
             }
         } else {
             func_80099130_func_8009D438(arg0);
         }
-        g = D_801696C8; D_801696C8 = g + 1; (*((u32*)((char*)(g)))) = 0xE9000000; (*((u32*)((char*)(g)+0x4))) = 0;
-        g = D_801696C8; D_801696C8 = g + 1; (*((u32*)((char*)(g)))) = 0xB8000000; (*((u32*)((char*)(g)+0x4))) = 0;
+        g = gameGfxPtr; gameGfxPtr = g + 1; (*((u32*)((char*)(g)))) = 0xE9000000; (*((u32*)((char*)(g)+0x4))) = 0;
+        g = gameGfxPtr; gameGfxPtr = g + 1; (*((u32*)((char*)(g)))) = 0xB8000000; (*((u32*)((char*)(g)+0x4))) = 0;
         osWritebackDCacheAll_func_8009D438();
-        func_8009C1A8_func_8009D438(((char*)&D_80169E80 + (D_80123128) * 88), base, ((s32)((char *)D_801696C8 - (char *)base) >> 3) * 8, 4, arg1);
+        func_8009C1A8_func_8009D438(((char*)&D_80169E80 + (D_80123128) * 88), base, ((s32)((char *)gameGfxPtr - (char *)base) >> 3) * 8, 4, arg1);
     }
 block_end:
     D_801696CC = saved;

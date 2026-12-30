@@ -2,11 +2,11 @@
 #include "structs.h"
 #include "globals.h"
 #include "prototypes.h"
-void func_8009A674_func_800CA220(s32, s32, s32);
-void func_8009A904_func_800CA220(s32, s32);
-void func_8009AAAC_func_800CA220(s32, s32, s32, s32, s32, s32);
+void gameStartFadeToColor_func_800CA220(s32, s32, s32);
+void gameStartFadeFromColor_func_800CA220(s32, s32);
+void gameStartColorOverlay_func_800CA220(s32, s32, s32, s32, s32, s32);
 void func_8009AB54_func_800CA220(s32, s32);
-void func_8009AB68_func_800CA220(s32);
+void gameStartExpandingOverlay_func_800CA220(s32);
 void func_800AF450_func_800CA220(s32, s32, s32);
 void func_800AF820_func_800CA220();
 
@@ -27,13 +27,13 @@ void func_800CA220(char *arg0, s32 arg1, Struct_D_80122450 *arg2) {
     }
     switch (arg1 & 0x3FF) {
     case 0:
-        func_8009A674_func_800CA220((*((u16*)((char*)(&((*((char (*)[2])((char*)(arg2)+0x8)))))))), (arg2->unk2), (arg2->unk0));
+        gameStartFadeToColor_func_800CA220((*((u16*)((char*)(&((*((char (*)[2])((char*)(arg2)+0x8)))))))), (arg2->unk2), (arg2->unk0));
         break;
     case 1:
-        func_8009A904_func_800CA220((arg2->unk2), (arg2->unk0));
+        gameStartFadeFromColor_func_800CA220((arg2->unk2), (arg2->unk0));
         break;
     case 2:
-        func_8009AAAC_func_800CA220((*((u16*)((char*)(&((*((char (*)[2])((char*)(arg2)+0x8)))))))), (arg2->unk2), (arg2->unk0), (arg2->unk6), (arg2->unk4), (arg2->unkA));
+        gameStartColorOverlay_func_800CA220((*((u16*)((char*)(&((*((char (*)[2])((char*)(arg2)+0x8)))))))), (arg2->unk2), (arg2->unk0), (arg2->unk6), (arg2->unk4), (arg2->unkA));
         break;
     case 3:
     case 4:
@@ -86,7 +86,7 @@ void func_800CA220(char *arg0, s32 arg1, Struct_D_80122450 *arg2) {
                 func_800AF820_func_800CA220((arg2->unk2));
             }
         } else {
-            func_8009AB68_func_800CA220((*((s16*)((char*)(&((*((char (*)[2])((char*)(arg2)+0x8)))))))));
+            gameStartExpandingOverlay_func_800CA220((*((s16*)((char*)(&((*((char (*)[2])((char*)(arg2)+0x8)))))))));
         }
         break;
     }

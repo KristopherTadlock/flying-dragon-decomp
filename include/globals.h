@@ -58,21 +58,21 @@ extern u32 gameScissorLeft;                              /* 3 decls; conflicts: 
 extern u32 gameScissorTop;                              /* 3 decls; conflicts: array-vs-scalar; */
 extern u32 gameScissorRight;                              /* 4 decls; conflicts: signedness/type,array-vs-scalar; */
 extern u32 gameScissorBottom;                              /* 4 decls; conflicts: signedness/type,array-vs-scalar; */
-extern Struct_D_80122450 D_80122450;                /* 24 decls; conflicts: width,signedness/type,struct-vs-scalar/array-view; */
-extern s32 D_80122460;                              /* 13 decls; */
+extern ScreenOverlay gameScreenOverlay;                /* 24 decls; conflicts: width,signedness/type,struct-vs-scalar/array-view; */
+extern s32 gameScreenFadeMode;                              /* 13 decls; */
 extern s32 D_80122464;                              /* 2 decls; */
 extern s32 D_80122468;                              /* 1 decls; */
 extern u8 D_8012246C;                               /* 6 decls; */
 extern u8 D_80122470;                               /* 6 decls; */
 extern u8 D_80122474;                               /* 6 decls; */
 extern s32 D_80122478;                              /* 1 decls; */
-extern void (*D_8012247C)(s32*);                    /* 2 decls; conflicts: pointer-vs-value; */
+extern void (*gameFrameCallback)(s32*);                    /* 2 decls; conflicts: pointer-vs-value; */
 extern s32 D_80122480;                              /* 1 decls; */
 extern s32 D_80122484;                              /* 1 decls; */
 extern s32 gameFrameCount;                              /* 9 decls; conflicts: signedness/type; */
 extern s32 D_80122490;                              /* 1 decls; */
 extern s32 D_80122494;                              /* 1 decls; */
-extern s32 D_80122498;                              /* 1 decls; */
+extern s32 gameRetraceCount;                              /* 1 decls; */
 extern s32 D_8012249C;                              /* 15 decls; */
 extern s32 D_801224A4;                              /* 13 decls; */
 extern s32 D_801224A8;                              /* 5 decls; */
@@ -84,12 +84,12 @@ extern Struct_801224C0 *D_801224C0;                 /* 43 decls; conflicts: poin
 extern s32 D_801224C4;                              /* 3 decls; */
 extern Struct_D_801224CC gameStickDirectionTable;                /* 1 decls; */
 extern Struct_D_8012263C D_8012263C;                /* 1 decls; */
-extern u8 D_80122910[];                             /* 2 decls; */
+extern u8 gameFadeColorTable[];                             /* 2 decls; */
 extern Struct_D_80122990 D_80122990;                /* 1 decls; */
 extern s32 D_80123110;                              /* 1 decls; */
 extern Struct_D_80123120 D_80123120;                /* 2 decls; conflicts: array-vs-scalar,struct-vs-scalar/array-view; */
 extern s32 D_80123128;                              /* 1 decls; */
-extern s32 D_8012312C;                              /* 9 decls; */
+extern s32 gameScreenFadeState;                              /* 9 decls; */
 extern s32 D_80123134;                              /* 13 decls; */
 extern u8 D_80123138;                               /* 3 decls; conflicts: width; */
 extern Struct_D_80127564 gameLayerChunkTableA;                /* 2 decls; conflicts: struct-vs-scalar/array-view; */
@@ -410,9 +410,9 @@ extern char D_801375E0[];                           /* 1 decls; */
 extern char D_8013760C[];                           /* 1 decls; */
 extern char D_80137638[];                           /* 1 decls; */
 extern char D_8013EFE0[];                           /* 1 decls; */
-extern s32 D_8013F590;                              /* 3 decls; */
-extern s32 D_8013F594;                              /* 6 decls; */
-extern s32 D_8013F598;                              /* 4 decls; */
+extern s32 gameFadeCounter;                              /* 3 decls; */
+extern s32 gameFadeDuration;                              /* 6 decls; */
+extern s32 gameFadeColorIndex;                              /* 4 decls; */
 extern char D_8013F5A0[];                           /* 1 decls; */
 extern char D_8013F5A8[];                           /* 1 decls; */
 extern u8 D_8013F690[];                             /* 2 decls; */
@@ -512,7 +512,7 @@ extern s16 D_80146E04;                              /* 1 decls; */
 extern s16 D_80146E06;                              /* 1 decls; */
 extern void *D_80148E08;                            /* 6 decls; conflicts: array-vs-scalar,struct-vs-scalar/array-view; */
 extern void *D_801490C8;                            /* 5 decls; conflicts: struct-vs-scalar/array-view; */
-extern Gfx *D_801696C8;                             /* 11 decls; conflicts: struct-vs-scalar/array-view; */
+extern Gfx *gameGfxPtr;                             /* 11 decls; conflicts: struct-vs-scalar/array-view; */
 extern s32 D_801696CC;                              /* 7 decls; */
 extern void *D_801698D0;                            /* 1 decls; */
 extern void *D_80169980;                            /* 1 decls; */

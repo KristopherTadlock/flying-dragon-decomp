@@ -247,7 +247,7 @@ extern s32 gameTextSubstIndexB_func_8034C1E4;
 extern s32 D_8020FE80_func_8034C1E4[];
 extern s32 D_8035ACF4_func_8034C1E4;
 void gameWaitFrames_func_8034C1E4(s32);
-void func_80098E70_func_8034C1E4(s32);
+void gameSetScreenFadeState_func_8034C1E4(s32);
 void func_800A59BC_func_8034C1E4(s32, s32, s32, s32, s32, void *, void *, s32, s32);
 void gameLoadSequence_func_8034C1E4(s32);
 void gameStartLoadedSequence_func_8034C1E4(void);
@@ -275,7 +275,7 @@ void func_8034C1E4(s32 arg0, s32 arg1, s32 arg2) {
     gameTextSubstIndexA_func_8034C1E4 = D_80209170_func_8034C1E4[0] = arg0;
     gameTextSubstIndexB_func_8034C1E4 = arg1;
     func_800A59BC_func_8034C1E4(2, 0, x, y, z, func_8034C328_func_8034C1E4, func_8034C404, 0, 0);
-    func_80098E70_func_8034C1E4(1);
+    gameSetScreenFadeState_func_8034C1E4(1);
     func_8034CDCC_func_8034C1E4();
     D_80123138_func_8034C1E4 = 0xFF;
     func_800A59BC_func_8034C1E4(3, D_8035ACF4_func_8034C1E4 ^ 1, x, y, z, func_8034C6EC_func_8034C1E4, func_8034C894_func_8034C1E4, 0, 0);

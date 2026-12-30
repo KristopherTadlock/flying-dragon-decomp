@@ -5,7 +5,7 @@ extern Entry D_8035AD78[][100];
 extern s32 D_8035ACFC;
 extern s32 D_8035E148;
 extern s32 D_802082A4;
-extern void func_80099650(s32);
+extern void gameFadeOutBlocking(s32);
 extern void gameUnloadFontChunk(void);
 extern void gameClearSpriteQueue(void);
 extern void func_80098A80(s32, s32);
@@ -20,7 +20,7 @@ extern void func_8033E340(s32, s32, s32);
 extern void func_8033E3B8(s32, s32, s32, s32);
 extern void func_8033D094(s32, s32, s32, s32);
 extern void func_8033CD0C(s32);
-extern void func_800995AC(s32, s32);
+extern void gameFadeInBlocking(s32, s32);
 extern void func_8033D48C(s32, s32, s32, s32);
 
 void func_8033D544(s32 arg0, s32 arg1) {
@@ -34,7 +34,7 @@ void func_8033D544(s32 arg0, s32 arg1) {
     } else {
         var = id;
     }
-    func_80099650(0x30);
+    gameFadeOutBlocking(0x30);
     D_802082A4 = 0;
     gameUnloadFontChunk();
     gameClearSpriteQueue();
@@ -51,6 +51,6 @@ void func_8033D544(s32 arg0, s32 arg1) {
     func_8033D094(id, 0xE, 8, arg1);
     func_8033CD0C(arg0);
     D_802082A4 = 1;
-    func_800995AC(1, 0x30);
+    gameFadeInBlocking(1, 0x30);
     func_8033D48C(id, 3, 0xF, arg1);
 }

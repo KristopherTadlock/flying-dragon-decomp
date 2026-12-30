@@ -13,7 +13,7 @@ int gameCopyTextArchiveStream(unsigned short *arg0, int arg1, int arg2) {
     unsigned short *dst;
     unsigned short *p;
     src = gameLoadTextArchiveStream(arg1, arg2);
-    if (src == 0) { i = 0; dst = arg0; } else { dst = arg0; i = 0; p = src; do { *dst = *p; if (*p++ == 0xFFFC) break; i++; dst++; } while (i != 0x100); func_801223E8(src); }
+    if (src == 0) { i = 0; dst = arg0; } else { dst = arg0; i = 0; p = src; do { *dst = *p; if (*p++ == 0xFFFC) break; i++; dst++; } while (i != 0x100); gameFree(src); }
     *dst = 0xFF80;
     return i;
 }

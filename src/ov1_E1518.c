@@ -125,7 +125,7 @@ void func_8034F0C4(s32 arg0) {
 typedef struct { char pad[0x4000]; } W_func_8034F7D4;
 s32 gameWaitFrames_func_8034F7D4();
 s32 gameLzDecompress_func_8034F7D4();
-s32 func_80098E70_func_8034F7D4();
+s32 gameSetScreenFadeState_func_8034F7D4();
 s32 func_80098E8C_func_8034F7D4();
 s32 gamePlaySound_func_8034F7D4();
 s32 func_800ADA54_func_8034F7D4();
@@ -243,7 +243,7 @@ loop_1:
     gameDrawTextOrTiles_func_8034F7D4(&gameTextLayer0_func_8034F7D4, 0x22, 0x17, (loc_func_8034F7D4.temp_s3->fB4 & 0xFFF) | 0xE000, 3, 0, 0);
     if (loc_func_8034F7D4.a64 != 0) {
         loc_func_8034F7D4.a64 = 0;
-        func_80098E70_func_8034F7D4(0);
+        gameSetScreenFadeState_func_8034F7D4(0);
     }
 loop_11:
     gameWaitFrames_func_8034F7D4(0);

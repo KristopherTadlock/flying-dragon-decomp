@@ -15,10 +15,10 @@ extern void gameLoadOv0LayerChunk_func_8036DA50(s32, s32 *);
 extern void func_800ADA54_func_8036DA50(s32 *);
 extern void gameDrawTextOrTiles_func_8036DA50(s32 *, s32, s32, s32, s32, s32, s32);
 extern void gameDrawGlyphStream_func_8036DA50(s32 *, s32, s32, u16 *);
-extern void func_800995AC_func_8036DA50(s32, s32);
+extern void gameFadeInBlocking_func_8036DA50(s32, s32);
 extern void gamePlaySound_func_8036DA50(s32);
 extern void gameWaitFrames_func_8036DA50(s32);
-extern void func_80099650_func_8036DA50(s32);
+extern void gameFadeOutBlocking_func_8036DA50(s32);
 extern void func_80098A80_func_8036DA50(s32, s32);
 s32 func_8036DA50(s32 arg0) {
     u16 buf[7];
@@ -41,7 +41,7 @@ s32 func_8036DA50(s32 arg0) {
     }
     gameDrawGlyphStream_func_8036DA50(&gameTextLayer0_func_8036DA50, 10, 10, &D_80373B44_func_8036DA50);
     D_802082A4_func_8036DA50 = D_802082BC_func_8036DA50 = D_8037286C_func_8036DA50 = 1;
-    func_800995AC_func_8036DA50(1, 12);
+    gameFadeInBlocking_func_8036DA50(1, 12);
     var_s0 = 1;
     while (1) {
         var_v0 = D_8020C038_func_8036DA50 == 0 ? gamePadPressed_func_8036DA50 : gamePad2Pressed_func_8036DA50;
@@ -69,7 +69,7 @@ s32 func_8036DA50(s32 arg0) {
         gameWaitFrames_func_8036DA50(1);
     }
     gamePlaySound_func_8036DA50(0x1F);
-    func_80099650_func_8036DA50(12);
+    gameFadeOutBlocking_func_8036DA50(12);
     D_802082A4_func_8036DA50 = D_802082BC_func_8036DA50 = D_8037286C_func_8036DA50 = 0;
     func_80098A80_func_8036DA50(0, 0);
     return var_s0;
@@ -84,7 +84,7 @@ extern s32 D_8020C038_func_8036DD14;
 extern Dest_func_8036DD14 D_80373BA8_func_8036DD14;
 extern B_func_8036DD14 D_80373BBC_func_8036DD14;
 extern u8 D_8016B3D0_func_8036DD14[];
-s32 func_80098E70_func_8036DD14(s32);
+s32 gameSetScreenFadeState_func_8036DD14(s32);
 void func_80098E8C_func_8036DD14(void);
 void func_800A1CF4_func_8036DD14(void *);
 s32 func_800AEC04_func_8036DD14(s32, s32, s32);
@@ -108,7 +108,7 @@ s32 func_8036DD14(void) {
         }
         result = func_8036E150(D_8020C038_func_8036DD14, buf, &out);
         if (result != -1) break;
-        func_80098E70_func_8036DD14(2);
+        gameSetScreenFadeState_func_8036DD14(2);
         if (func_800AEC04_func_8036DD14(0x12C, 0, 0) & 0x4000) {
             func_80098E8C_func_8036DD14();
             break;
@@ -151,12 +151,12 @@ s32 func_8036DD14(void) {
         }
         func_800A1CF4_func_8036DD14(&D_8020FE80_func_8036DD14);
         if (idx < 0) {
-            func_80098E70_func_8036DD14(2);
+            gameSetScreenFadeState_func_8036DD14(2);
             func_800AEC04_func_8036DD14(0x12D, 0, 0);
             func_80098E8C_func_8036DD14();
             longjmp_func_8036DD14(D_8016B3D0_func_8036DD14, 1);
         }
-        func_80098E70_func_8036DD14(2);
+        gameSetScreenFadeState_func_8036DD14(2);
         func_800AEC04_func_8036DD14(D_8020C038_func_8036DD14 == 0 ? 0x22 : 0x2A, 0, 0);
         func_80098E8C_func_8036DD14();
         if (func_8036B4DC(D_8020C038_func_8036DD14) == 0) longjmp_func_8036DD14(D_8016B3D0_func_8036DD14, 1);

@@ -9,19 +9,19 @@
 
 
 
-void func_8009AC04(void) {
-    if ((*((u16*)&(D_80122450.unk2))) & 1) {
-        if (D_80122450.unk8 >= 0xC8) {
-            func_8009AD84(D_80122450.unk4, D_80122450.unk6, 0, D_80122450.unkC, D_80122450.unkD, D_80122450.unkE, D_80122450.unkF);
-            (*((u16*)&(D_80122450.unk2))) = 0;
-            D_80122450.unk4 = 0;
-            D_80122450.unk6 = 0;
-            D_80122450.unk8 = 0x140;
-            D_80122450.unkA = 0xF0;
+void gameUpdateExpandingOverlay(void) {
+    if ((*((u16*)&(gameScreenOverlay.flags))) & 1) {
+        if (gameScreenOverlay.width >= 0xC8) {
+            func_8009AD84(gameScreenOverlay.x, gameScreenOverlay.y, 0, gameScreenOverlay.red, gameScreenOverlay.green, gameScreenOverlay.blue, gameScreenOverlay.alpha);
+            (*((u16*)&(gameScreenOverlay.flags))) = 0;
+            gameScreenOverlay.x = 0;
+            gameScreenOverlay.y = 0;
+            gameScreenOverlay.width = 0x140;
+            gameScreenOverlay.height = 0xF0;
             func_800AF450(3, 0, 2);
         } else {
-            D_80122450.unk8 += 0xA;
-            D_80122450.unkA = D_80122450.unk8;
+            gameScreenOverlay.width += 0xA;
+            gameScreenOverlay.height = gameScreenOverlay.width;
         }
     }
 }

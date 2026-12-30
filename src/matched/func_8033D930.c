@@ -9,8 +9,8 @@ typedef double f64;
 extern s32 D_802082A4;
 extern s32 D_8035E148;
 void gameWaitFrames(s32);
-void func_800995AC(s32, s32);
-void func_80099650(s32);
+void gameFadeInBlocking(s32, s32);
+void gameFadeOutBlocking(s32);
 void func_80098A80(s32, s32);
 void func_800A0374(s32);
 void gameClearSpriteQueue(void);
@@ -26,7 +26,7 @@ void func_8033E3B8(s32, s32, s32, s32);
 void func_8033E4D8(s32, s32, s32, s32);
 void func_8033D930(s32 arg0, s32 arg1) {
     u8 buf[0x18];
-    func_80099650(0x30);
+    gameFadeOutBlocking(0x30);
     D_802082A4 = 0;
     gameUnloadFontChunk();
     gameClearSpriteQueue();
@@ -42,6 +42,6 @@ void func_8033D930(s32 arg0, s32 arg1) {
     func_8033E3B8(0x1B, 5, 0, 0xFF);
     func_8033CEEC(arg0, 0xE, 8);
     D_802082A4 = 1;
-    func_800995AC(1, 0x30);
+    gameFadeInBlocking(1, 0x30);
     func_8033E4D8(arg1, 3, 0xF, 7);
 }

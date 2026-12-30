@@ -7,7 +7,7 @@ void func_800C8BE8_func_800C683C(void);
 void func_800C6ABC_func_800C683C();
 void func_800C6C9C_func_800C683C();
 s32 func_8011E048_func_800C683C();
-void* func_80122324_func_800C683C(s32);
+void* gameMalloc_func_800C683C(s32);
 u16* func_800C79DC_func_800C6E98(s32,s32,s32,Struct_801224C0*,char*,f32,s32,s32,s32,s32,s32,s32);
 void func_800C7FBC_func_800C7D1C(char*);
 void func_800C8FB0_func_800C7D1C(void);
@@ -72,11 +72,11 @@ void func_800C683C(void *a0) {
         return;
     }
     if ((*((void**)&D_8020A7D4)) == 0) {
-        (*((void**)&D_8020A7D4)) = func_80122324_func_800C683C(0xAA0);
-        (*((Struct_D_801224CC**)&D_8020A7E0)) = func_80122324_func_800C683C(0x268);
+        (*((void**)&D_8020A7D4)) = gameMalloc_func_800C683C(0xAA0);
+        (*((Struct_D_801224CC**)&D_8020A7E0)) = gameMalloc_func_800C683C(0x268);
         (*((Struct_D_801224CC**)&D_8020A7E4)) = (Struct_D_801224CC *)((char *)(*((Struct_D_801224CC**)&D_8020A7E0)) + 0x134);
-        (*((void**)&D_8020A7D0)) = func_80122324_func_800C683C(0x270);
-        D_8020A7DC = func_80122324_func_800C683C(0xFF0);
+        (*((void**)&D_8020A7D0)) = gameMalloc_func_800C683C(0x270);
+        D_8020A7DC = gameMalloc_func_800C683C(0xFF0);
         p = (Struct_D_801224CC *)(*((void**)&D_8020A7D4));
         for (i = 0; i < 0xAA; i++, p++) {
             (((u16*)((char*)(p)))[0]) = 0xFFFF;
@@ -88,9 +88,9 @@ void func_800C683C(void *a0) {
             (q->unk14) = func_8011E048_func_800C683C();
             (((s16*)((char*)(q)))[0]) = 0;
         }
-        (*((void**)&D_8020A7EC)) = func_80122324_func_800C683C(0x10);
-        (*((void**)&D_8020A7F0)) = func_80122324_func_800C683C(0x10);
-        (*((void**)&D_8020A7F4)) = func_80122324_func_800C683C(0x10);
+        (*((void**)&D_8020A7EC)) = gameMalloc_func_800C683C(0x10);
+        (*((void**)&D_8020A7F0)) = gameMalloc_func_800C683C(0x10);
+        (*((void**)&D_8020A7F4)) = gameMalloc_func_800C683C(0x10);
         *(s32 *)(*((void**)&D_8020A7EC)) = *(s32 *)(*((void**)&D_8020A7F0)) = *(s32 *)(*((void**)&D_8020A7F4)) = 0;
         ((s32 *)(*((void**)&D_8020A7EC)))[1] = ((s32 *)(*((void**)&D_8020A7F0)))[1] = ((s32 *)(*((void**)&D_8020A7F4)))[1] = 0;
         func_800C8BE8_func_800C683C();
@@ -130,7 +130,7 @@ void func_800C683C(void *a0) {
  * end store casts back to s32. No global is redeclared.
  *
  * Loads chunk idx from the D_8012DBD0 start/end pair table:
- * buf = func_80122324(end - start), gameRomDmaRead(start,
+ * buf = gameMalloc(end - start), gameRomDmaRead(start,
  * buf, end - start). The buffer header is two u16s: data
  * offset in u16s and a first entry code; 6-byte entries
  * (code, a, b as u16s) follow, terminated by code 0xFFFF.
@@ -158,7 +158,7 @@ void func_800C6ABC(s32 idx, s32 flag, s32 clearBit, s32 kind) {
     s32 mask = flag != 0 ? 0x4000 : 0x2000;
     s32 start = D_8012DBD0[idx][0];
     s32 size = D_8012DBD0[idx][1] - start;
-    char *buf = func_80122324(size);
+    char *buf = gameMalloc(size);
     char *data;
     u16 *entry;
 

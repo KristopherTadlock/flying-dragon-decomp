@@ -4,7 +4,7 @@
 #include "prototypes.h"
 s32 gamePlaySound_func_800A34E4();
 s32 gameRomDmaRead_func_800A3F24(s32, s32, s32);
-void* func_80122324_func_800A3F24(s32);
+void* gameMalloc_func_800A3F24(s32);
 s32 gameWaitFrames_func_800A3F98();
 s32 func_8011C920_func_800A4338();
 
@@ -59,7 +59,7 @@ e=&(((Struct_D_80129040**)&D_80129040)[a])[b];
 start=e->unk0;
 size=e->unk4-start;
 if(size!=0){
-ret=func_80122324_func_800A3F24(size);
+ret=gameMalloc_func_800A3F24(size);
 gameRomDmaRead_func_800A3F24(start,ret,size);
 }else{
 ret=0;
@@ -73,24 +73,24 @@ return ret;
 
 void func_800A3F98(void) {
     s32 i;
-    D_80122450.unk0 = 0xFF;
-    D_80122450.unk2 = 0;
-    D_80122450.unk4 = 0;
-    D_80122450.unk6 = 0;
-    D_80122450.unk8 = 0x140;
-    D_80122450.unkA = 0xF0;
-    D_80122450.unkC = D_80122450.unkD = D_80122450.unkE = D_80122450.unkF = 0;
+    gameScreenOverlay.mode = 0xFF;
+    gameScreenOverlay.flags = 0;
+    gameScreenOverlay.x = 0;
+    gameScreenOverlay.y = 0;
+    gameScreenOverlay.width = 0x140;
+    gameScreenOverlay.height = 0xF0;
+    gameScreenOverlay.red = gameScreenOverlay.green = gameScreenOverlay.blue = gameScreenOverlay.alpha = 0;
     i = 0;
     do {
-        D_80122450.unkC = D_80122450.unkD = D_80122450.unkE = D_80122450.unkF = i;
+        gameScreenOverlay.red = gameScreenOverlay.green = gameScreenOverlay.blue = gameScreenOverlay.alpha = i;
         gameWaitFrames_func_800A3F98(0);
         i += 0x40;
         if (i < 0xC0) continue;
         break;
     } while (1);
-    D_80122450.unkC = D_80122450.unkD = D_80122450.unkE = D_80122450.unkF = 0xFF;
+    gameScreenOverlay.red = gameScreenOverlay.green = gameScreenOverlay.blue = gameScreenOverlay.alpha = 0xFF;
     gameWaitFrames_func_800A3F98(0);
-    D_80122450.unk0 = 0;
+    gameScreenOverlay.mode = 0;
 }
 
 /* NON_MATCHING candidate (wave185 w4) -- NOT matched. Piece: src/fE0E4.c.
@@ -99,7 +99,7 @@ void func_800A3F98(void) {
  * Game code, no canonical name; semantics read from the asm.
  * void func_800A4044(s32 step)   (prototype: include/prototypes.h)
  *
- * Fade/reset sequence. Sets the rectangle at D_80122450 to
+ * Fade/reset sequence. Sets the rectangle at gameScreenOverlay to
  * {0xFF, 0, 0, 0, 0x140, 0xF0} (s16s) with colour bytes +0xC..+0xF
  * zero, then ramps the colour bytes 0, step, 2*step, ... while
  * below 0x100-step, calling gameWaitFrames(0) (frame wait) per step.
@@ -119,30 +119,30 @@ void func_800A4044(s32 step) {
     s32 limit = 0x100 - step;
     s32 v = 0;
     s32 i;
-    D_80122450.unk0 = 0xFF;
-    D_80122450.unk2 = 0;
-    D_80122450.unk4 = 0;
-    D_80122450.unk6 = 0;
-    D_80122450.unk8 = 0x140;
-    D_80122450.unkA = 0xF0;
-    D_80122450.unkC = 0;
-    D_80122450.unkD = 0;
-    D_80122450.unkE = 0;
-    D_80122450.unkF = 0;
+    gameScreenOverlay.mode = 0xFF;
+    gameScreenOverlay.flags = 0;
+    gameScreenOverlay.x = 0;
+    gameScreenOverlay.y = 0;
+    gameScreenOverlay.width = 0x140;
+    gameScreenOverlay.height = 0xF0;
+    gameScreenOverlay.red = 0;
+    gameScreenOverlay.green = 0;
+    gameScreenOverlay.blue = 0;
+    gameScreenOverlay.alpha = 0;
     if (limit > 0) {
         for (v = 0; v < limit; v += step) {
-            D_80122450.unkF = (u8)v;
-            D_80122450.unkE = (u8)v;
-            D_80122450.unkD = (u8)v;
-            D_80122450.unkC = (u8)v;
+            gameScreenOverlay.alpha = (u8)v;
+            gameScreenOverlay.blue = (u8)v;
+            gameScreenOverlay.green = (u8)v;
+            gameScreenOverlay.red = (u8)v;
             gameWaitFrames(0);
         }
         v = 0;
     }
-    D_80122450.unkF = 0xFF;
-    D_80122450.unkE = 0xFF;
-    D_80122450.unkD = 0xFF;
-    D_80122450.unkC = 0xFF;
+    gameScreenOverlay.alpha = 0xFF;
+    gameScreenOverlay.blue = 0xFF;
+    gameScreenOverlay.green = 0xFF;
+    gameScreenOverlay.red = 0xFF;
     gameWaitFrames(0);
     D_8013FB10 = 0;
     D_8013FB40 = 0;
@@ -225,7 +225,7 @@ void func_800A4338(char *arg0, int arg1) {
 /* Converted wave179 w1 tranche 9: local typedefs/externs replaced by
    shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
-int func_800A4400(u8 a, int b) {
+int gameClampAddU8(u8 a, int b) {
     int t = a + b;
     int r = t;
     if (b >= 0) {

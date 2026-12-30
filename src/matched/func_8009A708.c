@@ -5,52 +5,52 @@
 #include "globals.h"
 #include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
-void func_8009A708(void) {
+void gameUpdateFadeToColor(void) {
     u8 a1;
     u8 a0;
     u8 v1;
-    if (D_8013F598 < 0) {
+    if (gameFadeColorIndex < 0) {
         v1 = 0xFF;
         a0 = 0xFF;
         a1 = 0xFF;
     } else {
-        a1 = D_80122910[D_8013F598];
-        a0 = D_80122910[D_8013F598 + 1];
-        v1 = D_80122910[D_8013F598 + 2];
+        a1 = gameFadeColorTable[gameFadeColorIndex];
+        a0 = gameFadeColorTable[gameFadeColorIndex + 1];
+        v1 = gameFadeColorTable[gameFadeColorIndex + 2];
     }
-    if (D_8013F590 >= D_8013F594) {
-        if (D_80122450.unkC == 0xFF && D_80122450.unkD == 0xFF && D_80122450.unkE == 0xFF && D_80122450.unkF == 0xFF) {
+    if (gameFadeCounter >= gameFadeDuration) {
+        if (gameScreenOverlay.red == 0xFF && gameScreenOverlay.green == 0xFF && gameScreenOverlay.blue == 0xFF && gameScreenOverlay.alpha == 0xFF) {
             return;
         }
-        if (D_80122450.unkC >= 0xF5) {
-            D_80122450.unkC = 0xFF;
+        if (gameScreenOverlay.red >= 0xF5) {
+            gameScreenOverlay.red = 0xFF;
         } else {
-            D_80122450.unkC += 0xA;
+            gameScreenOverlay.red += 0xA;
         }
-        if (D_80122450.unkD >= 0xF5) {
-            D_80122450.unkD = 0xFF;
+        if (gameScreenOverlay.green >= 0xF5) {
+            gameScreenOverlay.green = 0xFF;
         } else {
-            D_80122450.unkD += 0xA;
+            gameScreenOverlay.green += 0xA;
         }
-        if (D_80122450.unkE >= 0xF5) {
-            D_80122450.unkE = 0xFF;
+        if (gameScreenOverlay.blue >= 0xF5) {
+            gameScreenOverlay.blue = 0xFF;
         } else {
-            D_80122450.unkE += 0xA;
+            gameScreenOverlay.blue += 0xA;
         }
-        if (D_80122450.unkF >= 0xF5) {
-            D_80122450.unkF = 0xFF;
+        if (gameScreenOverlay.alpha >= 0xF5) {
+            gameScreenOverlay.alpha = 0xFF;
         } else {
-            D_80122450.unkF += 0xA;
+            gameScreenOverlay.alpha += 0xA;
         }
     } else {
-        D_8013F590++;
-        D_80122450.unkC = a1 * D_8013F590 / D_8013F594;
-        D_80122450.unkD = a0 * D_8013F590 / D_8013F594;
-        D_80122450.unkE = v1 * D_8013F590 / D_8013F594;
-        if (D_80122450.unkF >= 0xF5) {
-            D_80122450.unkF = 0xFF;
+        gameFadeCounter++;
+        gameScreenOverlay.red = a1 * gameFadeCounter / gameFadeDuration;
+        gameScreenOverlay.green = a0 * gameFadeCounter / gameFadeDuration;
+        gameScreenOverlay.blue = v1 * gameFadeCounter / gameFadeDuration;
+        if (gameScreenOverlay.alpha >= 0xF5) {
+            gameScreenOverlay.alpha = 0xFF;
         } else {
-            D_80122450.unkF += 0xA;
+            gameScreenOverlay.alpha += 0xA;
         }
     }
 }

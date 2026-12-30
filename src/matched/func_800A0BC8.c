@@ -6,7 +6,7 @@
 #include "structs.h"
 #include "globals.h"
 
-int func_80122300();
+int gameHeapReset();
 int gameLoadFontChunk();
 int gameLzDecompress();
 int gameTilemapLayerInit();
@@ -23,7 +23,7 @@ int func_800A0D60();
  * ov1 func 80340654. */
 void func_800A0BC8(void) {
     int v;
-    func_80122300();
+    gameHeapReset();
     gameLoadFontChunk(); v = gameLzDecompress(D_0091EE20, 0, D_00925C40 - D_0091EE20);
     gameTilemapLayerInit(((char*)&D_8016B170), v, 0, 0, gameScreenWidth, gameScreenHeight, 0, 0, 0x400, 0x400);
     gameTilemapLayerInit(((char*)&D_8016B188), v + 0x18, 0, 0, gameScreenWidth, gameScreenHeight, 0, 0, 0x400, 0x400);

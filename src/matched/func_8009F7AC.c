@@ -36,10 +36,10 @@ int func_8009F7AC(char *arg0, int arg1, int arg2, int arg3) {
     guMtxCatF(sp38, sp138, sp38);
     sp28 = &(*((char (*)[64])((char*)(arg0)+0x28)));
     guMtxF2L(sp38, sp28);
-    g = D_801696C8; D_801696C8 = g + 1; (*((s32*)((char*)(g)))) = 0x01020040; (*((s32*)((char*)(g)+0x4))) = (int)sp28;
+    g = gameGfxPtr; gameGfxPtr = g + 1; (*((s32*)((char*)(g)))) = 0x01020040; (*((s32*)((char*)(g)+0x4))) = (int)sp28;
     if (arg2 != 0) {
-        g = D_801696C8; D_801696C8 = g + 1; (*((s32*)((char*)(g)))) = 0x06000000; (*((s32*)((char*)(g)+0x4))) = arg2 + 0x80000000;
+        g = gameGfxPtr; gameGfxPtr = g + 1; (*((s32*)((char*)(g)))) = 0x06000000; (*((s32*)((char*)(g)+0x4))) = arg2 + 0x80000000;
     }
-    g = D_801696C8++; (*((s32*)((char*)(g)))) = 0x06000000; (*((s32*)((char*)(g)+0x4))) = arg1 + 0x80000000;
+    g = gameGfxPtr++; (*((s32*)((char*)(g)))) = 0x06000000; (*((s32*)((char*)(g)+0x4))) = arg1 + 0x80000000;
     if (arg2) {}
 }

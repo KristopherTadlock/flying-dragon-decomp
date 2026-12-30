@@ -2,7 +2,7 @@
 #include "structs.h"
 #include "globals.h"
 #include "prototypes.h"
-s32 func_80098E70_func_800A2A18(s32);
+s32 gameSetScreenFadeState_func_800A2A18(s32);
 void func_80098E8C_func_800A2A18();
 void func_800A1870_func_800A2A18(void);
 void func_800A1CF4_func_800A2A18();
@@ -21,7 +21,7 @@ void func_800A5D14_func_800A2A18(void);
 
 void func_800A2A18(void) {
     int local;
-    local = D_8012312C;
+    local = gameScreenFadeState;
     func_80098E8C_func_800A2A18();
     if (D_8016B44C == 1) {
         func_800A1870_func_800A2A18();
@@ -52,5 +52,5 @@ void func_800A2A18(void) {
     D_8013F870 = 20.0f;
     D_8013F874 = 2000.0f;
     D_8012A084 = 2;
-    func_80098E70_func_800A2A18(local);
+    gameSetScreenFadeState_func_800A2A18(local);
 }

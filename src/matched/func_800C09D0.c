@@ -5,14 +5,14 @@
 #include "globals.h"
 #include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
-Struct_D_80122450 *func_800C09D0(s32 arg0) {
-    D_80122450.unk0 = arg0;
-    D_80122450.unk2 = 0;
-    D_80122450.unk4 = 0;
-    D_80122450.unk6 = 0;
-    D_80122450.unk8 = 0x140;
-    D_80122450.unkA = 0xF0;
-    D_80122450.unkC = D_80122450.unkD = D_80122450.unkE = 0;
-    D_80122450.unkF = 0x80;
-    return &D_80122450;
+Struct_D_80122450 *gameInitOverlayRect(s32 arg0) {
+    gameScreenOverlay.mode = arg0;
+    gameScreenOverlay.flags = 0;
+    gameScreenOverlay.x = 0;
+    gameScreenOverlay.y = 0;
+    gameScreenOverlay.width = 0x140;
+    gameScreenOverlay.height = 0xF0;
+    gameScreenOverlay.red = gameScreenOverlay.green = gameScreenOverlay.blue = 0;
+    gameScreenOverlay.alpha = 0x80;
+    return (Struct_D_80122450 *)&gameScreenOverlay;
 }

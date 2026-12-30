@@ -7,7 +7,7 @@ void func_80098A80_func_800A5BBC();
 void func_80098E8C_func_800A5BBC();
 void func_800A2180_func_800A5BBC(s32, s32, s32, s32);
 void gameClearSpriteQueue_func_800A5BBC();
-void func_80122300_func_800A5BBC(void);
+void gameHeapReset_func_800A5BBC(void);
 s32 func_800A5EDC_func_800A5CA4();
 void gameClearSpriteQueue_func_800A5CA4();
 void func_800A5CA4_func_800A5D14(void);
@@ -17,26 +17,26 @@ void func_800973C4_func_800A5D14(void);
 s32 func_800A5EDC_func_800A5D14();
 void gameTilemapLayerInit_func_800A5D14(char*,void*,s16,s16,s16,s16,s16,s16,s16,s16);
 void gameLoadFontChunk_func_800A5D14(void);
-void* func_80122324_func_800A5D14(s32);
+void* gameMalloc_func_800A5D14(s32);
 s32 gameWaitFrames_func_800A6220();
 void func_80098A80_func_800A6220();
-s32 func_80098E70_func_800A6220(s32);
+s32 gameSetScreenFadeState_func_800A6220(s32);
 void func_80098E8C_func_800A6220();
 void func_800A2180_func_800A6220(s32, s32, s32, s32);
 void func_800A561C_func_800A6220(void);
 void gameClearSpriteQueue_func_800A6220();
 void gameLoadFontChunk_func_800A6220(void);
-void func_80122300_func_800A6220(void);
+void gameHeapReset_func_800A6220(void);
 s32 gameWaitFrames_func_800A6424();
 void func_80098A80_func_800A6424();
 void func_80098E8C_func_800A6424();
-void func_80099650_func_800A6424(s32);
+void gameFadeOutBlocking_func_800A6424(s32);
 void func_800A2180_func_800A6424(s32, s32, s32, s32);
 void func_800A561C_func_800A6424(void);
 void gameClearSpriteQueue_func_800A6424();
 void gameLoadFontChunk_func_800A6424(void);
 void gameUnloadFontChunk_func_800A6424(void);
-void func_80122300_func_800A6424(void);
+void gameHeapReset_func_800A6424(void);
 
 /* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
    shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
@@ -63,7 +63,7 @@ int func_800A5BBC(int arg0, int arg1, int arg2, int arg3, int arg4) {
     gameClearSpriteQueue_func_800A5BBC();
     func_80098E8C_func_800A5BBC();
     gameWaitFrames_func_800A5BBC(1);
-    func_80122300_func_800A5BBC();
+    gameHeapReset_func_800A5BBC();
     return 0;
 }
 
@@ -121,7 +121,7 @@ void func_800A5D14(void) {
     start = (int) D_4D0370;
     size = D_4F0420 - D_4D0370;
     gameTilemapLayerInit_func_800A5D14(&D_8016B340, gameLzDecompress_func_800A5D14((void *) start, 0, size), 0, 0, 0, 0, 0, 0, 0x400, 0x400);
-    D_8016B4D8 = func_80122324_func_800A5D14(0x14);
+    D_8016B4D8 = gameMalloc_func_800A5D14(0x14);
     start = (int) D_89DEE0;
     size = D_8A41E0 - D_89DEE0;
     gameTilemapLayerInit_func_800A5D14(D_8016B4D8, gameLzDecompress_func_800A5D14((void *) start, 0, size), 0, 0, 0, 0, 0, 0, 0x400, 0x400);
@@ -163,21 +163,21 @@ s32 func_800A6220(s32 arg0, s32 arg1, s32 arg2, void (*arg3)(void), s32 (*arg4)(
     (*((u8*)((char*)(&D_8016B4B8)+0x2))) = arg2;
     id = arg0 + 0x258;
     func_800A2180_func_800A6220(id, 6, 1, 0);
-    id = func_80098E70_func_800A6220(1);
+    id = gameSetScreenFadeState_func_800A6220(1);
     D_8012A084 = 1;
     D_8016B458 |= 2;
     gameLoadFontChunk_func_800A6220();
     if (arg0 >= 9 && arg0 < 0x14) D_802082BC = 1;
     D_802082A4 = 1;
-    (D_80122450.unk2) = 0x4000;
-    (D_80122450.unk4) = 0;
-    (D_80122450.unk6) = 0;
-    (D_80122450.unk8) = 0x140;
-    (D_80122450.unkA) = 0xF0;
-    (D_80122450.unkC) = (D_80122450.unkD) = (D_80122450.unkE) = 0;
-    (*((u16*)((char*)(&D_80122450)))) = 3;
-    (D_80122450.unkF) = 0;
-    while ((D_80122450.unkF) < 0x80) { gameWaitFrames_func_800A6220(1); (D_80122450.unkF) += 0xC; }
+    (gameScreenOverlay.flags) = 0x4000;
+    (gameScreenOverlay.x) = 0;
+    (gameScreenOverlay.y) = 0;
+    (gameScreenOverlay.width) = 0x140;
+    (gameScreenOverlay.height) = 0xF0;
+    (gameScreenOverlay.red) = (gameScreenOverlay.green) = (gameScreenOverlay.blue) = 0;
+    (*((u16*)((char*)(&gameScreenOverlay)))) = 3;
+    (gameScreenOverlay.alpha) = 0;
+    while ((gameScreenOverlay.alpha) < 0x80) { gameWaitFrames_func_800A6220(1); (gameScreenOverlay.alpha) += 0xC; }
     if (arg3 != 0) arg3();
     while (1) {
         gameWaitFrames_func_800A6220(1);
@@ -185,15 +185,15 @@ s32 func_800A6220(s32 arg0, s32 arg1, s32 arg2, void (*arg3)(void), s32 (*arg4)(
         if (ret != 0) break;
         func_800A561C_func_800A6220();
     }
-    (*((u16*)((char*)(&D_80122450)))) = 1;
-    while ((D_80122450.unkF) < 0xF0) { gameWaitFrames_func_800A6220(1); (D_80122450.unkF) += 0xC; }
+    (*((u16*)((char*)(&gameScreenOverlay)))) = 1;
+    while ((gameScreenOverlay.alpha) < 0xF0) { gameWaitFrames_func_800A6220(1); (gameScreenOverlay.alpha) += 0xC; }
     D_8012A084 = 0;
     func_80098A80_func_800A6220(0, 0);
     gameClearSpriteQueue_func_800A6220();
     D_802082A4 = D_802082BC = D_802082C0 = D_8013FA24 = 0;
     func_80098E8C_func_800A6220();
     gameWaitFrames_func_800A6220(1);
-    func_80122300_func_800A6220();
+    gameHeapReset_func_800A6220();
     return 0;
 }
 
@@ -233,7 +233,7 @@ s32 func_800A6424(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void (*arg4)(), s32 (*
         func_800A561C_func_800A6424();
     }
     gameUnloadFontChunk_func_800A6424();
-    func_80099650_func_800A6424(0x11);
+    gameFadeOutBlocking_func_800A6424(0x11);
     func_80098E8C_func_800A6424();
     if (arg3 != 0) {
         D_8016B4B8[0] = 0x11;
@@ -256,7 +256,7 @@ s32 func_800A6424(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void (*arg4)(), s32 (*
             }
             func_800A561C_func_800A6424();
         }
-        func_80099650_func_800A6424(0x11);
+        gameFadeOutBlocking_func_800A6424(0x11);
     }
     D_8012A084 = 0;
     func_80098A80_func_800A6424(0, 0);
@@ -264,6 +264,6 @@ s32 func_800A6424(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void (*arg4)(), s32 (*
     D_802082A4 = D_802082BC = D_802082C0 = 0;
     func_80098E8C_func_800A6424();
     gameWaitFrames_func_800A6424(1);
-    func_80122300_func_800A6424();
+    gameHeapReset_func_800A6424();
     return 0;
 }

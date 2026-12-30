@@ -2,7 +2,7 @@ typedef int s32;
 typedef unsigned char u8;
 extern s32 D_8035E148;
 extern s32 D_802082A4;
-extern void func_80099650(s32);
+extern void gameFadeOutBlocking(s32);
 extern void gameUnloadFontChunk(void);
 extern void gameClearSpriteQueue(void);
 extern void func_80098A80(s32, s32);
@@ -16,13 +16,13 @@ extern void func_800CB6A0(s32, u8 *);
 extern void func_8033E340(s32, s32, s32);
 extern void func_8033E3B8(s32, s32, s32, s32);
 extern void func_8033CEEC(s32, s32, s32);
-extern void func_800995AC(s32, s32);
+extern void gameFadeInBlocking(s32, s32);
 extern void func_8033E4D8(s32, s32, s32, s32);
 void func_8033D6D4(s32 a0, s32 a1, s32 a2)
 {
     u8 buf[24];
     D_8035E148 = a2;
-    func_80099650(0x30);
+    gameFadeOutBlocking(0x30);
     D_802082A4 = 0;
     gameUnloadFontChunk();
     gameClearSpriteQueue();
@@ -38,6 +38,6 @@ void func_8033D6D4(s32 a0, s32 a1, s32 a2)
     func_8033E3B8(0x1B, 5, a2, a1);
     func_8033CEEC(a0, 0xE, 8);
     D_802082A4 = 1;
-    func_800995AC(1, 0x30);
+    gameFadeInBlocking(1, 0x30);
     func_8033E4D8(a0, 3, 0xF, 2);
 }

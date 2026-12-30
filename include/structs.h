@@ -8,7 +8,7 @@
 #define FD_STRUCTS_H
 #include "types.h"
 
-/* libultra display-list command; D_801696C8 is Gfx* (w0/w1 in matched code) */
+/* libultra display-list command; gameGfxPtr is Gfx* (w0/w1 in matched code) */
 typedef struct Gfx { s32 w0; s32 w1; } Gfx;
 
 /* libultra message queue (wave184): field offsets proven by
@@ -1144,7 +1144,7 @@ typedef struct Struct_8020FE80 {
 
 /* ==== per-global partial structs (single anchor, >=2 fields) ==== */
 
-/* D_80122450: 112 field obs, 9 offset conflicts */
+/* gameScreenOverlay: 112 field obs, 9 offset conflicts */
 typedef struct Struct_D_80122450 {
     s16 unk0;                         /* +0x0 */ /* 12 obs, alt: u16 */
     s16 unk2;                         /* +0x2 */ /* 12 obs, alt: u16 */
@@ -1157,6 +1157,20 @@ typedef struct Struct_D_80122450 {
     u8 unkE;                          /* +0xE */ /* 12 obs, alt: char */
     u8 unkF;                          /* +0xF */ /* 12 obs */
 } Struct_D_80122450; /* emitted size 0x10, lower bound only */
+/* gameScreenOverlay view (wave194): the generic Struct_D_80122450
+   stays for unrelated borrowers (script records). */
+typedef struct ScreenOverlay {
+    s16 mode;                         /* +0x0 */
+    s16 flags;                        /* +0x2 */
+    s16 x;                            /* +0x4 */
+    s16 y;                            /* +0x6 */
+    s16 width;                        /* +0x8 */
+    s16 height;                       /* +0xA */
+    u8 red;                           /* +0xC */
+    u8 green;                         /* +0xD */
+    u8 blue;                          /* +0xE */
+    u8 alpha;                         /* +0xF */
+} ScreenOverlay;
 
 /* D_801224CC: 4 field obs, 0 offset conflicts */
 typedef struct Struct_D_801224CC {
@@ -1637,7 +1651,7 @@ typedef struct Struct_D_8013FD08 {
     f32 unk8;                         /* +0x8 */ /* 1 obs */
 } Struct_D_8013FD08; /* emitted size 0xC, lower bound only */
 
-/* D_801696C8: 18 field obs, 2 offset conflicts */
+/* gameGfxPtr: 18 field obs, 2 offset conflicts */
 typedef struct Struct_D_801696C8 {
     s32 unk0;                         /* +0x0 */ /* 9 obs, alt: u32 */
     s32 unk4;                         /* +0x4 */ /* 9 obs, alt: u32 */

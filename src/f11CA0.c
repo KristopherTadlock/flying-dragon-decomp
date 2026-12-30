@@ -8,7 +8,7 @@ s32 func_8009B2A4_func_800A7324();
 void func_800C0258_func_800A7324(void);
 void func_800C027C_func_800A7324(void);
 void func_800F9E58_func_800A7324(void);
-void func_800995AC_func_800A73C0(s32, s32);
+void gameFadeInBlocking_func_800A73C0(s32, s32);
 void func_800DC350_func_800A73C0();
 void func_800FF440_func_800A73C0(void);
 s32 func_800F8840_func_800A75F4(void);
@@ -23,7 +23,7 @@ void func_80099728_func_800A8BB8(s32);
 void func_800DC350_func_800A8BB8();
 void func_800FF440_func_800A8BB8(void);
 void func_800FFA98_func_800A8BB8(void);
-s32 func_8009ACB8_func_800A8E98(void);
+s32 gameCancelScreenFade_func_800A8E98(void);
 void func_800B2120_func_800A8E98(Struct_801224C0*);
 void func_800B223C_func_800A8E98(Struct_801224C0*);
 void func_800A9104_func_800A8FE4(void);
@@ -37,7 +37,7 @@ void func_800A1CF4_func_800A9384();
 s32 gameWaitFrames_func_800A9630();
 void func_80098A80_func_800A9630();
 s32 gameRand_func_800A9630(void);
-s32 func_80098E70_func_800A9630(s32);
+s32 gameSetScreenFadeState_func_800A9630(s32);
 void func_80098E8C_func_800A9630();
 void gameSetVideoMode_func_800A9630(s32, s32, f32, f32);
 void func_800A2180_func_800A9630(s32, s32, s32, s32);
@@ -219,7 +219,7 @@ void func_800A73C0_func_800A73C0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (arg3 != 0) {
         func_800FF440_func_800A73C0();
         func_800FF440_func_800A73C0();
-        func_800995AC_func_800A73C0(0, 0xC);
+        gameFadeInBlocking_func_800A73C0(0, 0xC);
     }
     var = 0;
     while (1) {
@@ -440,25 +440,25 @@ void func_800A8BB8(void) {
     func_80099728_func_800A8BB8(gameRand_func_800A8BB8() % 5);
     func_800FF440_func_800A8BB8();
     func_800FFA98_func_800A8BB8();
-    D_80122460 = -1;
-    (*((u16*)&(D_80122450.unk2))) = 0;
-    (*((u16*)&(D_80122450.unk4))) = 0;
-    (*((u16*)&(D_80122450.unk6))) = 0;
-    (*((u16*)&(D_80122450.unk8))) = 0x140;
-    (*((u16*)&(D_80122450.unkA))) = 0xF0;
-    D_80122450.unkC = D_80122450.unkD = D_80122450.unkE = 0;
-    D_80122450.unkF = 0xFF;
-    (*((u16*)&(D_80122450.unk0))) = 0xFF;
-    D_8012312C = 0;
+    gameScreenFadeMode = -1;
+    (*((u16*)&(gameScreenOverlay.flags))) = 0;
+    (*((u16*)&(gameScreenOverlay.x))) = 0;
+    (*((u16*)&(gameScreenOverlay.y))) = 0;
+    (*((u16*)&(gameScreenOverlay.width))) = 0x140;
+    (*((u16*)&(gameScreenOverlay.height))) = 0xF0;
+    gameScreenOverlay.red = gameScreenOverlay.green = gameScreenOverlay.blue = 0;
+    gameScreenOverlay.alpha = 0xFF;
+    (*((u16*)&(gameScreenOverlay.mode))) = 0xFF;
+    gameScreenFadeState = 0;
     v = 0xFF;
     while (1) {
         if (v < 0xD) {
             v = 0;
-            (*((u16*)&(D_80122450.unk0))) = 0;
-            D_80122460 = 0;
+            (*((u16*)&(gameScreenOverlay.mode))) = 0;
+            gameScreenFadeMode = 0;
         } else {
             v -= 0xC;
-            D_80122450.unkF = v;
+            gameScreenOverlay.alpha = v;
         }
         if (v >= 0xC4) {
             gameWaitFrames_func_800A8BB8(1);
@@ -562,7 +562,7 @@ void func_800A8E98(void) {
     D_8020C2D0 = 0;
     D_8020C2D4 = 0;
     D_8020C050 = 0;
-    func_8009ACB8_func_800A8E98();
+    gameCancelScreenFade_func_800A8E98();
     for (i = 0; i < 2; i++) {
         Struct_801224C0 *p;
         p = &D_801224C0[i];
@@ -755,7 +755,7 @@ void func_800A9384(void) {
  * latter two by copying +0x28, as in the asm), stores arg1 at
  * D_8020B784 + idx*0x45C, saves and sets -1 in the other fighter's
  * first word, sets D_8013F96C=1, runs func_800FF440/func_800FFA98/
- * func_80098E70(0), then loops {func_800FF440; func_800FFA98;
+ * gameSetScreenFadeState(0), then loops {func_800FF440; func_800FFA98;
  * func_800DC350(idx, idx)} until the object at D_8020AD5C reports
  * done -- its +0x17C word is -1, or equals its +0x188 s16 masked
  * with 0x7FFF, or (after func_800B5A34(idx)) gamePadPressed has either
@@ -787,7 +787,7 @@ void func_800A9470(s32 idx, s16 arg1) {
     D_8013F96C = 1;
     func_800FF440();
     func_800FFA98();
-    func_80098E70(0);
+    gameSetScreenFadeState(0);
     for (;;) {
         func_800FF440();
         func_800FFA98();
@@ -872,7 +872,7 @@ void func_800A9630(s32 arg0) {
     gameLoadSequence_func_800A9630(0x36);
     gameWaitFrames_func_800A9630(1);
     gameStartLoadedSequence_func_800A9630();
-    func_80098E70_func_800A9630(1);
+    gameSetScreenFadeState_func_800A9630(1);
 }
 
 /* Converted wave171 w6 pilot: local typedefs/externs replaced by

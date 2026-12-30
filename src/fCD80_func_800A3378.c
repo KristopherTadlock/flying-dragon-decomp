@@ -2,10 +2,10 @@
 #include "structs.h"
 #include "globals.h"
 #include "prototypes.h"
-s32 func_80098E70_func_800A3378(s32);
+s32 gameSetScreenFadeState_func_800A3378(s32);
 void func_80098E8C_func_800A3378();
-void func_800995AC_func_800A3378(s32, s32);
-void func_80099650_func_800A3378(s32);
+void gameFadeInBlocking_func_800A3378(s32, s32);
+void gameFadeOutBlocking_func_800A3378(s32);
 void func_800A3F98_func_800A3378(void);
 void func_800A4044_func_800A3378(s32);
 void func_800A5D14_func_800A3378(void);
@@ -37,19 +37,19 @@ void func_800A3378(void) {
         func_80098E8C_func_800A3378();
         break;
     case 1:
-        func_80098E70_func_800A3378(1);
+        gameSetScreenFadeState_func_800A3378(1);
         break;
     case 2:
         if (a1 == 0) {
             a1 = 0xC;
         }
-        func_800995AC_func_800A3378(1, a1);
+        gameFadeInBlocking_func_800A3378(1, a1);
         break;
     case 3:
         if (a1 == 0) {
             a1 = 0xC;
         }
-        func_80099650_func_800A3378(a1);
+        gameFadeOutBlocking_func_800A3378(a1);
         break;
     case 4:
         func_800A3F98_func_800A3378();
@@ -61,19 +61,19 @@ void func_800A3378(void) {
         func_800A4044_func_800A3378(a1);
         break;
     case 6:
-        D_80122450.unk2 = 0x4000;
-        D_80122450.unk4 = 0;
-        D_80122450.unk6 = 0;
-        D_80122450.unk8 = 0x140;
-        D_80122450.unkA = 0xF0;
-        D_80122450.unkC = D_80122450.unkD = D_80122450.unkE = 0;
-        D_80122450.unkF = 0xB2;
-        D_80122450.unk0 = 1;
-        func_80098E70_func_800A3378(1);
+        gameScreenOverlay.flags = 0x4000;
+        gameScreenOverlay.x = 0;
+        gameScreenOverlay.y = 0;
+        gameScreenOverlay.width = 0x140;
+        gameScreenOverlay.height = 0xF0;
+        gameScreenOverlay.red = gameScreenOverlay.green = gameScreenOverlay.blue = 0;
+        gameScreenOverlay.alpha = 0xB2;
+        gameScreenOverlay.mode = 1;
+        gameSetScreenFadeState_func_800A3378(1);
         break;
     case 7:
         func_800A5D14_func_800A3378();
-        func_80098E70_func_800A3378(1);
+        gameSetScreenFadeState_func_800A3378(1);
         break;
     }
 }

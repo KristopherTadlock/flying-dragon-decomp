@@ -10,7 +10,7 @@ extern A *D_80375D44;
 extern A *D_80375D48[];
 extern s32 D_80373998[][2];
 s32 gameLoadOv0LayerChunk(s32, void *);
-void *func_80122324(s32);
+void *gameMalloc(s32);
 s32 gameLzDecompress(s32, s32, s32);
 void gameLoadOv0CellmapLayers(void) {
     s32 i;
@@ -23,12 +23,12 @@ void gameLoadOv0CellmapLayers(void) {
     D_80375CF8.desc->tile_w = 0x10;
     D_80375CF8.desc->tile_h = 0x10;
     for (i = 0; i < 8; i++) {
-        a = func_80122324(0x14);
-        b = func_80122324(0x18);
+        a = gameMalloc(0x14);
+        b = gameMalloc(0x18);
         *a = D_80375CF8;
         *b = *D_80375CF8.desc;
         a->desc = b;
-        a->desc->cells = func_80122324(0x258);
+        a->desc->cells = gameMalloc(0x258);
         gameLzDecompress(D_80373998[i][0] | 0, (s32)a->desc->cells, D_80373998[i][1] - D_80373998[i][0]);
         D_80375D28[i] = a;
         if (i != 7) {

@@ -151,7 +151,7 @@ extern s32 D_8035A900_func_80340654[];
 extern char D_8016B170_func_80340654[];
 extern char D_8035A7B8_func_80340654[];
 extern s32 D_802082A4_func_80340654;
-extern void func_80099650_func_80340654(s32);
+extern void gameFadeOutBlocking_func_80340654(s32);
 extern void gameClearSpriteQueue_func_80340654(void);
 extern void func_80098A80_func_80340654(s32, s32);
 extern void func_8033B734_func_80340654(s32);
@@ -159,10 +159,10 @@ extern void gameWaitFrames_func_80340654(s32);
 extern void func_800A0BC8_func_80340654(void);
 extern void func_803405D8_func_80340654(void);
 extern void func_80344220_func_80340654(char *, s32, s32, s32, s32, char *);
-extern void func_800995AC_func_80340654(s32, s32);
+extern void gameFadeInBlocking_func_80340654(s32, s32);
 void func_80340654(void) {
     s32 i;
-    func_80099650_func_80340654(0xC);
+    gameFadeOutBlocking_func_80340654(0xC);
     gameClearSpriteQueue_func_80340654();
     func_80098A80_func_80340654(0, 0);
     for (i = 0; i < 0x40; i++) {
@@ -175,7 +175,7 @@ void func_80340654(void) {
     func_803405D8_func_80340654();
     func_80344220_func_80340654(D_8016B170_func_80340654, 0xD, 9, 6, 4, D_8035A7B8_func_80340654);
     D_802082A4_func_80340654 = 1;
-    func_800995AC_func_80340654(1, 0xC);
+    gameFadeInBlocking_func_80340654(1, 0xC);
 }
 
 

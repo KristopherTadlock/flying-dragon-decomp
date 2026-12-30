@@ -29,19 +29,19 @@ void func_800A3378(void) {
         func_80098E8C();
         break;
     case 1:
-        func_80098E70(1);
+        gameSetScreenFadeState(1);
         break;
     case 2:
         if (a1 == 0) {
             a1 = 0xC;
         }
-        func_800995AC(1, a1);
+        gameFadeInBlocking(1, a1);
         break;
     case 3:
         if (a1 == 0) {
             a1 = 0xC;
         }
-        func_80099650(a1);
+        gameFadeOutBlocking(a1);
         break;
     case 4:
         func_800A3F98();
@@ -53,19 +53,19 @@ void func_800A3378(void) {
         func_800A4044(a1);
         break;
     case 6:
-        D_80122450.unk2 = 0x4000;
-        D_80122450.unk4 = 0;
-        D_80122450.unk6 = 0;
-        D_80122450.unk8 = 0x140;
-        D_80122450.unkA = 0xF0;
-        D_80122450.unkC = D_80122450.unkD = D_80122450.unkE = 0;
-        D_80122450.unkF = 0xB2;
-        D_80122450.unk0 = 1;
-        func_80098E70(1);
+        gameScreenOverlay.flags = 0x4000;
+        gameScreenOverlay.x = 0;
+        gameScreenOverlay.y = 0;
+        gameScreenOverlay.width = 0x140;
+        gameScreenOverlay.height = 0xF0;
+        gameScreenOverlay.red = gameScreenOverlay.green = gameScreenOverlay.blue = 0;
+        gameScreenOverlay.alpha = 0xB2;
+        gameScreenOverlay.mode = 1;
+        gameSetScreenFadeState(1);
         break;
     case 7:
         func_800A5D14();
-        func_80098E70(1);
+        gameSetScreenFadeState(1);
         break;
     }
 }

@@ -8,22 +8,22 @@
 
 void func_800A3F98(void) {
     s32 i;
-    D_80122450.unk0 = 0xFF;
-    D_80122450.unk2 = 0;
-    D_80122450.unk4 = 0;
-    D_80122450.unk6 = 0;
-    D_80122450.unk8 = 0x140;
-    D_80122450.unkA = 0xF0;
-    D_80122450.unkC = D_80122450.unkD = D_80122450.unkE = D_80122450.unkF = 0;
+    gameScreenOverlay.mode = 0xFF;
+    gameScreenOverlay.flags = 0;
+    gameScreenOverlay.x = 0;
+    gameScreenOverlay.y = 0;
+    gameScreenOverlay.width = 0x140;
+    gameScreenOverlay.height = 0xF0;
+    gameScreenOverlay.red = gameScreenOverlay.green = gameScreenOverlay.blue = gameScreenOverlay.alpha = 0;
     i = 0;
     do {
-        D_80122450.unkC = D_80122450.unkD = D_80122450.unkE = D_80122450.unkF = i;
+        gameScreenOverlay.red = gameScreenOverlay.green = gameScreenOverlay.blue = gameScreenOverlay.alpha = i;
         gameWaitFrames(0);
         i += 0x40;
         if (i < 0xC0) continue;
         break;
     } while (1);
-    D_80122450.unkC = D_80122450.unkD = D_80122450.unkE = D_80122450.unkF = 0xFF;
+    gameScreenOverlay.red = gameScreenOverlay.green = gameScreenOverlay.blue = gameScreenOverlay.alpha = 0xFF;
     gameWaitFrames(0);
-    D_80122450.unk0 = 0;
+    gameScreenOverlay.mode = 0;
 }

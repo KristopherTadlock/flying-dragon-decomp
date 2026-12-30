@@ -23,7 +23,7 @@ void func_800F40A0(void) {
                         func_800972F4();
                         D_8020C2D0 = 1;
                     } else {
-                        func_8009A904(0x1E, D_8020C2D8);
+                        gameStartFadeFromColor(0x1E, D_8020C2D8);
                         D_8020C2D0 = 0x1E;
                     }
                 }

@@ -1,17 +1,17 @@
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef float f32;
 struct Words { s32 w[8]; };
 #define NULL ((void*)0)
-s32 func_80098E70();
+s32 gameSetScreenFadeState();
 s32 func_8009B2A4();
 s32 func_800A1CF4();
 s32 func_800AA2E0();
 u32 func_800AADE4();
 s32 func_800AEC04();
-s32 func_80122324();
-s32 func_801223E8();
+s32 gameMalloc();
+s32 gameFree();
 s32 func_80368DFC();
 s32 func_8036AE5C();
-extern s32 D_8012312C;
+extern s32 gameScreenFadeState;
 extern u8 D_80129580[];
 extern u8 D_80181DF8[];
 extern u8 D_80181E00[];
@@ -33,13 +33,13 @@ s32 func_8036AF7C(s32 arg0, u8 *arg1, s32 arg2) {
     s32 tmp;
     s32 i;
     u32 choice;
-    saved = D_8012312C;
+    saved = gameScreenFadeState;
     (*(s32 *)(D_80181DF8 + 0x0)) = arg0;
     *(struct Words *)D_80181E00 = *(struct Words *)D_80129580;
     ctl[0] = (arg0 * 0x14) + D_80182000; next = arg0 + 1; loop:
     func_800AA2E0(next);
     if ((*(u16 *)(ctl[0] + 0x4)) == 0) {
-        func_80098E70(saved);
+        gameSetScreenFadeState(saved);
         return 0;
     }
     type = (*(u16 *)(ctl[0] + 0x6));
@@ -70,7 +70,7 @@ s32 func_8036AF7C(s32 arg0, u8 *arg1, s32 arg2) {
         tmp = (s32) D_80375D90;
     mismatch2:
         func_8036AE5C(arg1, arg0);
-        func_80098E70(2);
+        gameSetScreenFadeState(2);
         if (func_800AEC04(0x270F, (u8 *) tmp, next) & 0x4000) {
             goto common;
         }
@@ -81,7 +81,7 @@ s32 func_8036AF7C(s32 arg0, u8 *arg1, s32 arg2) {
             tmp = (s32) D_80375D90;
             goto mismatch2;
         }
-        func_80098E70(2);
+        gameSetScreenFadeState(2);
         func_800AEC04(arg0 == 0 ? 0x22 : 0x2A, 0, 0);
         goto common;
     case 2:
@@ -89,21 +89,21 @@ s32 func_8036AF7C(s32 arg0, u8 *arg1, s32 arg2) {
             goto check;
         }
         tmp = (arg0 * 0x64) + 0x65;
-        func_80098E70(2);
+        gameSetScreenFadeState(2);
         func_800AEC04(tmp, 0, 0);
         goto common;
     case 4:
         tmp = (arg0 * 0x64) + 0x66;
-        func_80098E70(2);
+        gameSetScreenFadeState(2);
         func_800AEC04(tmp, 0, 0);
         goto common;
     case 10:
-        func_80098E70(2);
+        gameSetScreenFadeState(2);
         func_80368DFC(arg0);
         goto common;
     case 5:
         tmp = (arg0 * 0x64) + 0x6B;
-        func_80098E70(2);
+        gameSetScreenFadeState(2);
         func_800AEC04(tmp, 0, 0);
         goto common;
     case 3:
@@ -113,16 +113,16 @@ s32 func_8036AF7C(s32 arg0, u8 *arg1, s32 arg2) {
     case 9:
     default:
         tmp = (arg0 * 0x64) + 0x6C;
-        func_80098E70(2);
+        gameSetScreenFadeState(2);
         func_800AEC04(tmp, 0, 0);
         goto common;
     }
 common:
-    func_80098E70(2);
+    gameSetScreenFadeState(2);
     if (func_800AEC04(arg0 == 0 ? 0xC : 0x14, 0, 0) == 0) {
         goto loop;
     }
-    func_80098E70(saved);
+    gameSetScreenFadeState(saved);
     return 0;
 success:
     func_800AADE4(4, D_80181DF8);
@@ -132,9 +132,9 @@ success:
     }
     (*(s32 *)(D_80181DF8 + 0x34)) = 0;
     (*(s32 *)(D_80181DF8 + 0x38)) = (*(s32 *)(D_80129580 + 0x0));
-    (*(s32 *)(D_80181DF8 + 0x3C)) = func_80122324((*(s32 *)(D_80129580 + 0x0)));
+    (*(s32 *)(D_80181DF8 + 0x3C)) = gameMalloc((*(s32 *)(D_80129580 + 0x0)));
     func_800AADE4(8, D_80181DF8);
-    func_801223E8((*(s32 *)(D_80181DF8 + 0x3C)));
+    gameFree((*(s32 *)(D_80181DF8 + 0x3C)));
     if ((*(s32 *)(D_80181DF8 + 0x30)) != 0) {
         tmp = (arg0 * 0x64) + 0x6B;
         goto error;
@@ -145,7 +145,7 @@ success:
     (*(s32 *)(D_80215BA8 + 0x8)) = (*(s32 *)(D_80181DF8 + 0x3C));
     if (func_8009B2A4(5, D_80215BA8) == 0) {
         tmp = (arg0 * 0x64) + 0x6D;
-        func_80098E70(2);
+        gameSetScreenFadeState(2);
         func_800AEC04(tmp, 0, 0);
         goto common;
     }
@@ -161,10 +161,10 @@ success:
     }
     *(s32 *)(D_8020FF28 + (arg0 * 4)) = 1;
     func_800A1CF4(D_8020FE80);
-    func_80098E70(saved);
+    gameSetScreenFadeState(saved);
     return 1;
 error:
-    func_80098E70(2);
+    gameSetScreenFadeState(2);
     func_800AEC04(tmp, 0, 0);
     goto common;
 }

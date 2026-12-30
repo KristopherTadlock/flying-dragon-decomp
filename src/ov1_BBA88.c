@@ -63,7 +63,7 @@ extern char D_8D7D10[];
 extern s32 D_8016B36C_func_803287F4;
 extern s32 D_8035EC14_func_803287F4;
 extern s32 D_802082A4_func_803287F4;
-void func_80099650_func_803287F4(s32);
+void gameFadeOutBlocking_func_803287F4(s32);
 void gameClearSpriteQueue_func_803287F4(void);
 void func_80098A80_func_803287F4(s32, s32);
 void gameWaitFrames_func_803287F4(s32);
@@ -73,13 +73,13 @@ void gameLzDecompress(char *, s32, s32);
 void func_80098E8C_func_803287F4(void);
 void func_803289C4_func_803287F4(void);
 void func_80328FEC_func_803287F4(void);
-void func_800995AC_func_803287F4(s32, s32);
+void gameFadeInBlocking_func_803287F4(s32, s32);
 void func_803292B8_func_803287F4(void);
-void func_80098E70_func_803287F4(s32);
+void gameSetScreenFadeState_func_803287F4(s32);
 void func_803287F4(s32 arg0) {
     if (arg0 == 0) {
         if (D_8035EB58_func_803287F4 == 2) {
-            func_80099650_func_803287F4(0x60);
+            gameFadeOutBlocking_func_803287F4(0x60);
             gameClearSpriteQueue_func_803287F4();
             func_80098A80_func_803287F4(0, 0);
             gameWaitFrames_func_803287F4(0);
@@ -107,14 +107,14 @@ void func_803287F4(s32 arg0) {
     if (D_8035EB58_func_803287F4 == 2) {
         if (arg0 != 2) {
             D_802082A4_func_803287F4 = 1;
-            func_800995AC_func_803287F4(1, 0x60);
+            gameFadeInBlocking_func_803287F4(1, 0x60);
         } else {
             func_803292B8_func_803287F4();
         }
     }
     if (arg0 == 1) {
         D_802082A4_func_803287F4 = 1;
-        func_80098E70_func_803287F4(0);
+        gameSetScreenFadeState_func_803287F4(0);
     }
 }
 

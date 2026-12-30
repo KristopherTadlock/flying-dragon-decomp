@@ -5,7 +5,7 @@
 #include "globals.h"
 #include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
-int func_800A4400(u8 a, int b) {
+int gameClampAddU8(u8 a, int b) {
     int t = a + b;
     int r = t;
     if (b >= 0) {

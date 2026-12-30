@@ -18,9 +18,9 @@ s32 func_800C1870(char *arg0, s32 arg1) {
     } else {
         switch ((*((s32*)((char*)(arg0))))) {
         case 0:
-            p = func_80122324(8);
+            p = gameMalloc(8);
             gamePlaySound(0x2A);
-            (*((s16**)((char*)(p)))) = func_800C09D0(0);
+            (*((s16**)((char*)(p)))) = gameInitOverlayRect(0);
             (*((s32*)((char*)(p)+0x4))) = func_800C0A68(3);
             (*((char**)((char*)(arg0)+0x14))) = p;
             r = (*((s16**)((char*)(p)))); *r = 3;

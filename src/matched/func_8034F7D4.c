@@ -2,7 +2,7 @@ typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef uns
 typedef struct { char pad[0x4000]; } W;
 s32 gameWaitFrames();
 s32 gameLzDecompress();
-s32 func_80098E70();
+s32 gameSetScreenFadeState();
 s32 func_80098E8C();
 s32 gamePlaySound();
 s32 func_800ADA54();
@@ -120,7 +120,7 @@ loop_1:
     gameDrawTextOrTiles(&gameTextLayer0, 0x22, 0x17, (loc.temp_s3->fB4 & 0xFFF) | 0xE000, 3, 0, 0);
     if (loc.a64 != 0) {
         loc.a64 = 0;
-        func_80098E70(0);
+        gameSetScreenFadeState(0);
     }
 loop_11:
     gameWaitFrames(0);

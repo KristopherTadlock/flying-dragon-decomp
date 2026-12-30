@@ -31,7 +31,7 @@ void gameDrawTextOrTiles(s32 a0, s32 a1, s32 a2, s32 a3, s32 arg4, s32 arg5, s32
         do {
             gameWaitFrames(1);
         } while (gameInterpretTextStream(a0, a1, a2, arg4, arg5, gameTextPaletteMask) == 0);
-        func_801223E8(gameTextStreamBase);
+        gameFree(gameTextStreamBase);
     } else if ((a3 & 0xF000) == 0xE000) {
         a3 &= 0x1FFF;
         gameDrawNumberTiles(a0, a1, a2, a3, arg4, arg5, arg6);

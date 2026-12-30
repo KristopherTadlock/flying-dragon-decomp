@@ -5,12 +5,12 @@ extern s32 gameTextLayer0;
 extern s32 gamePadPressed;
 extern s32 D_80357DA0[];
 extern void gameStopSequence(void);
-extern void func_80099650(s32);
+extern void gameFadeOutBlocking(s32);
 extern void func_800A0374(s32);
 extern void gameDrawTextOrTiles(s32 *, s32, s32, s32, s32, s32, s32);
 extern void func_80344B44(void);
 extern void func_8031EE1C(s32, s32);
-extern void func_800995AC(s32, s32);
+extern void gameFadeInBlocking(s32, s32);
 extern void gameWaitFrames(s32);
 extern void gamePlaySound(s32);
 extern void func_800ACA94(void);
@@ -18,7 +18,7 @@ extern void func_800ACA94(void);
 void func_80344978(void) {
     D_8035FB14 = 0;
     gameStopSequence();
-    func_80099650(0xC);
+    gameFadeOutBlocking(0xC);
     D_802082A4 = 0;
     func_800A0374(7);
     gameDrawTextOrTiles(&gameTextLayer0, 0xA, 0xF, 0x8082, 0, 0, 0);
@@ -30,7 +30,7 @@ void func_80344978(void) {
     func_80344B44();
     func_8031EE1C(0x13, 0);
     D_802082A4 = 1;
-    func_800995AC(1, 0xC);
+    gameFadeInBlocking(1, 0xC);
     while (1) {
         gameWaitFrames(1);
         func_80344B44();

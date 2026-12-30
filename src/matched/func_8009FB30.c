@@ -15,23 +15,23 @@ void func_8009FB30(void) {
     int i;
     guOrtho(&D_8016B250, 0.0f, 320.0f, 0.0f, 240.0f, -1.0f, 10.0f, 1.0f);
     guLookAt(&D_8016B290, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f);
-    g = D_801696C8++; g->w0 = 0x01030040; g->w1 = (int)&D_8016B250;
-    g = D_801696C8++; g->w0 = 0x01010040; g->w1 = (int)&D_8016B290;
+    g = gameGfxPtr++; g->w0 = 0x01030040; g->w1 = (int)&D_8016B250;
+    g = gameGfxPtr++; g->w0 = 0x01010040; g->w1 = (int)&D_8016B290;
     guMtxIdent(&D_8016B2D0);
-    g = D_801696C8++; g->w0 = 0x01020040; g->w1 = (int)&D_16B2D0;
-    g = D_801696C8++; g->w0 = 0x06000000; g->w1 = (int)&D_127658;
+    g = gameGfxPtr++; g->w0 = 0x01020040; g->w1 = (int)&D_16B2D0;
+    g = gameGfxPtr++; g->w0 = 0x06000000; g->w1 = (int)&D_127658;
     p = D_8016B218;
     i = 0;
     if (D_8016B24C > 0) {
         do {
-            g = D_801696C8++;
+            g = gameGfxPtr++;
             i += 2;
             p += 2;
             g->w0 = 0xB5000000;
             g->w1 = (((p[-2] * 2) & 0xFF) << 16) | (((p[-1] * 2) & 0xFF) << 8) | 2;
         } while (i < D_8016B24C);
     }
-    g = D_801696C8++;
+    g = gameGfxPtr++;
     g->w1 = 0;
     g->w0 = 0xE7000000;
 }

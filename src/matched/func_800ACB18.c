@@ -10,14 +10,14 @@
 void gameAllocSpritePools(s32 arg0, s32 arg1, s32 arg2) {
     if (arg0 != 0) {
         gameSpriteDescCapacity = arg0;
-        gameSpriteDescPool = func_80122324(arg0 * 0x18);
+        gameSpriteDescPool = gameMalloc(arg0 * 0x18);
     }
     if (arg1 != 0) {
         gameSpriteQueueCapacity = arg1;
-        gameSpriteQueue = func_80122324(arg1 * 0x18);
+        gameSpriteQueue = gameMalloc(arg1 * 0x18);
     }
     if (arg2 != 0) {
         D_801224C4 = arg2;
-        D_801224C0 = func_80122324(arg2 * 0x2D8);
+        D_801224C0 = gameMalloc(arg2 * 0x2D8);
     }
 }

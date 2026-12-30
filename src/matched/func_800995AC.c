@@ -8,25 +8,25 @@
 #include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
 
-void func_800995AC(int arg0, int arg1) {
+void gameFadeInBlocking(int arg0, int arg1) {
     int i;
-    D_80122450.unk2 = 0;
-    D_80122450.unk4 = 0;
-    D_80122450.unk6 = 0;
-    D_80122450.unk8 = gameScreenWidth;
-    D_80122450.unkA = gameScreenHeight;
-    (*((char*)&(D_80122450.unkC))) = 0;
-    (*((char*)&(D_80122450.unkD))) = 0;
-    (*((char*)&(D_80122450.unkE))) = 0;
-    D_80122450.unkF = 0xFF;
-    (*((u16*)&(D_80122450.unk0))) = 0xFF;
-    D_8012312C = arg0;
+    gameScreenOverlay.flags = 0;
+    gameScreenOverlay.x = 0;
+    gameScreenOverlay.y = 0;
+    gameScreenOverlay.width = gameScreenWidth;
+    gameScreenOverlay.height = gameScreenHeight;
+    (*((char*)&(gameScreenOverlay.red))) = 0;
+    (*((char*)&(gameScreenOverlay.green))) = 0;
+    (*((char*)&(gameScreenOverlay.blue))) = 0;
+    gameScreenOverlay.alpha = 0xFF;
+    (*((u16*)&(gameScreenOverlay.mode))) = 0xFF;
+    gameScreenFadeState = arg0;
     i = 0xFF;
     do {
-        D_80122450.unkF = i;
+        gameScreenOverlay.alpha = i;
         gameWaitFrames(1);
         i -= arg1;
     } while (i > 0);
-    (*((u16*)&(D_80122450.unk0))) = 0;
+    (*((u16*)&(gameScreenOverlay.mode))) = 0;
     gameWaitFrames(1);
 }

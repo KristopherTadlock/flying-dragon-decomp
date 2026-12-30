@@ -4,7 +4,7 @@ extern char gameTextLayer0[];
 extern char D_8035651C[];
 extern s32 D_8035AD0C;
 extern void func_8033B734(s32);
-extern void func_80099650(s32);
+extern void gameFadeOutBlocking(s32);
 extern void gameUnloadFontChunk(void);
 extern void gameClearSpriteQueue(void);
 extern void func_80098A80(s32, s32);
@@ -14,14 +14,14 @@ extern void gameDrawTextOrTiles(char *, s32, s32, s32, s32, s32, s32);
 extern void func_8033C7CC(s32);
 extern void func_8033BA70(char *, s32, s32);
 extern void func_8033B754(s32);
-extern void func_800995AC(s32, s32);
+extern void gameFadeInBlocking(s32, s32);
 void func_8033C6E8(s32 a0)
 {
     s32 i;
     for (i = 0; i < 0x40; i++) {
         func_8033B734(i);
     }
-    func_80099650(0x30);
+    gameFadeOutBlocking(0x30);
     D_802082A4 = 0;
     gameUnloadFontChunk();
     gameClearSpriteQueue();
@@ -33,5 +33,5 @@ void func_8033C6E8(s32 a0)
     func_8033BA70(D_8035651C, D_8035AD0C, 0);
     func_8033B754(0);
     D_802082A4 = 1;
-    func_800995AC(1, 0x30);
+    gameFadeInBlocking(1, 0x30);
 }

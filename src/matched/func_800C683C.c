@@ -21,11 +21,11 @@ void func_800C683C(void *a0) {
         return;
     }
     if ((*((void**)&D_8020A7D4)) == 0) {
-        (*((void**)&D_8020A7D4)) = func_80122324(0xAA0);
-        (*((Struct_D_801224CC**)&D_8020A7E0)) = func_80122324(0x268);
+        (*((void**)&D_8020A7D4)) = gameMalloc(0xAA0);
+        (*((Struct_D_801224CC**)&D_8020A7E0)) = gameMalloc(0x268);
         (*((Struct_D_801224CC**)&D_8020A7E4)) = (Struct_D_801224CC *)((char *)(*((Struct_D_801224CC**)&D_8020A7E0)) + 0x134);
-        (*((void**)&D_8020A7D0)) = func_80122324(0x270);
-        D_8020A7DC = func_80122324(0xFF0);
+        (*((void**)&D_8020A7D0)) = gameMalloc(0x270);
+        D_8020A7DC = gameMalloc(0xFF0);
         p = (Struct_D_801224CC *)(*((void**)&D_8020A7D4));
         for (i = 0; i < 0xAA; i++, p++) {
             (((u16*)((char*)(p)))[0]) = 0xFFFF;
@@ -37,9 +37,9 @@ void func_800C683C(void *a0) {
             (q->unk14) = func_8011E048();
             (((s16*)((char*)(q)))[0]) = 0;
         }
-        (*((void**)&D_8020A7EC)) = func_80122324(0x10);
-        (*((void**)&D_8020A7F0)) = func_80122324(0x10);
-        (*((void**)&D_8020A7F4)) = func_80122324(0x10);
+        (*((void**)&D_8020A7EC)) = gameMalloc(0x10);
+        (*((void**)&D_8020A7F0)) = gameMalloc(0x10);
+        (*((void**)&D_8020A7F4)) = gameMalloc(0x10);
         *(s32 *)(*((void**)&D_8020A7EC)) = *(s32 *)(*((void**)&D_8020A7F0)) = *(s32 *)(*((void**)&D_8020A7F4)) = 0;
         ((s32 *)(*((void**)&D_8020A7EC)))[1] = ((s32 *)(*((void**)&D_8020A7F0)))[1] = ((s32 *)(*((void**)&D_8020A7F4)))[1] = 0;
         func_800C8BE8();

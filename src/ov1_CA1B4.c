@@ -857,7 +857,7 @@ s32 func_8033B564(s32 a0, s32 a1, s32 a2) {
 
 
 extern u8 D_8020FE80_func_8033B638[];
-extern void func_80098E70_func_8033B638(s32);
+extern void gameSetScreenFadeState_func_8033B638(s32);
 extern void func_800AEC04_func_8033B638(s32, s32, s32);
 
 s32 func_8033B638(void) {
@@ -870,7 +870,7 @@ s32 func_8033B638(void) {
     }
     count = (count == 0x20) ? 0 : 1;
     if (count == 0) {
-        func_80098E70_func_8033B638(2);
+        gameSetScreenFadeState_func_8033B638(2);
         func_800AEC04_func_8033B638(0x132, 0, 0);
     }
     return count;
@@ -1081,7 +1081,7 @@ extern char gameTextLayer0_func_8033C6E8[];
 extern char D_8035651C_func_8033C6E8[];
 extern s32 D_8035AD0C_func_8033C6E8;
 extern void func_8033B734_func_8033C6E8(s32);
-extern void func_80099650_func_8033C6E8(s32);
+extern void gameFadeOutBlocking_func_8033C6E8(s32);
 extern void gameUnloadFontChunk_func_8033C6E8(void);
 extern void gameClearSpriteQueue_func_8033C6E8(void);
 extern void func_80098A80_func_8033C6E8(s32, s32);
@@ -1091,14 +1091,14 @@ extern void gameDrawTextOrTiles_func_8033C6E8(char *, s32, s32, s32, s32, s32, s
 extern void func_8033C7CC_func_8033C6E8(s32);
 extern void func_8033BA70_func_8033C6E8(char *, s32, s32);
 extern void func_8033B754_func_8033C6E8(s32);
-extern void func_800995AC_func_8033C6E8(s32, s32);
+extern void gameFadeInBlocking_func_8033C6E8(s32, s32);
 void func_8033C6E8(s32 a0)
 {
     s32 i;
     for (i = 0; i < 0x40; i++) {
         func_8033B734_func_8033C6E8(i);
     }
-    func_80099650_func_8033C6E8(0x30);
+    gameFadeOutBlocking_func_8033C6E8(0x30);
     D_802082A4_func_8033C6E8 = 0;
     gameUnloadFontChunk_func_8033C6E8();
     gameClearSpriteQueue_func_8033C6E8();
@@ -1110,7 +1110,7 @@ void func_8033C6E8(s32 a0)
     func_8033BA70_func_8033C6E8(D_8035651C_func_8033C6E8, D_8035AD0C_func_8033C6E8, 0);
     func_8033B754_func_8033C6E8(0);
     D_802082A4_func_8033C6E8 = 1;
-    func_800995AC_func_8033C6E8(1, 0x30);
+    gameFadeInBlocking_func_8033C6E8(1, 0x30);
 }
 
 
@@ -1341,7 +1341,7 @@ extern Entry_func_8033D544 D_8035AD78_func_8033D544[][100];
 extern s32 D_8035ACFC_func_8033D544;
 extern s32 D_8035E148_func_8033D544;
 extern s32 D_802082A4_func_8033D544;
-extern void func_80099650_func_8033D544(s32);
+extern void gameFadeOutBlocking_func_8033D544(s32);
 extern void gameUnloadFontChunk_func_8033D544(void);
 extern void gameClearSpriteQueue_func_8033D544(void);
 extern void func_80098A80_func_8033D544(s32, s32);
@@ -1356,7 +1356,7 @@ extern void func_8033E340_func_8033D544(s32, s32, s32);
 extern void func_8033E3B8_func_8033D544(s32, s32, s32, s32);
 extern void func_8033D094_func_8033D544(s32, s32, s32, s32);
 extern void func_8033CD0C_func_8033D544(s32);
-extern void func_800995AC_func_8033D544(s32, s32);
+extern void gameFadeInBlocking_func_8033D544(s32, s32);
 extern void func_8033D48C_func_8033D544(s32, s32, s32, s32);
 
 void func_8033D544(s32 arg0, s32 arg1) {
@@ -1370,7 +1370,7 @@ void func_8033D544(s32 arg0, s32 arg1) {
     } else {
         var = id;
     }
-    func_80099650_func_8033D544(0x30);
+    gameFadeOutBlocking_func_8033D544(0x30);
     D_802082A4_func_8033D544 = 0;
     gameUnloadFontChunk_func_8033D544();
     gameClearSpriteQueue_func_8033D544();
@@ -1387,7 +1387,7 @@ void func_8033D544(s32 arg0, s32 arg1) {
     func_8033D094_func_8033D544(id, 0xE, 8, arg1);
     func_8033CD0C_func_8033D544(arg0);
     D_802082A4_func_8033D544 = 1;
-    func_800995AC_func_8033D544(1, 0x30);
+    gameFadeInBlocking_func_8033D544(1, 0x30);
     func_8033D48C_func_8033D544(id, 3, 0xF, arg1);
 }
 
@@ -1395,7 +1395,7 @@ void func_8033D544(s32 arg0, s32 arg1) {
 
 extern s32 D_8035E148_func_8033D6D4;
 extern s32 D_802082A4_func_8033D6D4;
-extern void func_80099650_func_8033D6D4(s32);
+extern void gameFadeOutBlocking_func_8033D6D4(s32);
 extern void gameUnloadFontChunk_func_8033D6D4(void);
 extern void gameClearSpriteQueue_func_8033D6D4(void);
 extern void func_80098A80_func_8033D6D4(s32, s32);
@@ -1409,13 +1409,13 @@ extern void func_800CB6A0_func_8033D6D4(s32, u8 *);
 extern void func_8033E340_func_8033D6D4(s32, s32, s32);
 extern void func_8033E3B8_func_8033D6D4(s32, s32, s32, s32);
 extern void func_8033CEEC_func_8033D6D4(s32, s32, s32);
-extern void func_800995AC_func_8033D6D4(s32, s32);
+extern void gameFadeInBlocking_func_8033D6D4(s32, s32);
 extern void func_8033E4D8_func_8033D6D4(s32, s32, s32, s32);
 void func_8033D6D4(s32 a0, s32 a1, s32 a2)
 {
     u8 buf[24];
     D_8035E148_func_8033D6D4 = a2;
-    func_80099650_func_8033D6D4(0x30);
+    gameFadeOutBlocking_func_8033D6D4(0x30);
     D_802082A4_func_8033D6D4 = 0;
     gameUnloadFontChunk_func_8033D6D4();
     gameClearSpriteQueue_func_8033D6D4();
@@ -1431,7 +1431,7 @@ void func_8033D6D4(s32 a0, s32 a1, s32 a2)
     func_8033E3B8_func_8033D6D4(0x1B, 5, a2, a1);
     func_8033CEEC_func_8033D6D4(a0, 0xE, 8);
     D_802082A4_func_8033D6D4 = 1;
-    func_800995AC_func_8033D6D4(1, 0x30);
+    gameFadeInBlocking_func_8033D6D4(1, 0x30);
     func_8033E4D8_func_8033D6D4(a0, 3, 0xF, 2);
 }
 
@@ -1495,8 +1495,8 @@ void func_8033D8C4(void) {
 extern s32 D_802082A4_func_8033D930;
 extern s32 D_8035E148_func_8033D930;
 void gameWaitFrames_func_8033D930(s32);
-void func_800995AC_func_8033D930(s32, s32);
-void func_80099650_func_8033D930(s32);
+void gameFadeInBlocking_func_8033D930(s32, s32);
+void gameFadeOutBlocking_func_8033D930(s32);
 void func_80098A80_func_8033D930(s32, s32);
 void func_800A0374_func_8033D930(s32);
 void gameClearSpriteQueue_func_8033D930(void);
@@ -1512,7 +1512,7 @@ void func_8033E3B8_func_8033D930(s32, s32, s32, s32);
 void func_8033E4D8_func_8033D930(s32, s32, s32, s32);
 void func_8033D930(s32 arg0, s32 arg1) {
     u8 buf[0x18];
-    func_80099650_func_8033D930(0x30);
+    gameFadeOutBlocking_func_8033D930(0x30);
     D_802082A4_func_8033D930 = 0;
     gameUnloadFontChunk_func_8033D930();
     gameClearSpriteQueue_func_8033D930();
@@ -1528,6 +1528,6 @@ void func_8033D930(s32 arg0, s32 arg1) {
     func_8033E3B8_func_8033D930(0x1B, 5, 0, 0xFF);
     func_8033CEEC_func_8033D930(arg0, 0xE, 8);
     D_802082A4_func_8033D930 = 1;
-    func_800995AC_func_8033D930(1, 0x30);
+    gameFadeInBlocking_func_8033D930(1, 0x30);
     func_8033E4D8_func_8033D930(arg1, 3, 0xF, 7);
 }

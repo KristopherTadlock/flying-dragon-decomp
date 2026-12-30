@@ -13,7 +13,7 @@ s32 osRecvMesg_func_8009C174(Struct_D_80129F40*,s32*,s32);
 void func_8009BCD0(void) {
     D_80146E04 = 2;
     D_80146E06 = 4;
-    D_8012312C = -1;
+    gameScreenFadeState = -1;
     D_801696CC = 0;
 }
 

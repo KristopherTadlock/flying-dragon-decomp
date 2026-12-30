@@ -11,7 +11,7 @@ char *func_80120B60();
 void func_800FF440();
 void func_800A48C4();
 void func_80097A98();
-void func_801223E8();
+void gameFree();
 void func_800C4D24(int arg0, int arg1) {
     int v;
     D_8016B478 = func_801206A8(2, arg0);
@@ -41,5 +41,5 @@ void func_800C4D24(int arg0, int arg1) {
             D_8020A72C = 1;
         }
     }
-    func_801223E8(D_8016B478);
+    gameFree(D_8016B478);
 }

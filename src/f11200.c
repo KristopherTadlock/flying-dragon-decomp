@@ -11,7 +11,7 @@
  * gameCreditsOrder is gameCreditsOrder renamed, absent there).
  * Credits scroll tick: sets the D_8020B780 s16 fields
  * +0x48C/+0x30 to 0xC8, advances D_8020C05C by 2, and
- * initializes the D_80122450 record (320x240, alpha 0x80,
+ * initializes the gameScreenOverlay record (320x240, alpha 0x80,
  * type 3) unless already type 3. Unless D_8012248C bit 0
  * is set, counts frames in D_8016B4F4 (skipping odd frames
  * while D_8020FED4 is zero, without touching the layer),
@@ -28,7 +28,7 @@
 #ifdef NON_MATCHING
 extern char D_8020B780[];
 extern s32 D_8020C05C;
-extern char D_80122450[];
+extern char gameScreenOverlay[];
 extern s32 D_8012248C;
 extern s32 D_8016B4E8;
 extern s32 D_8016B4EC;
@@ -46,17 +46,17 @@ void gameCreditsEmitLines(void) {
     *(s16 *)(D_8020B780 + 0x48C) = 0xC8;
     D_8020C05C += 2;
     *(s16 *)(D_8020B780 + 0x30) = *(s16 *)(D_8020B780 + 0x48C);
-    if (*(u16 *)D_80122450 != 3) {
-        *(s16 *)(D_80122450 + 8) = 0x140;
-        *(s16 *)(D_80122450 + 0xA) = 0xF0;
-        *(u16 *)(D_80122450 + 2) = 0;
-        *(u16 *)(D_80122450 + 4) = 0;
-        *(u16 *)(D_80122450 + 6) = 0;
-        ((u8 *)D_80122450)[0xE] = 0;
-        ((u8 *)D_80122450)[0xD] = 0;
-        ((u8 *)D_80122450)[0xC] = 0;
-        ((u8 *)D_80122450)[0xF] = 0x80;
-        *(s16 *)D_80122450 = 3;
+    if (*(u16 *)gameScreenOverlay != 3) {
+        *(s16 *)(gameScreenOverlay + 8) = 0x140;
+        *(s16 *)(gameScreenOverlay + 0xA) = 0xF0;
+        *(u16 *)(gameScreenOverlay + 2) = 0;
+        *(u16 *)(gameScreenOverlay + 4) = 0;
+        *(u16 *)(gameScreenOverlay + 6) = 0;
+        ((u8 *)gameScreenOverlay)[0xE] = 0;
+        ((u8 *)gameScreenOverlay)[0xD] = 0;
+        ((u8 *)gameScreenOverlay)[0xC] = 0;
+        ((u8 *)gameScreenOverlay)[0xF] = 0x80;
+        *(s16 *)gameScreenOverlay = 3;
     }
     if (D_8012248C & 1) {
         return;

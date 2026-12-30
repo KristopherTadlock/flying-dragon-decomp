@@ -29,7 +29,7 @@ void func_800A73C0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (arg3 != 0) {
         func_800FF440();
         func_800FF440();
-        func_800995AC(0, 0xC);
+        gameFadeInBlocking(0, 0xC);
     }
     var = 0;
     while (1) {

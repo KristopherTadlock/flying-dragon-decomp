@@ -656,3 +656,74 @@ sound tables; `gameSynConfig` ALSynConfig fields
 `maxVVoices`/`maxPVoices`/`maxUpdates`/`dmaproc`/`heap`/
 `outputRate`/`fxType`/`params`; `gameSeqpConfig`
 `maxChannels`/`maxEvents`/`maxVoices`/`heap`.
+
+## Wave194 tranche 10
+
+24 more functions and 10 globals renamed, same mechanism as
+wave184/185/187/188/189/190/191/192/193 (`docs/renames.json` is the
+map, now 371 functions + 85 globals; inventory/registries/piece
+filenames keep address names). All names are descriptive `game*`
+names, not claimed original. Every name below is proven by the
+matched body, its matched callers, or (for the asm-only allocator
+trio) the split asm plus every matched caller; no tentative names
+this tranche.
+
+Screen fade/overlay: `func_8009ACEC` -> `gameUpdateScreenFade`
+(mode dispatcher 1-5, called each frame by `gameWaitFrames` when
+the mode is nonzero), `func_8009A674`/`func_8009A708` ->
+`gameStartFadeToColor`/`gameUpdateFadeToColor` (mode 1: overlay
+colour/alpha ramp 0 -> `gameFadeColorTable` entry or white),
+`func_8009A904`/`func_8009A954` -> `gameStartFadeFromColor`/
+`gameUpdateFadeFromColor` (mode 2: colour/alpha ramp back down,
+then overlay disabled), `func_8009AAAC`/`func_8009AB24` ->
+`gameStartColorOverlay`/`gameUpdateColorOverlay` (mode 3: static
+full-screen RGB at alpha 0xFF for a frame count),
+`func_8009AB68`/`func_8009AC04` -> `gameStartExpandingOverlay`/
+`gameUpdateExpandingOverlay` (mode 5: 10x10 rect at 160,120
+growing 10/frame to 200), `func_8009ACB8` ->
+`gameCancelScreenFade`, `func_800995AC` -> `gameFadeInBlocking`
+(black overlay alpha 0xFF -> 0, waiting each step),
+`func_80099650` -> `gameFadeOutBlocking` (alpha 0 -> 0xFF, only
+when the fade state is not -1), `func_80098E70` ->
+`gameSetScreenFadeState` (returns the old state),
+`func_800C09D0` -> `gameInitOverlayRect` (full-screen rect,
+alpha 0x80, returns the overlay), `func_80098EDC` ->
+`gameSetupOrthoProjection` (`guOrtho` screen-size + `guLookAt`
++ identity matrix + scissor Gfx).
+
+Allocator (asm-only, in the data blob): `func_80122300` ->
+`gameHeapReset` (resets the heap pointers), `func_80122324` ->
+`gameMalloc` (every caller allocates a sized buffer: sprite
+pools, player array, text streams), `func_801223E8` -> `gameFree`
+(frees exactly those allocations: font chunk, text stream base).
+
+Pad/light/math: `func_80098BE4` -> `gameRemapPadButtons` (16-bit
+button remap for both pads, writes held/pressed pairs),
+`func_800A1760` -> `gameUpdatePadButtons` (`gameWaitFrames` then
+the remap), `func_8009746C` -> `gameComputeLightDirection`
+(angle pair -> s8 direction scaled 120 plus RGB bytes),
+`func_800A4400` -> `gameClampAddU8` (saturating u8 add),
+`func_800A4440` -> `gameUpdateLights` (ambient + 7 lights'
+colour/angle steps via the two helpers), `func_80098708` ->
+`gameMoveTowardFGated` (`gameMoveTowardF` variant that snaps to
+the target while its gate global is 1..7).
+
+Globals: `D_80122450` -> `gameScreenOverlay`, `D_80122460` ->
+`gameScreenFadeMode` (0 none, 1-5 above), `D_8012247C` ->
+`gameFrameCallback` (called by `gameWaitFrames` with
+`&gameFrameCount`), `D_80122498` -> `gameRetraceCount` (waited on
+and zeroed by `gameWaitFrames`), `D_80122910` ->
+`gameFadeColorTable` (RGB triples, index clamped to 0x14),
+`D_8012312C` -> `gameScreenFadeState` (-1 after fade-out),
+`D_8013F590` -> `gameFadeCounter`, `D_8013F594` ->
+`gameFadeDuration`, `D_8013F598` -> `gameFadeColorIndex` (byte
+offset into the colour table, negative = white), `D_801696C8` ->
+`gameGfxPtr` (display-list cursor advanced by every Gfx emitter).
+
+Struct fields (10): new `ScreenOverlay` view
+`mode`/`flags`/`x`/`y`/`width`/`height`/`red`/`green`/`blue`/
+`alpha` (generic `Struct_D_80122450` kept for script-record
+borrowers such as `func_800CA220`); `gameScreenOverlay` is
+declared with this type in `include/globals.h` so field access
+keeps the exact pre-rename form (cast-form access changed IDO
+scheduling in seven functions).

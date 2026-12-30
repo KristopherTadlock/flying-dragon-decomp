@@ -12,8 +12,8 @@
  * passes idx through in a0.
  *
  * Screen/setup sequence: func_80098E8C(idx),
- * gameClearSpriteQueue(), func_80122300(), two 0x9C40
- * allocations via func_80122324 into D_8016B370/D_8016B374,
+ * gameClearSpriteQueue(), gameHeapReset(), two 0x9C40
+ * allocations via gameMalloc into D_8016B370/D_8016B374,
  * gameLoadFontChunk(), layer chunks 0 (&D_8016B310) and
  * 0x26 (&D_8016B328) via gameLoadLayerChunkB, zeroes
  * D_8012246C/D_80122470, sets D_80122474 = 0x18. If idx is
@@ -21,7 +21,7 @@
  * start/end pair into *D_8016B320. Then D_8016B36C = 0,
  * layer chunk A 5 (&D_8016B1B8), B 0x1F (&D_8016B340),
  * B 0x20 (&D_8016B358), D_8013F59C = 1, and
- * func_8009746C on a stack block {90.0f, 0.0f, 0xFF,
+ * gameComputeLightDirection on a stack block {90.0f, 0.0f, 0xFF,
  * 0xFF, 0xFF} with &D_8013F698/&D_8013F694. Fills
  * D_8013F5A0: 0xFF at +0..2 and +4..6, the three
  * D_8013F694 bytes at +8..0xA and +0xC..0xE, the three
@@ -47,9 +47,9 @@ void func_800A0374(s32 idx) {
 
     func_80098E8C(idx);
     gameClearSpriteQueue();
-    func_80122300();
-    D_8016B370 = (void *)func_80122324(0x9C40);
-    D_8016B374 = (void *)func_80122324(0x9C40);
+    gameHeapReset();
+    D_8016B370 = (void *)gameMalloc(0x9C40);
+    D_8016B374 = (void *)gameMalloc(0x9C40);
     gameLoadFontChunk();
     gameLoadLayerChunkB(0, (s32)&D_8016B310);
     gameLoadLayerChunkB(0x26, (s32)&D_8016B328);
@@ -70,7 +70,7 @@ void func_800A0374(s32 idx) {
     block.r = 0xFF;
     block.g = 0xFF;
     block.b = 0xFF;
-    func_8009746C((char *)&block, (s8 *)&D_8013F698, (u8 *)&D_8013F694);
+    gameComputeLightDirection((char *)&block, (s8 *)&D_8013F698, (u8 *)&D_8013F694);
     for (i = 0; i < 3; i++) {
         pal[i] = 0xFF;
         pal[i + 4] = 0xFF;

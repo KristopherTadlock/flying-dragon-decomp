@@ -11,7 +11,7 @@
  * latter two by copying +0x28, as in the asm), stores arg1 at
  * D_8020B784 + idx*0x45C, saves and sets -1 in the other fighter's
  * first word, sets D_8013F96C=1, runs func_800FF440/func_800FFA98/
- * func_80098E70(0), then loops {func_800FF440; func_800FFA98;
+ * gameSetScreenFadeState(0), then loops {func_800FF440; func_800FFA98;
  * func_800DC350(idx, idx)} until the object at D_8020AD5C reports
  * done -- its +0x17C word is -1, or equals its +0x188 s16 masked
  * with 0x7FFF, or (after func_800B5A34(idx)) gamePadPressed has either
@@ -43,7 +43,7 @@ void func_800A9470(s32 idx, s16 arg1) {
     D_8013F96C = 1;
     func_800FF440();
     func_800FFA98();
-    func_80098E70(0);
+    gameSetScreenFadeState(0);
     for (;;) {
         func_800FF440();
         func_800FFA98();

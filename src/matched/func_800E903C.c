@@ -45,7 +45,7 @@ void func_800E903C(void) {
                     func_80097248(D_8020AD64);
                     D_8020AD5C->unk138 = D_8020AD6C->unk138 = 0;
                 } else {
-                    func_8009A674(5, 0x1E, D_8020AD6C->unk4);
+                    gameStartFadeToColor(5, 0x1E, D_8020AD6C->unk4);
                 }
                 D_8020C2CC = 1;
                 D_8020C2D0 = 0x1E;

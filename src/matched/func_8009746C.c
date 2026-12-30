@@ -9,7 +9,7 @@
 
 
 
-void func_8009746C(char *arg0, signed char *arg1, unsigned char *arg2) {
+void gameComputeLightDirection(char *arg0, signed char *arg1, unsigned char *arg2) {
     float a;
     float b;
     float c;

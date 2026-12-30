@@ -4,9 +4,9 @@
  * Renames checked: gameRomDmaRead is the renamed callee;
  * no renamed global used. D_8012E520 absent from
  * globals.h, local extern s32[] (ROM start/end pair).
- * Prototype conflicts flagged: func_80122324 header is
+ * Prototype conflicts flagged: gameMalloc header is
  * void*(s32) but the first asm call also sets a1 to the
- * ROM start; func_801223E8 header is void(s32), pointer
+ * ROM start; gameFree header is void(s32), pointer
  * cast below; gameRomDmaRead header is (s32,s32,s32),
  * pointer cast below.
  * For idx >= 0xC8 zeroes the 0x18-byte out record (u16
@@ -36,14 +36,14 @@ void func_800CB6A0(s32 idx, u8 *out) {
         char *blob = 0;
 
         if (size != 0) {
-            table = func_80122324(size);
+            table = gameMalloc(size);
             gameRomDmaRead(start, (s32)table, size);
         }
         entryOff = *(s32 *)(table + idx * 8) + start;
         entrySize = *(s32 *)(table + idx * 8 + 4);
-        func_801223E8((s32)table);
+        gameFree((s32)table);
         if (entrySize != 0) {
-            blob = func_80122324(entrySize);
+            blob = gameMalloc(entrySize);
             gameRomDmaRead(entryOff, (s32)blob, entrySize);
         }
         for (i = 0; i < 8; i++) {
@@ -53,7 +53,7 @@ void func_800CB6A0(s32 idx, u8 *out) {
         for (i = 0xA; i < 0x18; i++) {
             out[i] = blob[i];
         }
-        func_801223E8((s32)blob);
+        gameFree((s32)blob);
     }
     if (bad) {
         for (i = 0; i < 0x18; i++) {

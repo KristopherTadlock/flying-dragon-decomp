@@ -5,33 +5,33 @@
 #include "globals.h"
 #include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
-void func_8009A954(void) {
+void gameUpdateFadeFromColor(void) {
     u8 a;
     u8 b;
     u8 c;
     int t;
     int idx;
-    idx = D_8013F598;
+    idx = gameFadeColorIndex;
     c = 0xFF;
     b = 0xFF;
     if (idx < 0) {
         a = 0xFF;
     } else {
-        a = D_80122910[idx];
-        b = D_80122910[idx + 1];
-        c = D_80122910[idx + 2];
+        a = gameFadeColorTable[idx];
+        b = gameFadeColorTable[idx + 1];
+        c = gameFadeColorTable[idx + 2];
     }
-    t = --D_8013F590;
+    t = --gameFadeCounter;
     if (t <= 0) {
-        D_80122450.unk0 = 0;
-        D_80122460 = 0;
+        gameScreenOverlay.mode = 0;
+        gameScreenFadeMode = 0;
     }
-    D_80122450.unkC = a * t / D_8013F594;
-    D_80122450.unkD = b * t / D_8013F594;
-    D_80122450.unkE = c * t / D_8013F594;
-    if (D_80122450.unkF < 0xB) {
-        D_80122450.unkF = 0;
+    gameScreenOverlay.red = a * t / gameFadeDuration;
+    gameScreenOverlay.green = b * t / gameFadeDuration;
+    gameScreenOverlay.blue = c * t / gameFadeDuration;
+    if (gameScreenOverlay.alpha < 0xB) {
+        gameScreenOverlay.alpha = 0;
     } else {
-        D_80122450.unkF -= 0xA;
+        gameScreenOverlay.alpha -= 0xA;
     }
 }

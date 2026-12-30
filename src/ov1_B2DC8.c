@@ -422,8 +422,8 @@ void func_803217D8(void) {
 
 
 
-struct S_func_80321920 { u16 unk0; s16 unk2; s16 unk4; s16 unk6; s16 unk8; s16 unkA; u8 unkC; u8 unkD; u8 unkE; u8 unkF; };
-extern struct S_func_80321920 D_80122450_func_80321920;
+struct S_func_80321920 { u16 mode; s16 flags; s16 x; s16 y; s16 width; s16 height; u8 red; u8 green; u8 blue; u8 alpha; };
+extern struct S_func_80321920 gameScreenOverlay_func_80321920;
 extern s32 gamePadPressed_func_80321920;
 extern s32 gamePad2Pressed_func_80321920;
 extern s32 gameTextLayer0_func_80321920;
@@ -433,8 +433,8 @@ extern s32 D_802082BC_func_80321920;
 extern s32 D_8020AAA4_func_80321920;
 extern s32 D_8035E77C_func_80321920;
 extern void gameWaitFrames_func_80321920(s32);
-extern void func_800995AC_func_80321920(s32, s32);
-extern void func_80099650_func_80321920(s32);
+extern void gameFadeInBlocking_func_80321920(s32, s32);
+extern void gameFadeOutBlocking_func_80321920(s32);
 extern void func_8009F9A8_func_80321920(s32);
 extern void gameLoadSequence_func_80321920(s32);
 extern void gameStartLoadedSequence_func_80321920(void);
@@ -452,7 +452,7 @@ s32 func_80321920(void) {
     s32 input;
     s32 result[1];
     gameLoadSequence_func_80321920(0x10);
-    func_80099650_func_80321920(0xC);
+    gameFadeOutBlocking_func_80321920(0xC);
     func_8009F9A8_func_80321920(6);
     func_800ADA54_func_80321920(&gameTextLayer1_func_80321920);
     gameDrawTextOrTiles_func_80321920(&gameTextLayer0_func_80321920, 0xF, 2, 0x8181, 0, 0, 0);
@@ -467,7 +467,7 @@ s32 func_80321920(void) {
     func_80321D50_func_80321920();
     gameStartLoadedSequence_func_80321920();
     D_802082A4_func_80321920 = D_802082BC_func_80321920 = 1;
-    func_800995AC_func_80321920(1, 0xC);
+    gameFadeInBlocking_func_80321920(1, 0xC);
     D_8035E77C_func_80321920 = 0;
     result[0] = 0;
     timer = 0;
@@ -485,14 +485,14 @@ s32 func_80321920(void) {
             }
             break;
         case 1:
-            D_80122450_func_80321920.unk0 = 1;
-            D_80122450_func_80321920.unk2 = 0;
-            D_80122450_func_80321920.unk4 = 0;
-            D_80122450_func_80321920.unk6 = 0;
-            D_80122450_func_80321920.unk8 = 0x140;
-            D_80122450_func_80321920.unkA = 0xF0;
-            D_80122450_func_80321920.unkC = D_80122450_func_80321920.unkD = D_80122450_func_80321920.unkE = 0;
-            D_80122450_func_80321920.unkF = 0xC0;
+            gameScreenOverlay_func_80321920.mode = 1;
+            gameScreenOverlay_func_80321920.flags = 0;
+            gameScreenOverlay_func_80321920.x = 0;
+            gameScreenOverlay_func_80321920.y = 0;
+            gameScreenOverlay_func_80321920.width = 0x140;
+            gameScreenOverlay_func_80321920.height = 0xF0;
+            gameScreenOverlay_func_80321920.red = gameScreenOverlay_func_80321920.green = gameScreenOverlay_func_80321920.blue = 0;
+            gameScreenOverlay_func_80321920.alpha = 0xC0;
             gameDrawTextOrTiles_func_80321920(&gameTextLayer1_func_80321920, 0xC, 0x10, 0x80BE, 0, 0, 0);
             timer = 0;
             gameDrawTextOrTiles_func_80321920(&gameTextLayer1_func_80321920, 0x11, 0x12, 0x80BF, 0, 0, 0);

@@ -7,7 +7,7 @@ extern s32 D_8020C038;
 extern Dest D_80373BA8;
 extern B D_80373BBC;
 extern u8 D_8016B3D0[];
-s32 func_80098E70(s32);
+s32 gameSetScreenFadeState(s32);
 void func_80098E8C(void);
 void func_800A1CF4(void *);
 s32 func_800AEC04(s32, s32, s32);
@@ -31,7 +31,7 @@ s32 func_8036DD14(void) {
         }
         result = func_8036E150(D_8020C038, buf, &out);
         if (result != -1) break;
-        func_80098E70(2);
+        gameSetScreenFadeState(2);
         if (func_800AEC04(0x12C, 0, 0) & 0x4000) {
             func_80098E8C();
             break;
@@ -74,12 +74,12 @@ s32 func_8036DD14(void) {
         }
         func_800A1CF4(&D_8020FE80);
         if (idx < 0) {
-            func_80098E70(2);
+            gameSetScreenFadeState(2);
             func_800AEC04(0x12D, 0, 0);
             func_80098E8C();
             longjmp(D_8016B3D0, 1);
         }
-        func_80098E70(2);
+        gameSetScreenFadeState(2);
         func_800AEC04(D_8020C038 == 0 ? 0x22 : 0x2A, 0, 0);
         func_80098E8C();
         if (func_8036B4DC(D_8020C038) == 0) longjmp(D_8016B3D0, 1);

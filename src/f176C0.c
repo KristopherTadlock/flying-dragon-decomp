@@ -2,14 +2,14 @@
 #include "structs.h"
 #include "globals.h"
 #include "prototypes.h"
-void* func_80122324_func_800ACB18(s32);
+void* gameMalloc_func_800ACB18(s32);
 void gameTilemapDescRebase_func_800ACBFC(s32*);
 Gfx* gameEmitSpriteDraw_func_800AE19C(Gfx*, void*, s16, s16, s32, s32, s32, s32, s32, s32, s32, s32);
 void gameTilemapLayerInit_func_800AE8FC(char*,void*,s16,s16,s16,s16,s16,s16,s16,s16);
 s32 gameLzDecompress_func_800AE8FC(s32, s32, s32);
-void func_801223E8_func_800AE9E4(s32);
+void gameFree_func_800AE9E4(s32);
 void gameUnloadFontChunk_func_800AF3EC(void);
-void func_801223E8_func_800AF3EC(s32);
+void gameFree_func_800AF3EC(s32);
 
 /* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
    shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
@@ -31,15 +31,15 @@ void gameUseStaticSpritePools(void) {
 void gameAllocSpritePools(s32 arg0, s32 arg1, s32 arg2) {
     if (arg0 != 0) {
         gameSpriteDescCapacity = arg0;
-        gameSpriteDescPool = func_80122324_func_800ACB18(arg0 * 0x18);
+        gameSpriteDescPool = gameMalloc_func_800ACB18(arg0 * 0x18);
     }
     if (arg1 != 0) {
         gameSpriteQueueCapacity = arg1;
-        gameSpriteQueue = func_80122324_func_800ACB18(arg1 * 0x18);
+        gameSpriteQueue = gameMalloc_func_800ACB18(arg1 * 0x18);
     }
     if (arg2 != 0) {
         D_801224C4 = arg2;
-        D_801224C0 = func_80122324_func_800ACB18(arg2 * 0x2D8);
+        D_801224C0 = gameMalloc_func_800ACB18(arg2 * 0x2D8);
     }
 }
 
@@ -396,7 +396,7 @@ void gameLoadFontChunk(void) {
 
 void gameUnloadFontChunk(void){
 D_802082A4=D_802082BC=0;
-if(D_802082A0)func_801223E8_func_800AE9E4(D_802082A0);
+if(D_802082A0)gameFree_func_800AE9E4(D_802082A0);
 D_802082A0=gameTextLayer1.unk10=0;
 D_802082C0=0;
 }
@@ -582,7 +582,7 @@ s32 func_800AF248(char *rec, s32 *count, s32 arg2) {
 
 
 void func_800AF3EC(void) {
-    if (D_802082C4 != 0) { D_802082C4 = D_802082F8 = 0; if (D_802082C0 == 2) gameUnloadFontChunk_func_800AF3EC(); func_801223E8_func_800AF3EC(*D_802082D8); }
+    if (D_802082C4 != 0) { D_802082C4 = D_802082F8 = 0; if (D_802082C0 == 2) gameUnloadFontChunk_func_800AF3EC(); gameFree_func_800AF3EC(*D_802082D8); }
 }
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f176C0/func_800AF450.s")
@@ -622,12 +622,12 @@ int func_800AF790(int arg0, int arg1) {
  * D_80129F28/2C/30, where a zero word counts as absent (-1,
  * the unsigned maximum) and D_80129F28 is also absent while
  * D_8016B544 is nonzero. If any value is present the minimum
- * goes to func_801223E8. Afterwards D_80129F2C and D_80129F30
+ * goes to gameFree. Afterwards D_80129F2C and D_80129F30
  * are cleared unconditionally and D_80129F28 is cleared only
  * when D_8016B544 is zero.
  */
 
-void func_801223E8(s32);
+void gameFree(s32);
 
 #ifdef NON_MATCHING
 void func_800AF820(void) {
@@ -646,7 +646,7 @@ void func_800AF820(void) {
         best = cand;
     }
     if (best != 0xFFFFFFFF) {
-        func_801223E8((s32)best);
+        gameFree((s32)best);
     }
     if (D_8016B544 == 0) {
         D_80129F28 = 0;

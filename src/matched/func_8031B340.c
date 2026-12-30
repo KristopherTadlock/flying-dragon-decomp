@@ -16,7 +16,7 @@ extern void gameClearSpriteQueue(void);
 extern void func_80098A80(void *, s32);
 extern void func_8031B744(void);
 extern s32 D_80123134;
-extern void func_80122300(void);
+extern void gameHeapReset(void);
 extern s32 gameLoadOv1LayerChunk(s32, char *);
 extern char D_8035A920[];
 extern char D_8035AC48[];
@@ -40,7 +40,7 @@ void func_8031B340(void) {
     gameClearSpriteQueue();
     func_80098A80(func_8031B744, 0);
     D_80123134 = 1;
-    func_80122300();
+    gameHeapReset();
     v = gameLoadOv1LayerChunk(0xA, D_8035A920);
     v = gameLoadOv1LayerChunk(0xC, D_8035AC48);
     gameTilemapLayerInit(D_8035AC60, v + 0x18, 0, 0, gameScreenWidth, gameScreenHeight, 0, 0, 0x400, 0x400);

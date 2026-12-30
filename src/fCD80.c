@@ -20,7 +20,7 @@ void func_800A278C(s32 arg0) {
     }
     while (D_8016B430 < D_8016B43E) {
         func_800A52B0_func_800A278C();
-        if (D_8012312C != -1) {
+        if (gameScreenFadeState != -1) {
             gameWaitFrames_func_800A278C(D_8016B450);
             if (!(D_8016B458 & 1) && (gamePadPressed & 0x10001000)) {
                 if (arg0 != 0xB) {

@@ -7,4 +7,4 @@
 #include "globals.h"
 #include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
-void func_8009AB24(void){if(--D_8013F594==0){(*((s16*)&D_80122450))=0; D_80122460=0;}}
+void gameUpdateColorOverlay(void){if(--gameFadeDuration==0){(*((s16*)&gameScreenOverlay))=0; gameScreenFadeMode=0;}}

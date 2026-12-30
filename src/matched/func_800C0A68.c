@@ -19,13 +19,13 @@ char *func_800C0A68(int arg0)
     head = 0;
     if (arg0 != 0) {
         do {
-            cur = func_80122324(0x18);
+            cur = gameMalloc(0x18);
             if (prev == 0) {
                 head = cur;
             } else {
                 (*((char**)((char*)(prev)+0x14))) = cur;
             }
-            (*((char**)((char*)(cur)+0x10))) = func_80122324(0x18);
+            (*((char**)((char*)(cur)+0x10))) = gameMalloc(0x18);
             (*((char**)((char*)(cur)+0x14))) = 0;
             func_800C0A10(cur, 0, 0, 0, 0);
             arg0--;

@@ -2,12 +2,12 @@
 #include "structs.h"
 #include "globals.h"
 #include "prototypes.h"
-void func_8009746C_func_800A4CD4(char*,s8*,u8*);
+void gameComputeLightDirection_func_800A4CD4(char*,s8*,u8*);
 void func_80097880_func_800A4CD4(void);
 void func_80097A98_func_800A4CD4();
 s32 gameLzDecompress_func_800A4EC8(s32, s32, s32);
 void gameTilemapLayerInit_func_800A4EC8(char*,void*,s16,s16,s16,s16,s16,s16,s16,s16);
-void* func_80122324_func_800A4EC8(s32);
+void* gameMalloc_func_800A4EC8(s32);
 void func_800A50C8_func_800A4F5C(s32);
 void func_800A51F8_func_800A4F5C(void);
 s32 gameLzDecompress_func_800A4F5C(s32, s32, s32);
@@ -20,7 +20,7 @@ void func_80097A98_func_800A52B0();
 void func_800A4178_func_800A52B0(char*,s32);
 void func_800A4258_func_800A52B0(char*,s32);
 void func_800A4338_func_800A52B0(char*,s32);
-void func_800A4440_func_800A52B0(void);
+void gameUpdateLights_func_800A52B0(void);
 void func_800A48C4_func_800A52B0(void);
 s32 func_800B035C_func_800A52B0(char*);
 void func_800B03E4_func_800A52B0(Struct_801224C0*);
@@ -46,7 +46,7 @@ void func_800A4CD4(void) {
     char s[12];
     D_8013FB3C = 0;
     D_8013FA00 = 0;
-    D_80122460 = 0;
+    gameScreenFadeMode = 0;
     D_8013FA24 = 0;
     D_8016B514 = 0;
     D_8013FA0C = 0;
@@ -65,19 +65,19 @@ void func_800A4CD4(void) {
     ((u8*)((char*)(&(s))+0x8))[0] = 0xFF;
     ((u8*)((char*)(&(s))+0x8))[1] = 0xFF;
     ((u8*)((char*)(&(s))+0x8))[2] = 0xFF;
-    func_8009746C_func_800A4CD4(&s, &D_8013F698, &D_8013F694);
+    gameComputeLightDirection_func_800A4CD4(&s, &D_8013F698, &D_8013F694);
     (*((f32*)((char*)(&(s))))) = 90.0f;
     (*((f32*)((char*)(&(s))+0x4))) = 0.0f;
     ((u8*)((char*)(&(s))+0x8))[0] = 0xFF;
     ((u8*)((char*)(&(s))+0x8))[1] = 0xFF;
     ((u8*)((char*)(&(s))+0x8))[2] = 0xFF;
-    func_8009746C_func_800A4CD4(&s, &D_8013F6A0, &D_8013F69C);
+    gameComputeLightDirection_func_800A4CD4(&s, &D_8013F6A0, &D_8013F69C);
     (*((f32*)((char*)(&(s))))) = 180.0f;
     (*((f32*)((char*)(&(s))+0x4))) = 0.0f;
     ((u8*)((char*)(&(s))+0x8))[0] = 0xFF;
     ((u8*)((char*)(&(s))+0x8))[1] = 0xFF;
     ((u8*)((char*)(&(s))+0x8))[2] = 0xFF;
-    func_8009746C_func_800A4CD4(&s, &D_8013F6A8, &D_8013F6A4);
+    gameComputeLightDirection_func_800A4CD4(&s, &D_8013F6A8, &D_8013F6A4);
     D_8013F6B0[2] = 0;
     D_8013F6B0[1] = D_8013F6B0[2];
     D_8013F6B0[0] = D_8013F6B0[1];
@@ -109,7 +109,7 @@ void gameLoadTextureDescChunk(int arg0) {
     int size;
     start = D_8012907C[arg0][0];
     size = D_8012907C[arg0][1] - start;
-    D_80129F28 = func_80122324_func_800A4EC8(0x14);
+    D_80129F28 = gameMalloc_func_800A4EC8(0x14);
     gameTilemapLayerInit_func_800A4EC8(D_80129F28, gameLzDecompress_func_800A4EC8(start, 0, size), 0, 0, 0, 0, 0, 0, 0x400, 0x400);
 }
 
@@ -256,7 +256,7 @@ void func_800A52B0(void) {
         p++;
     }
     func_800C7D1C_func_800A52B0();
-    func_800A4440_func_800A52B0();
+    gameUpdateLights_func_800A52B0();
     func_800A48C4_func_800A52B0();
     if (D_8012905C != 0) {
         D_8012905C();

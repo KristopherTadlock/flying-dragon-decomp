@@ -251,7 +251,7 @@ char *func_80120B60_func_800C4D24();
 void func_800FF440_func_800C4D24();
 void func_800A48C4_func_800C4D24();
 void func_80097A98_func_800C4D24();
-void func_801223E8_func_800C4D24();
+void gameFree_func_800C4D24();
 void func_800C4D24_func_800C4D24(int arg0, int arg1) {
     int v;
     D_8016B478 = func_801206A8_func_800C4D24(2, arg0);
@@ -281,7 +281,7 @@ void func_800C4D24_func_800C4D24(int arg0, int arg1) {
             D_8020A72C = 1;
         }
     }
-    func_801223E8_func_800C4D24(D_8016B478);
+    gameFree_func_800C4D24(D_8016B478);
 }
 
 /* Converted wave179 w1 tranche 9: local struct/extern views replaced

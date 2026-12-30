@@ -7,7 +7,7 @@
 
 
 int *func_800C08AC(void) {
-    int *p = func_80122324(0x1C);
+    int *p = gameMalloc(0x1C);
     p[0] = 0;
     p[1] = 0;
     p[2] = 0;

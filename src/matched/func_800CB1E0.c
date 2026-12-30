@@ -33,8 +33,8 @@ void func_800CB1E0(void) {
     }
     D_802082A4 = D_802082BC = 0;
     gameClearSpriteQueue();
-    func_80099650(0xC);
-    (*((s16*)&D_80122450)) = 0;
+    gameFadeOutBlocking(0xC);
+    (*((s16*)&gameScreenOverlay)) = 0;
     gameUnloadFontChunk();
     func_80098A80(0, 0);
     gameWaitFrames(0);

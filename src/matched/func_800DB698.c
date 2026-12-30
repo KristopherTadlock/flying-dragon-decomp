@@ -38,7 +38,7 @@ void func_800DB698(int arg0) {
         func_800DE5E0();
         func_800DED20();
         if (D_8020C2D0 == 0) {
-            if (D_8020FED4 != 0) func_80097248(); else func_8009A674(5, 0x1E, D_8020AD6C->unk4);
+            if (D_8020FED4 != 0) func_80097248(); else gameStartFadeToColor(5, 0x1E, D_8020AD6C->unk4);
             D_8020C2D0 = 0x1E;
         }
     }

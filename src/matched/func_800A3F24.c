@@ -18,7 +18,7 @@ e=&(((Struct_D_80129040**)&D_80129040)[a])[b];
 start=e->unk0;
 size=e->unk4-start;
 if(size!=0){
-ret=func_80122324(size);
+ret=gameMalloc(size);
 gameRomDmaRead(start,ret,size);
 }else{
 ret=0;

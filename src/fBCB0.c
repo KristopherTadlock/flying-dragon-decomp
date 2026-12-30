@@ -3,7 +3,7 @@
 #include "globals.h"
 #include "prototypes.h"
 s32 gameWaitFrames_func_800A1760();
-void func_80098BE4_func_800A1760(s16*, s16*, s16*, s16*);
+void gameRemapPadButtons_func_800A1760(s16*, s16*, s16*, s16*);
 void func_80096B24_func_800A1870(Struct_D_801288C4*,s32,Struct_8020FE80*);
 void gameLoadModelChunks_func_800A1C10(char*,s32);
 s32 func_8011D2B8_func_800A1C10(s32, u8, s32, s32);
@@ -20,7 +20,7 @@ s32 func_8009B2A4_func_800A1EE4();
 
 
 
-void func_800A1760(int arg0) {
+void gameUpdatePadButtons(int arg0) {
     int a;
     int b;
     int c;
@@ -32,13 +32,13 @@ void func_800A1760(int arg0) {
         (*((s32*)&gamePadHeldPrev)) &= 0x33F033F0;
         (*((s32*)&gamePadHeld)) &= 0x33F033F0;
         (*((s32*)&gamePadPressed)) &= 0x33F033F0;
-        func_80098BE4_func_800A1760(((char*)&D_8020AE88), &D_8020AE8A, ((char*)&D_8020AE8C), &D_8020AE8E);
+        gameRemapPadButtons_func_800A1760(((char*)&D_8020AE88), &D_8020AE8A, ((char*)&D_8020AE8C), &D_8020AE8E);
         (*((s32*)&gamePadHeldPrev)) = a;
         (*((s32*)&gamePadHeld)) = b;
         (*((s32*)&gamePadPressed)) = c;
         return;
     }
-    func_80098BE4_func_800A1760(((char*)&D_8020AE88), &D_8020AE8A, ((char*)&D_8020AE8C), &D_8020AE8E);
+    gameRemapPadButtons_func_800A1760(((char*)&D_8020AE88), &D_8020AE8A, ((char*)&D_8020AE8C), &D_8020AE8E);
 }
 
 /* Converted wave177 w1 tranche 7: local typedefs/externs replaced by

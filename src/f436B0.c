@@ -10,13 +10,13 @@ s32 gameStartLoadedSequence_func_800DAEC4(void);
 s32 gamePlaySound_func_800DAFB8();
 void func_800B21DC_func_800DAFB8(char*,s32,s32,s32,s32,s32,s32,s32);
 void func_800DAFB8_func_800DB2D8(s32);
-void func_8009AAAC_func_800DB2D8(s32, s32, s32, s32, s32, s32);
+void gameStartColorOverlay_func_800DB2D8(s32, s32, s32, s32, s32, s32);
 s32 func_800DB5B0_func_800DB614();
 s32 gamePlaySound_func_800DB614();
 void func_800DE5E0_func_800DB698(void);
 void func_800DED20_func_800DB698();
 void func_80097248_func_800DB698();
-void func_8009A674_func_800DB698(s32, s32, s32);
+void gameStartFadeToColor_func_800DB698(s32, s32, s32);
 s32 gamePlaySound_func_800DB698();
 s32 func_800DB5B0_func_800DB80C();
 void func_800DB614_func_800DB80C(s32);
@@ -577,7 +577,7 @@ void func_800DB2D8(void) {
     if (D_8020C26C != 0) {
         D_8020C26C--;
         if (D_8020C26C % 3 == 0) {
-            func_8009AAAC_func_800DB2D8(5, 0, 1, 0xC8, 0xC8, 0xC8);
+            gameStartColorOverlay_func_800DB2D8(5, 0, 1, 0xC8, 0xC8, 0xC8);
         }
     }
     func_800DAFB8_func_800DB2D8(0);
@@ -732,7 +732,7 @@ void func_800DB698(int arg0) {
         func_800DE5E0_func_800DB698();
         func_800DED20_func_800DB698();
         if (D_8020C2D0 == 0) {
-            if (D_8020FED4 != 0) func_80097248_func_800DB698(); else func_8009A674_func_800DB698(5, 0x1E, D_8020AD6C->unk4);
+            if (D_8020FED4 != 0) func_80097248_func_800DB698(); else gameStartFadeToColor_func_800DB698(5, 0x1E, D_8020AD6C->unk4);
             D_8020C2D0 = 0x1E;
         }
     }

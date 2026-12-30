@@ -1220,8 +1220,8 @@ extern s32 D_8035FAD8_func_8034443C;
 extern s32 D_8035FAE0_func_8034443C;
 extern s32 D_8035FB14_func_8034443C;
 extern void gameWaitFrames_func_8034443C(s32);
-extern void func_800995AC_func_8034443C(s32, s32);
-extern void func_80099650_func_8034443C(s32);
+extern void gameFadeInBlocking_func_8034443C(s32, s32);
+extern void gameFadeOutBlocking_func_8034443C(s32);
 extern void func_800A0374_func_8034443C(s32);
 extern void func_800A1CF4_func_8034443C(char *);
 extern void gameStopSequence_func_8034443C(void);
@@ -1246,7 +1246,7 @@ void func_8034443C(void) {
     prev = 0xFF;
     D_8020AE9C_func_8034443C = 0;
     gameStopSequence_func_8034443C();
-    func_80099650_func_8034443C(0xC);
+    gameFadeOutBlocking_func_8034443C(0xC);
     D_802082A4_func_8034443C = 0;
     func_800A0374_func_8034443C(7);
     gameDrawTextOrTiles_func_8034443C(&gameTextLayer0_func_8034443C, 0xC, 0xF, 0x8081, 0, 0, 0);
@@ -1259,7 +1259,7 @@ void func_8034443C(void) {
     func_8034473C_func_8034443C();
     func_80344884_func_8034443C();
     D_802082A4_func_8034443C = 1;
-    func_800995AC_func_8034443C(1, 0xC);
+    gameFadeInBlocking_func_8034443C(1, 0xC);
     do {
         gameWaitFrames_func_8034443C(1);
         func_8034473C_func_8034443C();
@@ -1354,12 +1354,12 @@ extern s32 gameTextLayer0_func_80344978;
 extern s32 gamePadPressed_func_80344978;
 extern s32 D_80357DA0_func_80344978[];
 extern void gameStopSequence_func_80344978(void);
-extern void func_80099650_func_80344978(s32);
+extern void gameFadeOutBlocking_func_80344978(s32);
 extern void func_800A0374_func_80344978(s32);
 extern void gameDrawTextOrTiles_func_80344978(s32 *, s32, s32, s32, s32, s32, s32);
 extern void func_80344B44_func_80344978(void);
 extern void func_8031EE1C_func_80344978(s32, s32);
-extern void func_800995AC_func_80344978(s32, s32);
+extern void gameFadeInBlocking_func_80344978(s32, s32);
 extern void gameWaitFrames_func_80344978(s32);
 extern void gamePlaySound_func_80344978(s32);
 extern void func_800ACA94_func_80344978(void);
@@ -1367,7 +1367,7 @@ extern void func_800ACA94_func_80344978(void);
 void func_80344978(void) {
     D_8035FB14_func_80344978 = 0;
     gameStopSequence_func_80344978();
-    func_80099650_func_80344978(0xC);
+    gameFadeOutBlocking_func_80344978(0xC);
     D_802082A4_func_80344978 = 0;
     func_800A0374_func_80344978(7);
     gameDrawTextOrTiles_func_80344978(&gameTextLayer0_func_80344978, 0xA, 0xF, 0x8082, 0, 0, 0);
@@ -1379,7 +1379,7 @@ void func_80344978(void) {
     func_80344B44_func_80344978();
     func_8031EE1C_func_80344978(0x13, 0);
     D_802082A4_func_80344978 = 1;
-    func_800995AC_func_80344978(1, 0xC);
+    gameFadeInBlocking_func_80344978(1, 0xC);
     while (1) {
         gameWaitFrames_func_80344978(1);
         func_80344B44_func_80344978();
@@ -1418,12 +1418,12 @@ extern s32 gameTextLayer0_func_80344BE4;
 extern s32 gamePadPressed_func_80344BE4;
 extern s32 D_80357C7C_func_80344BE4[];
 void gameStopSequence_func_80344BE4(void);
-void func_80099650_func_80344BE4(s32);
+void gameFadeOutBlocking_func_80344BE4(s32);
 void func_800A0374_func_80344BE4(s32);
 void gameDrawTextOrTiles_func_80344BE4(s32 *, s32, s32, s32, s32, s32, s32);
 void func_80344E2C_func_80344BE4(void);
 void func_8031EE1C_func_80344BE4(s32, s32);
-void func_800995AC_func_80344BE4(s32, s32);
+void gameFadeInBlocking_func_80344BE4(s32, s32);
 void gameWaitFrames_func_80344BE4(s32);
 s32 gameGetSequenceState(void);
 void gameLoadSequence_func_80344BE4(s32);
@@ -1432,7 +1432,7 @@ void gamePlaySound_func_80344BE4(s32);
 void func_80344BE4(void) {
     D_8035FB14_func_80344BE4 = 0;
     gameStopSequence_func_80344BE4();
-    func_80099650_func_80344BE4(0xC);
+    gameFadeOutBlocking_func_80344BE4(0xC);
     D_802082A4_func_80344BE4 = 0;
     func_800A0374_func_80344BE4(7);
     gameDrawTextOrTiles_func_80344BE4(&gameTextLayer0_func_80344BE4, 9, 0xF, 0x8083, 0, 0, 0);
@@ -1443,7 +1443,7 @@ void func_80344BE4(void) {
     func_80344E2C_func_80344BE4();
     func_8031EE1C_func_80344BE4(0x14, 0);
     D_802082A4_func_80344BE4 = 1;
-    func_800995AC_func_80344BE4(1, 0xC);
+    gameFadeInBlocking_func_80344BE4(1, 0xC);
     while (1) {
         gameWaitFrames_func_80344BE4(1);
         func_80344E2C_func_80344BE4();
@@ -1537,8 +1537,8 @@ extern s32 D_8020ACD0_func_8034503C; extern s32 D_8020ACD4_func_8034503C; extern
 extern s32 D_8020ACE4_func_8034503C; extern s32 D_8020ACE8_func_8034503C; extern s32 D_8020C038_func_8034503C;
 extern u16 D_80353834_func_8034503C[]; extern s32 D_803574AC_func_8034503C[]; extern u16 D_803574D8_func_8034503C[];
 extern s32 D_8035E12C_func_8034503C; extern s32 D_8035E134_func_8034503C;
-void gameWaitFrames_func_8034503C(s32); void func_80098A80_func_8034503C(s32, s32); void func_800995AC_func_8034503C(s32, s32);
-void func_80099650_func_8034503C(s32); void func_8009F9A8_func_8034503C(s32); void gameLoadSequence_func_8034503C(s32);
+void gameWaitFrames_func_8034503C(s32); void func_80098A80_func_8034503C(s32, s32); void gameFadeInBlocking_func_8034503C(s32, s32);
+void gameFadeOutBlocking_func_8034503C(s32); void func_8009F9A8_func_8034503C(s32); void gameLoadSequence_func_8034503C(s32);
 void gameStartLoadedSequence_func_8034503C(void); void gameStopSequence_func_8034503C(void); void gameClearSpriteQueue_func_8034503C(void);
 void gameDrawTextOrTiles_func_8034503C(char *, s32, s32, s32, s32, s32, s32);
 void func_8031EFC8_func_8034503C(s32); void func_8031F22C_func_8034503C(s32, s32, s32, s32);
@@ -1553,7 +1553,7 @@ void func_8034503C(void) {
     D_8020AAA8_func_8034503C = D_8020ACE4_func_8034503C;
     gameStopSequence_func_8034503C();
     gameWaitFrames_func_8034503C(0);
-    func_80099650_func_8034503C(0xC);
+    gameFadeOutBlocking_func_8034503C(0xC);
     gameClearSpriteQueue_func_8034503C();
     func_80098A80_func_8034503C(0, 0);
     gameWaitFrames_func_8034503C(0);
@@ -1581,7 +1581,7 @@ void func_8034503C(void) {
     gameWaitFrames_func_8034503C(1);
     gameStartLoadedSequence_func_8034503C();
     D_802082A4_func_8034503C = 1;
-    func_800995AC_func_8034503C(1, 0xC);
+    gameFadeInBlocking_func_8034503C(1, 0xC);
     func_8033B358_func_8034503C();
     i = 0;
     while (1) {
@@ -1618,7 +1618,7 @@ void func_8034503C(void) {
     D_8020ACD4_func_8034503C = D_8035E134_func_8034503C;
     D_8020ACE0_func_8034503C = D_8020AAA4_func_8034503C;
     D_8020ACE4_func_8034503C = D_8020AAA8_func_8034503C;
-    func_80099650_func_8034503C(0xC);
+    gameFadeOutBlocking_func_8034503C(0xC);
     D_802082A4_func_8034503C = D_802082C0_func_8034503C = 0;
     gameClearSpriteQueue_func_8034503C();
     func_80098A80_func_8034503C(0, 0);

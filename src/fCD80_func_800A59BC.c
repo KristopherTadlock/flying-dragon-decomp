@@ -10,7 +10,7 @@ s32 func_800A5BBC_func_800A59BC(s32, s32, s32, s32, s32);
 s32 gameLoadSequence_func_800A59BC(s32);
 s32 gameStartLoadedSequence_func_800A59BC(void);
 void gameClearSpriteQueue_func_800A59BC();
-void func_80122300_func_800A59BC(void);
+void gameHeapReset_func_800A59BC(void);
 
 /* Converted wave180 w1 tranche 10: local typedefs/externs replaced by
    shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
@@ -70,6 +70,6 @@ int func_800A59BC(int arg0, int arg1, int arg2, int arg3, int arg4, int arg5, in
     D_802082A4 = D_802082BC = D_802082C0 = D_8013FA24 = 0;
     func_80098E8C_func_800A59BC();
     gameWaitFrames_func_800A59BC(1);
-    func_80122300_func_800A59BC();
+    gameHeapReset_func_800A59BC();
     return 0;
 }

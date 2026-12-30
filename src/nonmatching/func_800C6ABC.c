@@ -12,7 +12,7 @@
  * end store casts back to s32. No global is redeclared.
  *
  * Loads chunk idx from the D_8012DBD0 start/end pair table:
- * buf = func_80122324(end - start), gameRomDmaRead(start,
+ * buf = gameMalloc(end - start), gameRomDmaRead(start,
  * buf, end - start). The buffer header is two u16s: data
  * offset in u16s and a first entry code; 6-byte entries
  * (code, a, b as u16s) follow, terminated by code 0xFFFF.
@@ -40,7 +40,7 @@ void func_800C6ABC(s32 idx, s32 flag, s32 clearBit, s32 kind) {
     s32 mask = flag != 0 ? 0x4000 : 0x2000;
     s32 start = D_8012DBD0[idx][0];
     s32 size = D_8012DBD0[idx][1] - start;
-    char *buf = func_80122324(size);
+    char *buf = gameMalloc(size);
     char *data;
     u16 *entry;
 

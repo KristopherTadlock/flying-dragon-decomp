@@ -17,7 +17,7 @@ int func_800EFC38(int arg0, unsigned short arg1, unsigned short arg2, unsigned s
             func_800ED978(0x140);
             return 1;
         } else if (D_8020AD74->unk2F0 & 4) {
-            func_8009AAAC(4, 0, 1, 0xFA, 0xFA, 0xFA);
+            gameStartColorOverlay(4, 0, 1, 0xFA, 0xFA, 0xFA);
             gamePlaySound(0xC9);
             func_800ED978(0x140);
             func_800DC480();

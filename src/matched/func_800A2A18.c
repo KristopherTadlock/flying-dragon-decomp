@@ -14,7 +14,7 @@
 
 void func_800A2A18(void) {
     int local;
-    local = D_8012312C;
+    local = gameScreenFadeState;
     func_80098E8C();
     if (D_8016B44C == 1) {
         func_800A1870();
@@ -45,5 +45,5 @@ void func_800A2A18(void) {
     D_8013F870 = 20.0f;
     D_8013F874 = 2000.0f;
     D_8012A084 = 2;
-    func_80098E70(local);
+    gameSetScreenFadeState(local);
 }

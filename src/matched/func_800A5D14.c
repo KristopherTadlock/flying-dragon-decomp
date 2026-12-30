@@ -39,7 +39,7 @@ void func_800A5D14(void) {
     start = (int) D_4D0370;
     size = D_4F0420 - D_4D0370;
     gameTilemapLayerInit(&D_8016B340, gameLzDecompress((void *) start, 0, size), 0, 0, 0, 0, 0, 0, 0x400, 0x400);
-    D_8016B4D8 = func_80122324(0x14);
+    D_8016B4D8 = gameMalloc(0x14);
     start = (int) D_89DEE0;
     size = D_8A41E0 - D_89DEE0;
     gameTilemapLayerInit(D_8016B4D8, gameLzDecompress((void *) start, 0, size), 0, 0, 0, 0, 0, 0, 0x400, 0x400);

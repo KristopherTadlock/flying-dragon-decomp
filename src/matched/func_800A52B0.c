@@ -56,7 +56,7 @@ void func_800A52B0(void) {
         p++;
     }
     func_800C7D1C();
-    func_800A4440();
+    gameUpdateLights();
     func_800A48C4();
     if (D_8012905C != 0) {
         D_8012905C();

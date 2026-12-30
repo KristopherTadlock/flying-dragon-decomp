@@ -4,7 +4,7 @@
 
 extern s32 D_8035E148_func_8033DEA0;
 extern s32 D_802082A4_func_8033DEA0;
-void func_80099650_func_8033DEA0(s32);
+void gameFadeOutBlocking_func_8033DEA0(s32);
 void gameUnloadFontChunk_func_8033DEA0(void);
 void gameClearSpriteQueue_func_8033DEA0(void);
 void func_80098A80_func_8033DEA0(s32, s32);
@@ -18,12 +18,12 @@ void func_800CB6A0_func_8033DEA0(s32, u8 *);
 void func_8033E340_func_8033DEA0(s32, s32, s32);
 void func_8033E3B8_func_8033DEA0(s32, s32, s32, s32);
 void func_8033CEEC_func_8033DEA0(s32, s32, s32);
-void func_800995AC_func_8033DEA0(s32, s32);
+void gameFadeInBlocking_func_8033DEA0(s32, s32);
 void func_8033E4D8_func_8033DEA0(s32, s32, s32, s32);
 void func_8033DEA0(s32 arg0, s32 arg1) {
     u8 buf[24];
     D_8035E148_func_8033DEA0 = arg1;
-    func_80099650_func_8033DEA0(0x30);
+    gameFadeOutBlocking_func_8033DEA0(0x30);
     D_802082A4_func_8033DEA0 = 0;
     gameUnloadFontChunk_func_8033DEA0();
     gameClearSpriteQueue_func_8033DEA0();
@@ -39,7 +39,7 @@ void func_8033DEA0(s32 arg0, s32 arg1) {
     func_8033E3B8_func_8033DEA0(0x1B, 5, arg1, arg0);
     func_8033CEEC_func_8033DEA0(arg0, 14, 8);
     D_802082A4_func_8033DEA0 = 1;
-    func_800995AC_func_8033DEA0(1, 0x30);
+    gameFadeInBlocking_func_8033DEA0(1, 0x30);
     func_8033E4D8_func_8033DEA0(arg0, 3, 15, 2);
 }
 
@@ -184,7 +184,7 @@ void func_8033E3B8(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 
  
 u16 *gameLoadTextArchiveStream(s32);
-void func_801223E8_func_8033ECE8(u16 *);
+void gameFree_func_8033ECE8(u16 *);
 void func_8033ECE8(u16 *arg0)
 {
     u16 *src;
@@ -195,7 +195,7 @@ void func_8033ECE8(u16 *arg0)
         if (src[i] == 0xFFFC) break;
     }
     arg0[i] = 0xFFFE;
-    func_801223E8_func_8033ECE8(src);
+    gameFree_func_8033ECE8(src);
 }
 
 

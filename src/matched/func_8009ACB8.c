@@ -7,4 +7,4 @@
 #include "globals.h"
 #include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
-int func_8009ACB8(void){if((*((u16*)&(D_80122450.unk2)))&1){(*((u16*)&(D_80122450.unk2)))=0;(*((u16*)&(D_80122450.unk0)))=0;}return D_80122460=0;}
+int gameCancelScreenFade(void){if((*((u16*)&(gameScreenOverlay.flags)))&1){(*((u16*)&(gameScreenOverlay.flags)))=0;(*((u16*)&(gameScreenOverlay.mode)))=0;}return gameScreenFadeMode=0;}

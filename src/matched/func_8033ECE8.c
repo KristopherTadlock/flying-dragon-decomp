@@ -1,6 +1,6 @@
 typedef int s32; typedef unsigned short u16;
 u16 *gameLoadTextArchiveStream(s32);
-void func_801223E8(u16 *);
+void gameFree(u16 *);
 void func_8033ECE8(u16 *arg0)
 {
     u16 *src;
@@ -11,5 +11,5 @@ void func_8033ECE8(u16 *arg0)
         if (src[i] == 0xFFFC) break;
     }
     arg0[i] = 0xFFFE;
-    func_801223E8(src);
+    gameFree(src);
 }

@@ -14,8 +14,8 @@ extern u8 D_80375984[];
 extern u8 D_803759B0[];
 extern void gameWaitFrames(s32);
 extern void func_80098A80(s32, s32);
-extern s32 func_80098E70(s32);
-extern void func_80099650(s32);
+extern s32 gameSetScreenFadeState(s32);
+extern void gameFadeOutBlocking(s32);
 extern void func_800A0374(s32);
 extern void func_800AA2E0(s32);
 extern void gamePlaySound(s32);
@@ -38,7 +38,7 @@ s32 func_80370B80(void) {
     D_802082A4 = 1;
     D_802082BC = 0;
     func_800AA2E0(D_8020C038 + 1);
-    func_80098E70(0);
+    gameSetScreenFadeState(0);
     sel = 0;
     if (D_80182000[D_8020C038].f4 == 1 && D_80182000[D_8020C038].f6 == 1) {
         sel = 1;
@@ -90,7 +90,7 @@ loop:
     case 2:
         break;
     }
-    func_80099650(0x11);
+    gameFadeOutBlocking(0x11);
     D_802082A4 = D_802082BC = 0;
     func_80098A80(0, 0);
     gameClearSpriteQueue();

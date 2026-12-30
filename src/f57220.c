@@ -14,7 +14,7 @@ s32 func_800F06C0_func_800EE5F4();
 s32 func_800F0890_func_800EE5F4();
 void func_800DE5E0_func_800EEC44(void);
 void func_800DED20_func_800EEC44();
-void func_8009AAAC_func_800EFC38(s32, s32, s32, s32, s32, s32);
+void gameStartColorOverlay_func_800EFC38(s32, s32, s32, s32, s32, s32);
 s32 gamePlaySound_func_800EFC38();
 void func_800DC480_func_800EFC38(void);
 s32 func_800ED978_func_800EFC38();
@@ -436,7 +436,7 @@ int func_800EFC38(int arg0, unsigned short arg1, unsigned short arg2, unsigned s
             func_800ED978_func_800EFC38(0x140);
             return 1;
         } else if (D_8020AD74->unk2F0 & 4) {
-            func_8009AAAC_func_800EFC38(4, 0, 1, 0xFA, 0xFA, 0xFA);
+            gameStartColorOverlay_func_800EFC38(4, 0, 1, 0xFA, 0xFA, 0xFA);
             gamePlaySound_func_800EFC38(0xC9);
             func_800ED978_func_800EFC38(0x140);
             func_800DC480_func_800EFC38();

@@ -5,8 +5,8 @@ typedef struct { char pad[0x4000]; } Big;
 typedef struct { char pad[8]; u16 *unk8; } Inner;
 typedef struct { char pad[0x10]; Inner *unk10; } Outer;
 extern Small D_80148E08[]; extern Big D_801490C8[];
-extern Gfx *D_801696C8; extern s32 D_801696CC;
-extern u16 D_80122450; extern u32 gameFrameCount; extern s32 D_80123134;
+extern Gfx *gameGfxPtr; extern s32 D_801696CC;
+extern u16 gameScreenOverlay; extern u32 gameFrameCount; extern s32 D_80123134;
 extern Outer *D_80129F28;
 extern s32 D_802082A4; extern s32 D_802082BC;
 extern char gameTextLayer0[]; extern char gameTextLayer1[];
@@ -27,7 +27,7 @@ Gfx *gameEmitQueuedSprites(Gfx *, s32);
 Gfx *gameTilemapLayerRender(Gfx *, void *);
 void osSetThreadPri(s32, s32);
 void osWritebackDCacheAll(void);
-#define GFXW(a,b) { Gfx *_g = D_801696C8++; _g->unk0 = (a); _g->unk4 = (b); }
+#define GFXW(a,b) { Gfx *_g = gameGfxPtr++; _g->unk0 = (a); _g->unk4 = (b); }
 
 void func_8031B744(void) {
     void *p;
@@ -37,24 +37,24 @@ void func_8031B744(void) {
     u16 tmp;
     osSetThreadPri(0, 0xA);
     if (D_80351570 == 2) {
-        D_801696C8 = (Gfx *)&D_801490C8[D_801696CC];
+        gameGfxPtr = (Gfx *)&D_801490C8[D_801696CC];
         p = &D_80148E08[D_801696CC];
         func_8009CB00(3);
-        D_801696C8 = func_800ACC84(D_801696C8, D_8035AC60);
-        if (D_8035156C != 0) D_801696C8 = func_800ACC84(D_801696C8, D_8035AC48);
+        gameGfxPtr = func_800ACC84(gameGfxPtr, D_8035AC60);
+        if (D_8035156C != 0) gameGfxPtr = func_800ACC84(gameGfxPtr, D_8035AC48);
         GFXW(0xE9000000, 0)
         GFXW(0xB8000000, 0)
         osWritebackDCacheAll();
         q = (Gfx *)&D_801490C8[D_801696CC];
-        func_8009C1A8(p, q, (((s32)D_801696C8 - (s32)q) >> 3) << 3, 6, 0);
+        func_8009C1A8(p, q, (((s32)gameGfxPtr - (s32)q) >> 3) << 3, 6, 0);
     }
     if (D_80351574 != 0 || D_80129F28 != 0 || D_80351580 != 0 || D_80351584 != 0) {
-        D_801696C8 = (Gfx *)&D_801490C8[D_801696CC];
+        gameGfxPtr = (Gfx *)&D_801490C8[D_801696CC];
         p = &D_80148E08[D_801696CC];
         func_8009CB00(3);
         if (D_80351574 != 0) {
-            D_801696C8 = gameEmitSpriteDraw(D_801696C8, D_80351578, (s16)(D_8035AC8C * 4), (s16)(D_8035AC8E * 4), D_8035AC90, D_8035AC92, D_8035AC94, D_8035AC96, D_8035AC98, D_8035AC9A, D_8035AC9C, D_8035AC9E);
-            D_801696C8 = gameEmitSpriteDraw(D_801696C8, D_8035157C, (s16)(D_8035ACA0 * 4), (s16)(D_8035ACA2 * 4), D_8035ACA8, D_8035ACB0, D_8035ACB8, D_8035ACC0, D_8035ACC8, D_8035ACD0, D_8035ACD8, D_8035ACE0);
+            gameGfxPtr = gameEmitSpriteDraw(gameGfxPtr, D_80351578, (s16)(D_8035AC8C * 4), (s16)(D_8035AC8E * 4), D_8035AC90, D_8035AC92, D_8035AC94, D_8035AC96, D_8035AC98, D_8035AC9A, D_8035AC9C, D_8035AC9E);
+            gameGfxPtr = gameEmitSpriteDraw(gameGfxPtr, D_8035157C, (s16)(D_8035ACA0 * 4), (s16)(D_8035ACA2 * 4), D_8035ACA8, D_8035ACB0, D_8035ACB8, D_8035ACC0, D_8035ACC8, D_8035ACD0, D_8035ACD8, D_8035ACE0);
             if (gameFrameCount % 3U == 0) {
                 u = D_80351578->unk10->unk8 + 0xF;
                 tmp = *u;
@@ -71,52 +71,52 @@ void func_8031B744(void) {
                 *u = tmp;
             }
         }
-        if (D_80129F28 != 0) D_801696C8 = gameEmitSpriteDraw(D_801696C8, D_80129F28, (s16)(D_80208330 * 4), (s16)(D_80208332 * 4), D_80208334, D_80208336, D_80208338, D_8020833A, D_8020833C, D_8020833E, D_80208340, D_80208342);
-        if (D_80351580 != 0) D_801696C8 = gameEmitSpriteDraw(D_801696C8, D_80351580, (s16)(D_8035ACF8 * 4), (s16)(D_8035ACFA * 4), D_8035AD00, D_8035AD08, D_8035AD10, D_8035AD18, D_8035AD20, D_8035AD28, D_8035AD30, D_8035AD38);
-        if (D_80351584 != 0) D_801696C8 = gameEmitSpriteDraw(D_801696C8, D_80351584, (s16)(D_8035E118 * 4), (s16)(D_8035E120 * 4), D_8035E128, D_8035E130, D_8035E138, D_8035E140, D_8035E14C, D_8035E758, D_8035E760, D_8035E768);
+        if (D_80129F28 != 0) gameGfxPtr = gameEmitSpriteDraw(gameGfxPtr, D_80129F28, (s16)(D_80208330 * 4), (s16)(D_80208332 * 4), D_80208334, D_80208336, D_80208338, D_8020833A, D_8020833C, D_8020833E, D_80208340, D_80208342);
+        if (D_80351580 != 0) gameGfxPtr = gameEmitSpriteDraw(gameGfxPtr, D_80351580, (s16)(D_8035ACF8 * 4), (s16)(D_8035ACFA * 4), D_8035AD00, D_8035AD08, D_8035AD10, D_8035AD18, D_8035AD20, D_8035AD28, D_8035AD30, D_8035AD38);
+        if (D_80351584 != 0) gameGfxPtr = gameEmitSpriteDraw(gameGfxPtr, D_80351584, (s16)(D_8035E118 * 4), (s16)(D_8035E120 * 4), D_8035E128, D_8035E130, D_8035E138, D_8035E140, D_8035E14C, D_8035E758, D_8035E760, D_8035E768);
         GFXW(0xE9000000, 0)
         GFXW(0xB8000000, 0)
         osWritebackDCacheAll();
         q = (Gfx *)&D_801490C8[D_801696CC];
-        func_8009C1A8(p, q, (((s32)D_801696C8 - (s32)q) >> 3) << 3, 6, 0);
+        func_8009C1A8(p, q, (((s32)gameGfxPtr - (s32)q) >> 3) << 3, 6, 0);
     }
     if (D_80351570 == 1 || D_80351560 != 0) {
-        D_801696C8 = (Gfx *)&D_801490C8[D_801696CC];
+        gameGfxPtr = (Gfx *)&D_801490C8[D_801696CC];
         p = &D_80148E08[D_801696CC];
         func_8009CB00(3);
         if (D_80351570 == 1) {
-            D_801696C8 = func_800ACC84(D_801696C8, D_8035AC60);
-            D_801696C8 = func_800ACC84(D_801696C8, D_8035AC48);
+            gameGfxPtr = func_800ACC84(gameGfxPtr, D_8035AC60);
+            gameGfxPtr = func_800ACC84(gameGfxPtr, D_8035AC48);
         }
-        if (D_80351560 != 0) D_801696C8 = func_800ACC84(D_801696C8, D_8035A7E8);
+        if (D_80351560 != 0) gameGfxPtr = func_800ACC84(gameGfxPtr, D_8035A7E8);
         GFXW(0xE9000000, 0)
         GFXW(0xB8000000, 0)
         osWritebackDCacheAll();
         q = (Gfx *)&D_801490C8[D_801696CC];
-        func_8009C1A8(p, q, (((s32)D_801696C8 - (s32)q) >> 3) << 3, 6, 0);
+        func_8009C1A8(p, q, (((s32)gameGfxPtr - (s32)q) >> 3) << 3, 6, 0);
     }
-    D_801696C8 = (Gfx *)&D_801490C8[D_801696CC];
+    gameGfxPtr = (Gfx *)&D_801490C8[D_801696CC];
         p = &D_80148E08[D_801696CC];
         func_8009CB00(3);
-    if (D_80351568 != 0) D_801696C8 = func_800ACC84(D_801696C8, D_8035AA10);
-    if (D_80351564 != 0) D_801696C8 = func_800ACC84(D_801696C8, D_8035A920);
-    D_801696C8 = gameEmitQueuedSprites(D_801696C8, 0);
+    if (D_80351568 != 0) gameGfxPtr = func_800ACC84(gameGfxPtr, D_8035AA10);
+    if (D_80351564 != 0) gameGfxPtr = func_800ACC84(gameGfxPtr, D_8035A920);
+    gameGfxPtr = gameEmitQueuedSprites(gameGfxPtr, 0);
     GFXW(0xE9000000, 0)
     GFXW(0xB8000000, 0)
     osWritebackDCacheAll();
     q = (Gfx *)&D_801490C8[D_801696CC];
-    func_8009C1A8(p, q, (((s32)D_801696C8 - (s32)q) >> 3) << 3, 6, 0);
-    if (D_80122450 == 1) func_8009D438((s32 *)&D_80122450, 0);
-    D_801696C8 = (Gfx *)&D_801490C8[D_801696CC];
+    func_8009C1A8(p, q, (((s32)gameGfxPtr - (s32)q) >> 3) << 3, 6, 0);
+    if (gameScreenOverlay == 1) func_8009D438((s32 *)&gameScreenOverlay, 0);
+    gameGfxPtr = (Gfx *)&D_801490C8[D_801696CC];
         p = &D_80148E08[D_801696CC];
         func_8009CB00(3);
-    if (D_802082BC != 0) D_801696C8 = gameTilemapLayerRender(D_801696C8, gameTextLayer1);
-    if (D_802082A4 != 0) D_801696C8 = gameTilemapLayerRender(D_801696C8, gameTextLayer0);
+    if (D_802082BC != 0) gameGfxPtr = gameTilemapLayerRender(gameGfxPtr, gameTextLayer1);
+    if (D_802082A4 != 0) gameGfxPtr = gameTilemapLayerRender(gameGfxPtr, gameTextLayer0);
     GFXW(0xE9000000, 0)
         GFXW(0xB8000000, 0)
         osWritebackDCacheAll();
         q = (Gfx *)&D_801490C8[D_801696CC];
-        func_8009C1A8(p, q, (((s32)D_801696C8 - (s32)q) >> 3) << 3, 6, 0);
-    func_8009D438((s32 *)&D_80122450, 0x40);
+        func_8009C1A8(p, q, (((s32)gameGfxPtr - (s32)q) >> 3) << 3, 6, 0);
+    func_8009D438((s32 *)&gameScreenOverlay, 0x40);
     if (D_80123134 != 0) osSetThreadPri(0, 0x37);
 }

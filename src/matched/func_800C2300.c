@@ -17,7 +17,7 @@ int gameStepTextStream(int a, int b, int c, int d, int e, int f) {
     }
     v = gameInterpretTextStream(a, b, c, d, e, f);
     if (v) {
-        func_801223E8(gameTextStreamBase);
+        gameFree(gameTextStreamBase);
     }
     return v;
 }

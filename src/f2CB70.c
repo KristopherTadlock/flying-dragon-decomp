@@ -8,13 +8,13 @@ s32 gameDrawNumberTiles_func_800C1F70();
 s32 gameWaitFrames_func_800C1F70();
 s16* gameTilemapSetCell_func_800C1F70(Struct_D_801342CC*,s32,s32,u16);
 s32 gameInterpretTextStream_func_800C1F70(s32, s32, s32, s32, s32, s32);
-void func_801223E8_func_800C1F70(s32);
+void gameFree_func_800C1F70(s32);
 s32 gameLoadTextArchiveStream_func_800C2270(s32, s32);
 void gameClearTextRect_func_800C2270(s32, s32, s32, s32);
 s32 gameInterpretTextStream_func_800C2300(s32, s32, s32, s32, s32, s32);
-void func_801223E8_func_800C2300(s32);
+void gameFree_func_800C2300(s32);
 s32 gameLoadTextArchiveStream_func_800C2A1C(s32, s32);
-void func_801223E8_func_800C2A1C(s32);
+void gameFree_func_800C2A1C(s32);
 void gameTilemapFillRect_func_800C2F50(char*,s32,s32,s32,s32,u16);
 void gameDrawGlyphStream_func_800C2FA0(s32*, s32, s32, u16*);
 s32 gameDrawGlyphAtCursor_func_800C3080();
@@ -48,7 +48,7 @@ void gameDrawTextOrTiles(s32 a0, s32 a1, s32 a2, s32 a3, s32 arg4, s32 arg5, s32
         do {
             gameWaitFrames_func_800C1F70(1);
         } while (gameInterpretTextStream_func_800C1F70(a0, a1, a2, arg4, arg5, gameTextPaletteMask) == 0);
-        func_801223E8_func_800C1F70(gameTextStreamBase);
+        gameFree_func_800C1F70(gameTextStreamBase);
     } else if ((a3 & 0xF000) == 0xE000) {
         a3 &= 0x1FFF;
         gameDrawNumberTiles_func_800C1F70(a0, a1, a2, a3, arg4, arg5, arg6);
@@ -76,16 +76,16 @@ void gameDrawTextOrTiles(s32 a0, s32 a1, s32 a2, s32 a3, s32 arg4, s32 arg5, s32
    by shared headers; unanchored/named fields via canonical unkXX or
    byte-offset exception views. Local prototypes kept. */
 
-int func_80122324_func_800C21BC(int); void gameRomDmaRead_func_800C21BC(int, int, int); void func_801223E8_func_800C21BC(int); int gameLzDecompress_func_800C21BC(int, int, int);
+int gameMalloc_func_800C21BC(int); void gameRomDmaRead_func_800C21BC(int, int, int); void gameFree_func_800C21BC(int); int gameLzDecompress_func_800C21BC(int, int, int);
 int gameLoadTextArchiveStream_func_800C21BC(int a0, int a1) {
     int buf; Struct_D_8012D0E4 *e; int start; int size;
     e = &(((Struct_D_8012D0E4*)&gameTextArchiveTable)[a0]); start = (e->start); size = (e->end) - start; buf = 0;
     if (size != 0) {
-        buf = func_80122324_func_800C21BC(size);
+        buf = gameMalloc_func_800C21BC(size);
         gameRomDmaRead_func_800C21BC(start, buf, size);
         start = (((TextArchiveEntry *)(buf + a1 * 8))->offset) + (e->start);
         size = (((TextArchiveEntry *)(buf + a1 * 8))->size);
-        func_801223E8_func_800C21BC(buf);
+        gameFree_func_800C21BC(buf);
         
         if (size != 0) buf = gameLzDecompress_func_800C21BC(start, 0, size);
     }
@@ -123,7 +123,7 @@ int gameStepTextStream(int a, int b, int c, int d, int e, int f) {
     }
     v = gameInterpretTextStream_func_800C2300(a, b, c, d, e, f);
     if (v) {
-        func_801223E8_func_800C2300(gameTextStreamBase);
+        gameFree_func_800C2300(gameTextStreamBase);
     }
     return v;
 }
@@ -141,7 +141,7 @@ int gameCopyTextArchiveStream(unsigned short *arg0, int arg1, int arg2) {
     unsigned short *dst;
     unsigned short *p;
     src = gameLoadTextArchiveStream_func_800C2A1C(arg1, arg2);
-    if (src == 0) { i = 0; dst = arg0; } else { dst = arg0; i = 0; p = src; do { *dst = *p; if (*p++ == 0xFFFC) break; i++; dst++; } while (i != 0x100); func_801223E8_func_800C2A1C(src); }
+    if (src == 0) { i = 0; dst = arg0; } else { dst = arg0; i = 0; p = src; do { *dst = *p; if (*p++ == 0xFFFC) break; i++; dst++; } while (i != 0x100); gameFree_func_800C2A1C(src); }
     *dst = 0xFF80;
     return i;
 }

@@ -17,7 +17,7 @@ extern char D_8D7D10[];
 extern s32 D_8016B36C;
 extern s32 D_8035EC14;
 extern s32 D_802082A4;
-void func_80099650(s32);
+void gameFadeOutBlocking(s32);
 void gameClearSpriteQueue(void);
 void func_80098A80(s32, s32);
 void gameWaitFrames(s32);
@@ -27,13 +27,13 @@ void gameLzDecompress(char *, s32, s32);
 void func_80098E8C(void);
 void func_803289C4(void);
 void func_80328FEC(void);
-void func_800995AC(s32, s32);
+void gameFadeInBlocking(s32, s32);
 void func_803292B8(void);
-void func_80098E70(s32);
+void gameSetScreenFadeState(s32);
 void func_803287F4(s32 arg0) {
     if (arg0 == 0) {
         if (D_8035EB58 == 2) {
-            func_80099650(0x60);
+            gameFadeOutBlocking(0x60);
             gameClearSpriteQueue();
             func_80098A80(0, 0);
             gameWaitFrames(0);
@@ -61,13 +61,13 @@ void func_803287F4(s32 arg0) {
     if (D_8035EB58 == 2) {
         if (arg0 != 2) {
             D_802082A4 = 1;
-            func_800995AC(1, 0x60);
+            gameFadeInBlocking(1, 0x60);
         } else {
             func_803292B8();
         }
     }
     if (arg0 == 1) {
         D_802082A4 = 1;
-        func_80098E70(0);
+        gameSetScreenFadeState(0);
     }
 }

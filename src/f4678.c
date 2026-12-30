@@ -69,74 +69,74 @@ int func_8009A5D8_func_8009A5D8(char *arg0, char *arg1) {
    by shared headers; unanchored/named fields via canonical unkXX or
    byte-offset exception views. Local prototypes kept. */
 
-void func_8009A674(int arg0, int arg1, int arg2) {
+void gameStartFadeToColor(int arg0, int arg1, int arg2) {
     if (D_8012249C == 0) {
-        D_80122460 = 1;
-        D_8013F594 = arg1;
-        D_8013F590 = 0;
-        D_8013F598 = (arg2 >= 0x15 ? 0x14 : arg2) * 3;
-        (D_80122450.unk0) = 2;
-        (D_80122450.unk2) = 0;
-        (D_80122450.unk4) = 0;
-        (D_80122450.unk6) = 0;
-        (D_80122450.unk8) = 0x140;
-        (D_80122450.unkA) = 0xF0;
-        (D_80122450.unkE) = 0;
-        (D_80122450.unkD) = 0;
-        (D_80122450.unkC) = 0;
-        (D_80122450.unkF) = 0;
+        gameScreenFadeMode = 1;
+        gameFadeDuration = arg1;
+        gameFadeCounter = 0;
+        gameFadeColorIndex = (arg2 >= 0x15 ? 0x14 : arg2) * 3;
+        (gameScreenOverlay.mode) = 2;
+        (gameScreenOverlay.flags) = 0;
+        (gameScreenOverlay.x) = 0;
+        (gameScreenOverlay.y) = 0;
+        (gameScreenOverlay.width) = 0x140;
+        (gameScreenOverlay.height) = 0xF0;
+        (gameScreenOverlay.blue) = 0;
+        (gameScreenOverlay.green) = 0;
+        (gameScreenOverlay.red) = 0;
+        (gameScreenOverlay.alpha) = 0;
     }
 }
 
 /* Converted wave172 w1 tranche 2: local typedefs/externs replaced by
    shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
-void func_8009A708(void) {
+void gameUpdateFadeToColor(void) {
     u8 a1;
     u8 a0;
     u8 v1;
-    if (D_8013F598 < 0) {
+    if (gameFadeColorIndex < 0) {
         v1 = 0xFF;
         a0 = 0xFF;
         a1 = 0xFF;
     } else {
-        a1 = D_80122910[D_8013F598];
-        a0 = D_80122910[D_8013F598 + 1];
-        v1 = D_80122910[D_8013F598 + 2];
+        a1 = gameFadeColorTable[gameFadeColorIndex];
+        a0 = gameFadeColorTable[gameFadeColorIndex + 1];
+        v1 = gameFadeColorTable[gameFadeColorIndex + 2];
     }
-    if (D_8013F590 >= D_8013F594) {
-        if (D_80122450.unkC == 0xFF && D_80122450.unkD == 0xFF && D_80122450.unkE == 0xFF && D_80122450.unkF == 0xFF) {
+    if (gameFadeCounter >= gameFadeDuration) {
+        if (gameScreenOverlay.red == 0xFF && gameScreenOverlay.green == 0xFF && gameScreenOverlay.blue == 0xFF && gameScreenOverlay.alpha == 0xFF) {
             return;
         }
-        if (D_80122450.unkC >= 0xF5) {
-            D_80122450.unkC = 0xFF;
+        if (gameScreenOverlay.red >= 0xF5) {
+            gameScreenOverlay.red = 0xFF;
         } else {
-            D_80122450.unkC += 0xA;
+            gameScreenOverlay.red += 0xA;
         }
-        if (D_80122450.unkD >= 0xF5) {
-            D_80122450.unkD = 0xFF;
+        if (gameScreenOverlay.green >= 0xF5) {
+            gameScreenOverlay.green = 0xFF;
         } else {
-            D_80122450.unkD += 0xA;
+            gameScreenOverlay.green += 0xA;
         }
-        if (D_80122450.unkE >= 0xF5) {
-            D_80122450.unkE = 0xFF;
+        if (gameScreenOverlay.blue >= 0xF5) {
+            gameScreenOverlay.blue = 0xFF;
         } else {
-            D_80122450.unkE += 0xA;
+            gameScreenOverlay.blue += 0xA;
         }
-        if (D_80122450.unkF >= 0xF5) {
-            D_80122450.unkF = 0xFF;
+        if (gameScreenOverlay.alpha >= 0xF5) {
+            gameScreenOverlay.alpha = 0xFF;
         } else {
-            D_80122450.unkF += 0xA;
+            gameScreenOverlay.alpha += 0xA;
         }
     } else {
-        D_8013F590++;
-        D_80122450.unkC = a1 * D_8013F590 / D_8013F594;
-        D_80122450.unkD = a0 * D_8013F590 / D_8013F594;
-        D_80122450.unkE = v1 * D_8013F590 / D_8013F594;
-        if (D_80122450.unkF >= 0xF5) {
-            D_80122450.unkF = 0xFF;
+        gameFadeCounter++;
+        gameScreenOverlay.red = a1 * gameFadeCounter / gameFadeDuration;
+        gameScreenOverlay.green = a0 * gameFadeCounter / gameFadeDuration;
+        gameScreenOverlay.blue = v1 * gameFadeCounter / gameFadeDuration;
+        if (gameScreenOverlay.alpha >= 0xF5) {
+            gameScreenOverlay.alpha = 0xFF;
         } else {
-            D_80122450.unkF += 0xA;
+            gameScreenOverlay.alpha += 0xA;
         }
     }
 }
@@ -144,59 +144,59 @@ void func_8009A708(void) {
 /* Converted wave174 w1 tranche 4: local typedefs/externs replaced by
    shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
-void func_8009A904(int a,int b){if(!D_8012249C){D_80122460=2;D_8013F594=a;D_8013F598=(b>0x14?0x14:b)*3;}}
+void gameStartFadeFromColor(int a,int b){if(!D_8012249C){gameScreenFadeMode=2;gameFadeDuration=a;gameFadeColorIndex=(b>0x14?0x14:b)*3;}}
 
 /* Converted wave173 w1 tranche 3: local typedefs/externs replaced by
    shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
-void func_8009A954(void) {
+void gameUpdateFadeFromColor(void) {
     u8 a;
     u8 b;
     u8 c;
     int t;
     int idx;
-    idx = D_8013F598;
+    idx = gameFadeColorIndex;
     c = 0xFF;
     b = 0xFF;
     if (idx < 0) {
         a = 0xFF;
     } else {
-        a = D_80122910[idx];
-        b = D_80122910[idx + 1];
-        c = D_80122910[idx + 2];
+        a = gameFadeColorTable[idx];
+        b = gameFadeColorTable[idx + 1];
+        c = gameFadeColorTable[idx + 2];
     }
-    t = --D_8013F590;
+    t = --gameFadeCounter;
     if (t <= 0) {
-        D_80122450.unk0 = 0;
-        D_80122460 = 0;
+        gameScreenOverlay.mode = 0;
+        gameScreenFadeMode = 0;
     }
-    D_80122450.unkC = a * t / D_8013F594;
-    D_80122450.unkD = b * t / D_8013F594;
-    D_80122450.unkE = c * t / D_8013F594;
-    if (D_80122450.unkF < 0xB) {
-        D_80122450.unkF = 0;
+    gameScreenOverlay.red = a * t / gameFadeDuration;
+    gameScreenOverlay.green = b * t / gameFadeDuration;
+    gameScreenOverlay.blue = c * t / gameFadeDuration;
+    if (gameScreenOverlay.alpha < 0xB) {
+        gameScreenOverlay.alpha = 0;
     } else {
-        D_80122450.unkF -= 0xA;
+        gameScreenOverlay.alpha -= 0xA;
     }
 }
 
 /* Converted wave173 w1 tranche 3: local typedefs/externs replaced by
    shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
-void func_8009AAAC(int a,int b,int c,int d,int e,int f){
+void gameStartColorOverlay(int a,int b,int c,int d,int e,int f){
 if(D_8012249C==0){
-D_80122460=3;
-D_8013F594=c;
-D_80122450.unk0=1;
-D_80122450.unk2=0;
-D_80122450.unk4=0;
-D_80122450.unk6=0;
-D_80122450.unk8=0x140;
-D_80122450.unkA=0xF0;
-D_80122450.unkC=d;
-D_80122450.unkD=e;
-D_80122450.unkE=f;
-D_80122450.unkF=0xFF;
+gameScreenFadeMode=3;
+gameFadeDuration=c;
+gameScreenOverlay.mode=1;
+gameScreenOverlay.flags=0;
+gameScreenOverlay.x=0;
+gameScreenOverlay.y=0;
+gameScreenOverlay.width=0x140;
+gameScreenOverlay.height=0xF0;
+gameScreenOverlay.red=d;
+gameScreenOverlay.green=e;
+gameScreenOverlay.blue=f;
+gameScreenOverlay.alpha=0xFF;
 }
 }
 
@@ -205,7 +205,7 @@ D_80122450.unkF=0xFF;
    Exception-view casts where the canonical decl differs from the
    local view this function was matched with. */
 
-void func_8009AB24(void){if(--D_8013F594==0){(*((s16*)&D_80122450))=0; D_80122460=0;}}
+void gameUpdateColorOverlay(void){if(--gameFadeDuration==0){(*((s16*)&gameScreenOverlay))=0; gameScreenFadeMode=0;}}
 
 /* Converted wave177 w1 tranche 7: local typedefs/externs replaced by
    shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
@@ -223,26 +223,26 @@ void func_8009AB60(void) {}
 
 
 
-void func_8009AB68(int arg0)
+void gameStartExpandingOverlay(int arg0)
 {
     if (D_8012249C == 0) {
         if (arg0 != 0) {
-            D_80122460 = 5;
-            D_80122450.unk0 = 1;
-            D_80122450.unk2 = 1;
-            D_80122450.unk4 = 0xA0;
-            D_80122450.unk6 = 0x78;
-            D_80122450.unk8 = 0xA;
-            D_80122450.unkA = 0xA;
-            D_80122450.unkC = 0;
-            D_80122450.unkD = 0;
-            D_80122450.unkE = 0;
-            D_80122450.unkF = 0xFF;
+            gameScreenFadeMode = 5;
+            gameScreenOverlay.mode = 1;
+            gameScreenOverlay.flags = 1;
+            gameScreenOverlay.x = 0xA0;
+            gameScreenOverlay.y = 0x78;
+            gameScreenOverlay.width = 0xA;
+            gameScreenOverlay.height = 0xA;
+            gameScreenOverlay.red = 0;
+            gameScreenOverlay.green = 0;
+            gameScreenOverlay.blue = 0;
+            gameScreenOverlay.alpha = 0xFF;
             return;
         }
-        D_80122460 = 0;
-        D_80122450.unk0 = 0;
-        D_80122450.unk2 = 0;
+        gameScreenFadeMode = 0;
+        gameScreenOverlay.mode = 0;
+        gameScreenOverlay.flags = 0;
         func_800AF820_func_8009AB68();
     }
 }
@@ -254,19 +254,19 @@ void func_8009AB68(int arg0)
 
 
 
-void func_8009AC04(void) {
-    if ((*((u16*)&(D_80122450.unk2))) & 1) {
-        if (D_80122450.unk8 >= 0xC8) {
-            func_8009AD84_func_8009AC04(D_80122450.unk4, D_80122450.unk6, 0, D_80122450.unkC, D_80122450.unkD, D_80122450.unkE, D_80122450.unkF);
-            (*((u16*)&(D_80122450.unk2))) = 0;
-            D_80122450.unk4 = 0;
-            D_80122450.unk6 = 0;
-            D_80122450.unk8 = 0x140;
-            D_80122450.unkA = 0xF0;
+void gameUpdateExpandingOverlay(void) {
+    if ((*((u16*)&(gameScreenOverlay.flags))) & 1) {
+        if (gameScreenOverlay.width >= 0xC8) {
+            func_8009AD84_func_8009AC04(gameScreenOverlay.x, gameScreenOverlay.y, 0, gameScreenOverlay.red, gameScreenOverlay.green, gameScreenOverlay.blue, gameScreenOverlay.alpha);
+            (*((u16*)&(gameScreenOverlay.flags))) = 0;
+            gameScreenOverlay.x = 0;
+            gameScreenOverlay.y = 0;
+            gameScreenOverlay.width = 0x140;
+            gameScreenOverlay.height = 0xF0;
             func_800AF450_func_8009AC04(3, 0, 2);
         } else {
-            D_80122450.unk8 += 0xA;
-            D_80122450.unkA = D_80122450.unk8;
+            gameScreenOverlay.width += 0xA;
+            gameScreenOverlay.height = gameScreenOverlay.width;
         }
     }
 }
@@ -276,4 +276,4 @@ void func_8009AC04(void) {
    Exception-view casts where the canonical decl differs from the
    local view this function was matched with. */
 
-int func_8009ACB8(void){if((*((u16*)&(D_80122450.unk2)))&1){(*((u16*)&(D_80122450.unk2)))=0;(*((u16*)&(D_80122450.unk0)))=0;}return D_80122460=0;}
+int gameCancelScreenFade(void){if((*((u16*)&(gameScreenOverlay.flags)))&1){(*((u16*)&(gameScreenOverlay.flags)))=0;(*((u16*)&(gameScreenOverlay.mode)))=0;}return gameScreenFadeMode=0;}

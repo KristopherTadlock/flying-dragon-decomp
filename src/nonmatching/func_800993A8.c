@@ -6,8 +6,8 @@
  * globals D_801226F8/D_8013F890 not in include/globals.h,
  * declared locally.)
  *
- * Calls func_80098EDC, emits a {0x06000000, 0x001228D8} command
- * to the display list at D_801696C8, then converts up to 10
+ * Calls gameSetupOrthoProjection, emits a {0x06000000, 0x001228D8} command
+ * to the display list at gameGfxPtr, then converts up to 10
  * 16-byte source records at D_80209070 (skipping records whose
  * first u16 is zero) into pairs of 16-byte vertices at
  * D_801226F8: left x = src.s16[2], right x = src.s16[2] +
@@ -27,10 +27,10 @@ void func_800993A8(void) {
     char *src = (char *)&D_80209070;
     s32 count = 0;
     s32 i;
-    func_80098EDC();
-    D_801696C8[0].w0 = 0x06000000;
-    D_801696C8[0].w1 = 0x001228D8;
-    D_801696C8++;
+    gameSetupOrthoProjection();
+    gameGfxPtr[0].w0 = 0x06000000;
+    gameGfxPtr[0].w1 = 0x001228D8;
+    gameGfxPtr++;
     for (i = 0; i < 10; i++, src += 0x10) {
         if (*(u16 *)src != 0) {
             char *left = D_801226F8 + count * 0x10;
@@ -61,23 +61,23 @@ void func_800993A8(void) {
                 if (chunk > 0x20) {
                     chunk = 0x20;
                 }
-                D_801696C8[0].w0 = 0x04000000 |
+                gameGfxPtr[0].w0 = 0x04000000 |
                     (((chunk << 10) | ((chunk << 4) - 1)) & 0xFFFF);
-                D_801696C8[0].w1 = (s32)(D_801226F8 + done * 0x10);
-                D_801696C8++;
+                gameGfxPtr[0].w1 = (s32)(D_801226F8 + done * 0x10);
+                gameGfxPtr++;
             }
-            D_801696C8[0].w0 = 0xB5000000;
-            D_801696C8[0].w1 = ((pair * 2 & 0xFF) << 16) |
+            gameGfxPtr[0].w0 = 0xB5000000;
+            gameGfxPtr[0].w1 = ((pair * 2 & 0xFF) << 16) |
                 (D_8013F890[done / 2] & 0xFF) |
                 (((pair * 2 + 2) & 0xFF) << 8);
-            D_801696C8++;
+            gameGfxPtr++;
             pair += 2;
             done += 2;
         }
     }
-    D_801696C8[0].w0 = 0xE7000000;
-    D_801696C8[0].w1 = 0;
-    D_801696C8++;
+    gameGfxPtr[0].w0 = 0xE7000000;
+    gameGfxPtr[0].w1 = 0;
+    gameGfxPtr++;
 }
 #else
 #pragma GLOBAL_ASM("asm/nonmatchings/f1050/func_800993A8.s")

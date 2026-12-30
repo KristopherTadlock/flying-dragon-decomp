@@ -8,7 +8,7 @@
 
 void gameUnloadFontChunk(void){
 D_802082A4=D_802082BC=0;
-if(D_802082A0)func_801223E8(D_802082A0);
+if(D_802082A0)gameFree(D_802082A0);
 D_802082A0=gameTextLayer1.unk10=0;
 D_802082C0=0;
 }

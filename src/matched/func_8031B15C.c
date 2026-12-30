@@ -19,7 +19,7 @@ extern char D_8035A780[];
 extern char D_8035A798[];
 void gameClearSpriteQueue(void);
 void func_80098A80(void *, s32);
-void func_80122300(void);
+void gameHeapReset(void);
 void gameAllocSpritePools(s32, s32, s32);
 char *gameLoadOv1LayerChunk(s32, char *);
 s32 gameTilemapLayerInit(char *, char *, s32, s32, s32, s32, s32, s32, s32, s32);
@@ -30,7 +30,7 @@ void func_8031B15C(void) {
     func_80098A80(func_8031B744, 0);
     D_80123134 = 1;
     D_802082A4 = D_802082BC = D_802082C0 = 0;
-    func_80122300();
+    gameHeapReset();
     gameAllocSpritePools(0x7D0, 0x32, 0);
     if (!D_8020FED4) {
         gameLoadOv1LayerChunk(0, D_8035A7E8);

@@ -61,5 +61,5 @@ void func_800A9630(s32 arg0) {
     gameLoadSequence(0x36);
     gameWaitFrames(1);
     gameStartLoadedSequence();
-    func_80098E70(1);
+    gameSetScreenFadeState(1);
 }

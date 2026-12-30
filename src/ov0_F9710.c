@@ -16,8 +16,8 @@ extern u8 D_80375984_func_80370B80[];
 extern u8 D_803759B0_func_80370B80[];
 extern void gameWaitFrames_func_80370B80(s32);
 extern void func_80098A80_func_80370B80(s32, s32);
-extern s32 func_80098E70_func_80370B80(s32);
-extern void func_80099650_func_80370B80(s32);
+extern s32 gameSetScreenFadeState_func_80370B80(s32);
+extern void gameFadeOutBlocking_func_80370B80(s32);
 extern void func_800A0374_func_80370B80(s32);
 extern void func_800AA2E0_func_80370B80(s32);
 extern void gamePlaySound_func_80370B80(s32);
@@ -40,7 +40,7 @@ s32 func_80370B80(void) {
     D_802082A4_func_80370B80 = 1;
     D_802082BC_func_80370B80 = 0;
     func_800AA2E0_func_80370B80(D_8020C038_func_80370B80 + 1);
-    func_80098E70_func_80370B80(0);
+    gameSetScreenFadeState_func_80370B80(0);
     sel = 0;
     if (D_80182000_func_80370B80[D_8020C038_func_80370B80].f4 == 1 && D_80182000_func_80370B80[D_8020C038_func_80370B80].f6 == 1) {
         sel = 1;
@@ -92,7 +92,7 @@ loop:
     case 2:
         break;
     }
-    func_80099650_func_80370B80(0x11);
+    gameFadeOutBlocking_func_80370B80(0x11);
     D_802082A4_func_80370B80 = D_802082BC_func_80370B80 = 0;
     func_80098A80_func_80370B80(0, 0);
     gameClearSpriteQueue_func_80370B80();

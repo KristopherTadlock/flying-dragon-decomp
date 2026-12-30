@@ -38,7 +38,7 @@ extern s32 func_8032C644_func_803279F8(void);
 extern void func_800BF6D4_func_803279F8(void);
 extern void gameWaitFrames_func_803279F8(s32);
 extern void func_803402CC_func_803279F8(void);
-extern void func_80099650_func_803279F8(s32);
+extern void gameFadeOutBlocking_func_803279F8(s32);
 extern void gameUnloadFontChunk_func_803279F8(void);
 extern void func_800ACA94_func_803279F8(void);
 extern void gameStopSequence_func_803279F8(void);
@@ -130,7 +130,7 @@ void func_803279F8(void) {
             break;
         }
     } while (s3 == 0);
-    func_80099650_func_803279F8(0xC);
+    gameFadeOutBlocking_func_803279F8(0xC);
     D_802082A4_func_803279F8 = 0;
     gameUnloadFontChunk_func_803279F8();
     func_800ACA94_func_803279F8();

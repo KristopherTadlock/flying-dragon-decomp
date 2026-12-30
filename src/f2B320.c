@@ -4,13 +4,13 @@
 #include "prototypes.h"
 s32 gameLzDecompress_func_800C0720(s32, s32, s32);
 void gameTilemapLayerInit_func_800C0720(char*,void*,s16,s16,s16,s16,s16,s16,s16,s16);
-void* func_80122324_func_800C0720(s32);
+void* gameMalloc_func_800C0720(s32);
 void gameClearSpriteQueue_func_800C07EC();
-void func_801223E8_func_800C07EC(s32);
-void* func_80122324_func_800C08AC(s32);
+void gameFree_func_800C07EC(s32);
+void* gameMalloc_func_800C08AC(s32);
 void func_800C08E4_func_800C0A10(char*,s32,s32,char*);
 void func_800C0A10_func_800C0A68(char*,s32,s32,s32,s32);
-void* func_80122324_func_800C0A68(s32);
+void* gameMalloc_func_800C0A68(s32);
 void func_800C0A10_func_800C0B00(char*,s32,s32,s32,s32);
 void func_800C0974_func_800C0B5C(char*,char*);
 void func_800C0A10_func_800C10D8(char*,s32,s32,s32,s32);
@@ -23,13 +23,13 @@ void* func_800C0B00_func_800C131C(char*,s32,s32,s32,s32);
 s32 gamePlaySound_func_800C131C();
 void func_800C082C_func_800C131C(s32);
 void func_800C1BE4_func_800C131C(Struct_8020FE80*);
-Struct_D_80122450* func_800C09D0_func_800C1870(s32);
+Struct_D_80122450* gameInitOverlayRect_func_800C1870(s32);
 char* func_800C0A68_func_800C1870(s32);
 void* func_800C0B00_func_800C1870(char*,s32,s32,s32,s32);
 s32 gamePlaySound_func_800C1870();
 void func_800C082C_func_800C1870(s32);
 void func_800C1BE4_func_800C1870(Struct_8020FE80*);
-void* func_80122324_func_800C1870(s32);
+void* gameMalloc_func_800C1870(s32);
 void func_800C08E4_func_800C1A64(char*,s32,s32,char*);
 void gameClearSpriteQueue_func_800C1A64();
 void gameQueueSpriteDraw_func_800C1A64(char*,s16,s16,s16,s16,s16,s16,s16,s16,s16,s16);
@@ -48,7 +48,7 @@ void func_800C1BE4_func_800C1AF0(Struct_8020FE80*);
 void gameLoadIndexedTextureDesc(int arg0) {
     int a1; int buf; int v1; Struct_D_8012CF48 *e; int a0;
     if (arg0 == 4) { D_802092A0 = ((char*)&D_8016B500); return; }
-    buf = func_80122324_func_800C0720(0x14);
+    buf = gameMalloc_func_800C0720(0x14);
     if (D_8013FA0C == 0) { v1 = arg0; } else { v1 = arg0 + 5; }
     e = &(((Struct_D_8012CF48*)&D_8012CF48)[v1]);
     a0 = e->start;
@@ -60,7 +60,7 @@ void gameLoadIndexedTextureDesc(int arg0) {
 /* Converted wave176 w1 tranche 6: local typedefs/externs replaced by
    shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
-void func_800C07EC(int a){gameClearSpriteQueue_func_800C07EC();if(a!=4)func_801223E8_func_800C07EC(D_80209290[a]);}
+void func_800C07EC(int a){gameClearSpriteQueue_func_800C07EC();if(a!=4)gameFree_func_800C07EC(D_80209290[a]);}
 
 /* NON_MATCHING candidate (wave184 w5) -- NOT matched. Piece: src/f2B320.c.
  * Best known diff: 2 words, plateau (docs/near-misses.md waves 119-150).
@@ -111,7 +111,7 @@ void func_800C082C(s32 arg0) {
 
 
 int *func_800C08AC(void) {
-    int *p = func_80122324_func_800C08AC(0x1C);
+    int *p = gameMalloc_func_800C08AC(0x1C);
     p[0] = 0;
     p[1] = 0;
     p[2] = 0;
@@ -169,16 +169,16 @@ void func_800C0974(char *arg0, char *arg1) {
 /* Converted wave172 w1 tranche 2: local typedefs/externs replaced by
    shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
-Struct_D_80122450 *func_800C09D0(s32 arg0) {
-    D_80122450.unk0 = arg0;
-    D_80122450.unk2 = 0;
-    D_80122450.unk4 = 0;
-    D_80122450.unk6 = 0;
-    D_80122450.unk8 = 0x140;
-    D_80122450.unkA = 0xF0;
-    D_80122450.unkC = D_80122450.unkD = D_80122450.unkE = 0;
-    D_80122450.unkF = 0x80;
-    return &D_80122450;
+Struct_D_80122450 *gameInitOverlayRect(s32 arg0) {
+    gameScreenOverlay.mode = arg0;
+    gameScreenOverlay.flags = 0;
+    gameScreenOverlay.x = 0;
+    gameScreenOverlay.y = 0;
+    gameScreenOverlay.width = 0x140;
+    gameScreenOverlay.height = 0xF0;
+    gameScreenOverlay.red = gameScreenOverlay.green = gameScreenOverlay.blue = 0;
+    gameScreenOverlay.alpha = 0x80;
+    return (Struct_D_80122450 *)&gameScreenOverlay;
 }
 
 /* Converted wave179 w1 tranche 9: local struct/extern views replaced
@@ -212,13 +212,13 @@ char *func_800C0A68(int arg0)
     head = 0;
     if (arg0 != 0) {
         do {
-            cur = func_80122324_func_800C0A68(0x18);
+            cur = gameMalloc_func_800C0A68(0x18);
             if (prev == 0) {
                 head = cur;
             } else {
                 (*((char**)((char*)(prev)+0x14))) = cur;
             }
-            (*((char**)((char*)(cur)+0x10))) = func_80122324_func_800C0A68(0x18);
+            (*((char**)((char*)(cur)+0x10))) = gameMalloc_func_800C0A68(0x18);
             (*((char**)((char*)(cur)+0x14))) = 0;
             func_800C0A10_func_800C0A68(cur, 0, 0, 0, 0);
             arg0--;
@@ -390,9 +390,9 @@ s32 func_800C1870(char *arg0, s32 arg1) {
     } else {
         switch ((*((s32*)((char*)(arg0))))) {
         case 0:
-            p = func_80122324_func_800C1870(8);
+            p = gameMalloc_func_800C1870(8);
             gamePlaySound_func_800C1870(0x2A);
-            (*((s16**)((char*)(p)))) = func_800C09D0_func_800C1870(0);
+            (*((s16**)((char*)(p)))) = gameInitOverlayRect_func_800C1870(0);
             (*((s32*)((char*)(p)+0x4))) = func_800C0A68_func_800C1870(3);
             (*((char**)((char*)(arg0)+0x14))) = p;
             r = (*((s16**)((char*)(p)))); *r = 3;

@@ -8,5 +8,5 @@
 
 void func_800B2960(void) {
     D_80208FA0 = D_80209004 = 0;
-    D_80208FA4 = func_80122324(0x3E84);
+    D_80208FA4 = gameMalloc(0x3E84);
 }

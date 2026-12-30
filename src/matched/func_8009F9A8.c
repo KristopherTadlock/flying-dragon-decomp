@@ -25,7 +25,7 @@
  * unmatched ov1 asm. */
 void func_8009F9A8(int arg0) {
     int temp;
-    func_80122300();
+    gameHeapReset();
     gameLoadFontChunk();
     gameLoadLayerChunkA(0, &D_8016B1D0);
     if (arg0 != 0) {

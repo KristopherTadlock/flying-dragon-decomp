@@ -36,7 +36,7 @@ extern s32 func_8032C644(void);
 extern void func_800BF6D4(void);
 extern void gameWaitFrames(s32);
 extern void func_803402CC(void);
-extern void func_80099650(s32);
+extern void gameFadeOutBlocking(s32);
 extern void gameUnloadFontChunk(void);
 extern void func_800ACA94(void);
 extern void gameStopSequence(void);
@@ -128,7 +128,7 @@ void func_803279F8(void) {
             break;
         }
     } while (s3 == 0);
-    func_80099650(0xC);
+    gameFadeOutBlocking(0xC);
     D_802082A4 = 0;
     gameUnloadFontChunk();
     func_800ACA94();

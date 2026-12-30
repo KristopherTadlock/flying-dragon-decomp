@@ -5,19 +5,19 @@
 #include "globals.h"
 #include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
-void func_8009AAAC(int a,int b,int c,int d,int e,int f){
+void gameStartColorOverlay(int a,int b,int c,int d,int e,int f){
 if(D_8012249C==0){
-D_80122460=3;
-D_8013F594=c;
-D_80122450.unk0=1;
-D_80122450.unk2=0;
-D_80122450.unk4=0;
-D_80122450.unk6=0;
-D_80122450.unk8=0x140;
-D_80122450.unkA=0xF0;
-D_80122450.unkC=d;
-D_80122450.unkD=e;
-D_80122450.unkE=f;
-D_80122450.unkF=0xFF;
+gameScreenFadeMode=3;
+gameFadeDuration=c;
+gameScreenOverlay.mode=1;
+gameScreenOverlay.flags=0;
+gameScreenOverlay.x=0;
+gameScreenOverlay.y=0;
+gameScreenOverlay.width=0x140;
+gameScreenOverlay.height=0xF0;
+gameScreenOverlay.red=d;
+gameScreenOverlay.green=e;
+gameScreenOverlay.blue=f;
+gameScreenOverlay.alpha=0xFF;
 }
 }
