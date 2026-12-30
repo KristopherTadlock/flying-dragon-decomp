@@ -1664,3 +1664,19 @@ collide NM local externs with globals.h
 (revert churn pieces). Verify byte-
 identical, local only, push/JP-PAL
 merge pending Michael.
+
+Wave 209: 0 exact (data/NM/readability
+progress). Combined 1463/1884 (77.7%),
+427264/864948 (49.4%) +39 asm +258
+NON_MATCHING. FE80 census 44 unmatched,
+struct-direct mostly already in archive;
+closers 6F12C bd8, 2765C bd8, CBE50
+bd16, F3054 bd17 exact length; 2BA88
+bd246. Geometry 2263152B/481 + 16B
+sliver build-wired byte-identical; raw
+bin 4621488B + ipl3/pad. NM26 +10
+(258, incl 9D6C4; main bare pool
+exhausted, overlay pool 110 remain).
+Readability25 +5 (463+152). Verify
+byte-identical, local only, push/JP-PAL
+merge pending Michael.
