@@ -1475,3 +1475,20 @@ byte-identical, local only, push pending
 Michael relay approval. Wave 197: 1E948
 permuter, 4B464/B223C, rotation, data
 ADPCM/tail, NM tranche14, readability13.
+
+Wave 197: 0 exact. Combined unchanged
+1437/1862 (77.2%), 397524/843124 (47.1%)
++39 asm +138 NON_MATCHING. 1E948 bd55->46
+(line layout), 4B464 bd67, B223C bd6.
+Rotation 8 new 0 exact. Data: ADPCM pools
+2263776B/32 byte-identical; KEY: tail bin
+is char overlays 24-47, segment table has
+48 entries not 22 — 22 functions/21824B
+missing from denominator; split+match
+next (-O2 -mips1 form). NM tranche14 +10
+(138). Readability13 +5/+6 (401+128).
+Verify byte-identical, local only, push
+pending Michael relay approval. Wave 198:
+split char overlays 24-47 + denominator
+correction 1884/864948, match inits;
+1E948 permuter; rotation; NM15; read14.
