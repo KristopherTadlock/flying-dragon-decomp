@@ -18,8 +18,8 @@ void func_80097A98_func_800B2C98();
 s32 gameRand_func_800B2C98(void);
 s32 gameSetScreenFadeState_func_800B2C98(s32);
 void gameResetScreenFadeAndRumble_func_800B2C98();
-void func_800B37E4_func_800B2C98(void);
-void func_800B3844_func_800B2C98(s32);
+void gameFinishMatchEventPlayback_func_800B2C98(void);
+void gameUpdateMatchPlaybackFighters_func_800B2C98(s32);
 void gameLoadIndexedTextureDesc_func_800B2C98(s32);
 void func_800C07EC_func_800B2C98(s32);
 char* func_800C0A68_func_800B2C98(s32);
@@ -108,7 +108,7 @@ void gameWriteMatchEventSnapshot(void) {
    by shared headers; unanchored/named fields via canonical unkXX or
    byte-offset exception views. Local prototypes kept. */
 
-void func_800B2B80(Struct_801224C0*a0){
+void gameStageMatchEventSnapshotFighter(Struct_801224C0*a0){
 char*dst;
 dst=(a0==D_801224C0)?((char*)&gameMatchEventSnapshotStaging0):((char*)&gameMatchEventSnapshotStaging1);
 (*((f32*)((char*)(dst))))=(a0->unk28);(*((f32*)((char*)(dst)+0x4)))=(a0->unk18);(*((f32*)((char*)(dst)+0x8)))=(a0->unk20);(*((f32*)((char*)(dst)+0xC)))=(a0->unk100);(*((s16*)((char*)(dst)+0x10)))=(a0->unk10);
@@ -198,11 +198,11 @@ void func_800B2C98(void) {
                 D_801224A4 &= ~0xFF;
                 gameWaitFrameCounterChange_func_800B2C98(1);
                 gameMatchPlaybackFrame += 1;
-                if (func_800B3578() != 0) {
+                if (gamePollMatchEventPlayback() != 0) {
                     break;
                 }
                 osSetThreadPri_func_800B2C98(0, 0xF);
-                func_800B3844_func_800B2C98(1);
+                gameUpdateMatchPlaybackFighters_func_800B2C98(1);
                 func_800C7D1C_func_800B2C98();
                 func_800FFA98_func_800B2C98();
                 func_80097A98_func_800B2C98();
@@ -214,7 +214,7 @@ void func_800B2C98(void) {
         }
         D_8012A094 = 0;
         D_8013F96C = 0;
-        func_800B37E4_func_800B2C98();
+        gameFinishMatchEventPlayback_func_800B2C98();
         D_801224A4 |= 0x80000000;
         gameResetScreenFadeAndRumble_func_800B2C98();
         gameWaitFrames_func_800B2C98(0);
@@ -277,7 +277,7 @@ char *gameAllocMatchEventRecord(int a) {
 /* Converted wave177 w1 tranche 7: local typedefs/externs replaced by
    shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
-u8 func_800B2FC8(Struct_D_80208FA4 *arg0, s32 len) {
+u8 gameComputeMatchPlaybackSnapshotDelta(Struct_D_80208FA4 *arg0, s32 len) {
     s32 masked;
     u8 type;
     for (len = arg0->unk1; ; len = arg0->unk1) {
@@ -305,7 +305,7 @@ u8 func_800B2FC8(Struct_D_80208FA4 *arg0, s32 len) {
 /* Converted wave171 w6 pilot: local typedefs/externs replaced by
    shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
-void func_800B31B4(void) {
+void gameApplyMatchPlaybackSnapshotDelta(void) {
     Struct_801224C0 *q = D_801224C0;
     Struct_801224C0 *p = D_801224C0 + 1;
     q->unk18 += gameMatchPlaybackSnapshotInterp.unkC;

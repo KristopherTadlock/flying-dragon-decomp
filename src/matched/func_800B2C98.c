@@ -54,11 +54,11 @@ void func_800B2C98(void) {
                 D_801224A4 &= ~0xFF;
                 gameWaitFrameCounterChange(1);
                 gameMatchPlaybackFrame += 1;
-                if (func_800B3578() != 0) {
+                if (gamePollMatchEventPlayback() != 0) {
                     break;
                 }
                 osSetThreadPri(0, 0xF);
-                func_800B3844(1);
+                gameUpdateMatchPlaybackFighters(1);
                 func_800C7D1C();
                 func_800FFA98();
                 func_80097A98();
@@ -70,7 +70,7 @@ void func_800B2C98(void) {
         }
         D_8012A094 = 0;
         D_8013F96C = 0;
-        func_800B37E4();
+        gameFinishMatchEventPlayback();
         D_801224A4 |= 0x80000000;
         gameResetScreenFadeAndRumble();
         gameWaitFrames(0);

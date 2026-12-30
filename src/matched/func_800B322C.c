@@ -30,7 +30,7 @@ int gameDispatchMatchEventRecord(void) {
         break;
     case 3:
         gameReadMatchEventSnapshot();
-        c = func_800B2FC8((*((u8**)&gameMatchEventRingReadCursor)));
+        c = gameComputeMatchPlaybackSnapshotDelta((*((u8**)&gameMatchEventRingReadCursor)));
         break;
     case 4:
         func_800B3508();

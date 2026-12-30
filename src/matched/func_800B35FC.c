@@ -11,8 +11,8 @@ void func_800B6688();
 s32 func_800C8BE8();
 void func_800AFB10();
 s32 gameDispatchMatchEventRecord();
-s32 func_800B3578();
-void func_800B3844();
+s32 gamePollMatchEventPlayback();
+void gameUpdateMatchPlaybackFighters();
 void func_80097A98();
 void func_800C7D1C();
 void func_800FFA98();
@@ -39,14 +39,14 @@ s32 func_800B35FC(s32 arg) {
         for (;;) {
             gameMatchPlaybackFrame = gameMatchPlaybackFrame + 1;
             D_801224A4 &= -0x100;
-            ret = func_800B3578();
+            ret = gamePollMatchEventPlayback();
             if (ret != 0) {
                 break;
             }
             if (gameMatchPlaybackFrame + 2 >= arg && gameMatchPlaybackFighterMask == 3) {
                 gameMatchPlaybackHoldFighterUpdate = 0;
             }
-            func_800B3844(1);
+            gameUpdateMatchPlaybackFighters(1);
             func_80097A98();
             func_800C7D1C();
             func_800FFA98();

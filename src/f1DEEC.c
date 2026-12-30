@@ -125,7 +125,7 @@ void func_800B3508(void) {
  * Best known diff: none recorded (not in docs/near-misses.md).
  *
  * Game code, no canonical name; semantics read from the asm.
- * s32 func_800B3578(void)  (include/prototypes.h has it
+ * s32 gamePollMatchEventPlayback(void)  (include/prototypes.h has it
  * unspecified; gameMatchEventRingReadCursor is a struct pointer and gameMatchPlaybackFrame an
  * s32 in include/globals.h, both cast to the asm's word view.)
  *
@@ -138,7 +138,7 @@ void func_800B3508(void) {
 s32 gameDispatchMatchEventRecord(void);
 
 #ifdef NON_MATCHING
-s32 func_800B3578(void) {
+s32 gamePollMatchEventPlayback(void) {
     s32 result;
     for (;;) {
         result = gameDispatchMatchEventRecord();
@@ -151,7 +151,7 @@ s32 func_800B3578(void) {
     }
 }
 #else
-#pragma GLOBAL_ASM("asm/nonmatchings/f1DEEC/func_800B3578.s")
+#pragma GLOBAL_ASM("asm/nonmatchings/f1DEEC/gamePollMatchEventPlayback.s")
 #endif
 
 /* Converted wave179 w1 tranche 9: local struct/extern views replaced
@@ -164,8 +164,8 @@ void func_800B6688_func_800B35FC();
 s32 func_800C8BE8_func_800B35FC();
 void func_800AFB10_func_800B35FC();
 s32 gameDispatchMatchEventRecord_func_800B35FC();
-s32 func_800B3578_func_800B35FC();
-void func_800B3844_func_800B35FC();
+s32 gamePollMatchEventPlayback_func_800B35FC();
+void gameUpdateMatchPlaybackFighters_func_800B35FC();
 void func_80097A98_func_800B35FC();
 void func_800C7D1C_func_800B35FC();
 void func_800FFA98_func_800B35FC();
@@ -192,14 +192,14 @@ s32 func_800B35FC_func_800B35FC(s32 arg) {
         for (;;) {
             gameMatchPlaybackFrame = gameMatchPlaybackFrame + 1;
             D_801224A4 &= -0x100;
-            ret = func_800B3578_func_800B35FC();
+            ret = gamePollMatchEventPlayback_func_800B35FC();
             if (ret != 0) {
                 break;
             }
             if (gameMatchPlaybackFrame + 2 >= arg && gameMatchPlaybackFighterMask == 3) {
                 gameMatchPlaybackHoldFighterUpdate = 0;
             }
-            func_800B3844_func_800B35FC(1);
+            gameUpdateMatchPlaybackFighters_func_800B35FC(1);
             func_80097A98_func_800B35FC();
             func_800C7D1C_func_800B35FC();
             func_800FFA98_func_800B35FC();
@@ -218,7 +218,7 @@ s32 func_800B35FC_func_800B35FC(s32 arg) {
    by shared headers; unanchored/named fields via canonical unkXX or
    byte-offset exception views. Local prototypes kept. */
 
-void func_800B37E4(void) {
+void gameFinishMatchEventPlayback(void) {
     (D_801224C0->unk104) |= 0x20000000;
     (*((s32*)((char*)(D_801224C0)+0x3DC))) |= 0x20000000;
     (*((u8*)((char*)(D_801224C0)+0x59B))) = 0;
@@ -236,7 +236,7 @@ void func_800B37E4(void) {
 
 
 
-void func_800B3844(int arg0) {
+void gameUpdateMatchPlaybackFighters(int arg0) {
     Struct_801224C0 *p;
     int i;
     for (i = 0, p = D_801224C0; i < 2; i++) {

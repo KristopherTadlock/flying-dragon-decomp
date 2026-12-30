@@ -6,7 +6,7 @@
 #include "globals.h"
 #include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
-void func_800B37E4(void) {
+void gameFinishMatchEventPlayback(void) {
     (D_801224C0->unk104) |= 0x20000000;
     (*((s32*)((char*)(D_801224C0)+0x3DC))) |= 0x20000000;
     (*((u8*)((char*)(D_801224C0)+0x59B))) = 0;

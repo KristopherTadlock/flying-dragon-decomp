@@ -10,7 +10,7 @@
 
 
 
-void func_800B3844(int arg0) {
+void gameUpdateMatchPlaybackFighters(int arg0) {
     Struct_801224C0 *p;
     int i;
     for (i = 0, p = D_801224C0; i < 2; i++) {

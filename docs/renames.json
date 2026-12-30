@@ -420,7 +420,13 @@
     "func_800B33E0": "gameReadMatchEventSnapshot",
     "func_800B2C3C": "gameEndMatchEventLog",
     "func_800B322C": "gameDispatchMatchEventRecord",
-    "func_800B3A0C": "gameAdvanceMatchEventReadCursor"
+    "func_800B3A0C": "gameAdvanceMatchEventReadCursor",
+    "func_800B2B80": "gameStageMatchEventSnapshotFighter",
+    "func_800B2FC8": "gameComputeMatchPlaybackSnapshotDelta",
+    "func_800B31B4": "gameApplyMatchPlaybackSnapshotDelta",
+    "func_800B3578": "gamePollMatchEventPlayback",
+    "func_800B37E4": "gameFinishMatchEventPlayback",
+    "func_800B3844": "gameUpdateMatchPlaybackFighters"
   },
   "globals": {
     "D_80000300": "osTvType",

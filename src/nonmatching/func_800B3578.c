@@ -2,7 +2,7 @@
  * Best known diff: none recorded (not in docs/near-misses.md).
  *
  * Game code, no canonical name; semantics read from the asm.
- * s32 func_800B3578(void)  (include/prototypes.h has it
+ * s32 gamePollMatchEventPlayback(void)  (include/prototypes.h has it
  * unspecified; gameMatchEventRingReadCursor is a struct pointer and gameMatchPlaybackFrame an
  * s32 in include/globals.h, both cast to the asm's word view.)
  *
@@ -15,7 +15,7 @@
 s32 gameDispatchMatchEventRecord(void);
 
 #ifdef NON_MATCHING
-s32 func_800B3578(void) {
+s32 gamePollMatchEventPlayback(void) {
     s32 result;
     for (;;) {
         result = gameDispatchMatchEventRecord();
@@ -28,5 +28,5 @@ s32 func_800B3578(void) {
     }
 }
 #else
-#pragma GLOBAL_ASM("asm/nonmatchings/f1DEEC/func_800B3578.s")
+#pragma GLOBAL_ASM("asm/nonmatchings/f1DEEC/gamePollMatchEventPlayback.s")
 #endif

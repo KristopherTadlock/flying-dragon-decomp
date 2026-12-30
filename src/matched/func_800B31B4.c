@@ -5,7 +5,7 @@
 #include "globals.h"
 #include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
-void func_800B31B4(void) {
+void gameApplyMatchPlaybackSnapshotDelta(void) {
     Struct_801224C0 *q = D_801224C0;
     Struct_801224C0 *p = D_801224C0 + 1;
     q->unk18 += gameMatchPlaybackSnapshotInterp.unkC;

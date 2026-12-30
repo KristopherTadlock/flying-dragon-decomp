@@ -1203,3 +1203,62 @@ clean, and `make verify` byte-identical ROM
 (SHA-1 5472fe1dcaaacaecba8d1bed8eab4a2146e58665). Combined
 unchanged 1459/1884 C-matched (77.4%), 419348/864948 bytes
 (48.5%) + 39 asm-documented + 168 NON_MATCHING.
+
+## Wave202 tranche 18
+
+6 more functions renamed, no globals, same mechanism as
+wave184-201 (`docs/renames.json` is the map, now 427 functions +
+151 globals; inventory/registries/piece filenames keep address
+names). All names are descriptive `game*` names, not claimed
+original. Every name below is proven by the matched or
+NON_MATCHING body or its matched callers; no tentative names
+this tranche. Selection: the snapshot staging/delta pair and
+the playback poll/finish/update functions left alone in
+wave201 tranche 17.
+
+Functions: `func_800B2B80` ->
+`gameStageMatchEventSnapshotFighter` (copies one fighter's
+`unk28`/`unk18`/`unk20`/`unk100` floats and `unk10` s16 into
+that fighter's `gameMatchEventSnapshotStaging0`/`1` block, the
+staging `gameWriteMatchEventSnapshot` then serializes),
+`func_800B2FC8` -> `gameComputeMatchPlaybackSnapshotDelta`
+(scans forward from the given record, wrapping at the ring
+end, to the next type-3 snapshot -- returning 0x63 if the end
+record comes first -- and writes the per-step delta from
+`gameMatchPlaybackSnapshotInterp` to that snapshot into the
+interp block's +8..+0x2C fields, halved while
+`gameMatchPlaybackState` is nonzero; returns 3),
+`func_800B31B4` -> `gameApplyMatchPlaybackSnapshotDelta`
+(adds the interp delta fields to both fighters'
+`unk18`/`unk20`/`unk100`), `func_800B3578` ->
+`gamePollMatchEventPlayback` (NON_MATCHING: dispatches records
+via `gameDispatchMatchEventRecord` until it returns nonzero,
+returned as-is, or `gameMatchPlaybackFrame` falls below the
+next record's frame word, returning 0), `func_800B37E4` ->
+`gameFinishMatchEventPlayback` (sets the 0x20000000 flag on
+both fighters, clears their `unk2B9`/`unk2C3` bytes and
+returns `gameMatchPlaybackState` to 0; called by
+`func_800B2C98` after its playback loop), `func_800B3844` ->
+`gameUpdateMatchPlaybackFighters` (per-fighter playback
+update: counts down `unk2B8`/`unk2C3` by its argument and
+calls the fighter update helpers, with the `func_800B03E4`
+call gated on `gameMatchPlaybackHoldFighterUpdate` being
+clear; only callers are the playback driver `func_800B35FC`
+and `func_800B2C98`).
+
+Left alone: `D_8020C050` (as wave200/201), the type-1/2/4
+writer/handler pairs `func_800B29E0`/`func_800B32EC`,
+`func_800B3A40`/`func_800B3B04` and
+`func_800B2BD0`/`func_800B3508` (record payload fields not
+yet proven individually), `func_800B35FC` (playback driver;
+its argument's exact role is not yet proven), the snapshot
+tail triple `D_8020C2B4`/`D_8020C2AC`/`D_8020C2B0` (exact
+meaning unproven), and the interp delta fields
+`D_80208FC8`..`D_80208FEC` (they are the +8..+0x2C fields of
+`gameMatchPlaybackSnapshotInterp`, not separate globals).
+
+Verification (wave202): gen_src regenerated, `make split`
+clean, and `make verify` byte-identical ROM
+(SHA-1 5472fe1dcaaacaecba8d1bed8eab4a2146e58665). Combined
+unchanged 1459/1884 C-matched (77.4%), 419348/864948 bytes
+(48.5%) + 39 asm-documented + 178 NON_MATCHING.

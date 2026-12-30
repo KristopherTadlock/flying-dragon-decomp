@@ -5,7 +5,7 @@
 #include "globals.h"
 #include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
-u8 func_800B2FC8(Struct_D_80208FA4 *arg0, s32 len) {
+u8 gameComputeMatchPlaybackSnapshotDelta(Struct_D_80208FA4 *arg0, s32 len) {
     s32 masked;
     u8 type;
     for (len = arg0->unk1; ; len = arg0->unk1) {

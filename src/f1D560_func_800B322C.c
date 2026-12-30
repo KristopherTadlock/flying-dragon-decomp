@@ -3,7 +3,7 @@
 #include "globals.h"
 #include "prototypes.h"
 void gameReadMatchEventHeader_func_800B322C(char*,u8*,u8*);
-u8 func_800B2FC8_func_800B322C();
+u8 gameComputeMatchPlaybackSnapshotDelta_func_800B322C();
 void func_800B32EC_func_800B322C(void);
 void gameReadMatchEventSnapshot_func_800B322C(void);
 void func_800B3508_func_800B322C(void);
@@ -38,7 +38,7 @@ int gameDispatchMatchEventRecord(void) {
         break;
     case 3:
         gameReadMatchEventSnapshot_func_800B322C();
-        c = func_800B2FC8_func_800B322C((*((u8**)&gameMatchEventRingReadCursor)));
+        c = gameComputeMatchPlaybackSnapshotDelta_func_800B322C((*((u8**)&gameMatchEventRingReadCursor)));
         break;
     case 4:
         func_800B3508_func_800B322C();
