@@ -604,6 +604,8 @@ segments:
       - [0xBBA88, c, ov1_BBA88]
       - [0xC2618, c, ov1_func_8032E818]
       - [0xC2828, c, ov1_C2828]
+      - [0xC9F40, c, ov1_func_80336140]
+      - [0xCA1B4, c, ov1_CA1B4]
       - [0xD1854, c, ov1_func_8033DA54]
       - [0xD1CA0, c, ov1_D1CA0]
       - [0xD3ED0, c, ov1_func_803400D0]

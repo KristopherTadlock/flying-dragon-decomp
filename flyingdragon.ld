@@ -1351,6 +1351,8 @@ SECTIONS
         build/src/ov1_BBA88.o(.text);
         build/src/ov1_func_8032E818.o(.text);
         build/src/ov1_C2828.o(.text);
+        build/src/ov1_func_80336140.o(.text);
+        build/src/ov1_CA1B4.o(.text);
         build/src/ov1_func_8033DA54.o(.text);
         build/src/ov1_D1CA0.o(.text);
         build/src/ov1_func_803400D0.o(.text);
@@ -1390,6 +1392,8 @@ SECTIONS
         build/src/ov1_BBA88.o(.data);
         build/src/ov1_func_8032E818.o(.data);
         build/src/ov1_C2828.o(.data);
+        build/src/ov1_func_80336140.o(.data);
+        build/src/ov1_CA1B4.o(.data);
         build/src/ov1_func_8033DA54.o(.data);
         build/src/ov1_D1CA0.o(.data);
         build/src/ov1_func_803400D0.o(.data);
@@ -1433,7 +1437,7 @@ SECTIONS
         build/asm/data/rodata_func_80333798.data.o(.data);
         build/asm/data/rodata_func_80333D80.data.o(.data);
         build/asm/data/rodata_func_803349D4.data.o(.data);
-        build/asm/data/rodata_func_80336140.data.o(.data);
+        build/src/ov1_func_80336140.o(.rodata);
         build/src/ov1_func_8033DA54.o(.rodata);
         build/asm/data/rodata_func_8033E8C4.data.o(.data);
         build/asm/data/EC714.data.o(.data);
@@ -1463,6 +1467,7 @@ SECTIONS
         build/src/ov1_BB2D8.o(.rodata);
         build/src/ov1_BBA88.o(.rodata);
         build/src/ov1_C2828.o(.rodata);
+        build/src/ov1_CA1B4.o(.rodata);
         build/src/ov1_D1CA0.o(.rodata);
         build/src/ov1_D40CC.o(.rodata);
         build/src/ov1_D4980.o(.rodata);
