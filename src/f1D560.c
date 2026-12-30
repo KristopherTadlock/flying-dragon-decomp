@@ -24,7 +24,7 @@ void gameLoadIndexedTextureDesc_func_800B2C98(s32);
 void func_800C07EC_func_800B2C98(s32);
 char* func_800C0A68_func_800B2C98(s32);
 void func_800C1A64_func_800B2C98(char*);
-void func_800C7D1C_func_800B2C98(void);
+void gameUpdateEffects_func_800B2C98(void);
 void func_800FFA98_func_800B2C98(void);
 void osSetThreadPri_func_800B2C98(Struct_D_80134320*, int);
 
@@ -203,7 +203,7 @@ void func_800B2C98(void) {
                 }
                 osSetThreadPri_func_800B2C98(0, 0xF);
                 gameUpdateMatchPlaybackFighters_func_800B2C98(1);
-                func_800C7D1C_func_800B2C98();
+                gameUpdateEffects_func_800B2C98();
                 func_800FFA98_func_800B2C98();
                 func_80097A98_func_800B2C98();
                 osSetThreadPri_func_800B2C98(0, 5);

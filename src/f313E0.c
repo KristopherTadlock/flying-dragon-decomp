@@ -8,10 +8,10 @@ void func_800C6ABC_func_800C683C();
 void func_800C6C9C_func_800C683C();
 s32 func_8011E048_func_800C683C();
 void* gameMalloc_func_800C683C(s32);
-u16* func_800C79DC_func_800C6E98(s32,s32,s32,Struct_801224C0*,char*,f32,s32,s32,s32,s32,s32,s32);
+u16* gameAllocEffectObject_func_800C6E98(s32,s32,s32,Struct_801224C0*,char*,f32,s32,s32,s32,s32,s32,s32);
 void func_800C7FBC_func_800C7D1C(char*);
 void func_800C8FB0_func_800C7D1C(void);
-s32 func_800C76C8_func_800C7D1C();
+s32 gameTickEffectSpawner_func_800C7D1C();
 s32 func_800C7B80_func_800C7D1C();
 void func_800C86D0_func_800C7F5C(char*);
 void func_800C86D0_func_800C7FBC(char*);
@@ -35,12 +35,12 @@ void func_8011DD88_func_800C86D0(void*, f32, f32, f32);
 void func_8011DDC0_func_800C86D0(void*);
 void func_8011DE2C_func_800C86D0(void*, s32);
 void func_8011DDC0_func_800C8B40(void*);
-s32 func_800C7280_func_800C8CD8(s32, s32, u16, void*, s32, s32, void*, f32, s32, s32);
+s32 gameSpawnEffect_func_800C8CD8(s32, s32, u16, void*, s32, s32, void*, f32, s32, s32);
 f32 cosf_func_800C8EB0(f32);
 f32 sinf_func_800C8EB0(f32);
 f32 gameAtan2f_func_800C8FB0(f32, f32);
 void gameWriteMatchEventEffectSpawn_func_800C9010(u16,u16,u16,char*,s32,s32,s32,f32,s32,s32);
-s32 func_800C7280_func_800C9010(s32, s32, u16, void*, s32, s32, void*, f32, s32, s32);
+s32 gameSpawnEffect_func_800C9010(s32, s32, u16, void*, s32, s32, void*, f32, s32, s32);
 
 /* Converted wave171 w6 pilot: local typedefs/externs replaced by
    shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
@@ -325,7 +325,7 @@ void func_800C6E98(Struct_801224C0 *arg0) {
             if (old != 0) {
                 *old = 0;
             }
-            ret = func_800C79DC_func_800C6E98(0xC080, 0, 0, arg0, t, 0.0f, 7, 0, 0, 0, 0, (p->unkC));
+            ret = gameAllocEffectObject_func_800C6E98(0xC080, 0, 0, arg0, t, 0.0f, 7, 0, 0, 0, 0, (p->unkC));
             (*((u16**)((char*)(t)))) = ret;
             *ret &= ~2;
         }
@@ -345,10 +345,10 @@ void func_800C6E98(Struct_801224C0 *arg0) {
  * 0x2000. Fills the entry (floats from record +4/+0xA over 10,
  * arg0 float +0x28 shifted by 180 toward [0,360), record
  * pointer, fields copied from arg0 +0x124.. and the record),
- * calls func_800C7280 and stores its result at entry +0,
+ * calls gameSpawnEffect and stores its result at entry +0,
  * resetting u16 +0x14 to 0xFFFF when it returns zero. Without
  * bit 0x800, optionally resolves func_8011CA88 and calls
- * func_800C7280 with D_8012E31C/D_8012DFE0 table values unless
+ * gameSpawnEffect with D_8012E31C/D_8012DFE0 table values unless
  * the former is 0x270F.
  */
 
@@ -414,7 +414,7 @@ void func_800C6FCC(char *arg0, s16 arg1, char *rec) {
         *(s16 *)(entry + 0x26) = *(s16 *)(arg0 + 0x12E);
         *(s16 *)(entry + 0x28) = *(s16 *)(rec + 0xC);
         *(s16 *)(entry + 0x2A) = 0;
-        result = func_800C7280(0x2800, total & 0xFFFF,
+        result = gameSpawnEffect(0x2800, total & 0xFFFF,
                                 *(u16 *)(rec + 0xE), vec,
                                 D_8012E274[kind], (s32)arg0, rec,
                                 *(f32 *)(arg0 + 0x28), 0, D_8013FB3C);
@@ -435,7 +435,7 @@ void func_800C6FCC(char *arg0, s16 arg1, char *rec) {
         if (code == 0x270F) {
             return;
         }
-        func_800C7280(0, code, *(u16 *)(rec + 0xE), vec,
+        gameSpawnEffect(0, code, *(u16 *)(rec + 0xE), vec,
                       D_8012DFE0[kind], (s32)arg0, rec,
                       *(f32 *)(arg0 + 0x28), *(s16 *)(rec + 0xC),
                       resolved);
@@ -446,7 +446,7 @@ void func_800C6FCC(char *arg0, s16 arg1, char *rec) {
 #endif
 
 /* NON_MATCHING candidate (wave200 w4) -- NOT matched. Piece: src/f313E0.c.
- * func_800C7280, 1096B. Effect spawner setup (see
+ * gameSpawnEffect, 1096B. Effect spawner setup (see
  * include/effect_chunks.h). Returns 0 when arg1 & 0xFFFF
  * is 0, when no slot in the 26-entry 0x18-stride table at
  * D_8020A7D0 has s32 +8 == 0, or when no registry entry
@@ -482,7 +482,7 @@ void func_800C6FCC(char *arg0, s16 arg1, char *rec) {
  *      and zeroes arg9.
  *   Other modes: nothing.
  * Slot s16 +0 = cmd & 0xFFF. Spawns with
- * func_800C79DC(flags, arg3, arg4, arg5, arg6, arg7,
+ * gameAllocEffectObject(flags, arg3, arg4, arg5, arg6, arg7,
  * arg8, extra, arg9, frame, motion, slot +0x14), stores
  * the result at slot +0x10; 0 clears slot +8 and returns
  * 0, else result +0x1C = slot, func_800C8FB0,
@@ -490,7 +490,7 @@ void func_800C6FCC(char *arg0, s16 arg1, char *rec) {
  */
 
 #ifdef NON_MATCHING
-s32 func_800C7280(s32 arg0, s32 arg1, u16 arg2, void *arg3, s32 arg4,
+s32 gameSpawnEffect(s32 arg0, s32 arg1, u16 arg2, void *arg3, s32 arg4,
                   s32 arg5, void *arg6, f32 arg7, s32 arg8, s32 arg9) {
     char *slot = 0;
     char *entry;
@@ -616,7 +616,7 @@ s32 func_800C7280(s32 arg0, s32 arg1, u16 arg2, void *arg3, s32 arg4,
     }
     (void)unused;
     *(s16 *)slot = cmd & 0xFFF;
-    result = func_800C79DC(flags, (s32)arg3, arg4,
+    result = gameAllocEffectObject(flags, (s32)arg3, arg4,
                            (Struct_801224C0 *)arg5, (char *)arg6, arg7,
                            arg8, extra, arg9, (s32)frame, (s32)motion,
                            *(s32 *)(slot + 0x14));
@@ -631,7 +631,7 @@ s32 func_800C7280(s32 arg0, s32 arg1, u16 arg2, void *arg3, s32 arg4,
     return (s32)*(void **)(slot + 0x10);
 }
 #else
-#pragma GLOBAL_ASM("asm/nonmatchings/f313E0/func_800C7280.s")
+#pragma GLOBAL_ASM("asm/nonmatchings/f313E0/gameSpawnEffect.s")
 #endif
 
 /* NON_MATCHING candidate (wave196 w4) -- NOT matched. Piece: src/f313E0.c.
@@ -662,7 +662,7 @@ s32 func_800C7280(s32 arg0, s32 arg1, u16 arg2, void *arg3, s32 arg4,
  * flag bit 0x10, take word obj+0x18, resolve word obj+0x14
  * and take s16 obj+4; 0xA000 sets flag bit 0x10 and takes
  * word obj+0x14; 0xE000 takes none. Calls
- * func_800C79DC(flags, data, 0, word obj+0x70, word
+ * gameAllocEffectObject(flags, data, 0, word obj+0x70, word
  * obj+0x74, float, s16 obj+4 value, taken word, resolved
  * value, the two scaled offsets, word arg+0x14); a
  * nonzero result receives obj bytes +0x58..+0x5A at
@@ -670,7 +670,7 @@ s32 func_800C7280(s32 arg0, s32 arg1, u16 arg2, void *arg3, s32 arg4,
  */
 
 #ifdef NON_MATCHING
-s32 func_800C76C8(char *arg) {
+s32 gameTickEffectSpawner(char *arg) {
     char *obj = *(char **)(arg + 0x10);
     char buffer[0x20];
 
@@ -769,7 +769,7 @@ s32 func_800C76C8(char *arg) {
         default:
             break;
         }
-        result = func_800C79DC(flags, (s32)data, 0,
+        result = gameAllocEffectObject(flags, (s32)data, 0,
                                 *(void **)(obj + 0x70),
                                 *(char **)(obj + 0x74), amount, value,
                                 taken, resolved, offset1, offset2,
@@ -785,14 +785,14 @@ s32 func_800C76C8(char *arg) {
     }
 }
 #else
-#pragma GLOBAL_ASM("asm/nonmatchings/f313E0/func_800C76C8.s")
+#pragma GLOBAL_ASM("asm/nonmatchings/f313E0/gameTickEffectSpawner.s")
 #endif
 
 /* NON_MATCHING candidate (wave190 w4) -- NOT matched. Piece: src/f313E0.c.
  * Best known diff: none recorded (not in docs/near-misses.md).
  *
  * Game code, no canonical name; semantics read from the asm.
- * u16 *func_800C79DC(s32, s32, s32, Struct_801224C0 *, char *,
+ * u16 *gameAllocEffectObject(s32, s32, s32, Struct_801224C0 *, char *,
  *                    f32, s32, s32, s32, s32, s32, s32)
  * (definition matches include/prototypes.h; the s32 second
  * argument is used as a pointer, as the prototype has it.
@@ -815,7 +815,7 @@ s32 func_800C76C8(char *arg) {
  */
 
 #ifdef NON_MATCHING
-u16 *func_800C79DC(s32 flags, s32 vec, s32 a2, Struct_801224C0 *a3,
+u16 *gameAllocEffectObject(s32 flags, s32 vec, s32 a2, Struct_801224C0 *a3,
                    char *a4, f32 a5, s32 a6, s32 a7, s32 a8, s32 a9,
                    s32 a10, s32 a11) {
     char *rec = (char *)D_8020A7DC;
@@ -883,7 +883,7 @@ u16 *func_800C79DC(s32 flags, s32 vec, s32 a2, Struct_801224C0 *a3,
     return (u16 *)rec;
 }
 #else
-#pragma GLOBAL_ASM("asm/nonmatchings/f313E0/func_800C79DC.s")
+#pragma GLOBAL_ASM("asm/nonmatchings/f313E0/gameAllocEffectObject.s")
 #endif
 
 /* NON_MATCHING candidate (wave189 w4) -- NOT matched. Piece: src/f313E0.c.
@@ -976,7 +976,7 @@ s32 func_800C7B80(s32 index, char *a1, char *a2) {
 
 
 
-void func_800C7D1C(void)
+void gameUpdateEffects(void)
 {
     Struct_D_80129F40 *p;
     Struct_D_8020A7DC *q;
@@ -990,7 +990,7 @@ void func_800C7D1C(void)
         p = (*((Struct_D_80129F40**)&D_8020A7D0));
         for (i = 0; i < 0x1A; i++) {
             if ((*((s32*)((char*)(p)+0x8))) != 0) {
-                func_800C76C8_func_800C7D1C(p);
+                gameTickEffectSpawner_func_800C7D1C(p);
             }
             p++;
         }
@@ -1468,7 +1468,7 @@ void func_800C8CD8(Struct_800C8CD8A *a0, s32 a1, u16 a2, s16 a3, s16 arg4, s16 a
         e->unk26 = arg4;
         e->unk28 = arg5;
         e->unk2A = 0;
-        r = func_800C7280_func_800C8CD8(0x2800, t & 0xFFFF, a2, &v, D_8012E274[a1], a0->f70, e, a0->f20, -1, a0->f14);
+        r = gameSpawnEffect_func_800C8CD8(0x2800, t & 0xFFFF, a2, &v, D_8012E274[a1], a0->f70, e, a0->f20, -1, a0->f14);
         e->unk0 = r;
         if (r == 0) {
             e->unk14 = 0xFFFF;
@@ -1516,11 +1516,11 @@ void func_800C8FB0(void) {
 
 
 
-void func_800C9010(unsigned short a, unsigned short b, unsigned short c, int d, int e, int f, int g, float h, int i, int j) {
+void gameSpawnEffectWithMatchEventLog(unsigned short a, unsigned short b, unsigned short c, int d, int e, int f, int g, float h, int i, int j) {
     if (gameMatchPlaybackState == 0) {
         gameWriteMatchEventEffectSpawn_func_800C9010(a, b, c, d, e, f, g, h, i, j);
     }
-    func_800C7280_func_800C9010(a, b, c, d, e, f, g, h, i, j);
+    gameSpawnEffect_func_800C9010(a, b, c, d, e, f, g, h, i, j);
 }
 
 /* Converted wave180 w1 tranche 10: local struct/extern views replaced

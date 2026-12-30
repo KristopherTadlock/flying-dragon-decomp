@@ -26,7 +26,7 @@
  * flag bit 0x10, take word obj+0x18, resolve word obj+0x14
  * and take s16 obj+4; 0xA000 sets flag bit 0x10 and takes
  * word obj+0x14; 0xE000 takes none. Calls
- * func_800C79DC(flags, data, 0, word obj+0x70, word
+ * gameAllocEffectObject(flags, data, 0, word obj+0x70, word
  * obj+0x74, float, s16 obj+4 value, taken word, resolved
  * value, the two scaled offsets, word arg+0x14); a
  * nonzero result receives obj bytes +0x58..+0x5A at
@@ -34,7 +34,7 @@
  */
 
 #ifdef NON_MATCHING
-s32 func_800C76C8(char *arg) {
+s32 gameTickEffectSpawner(char *arg) {
     char *obj = *(char **)(arg + 0x10);
     char buffer[0x20];
 
@@ -133,7 +133,7 @@ s32 func_800C76C8(char *arg) {
         default:
             break;
         }
-        result = func_800C79DC(flags, (s32)data, 0,
+        result = gameAllocEffectObject(flags, (s32)data, 0,
                                 *(void **)(obj + 0x70),
                                 *(char **)(obj + 0x74), amount, value,
                                 taken, resolved, offset1, offset2,
@@ -149,5 +149,5 @@ s32 func_800C76C8(char *arg) {
     }
 }
 #else
-#pragma GLOBAL_ASM("asm/nonmatchings/f313E0/func_800C76C8.s")
+#pragma GLOBAL_ASM("asm/nonmatchings/f313E0/gameTickEffectSpawner.s")
 #endif

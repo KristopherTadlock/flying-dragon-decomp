@@ -14,7 +14,7 @@ s32 gameDispatchMatchEventRecord();
 s32 gamePollMatchEventPlayback();
 void gameUpdateMatchPlaybackFighters();
 void func_80097A98();
-void func_800C7D1C();
+void gameUpdateEffects();
 void func_800FFA98();
 s32 gameRunMatchEventPlaybackUntilFrame(s32 arg) {
     s32 ret;
@@ -48,7 +48,7 @@ s32 gameRunMatchEventPlaybackUntilFrame(s32 arg) {
             }
             gameUpdateMatchPlaybackFighters(1);
             func_80097A98();
-            func_800C7D1C();
+            gameUpdateEffects();
             func_800FFA98();
             if (gameMatchPlaybackFighterMask == 3 && gameMatchPlaybackFrame >= arg) {
                 break;

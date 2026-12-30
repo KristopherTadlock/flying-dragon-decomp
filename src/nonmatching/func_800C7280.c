@@ -1,5 +1,5 @@
 /* NON_MATCHING candidate (wave200 w4) -- NOT matched. Piece: src/f313E0.c.
- * func_800C7280, 1096B. Effect spawner setup (see
+ * gameSpawnEffect, 1096B. Effect spawner setup (see
  * include/effect_chunks.h). Returns 0 when arg1 & 0xFFFF
  * is 0, when no slot in the 26-entry 0x18-stride table at
  * D_8020A7D0 has s32 +8 == 0, or when no registry entry
@@ -35,7 +35,7 @@
  *      and zeroes arg9.
  *   Other modes: nothing.
  * Slot s16 +0 = cmd & 0xFFF. Spawns with
- * func_800C79DC(flags, arg3, arg4, arg5, arg6, arg7,
+ * gameAllocEffectObject(flags, arg3, arg4, arg5, arg6, arg7,
  * arg8, extra, arg9, frame, motion, slot +0x14), stores
  * the result at slot +0x10; 0 clears slot +8 and returns
  * 0, else result +0x1C = slot, func_800C8FB0,
@@ -43,7 +43,7 @@
  */
 
 #ifdef NON_MATCHING
-s32 func_800C7280(s32 arg0, s32 arg1, u16 arg2, void *arg3, s32 arg4,
+s32 gameSpawnEffect(s32 arg0, s32 arg1, u16 arg2, void *arg3, s32 arg4,
                   s32 arg5, void *arg6, f32 arg7, s32 arg8, s32 arg9) {
     char *slot = 0;
     char *entry;
@@ -169,7 +169,7 @@ s32 func_800C7280(s32 arg0, s32 arg1, u16 arg2, void *arg3, s32 arg4,
     }
     (void)unused;
     *(s16 *)slot = cmd & 0xFFF;
-    result = func_800C79DC(flags, (s32)arg3, arg4,
+    result = gameAllocEffectObject(flags, (s32)arg3, arg4,
                            (Struct_801224C0 *)arg5, (char *)arg6, arg7,
                            arg8, extra, arg9, (s32)frame, (s32)motion,
                            *(s32 *)(slot + 0x14));
@@ -184,5 +184,5 @@ s32 func_800C7280(s32 arg0, s32 arg1, u16 arg2, void *arg3, s32 arg4,
     return (s32)*(void **)(slot + 0x10);
 }
 #else
-#pragma GLOBAL_ASM("asm/nonmatchings/f313E0/func_800C7280.s")
+#pragma GLOBAL_ASM("asm/nonmatchings/f313E0/gameSpawnEffect.s")
 #endif

@@ -11,10 +11,10 @@
  * 0x2000. Fills the entry (floats from record +4/+0xA over 10,
  * arg0 float +0x28 shifted by 180 toward [0,360), record
  * pointer, fields copied from arg0 +0x124.. and the record),
- * calls func_800C7280 and stores its result at entry +0,
+ * calls gameSpawnEffect and stores its result at entry +0,
  * resetting u16 +0x14 to 0xFFFF when it returns zero. Without
  * bit 0x800, optionally resolves func_8011CA88 and calls
- * func_800C7280 with D_8012E31C/D_8012DFE0 table values unless
+ * gameSpawnEffect with D_8012E31C/D_8012DFE0 table values unless
  * the former is 0x270F.
  */
 
@@ -80,7 +80,7 @@ void func_800C6FCC(char *arg0, s16 arg1, char *rec) {
         *(s16 *)(entry + 0x26) = *(s16 *)(arg0 + 0x12E);
         *(s16 *)(entry + 0x28) = *(s16 *)(rec + 0xC);
         *(s16 *)(entry + 0x2A) = 0;
-        result = func_800C7280(0x2800, total & 0xFFFF,
+        result = gameSpawnEffect(0x2800, total & 0xFFFF,
                                 *(u16 *)(rec + 0xE), vec,
                                 D_8012E274[kind], (s32)arg0, rec,
                                 *(f32 *)(arg0 + 0x28), 0, D_8013FB3C);
@@ -101,7 +101,7 @@ void func_800C6FCC(char *arg0, s16 arg1, char *rec) {
         if (code == 0x270F) {
             return;
         }
-        func_800C7280(0, code, *(u16 *)(rec + 0xE), vec,
+        gameSpawnEffect(0, code, *(u16 *)(rec + 0xE), vec,
                       D_8012DFE0[kind], (s32)arg0, rec,
                       *(f32 *)(arg0 + 0x28), *(s16 *)(rec + 0xC),
                       resolved);

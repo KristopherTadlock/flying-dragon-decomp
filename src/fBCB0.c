@@ -13,19 +13,19 @@ s32 gameLoadOverlay_func_800A1EE4();
 /* NON_MATCHING candidate (wave204 w2) -- NOT matched. Piece: src/fBCB0.c.
  * func_800A10B0, 1712B. Prototype in prototypes.h:
  * void func_800A10B0(char *). Main game thread: creates
- * the message queue at D_8013F9B0/D_8013F9C8 (8 entries),
+ * the message queue at gameFrameMsgQueue/D_8013F9C8 (8 entries),
  * registers as scheduler client, resets fade/rumble,
- * sets video mode (0, 0, 1.0f, 1.0f), clears D_80122478,
+ * sets video mode (0, 0, 1.0f, 1.0f), clears gamePadSwapPlayers,
  * uses static sprite pools, calls func_800A1F08, loads
  * sound bank (0, 0x1D) and overlay (0, 1), sets
- * D_80128014 = 1 when (D_8013F974 & 0xFFFF) == 0x2030,
+ * D_80128014 = 1 when (gamePadHeld & 0xFFFF) == 0x2030,
  * then again static sprite pools, func_800A1D38, reset,
  * zeroes D_80215DD0[0..1], D_8020C104, D_80122490,
  * D_8020C03C and D_8020AD58, sets D_8012A090 = 1 and
  * calls func_800F9EA0. Then loops forever: when
  * setjmp(D_8016B3D0) == -1 and D_80128010 != 3,
  * D_8020FED4 != 0 and D_8020FED8 == 7, calls
- * func_800A1D38 first; clears D_80122478/D_80128010,
+ * func_800A1D38 first; clears gamePadSwapPlayers/D_80128010,
  * loads overlay (0, 0x19), sequence 0x30, waits 1 frame,
  * starts the sequence, resets, video mode (1, 0, 1, 1),
  * runs func_800A2180(0, 6, 1, 0x01900172), resets, video
@@ -54,13 +54,13 @@ s32 gameLoadOverlay_func_800A1EE4();
  * 0xF) when D_8020FED4 != 0; 3 func_800A70A0;
  * 5 func_800CB1E0; 6 func_800CA994; 7 func_800CA9E0;
  * 8 func_800CA930; 9 loads overlay (1, 0x30); 4 and
- * out-of-range do nothing. Then clears D_80122478, sets
+ * out-of-range do nothing. Then clears gamePadSwapPlayers, sets
  * D_80128010 = 1, loads overlay (0, 0), and loops or
  * re-dispatches by D_8020AD58. Callees func_800A1D38,
  * func_800A1F08, func_800BF908, func_800C04E0,
  * func_800CA9E0, func_800F9EA0 and setjmp and globals
- * D_80122478, D_80128010, D_80128014, D_8012A090,
- * D_8013F974, D_8013F9B0, D_8013F9C8, D_8020AD58 and
+ * gamePadSwapPlayers, D_80128010, D_80128014, D_8012A090,
+ * gamePadHeld, gameFrameMsgQueue, D_8013F9C8, D_8020AD58 and
  * D_80215DD0 are absent from the shared headers, local
  * externs.
  */
@@ -73,12 +73,12 @@ extern void func_800C04E0(s32);
 extern void func_800CA9E0(void);
 extern void func_800F9EA0(void);
 extern s32 setjmp(u8 *);
-extern s32 D_80122478;
+extern s32 gamePadSwapPlayers;
 extern s32 D_80128010;
 extern s32 D_80128014;
 extern s32 D_8012A090;
-extern s32 D_8013F974;
-extern char D_8013F9B0;
+extern s32 gamePadHeld;
+extern char gameFrameMsgQueue;
 extern s32 D_8013F9C8[];
 extern s32 D_8020AD58;
 extern s32 D_80215DD0[];
@@ -94,16 +94,16 @@ void func_800A10B0(char *arg0) {
     Gfx client;
     s32 result;
 
-    osCreateMesgQueue(&D_8013F9B0, (s32)D_8013F9C8, 8);
-    gameSchedAddClient(arg0, &client, (s32)&D_8013F9B0);
+    osCreateMesgQueue(&gameFrameMsgQueue, (s32)D_8013F9C8, 8);
+    gameSchedAddClient(arg0, &client, (s32)&gameFrameMsgQueue);
     gameResetScreenFadeAndRumble();
     gameSetVideoMode(0, 0, 1.0f, 1.0f);
-    D_80122478 = 0;
+    gamePadSwapPlayers = 0;
     gameUseStaticSpritePools();
     func_800A1F08();
     gameLoadSoundBank(0, 0x1D);
     gameLoadOverlay(0, 1);
-    if ((D_8013F974 & 0xFFFF) == 0x2030) {
+    if ((gamePadHeld & 0xFFFF) == 0x2030) {
         D_80128014 = 1;
     }
     gameUseStaticSpritePools();
@@ -122,7 +122,7 @@ loop:
         D_8020FED8 == 7) {
         func_800A1D38();
     }
-    D_80122478 = 0;
+    gamePadSwapPlayers = 0;
     D_80128010 = 0;
     gameLoadOverlay(0, 0x19);
     gameLoadSequence(0x30);
@@ -240,7 +240,7 @@ dispatch:
     default:
         break;
     }
-    D_80122478 = 0;
+    gamePadSwapPlayers = 0;
     D_80128010 = 1;
     gameLoadOverlay(0, 0);
     if (D_8020AD58 == 0) {

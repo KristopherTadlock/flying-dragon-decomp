@@ -30,7 +30,7 @@ void func_800C9918(char *arg0) {
             }
         } else {
             if (v1 == 0) {
-                func_800C9010(0, 0x90, 1, 0, 0, (*((s32*)((char*)(arg0)+0x70))), (*((char**)((char*)(arg0)+0x74))), (*((f32*)((char*)(v0)+0x10))), 0, (*((s32*)((char*)(arg0)+0x14))));
+                gameSpawnEffectWithMatchEventLog(0, 0x90, 1, 0, 0, (*((s32*)((char*)(arg0)+0x70))), (*((char**)((char*)(arg0)+0x74))), (*((f32*)((char*)(v0)+0x10))), 0, (*((s32*)((char*)(arg0)+0x14))));
                 v1 = (*((s16*)((char*)(v0)+0x1A)));
             }
             (*((s16*)((char*)(v0)+0x1A))) = v1 + 1;

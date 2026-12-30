@@ -48,11 +48,11 @@
  * parameters can run into the following 0xFFFF/next segment
  * (e.g. a lone 0xA3FF colour command).
  *   spawner (directory-referenced): EffectSpawnerRecord list
- *     to 0xFFFF.  Interpreter func_800C76C8, setup
- *     func_800C7280: delay = cmd & 0x7FF, flag cmd & 0x1000,
+ *     to 0xFFFF.  Interpreter gameTickEffectSpawner, setup
+ *     gameSpawnEffect: delay = cmd & 0x7FF, flag cmd & 0x1000,
  *     mode cmd & 0xE000; frame_off/motion_off are u16 offsets
  *     into the registry base body, handed to the spawned object
- *     (func_800C79DC) as its frame/motion streams.
+ *     (gameAllocEffectObject) as its frame/motion streams.
  *   frame (func_800C80A8): cmd < 0x8000 is frame = cmd>>8,
  *     delay = cmd & 0xFF; 0x900N loops back N u16s; 0xA3xx is a
  *     colour command with 2 parameter u16s; 0xB3xx sets a byte

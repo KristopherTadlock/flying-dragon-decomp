@@ -95,9 +95,9 @@ void gameClearSpriteDescs(void) { gameSpriteDescCount = 0; }
  * Then walks rows (row wrapping to 0 at rows) and columns
  * (col wrapping to 0 at cols) over the u16 tile grid at
  * *(s32 *)T; for each tile that is neither 0 nor 0xFFFF,
- * while D_80129F44 < D_80129F34, allocates a sprite
- * descriptor at D_80129F3C + D_80129F44 * 0x18 (stored to
- * D_80208370, count incremented), initializes it with
+ * while gameSpriteDescCount < gameSpriteDescCapacity, allocates a sprite
+ * descriptor at gameSpriteDescPool + gameSpriteDescCount * 0x18 (stored to
+ * gameSpriteDescCurrent, count incremented), initializes it with
  * gameSpriteDescInit(desc, *(s32 *)(T + 0xC),
  * *(s16 *)(entry + 4) * 2 + *(s32 *)(T + 8),
  * *(s16 *)(T + 0x10), width, height - clip, 2,
@@ -108,16 +108,16 @@ void gameClearSpriteDescs(void) { gameSpriteDescCount = 0; }
  * 0x80000000, 0xBE000000 with flip bits from
  * *(s16 *)(entry + 6) / 0x04000400, and 0xBD000000 /
  * (x << 16) | ((y + max(-y, 0)) & 0xFFFF). Returns the
- * advanced Gfx pointer. D_80129F34/D_80129F3C/D_80129F44
- * and D_80208370 are absent from globals.h, local
+ * advanced Gfx pointer. gameSpriteDescCapacity/gameSpriteDescPool/gameSpriteDescCount
+ * and gameSpriteDescCurrent are absent from globals.h, local
  * externs. Fields by offset.
  */
 
 #ifdef NON_MATCHING
-extern s32 D_80129F34;
-extern s32 D_80129F3C;
-extern s32 D_80129F44;
-extern char *D_80208370;
+extern s32 gameSpriteDescCapacity;
+extern s32 gameSpriteDescPool;
+extern s32 gameSpriteDescCount;
+extern char *gameSpriteDescCurrent;
 
 Gfx *func_800ACC84(Gfx *gfx, void *arg1) {
     char *a = (char *)arg1;
@@ -198,10 +198,10 @@ Gfx *func_800ACC84(Gfx *gfx, void *arg1) {
                 tiles = (u16 *)(*(s32 *)t + tileRow * 2);
             }
             tile = *tiles;
-            if (tile != 0 && tile != 0xFFFF && D_80129F44 < D_80129F34) {
-                desc = (char *)(D_80129F44 * 0x18 + D_80129F3C);
-                D_80208370 = desc;
-                D_80129F44++;
+            if (tile != 0 && tile != 0xFFFF && gameSpriteDescCount < gameSpriteDescCapacity) {
+                desc = (char *)(gameSpriteDescCount * 0x18 + gameSpriteDescPool);
+                gameSpriteDescCurrent = desc;
+                gameSpriteDescCount++;
                 entry = (char *)(*(s32 *)(t + 4) + tile * 8);
                 gameSpriteDescInit(
                     desc, *(s32 *)(t + 0xC),
@@ -211,7 +211,7 @@ Gfx *func_800ACC84(Gfx *gfx, void *arg1) {
                     (u8)(*(s16 *)(t + 0x12) & 3), *(s16 *)entry,
                     (s16)(*(s16 *)(entry + 2) + clipY / 4));
                 out[0] = 0x09000018;
-                out[1] = (s32)(D_80208370 + 0x80000000);
+                out[1] = (s32)(gameSpriteDescCurrent + 0x80000000);
                 out[2] = (s32)(0xBE000000 |
                                ((*(s16 *)(entry + 6) & 1) << 8) |
                                ((*(s16 *)(entry + 6) & 2) >> 1));

@@ -5,7 +5,7 @@
 #include "structs.h"
 #include "globals.h"
 
-void func_800C9010(int,int,int,int,int,int,void*,float,int,int);
+void gameSpawnEffectWithMatchEventLog(int,int,int,int,int,int,void*,float,int,int);
 void gameWriteMatchEventEffectSpawn(unsigned short,unsigned short,int,int,int,int,int,float,int,int);
 int func_800C9FE8();
 
@@ -35,7 +35,7 @@ int func_800C9490(char *arg0, int arg1, int arg2, int arg3, int arg4) {
         } else {
             if ((*((s16*)((char*)(v1)+0x1A))) == 0) {
                 if (((*((s32*)((char*)(arg0)+0x40))) & 0x3FF) != 0) {
-                    func_800C9010(0, ((*((s32*)((char*)(arg0)+0x40))) & 0x3FF) & 0xFFFF, 1, 0, 0, (*((s32*)((char*)(arg0)+0x70))), (*((char**)((char*)(arg0)+0x74))), (*((f32*)((char*)(v1)+0x10))), 0, (*((s32*)((char*)(arg0)+0x14))));
+                    gameSpawnEffectWithMatchEventLog(0, ((*((s32*)((char*)(arg0)+0x40))) & 0x3FF) & 0xFFFF, 1, 0, 0, (*((s32*)((char*)(arg0)+0x70))), (*((char**)((char*)(arg0)+0x74))), (*((f32*)((char*)(v1)+0x10))), 0, (*((s32*)((char*)(arg0)+0x14))));
                 }
             }
             (*((s16*)((char*)(v1)+0x1A)))++;

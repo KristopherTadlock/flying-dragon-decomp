@@ -253,21 +253,21 @@ s32 func_8033F1F0(u16 *arg0, s32 arg1) {
 extern s32 D_8020A7D8_func_8033F79C; extern f32 D_80358914_func_8033F79C;
 typedef struct { char pad[0x60]; f32 unk60; f32 unk64; f32 unk68; } Ent_func_8033F79C;
 extern void func_80097880_func_8033F79C(s32, s32); extern void func_800C683C_func_8033F79C(s32); extern void func_800C8BE8_func_8033F79C(void);
-extern Ent_func_8033F79C *func_800C7280_func_8033F79C(s32, s32, s32, s32, s32, s32, s32, f32, s32, s32);
+extern Ent_func_8033F79C *gameSpawnEffect_func_8033F79C(s32, s32, s32, s32, s32, s32, s32, f32, s32, s32);
 void func_8033F79C(s32 arg0, s32 arg1) {
     Ent_func_8033F79C *v; f32 x;
     func_80097880_func_8033F79C(arg0, arg1);
     if (D_8020A7D8_func_8033F79C == 0) { func_800C683C_func_8033F79C(0); } else { func_800C8BE8_func_8033F79C(); }
-    v = func_800C7280_func_8033F79C(0, (u8)arg0, 0, arg1, 0, 0, 0, 180.0f, 0, 0);
+    v = gameSpawnEffect_func_8033F79C(0, (u8)arg0, 0, arg1, 0, 0, 0, 180.0f, 0, 0);
     x = D_80358914_func_8033F79C; v->unk60 = x; v->unk64 = x; v->unk68 = x;
 }
 
 
 void osSetThreadPri_func_8033F830(s32, s32);
-void func_800C7D1C_func_8033F830(void);
+void gameUpdateEffects_func_8033F830(void);
 void func_8033F830(void) {
     osSetThreadPri_func_8033F830(0, 0xF);
-    func_800C7D1C_func_8033F830();
+    gameUpdateEffects_func_8033F830();
     osSetThreadPri_func_8033F830(0, 5);
 }
 

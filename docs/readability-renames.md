@@ -1321,3 +1321,56 @@ clean, and `make verify` byte-identical ROM
 (SHA-1 5472fe1dcaaacaecba8d1bed8eab4a2146e58665). Combined
 unchanged 1459/1884 C-matched (77.4%), 419348/864948 bytes
 (48.5%) + 39 asm-documented + 188 NON_MATCHING.
+
+## Wave204 tranche 20
+
+5 more functions renamed, no globals, same mechanism as
+wave184-203 (`docs/renames.json` is the map, now 437 functions +
+151 globals; inventory/registries/piece filenames keep address
+names). All names are descriptive `game*` names, not claimed
+original. Every name below is proven by the matched or
+NON_MATCHING body, its matched callers, or
+`docs/data-effect-chunks.md` / `include/effect_chunks.h`; no
+tentative names this tranche. Selection: the effect-spawn
+cluster the wave203 type-2 pair writes/replays through.
+
+Functions: `func_800C7280` -> `gameSpawnEffect` (NON_MATCHING
+spawner setup: looks the effect id up in the registry at
+`D_8020A7D4`..`D_8020A7D8`, takes a free slot in the 26-entry
+table at `D_8020A7D0`, decodes the spawner command, and spawns
+the object via `gameAllocEffectObject`; identified as
+"spawner setup" in `docs/data-effect-chunks.md`),
+`func_800C9010` -> `gameSpawnEffectWithMatchEventLog` (matched
+wrapper: unless in playback, writes the type-2 record via
+`gameWriteMatchEventEffectSpawn` with its ten arguments, then
+always passes the same arguments to `gameSpawnEffect` live),
+`func_800C79DC` -> `gameAllocEffectObject` (NON_MATCHING:
+allocates the first free record of the 0x22-entry, 0x78-stride
+effect-object pool at `D_8020A7DC`, initialises it from its
+arguments, and returns it, or 0 when the pool is full; the
+routine effect records spawn objects via, per
+`docs/data-effect-chunks.md`), `func_800C76C8` ->
+`gameTickEffectSpawner` (NON_MATCHING spawner-stream
+interpreter: ticks one spawner slot's stream, and each due
+spawner record spawns an object via `gameAllocEffectObject`;
+"interpreter" in `docs/data-effect-chunks.md`),
+`func_800C7D1C` -> `gameUpdateEffects` (matched per-frame
+effect update: ticks every active spawner slot via
+`gameTickEffectSpawner` and updates every active effect
+object in the `D_8020A7DC` pool; called each frame by the
+playback loops and the fighter-update driver).
+
+Left alone: `D_8020C050` (as wave200-203), the type-4
+writer/handler pair `func_800B2BD0`/`func_800B3508` (as
+wave202/203: what the fighter's `unk2C3` countdown means is
+not yet proven), the snapshot tail triple
+`D_8020C2B4`/`D_8020C2AC`/`D_8020C2B0` (exact meaning
+unproven), and the interp delta fields
+`D_80208FC8`..`D_80208FEC` (they are the +8..+0x2C fields of
+`gameMatchPlaybackSnapshotInterp`, not separate globals).
+
+Verification (wave204): gen_src regenerated, `make split`
+clean, and `make verify` byte-identical ROM
+(SHA-1 5472fe1dcaaacaecba8d1bed8eab4a2146e58665). Combined
+unchanged 1459/1884 C-matched (77.4%), 419348/864948 bytes
+(48.5%) + 39 asm-documented + 198 NON_MATCHING.

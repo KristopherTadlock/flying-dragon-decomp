@@ -2,7 +2,7 @@
  * Best known diff: none recorded (not in docs/near-misses.md).
  *
  * Game code, no canonical name; semantics read from the asm.
- * u16 *func_800C79DC(s32, s32, s32, Struct_801224C0 *, char *,
+ * u16 *gameAllocEffectObject(s32, s32, s32, Struct_801224C0 *, char *,
  *                    f32, s32, s32, s32, s32, s32, s32)
  * (definition matches include/prototypes.h; the s32 second
  * argument is used as a pointer, as the prototype has it.
@@ -25,7 +25,7 @@
  */
 
 #ifdef NON_MATCHING
-u16 *func_800C79DC(s32 flags, s32 vec, s32 a2, Struct_801224C0 *a3,
+u16 *gameAllocEffectObject(s32 flags, s32 vec, s32 a2, Struct_801224C0 *a3,
                    char *a4, f32 a5, s32 a6, s32 a7, s32 a8, s32 a9,
                    s32 a10, s32 a11) {
     char *rec = (char *)D_8020A7DC;
@@ -93,5 +93,5 @@ u16 *func_800C79DC(s32 flags, s32 vec, s32 a2, Struct_801224C0 *a3,
     return (u16 *)rec;
 }
 #else
-#pragma GLOBAL_ASM("asm/nonmatchings/f313E0/func_800C79DC.s")
+#pragma GLOBAL_ASM("asm/nonmatchings/f313E0/gameAllocEffectObject.s")
 #endif

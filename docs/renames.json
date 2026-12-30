@@ -431,7 +431,12 @@
     "func_800B32EC": "gameReplayMatchEventFighterSetup",
     "func_800B3A40": "gameWriteMatchEventEffectSpawn",
     "func_800B3B04": "gameReplayMatchEventEffectSpawn",
-    "func_800B35FC": "gameRunMatchEventPlaybackUntilFrame"
+    "func_800B35FC": "gameRunMatchEventPlaybackUntilFrame",
+    "func_800C7280": "gameSpawnEffect",
+    "func_800C9010": "gameSpawnEffectWithMatchEventLog",
+    "func_800C79DC": "gameAllocEffectObject",
+    "func_800C76C8": "gameTickEffectSpawner",
+    "func_800C7D1C": "gameUpdateEffects"
   },
   "globals": {
     "D_80000300": "osTvType",

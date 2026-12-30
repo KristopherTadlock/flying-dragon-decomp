@@ -11,7 +11,7 @@
 
 
 
-void func_800C7D1C(void)
+void gameUpdateEffects(void)
 {
     Struct_D_80129F40 *p;
     Struct_D_8020A7DC *q;
@@ -25,7 +25,7 @@ void func_800C7D1C(void)
         p = (*((Struct_D_80129F40**)&D_8020A7D0));
         for (i = 0; i < 0x1A; i++) {
             if ((*((s32*)((char*)(p)+0x8))) != 0) {
-                func_800C76C8(p);
+                gameTickEffectSpawner(p);
             }
             p++;
         }

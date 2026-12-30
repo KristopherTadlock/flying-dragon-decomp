@@ -66,7 +66,7 @@ int func_800AFB10(Struct_D_8012C3C4 *arg0) {
  * func_800AFCA0, 1724B. Prototype in prototypes.h is
  * unspecified; definition void(void *, s32, s32) per its
  * callers. A = arg0, Q = D_8020AD64, S = D_8020AD74,
- * R = D_8020AD60. When D_8012A084 and D_80208FA0 are zero:
+ * R = D_8020AD60. When D_8012A084 and gameMatchPlaybackState are zero:
  * plays sound (*(u8 **)(D_8020AD68 + 4))[arg1] with
  * gamePlaySound(id, 1) when Q byte +0x79 lacks 0x10, the
  * id is neither 0 nor 0xFF, not (arg1 == s32 A+8 and id is
@@ -82,19 +82,19 @@ int func_800AFB10(Struct_D_8012C3C4 *arg0) {
  * 0x15D or 0x15E. Sets D_8012A080 = 2 when
  * (D_8012A084 != 0 and D_8012A088 != 0) or
  * (D_8012A084 == 0 and D_8020FED4 == 0), else 1
- * (D_80208FA0 does not affect the result in asm).
+ * (gameMatchPlaybackState does not affect the result in asm).
  * D_801224B4 = 0; calls func_800AFB10(A) (arg1 in dead a1) when
  * arg1 == 0 and D_8013FCF4 < 8. Records the move:
  * s32 A+0x2D0 = old s32 A+8 when that is not -1,
  * s32 A+8 = arg1, s32 A+0x10 = 0, bytes A+0x2AE/A+0x2AF
  * = 0, s32 A+0x104 &= 0x3FFFFFFF, s32 A+0x2B4 =
  * s32 A+0x2B0; when D_8012A084 == 0, s32 A+0x38/A+0x34/
- * A+0x30 = D_80135620; when D_80208FA0 and D_8012A084 are
+ * A+0x30 = D_80135620; when gameMatchPlaybackState and D_8012A084 are
  * zero, gameWriteMatchEventFighterSetup(A, arg1, arg2).
  * Then computes byte A+0x2AD (and the value passed on)
  * from the previous moves s16 A+0x256/s16 A+0x254, s32
  * A+4, the u16 flags at *(u16 **)(A + 0x1C8), D_8012A084/
- * D_8012A088, byte A+0x2D4, D_80208FA0 and D_8020FED4 as
+ * D_8012A088, byte A+0x2D4, gameMatchPlaybackState and D_8020FED4 as
  * in the code (setting byte A+0x2AF in the arg1 == 0
  * cases), clears byte A+0x2D4, calls
  * func_8011CF34(s32 A+0xC, s32 A+8, byte A+0x2AD value,
@@ -103,7 +103,7 @@ int func_800AFB10(Struct_D_8012C3C4 *arg0) {
  * A+0x254, stores (s16) s32 A+8 at A+0x256, and copies
  * 16 s32s from A+0x214 to A+0x1D4. Callees
  * func_8011CF34 and globals D_801224B4, D_8012A080,
- * D_8012A090, D_80135620 and D_80208FA0 are absent from
+ * D_8012A090, D_80135620 and gameMatchPlaybackState are absent from
  * the shared headers, local externs. Fields by offset.
  */
 
@@ -113,7 +113,7 @@ extern s32 D_801224B4;
 extern s32 D_8012A080;
 extern s32 D_8012A090;
 extern s32 D_80135620;
-extern s32 D_80208FA0;
+extern s32 gameMatchPlaybackState;
 
 void func_800AFCA0(void *arg0, s32 arg1, s32 arg2) {
     char *a = (char *)arg0;
@@ -126,7 +126,7 @@ void func_800AFCA0(void *arg0, s32 arg1, s32 arg2) {
     u8 flag;
     s32 i;
 
-    if (D_8012A084 == 0 && D_80208FA0 == 0) {
+    if (D_8012A084 == 0 && gameMatchPlaybackState == 0) {
         if (!((u8)q[0x79] & 0x10)) {
             id = (*(u8 **)((char *)D_8020AD68 + 4))[arg1];
             if (id != 0 && id != 0xFF &&
@@ -182,14 +182,14 @@ void func_800AFCA0(void *arg0, s32 arg1, s32 arg2) {
         *(s32 *)(a + 0x34) = D_80135620;
         *(s32 *)(a + 0x30) = D_80135620;
     }
-    if (D_80208FA0 == 0 && D_8012A084 == 0) {
+    if (gameMatchPlaybackState == 0 && D_8012A084 == 0) {
         gameWriteMatchEventFighterSetup((Struct_801224C0 *)arg0, arg1,
                                         arg2);
     }
     prev = *(s16 *)(a + 0x256);
     flag = 0;
     if (arg1 != prev && ((u32) * (s32 *)(a + 0x104) >> 0x1E) == 0 &&
-        D_8012A084 == 0 && a[0x2D4] == 0 && D_80208FA0 == 0 &&
+        D_8012A084 == 0 && a[0x2D4] == 0 && gameMatchPlaybackState == 0 &&
         D_8020FED4 == 0) {
         if (arg1 == 0 && (prev == 1 || prev == 2)) {
             if (a[0x2AD] == 0) {
@@ -228,7 +228,7 @@ void func_800AFCA0(void *arg0, s32 arg1, s32 arg2) {
     prev2:
         prev2 = *(s16 *)(a + 0x254);
         if (arg1 != prev2 && ((u32) * (s32 *)(a + 0x104) >> 0x1E) == 0 &&
-            D_8012A084 == 0 && a[0x2D4] == 0 && D_80208FA0 == 0) {
+            D_8012A084 == 0 && a[0x2D4] == 0 && gameMatchPlaybackState == 0) {
             if (((*(u16 **)(a + 0x1C8))[prev2] & 0x80) &&
                 ((*(u16 **)(a + 0x1C8))[arg1] & 0x80)) {
                 if (a[0x2AD] == 0) {

@@ -28,7 +28,7 @@ s32 func_800ED978_func_800FE04C();
 void func_800FD0E8_func_800FE04C(void*, void**);
 f32 sqrtf_func_800FE04C(f32);
 s32 gamePlaySound_func_800FE52C();
-void func_800C9010_func_800FE52C(u16, u16, u16, s32, s32, s32, s32, f32, s32, s32);
+void gameSpawnEffectWithMatchEventLog_func_800FE52C(u16, u16, u16, s32, s32, s32, s32, f32, s32, s32);
 s32 func_8011D6EC_func_800FE52C(void*, void*);
 void func_800FE720_func_800FE840(char*,s32);
 s32 func_800FF2F8_func_800FF12C(Struct_801224C0*,f32);
@@ -1211,14 +1211,14 @@ void func_800FE52C(void) {
         if ((*((s32*)((char*)(sub)+0xC))) != 0) {
             (*((u16*)((char*)(obj0)))) |= 0x1000;
             if ((*((s32*)((char*)(sub)+0xC))) & 0x1000) (*((s32*)((char*)(sub)+0xC))) |= 0x2000;
-            func_800C9010_func_800FE52C(0, (*((s32*)((char*)(sub)+0xC))) & 0xFFF, 0, 0, 0, (*((s32*)((char*)(obj0)+0x70))), (*((s32*)((char*)(obj0)+0x74))), (*((f32*)((char*)(a)+0x10))), 0, (*((void**)((char*)(obj0)+0x14))));
+            gameSpawnEffectWithMatchEventLog_func_800FE52C(0, (*((s32*)((char*)(sub)+0xC))) & 0xFFF, 0, 0, 0, (*((s32*)((char*)(obj0)+0x70))), (*((s32*)((char*)(obj0)+0x74))), (*((f32*)((char*)(a)+0x10))), 0, (*((void**)((char*)(obj0)+0x14))));
             gamePlaySound_func_800FE52C(0x97);
         }
             sub = &(*((char (*)[16])((char*)(obj1)+0x34)));
         if ((*((s32*)((char*)(sub)+0xC))) != 0) {
             (*((u16*)((char*)(obj1)))) |= 0x1000;
             if ((*((s32*)((char*)(sub)+0xC))) & 0x1000) (*((s32*)((char*)(sub)+0xC))) |= 0x2000;
-            func_800C9010_func_800FE52C(0, (*((s32*)((char*)(sub)+0xC))) & 0xFFF, 0, 0, 0, (*((s32*)((char*)(obj1)+0x70))), (*((s32*)((char*)(obj1)+0x74))), (*((f32*)((char*)(b)+0x10))), 0, (*((void**)((char*)(obj1)+0x14))));
+            gameSpawnEffectWithMatchEventLog_func_800FE52C(0, (*((s32*)((char*)(sub)+0xC))) & 0xFFF, 0, 0, 0, (*((s32*)((char*)(obj1)+0x70))), (*((s32*)((char*)(obj1)+0x74))), (*((f32*)((char*)(b)+0x10))), 0, (*((void**)((char*)(obj1)+0x14))));
             gamePlaySound_func_800FE52C(0x97);
         }
             break;
@@ -1232,7 +1232,7 @@ void func_800FE52C(void) {
 
 s32 func_8011CA88_func_800FE720(s32, s32);
 void func_800FE9A4_func_800FE720(void);
-void func_800C9010_func_800FE720(s32, u8, s32, f32 *, void *, char *, s32, f32, s32, s32);
+void gameSpawnEffectWithMatchEventLog_func_800FE720(s32, u8, s32, f32 *, void *, char *, s32, f32, s32, s32);
 void func_800FE720_func_800FE720(char *arg0, s32 arg1) {
     s32 v1;
     Struct_D_801224CC sp44;
@@ -1256,7 +1256,7 @@ void func_800FE720_func_800FE720(char *arg0, s32 arg1) {
     while (angle >= 360.0f) {
         angle -= 360.0f;
     }
-    func_800C9010_func_800FE720(0, D_80132EF4[arg1], 1, &(sp44.unk0), arg1 < 31 ? 0 : (void *) func_800FE9A4_func_800FE720, arg0, (*((s32*)&D_8020AD64)), angle, (*((s32*)((char*)(arg0)+0x114))), v1);
+    gameSpawnEffectWithMatchEventLog_func_800FE720(0, D_80132EF4[arg1], 1, &(sp44.unk0), arg1 < 31 ? 0 : (void *) func_800FE9A4_func_800FE720, arg0, (*((s32*)&D_8020AD64)), angle, (*((s32*)((char*)(arg0)+0x114))), v1);
 }
 
 /* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
@@ -1302,11 +1302,11 @@ int func_800FE9A4(char*a){int i;int j;int k;u8 key;key=(*((char**)((char*)(a)+0x
  * definition void(void *, s32, s32) per its callers.
  * A = arg0. When byte A+0x2B8 or byte A+0x2B9 is nonzero:
  * func_800B03E4(A), gameStageMatchEventSnapshotFighter(A)
- * when D_80208FA0 and D_80122490 are zero, and decrements
+ * when gameMatchPlaybackState and D_80122490 are zero, and decrements
  * each nonzero byte; returns. Else when arg1 != s32 A+0,
  * returns. Else clears s32 A+0x104 bits 0xC0000000 and:
  * when arg2 != s32 A+8, runs the move-change sequence
- * func_800AFCA0(A, arg2, 0), snapshot when D_80208FA0 and
+ * func_800AFCA0(A, arg2, 0), snapshot when gameMatchPlaybackState and
  * D_80122490 are zero, gamePreparePlayerModel(A),
  * func_800B06C0(A, arg2, 0), func_800B085C, func_80100EDC,
  * func_800FF3E8, func_800B0E40, func_800B1184,
@@ -1317,9 +1317,9 @@ int func_800FE9A4(char*a){int i;int j;int k;u8 key;key=(*((char**)((char*)(a)+0x
  * unless it is 7, then func_800B1184, func_800B1004,
  * func_80100EDC, func_800FF3E8, func_800B0E40,
  * func_800B03E4, func_800B035C (all on A) and
- * func_800B2BD0(A) when D_80208FA0 == 0. When
+ * func_800B2BD0(A) when gameMatchPlaybackState == 0. When
  * arg2 == s32 A+8 and s32 A+0x104 bit 0x20000000 is clear:
- * func_800B035C(A), snapshot when D_80208FA0 and
+ * func_800B035C(A), snapshot when gameMatchPlaybackState and
  * D_80122490 are zero, func_800B1184(A); when byte A+0x2AD
  * is nonzero decrements it and calls func_800B03E4(A);
  * else when byte A+0x2B8/A+0x2B9 is nonzero calls
@@ -1344,12 +1344,12 @@ int func_800FE9A4(char*a){int i;int j;int k;u8 key;key=(*((char**)((char*)(a)+0x
  * func_8009A498(A); and when s32 A+8 appears in the
  * 8-byte-entry s16 list at *(char **)(D_8020AD68 + 0xD8)
  * (terminated by 0xFFF), adds the f32 at entry + 4.
- * D_80208FA0 is absent from globals.h, local extern.
+ * gameMatchPlaybackState is absent from globals.h, local extern.
  * Fields by offset.
  */
 
 #ifdef NON_MATCHING
-extern s32 D_80208FA0;
+extern s32 gameMatchPlaybackState;
 
 #define FEA60_WRAP(v)                                                  \
     ((360.0 <= (f64)(v)) ? (f32)((f64)(v) - 360.0) : (v))
@@ -1363,7 +1363,7 @@ void func_800FEA60(void *arg0, s32 arg1, s32 arg2) {
 
     if (a[0x2B8] != 0 || a[0x2B9] != 0) {
         func_800B03E4((Struct_801224C0 *)arg0);
-        if (D_80208FA0 == 0 && D_80122490 == 0) {
+        if (gameMatchPlaybackState == 0 && D_80122490 == 0) {
             gameStageMatchEventSnapshotFighter((Struct_801224C0 *)arg0);
         }
         if (a[0x2B8] != 0) {
@@ -1380,7 +1380,7 @@ void func_800FEA60(void *arg0, s32 arg1, s32 arg2) {
     *(s32 *)(a + 0x104) &= 0x3FFFFFFF;
     if (arg2 != *(s32 *)(a + 8)) {
         func_800AFCA0(arg0, arg2, 0);
-        if (D_80208FA0 == 0 && D_80122490 == 0) {
+        if (gameMatchPlaybackState == 0 && D_80122490 == 0) {
             gameStageMatchEventSnapshotFighter((Struct_801224C0 *)arg0);
         }
         gamePreparePlayerModel((Struct_D_8020836C *)arg0);
@@ -1409,13 +1409,13 @@ void func_800FEA60(void *arg0, s32 arg1, s32 arg2) {
             func_800B0E40(a);
             func_800B03E4((Struct_801224C0 *)arg0);
             func_800B035C(a);
-            if (D_80208FA0 == 0) {
+            if (gameMatchPlaybackState == 0) {
                 func_800B2BD0((Struct_801224C0 *)arg0);
             }
         }
     } else if (!(*(s32 *)(a + 0x104) & 0x20000000)) {
         func_800B035C(a);
-        if (D_80208FA0 == 0 && D_80122490 == 0) {
+        if (gameMatchPlaybackState == 0 && D_80122490 == 0) {
             gameStageMatchEventSnapshotFighter((Struct_801224C0 *)arg0);
         }
         func_800B1184((Struct_801224C0 *)arg0);
@@ -1622,7 +1622,7 @@ void func_800FF438(void) {}
  * local externs. Per-frame player update: bumps D_8020C048,
  * raises thread priority around func_80097A98 (only when
  * D_8012A084 is 0) and around func_800FEA60/func_800B03E4/
- * func_800C7D1C, updates pads unless gameScreenFadeState == -1, clears
+ * gameUpdateEffects, updates pads unless gameScreenFadeState == -1, clears
  * the low byte of D_801224A4, and for both 0x2D8-stride
  * D_801224C0 records clears flag 0x400000 at +0x104 (mask
  * 0xF43FFFFF) when bytes +0x2C0/+0x2B8/+0x2B9 are all zero.
@@ -1658,7 +1658,7 @@ void func_800FF438(void) {}
  * (checked twice in asm) and bit 0x00400000 is set, clears
  * with mask 0xF43FFFFF. gameWriteMatchEventSnapshot when
  * gameMatchPlaybackState and D_80122490 are both zero, then
- * func_800C7D1C at priority 15. Fields by offset.
+ * gameUpdateEffects at priority 15. Fields by offset.
  */
 
 #ifdef NON_MATCHING
@@ -1827,7 +1827,7 @@ void func_800FF440(void) {
         gameWriteMatchEventSnapshot();
     }
     osSetThreadPri(0, 15);
-    func_800C7D1C();
+    gameUpdateEffects();
     osSetThreadPri(0, 5);
 }
 #else

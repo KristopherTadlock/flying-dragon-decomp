@@ -21,7 +21,7 @@
  * vec = s16s at word obj+0x144 + (id0 - 1)*6 divided by
  * 100.0f and id = byte at word obj+0x140 + id0 - 1, where
  * id0 = byte *word obj+0x138; mode >= 8 returns. Calls
- * func_800C7280(0x500, u16 D_8012E4BC[mode*2 + flag], 1,
+ * gameSpawnEffect(0x500, u16 D_8012E4BC[mode*2 + flag], 1,
  * vec, func_800CA4A0, obj, id, float obj+0x28, id,
  * func_8011CA88(word obj+0xC, id)), flag being 0 when
  * word obj+4 is below 9 or 0x14, else 1.
@@ -37,7 +37,7 @@ extern s32 D_801224A4;
 extern u16 D_8012E4BC[];
 extern s32 func_8011CA88(s32, s16);
 extern s32 func_800CA4A0(void *);
-extern s32 func_800C7280(s32, s32, u16, void *, s32, s32, void *,
+extern s32 gameSpawnEffect(s32, s32, u16, void *, s32, s32, void *,
                          f32, s32, s32);
 
 void func_800CA5F8(void) {
@@ -111,7 +111,7 @@ void func_800CA5F8(void) {
     flag = *(s32 *)(obj + 4) < 9 || *(s32 *)(obj + 4) == 0x14
                ? 0
                : 1;
-    func_800C7280(0x500, D_8012E4BC[mode * 2 + flag], 1, vec,
+    gameSpawnEffect(0x500, D_8012E4BC[mode * 2 + flag], 1, vec,
                   (s32)func_800CA4A0, (s32)obj, (void *)id,
                   *(f32 *)(obj + 0x28), id,
                   func_8011CA88(*(s32 *)(obj + 0xC), id));

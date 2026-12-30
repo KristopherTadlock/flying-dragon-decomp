@@ -59,7 +59,7 @@ void func_800B2C98(void) {
                 }
                 osSetThreadPri(0, 0xF);
                 gameUpdateMatchPlaybackFighters(1);
-                func_800C7D1C();
+                gameUpdateEffects();
                 func_800FFA98();
                 func_80097A98();
                 osSetThreadPri(0, 5);

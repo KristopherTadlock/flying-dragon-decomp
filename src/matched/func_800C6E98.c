@@ -30,7 +30,7 @@ void func_800C6E98(Struct_801224C0 *arg0) {
             if (old != 0) {
                 *old = 0;
             }
-            ret = func_800C79DC(0xC080, 0, 0, arg0, t, 0.0f, 7, 0, 0, 0, 0, (p->unkC));
+            ret = gameAllocEffectObject(0xC080, 0, 0, arg0, t, 0.0f, 7, 0, 0, 0, 0, (p->unkC));
             (*((u16**)((char*)(t)))) = ret;
             *ret &= ~2;
         }

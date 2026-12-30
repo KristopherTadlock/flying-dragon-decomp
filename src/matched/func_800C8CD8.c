@@ -54,7 +54,7 @@ void func_800C8CD8(Struct_800C8CD8A *a0, s32 a1, u16 a2, s16 a3, s16 arg4, s16 a
         e->unk26 = arg4;
         e->unk28 = arg5;
         e->unk2A = 0;
-        r = func_800C7280(0x2800, t & 0xFFFF, a2, &v, D_8012E274[a1], a0->f70, e, a0->f20, -1, a0->f14);
+        r = gameSpawnEffect(0x2800, t & 0xFFFF, a2, &v, D_8012E274[a1], a0->f70, e, a0->f20, -1, a0->f14);
         e->unk0 = r;
         if (r == 0) {
             e->unk14 = 0xFFFF;

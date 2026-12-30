@@ -457,11 +457,11 @@ void func_800C683C(void*);                                      /* definition, 0
 void func_800C6ABC();                                            /* unspecified-only, 1 protos (1 unspecified); */
 void func_800C6C9C();                                            /* unspecified-only, 1 protos (1 unspecified); */
 void func_800C6E98(Struct_801224C0*);  /* wave180w3 v2: definition-literal(converted); was void(void*) */
-s32 func_800C7280(s32, s32, u16, void*, s32, s32, void*, f32, s32, s32);/* modal-prototype, 3 protos (0 unspecified); conflicts: return-type,arg-types; */
-s32 func_800C76C8();                                            /* unspecified-only, 1 protos (1 unspecified); */
-u16* func_800C79DC(s32,s32,s32,Struct_801224C0*,char*,f32,s32,s32,s32,s32,s32,s32);  /* wave180w3 v2: modal-literal(converted decls x1); was u16*(s32,s32,s32,void*,void*,f32,s32,s32,s32,s32,s32,s32) */
+s32 gameSpawnEffect(s32, s32, u16, void*, s32, s32, void*, f32, s32, s32);/* modal-prototype, 3 protos (0 unspecified); conflicts: return-type,arg-types; */
+s32 gameTickEffectSpawner();                                            /* unspecified-only, 1 protos (1 unspecified); */
+u16* gameAllocEffectObject(s32,s32,s32,Struct_801224C0*,char*,f32,s32,s32,s32,s32,s32,s32);  /* wave180w3 v2: modal-literal(converted decls x1); was u16*(s32,s32,s32,void*,void*,f32,s32,s32,s32,s32,s32,s32) */
 s32 func_800C7B80();                                            /* unspecified-only, 1 protos (1 unspecified); */
-void func_800C7D1C(void);                                       /* definition, 4 protos (2 unspecified); */
+void gameUpdateEffects(void);                                       /* definition, 4 protos (2 unspecified); */
 void func_800C7E20(Gfx**);                                      /* modal-prototype, 1 protos (0 unspecified); */
 void func_800C7F5C(void);                                       /* definition, 0 protos (0 unspecified); */
 void func_800C7FBC(char*);  /* wave180w3 v2: definition-literal(converted); was void(void*) */
@@ -473,7 +473,7 @@ void func_800C8BE8(void);                                       /* definition, 3
 void func_800C8CD8(Struct_800C8CD8A*, s32, u16, s16, s16, s16, Struct_800C8CD8S16*);  /* wave183 w1 v10: definition-literal */
 void func_800C8EB0(char*,char*,f32);  /* wave180w3 v2: definition-literal(converted); was void(void*,void*,f32) */
 void func_800C8FB0(void);                                       /* definition, 1 protos (1 unspecified); */
-void func_800C9010(u16, u16, u16, s32, s32, s32, s32, f32, s32, s32);/* definition, 5 protos (0 unspecified); conflicts: arg-types; */
+void gameSpawnEffectWithMatchEventLog(u16, u16, u16, s32, s32, s32, s32, f32, s32, s32);/* definition, 5 protos (0 unspecified); conflicts: arg-types; */
 void func_800C90C8(Gfx**,s32);  /* wave181w1 v8: definition-literal (tranche-10 definition) */
 s32 func_800C9100(); /* wave180w3 v6: unspecified - caller arg-count variation in converted set */
 s32 func_800C9124(void);                                        /* definition, 0 protos (0 unspecified); */

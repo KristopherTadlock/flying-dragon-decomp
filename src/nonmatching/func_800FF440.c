@@ -5,7 +5,7 @@
  * local externs. Per-frame player update: bumps D_8020C048,
  * raises thread priority around func_80097A98 (only when
  * D_8012A084 is 0) and around func_800FEA60/func_800B03E4/
- * func_800C7D1C, updates pads unless D_8012312C == -1, clears
+ * gameUpdateEffects, updates pads unless D_8012312C == -1, clears
  * the low byte of D_801224A4, and for both 0x2D8-stride
  * D_801224C0 records clears flag 0x400000 at +0x104 (mask
  * 0xF43FFFFF) when bytes +0x2C0/+0x2B8/+0x2B9 are all zero.
@@ -41,7 +41,7 @@
  * (checked twice in asm) and bit 0x00400000 is set, clears
  * with mask 0xF43FFFFF. gameWriteMatchEventSnapshot when
  * D_80208FA0 and D_80122490 are both zero, then
- * func_800C7D1C at priority 15. Fields by offset.
+ * gameUpdateEffects at priority 15. Fields by offset.
  */
 
 #ifdef NON_MATCHING
@@ -210,7 +210,7 @@ void func_800FF440(void) {
         gameWriteMatchEventSnapshot();
     }
     osSetThreadPri(0, 15);
-    func_800C7D1C();
+    gameUpdateEffects();
     osSetThreadPri(0, 5);
 }
 #else

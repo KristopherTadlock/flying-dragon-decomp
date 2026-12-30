@@ -15,7 +15,7 @@ s32 func_800C9730_func_800C98B8(char*,s32);
 s32 func_800C9730_func_800C98D8(char*,s32);
 s32 func_800C9654_func_800C98F8();
 s32 func_800C9654_func_800C9918();
-void func_800C9010_func_800C9918(u16, u16, u16, s32, s32, s32, s32, f32, s32, s32);
+void gameSpawnEffectWithMatchEventLog_func_800C9918(u16, u16, u16, s32, s32, s32, s32, f32, s32, s32);
 s32 func_800C9490_func_800C9A08(char*,s32,s32,s32,s32);
 s32 func_800C9490_func_800C9A38(char*,s32,s32,s32,s32);
 s32 func_800C9730_func_800C9A68(char*,s32);
@@ -123,7 +123,7 @@ int func_800C91E4(char *arg0) {
  * Otherwise count decrements (returning 0 if it reaches 0),
  * current resets to 0, and if the pointer at rec+0x1C is
  * null, returns 1. Else func_8011D3B8(word at rec+0x14, pos)
- * fills pos and func_800C79DC allocates an object with flags
+ * fills pos and gameAllocEffectObject allocates an object with flags
  * 0x8020, pos, callback func_800C9100, rec+0x70, rec+0x74,
  * the f32 at src+4, three zeros, and src-derived pointers
  * (src = *(rec+0x1C): *(src+8) plus twice the u16s at
@@ -176,7 +176,7 @@ s32 func_800C920C(char *rec) {
         return 1;
     }
     func_8011D3B8(*(s32 *)(rec + 0x14), pos);
-    obj = (char *)func_800C79DC(
+    obj = (char *)gameAllocEffectObject(
         0x8020, (s32)pos, (s32)func_800C9100,
         (Struct_801224C0 *)*(char **)(rec + 0x70),
         *(char **)(rec + 0x74), *(f32 *)(src + 4), 0, 0, 0,
@@ -238,7 +238,7 @@ int func_800C947C(unsigned short *a0) { *a0 &= ~2; return 1; }
    by shared headers; unanchored/named fields via canonical unkXX or
    byte-offset exception views. Local prototypes kept. */
 
-void func_800C9010_func_800C9490(int,int,int,int,int,int,void*,float,int,int);
+void gameSpawnEffectWithMatchEventLog_func_800C9490(int,int,int,int,int,int,void*,float,int,int);
 void gameWriteMatchEventEffectSpawn_func_800C9490(unsigned short,unsigned short,int,int,int,int,int,float,int,int);
 int func_800C9FE8_func_800C9490();
 
@@ -268,7 +268,7 @@ int func_800C9490_func_800C9490(char *arg0, int arg1, int arg2, int arg3, int ar
         } else {
             if ((*((s16*)((char*)(v1)+0x1A))) == 0) {
                 if (((*((s32*)((char*)(arg0)+0x40))) & 0x3FF) != 0) {
-                    func_800C9010_func_800C9490(0, ((*((s32*)((char*)(arg0)+0x40))) & 0x3FF) & 0xFFFF, 1, 0, 0, (*((s32*)((char*)(arg0)+0x70))), (*((char**)((char*)(arg0)+0x74))), (*((f32*)((char*)(v1)+0x10))), 0, (*((s32*)((char*)(arg0)+0x14))));
+                    gameSpawnEffectWithMatchEventLog_func_800C9490(0, ((*((s32*)((char*)(arg0)+0x40))) & 0x3FF) & 0xFFFF, 1, 0, 0, (*((s32*)((char*)(arg0)+0x70))), (*((char**)((char*)(arg0)+0x74))), (*((f32*)((char*)(v1)+0x10))), 0, (*((s32*)((char*)(arg0)+0x14))));
                 }
             }
             (*((s16*)((char*)(v1)+0x1A)))++;
@@ -429,7 +429,7 @@ void func_800C9918(char *arg0) {
             }
         } else {
             if (v1 == 0) {
-                func_800C9010_func_800C9918(0, 0x90, 1, 0, 0, (*((s32*)((char*)(arg0)+0x70))), (*((char**)((char*)(arg0)+0x74))), (*((f32*)((char*)(v0)+0x10))), 0, (*((s32*)((char*)(arg0)+0x14))));
+                gameSpawnEffectWithMatchEventLog_func_800C9918(0, 0x90, 1, 0, 0, (*((s32*)((char*)(arg0)+0x70))), (*((char**)((char*)(arg0)+0x74))), (*((f32*)((char*)(v0)+0x10))), 0, (*((s32*)((char*)(arg0)+0x14))));
                 v1 = (*((s16*)((char*)(v0)+0x1A)));
             }
             (*((s16*)((char*)(v0)+0x1A))) = v1 + 1;

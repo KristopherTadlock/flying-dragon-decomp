@@ -262,7 +262,7 @@ void func_800B8D90(s32 idx, s32 y) {
  * func_800B44D0(0), then per frame gameRemapPadButtons on
  * D_8020AE88/AE8A/AE8C/AE8E, a hold counter (increments
  * to 0x14 while the held-pad word is unchanged, else 0),
- * pad words from D_8013F97C (pressed) and D_8013F974
+ * pad words from gamePadPressed (pressed) and gamePadHeld
  * (held), each >> 16 when D_8020C038 != 0,
  * gameClearSpriteQueue, and two gameQueueSpriteDraw
  * arrows on the layer. On pressed/held-repeat 0x400 with
@@ -286,7 +286,7 @@ void func_800B8D90(s32 idx, s32 y) {
  * when D_8020C080 == 2. Callees func_800B8C20,
  * func_800B8D08 and func_800B8D90 are defined earlier in
  * this piece without prototypes.h entries, local externs;
- * D_8013F974/D_8013F97C are absent from globals.h, local
+ * gamePadHeld/gamePadPressed are absent from globals.h, local
  * externs. Fields by offset.
  */
 
@@ -294,8 +294,8 @@ void func_800B8D90(s32 idx, s32 y) {
 extern s32 func_800B8C20(u16, s32, s32);
 extern void func_800B8D08(s32, s32);
 extern void func_800B8D90(s32, s32);
-extern u32 D_8013F974;
-extern u32 D_8013F97C;
+extern u32 gamePadHeld;
+extern u32 gamePadPressed;
 
 #define B8F38_ROW                                                      \
     ((((s16)gameTextLayer1.unkA % 240) < 0                             \
@@ -381,8 +381,8 @@ void func_800B8F38(void) {
                 hold = 0;
             }
             prevHeld = held;
-            pressed = D_8020C038 == 0 ? D_8013F97C : D_8013F97C >> 16;
-            held = D_8020C038 == 0 ? D_8013F974 : D_8013F974 >> 16;
+            pressed = D_8020C038 == 0 ? gamePadPressed : gamePadPressed >> 16;
+            held = D_8020C038 == 0 ? gamePadHeld : gamePadHeld >> 16;
             gameClearSpriteQueue();
             gameQueueSpriteDraw((char *)&gameTextLayer1, 0x90, 0x10, 0x20,
                                 0x20, 0, 0x48, 2, 0, 1, 1);

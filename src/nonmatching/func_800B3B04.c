@@ -15,7 +15,7 @@
  * set, each of the 14 entries (stride 0x2C) at D_8020A7E0
  * whose u16 at +0x14 is not 0xFFFF and whose u16 at +0x16
  * equals the u16 at rec+2 gets that flags word stored through
- * the u16 pointer at entry+0. Otherwise func_800C7280 is
+ * the u16 pointer at entry+0. Otherwise gameSpawnEffect is
  * called with the rec fields (u16s at +0/+2/+4, words at
  * +8/+0x1C/+0x20/+0x24, f32 at +0x28, words at +0x2C/+0x30).
  * Either way gameReadMatchEventHeader(gameMatchEventRingReadCursor, &hi, &lo) fills two
@@ -39,7 +39,7 @@ s32 gameReplayMatchEventEffectSpawn(void) {
             }
         }
     } else {
-        func_800C7280(flags, *(u16 *)(rec + 2), *(u16 *)(rec + 4),
+        gameSpawnEffect(flags, *(u16 *)(rec + 2), *(u16 *)(rec + 4),
                       *(void **)(rec + 8), *(s32 *)(rec + 0x1C),
                       *(s32 *)(rec + 0x20), *(void **)(rec + 0x24),
                       *(f32 *)(rec + 0x28), *(s32 *)(rec + 0x2C),

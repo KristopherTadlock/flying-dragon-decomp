@@ -7,7 +7,7 @@
 
 f32 cosf(f32, f32);
 f32 sinf(f32);
-void func_800C9010(s32, s32, s32, s32, s32, s32, char *, f32, s32, s32);
+void gameSpawnEffectWithMatchEventLog(s32, s32, s32, s32, s32, s32, char *, f32, s32, s32);
 s32 func_800C9FE8(char *arg0) {
     f32 *p;
     s32 ret;
@@ -29,7 +29,7 @@ s32 func_800C9FE8(char *arg0) {
         (*((f32*)((char*)(arg0)+0x38))) = 0.0f;
         p[1] = 0.0f;
         if (((*((s32*)((char*)(arg0)+0x40))) & 0x3FF) != 0) {
-            func_800C9010(0, (*((s32*)((char*)(arg0)+0x40))) & 0x3FF & 0xFFFF, 1, 0, 0, (*((s32*)((char*)(arg0)+0x70))), (*((char**)((char*)(arg0)+0x74))), p[2], 0, (*((s32*)((char*)(arg0)+0x14))));
+            gameSpawnEffectWithMatchEventLog(0, (*((s32*)((char*)(arg0)+0x40))) & 0x3FF & 0xFFFF, 1, 0, 0, (*((s32*)((char*)(arg0)+0x70))), (*((char**)((char*)(arg0)+0x74))), p[2], 0, (*((s32*)((char*)(arg0)+0x14))));
         }
     }
     ret = p[1] != 0.0f ? 1 : 0;

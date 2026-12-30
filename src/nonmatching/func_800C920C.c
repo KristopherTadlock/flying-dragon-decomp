@@ -20,7 +20,7 @@
  * Otherwise count decrements (returning 0 if it reaches 0),
  * current resets to 0, and if the pointer at rec+0x1C is
  * null, returns 1. Else func_8011D3B8(word at rec+0x14, pos)
- * fills pos and func_800C79DC allocates an object with flags
+ * fills pos and gameAllocEffectObject allocates an object with flags
  * 0x8020, pos, callback func_800C9100, rec+0x70, rec+0x74,
  * the f32 at src+4, three zeros, and src-derived pointers
  * (src = *(rec+0x1C): *(src+8) plus twice the u16s at
@@ -73,7 +73,7 @@ s32 func_800C920C(char *rec) {
         return 1;
     }
     func_8011D3B8(*(s32 *)(rec + 0x14), pos);
-    obj = (char *)func_800C79DC(
+    obj = (char *)gameAllocEffectObject(
         0x8020, (s32)pos, (s32)func_800C9100,
         (Struct_801224C0 *)*(char **)(rec + 0x70),
         *(char **)(rec + 0x74), *(f32 *)(src + 4), 0, 0, 0,

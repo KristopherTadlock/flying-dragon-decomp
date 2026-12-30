@@ -2,11 +2,11 @@ typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef uns
 extern s32 D_8020A7D8; extern f32 D_80358914;
 typedef struct { char pad[0x60]; f32 unk60; f32 unk64; f32 unk68; } Ent;
 extern void func_80097880(s32, s32); extern void func_800C683C(s32); extern void func_800C8BE8(void);
-extern Ent *func_800C7280(s32, s32, s32, s32, s32, s32, s32, f32, s32, s32);
+extern Ent *gameSpawnEffect(s32, s32, s32, s32, s32, s32, s32, f32, s32, s32);
 void func_8033F79C(s32 arg0, s32 arg1) {
     Ent *v; f32 x;
     func_80097880(arg0, arg1);
     if (D_8020A7D8 == 0) { func_800C683C(0); } else { func_800C8BE8(); }
-    v = func_800C7280(0, (u8)arg0, 0, arg1, 0, 0, 0, 180.0f, 0, 0);
+    v = gameSpawnEffect(0, (u8)arg0, 0, arg1, 0, 0, 0, 180.0f, 0, 0);
     x = D_80358914; v->unk60 = x; v->unk64 = x; v->unk68 = x;
 }

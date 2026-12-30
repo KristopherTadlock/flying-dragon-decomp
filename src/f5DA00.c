@@ -345,7 +345,7 @@ void func_800F344C(void) {
  * func_800F3A18, 1672B. No prototype in prototypes.h;
  * definition void(void). Per-frame match loop: increments
  * D_8020C044, copies D_8020C048 to D_8020C04C, advances
- * D_8020C234 = (D_8020C234 + 1) & 0xF when D_80122488 &
+ * D_8020C234 = (D_8020C234 + 1) & 0xF when gameFrameCount &
  * 0x3F is zero, and counts down bytes D_8020C26D/D_8020C26E,
  * clearing D_801224B0/D_801224AC when they reach zero.
  * For each fighter i (R = D_8020AEA8 + i*0x2FC), calls
@@ -366,7 +366,7 @@ void func_800F344C(void) {
  * counted-down D_8020C054 is zero, may set D_8020C0A4 = 1
  * (D_8020C104 nonzero, D_8020C0A4 and D_8020C070 zero, and
  * pad bits (D_8020AE88 | D_8020AE8C) & 8 or
- * (D_8013F974/D_8013F980 by D_8020C038) & 0xD000, or
+ * (gamePadHeld/gamePad2Held by D_8020C038) & 0xD000, or
  * D_8020C05C reaching 0x4B0/0x514/0x9EC by D_8012249C and
  * D_8020FED4 with D_8020C104 != 2). When
  * (func_800F41B4() != 3 and D_8020C070 < 2) or
@@ -382,16 +382,16 @@ void func_800F344C(void) {
  * then gameEndMatchEventLog(), func_800F4C64(),
  * D_8020C050 = 0, and func_800B4ADC() unless
  * D_8020FED8 == 1 and D_8020C104 == 0. Globals
- * D_80122488, D_801302A0, D_8013F974, D_8013F980 and
+ * gameFrameCount, D_801302A0, gamePadHeld, gamePad2Held and
  * D_8020C234 are absent from globals.h, local externs.
  * Fields by offset.
  */
 
 #ifdef NON_MATCHING
-extern s32 D_80122488;
+extern s32 gameFrameCount;
 extern s32 D_801302A0[];
-extern s32 D_8013F974;
-extern s32 D_8013F980;
+extern s32 gamePadHeld;
+extern s32 gamePad2Held;
 extern s32 D_8020C234;
 
 #define F3A18_SPECIAL(x)                                               \
@@ -410,7 +410,7 @@ void func_800F3A18(void) {
 frame:
     D_8020C044++;
     D_8020C04C = D_8020C048;
-    if (!(D_80122488 & 0x3F)) {
+    if (!(gameFrameCount & 0x3F)) {
         D_8020C234 = (D_8020C234 + 1) & 0xF;
     }
     if (D_8020C26D != 0 && --D_8020C26D == 0) {
@@ -483,7 +483,7 @@ frame:
                         D_8020C0A4 = 1;
                     }
                 } else {
-                    pad = D_8020C038 == 0 ? D_8013F974 : D_8013F980;
+                    pad = D_8020C038 == 0 ? gamePadHeld : gamePad2Held;
                     if ((pad & 0xD000) ||
                         (D_8020C05C >= limit && D_8020C104 != 2)) {
                         D_8020C0A4 = 1;
