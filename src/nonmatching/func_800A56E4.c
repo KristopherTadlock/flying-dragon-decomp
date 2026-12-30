@@ -87,3 +87,6 @@ s32 func_800A56E4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4,
     gameHeapReset();
     return 0;
 }
+#else
+#pragma GLOBAL_ASM("asm/nonmatchings/fF4C4/func_800A56E4.s")
+#endif

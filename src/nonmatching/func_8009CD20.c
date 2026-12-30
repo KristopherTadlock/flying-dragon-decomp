@@ -76,3 +76,6 @@ void func_8009CD20(void) {
     gameGfxPtr->w1 = 0;
     gameGfxPtr++;
 }
+#else
+#pragma GLOBAL_ASM("asm/nonmatchings/f7920/func_8009CD20.s")
+#endif

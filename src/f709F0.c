@@ -7,7 +7,7 @@ s32 __osPfsAccessInodeTable_func_801065F4(char*,u16*,u8,u8);
 #pragma GLOBAL_ASM("asm/nonmatchings/f709F0/osPfsChecker.s")
 
 /* NON_MATCHING candidate (wave195 w4) -- NOT matched. Piece: src/f709F0.c.
- * __osPfsCheckInode (func_80106328, renames.json; libultra,
+ * __osPfsCheckInode (__osPfsCheckInode, renames.json; libultra,
  * confident). No prototype in prototypes.h;
  * __osPfsAccessInodeTable is prototyped there. Zeroes
  * inodeMap[0x101..0x200] and sets inodeMap[0x100] = 0xFF.

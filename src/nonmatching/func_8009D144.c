@@ -88,3 +88,6 @@ void func_8009D144(s32 arg0) {
                       arg0);
     gameGfxBufferIndex = saved;
 }
+#else
+#pragma GLOBAL_ASM("asm/nonmatchings/f7920/func_8009D144.s")
+#endif

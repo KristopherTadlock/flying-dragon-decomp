@@ -66,3 +66,6 @@ void func_800C6330(void) {
     }
     func_800A1CF4(base);
 }
+#else
+#pragma GLOBAL_ASM("asm/nonmatchings/f3019C/func_800C6330.s")
+#endif

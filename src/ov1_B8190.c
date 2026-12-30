@@ -231,7 +231,58 @@ void func_80324DB4(s32 arg0, s32 arg1) {
     }
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/ov1_B8190/func_80325094.s")
+
+
+
+
+
+
+
+
+extern char gameTextLayer0_func_80325094[];
+extern s32 D_8020A810_func_80325094;
+extern s16 D_8035367C_func_80325094[];
+extern s16 D_80353698_func_80325094[];
+extern s32 D_803536B4_func_80325094[];
+extern s32 D_80353714_func_80325094[];
+extern s32 D_80353774_func_80325094[];
+extern s32 D_803537D4_func_80325094[];
+extern void gameQueueSpriteDraw_func_80325094(char *, s16, s16, s32, s32, s32, s32, s32, s32, s32, s32);
+void func_80325094(s32 arg0, s32 arg1) {
+    s32 i;
+    s32 x0;
+    s32 y0;
+    s32 x1;
+    s32 y1;
+    x0 = D_8035367C_func_80325094[D_8020A810_func_80325094 * 2];
+    y0 = D_80353698_func_80325094[D_8020A810_func_80325094 * 2];
+    x1 = D_8035367C_func_80325094[D_8020A810_func_80325094 * 2 + 1];
+    y1 = D_80353698_func_80325094[D_8020A810_func_80325094 * 2 + 1];
+    if (arg0 == 0) {
+        for (i = 0; i != 24; i++) {
+            if (D_80353774_func_80325094[i] != 0xFF) {
+                gameQueueSpriteDraw_func_80325094(gameTextLayer0_func_80325094, D_803536B4_func_80325094[i] + x0, D_80353714_func_80325094[i] + y0, 8, 8,
+                    D_80353774_func_80325094[i] + 0x300, D_803537D4_func_80325094[i], 0, 0, 0x400, 0x400);
+                gameQueueSpriteDraw_func_80325094(gameTextLayer0_func_80325094, D_803536B4_func_80325094[i] + x1, D_80353714_func_80325094[i] + y1, 8, 8,
+                    D_80353774_func_80325094[i] + 0x300, D_803537D4_func_80325094[i], 0, 0, 0x400, 0x400);
+            }
+        }
+    } else if (arg1 == 0) {
+        for (i = 0; i != 24; i++) {
+            if (D_80353774_func_80325094[i] != 0xFF) {
+                gameQueueSpriteDraw_func_80325094(gameTextLayer0_func_80325094, D_803536B4_func_80325094[i] + x0, D_80353714_func_80325094[i] + y0, 8, 8,
+                    D_80353774_func_80325094[i] + 0x300, D_803537D4_func_80325094[i], 0, 0, 0x400, 0x400);
+            }
+        }
+    } else {
+        for (i = 0; i != 24; i++) {
+            if (D_80353774_func_80325094[i] != 0xFF) {
+                gameQueueSpriteDraw_func_80325094(gameTextLayer0_func_80325094, D_803536B4_func_80325094[i] + x1, D_80353714_func_80325094[i] + y1, 8, 8,
+                    D_80353774_func_80325094[i] + 0x300, D_803537D4_func_80325094[i], 0, 0, 0x400, 0x400);
+            }
+        }
+    }
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/ov1_B8190/func_803253E0.s")
 

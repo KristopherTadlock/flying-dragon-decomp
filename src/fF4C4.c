@@ -376,7 +376,7 @@ void func_800A56BC(int arg0) { if (arg0 == 0) { arg0 = 0x11; } func_800A4044_fun
 /* NON_MATCHING candidate (wave195 w4) -- NOT matched. Piece: src/fF4C4.c.
  * No prototype in prototypes.h; D_8016B4C4/D_8016B4C1/
  * D_80129208/D_801291FC/D_80129214 absent from globals.h,
- * local externs; D_80208290 is gameTextLayer0 in globals.h.
+ * local externs; gameTextLayer0 is gameTextLayer0 in globals.h.
  * Stores the first nine arguments as bytes in D_8016B4B8,
  * sets D_8016B4C4 = arg9 % 100 - 1, and terminates the byte
  * string at D_8016B4B8+9 with (arg9 / 100) % 10 + 0x34 (or a

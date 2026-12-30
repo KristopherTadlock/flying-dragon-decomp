@@ -107,3 +107,6 @@ void func_800C6FCC(char *arg0, s16 arg1, char *rec) {
                       resolved);
     }
 }
+#else
+#pragma GLOBAL_ASM("asm/nonmatchings/f313E0/func_800C6FCC.s")
+#endif

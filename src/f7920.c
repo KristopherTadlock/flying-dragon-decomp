@@ -9,8 +9,8 @@ void osWritebackDCacheAll_func_8009D438(void);
 /* NON_MATCHING candidate (wave195 w4) -- NOT matched. Piece: src/f7920.c.
  * No prototype in prototypes.h; D_400 absent from globals.h,
  * local extern; gameGfxPtr/gameScreenWidth/gameScreenHeight/
- * gameScreenFadeState are header globals (D_801696C8/
- * D_80122420/D_80122424/D_8012312C in the asm). Picks a 16-bit
+ * gameScreenFadeState are header globals (gameGfxPtr/
+ * gameScreenWidth/gameScreenHeight/gameScreenFadeState in the asm). Picks a 16-bit
  * fill color: bytes D_8012246C/D_80122470/D_80122474 packed
  * 5/5/5 with bit 0 set, unless the fade state is -1 or 2 or
  * D_802082C4 is nonzero, in which case 1 or 7 by D_802082F8;
@@ -134,7 +134,7 @@ void func_8009CFE4_func_8009CFE4(s32 arg0) {
  * D_801696D0/D_80169790/D_80123174/D_1277E0/D_1278C8/
  * D_801696E0 absent from globals.h, local externs; gameGfxPtr/
  * gameScreenWidth/gameScreenHeight are header globals
- * (D_801696C8/D_80122420/D_80122424 in the asm). Fills the
+ * (gameGfxPtr/gameScreenWidth/gameScreenHeight in the asm). Fills the
  * viewport at D_801696D0 (width*2, height*2, 0x1FF, 0),
  * points gameGfxPtr at D_80169790 + gameFramebufferIndex * 160 saving
  * gameGfxBufferIndex, and emits 0xBC000006/0, 0x03800010/D_801696D0,

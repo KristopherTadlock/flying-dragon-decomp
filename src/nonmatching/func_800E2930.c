@@ -94,3 +94,6 @@ tail:
         *(s16 *)((char *)D_8020AD5C + 0x188) = -0x7FA1;
     }
 }
+#else
+#pragma GLOBAL_ASM("asm/nonmatchings/f4C228/func_800E2930.s")
+#endif

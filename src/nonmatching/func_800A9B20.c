@@ -75,3 +75,6 @@ void func_800A9B20(void) {
         }
     }
 }
+#else
+#pragma GLOBAL_ASM("asm/nonmatchings/f11CA0/func_800A9B20.s")
+#endif

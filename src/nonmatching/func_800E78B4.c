@@ -80,3 +80,6 @@ void func_800E78B4(void) {
         func_800FCFC4();
     }
 }
+#else
+#pragma GLOBAL_ASM("asm/nonmatchings/f4C228/func_800E78B4.s")
+#endif

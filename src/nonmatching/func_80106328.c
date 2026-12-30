@@ -46,3 +46,6 @@ s32 __osPfsCheckInode(char *pfs, u8 *inodeMap) {
     }
     return 0;
 }
+#else
+#pragma GLOBAL_ASM("asm/nonmatchings/f709F0/__osPfsCheckInode.s")
+#endif

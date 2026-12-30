@@ -961,7 +961,7 @@ void func_800A9A90(void) {
 /* NON_MATCHING candidate (wave195 w4) -- NOT matched. Piece: src/f11CA0.c.
  * No prototype in prototypes.h; D_80129538/D_80129568/
  * D_80129570 absent from globals.h, local externs;
- * D_80208290 is gameTextLayer0 in globals.h. Clears
+ * gameTextLayer0 is gameTextLayer0 in globals.h. Clears
  * D_802082BC, D_802082A4 and D_8016B514, decompresses the
  * D_80129538[D_8013FA0C] chunk pair into tilemap layers
  * D_8016B500 and D_8016B530 (screen size, 0x400 x 0x400),

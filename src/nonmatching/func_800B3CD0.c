@@ -57,3 +57,6 @@ void func_800B3CD0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
         cell[1] = D_8012A738[(u8)(arg3 % 10)];
     }
 }
+#else
+#pragma GLOBAL_ASM("asm/nonmatchings/f1E8D0/func_800B3CD0.s")
+#endif
