@@ -1,7 +1,9 @@
 /* NON_MATCHING candidate (wave197 w4) -- NOT matched. Piece: src/f68D0.c.
- * No prototype in prototypes.h; D_801696C8/D_801696D0,
- * the D_127xxx texture addresses and D_8012242C..
- * D_80122438 are absent from globals.h, local externs.
+ * No prototype in prototypes.h; D_801696C8 (gameGfxPtr,
+ * Gfx *) and D_8012242C..D_80122438 (gameScissor*, u32)
+ * are in globals.h under their renamed names, cast at
+ * use sites; D_801696D0 and the D_127xxx texture
+ * addresses are absent, local externs.
  * Emits display-list words through the cursor at
  * D_801696C8 (each emit stores two words and advances
  * it by 8): BC000006/0, 03800010/&D_801696D0,
@@ -22,7 +24,6 @@
  */
 
 #ifdef NON_MATCHING
-extern s32 *D_801696C8;
 extern char D_801696D0;
 extern char D_127A78;
 extern char D_127B18;
@@ -30,16 +31,12 @@ extern char D_127BB8;
 extern char D_127C58;
 extern char D_127CF8;
 extern char D_127D98;
-extern s32 D_8012242C;
-extern s32 D_80122430;
-extern s32 D_80122434;
-extern s32 D_80122438;
 
 #define EMIT(word0, word1)                                             \
     do {                                                               \
-        s32 *cmd = D_801696C8;                                         \
+        s32 *cmd = (s32 *)D_801696C8;                                  \
                                                                        \
-        D_801696C8 = cmd + 2;                                          \
+        D_801696C8 = (Gfx *)(cmd + 2);                                \
         cmd[0] = (word0);                                              \
         cmd[1] = (word1);                                              \
     } while (0)

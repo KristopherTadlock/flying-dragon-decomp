@@ -1111,7 +1111,7 @@ s32 func_8010F7E0(char*,s32,s32);  /* wave180w3 v2: definition-literal(converted
 u32 *func_8010F810(Struct_8010F810A*, s32, u32, s32, u32*);  /* wave183 w1 v10: definition-literal */
 void func_8010F930(void*, s32, void*);                          /* definition, 1 protos (0 unspecified); conflicts: arg-count; */
 s32 *__alMainBusProcess(void*, s16*, s32, s32, s32*);                                       /* modal-prototype, 1 protos (0 unspecified); */
-void __alAuxBusProcess(void);                                       /* modal-prototype, 2 protos (0 unspecified); */
+s32 *__alAuxBusProcess(void*, s16*, s32, s32, s32*);                                       /* modal-prototype, 2 protos (0 unspecified); */
 s32 func_80110480(char*,s32,void*);  /* wave181w1 v8: definition-literal (tranche-10 definition) */
 f64 ldexp(f64, s32);                                    /* definition, 0 protos (0 unspecified); */
 f64 frexp(f64, s32*);                                   /* definition, 0 protos (0 unspecified); */

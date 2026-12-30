@@ -69,7 +69,7 @@ extern char D_80122450[];
 extern s32 D_8013F974;
 extern s32 D_8013F980;
 extern void func_800F9E58(void);
-extern void gameUpdateStateChecksum(void);
+extern void gameUpdateStateChecksum();
 extern void func_800C0258(void);
 extern void func_800C027C(void);
 extern void func_800A985C(void);

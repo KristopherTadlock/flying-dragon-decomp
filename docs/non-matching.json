@@ -2229,5 +2229,138 @@
   "caveats": [
    "sound 0x86 stored on both sides of s16 A+4 == 0x85 test in asm, kept as single value"
   ]
+ },
+ {
+  "name": "func_800EEE94",
+  "canonical": null,
+  "confidence": "game code, semantics from asm",
+  "piece": "src/f57220.c",
+  "size": 1160,
+  "best_diff": null,
+  "validation": "IDO 5.3 -O2: compiled 1048B, raw diff 259/262 words; jal sequence identical (func_800D6020, func_800F5500, func_800DA53C, func_800D8AB0, func_800F286C, func_800F2AB4, func_800F2990, gamePlaySound, func_800ED978, func_800EFE44, func_800F3414)",
+  "caveats": [
+   "unspecified s32 prototype in include/prototypes.h; definition s32(u16 *)",
+   "D_801301D0 and f64 D_80136870 absent from include/globals.h, func_800DA53C/func_800EFE44 absent from include/prototypes.h, local externs",
+   "func_800F2AB4 defined later in piece with four parameters; two-argument call via unspecified declaration, extra IPA arguments are leftover registers in asm"
+  ]
+ },
+ {
+  "name": "func_8009C314",
+  "canonical": null,
+  "confidence": "game code, semantics from asm",
+  "piece": "src/f68D0.c",
+  "size": 1168,
+  "best_diff": null,
+  "validation": "IDO 5.3 -O2: compiled 1140B, raw diff 247/285 words; jal sequence identical (none)",
+  "caveats": [
+   "D_80123174, D_8013FB88, D_801696D0 and D_127xxx texture addresses absent from include/globals.h, local externs",
+   "gameGfxPtr/gameScissor* taken from include/globals.h with casts (see f68D0 duplicate-extern fix in same patch)"
+  ]
+ },
+ {
+  "name": "func_800D6C6C",
+  "canonical": null,
+  "confidence": "game code, semantics from asm",
+  "piece": "src/f4186C.c",
+  "size": 1176,
+  "best_diff": null,
+  "validation": "IDO 5.3 -O2: compiled 1516B, raw diff 289/294 words; jal sequence identical (func_800B845C, func_800B845C, func_800B845C, func_800B845C, func_800B845C, func_800B8C20, func_800B7EE4, gamePlaySound, gamePlaySound, func_800B7EE4, func_800B81E0)",
+  "caveats": [
+   "no prototype in include/prototypes.h; func_800B7EE4/func_800B81E0/func_800B8C20 also absent, local externs",
+   "first func_800B7EE4 call third argument is leftover 1 in asm, written out",
+   "both D_8020FED4 finish branches kept duplicated as in asm"
+  ]
+ },
+ {
+  "name": "func_8010FFDC",
+  "canonical": "__alAuxBusProcess",
+  "confidence": "libultra audio, semantics from asm",
+  "piece": "src/f7A530.c",
+  "size": 1184,
+  "best_diff": null,
+  "validation": "IDO 5.3 -O2: compiled 1152B, raw diff 287/288 words; jal sequence identical (__alAuxBusProcessVoices, __alAuxBusProcessVoices, __alAuxBusProcessVoices)",
+  "caveats": [
+   "prototype fix in same patch: include/prototypes.h void __alAuxBusProcess(void) -> s32 *__alAuxBusProcess(void*, s16*, s32, s32, s32*)",
+   "__alAuxBusProcessVoices is static/IPA ($s0-$s6); clean calls use its NON_MATCHING prototype in register order, source-level semantics only",
+   "bus fields by offset"
+  ]
+ },
+ {
+  "name": "func_800B1184",
+  "canonical": null,
+  "confidence": "game code, semantics from asm",
+  "piece": "src/f1A710.c",
+  "size": 1192,
+  "best_diff": null,
+  "validation": "IDO 5.3 -O2: compiled 1148B, raw diff 250/287 words; jal sequence identical (func_800B162C, func_800C6FCC, gamePlaySound, func_800B2120, func_800B223C)",
+  "caveats": [
+   "D_8012A090/D_80208FA0 absent from include/globals.h and func_800B162C/func_800C6FCC absent from include/prototypes.h, local externs",
+   "arg0 fields by offset"
+  ]
+ },
+ {
+  "name": "func_800E1FA0",
+  "canonical": null,
+  "confidence": "game code, semantics from asm",
+  "piece": "src/f4C228.c",
+  "size": 1228,
+  "best_diff": null,
+  "validation": "IDO 5.3 -O2: compiled 1212B, raw diff 290/303 words; jal sequence identical (func_800D5ED0, func_800ED978, func_800DE5E0, func_800DED20, func_800D5ED0, func_800ED978, func_800DE5E0, func_800DED20, func_800D5ED0, func_800ED978, func_800DE5E0, func_800DED20, gamePlaySound, func_800ED978, func_800EEE94, func_800EF31C, func_800F0890, func_800EEE94, func_800F0890, func_800EEE94, func_800F0890, func_800EEE94, func_800EEE94, func_800F06C0, func_800EEE94, func_800E06B8, func_800E246C)",
+  "caveats": [
+   "func_800E06B8 absent from include/prototypes.h, local extern",
+   "reset sequence duplicated per scan as in asm"
+  ]
+ },
+ {
+  "name": "func_800A6600",
+  "canonical": null,
+  "confidence": "game code, semantics from asm",
+  "piece": "src/f11200.c",
+  "size": 1244,
+  "best_diff": null,
+  "validation": "IDO 5.3 -O2: compiled 1240B, raw diff 283/310 words; jal sequence identical (gameResetScreenFadeAndRumble, gameLoadSequence, gameLoadSequence, gameWaitFrames, gameStartLoadedSequence, gameHeapReset, func_80098A80, gameClearSpriteQueue, gameLoadFontChunk, func_80098AF0, func_800A1870, gameSetVideoMode, gameSetVideoMode, gameSchedSetRetracePeriod, gameSetScreenFadeState, func_800A6D28, gameWaitFrames, gameStopSequence, func_80098AF0, func_80098A80, gameClearSpriteQueue, gameUnloadFontChunk, gameResetScreenFadeAndRumble, gameSchedSetRetracePeriod, gameSetVideoMode, gameWaitFrames, gameUpdateStateChecksum)",
+  "caveats": [
+   "no prototype in include/prototypes.h; piece includes only common.h, all globals/callees local externs",
+   "gameUpdateStateChecksum called with argument via unspecified declaration; func_800A6D28 declaration relaxed to unspecified in same patch"
+  ]
+ },
+ {
+  "name": "func_800A3540",
+  "canonical": null,
+  "confidence": "game code, semantics from asm",
+  "piece": "src/fE0E4.c",
+  "size": 1252,
+  "best_diff": null,
+  "validation": "IDO 5.3 -O2: compiled 1176B, raw diff 255/294 words; jal sequence identical (gameComputeLightDirection, gameComputeLightDirection, gameComputeLightDirection, gameComputeLightDirection, gameComputeLightDirection, gameComputeLightDirection, gameComputeLightDirection, gameComputeLightDirection, gameComputeLightDirection, gameComputeLightDirection, gameComputeLightDirection, gameComputeLightDirection, gameComputeLightDirection, gameComputeLightDirection)",
+  "caveats": [
+   "no prototype in include/prototypes.h; D_8013F59C absent from include/globals.h, local extern",
+   "records by offset; per-index dir/color pairs as in asm"
+  ]
+ },
+ {
+  "name": "func_80099A78",
+  "canonical": null,
+  "confidence": "game code, semantics from asm",
+  "piece": "src/f4678.c",
+  "size": 1296,
+  "best_diff": null,
+  "validation": "IDO 5.3 -O2: compiled 1844B, raw diff 310/324 words; jal sequence identical (none)",
+  "caveats": [
+   "no prototype in include/prototypes.h, no calls",
+   "f64 constants D_801348D8..D_80134950, record D_8013F940 and f32 D_8013FCDC/D_8013FCE0/D_8013FD44/D_8013FD48/D_8013FD4C absent from include/globals.h, local externs"
+  ]
+ },
+ {
+  "name": "func_80099F88",
+  "canonical": null,
+  "confidence": "game code, semantics from asm",
+  "piece": "src/f4678.c",
+  "size": 1296,
+  "best_diff": null,
+  "validation": "IDO 5.3 -O2: compiled 1280B, raw diff 268/320 words; jal sequence identical (func_8011CA88, func_8011CA88, func_8011D3B8, func_8011D3B8, gameAtan2f, sqrtf, gameAtan2f, guTranslateF, guScaleF, guRotateF, guRotateF, guMtxCatF, guMtxCatF, guMtxCatF, guMtxCatF, func_8011DC64, func_8011DE58, func_8011D8AC)",
+  "caveats": [
+   "f64/f32 constants D_80134958..D_801349A0 and matrix D_8013FC78 absent from include/globals.h, local externs",
+   "func_8011DC64/func_8011DE58/func_8011D8AC absent from include/prototypes.h, local externs"
+  ]
  }
 ]
