@@ -735,9 +735,25 @@ segments:
       - [0x100440, data]
       - { type: bss, vram: 0x803B3EE0 }
 
-  - type: bin
+  # Asset pool (DMA source, no VRAM of its own). Split at the
+  # effect-chunk region 0x866970-0x86C680 so it is a whole bin
+  # segment: split still extracts assets/effect_chunks.bin, but
+  # the build links generated C instead (tools/fix_ld.py swap,
+  # docs/data-effect-chunks.md). The rest stays raw bin for now.
+  - name: asset_pool
+    type: bin
     start: 0x102610
     follows_vram: overlay4
+
+  - name: effect_chunks
+    type: bin
+    start: 0x866970
+    follows_vram: asset_pool
+
+  - name: asset_pool_tail
+    type: bin
+    start: 0x86C680
+    follows_vram: effect_chunks
 
   - name: overlay6
     type: code

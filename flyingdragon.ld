@@ -1677,19 +1677,47 @@ SECTIONS
     overlay4_ROM_END = __romPos;
     overlay4_VRAM_END = .;
 
-    _102610_ROM_START = __romPos;
-    _102610_VRAM = ADDR(._102610);
-    ._102610 overlay4_VRAM_END : AT(_102610_ROM_START) SUBALIGN(16)
+    asset_pool_ROM_START = __romPos;
+    asset_pool_VRAM = ADDR(.asset_pool);
+    .asset_pool overlay4_VRAM_END : AT(asset_pool_ROM_START) SUBALIGN(16)
     {
         FILL(0x00000000);
-        _102610_DATA_START = .;
-        build/assets/102610.o(.data);
-        _102610_DATA_END = .;
-        _102610_DATA_SIZE = ABSOLUTE(_102610_DATA_END - _102610_DATA_START);
+        asset_pool_DATA_START = .;
+        build/assets/asset_pool.o(.data);
+        asset_pool_DATA_END = .;
+        asset_pool_DATA_SIZE = ABSOLUTE(asset_pool_DATA_END - asset_pool_DATA_START);
     }
-    __romPos += SIZEOF(._102610);
-    _102610_ROM_END = __romPos;
-    _102610_VRAM_END = .;
+    __romPos += SIZEOF(.asset_pool);
+    asset_pool_ROM_END = __romPos;
+    asset_pool_VRAM_END = .;
+
+    effect_chunks_ROM_START = __romPos;
+    effect_chunks_VRAM = ADDR(.effect_chunks);
+    .effect_chunks asset_pool_VRAM_END : AT(effect_chunks_ROM_START) SUBALIGN(16)
+    {
+        FILL(0x00000000);
+        effect_chunks_DATA_START = .;
+        build/generated/effect_chunks_data.o(.data);
+        effect_chunks_DATA_END = .;
+        effect_chunks_DATA_SIZE = ABSOLUTE(effect_chunks_DATA_END - effect_chunks_DATA_START);
+    }
+    __romPos += SIZEOF(.effect_chunks);
+    effect_chunks_ROM_END = __romPos;
+    effect_chunks_VRAM_END = .;
+
+    asset_pool_tail_ROM_START = __romPos;
+    asset_pool_tail_VRAM = ADDR(.asset_pool_tail);
+    .asset_pool_tail effect_chunks_VRAM_END : AT(asset_pool_tail_ROM_START) SUBALIGN(16)
+    {
+        FILL(0x00000000);
+        asset_pool_tail_DATA_START = .;
+        build/assets/asset_pool_tail.o(.data);
+        asset_pool_tail_DATA_END = .;
+        asset_pool_tail_DATA_SIZE = ABSOLUTE(asset_pool_tail_DATA_END - asset_pool_tail_DATA_START);
+    }
+    __romPos += SIZEOF(.asset_pool_tail);
+    asset_pool_tail_ROM_END = __romPos;
+    asset_pool_tail_VRAM_END = .;
 
     overlay6_ROM_START = __romPos;
     overlay6_VRAM = ADDR(.overlay6);

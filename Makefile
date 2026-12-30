@@ -20,10 +20,17 @@ ASM_OBJS := $(patsubst asm/%.s,$(BUILD)/asm/%.o,$(wildcard asm/*.s asm/data/*.s)
 # C objects matched with IDO 5.3 (docs/compiler-fingerprint.md); ROM order
 # is in flyingdragon.ld, order here is only for make.
 C_OBJS := $(patsubst src/%.c,$(BUILD)/src/%.o,$(wildcard src/*.c))
-# Raw bin blobs still linked as-is: ipl3, the asset pool, tail pad.
+# Raw bin blobs still linked as-is: ipl3, the asset pool on either
+# side of the effect-chunk region, tail pad.
 # Character-overlay data (38 overlays, 397152 B) is NOT here: it is
 # generated C, see CHAR_OBJS below and docs/data-char-overlay-schema.md.
-BIN_OBJS := $(BUILD)/assets/ipl3.o $(BUILD)/assets/102610.o $(BUILD)/assets/BFE190.o
+# Effect chunks (32 extents, 23824 B, ROM 0x866970-0x86C680) are
+# likewise generated C, see EFFECT_OBJ below and
+# docs/data-effect-chunks.md; the yaml splits the asset pool into
+# asset_pool / effect_chunks / asset_pool_tail bin segments and
+# tools/fix_ld.py swaps the effect_chunks line for the generated
+# object (assets/effect_chunks.bin is extracted but unlinked).
+BIN_OBJS := $(BUILD)/assets/ipl3.o $(BUILD)/assets/asset_pool.o $(BUILD)/assets/asset_pool_tail.o $(BUILD)/assets/BFE190.o
 # Character-overlay data: generated/char_data_ov<N>.c (gitignored,
 # regenerated from baserom.z64 by tools/gen_char_data.py --emit-c)
 # instantiates CharData (include/char_data_schema.h); pointer entries
@@ -33,7 +40,9 @@ BIN_OBJS := $(BUILD)/assets/ipl3.o $(BUILD)/assets/102610.o $(BUILD)/assets/BFE1
 CHAR_OVS := 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 24 25 26 27 28 29 30 31 32 33 34 35 38 39 40 41 42 43 44 45 46 47
 CHAR_C := $(foreach n,$(CHAR_OVS),generated/char_data_ov$(n).c)
 CHAR_OBJS := $(patsubst generated/%.c,$(BUILD)/generated/%.o,$(CHAR_C))
-OBJS := $(ASM_OBJS) $(C_OBJS) $(BIN_OBJS) $(CHAR_OBJS)
+EFFECT_C := generated/effect_chunks_data.c
+EFFECT_OBJ := $(BUILD)/generated/effect_chunks_data.o
+OBJS := $(ASM_OBJS) $(C_OBJS) $(BIN_OBJS) $(CHAR_OBJS) $(EFFECT_OBJ)
 
 IDO_CC ?= $(HOME)/workspace/tools/ido/5.3/cc
 IDO_FLAGS := -c -G0 -O2 -mips2 -non_shared -Wab,-r4300_mul -I include
@@ -64,7 +73,14 @@ generated/.char_data.stamp: tools/gen_char_data.py include/char_data_schema.h ba
 $(CHAR_C): generated/.char_data.stamp
 	@test -f $@ || $(PYTHON) tools/gen_char_data.py --repo . --emit-c generated
 
-$(BUILD)/generated/%.o: generated/%.c include/char_data_schema.h
+generated/.effect_chunks.stamp: tools/gen_effect_chunks.py include/effect_chunks.h baserom.z64
+	$(PYTHON) tools/gen_effect_chunks.py --rom baserom.z64 --emit-c generated
+	@touch $@
+
+$(EFFECT_C): generated/.effect_chunks.stamp
+	@test -f $@ || $(PYTHON) tools/gen_effect_chunks.py --rom baserom.z64 --emit-c generated
+
+$(BUILD)/generated/%.o: generated/%.c include/char_data_schema.h include/effect_chunks.h
 	@mkdir -p $(dir $@)
 	$(IDO_CC) $(IDO_FLAGS) -o $@ $<
 

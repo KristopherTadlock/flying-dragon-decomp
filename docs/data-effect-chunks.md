@@ -164,3 +164,45 @@ Extent 31's body ends with an unterminated motion segment (no
    (generated JSON/C/proof are gitignored asset form), then
    `--verify`; confirm the `BYTE-IDENTICAL: 32 unique extents,
    23824 bytes` line.
+
+## Build integration (wave206 W4, implemented)
+
+All 32 extents / 23,824 B now build from generated C instead of
+the raw asset-pool bin blob; `make split && make verify` is
+byte-identical (SHA-1 `5472fe1d…e58665`). Wiring, following the
+wave205 char-data pattern:
+
+1. The yaml splits the asset-pool `bin` segment
+   (`0x102610–0xB93EF0`) into three named bin segments at the
+   effect region: `asset_pool` (`0x102610–0x866970`),
+   `effect_chunks` (`0x866970–0x86C680`), `asset_pool_tail`
+   (`0x86C680–0xB93EF0`), chained with `follows_vram`. Split
+   still extracts `assets/effect_chunks.bin`, but nothing links
+   it: `tools/fix_ld.py` swaps its `build/assets/effect_chunks.o`
+   line in `flyingdragon.ld` for
+   `build/generated/effect_chunks_data.o(.data)` (asserting the
+   yaml region start), and the Makefile's `BIN_OBJS` keeps only
+   ipl3 / `asset_pool` / `asset_pool_tail` / tail pad.
+2. `tools/gen_effect_chunks.py --rom baserom.z64 --emit-c
+   generated` (Makefile stamp rule) emits
+   `generated/effect_chunks_data.c` (gitignored): one
+   `EffectChunksData effect_chunks_data` struct object with the
+   32 extents as members in ROM order. Each extent member is
+   typed at the header level (`u16 header_len`,
+   `EffectDirEntry directory[k]` — omitted for extent 16's empty
+   directory — `u16 terminator`) with the body as a `u16 body[m]`
+   stream array. Every word comes from `serialize_extent()`,
+   asserted byte-identical to the ROM slice in the generator, so
+   the structured JSON form remains the source of truth; with
+   `--emit-c` the tool writes no JSON/inc.c/proof, so a build
+   never dirties the tree.
+3. No pointer rebasing is needed: the format contains no
+   pointers, only u16 offsets. All members are u16-typed (no
+   padding), every extent size is a multiple of 16, and a
+   `FD_STATIC_ASSERT` pins `sizeof(EffectChunksData)` to
+   `EFFECT_TOTAL_BYTES`; IDO 5.3 `.data` is exactly 23,824 B.
+
+Remaining gap: bodies are u16 stream arrays, not per-command
+typed initializers (the JSON holds the typed commands); the
+extracted `assets/effect_chunks.bin` still appears on split
+(unused), as with the char overlays.
