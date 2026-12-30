@@ -1407,3 +1407,27 @@ permuter --stack-diffs, CB8D0 continue;
 rotation next 8; data next gap 0x63E0F0-
 0x86C680 (2.29MB); NON_MATCHING tranche11;
 readability tranche10.
+
+Wave 194: +1 exact func_800CB8D0 (688B main;
+chained assignment permuter find, re-scored).
+Combined 1435/1862 C-matched (77.1%),
+396508/843124 (47.0%) +39 asm +108
+NON_MATCHING; main 1021/1322, ov1 294/394,
+ov0 90/115, ov5 14/14, char 16/16, ov4 0/1.
+B223C bd6 stands (frame only, permuter
+--stack-diffs no gain), 4B464 bd80->73,
+A70A0 bd103. Rotation 8 new 0 exact; PAL
+seed check negative (PAL matched also
+USA-transplanted; only 80318F28). Data:
+geometry chunks 2263152B/481 extents byte-
+identical (model_part/index_position/
+texture_archive). NON_MATCHING tranche11
++10/6416B (total 108). Readability
+tranche10 +24/+10/+10 (371+85). Commits
+819e45f, 4d1475a, 0bd0502 + readability;
+split+verify byte-identical, local only,
+push pending Michael relay approval.
+Wave 195 plan: 4B464 permuter longer,
+B223C new angle/TU, rotation next 8,
+data gap 0x4F0420-0x637740, NON_MATCHING
+tranche12, readability tranche11.
