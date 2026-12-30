@@ -736,16 +736,24 @@ segments:
       - { type: bss, vram: 0x803B3EE0 }
 
   # Asset pool (DMA source, no VRAM of its own). Split at the
-  # stage region 0x4F0420-0x637740 and the effect-chunk region
+  # joint-anim region 0x102610-0x3B6190, the stage region
+  # 0x4F0420-0x637740 and the effect-chunk region
   # 0x866970-0x86C680 so each is a whole bin segment: split
-  # still extracts assets/stage_chunks.bin /
-  # assets/effect_chunks.bin, but the build links generated C
-  # instead (tools/fix_ld.py swaps, docs/data-stage-chunks.md,
-  # docs/data-effect-chunks.md). The rest stays raw bin for now.
-  - name: asset_pool
+  # still extracts assets/joint_anim_chunks.bin /
+  # assets/stage_chunks.bin / assets/effect_chunks.bin, but
+  # the build links generated C instead (tools/fix_ld.py
+  # swaps, docs/data-joint-anim-chunks.md,
+  # docs/data-stage-chunks.md, docs/data-effect-chunks.md).
+  # The rest stays raw bin for now.
+  - name: joint_anim_chunks
     type: bin
     start: 0x102610
     follows_vram: overlay4
+
+  - name: asset_pool
+    type: bin
+    start: 0x3B6190
+    follows_vram: joint_anim_chunks
 
   - name: stage_chunks
     type: bin

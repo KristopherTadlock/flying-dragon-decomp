@@ -21,17 +21,21 @@ ASM_OBJS := $(patsubst asm/%.s,$(BUILD)/asm/%.o,$(wildcard asm/*.s asm/data/*.s)
 # is in flyingdragon.ld, order here is only for make.
 C_OBJS := $(patsubst src/%.c,$(BUILD)/src/%.o,$(wildcard src/*.c))
 # Raw bin blobs still linked as-is: ipl3, the asset pool around
-# the stage and effect-chunk regions, tail pad.
+# the joint-anim, stage and effect-chunk regions, tail pad.
 # Character-overlay data (38 overlays, 397152 B) is NOT here: it is
 # generated C, see CHAR_OBJS below and docs/data-char-overlay-schema.md.
-# Effect chunks (32 extents, 23824 B, ROM 0x866970-0x86C680) and
-# stage chunks (50 LZ extents, 1340192 B, ROM 0x4F0420-0x637740)
-# are likewise generated C, see EFFECT_OBJ / STAGE_OBJ below and
-# docs/data-effect-chunks.md / docs/data-stage-chunks.md; the
-# yaml splits the asset pool into asset_pool / stage_chunks /
+# Joint-anim chunks (53 LZ extents, 2833280 B, ROM
+# 0x102610-0x3B6190), effect chunks (32 extents, 23824 B, ROM
+# 0x866970-0x86C680) and stage chunks (50 LZ extents, 1340192 B,
+# ROM 0x4F0420-0x637740) are likewise generated C, see
+# JOINT_ANIM_OBJ / EFFECT_OBJ / STAGE_OBJ below and
+# docs/data-joint-anim-chunks.md / docs/data-effect-chunks.md /
+# docs/data-stage-chunks.md; the yaml splits the asset pool
+# into joint_anim_chunks / asset_pool / stage_chunks /
 # asset_pool_mid / effect_chunks / asset_pool_tail bin segments
-# and tools/fix_ld.py swaps the stage_chunks and effect_chunks
-# lines for the generated objects (assets/stage_chunks.bin and
+# and tools/fix_ld.py swaps the joint_anim_chunks, stage_chunks
+# and effect_chunks lines for the generated objects
+# (assets/joint_anim_chunks.bin, assets/stage_chunks.bin and
 # assets/effect_chunks.bin are extracted but unlinked).
 BIN_OBJS := $(BUILD)/assets/ipl3.o $(BUILD)/assets/asset_pool.o $(BUILD)/assets/asset_pool_mid.o $(BUILD)/assets/asset_pool_tail.o $(BUILD)/assets/BFE190.o
 # Character-overlay data: generated/char_data_ov<N>.c (gitignored,
@@ -47,7 +51,9 @@ EFFECT_C := generated/effect_chunks_data.c
 EFFECT_OBJ := $(BUILD)/generated/effect_chunks_data.o
 STAGE_C := generated/stage_chunks_data.c
 STAGE_OBJ := $(BUILD)/generated/stage_chunks_data.o
-OBJS := $(ASM_OBJS) $(C_OBJS) $(BIN_OBJS) $(CHAR_OBJS) $(EFFECT_OBJ) $(STAGE_OBJ)
+JOINT_ANIM_C := generated/joint_anim_chunks_data.c
+JOINT_ANIM_OBJ := $(BUILD)/generated/joint_anim_chunks_data.o
+OBJS := $(ASM_OBJS) $(C_OBJS) $(BIN_OBJS) $(CHAR_OBJS) $(EFFECT_OBJ) $(STAGE_OBJ) $(JOINT_ANIM_OBJ)
 
 IDO_CC ?= $(HOME)/workspace/tools/ido/5.3/cc
 IDO_FLAGS := -c -G0 -O2 -mips2 -non_shared -Wab,-r4300_mul -I include
@@ -92,7 +98,14 @@ generated/.stage_chunks.stamp: tools/gen_stage_chunks.py include/stage_chunks.h 
 $(STAGE_C): generated/.stage_chunks.stamp
 	@test -f $@ || $(PYTHON) tools/gen_stage_chunks.py --rom baserom.z64 --emit-c generated
 
-$(BUILD)/generated/%.o: generated/%.c include/char_data_schema.h include/effect_chunks.h include/stage_chunks.h
+generated/.joint_anim_chunks.stamp: tools/gen_joint_anim_chunks.py include/joint_anim_chunks.h baserom.z64
+	$(PYTHON) tools/gen_joint_anim_chunks.py --rom baserom.z64 --emit-c generated
+	@touch $@
+
+$(JOINT_ANIM_C): generated/.joint_anim_chunks.stamp
+	@test -f $@ || $(PYTHON) tools/gen_joint_anim_chunks.py --rom baserom.z64 --emit-c generated
+
+$(BUILD)/generated/%.o: generated/%.c include/char_data_schema.h include/effect_chunks.h include/stage_chunks.h include/joint_anim_chunks.h
 	@mkdir -p $(dir $@)
 	$(IDO_CC) $(IDO_FLAGS) -o $@ $<
 

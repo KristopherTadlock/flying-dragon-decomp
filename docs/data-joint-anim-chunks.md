@@ -172,16 +172,62 @@ the character overlay (player `unkC`) points, per wave 192.
   `0x4F0420–0x637740` (1.34 MB), the ADPCM sample pools inside
   `0x925C40–0xB93EF0`, and the tail bin `0xBC1FB0–0xC00000`.
 
-## Integration steps for the coordinator
+## Build integration (wave208 W4, implemented)
 
-1. Copy `tools/gen_joint_anim_chunks.py` → repo `tools/`,
-   `include/joint_anim_chunks.h` → repo `include/`, and this file
-   → `docs/data-joint-anim-chunks.md`.
-2. `generated/` is already gitignored; run the tool with
-   `--rom baserom.z64`, then `--verify`, and confirm
-   `BYTE-IDENTICAL: 53 unique extents … 2833280 bytes`.
-3. No yaml/build wiring (same as waves 188–192: generated asset
-   form only). Optionally note in `docs/data-model-chunks.md` /
-   `include/model_chunks.h` that the geometry-adjacent joint data
-   is now converted and only geometry itself remains in the
-   character overlay.
+All 53 extents / 2,833,280 B (19 character 2,819,200 B + 34
+small 14,080 B; decompressed 3,407,884 B; 2,252,353 tokens + 8
+extra tokens) now build from generated C instead of the raw
+asset-pool bin blob, following the wave207 stage pattern
+(docs/data-stage-chunks.md, where the source-form decision is
+argued in full): the token list stays the source form inside
+the generator, and the linked form is the compressed storage
+bytes, because the exact LZ encoder is unrecovered and a
+linked token array would be 2,252,353 x 4 B = 9,009,412 B,
+3.2x the region. Clean-slate `make split && make -j4 verify`
+is byte-identical (SHA-1 `5472fe1d...e58665`).
+
+- `gen_joint_anim_chunks.py --emit-c generated` (Makefile
+  stamp rule) parses the token lists, re-asserts decompressed
+  structure (`verify_structure`, incl. the anim_root
+  cross-check via `extract`), re-serializes via `lz_serialize`
+  (tokens + extra token + trailing pad), asserts the result
+  byte-identical to each ROM slice, and emits
+  `generated/joint_anim_chunks_data.c` (gitignored, 8.8 MB,
+  708,320 words): one `JointAnimChunksData` struct object, 53
+  members in ROM order, each a `u32` word array of that
+  extent's LZ stream, with a per-extent comment (ROM range,
+  class, table entries or gap, records present, max joints,
+  decompressed size, token count). With `--emit-c` the tool
+  writes no JSON/inc.c/proof, so a build never dirties the
+  tree. Every extent size is a multiple of 16 and all members
+  are u32-typed (no padding); `FD_STATIC_ASSERT` pins
+  `sizeof(JointAnimChunksData)` to `JOINT_ANIM_TOTAL_BYTES`;
+  IDO 5.3 `.data` is exactly 2,833,280 B (`0x2B3B80`, align
+  16) and compiles the single TU in ~6 s, so no per-extent TU
+  split is needed. No pointer rebasing: the format holds no
+  pointers (the pair table naming the extents holds ROM
+  offsets in main data). Generator run is ~20 s on a clean
+  build, stamp-gated thereafter.
+- Wiring: the yaml splits the head of the asset pool into
+  `joint_anim_chunks` (`0x102610-0x3B6190`) / `asset_pool`
+  (`0x3B6190-0x4F0420`), then `stage_chunks` /
+  `asset_pool_mid` / `effect_chunks` / `asset_pool_tail` as
+  before, chained with `follows_vram`. Split still extracts
+  `assets/joint_anim_chunks.bin`, but nothing links it:
+  `tools/fix_ld.py` swaps its `build/assets/joint_anim_chunks.o`
+  line in `flyingdragon.ld` for
+  `build/generated/joint_anim_chunks_data.o(.data)` (asserting
+  the yaml region start), and the Makefile's `BIN_OBJS` keeps
+  ipl3 / `asset_pool` / `asset_pool_mid` / `asset_pool_tail`
+  / tail pad.
+
+Remaining raw bin in the asset pool after this:
+`asset_pool` 1,286,800 B (`0x3B6190-0x4F0420`) +
+`asset_pool_mid` 2,290,224 B (`0x637740-0x866970`) +
+`asset_pool_tail` 3,307,632 B (`0x86C680-0xB93EF0`) =
+6,884,656 B, plus ipl3 (4,032 B) and the tail pad
+(7,792 B). The linked payload is compressed storage form, not
+readable decompressed source -- the token list and structure
+assertions in the generator are the audit trail, exactly as
+for stage. The extracted `assets/joint_anim_chunks.bin`
+still appears on split (unused), as with char/effect/stage.

@@ -1677,9 +1677,23 @@ SECTIONS
     overlay4_ROM_END = __romPos;
     overlay4_VRAM_END = .;
 
+    joint_anim_chunks_ROM_START = __romPos;
+    joint_anim_chunks_VRAM = ADDR(.joint_anim_chunks);
+    .joint_anim_chunks overlay4_VRAM_END : AT(joint_anim_chunks_ROM_START) SUBALIGN(16)
+    {
+        FILL(0x00000000);
+        joint_anim_chunks_DATA_START = .;
+        build/generated/joint_anim_chunks_data.o(.data);
+        joint_anim_chunks_DATA_END = .;
+        joint_anim_chunks_DATA_SIZE = ABSOLUTE(joint_anim_chunks_DATA_END - joint_anim_chunks_DATA_START);
+    }
+    __romPos += SIZEOF(.joint_anim_chunks);
+    joint_anim_chunks_ROM_END = __romPos;
+    joint_anim_chunks_VRAM_END = .;
+
     asset_pool_ROM_START = __romPos;
     asset_pool_VRAM = ADDR(.asset_pool);
-    .asset_pool overlay4_VRAM_END : AT(asset_pool_ROM_START) SUBALIGN(16)
+    .asset_pool joint_anim_chunks_VRAM_END : AT(asset_pool_ROM_START) SUBALIGN(16)
     {
         FILL(0x00000000);
         asset_pool_DATA_START = .;

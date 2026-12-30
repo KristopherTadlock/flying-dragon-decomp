@@ -87,4 +87,32 @@ typedef struct JointAnimChunkInfo {
     u8 trailing_len;    /* extent bytes past the LZ stream end */
 } JointAnimChunkInfo;
 
+/* Build integration (wave208 W4): the region builds from
+ * generated C instead of the raw asset-pool bin blob, following
+ * the wave207 stage pattern.  The yaml splits the asset pool at
+ * this region, tools/fix_ld.py swaps the joint_anim_chunks bin
+ * line for build/generated/joint_anim_chunks_data.o(.data), and
+ * tools/gen_joint_anim_chunks.py --emit-c emits that source:
+ * one JointAnimChunksData-shaped struct object (typedef emitted
+ * into the generated file, as with StageChunksData) whose
+ * members are the 53 extents in ROM order, each a u32 word
+ * array of the LZ stream bytes.  The words come from the
+ * token-list serializer (lz_serialize over the parsed tokens +
+ * extra token + trailing pad), asserted byte-identical to the
+ * ROM slice in the generator -- never copied raw -- and the
+ * decompressed structure is re-asserted on every emit.  The
+ * token list stays the source form inside the generator; the
+ * linked form is the compressed storage bytes, because the
+ * exact LZ encoder is unrecovered (a greedy encoder does not
+ * reproduce the original token choices in general) and a
+ * linked token array would be ~3.2x the region size
+ * (2,252,353 tokens x 4 B).  If an exact encoder is ever
+ * proven, only the generator's emitter changes; the
+ * yaml/Makefile/fix_ld wiring does not.  See
+ * docs/data-joint-anim-chunks.md. */
+#define JOINT_ANIM_REGION_START 0x102610
+#define JOINT_ANIM_REGION_END 0x3B6190
+#define JOINT_ANIM_EXTENT_COUNT 53
+#define JOINT_ANIM_TOTAL_BYTES 2833280
+
 #endif /* FD_JOINT_ANIM_CHUNKS_H */
