@@ -442,7 +442,12 @@
     "func_800C8270": "gameStepEffectObjectMotionStream",
     "func_800C86D0": "gameUpdateEffectObjectTransform",
     "func_800C8B40": "gameFreeEffectObject",
-    "func_800C8FB0": "gameUpdateEffectCameraYaw"
+    "func_800C8FB0": "gameUpdateEffectCameraYaw",
+    "func_800C67E0": "gameClearEffectSystemPointers",
+    "func_800C683C": "gameInitEffectsForFighter",
+    "func_800C6ABC": "gameLoadEffectChunk",
+    "func_800C6C9C": "gameLoadEffectRegistryResources",
+    "func_800C8BE8": "gameResetEffectState"
   },
   "globals": {
     "D_80000300": "osTvType",

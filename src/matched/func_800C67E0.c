@@ -5,7 +5,7 @@
 #include "globals.h"
 #include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
-void func_800C67E0(void) {
+void gameClearEffectSystemPointers(void) {
     D_8020A7E0 = D_8020A7E4 = 0;
     D_8020A7D4 = D_8020A7D8 = 0;
     D_8020A7D0 = 0;

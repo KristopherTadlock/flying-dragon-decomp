@@ -10,11 +10,11 @@
  * tiling 0x866970-0x86C680 contiguously (table order swaps the
  * last two).  Extents are DMA-loaded raw, not LZ.
  *
- * Consumer (proven): func_800C6ABC selects D_8012DBD0[index]
+ * Consumer (proven): gameLoadEffectChunk selects D_8012DBD0[index]
  * (table + 8, pair index+1), mallocs end-start, DMA-loads the
  * extent and registers its directory triples in the 16 B-entry
  * registry D_8020A7D4..D_8020A7D8 (capacity 0xAA, set up by
- * matched func_800C683C, which loads index 0 if the registry is
+ * matched gameInitEffectsForFighter, which loads index 0 if the registry is
  * empty, character_id+1, 0x1F if a3, D_8012DCD8[character_id]
  * with a3=2 for characters 9-19, and 0x20 for a null object).
  *
@@ -23,7 +23,7 @@
  * then a u16 body stream pool (body_off counts u16s from the
  * first body word), then zero pad to a 16 B extent size.
  *
- * Registration semantics (func_800C6ABC):
+ * Registration semantics (gameLoadEffectChunk):
  *   key & 0x8000: alias; only 0x8016 occurs (19 triples).  It
  *     copies the stream/base of registry key 0x16 into a new
  *     entry keyed by the triple's body_off field (170 or 171).
@@ -37,7 +37,7 @@
  *     later extent the base its offsets resolve against.
  *   Type adjustments: loader a2 == 0 clears type bit 0x1000;
  *     (type & 0x300) != a3<<8 (and key != 9) clears bit 0x8000.
- *   func_800C6C9C loads a resource for entries with type bit
+ *   gameLoadEffectRegistryResources loads a resource for entries with type bit
  *     0x8000: group = (type & 0x300) >> 8, index = type & 0xFF,
  *     bit 0x1000 selects the loader variant, handle to +0xC.
  *     The exact resource kind is not proven.

@@ -21,7 +21,7 @@ void osSetThreadPri_func_800A278C(Struct_D_80134320*, int);
  * D_8016B45C = arg3 & 0xFFFF, D_8016B460 = arg3 >> 16,
  * D_8016B464 = 0, D_8016B4C8 = (q == 1 || q == 2) && r <
  * 0x1B. gameClearSpriteQueue, func_80098A80(func_8009D6C4,
- * 0), D_80123134 = 0, gameHeapReset, func_800C67E0, then
+ * 0), D_80123134 = 0, gameHeapReset, gameClearEffectSystemPointers, then
  * zeroes D_802082C0, D_802082BC, D_8013FB6C, D_8013FB88,
  * D_8012249C, D_8016B4B4, D_802082A4, D_801224C8,
  * D_8013FB10, D_8013FB40, D_8013FA00, gameTilemapLayerSlot2,
@@ -94,7 +94,7 @@ s32 func_800A2180(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     func_80098A80(func_8009D6C4, 0);
     D_80123134 = 0;
     gameHeapReset();
-    func_800C67E0();
+    gameClearEffectSystemPointers();
     D_802082C0 = 0;
     D_802082BC = 0;
     D_8013FB6C = 0;

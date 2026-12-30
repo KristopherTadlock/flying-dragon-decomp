@@ -3,9 +3,9 @@
 #include "globals.h"
 #include "prototypes.h"
 void func_800C6E98_func_800C683C(Struct_801224C0*);
-void func_800C8BE8_func_800C683C(void);
-void func_800C6ABC_func_800C683C();
-void func_800C6C9C_func_800C683C();
+void gameResetEffectState_func_800C683C(void);
+void gameLoadEffectChunk_func_800C683C();
+void gameLoadEffectRegistryResources_func_800C683C();
 s32 func_8011E048_func_800C683C();
 void* gameMalloc_func_800C683C(s32);
 u16* gameAllocEffectObject_func_800C6E98(s32,s32,s32,Struct_801224C0*,char*,f32,s32,s32,s32,s32,s32,s32);
@@ -45,7 +45,7 @@ s32 gameSpawnEffect_func_800C9010(s32, s32, u16, void*, s32, s32, void*, f32, s3
 /* Converted wave171 w6 pilot: local typedefs/externs replaced by
    shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
-void func_800C67E0(void) {
+void gameClearEffectSystemPointers(void) {
     D_8020A7E0 = D_8020A7E4 = 0;
     D_8020A7D4 = D_8020A7D8 = 0;
     D_8020A7D0 = 0;
@@ -62,7 +62,7 @@ void func_800C67E0(void) {
 
 
 
-void func_800C683C(void *a0) {
+void gameInitEffectsForFighter(void *a0) {
     s32 i;
     s32 pad;
     s32 a3;
@@ -93,26 +93,26 @@ void func_800C683C(void *a0) {
         (*((void**)&D_8020A7F4)) = gameMalloc_func_800C683C(0x10);
         *(s32 *)(*((void**)&D_8020A7EC)) = *(s32 *)(*((void**)&D_8020A7F0)) = *(s32 *)(*((void**)&D_8020A7F4)) = 0;
         ((s32 *)(*((void**)&D_8020A7EC)))[1] = ((s32 *)(*((void**)&D_8020A7F0)))[1] = ((s32 *)(*((void**)&D_8020A7F4)))[1] = 0;
-        func_800C8BE8_func_800C683C();
+        gameResetEffectState_func_800C683C();
         (*((void**)&D_8020A7D8)) = (*((void**)&D_8020A7D4));
     }
     if (a0 == 0) {
-        func_800C6ABC_func_800C683C(0x20, 0, 0, 1);
-        func_800C6C9C_func_800C683C();
+        gameLoadEffectChunk_func_800C683C(0x20, 0, 0, 1);
+        gameLoadEffectRegistryResources_func_800C683C();
         return;
     }
     a3 = ((((s32*)((char*)(a0)+0x4))[0]) == 0x14 || (((s32*)((char*)(a0)+0x4))[0]) < 9) ? 0 : 1;
     if ((*((void**)&D_8020A7D8)) == (*((void**)&D_8020A7D4))) {
-        func_800C6ABC_func_800C683C(0, 0, 0, a3);
+        gameLoadEffectChunk_func_800C683C(0, 0, 0, a3);
     }
-    func_800C6ABC_func_800C683C((((s32*)((char*)(a0)+0x4))[0]) + 1, (((u8*)((char*)(a0)+0x284))[0]), (((u8*)((char*)(a0)+0x2C2))[0]), a3);
+    gameLoadEffectChunk_func_800C683C((((s32*)((char*)(a0)+0x4))[0]) + 1, (((u8*)((char*)(a0)+0x284))[0]), (((u8*)((char*)(a0)+0x2C2))[0]), a3);
     if (a3 != 0) {
-        func_800C6ABC_func_800C683C(0x1F, (((u8*)((char*)(a0)+0x284))[0]), 0, a3);
+        gameLoadEffectChunk_func_800C683C(0x1F, (((u8*)((char*)(a0)+0x284))[0]), 0, a3);
     }
     if (D_8012DCD8[(((s32*)((char*)(a0)+0x4))[0])] != 0 && (((u8*)((char*)(a0)+0x2C2))[0]) == 0) {
-        func_800C6ABC_func_800C683C(D_8012DCD8[(((s32*)((char*)(a0)+0x4))[0])], (((u8*)((char*)(a0)+0x284))[0]), 0, 2);
+        gameLoadEffectChunk_func_800C683C(D_8012DCD8[(((s32*)((char*)(a0)+0x4))[0])], (((u8*)((char*)(a0)+0x284))[0]), 0, 2);
     }
-    func_800C6C9C_func_800C683C();
+    gameLoadEffectRegistryResources_func_800C683C();
     func_800C6E98_func_800C683C(a0);
 }
 
@@ -120,9 +120,9 @@ void func_800C683C(void *a0) {
  * Best known diff: none recorded (not in docs/near-misses.md).
  *
  * Game code, no canonical name; semantics read from the asm.
- * void func_800C6ABC(s32 idx, s32 flag, s32 clearBit,
+ * void gameLoadEffectChunk(s32 idx, s32 flag, s32 clearBit,
  * s32 kind) -- prototypes.h has it unspecified
- * (void func_800C6ABC();), definition flagged.
+ * (void gameLoadEffectChunk();), definition flagged.
  * D_8012DBD0 is absent from include/globals.h, local extern
  * below. D_8020A7D4 is a header struct pointer holding the
  * list start and D_8020A7D8 a header s32 holding the list
@@ -154,7 +154,7 @@ void func_800C683C(void *a0) {
 extern s32 D_8012DBD0[][2];
 
 #ifdef NON_MATCHING
-void func_800C6ABC(s32 idx, s32 flag, s32 clearBit, s32 kind) {
+void gameLoadEffectChunk(s32 idx, s32 flag, s32 clearBit, s32 kind) {
     s32 mask = flag != 0 ? 0x4000 : 0x2000;
     s32 start = D_8012DBD0[idx][0];
     s32 size = D_8012DBD0[idx][1] - start;
@@ -205,19 +205,19 @@ void func_800C6ABC(s32 idx, s32 flag, s32 clearBit, s32 kind) {
     }
 }
 #else
-#pragma GLOBAL_ASM("asm/nonmatchings/f313E0/func_800C6ABC.s")
+#pragma GLOBAL_ASM("asm/nonmatchings/f313E0/gameLoadEffectChunk.s")
 #endif
 
 /* NON_MATCHING candidate (wave191 w4) -- NOT matched. Piece: src/f313E0.c.
  * Best known diff: none recorded (not in docs/near-misses.md).
  *
  * Game code, no canonical name; semantics read from the asm.
- * void func_800C6C9C(void) -- prototypes.h has it
- * unspecified (void func_800C6C9C();), definition flagged.
+ * void gameLoadEffectRegistryResources(void) -- prototypes.h has it
+ * unspecified (void gameLoadEffectRegistryResources();), definition flagged.
  * func_8011FBA8/func_8011FC78/func_8011F82C are absent from
  * prototypes.h, local unspecified externs below.
  * D_8020A7D4/D_8020A7D8 header list start/end cast to
- * char* as in func_800C6ABC; no global is redeclared.
+ * char* as in gameLoadEffectChunk; no global is redeclared.
  *
  * Walks the 0x10-byte record list [D_8020A7D4,
  * D_8020A7D8) with a zeroed stack table of 3 x 103 s32
@@ -242,7 +242,7 @@ extern s32 func_8011FC78();
 extern s32 func_8011F82C();
 
 #ifdef NON_MATCHING
-void func_800C6C9C(void) {
+void gameLoadEffectRegistryResources(void) {
     s32 table[3][103];
     s32 mask = D_8012A084 != 0 ? 0x800 : 0x400;
     char *rec;
@@ -294,7 +294,7 @@ void func_800C6C9C(void) {
     }
 }
 #else
-#pragma GLOBAL_ASM("asm/nonmatchings/f313E0/func_800C6C9C.s")
+#pragma GLOBAL_ASM("asm/nonmatchings/f313E0/gameLoadEffectRegistryResources.s")
 #endif
 
 /* Converted wave179 w1 tranche 9: local struct/extern views replaced
@@ -1382,7 +1382,7 @@ void gameFreeEffectObject(char *arg0) {
 /* Converted wave177 w1 tranche 7: local typedefs/externs replaced by
    shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
-void func_800C8BE8(void) {
+void gameResetEffectState(void) {
     int i;
     Struct_D_8020A7E0 *p;
     Struct_D_8020A7E0 *q;

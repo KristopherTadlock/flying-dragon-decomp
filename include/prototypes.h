@@ -452,10 +452,10 @@ s32 func_800C6244(s32);                                         /* definition, 0
 void func_800C6290(void);                                       /* definition, 0 protos (0 unspecified); */
 void func_800C62D4(s32, s32);                                   /* definition, 1 protos (0 unspecified); */
 void func_800C65D0(void);                                       /* modal-prototype, 1 protos (0 unspecified); */
-void func_800C67E0(void);                                       /* definition, 0 protos (0 unspecified); */
-void func_800C683C(void*);                                      /* definition, 0 protos (0 unspecified); */
-void func_800C6ABC();                                            /* unspecified-only, 1 protos (1 unspecified); */
-void func_800C6C9C();                                            /* unspecified-only, 1 protos (1 unspecified); */
+void gameClearEffectSystemPointers(void);                                       /* definition, 0 protos (0 unspecified); */
+void gameInitEffectsForFighter(void*);                                      /* definition, 0 protos (0 unspecified); */
+void gameLoadEffectChunk();                                            /* unspecified-only, 1 protos (1 unspecified); */
+void gameLoadEffectRegistryResources();                                            /* unspecified-only, 1 protos (1 unspecified); */
 void func_800C6E98(Struct_801224C0*);  /* wave180w3 v2: definition-literal(converted); was void(void*) */
 s32 gameSpawnEffect(s32, s32, u16, void*, s32, s32, void*, f32, s32, s32);/* modal-prototype, 3 protos (0 unspecified); conflicts: return-type,arg-types; */
 s32 gameTickEffectSpawner();                                            /* unspecified-only, 1 protos (1 unspecified); */
@@ -469,7 +469,7 @@ s32 gameStepEffectObjectFrameStream(char*);  /* wave180w3 v2: modal-literal(conv
 s32 gameStepEffectObjectMotionStream(char*);  /* wave180w3 v2: modal-literal(converted decls x1); was s32(void*) */
 void gameUpdateEffectObjectTransform(char*);  /* wave180w3 v2: modal-literal(converted decls x1); was void(void*) */
 void gameFreeEffectObject(char*);  /* wave180w3 v2: modal-literal(converted decls x1); was void(void*) */
-void func_800C8BE8(void);                                       /* definition, 3 protos (2 unspecified); */
+void gameResetEffectState(void);                                       /* definition, 3 protos (2 unspecified); */
 void func_800C8CD8(Struct_800C8CD8A*, s32, u16, s16, s16, s16, Struct_800C8CD8S16*);  /* wave183 w1 v10: definition-literal */
 void func_800C8EB0(char*,char*,f32);  /* wave180w3 v2: definition-literal(converted); was void(void*,void*,f32) */
 void gameUpdateEffectCameraYaw(void);                                       /* definition, 1 protos (1 unspecified); */

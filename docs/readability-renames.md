@@ -1442,3 +1442,80 @@ clean, and `make verify` byte-identical ROM
 (SHA-1 5472fe1dcaaacaecba8d1bed8eab4a2146e58665). Combined
 unchanged 1459/1884 C-matched (77.4%), 419348/864948 bytes
 (48.5%) + 39 asm-documented + 208 NON_MATCHING.
+
+## Wave206 tranche 22
+
+5 more functions renamed, no globals, same mechanism as
+wave184-205 (`docs/renames.json` is the map, now 448 functions +
+152 globals; inventory/registries/piece filenames keep address
+names). All names are descriptive `game*` names, not claimed
+original. Every name below is proven by the matched or
+NON_MATCHING body, its matched/NON_MATCHING callers, or
+`include/effect_chunks.h`; no tentative names this tranche.
+Selection: the effect-system setup/loading cluster behind
+`gameUpdateEffects`/`gameSpawnEffect`, left unnamed in
+wave204/205 tranches 20/21.
+
+Functions: `func_800C67E0` -> `gameClearEffectSystemPointers`
+(matched: zeroes every effect-system global -- the two
+7-entry tracked-effect tables `D_8020A7E0`/`D_8020A7E4`, the
+registry `D_8020A7D4`/`D_8020A7D8`, the spawner table
+`D_8020A7D0`, the effect-object pool `D_8020A7DC` and the
+three 0x10-byte records `D_8020A7EC`/`D_8020A7F0`/
+`D_8020A7F4`; called before re-initialisation in the
+match/player setup paths), `func_800C683C` ->
+`gameInitEffectsForFighter` (matched: on first call allocates
+the 0xAA-entry registry, both tracked-effect tables, the
+26-entry spawner table, the 0x22-entry effect-object pool
+with a model per record, and the three records, then
+`gameResetEffectState`; then loads the effect chunks for its
+fighter argument -- index 0 if the registry is empty,
+character_id+1, 0x1F and `D_8012DCD8[character_id]` where
+applicable, 0x20 for a null fighter -- via
+`gameLoadEffectChunk`, loads registry resources, and hands
+the extra extent to the fighter via `func_800C6E98`),
+`func_800C6ABC` -> `gameLoadEffectChunk` (NON_MATCHING:
+DMA-loads effect chunk `idx` from the `D_8012DBD0` pair table
+and registers its directory triples in the
+`D_8020A7D4`..`D_8020A7D8` registry, per
+`include/effect_chunks.h`), `func_800C6C9C` ->
+`gameLoadEffectRegistryResources` (NON_MATCHING: walks the
+registry and, for entries with type bit 0x8000, loads the
+resource selected by group `(type & 0x300) >> 8` and index
+`type & 0xFF` -- bit 0x1000 selects the loader variant --
+caching it in a 3x103 table and storing the handle at +0xC;
+the exact resource kind is not proven, so the name stays
+generic), `func_800C8BE8` -> `gameResetEffectState`
+(matched: marks all 7 entries of both tracked-effect tables
+free at +0x14, clears the stream fields of all 26 spawner
+slots, and clears the active flags word of the effect-object
+pool records beyond any backed by the three 0x10-byte
+records; called by `gameInitEffectsForFighter` after
+allocation, by `gameRunMatchEventPlaybackUntilFrame`, and
+instead of re-init when the registry already exists).
+
+Left alone: `D_8020C050` (as wave200-205), the type-4
+writer/handler pair `func_800B2BD0`/`func_800B3508` (as
+wave202-205: what the fighter's `unk2C3` countdown means is
+not yet proven), the snapshot tail triple
+`D_8020C2B4`/`D_8020C2AC`/`D_8020C2B0` (exact meaning
+unproven), the interp delta fields `D_80208FC8`..`D_80208FEC`
+(they are the +8..+0x2C fields of
+`gameMatchPlaybackSnapshotInterp`, not separate globals),
+`func_800C7B80` (per-fighter effect-slot sync called by
+`gameUpdateEffects`; exact role of its value/table fields not
+yet proven), `func_800C7F5C` (pool-wide transform pass; no
+caller found in matched/NON_MATCHING sources),
+`func_800C6E98` (extra-extent body handed to a spawned
+object; what indexes its 384 entries is not proven, per
+`include/effect_chunks.h`), `func_800C8CD8` (tracked-effect
+spawn into the 7-entry tables; its type/id argument's exact
+meaning is not yet proven), and `func_800C8EB0` (adds a
+Y-rotated vector; the +180-degree convention's meaning at
+its call sites is not yet proven).
+
+Verification (wave206): gen_src regenerated, `make split`
+clean, and `make verify` byte-identical ROM
+(SHA-1 5472fe1dcaaacaecba8d1bed8eab4a2146e58665). Combined
+unchanged 1459/1884 C-matched (77.4%), 419348/864948 bytes
+(48.5%) + 39 asm-documented + 218 NON_MATCHING.

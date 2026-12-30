@@ -161,7 +161,7 @@ s32 gamePollMatchEventPlayback(void) {
 void gameResetScreenFadeAndRumble_func_800B35FC();
 void osSetThreadPri_func_800B35FC();
 void func_800B6688_func_800B35FC();
-s32 func_800C8BE8_func_800B35FC();
+s32 gameResetEffectState_func_800B35FC();
 void func_800AFB10_func_800B35FC();
 s32 gameDispatchMatchEventRecord_func_800B35FC();
 s32 gamePollMatchEventPlayback_func_800B35FC();
@@ -176,7 +176,7 @@ s32 gameRunMatchEventPlaybackUntilFrame_func_800B35FC(s32 arg) {
     gameMatchPlaybackHoldFighterUpdate = 1;
     osSetThreadPri_func_800B35FC(0, 0xF);
     func_800B6688_func_800B35FC();
-    func_800C8BE8_func_800B35FC();
+    gameResetEffectState_func_800B35FC();
     (D_801224C0->unk104) &= ~0x20000000;
     (*((s32*)((char*)(D_801224C0)+0x3DC))) &= ~0x20000000;
     (*((u8*)((char*)(D_801224C0)+0x59B))) = 0;

@@ -470,13 +470,13 @@ void func_800B51B4(int arg0) {
 /* NON_MATCHING candidate (wave206 w2) -- NOT matched. Piece: src/f1F0D0.c.
  * func_800B51BC, 2168B. Prototype void(s32, s32 *) in
  * prototypes.h. func_800B7EE4/func_800B8C20 absent from
- * prototypes.h and D_8012AA64/D_8013F97C/D_8020B4D4 from
+ * prototypes.h and D_8012AA64/gamePadPressed/D_8020B4D4 from
  * globals.h, local externs.
  *
  * Pad-driven selection adjust for side arg0. When
  * D_8020FE80.unk58 == 1, D_8020C104 == 0 and
  * arg0 != D_8020C038, *arg1 = 0. The rest runs only
- * when arg0 == D_8020C038: pad = D_8013F97C half for
+ * when arg0 == D_8020C038: pad = gamePadPressed half for
  * the side, limit = D_8020FE80.unk54 ? 0xF : 0x12,
  * rec = &D_8020AEA8[arg0]; requires rec->unk45 & 0x40,
  * pad & 9, unk58 == 1 and D_8020C104 == 0.
@@ -513,7 +513,7 @@ void func_800B51B4(int arg0) {
 extern void func_800B7EE4();
 extern void func_800B8C20();
 extern u8 D_8012AA64[];
-extern u32 D_8013F97C;
+extern u32 gamePadPressed;
 extern u8 D_8020B4D4[];
 
 #define B51BC_CLEAR(rec)                                               \
@@ -544,7 +544,7 @@ void func_800B51BC(s32 arg0, s32 *arg1) {
     if (arg0 != D_8020C038) {
         return;
     }
-    pad = D_8020C038 == 0 ? D_8013F97C : D_8013F97C >> 0x10;
+    pad = D_8020C038 == 0 ? gamePadPressed : gamePadPressed >> 0x10;
     limit = D_8020FE80.unk54 != 0 ? 0xF : 0x12;
     rec = &D_8020AEA8[arg0];
     if (!(rec->unk45 & 0x40) || !(pad & 9) ||
@@ -1371,7 +1371,7 @@ do { if (D_8020C2E4 == 3) { D_8020C2E4 = 1; } s1 = (D_8020FE80.unk15C); s2 = (D_
  * func_800B713C, 2136B. Prototype void(void) in
  * prototypes.h. func_800B7EE4/func_800B8C20/
  * func_800B8F38/func_800DF0FC absent from prototypes.h
- * and D_8012AE38/D_8012AEB4/D_8013F97C/D_80208290/
+ * and D_8012AE38/D_8012AEB4/gamePadPressed/gameTextLayer0/
  * D_8020B4D4/D_8020B5C0/D_8020FEF8 from globals.h,
  * local externs.
  *
@@ -1384,7 +1384,7 @@ do { if (D_8020C2E4 == 3) { D_8020C2E4 = 1; } s1 = (D_8020FE80.unk15C); s2 = (D_
  * 0/1 swapped; func_800B7C80(); frame = 0.
  * Loop: func_800B44D0(0), gameRemapPadButtons
  * (&D_8020AE88, &D_8020AE8A, &D_8020AE8C, &D_8020AE8E),
- * pad = D_8013F97C half for the side. Pad 0x800/0x400
+ * pad = gamePadPressed half for the side. Pad 0x800/0x400
  * move sel -1/+1 (frame = 0, gamePlaySound(0x1F),
  * sel 4 skipped to 3/5 when record unk168 == 0, wrap
  * 0..6). Pad 0x5000 bits do nothing this frame; else
@@ -1404,20 +1404,20 @@ do { if (D_8020C2E4 == 3) { D_8020C2E4 = 1; } s1 = (D_8020FE80.unk15C); s2 = (D_
  * 0x2C6..0x2E5 to 0xFF, D_8020C0F0 = 0, D_8016B514 = 0,
  * func_800B8680(), func_800B8600(), and D_8020C2DC == 0
  * ? (D_8016B514 = 1, func_800B6688(), func_800B8540())
- * : (D_8016B514 = 0, gameDrawGlyphStream(&D_80208290,
+ * : (D_8016B514 = 0, gameDrawGlyphStream(&gameTextLayer0,
  * 0xA, 2, &D_8012AE38)); 1/2 draws glyph stream
- * (&D_80208290, 4, 0x18, D_8012AE9C) and the
+ * (&gameTextLayer0, 4, 0x18, D_8012AE9C) and the
  * D_8020C2DC-dependent func_800B6688/func_800B8540/
  * func_800B8680/gameDrawGlyphStream/func_800B88A4/
  * gameDrawDecimalNumber(0x1A, 0x10, 2, unk174) calls
- * below; 3 runs func_800B8F38(&D_80208290) and restores
+ * below; 3 runs func_800B8F38(&gameTextLayer0) and restores
  * D_8020C080 = entry mode. Common exit:
  * D_8020C0C0 = 0, opponent unk36 = 0x3E, opponent rec
  * unk1A4 = 0x3E, unk188 = 3, unk1BC = s32 at
  * D_8020B5C0 + other * 0x170 + 0x3E * 4.
- * No confirm: gameTilemapFillRect(&D_80208290, 0xA,
+ * No confirm: gameTilemapFillRect(&gameTextLayer0, 0xA,
  * 0xA, 2, 0xE, 0xFFFF), frame++, cursor glyph
- * gameDrawGlyphStream(&D_80208290, 0xA, sel * 2 + 0xA,
+ * gameDrawGlyphStream(&gameTextLayer0, 0xA, sel * 2 + 0xA,
  * &D_8012AEB4) when !(frame & 0x10), loop.
  * After exit, by D_8020C080: 0 func_800B8C20(byte at
  * pointer &D_8020B4A0[side]+0x3C + D_8020C0C0, 6),
@@ -1437,8 +1437,8 @@ extern void func_800B8F38();
 extern s16 func_800DF0FC(s32, s16);
 extern u16 D_8012AE38;
 extern u16 D_8012AEB4;
-extern u32 D_8013F97C;
-extern s32 D_80208290;
+extern u32 gamePadPressed;
+extern s32 gameTextLayer0;
 extern u8 D_8020B4D4[];
 extern u8 D_8020B5C0[];
 extern s32 D_8020FEF8;
@@ -1481,7 +1481,7 @@ void func_800B713C(void) {
                             (s16 *)&D_8020AE8A,
                             (s16 *)&D_8020AE8C,
                             (s16 *)&D_8020AE8E);
-        pad = D_8020C038 == 0 ? D_8013F97C : D_8013F97C >> 0x10;
+        pad = D_8020C038 == 0 ? gamePadPressed : gamePadPressed >> 0x10;
         if (pad & 0x800) {
             frame = 0;
             gamePlaySound(0x1F);
@@ -1550,11 +1550,11 @@ void func_800B713C(void) {
                     func_800B8540();
                 } else {
                     D_8016B514 = 0;
-                    gameDrawGlyphStream(&D_80208290, 0xA, 2,
+                    gameDrawGlyphStream(&gameTextLayer0, 0xA, 2,
                                         &D_8012AE38);
                 }
             } else if (D_8020C080 < 3) {
-                gameDrawGlyphStream(&D_80208290, 4, 0x18,
+                gameDrawGlyphStream(&gameTextLayer0, 4, 0x18,
                                     (u16 *)D_8012AE9C);
                 if (D_8020C2DC == 0) {
                     D_8016B514 = 1;
@@ -1569,7 +1569,7 @@ void func_800B713C(void) {
                     D_8016B514 = 0;
                     if (D_8020C080 == 1) {
                         func_800B8680();
-                        gameDrawGlyphStream(&D_80208290, 0xA, 2,
+                        gameDrawGlyphStream(&gameTextLayer0, 0xA, 2,
                                             (u16 *)&D_8012AE5C);
                         if (D_8020C2DC == 1 || D_8020C2DC == 2) {
                             func_800B88A4();
@@ -1577,7 +1577,7 @@ void func_800B713C(void) {
                     }
                     if (D_8020C080 == 2) {
                         func_800B8680();
-                        gameDrawGlyphStream(&D_80208290, 0xA, 2,
+                        gameDrawGlyphStream(&gameTextLayer0, 0xA, 2,
                                             (u16 *)&D_8012AE7C);
                         if (D_8020C2DC == 1 || D_8020C2DC == 2) {
                             func_800B88A4();
@@ -1587,17 +1587,17 @@ void func_800B713C(void) {
                     }
                 }
             } else if (D_8020C080 == 3) {
-                func_800B8F38(&D_80208290);
+                func_800B8F38(&gameTextLayer0);
                 D_8020C080 = entry_mode;
             }
             goto done;
         }
     draw:
-        gameTilemapFillRect((char *)&D_80208290, 0xA, 0xA, 2, 0xE,
+        gameTilemapFillRect((char *)&gameTextLayer0, 0xA, 0xA, 2, 0xE,
                             0xFFFF);
         frame += 1;
         if (!(frame & 0x10)) {
-            gameDrawGlyphStream(&D_80208290, 0xA, sel * 2 + 0xA,
+            gameDrawGlyphStream(&gameTextLayer0, 0xA, sel * 2 + 0xA,
                                 &D_8012AEB4);
         }
     }

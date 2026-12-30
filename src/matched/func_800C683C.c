@@ -11,7 +11,7 @@
 
 
 
-void func_800C683C(void *a0) {
+void gameInitEffectsForFighter(void *a0) {
     s32 i;
     s32 pad;
     s32 a3;
@@ -42,25 +42,25 @@ void func_800C683C(void *a0) {
         (*((void**)&D_8020A7F4)) = gameMalloc(0x10);
         *(s32 *)(*((void**)&D_8020A7EC)) = *(s32 *)(*((void**)&D_8020A7F0)) = *(s32 *)(*((void**)&D_8020A7F4)) = 0;
         ((s32 *)(*((void**)&D_8020A7EC)))[1] = ((s32 *)(*((void**)&D_8020A7F0)))[1] = ((s32 *)(*((void**)&D_8020A7F4)))[1] = 0;
-        func_800C8BE8();
+        gameResetEffectState();
         (*((void**)&D_8020A7D8)) = (*((void**)&D_8020A7D4));
     }
     if (a0 == 0) {
-        func_800C6ABC(0x20, 0, 0, 1);
-        func_800C6C9C();
+        gameLoadEffectChunk(0x20, 0, 0, 1);
+        gameLoadEffectRegistryResources();
         return;
     }
     a3 = ((((s32*)((char*)(a0)+0x4))[0]) == 0x14 || (((s32*)((char*)(a0)+0x4))[0]) < 9) ? 0 : 1;
     if ((*((void**)&D_8020A7D8)) == (*((void**)&D_8020A7D4))) {
-        func_800C6ABC(0, 0, 0, a3);
+        gameLoadEffectChunk(0, 0, 0, a3);
     }
-    func_800C6ABC((((s32*)((char*)(a0)+0x4))[0]) + 1, (((u8*)((char*)(a0)+0x284))[0]), (((u8*)((char*)(a0)+0x2C2))[0]), a3);
+    gameLoadEffectChunk((((s32*)((char*)(a0)+0x4))[0]) + 1, (((u8*)((char*)(a0)+0x284))[0]), (((u8*)((char*)(a0)+0x2C2))[0]), a3);
     if (a3 != 0) {
-        func_800C6ABC(0x1F, (((u8*)((char*)(a0)+0x284))[0]), 0, a3);
+        gameLoadEffectChunk(0x1F, (((u8*)((char*)(a0)+0x284))[0]), 0, a3);
     }
     if (D_8012DCD8[(((s32*)((char*)(a0)+0x4))[0])] != 0 && (((u8*)((char*)(a0)+0x2C2))[0]) == 0) {
-        func_800C6ABC(D_8012DCD8[(((s32*)((char*)(a0)+0x4))[0])], (((u8*)((char*)(a0)+0x284))[0]), 0, 2);
+        gameLoadEffectChunk(D_8012DCD8[(((s32*)((char*)(a0)+0x4))[0])], (((u8*)((char*)(a0)+0x284))[0]), 0, 2);
     }
-    func_800C6C9C();
+    gameLoadEffectRegistryResources();
     func_800C6E98(a0);
 }

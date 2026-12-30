@@ -5,7 +5,7 @@
 #include "globals.h"
 #include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
-void func_800C8BE8(void) {
+void gameResetEffectState(void) {
     int i;
     Struct_D_8020A7E0 *p;
     Struct_D_8020A7E0 *q;

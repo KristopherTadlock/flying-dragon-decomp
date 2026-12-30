@@ -351,11 +351,11 @@ void func_800C4EBC(int arg0, int arg1, int arg2) {
  * D_8016B514 and D_8016B544 words zero,
  * D_8013F96C and D_801224C8 set to 1, and the init
  * sequence func_800C0258, func_800C027C,
- * func_800C67E0, gameAllocMatchEventRing, func_800A8830,
+ * gameClearEffectSystemPointers, gameAllocMatchEventRing, func_800A8830,
  * func_800A19F4, gameLoadPlayerModels(0),
- * func_800C683C(D_801224C0),
- * func_800C683C(D_801224C0 + 0x2D8), func_80097880,
- * gameResetMatchEventRing, func_800C8BE8, func_800A8830,
+ * gameInitEffectsForFighter(D_801224C0),
+ * gameInitEffectsForFighter(D_801224C0 + 0x2D8), func_80097880,
+ * gameResetMatchEventRing, gameResetEffectState, func_800A8830,
  * func_800A8DA8 runs. D_801224C8 clears,
  * func_800A73C0(0x162, 0x162, 2, 1) runs, s16
  * D_8020B780+0x460 and +4 take 0x160,
@@ -433,16 +433,16 @@ void func_800C501C(s32 arg0, s32 arg1, s32 arg2, s32 arg3,
         D_801224C8 = 1;
         func_800C0258();
         func_800C027C();
-        func_800C67E0();
+        gameClearEffectSystemPointers();
         gameAllocMatchEventRing();
         func_800A8830();
         func_800A19F4();
         gameLoadPlayerModels(0);
-        func_800C683C(D_801224C0);
-        func_800C683C((char *)D_801224C0 + 0x2D8);
+        gameInitEffectsForFighter(D_801224C0);
+        gameInitEffectsForFighter((char *)D_801224C0 + 0x2D8);
         func_80097880();
         gameResetMatchEventRing();
-        func_800C8BE8();
+        gameResetEffectState();
         func_800A8830();
         func_800A8DA8();
         D_801224C8 = 0;

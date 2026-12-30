@@ -2,9 +2,9 @@
  * Best known diff: none recorded (not in docs/near-misses.md).
  *
  * Game code, no canonical name; semantics read from the asm.
- * void func_800C6ABC(s32 idx, s32 flag, s32 clearBit,
+ * void gameLoadEffectChunk(s32 idx, s32 flag, s32 clearBit,
  * s32 kind) -- prototypes.h has it unspecified
- * (void func_800C6ABC();), definition flagged.
+ * (void gameLoadEffectChunk();), definition flagged.
  * D_8012DBD0 is absent from include/globals.h, local extern
  * below. D_8020A7D4 is a header struct pointer holding the
  * list start and D_8020A7D8 a header s32 holding the list
@@ -36,7 +36,7 @@
 extern s32 D_8012DBD0[][2];
 
 #ifdef NON_MATCHING
-void func_800C6ABC(s32 idx, s32 flag, s32 clearBit, s32 kind) {
+void gameLoadEffectChunk(s32 idx, s32 flag, s32 clearBit, s32 kind) {
     s32 mask = flag != 0 ? 0x4000 : 0x2000;
     s32 start = D_8012DBD0[idx][0];
     s32 size = D_8012DBD0[idx][1] - start;
@@ -87,5 +87,5 @@ void func_800C6ABC(s32 idx, s32 flag, s32 clearBit, s32 kind) {
     }
 }
 #else
-#pragma GLOBAL_ASM("asm/nonmatchings/f313E0/func_800C6ABC.s")
+#pragma GLOBAL_ASM("asm/nonmatchings/f313E0/gameLoadEffectChunk.s")
 #endif

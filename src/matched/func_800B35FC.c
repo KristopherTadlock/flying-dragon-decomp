@@ -8,7 +8,7 @@
 void gameResetScreenFadeAndRumble();
 void osSetThreadPri();
 void func_800B6688();
-s32 func_800C8BE8();
+s32 gameResetEffectState();
 void func_800AFB10();
 s32 gameDispatchMatchEventRecord();
 s32 gamePollMatchEventPlayback();
@@ -23,7 +23,7 @@ s32 gameRunMatchEventPlaybackUntilFrame(s32 arg) {
     gameMatchPlaybackHoldFighterUpdate = 1;
     osSetThreadPri(0, 0xF);
     func_800B6688();
-    func_800C8BE8();
+    gameResetEffectState();
     (D_801224C0->unk104) &= ~0x20000000;
     (*((s32*)((char*)(D_801224C0)+0x3DC))) &= ~0x20000000;
     (*((u8*)((char*)(D_801224C0)+0x59B))) = 0;

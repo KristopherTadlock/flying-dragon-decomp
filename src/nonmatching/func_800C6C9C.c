@@ -2,12 +2,12 @@
  * Best known diff: none recorded (not in docs/near-misses.md).
  *
  * Game code, no canonical name; semantics read from the asm.
- * void func_800C6C9C(void) -- prototypes.h has it
- * unspecified (void func_800C6C9C();), definition flagged.
+ * void gameLoadEffectRegistryResources(void) -- prototypes.h has it
+ * unspecified (void gameLoadEffectRegistryResources();), definition flagged.
  * func_8011FBA8/func_8011FC78/func_8011F82C are absent from
  * prototypes.h, local unspecified externs below.
  * D_8020A7D4/D_8020A7D8 header list start/end cast to
- * char* as in func_800C6ABC; no global is redeclared.
+ * char* as in gameLoadEffectChunk; no global is redeclared.
  *
  * Walks the 0x10-byte record list [D_8020A7D4,
  * D_8020A7D8) with a zeroed stack table of 3 x 103 s32
@@ -32,7 +32,7 @@ extern s32 func_8011FC78();
 extern s32 func_8011F82C();
 
 #ifdef NON_MATCHING
-void func_800C6C9C(void) {
+void gameLoadEffectRegistryResources(void) {
     s32 table[3][103];
     s32 mask = D_8012A084 != 0 ? 0x800 : 0x400;
     char *rec;
@@ -84,5 +84,5 @@ void func_800C6C9C(void) {
     }
 }
 #else
-#pragma GLOBAL_ASM("asm/nonmatchings/f313E0/func_800C6C9C.s")
+#pragma GLOBAL_ASM("asm/nonmatchings/f313E0/gameLoadEffectRegistryResources.s")
 #endif

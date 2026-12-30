@@ -38,7 +38,7 @@
  * loads id. Then func_800AFCA0(player, stream2, 0),
  * func_800B06C0(player, stream2, 0), func_800B085C,
  * gamePreparePlayerModel, func_800B03E4 and
- * func_800C683C on the player, s32 +0 = 0, D_801224C8
+ * gameInitEffectsForFighter on the player, s32 +0 = 0, D_801224C8
  * = 0.
  */
 
@@ -198,7 +198,7 @@ void func_800A2B58(void) {
     func_800B085C(player);
     gamePreparePlayerModel((Struct_D_8020836C *)player);
     func_800B03E4((Struct_801224C0 *)player);
-    func_800C683C(player);
+    gameInitEffectsForFighter(player);
     *(s32 *)player = 0;
     D_801224C8 = 0;
 }

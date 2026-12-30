@@ -372,7 +372,7 @@ void func_8009FD04_func_8009FD04(void) {
  * D_8013F5A0: 0xFF at +0..2 and +4..6, the three
  * D_8013F694 bytes at +8..0xA and +0xC..0xE, the three
  * signed D_8013F698 bytes at +0x10..0x12 (other bytes
- * untouched). Ends func_800C67E0(), gameClearSpriteQueue(),
+ * untouched). Ends gameClearEffectSystemPointers(), gameClearSpriteQueue(),
  * func_80098A80(func_800A05F8, 0), D_80123134 = 1,
  * gameAllocSpritePools(0xDAC, 0x64, 0).
  */
@@ -424,7 +424,7 @@ void func_800A0374(s32 idx) {
         pal[i + 0xC] = ((u8 *)&D_8013F694)[i];
         pal[i + 0x10] = ((s8 *)&D_8013F698)[i];
     }
-    func_800C67E0();
+    gameClearEffectSystemPointers();
     gameClearSpriteQueue();
     func_80098A80((s32)func_800A05F8, 0);
     D_80123134 = 1;

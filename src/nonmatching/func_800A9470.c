@@ -6,7 +6,7 @@
  * (no prototype in include/prototypes.h)
  *
  * Round/fighter reset-and-wait for fighter idx (records of 0x2D8
- * bytes at D_801224C0): calls gameResetScreenFadeAndRumble(idx), func_800C8BE8 and
+ * bytes at D_801224C0): calls gameResetScreenFadeAndRumble(idx), gameResetEffectState and
  * func_800A8830, zeroes the f32s at fighter+0x28/+0x20/+0x18 (the
  * latter two by copying +0x28, as in the asm), stores arg1 at
  * D_8020B784 + idx*0x45C, saves and sets -1 in the other fighter's
@@ -32,7 +32,7 @@ void func_800A9470(s32 idx, s16 arg1) {
     s32 saved;
     char *obj;
     gameResetScreenFadeAndRumble(idx);
-    func_800C8BE8();
+    gameResetEffectState();
     func_800A8830();
     *(f32 *)(fighter + 0x28) = 0.0f;
     *(f32 *)(fighter + 0x20) = *(f32 *)(fighter + 0x28);
