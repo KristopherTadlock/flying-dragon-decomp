@@ -26,7 +26,7 @@ void func_80100C00(s32 arg0) {
     f32 y;
     f32 z;
     func_800DC350_func_80100C00(arg0, arg0 ^ 1);
-    if ((D_8020AD64->unk2) != 0 && D_80208FA0 == 0) {
+    if ((D_8020AD64->unk2) != 0 && gameMatchPlaybackState == 0) {
         x = -(D_8020AD60->unk18);
         z = (D_8020AD60->unk10);
         if (x != 0.0f || z != 0.0f) {

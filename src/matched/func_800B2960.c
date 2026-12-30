@@ -6,7 +6,7 @@
 #include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
 
-void func_800B2960(void) {
-    D_80208FA0 = D_80209004 = 0;
-    D_80208FA4 = gameMalloc(0x3E84);
+void gameAllocMatchEventRing(void) {
+    gameMatchPlaybackState = gameMatchEventLogEnded = 0;
+    gameMatchEventRingBuffer = gameMalloc(0x3E84);
 }

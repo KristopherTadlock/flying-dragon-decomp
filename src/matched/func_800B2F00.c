@@ -7,27 +7,27 @@
 #include "globals.h"
 #include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
-char *func_800B2F00(int a) {
+char *gameAllocMatchEventRecord(int a) {
     char *p;
     char *q;
-    *(int *)(*((char**)&D_80208FB0)) = 0;
-    p = (*((char**)&D_80208FB0));
+    *(int *)(*((char**)&gameMatchEventRingWriteCursor)) = 0;
+    p = (*((char**)&gameMatchEventRingWriteCursor));
     q = p + a;
-    if (q >= (*((char**)&D_80208FAC))) {
-        if ((*((char**)&D_80208FA8)) >= p) {
-            (*((char**)&D_80208FA8)) = (*((char**)&D_80208FA4));
+    if (q >= (*((char**)&gameMatchEventRingEnd))) {
+        if ((*((char**)&gameMatchEventRingOldest)) >= p) {
+            (*((char**)&gameMatchEventRingOldest)) = (*((char**)&gameMatchEventRingBuffer));
         }
-        p = (*((char**)&D_80208FA4));
+        p = (*((char**)&gameMatchEventRingBuffer));
         q = p + a;
     }
-    while ((*((char**)&D_80208FA8)) >= p && q >= (*((char**)&D_80208FA8))) {
-        if ((*((char**)&D_80208FA8))[1] != 0) {
-            (*((char**)&D_80208FA8)) += (unsigned char)(*((char**)&D_80208FA8))[1];
+    while ((*((char**)&gameMatchEventRingOldest)) >= p && q >= (*((char**)&gameMatchEventRingOldest))) {
+        if ((*((char**)&gameMatchEventRingOldest))[1] != 0) {
+            (*((char**)&gameMatchEventRingOldest)) += (unsigned char)(*((char**)&gameMatchEventRingOldest))[1];
         } else {
-            (*((char**)&D_80208FA8)) = (*((char**)&D_80208FA4));
+            (*((char**)&gameMatchEventRingOldest)) = (*((char**)&gameMatchEventRingBuffer));
             break;
         }
     }
-    (*((char**)&D_80208FB0)) = q;
+    (*((char**)&gameMatchEventRingWriteCursor)) = q;
     return p;
 }

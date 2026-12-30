@@ -12,10 +12,10 @@
  * zero, else +0x15C/+0x160/+0x164. Then a fixed init
  * call sequence (gameUpdateStateChecksum, func_800C0258,
  * func_800C027C, func_800A985C, func_800C67E0,
- * func_800B2960, func_800A8830, func_800A19F4,
+ * gameAllocMatchEventRing, func_800A8830, func_800A19F4,
  * gameLoadPlayerModels(0), func_800C683C on
  * *D_801224C0 and *D_801224C0+0x2D8, func_80097880,
- * func_800B2998, func_800C8BE8, func_800A8830,
+ * gameResetMatchEventRing, func_800C8BE8, func_800A8830,
  * func_800CE274(0, byte D_8020AEA8+0xA4),
  * func_800CE274(1, byte D_8020AEA8+0x3A0),
  * func_800A8DA8), zeroes s16 D_8020AEA8+0x30A and
@@ -74,13 +74,13 @@ extern void func_800C0258(void);
 extern void func_800C027C(void);
 extern void func_800A985C(void);
 extern void func_800C67E0(void);
-extern void func_800B2960(void);
+extern void gameAllocMatchEventRing(void);
 extern void func_800A8830(void);
 extern void func_800A19F4(void);
 extern void gameLoadPlayerModels(s32);
 extern void func_800C683C(void *);
 extern void func_80097880(void);
-extern void func_800B2998(void);
+extern void gameResetMatchEventRing(void);
 extern void func_800C8BE8(void);
 extern void func_800CE274(s32, s32);
 extern void func_800A8DA8(void);
@@ -120,14 +120,14 @@ void func_800A6D28(void) {
     func_800C027C();
     func_800A985C();
     func_800C67E0();
-    func_800B2960();
+    gameAllocMatchEventRing();
     func_800A8830();
     func_800A19F4();
     gameLoadPlayerModels(0);
     func_800C683C((void *)D_801224C0);
     func_800C683C((void *)(D_801224C0 + 0x2D8));
     func_80097880();
-    func_800B2998();
+    gameResetMatchEventRing();
     func_800C8BE8();
     func_800A8830();
     func_800CE274(0, (u8)D_8020AEA8[0xA4]);

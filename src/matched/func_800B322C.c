@@ -16,10 +16,10 @@
 int func_800B322C(void) {
     unsigned char c;
     unsigned char d;
-    c = *(*((u8**)&D_80208FB4));
+    c = *(*((u8**)&gameMatchEventRingReadCursor));
     switch (c) {
     case 0:
-        func_800B2ED4((*((u8**)&D_80208FB4)), &c, &d);
+        gameReadMatchEventHeader((*((u8**)&gameMatchEventRingReadCursor)), &c, &d);
         func_800B3A0C(d);
         break;
     case 1:
@@ -30,7 +30,7 @@ int func_800B322C(void) {
         break;
     case 3:
         func_800B33E0();
-        c = func_800B2FC8((*((u8**)&D_80208FB4)));
+        c = func_800B2FC8((*((u8**)&gameMatchEventRingReadCursor)));
         break;
     case 4:
         func_800B3508();

@@ -3,7 +3,7 @@
 /* NON_MATCHING candidate (wave199 w4) -- NOT matched. Piece: src/f5984.c.
  * func_8009AD84, 1000B. Piece includes only common.h, so
  * all globals/callees are local externs (D_80122468 is s32
- * in globals.h, D_801696C8/D_122950 absent there).
+ * in globals.h, gameGfxPtr/D_122950 absent there).
  * Filled-circle vertex builder: centre (arg0, arg1),
  * radius (s16)arg2, colour bytes arg3-arg6. Radius 0 frees
  * D_80122468 if set, zeroes it and returns. Top row
@@ -17,7 +17,7 @@
  * first dy from min(radius - 1, radius + 0xF0 - arg1 -
  * radius) down to 0, then dy from 0 up to radius - 1,
  * at most 0xF1 rows total. Then gameSetupOrthoProjection
- * and display-list words through D_801696C8:
+ * and display-list words through gameGfxPtr:
  * {0x06000000, D_122950}, per 32 vertices a
  * {0x04000000 | ((chunk << 10) | ((chunk << 4) - 1)) &
  * 0xFFFF, vertex pointer} load, per vertex pair
@@ -27,7 +27,7 @@
 
 #ifdef NON_MATCHING
 extern char *D_80122468;
-extern s32 *D_801696C8;
+extern s32 *gameGfxPtr;
 extern char D_122950[];
 extern void gameFree(void *);
 extern void *gameMalloc(s32);
@@ -111,27 +111,27 @@ void func_8009AD84(s16 arg0, s16 arg1, s32 arg2, u8 arg3, u8 arg4,
         y--;
     }
     gameSetupOrthoProjection();
-    D_801696C8[0] = 0x06000000;
-    D_801696C8[1] = (s32)D_122950;
-    D_801696C8 += 2;
+    gameGfxPtr[0] = 0x06000000;
+    gameGfxPtr[1] = (s32)D_122950;
+    gameGfxPtr += 2;
     total = rows * 2;
     verts = D_80122468;
     for (i = 0; i < total; i += 2) {
         if ((i & 0x1F) == 0) {
             s32 chunk = total - i < 0x21 ? total - i : 0x20;
-            D_801696C8[0] =
+            gameGfxPtr[0] =
                 0x04000000 | (((chunk << 10) | ((chunk << 4) - 1)) & 0xFFFF);
-            D_801696C8[1] = (s32)verts;
-            D_801696C8 += 2;
+            gameGfxPtr[1] = (s32)verts;
+            gameGfxPtr += 2;
             verts += chunk * 16;
         }
-        D_801696C8[0] = 0xB5000000;
-        D_801696C8[1] = (((i * 2) & 0xFF) << 16) | (((i * 2 + 2) & 0xFF) << 8);
-        D_801696C8 += 2;
+        gameGfxPtr[0] = 0xB5000000;
+        gameGfxPtr[1] = (((i * 2) & 0xFF) << 16) | (((i * 2 + 2) & 0xFF) << 8);
+        gameGfxPtr += 2;
     }
-    D_801696C8[0] = 0xE7000000;
-    D_801696C8[1] = 0;
-    D_801696C8 += 2;
+    gameGfxPtr[0] = 0xE7000000;
+    gameGfxPtr[1] = 0;
+    gameGfxPtr += 2;
 }
 #else
 #pragma GLOBAL_ASM("asm/nonmatchings/f5984/func_8009AD84.s")

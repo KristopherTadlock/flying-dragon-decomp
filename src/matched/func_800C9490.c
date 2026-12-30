@@ -47,7 +47,7 @@ int func_800C9490(char *arg0, int arg1, int arg2, int arg3, int arg4) {
     if (func_800C9FE8(arg0) == 0 || ((*((u16*)((char*)(arg0)))) & 0x5000) != 0) {
         (*((u16*)((char*)(v1)+0x14))) = 0xFFFF;
         (*((u16*)((char*)(arg0)))) |= 0x1000;
-        if (D_80208FA0 == 0) {
+        if (gameMatchPlaybackState == 0) {
             func_800B3A40((*((u16*)((char*)(arg0)))), (*((u16*)((char*)(v1)+0x16))), 0, 0, 0, 0, 0, 0.0f, 0, 0);
         }
         return 0;

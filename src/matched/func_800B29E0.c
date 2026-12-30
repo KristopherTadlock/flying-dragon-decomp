@@ -10,9 +10,9 @@
 
 void func_800B29E0(Struct_801224C0 *arg0, s32 arg1, s32 arg2) {
     char *p;
-    if (D_80209004 == 0) {
-        p = func_800B2F00(0x14, arg1, arg2, arg0);
-        func_800B2EA8(p, 1, 0x14);
+    if (gameMatchEventLogEnded == 0) {
+        p = gameAllocMatchEventRecord(0x14, arg1, arg2, arg0);
+        gameWriteMatchEventHeader(p, 1, 0x14);
         (*((u8*)((char*)(p)+0x8))) = ((u32)arg0 - (u32)D_801224C0) / 0x2D8;
         (*((s16*)((char*)(p)+0xA))) = (arg0->unk8);
         (*((f32*)((char*)(p)+0x10))) = D_8013FCEC;

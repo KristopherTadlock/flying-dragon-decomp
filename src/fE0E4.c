@@ -30,7 +30,7 @@ int func_800A3508(void) {
 /* NON_MATCHING candidate (wave199 w4) -- NOT matched. Piece: src/fE0E4.c.
  * func_800A3A24, 1056B. No prototype in prototypes.h;
  * D_8013FB88 absent from globals.h, local extern;
- * D_8013F86C is s32 in globals.h, cast to f32*;
+ * gamePerspectiveFovy is s32 in globals.h, cast to f32*;
  * D_8016B470 struct pointer cast to char*. No calls.
  * Command-stream parser over the u16 cursor D_8016B434,
  * command word D_8016B438. Bit 0x800 clear: type =
@@ -48,8 +48,8 @@ int func_800A3508(void) {
  * the high/low bytes of the next two u16, and clears
  * D_8013FB88 when the first two are equal; 1 sets
  * D_8013FB88 = 2 and reads D_8013FB70/D_8013FB74; 2
- * reads three u16 as floats into D_8013F86C/D_8013F870/
- * D_8013F874, substituting 33.0f/20.0f/2000.0f when a
+ * reads three u16 as floats into gamePerspectiveFovy/gamePerspectiveNear/
+ * gamePerspectiveFar, substituting 33.0f/20.0f/2000.0f when a
  * value is zero.
  */
 
@@ -122,11 +122,11 @@ void func_800A3A24(void) {
         D_8013FB74 = *D_8016B434++;
     } else if (type == 2) {
         v = (f32)*D_8016B434++;
-        *(f32 *)&D_8013F86C = v > 0.0f ? v : 33.0f;
+        *(f32 *)&gamePerspectiveFovy = v > 0.0f ? v : 33.0f;
         v = (f32)*D_8016B434++;
-        D_8013F870 = v > 0.0f ? v : 20.0f;
+        gamePerspectiveNear = v > 0.0f ? v : 20.0f;
         v = (f32)*D_8016B434++;
-        D_8013F874 = v > 0.0f ? v : 2000.0f;
+        gamePerspectiveFar = v > 0.0f ? v : 2000.0f;
     }
 }
 #else

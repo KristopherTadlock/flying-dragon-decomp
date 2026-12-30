@@ -6,7 +6,7 @@ void guLookAtHiliteF_func_80102F5C(void*, void*, f32, f32, f32, f32, f32, f32, f
 s32 guMtxF2L_func_80102F5C(f32 (*)[4],char*);
 
 /* NON_MATCHING candidate (wave199 w4) -- NOT matched. Piece: src/f6D750.c.
- * guLookAtHiliteF (func_80102B50), 1036B. Canonical
+ * guLookAtHiliteF (guLookAtHiliteF), 1036B. Canonical
  * libultra look-at/hilite builder (docs/
  * libultra-identification.md: confident).
  * guMtxIdentF(mf) first. look = -(at - eye) normalized

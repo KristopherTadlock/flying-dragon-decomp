@@ -11,9 +11,9 @@
 
 void func_800B2BD0(Struct_801224C0 *arg0) {
     Struct_801224C0 *p;
-    if (D_80209004 == 0) {
-        p = func_800B2F00(0xC);
-        func_800B2EA8(p, 4, 0xC);
+    if (gameMatchEventLogEnded == 0) {
+        p = gameAllocMatchEventRecord(0xC);
+        gameWriteMatchEventHeader(p, 4, 0xC);
         (*((u8*)&(p->unk8))) = ((unsigned int)arg0 - (unsigned int)D_801224C0) / 0x2D8;
     }
 }

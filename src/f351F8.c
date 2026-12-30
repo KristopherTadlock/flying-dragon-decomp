@@ -5,7 +5,7 @@
  * common.h, so all globals/callees are local externs with
  * header types (D_8020AD5C/D_801224C0 are struct pointers
  * in globals.h; D_8012E4BC is absent there). Returns when
- * D_80208FA0 is nonzero, word obj+0x138 is zero (obj =
+ * gameMatchPlaybackState is nonzero, word obj+0x138 is zero (obj =
  * D_8020AD5C) or D_8020AD40 is nonzero. Clears bit
  * 0x20000 of word obj+0x104, then by mode = word obj+0x13C
  * (jump table jtbl_80135CD0, modes >= 8 do nothing):
@@ -28,7 +28,7 @@
  */
 
 #ifdef NON_MATCHING
-extern s32 D_80208FA0;
+extern s32 gameMatchPlaybackState;
 extern char *D_8020AD5C;
 extern char *D_801224C0;
 extern s32 D_8020AD40;
@@ -49,7 +49,7 @@ void func_800CA5F8(void) {
     s32 id;
     s32 flag;
 
-    if (D_80208FA0 != 0 || *(s32 *)(obj + 0x138) == 0) {
+    if (gameMatchPlaybackState != 0 || *(s32 *)(obj + 0x138) == 0) {
         return;
     }
     other = D_801224C0 != obj ? 1 : 0;

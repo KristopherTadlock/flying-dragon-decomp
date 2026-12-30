@@ -12,9 +12,9 @@ void func_800B2A68(void) {
     char *o;
     Struct_801224C0 *p;
     Struct_801224C0 *q;
-    if (D_80209004 == 0) {
-        o = func_800B2F00(0x44);
-        func_800B2EA8(o, 3, 0x44);
+    if (gameMatchEventLogEnded == 0) {
+        o = gameAllocMatchEventRecord(0x44);
+        gameWriteMatchEventHeader(o, 3, 0x44);
         p = D_801224C0; q = D_801224C0 + 1; (*((s16*)((char*)(o)+0x18))) = 0;
         if ((p->unk27C) != 0) {
             (*((s16*)((char*)(o)+0x18))) |= 1;

@@ -239,17 +239,17 @@ void func_800B21DC(char*,s32,s32,s32,s32,s32,s32,s32);  /* wave180w3 v2: definit
 void func_800B223C(Struct_801224C0*);  /* wave180w3 v2: modal-literal(converted decls x1); was void(void*) */
 void func_800B25BC(char*,s32,s32,s32);  /* wave181w1 v8: definition-literal (tranche-10 definition) */
 void gameLoadModelChunks(char*,s32);  /* wave180w3 v2: definition-literal(converted); was void(void*,s32) */
-void func_800B2960(void);                                       /* definition, 0 protos (0 unspecified); */
-void func_800B2998(void);                                       /* definition, 0 protos (0 unspecified); */
+void gameAllocMatchEventRing(void);                                       /* definition, 0 protos (0 unspecified); */
+void gameResetMatchEventRing(void);                                       /* definition, 0 protos (0 unspecified); */
 void func_800B29E0(Struct_801224C0*,s32,s32);  /* wave180w3 v2: definition-literal(converted); was void(void*,s32,s32) */
 void func_800B2A68(void);                                       /* definition, 1 protos (1 unspecified); */
 void func_800B2B80(Struct_801224C0*);  /* wave180w3 v2: definition-literal(converted); was void(void*) */
 void func_800B2BD0(Struct_801224C0*);  /* wave180w3 v2: definition-literal(converted); was void(void*) */
 void func_800B2C3C(void);                                       /* definition, 0 protos (0 unspecified); */
 void func_800B2C98(void);                                       /* definition, 0 protos (0 unspecified); */
-void func_800B2EA8(char*,char,char);  /* wave180w3 v2: definition-literal(converted); was void(void*,char,char) */
-void func_800B2ED4(char*,u8*,u8*);  /* wave180w3 v2: definition-literal(converted); was void(void*,u8*,u8*) */
-char* func_800B2F00(); /* wave180w3 v5: unspecified - dead-arg caller(s) x1 in converted set; was char* func_800B2F00(s32); */
+void gameWriteMatchEventHeader(char*,char,char);  /* wave180w3 v2: definition-literal(converted); was void(void*,char,char) */
+void gameReadMatchEventHeader(char*,u8*,u8*);  /* wave180w3 v2: definition-literal(converted); was void(void*,u8*,u8*) */
+char* gameAllocMatchEventRecord(); /* wave180w3 v5: unspecified - dead-arg caller(s) x1 in converted set; was char* gameAllocMatchEventRecord(s32); */
 u8 func_800B2FC8();  /* wave181w1 v8: unspecified - missing-arg caller func_800B322C (1<2) */
 void func_800B31B4(void);                                       /* definition, 0 protos (0 unspecified); */
 s32 func_800B322C(void);                                        /* definition, 1 protos (1 unspecified); */

@@ -13,5 +13,5 @@ void func_800B37E4(void) {
     (D_801224C0->unk2C3) = (*((u8*)((char*)(D_801224C0)+0x59B)));
     (*((u8*)((char*)(D_801224C0)+0x591))) = 0;
     (D_801224C0->unk2B9) = (*((u8*)((char*)(D_801224C0)+0x591)));
-    D_80208FA0 = 0;
+    gameMatchPlaybackState = 0;
 }

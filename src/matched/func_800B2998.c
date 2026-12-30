@@ -5,9 +5,9 @@
 #include "globals.h"
 #include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
-void func_800B2998(void) {
-    D_80208FA0 = D_80209004 = 0;
-    D_80208FA8 = D_80208FB0 = D_80208FA4;
-    D_80208FAC = D_80208FA8 + 0x3E80;
-    *(int *)D_80208FA8 = 0;
+void gameResetMatchEventRing(void) {
+    gameMatchPlaybackState = gameMatchEventLogEnded = 0;
+    gameMatchEventRingOldest = gameMatchEventRingWriteCursor = gameMatchEventRingBuffer;
+    gameMatchEventRingEnd = gameMatchEventRingOldest + 0x3E80;
+    *(int *)gameMatchEventRingOldest = 0;
 }

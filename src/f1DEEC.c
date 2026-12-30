@@ -10,18 +10,18 @@ void func_800B085C_func_800B32EC(char*);
 void func_800B0E40_func_800B32EC(char*);
 void gamePreparePlayerModel_func_800B32EC(Struct_D_8020836C*);
 void func_800B1184_func_800B32EC(Struct_801224C0*);
-void func_800B2ED4_func_800B32EC(char*,u8*,u8*);
+void gameReadMatchEventHeader_func_800B32EC(char*,u8*,u8*);
 void func_800B3A0C_func_800B33E0(s32);
-void func_800B2ED4_func_800B33E0(char*,u8*,u8*);
+void gameReadMatchEventHeader_func_800B33E0(char*,u8*,u8*);
 void func_800B3A0C_func_800B3508(s32);
-void func_800B2ED4_func_800B3508(char*,u8*,u8*);
+void gameReadMatchEventHeader_func_800B3508(char*,u8*,u8*);
 s32 func_800B035C_func_800B3844(char*);
 void func_800B03E4_func_800B3844(Struct_801224C0*);
 void func_800B0E40_func_800B3844(char*);
 void func_800B1004_func_800B3844(char*);
 void func_800B1184_func_800B3844(Struct_801224C0*);
-void func_800B2EA8_func_800B3A40(char*,char,char);
-char* func_800B2F00_func_800B3A40();
+void gameWriteMatchEventHeader_func_800B3A40(char*,char,char);
+char* gameAllocMatchEventRecord_func_800B3A40();
 
 /* Converted wave172 w1 tranche 2: local typedefs/externs replaced by
    shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
@@ -35,8 +35,8 @@ void func_800B32EC(void) {
     u8 sp2A;
     Struct_D_80208FB4 *p;
     Struct_801224C0 *q;
-    p = D_80208FB4;
-    func_800B2ED4_func_800B32EC(p, &sp2B, &sp2A);
+    p = gameMatchEventRingReadCursor;
+    gameReadMatchEventHeader_func_800B32EC(p, &sp2B, &sp2A);
     v = p->unk8;
     if (v != 0) {
         flag = 2;
@@ -70,8 +70,8 @@ void func_800B33E0(void) {
     u8 x;
     u8 y;
     Struct_D_80208FB4 *p;
-    p = D_80208FB4;
-    func_800B2ED4_func_800B33E0(p, &x, &y);
+    p = gameMatchEventRingReadCursor;
+    gameReadMatchEventHeader_func_800B33E0(p, &x, &y);
     r = D_801224C0 + 1;
     q = D_801224C0;
     (*((f32*)((char*)(q)+0x24))) = 0.0f;
@@ -114,8 +114,8 @@ void func_800B3508(void) {
     u8 x;
     u8 y;
     Struct_D_80208FB4 *p;
-    p = D_80208FB4;
-    func_800B2ED4_func_800B3508(p, &x, &y);
+    p = gameMatchEventRingReadCursor;
+    gameReadMatchEventHeader_func_800B3508(p, &x, &y);
     q = &D_801224C0[p->unk8];
     q->unk2C3 = 2;
     func_800B3A0C_func_800B3508(y);
@@ -126,12 +126,12 @@ void func_800B3508(void) {
  *
  * Game code, no canonical name; semantics read from the asm.
  * s32 func_800B3578(void)  (include/prototypes.h has it
- * unspecified; D_80208FB4 is a struct pointer and D_8020904C an
+ * unspecified; gameMatchEventRingReadCursor is a struct pointer and gameMatchPlaybackFrame an
  * s32 in include/globals.h, both cast to the asm's word view.)
  *
  * Poll loop: calls func_800B322C until it returns nonzero
- * (returned as-is) or the unsigned counter D_8020904C falls
- * below the word at (*D_80208FB4)+4, in which case it returns
+ * (returned as-is) or the unsigned counter gameMatchPlaybackFrame falls
+ * below the word at (*gameMatchEventRingReadCursor)+4, in which case it returns
  * 0. Both globals are re-read on every iteration, as in the asm.
  */
 
@@ -145,7 +145,7 @@ s32 func_800B3578(void) {
         if (result != 0) {
             return result;
         }
-        if ((u32)D_8020904C < (u32)((s32 *)D_80208FB4)[1]) {
+        if ((u32)gameMatchPlaybackFrame < (u32)((s32 *)gameMatchEventRingReadCursor)[1]) {
             return 0;
         }
     }
@@ -185,32 +185,32 @@ s32 func_800B35FC_func_800B35FC(s32 arg) {
     (D_801224C0->unk2B9) = (*((u8*)((char*)(D_801224C0)+0x591)));
     func_800AFB10_func_800B35FC(0, &D_801224C0, ~0x20000000);
     D_80208FB8 = 0;
-    D_80208FA0 = 1;
-    (*((s32*)&D_80208FB4)) = D_80208FA8;
+    gameMatchPlaybackState = 1;
+    (*((s32*)&gameMatchEventRingReadCursor)) = gameMatchEventRingOldest;
     ret = func_800B322C_func_800B35FC();
     if (ret == 0) {
         for (;;) {
-            D_8020904C = D_8020904C + 1;
+            gameMatchPlaybackFrame = gameMatchPlaybackFrame + 1;
             D_801224A4 &= -0x100;
             ret = func_800B3578_func_800B35FC();
             if (ret != 0) {
                 break;
             }
-            if (D_8020904C + 2 >= arg && D_80208FB8 == 3) {
+            if (gameMatchPlaybackFrame + 2 >= arg && D_80208FB8 == 3) {
                 D_80209048 = 0;
             }
             func_800B3844_func_800B35FC(1);
             func_80097A98_func_800B35FC();
             func_800C7D1C_func_800B35FC();
             func_800FFA98_func_800B35FC();
-            if (D_80208FB8 == 3 && D_8020904C >= arg) {
+            if (D_80208FB8 == 3 && gameMatchPlaybackFrame >= arg) {
                 break;
             }
         }
     }
     osSetThreadPri_func_800B35FC(0, 5);
     D_80209048 = 0;
-    D_80208FA0 = 2;
+    gameMatchPlaybackState = 2;
     return ret;
 }
 
@@ -225,7 +225,7 @@ void func_800B37E4(void) {
     (D_801224C0->unk2C3) = (*((u8*)((char*)(D_801224C0)+0x59B)));
     (*((u8*)((char*)(D_801224C0)+0x591))) = 0;
     (D_801224C0->unk2B9) = (*((u8*)((char*)(D_801224C0)+0x591)));
-    D_80208FA0 = 0;
+    gameMatchPlaybackState = 0;
 }
 
 /* Converted wave174 w1 tranche 4: local typedefs/externs replaced by
@@ -290,9 +290,9 @@ void func_800B3844(int arg0) {
    local view this function was matched with. */
 
 void func_800B3A0C(int a0) {
-    (*((char**)&D_80208FB4)) += a0;
-    if (((char*)D_80208FB4)[1] == 0) {
-        (*((char**)&D_80208FB4)) = (*((char**)&D_80208FA4));
+    (*((char**)&gameMatchEventRingReadCursor)) += a0;
+    if (((char*)gameMatchEventRingReadCursor)[1] == 0) {
+        (*((char**)&gameMatchEventRingReadCursor)) = (*((char**)&gameMatchEventRingBuffer));
     }
 }
 
@@ -304,8 +304,8 @@ void func_800B3A0C(int a0) {
 
 void func_800B3A40(unsigned short arg0, unsigned short arg1, unsigned short arg2, char *arg3, int arg4, int arg5, int arg6, float arg7, int arg8, int arg9) {
     char *p;
-    p = func_800B2F00_func_800B3A40(0x3C);
-    func_800B2EA8_func_800B3A40(p, 2, 0x3C);
+    p = gameAllocMatchEventRecord_func_800B3A40(0x3C);
+    gameWriteMatchEventHeader_func_800B3A40(p, 2, 0x3C);
     (*((u16*)((char*)(p)+0x8))) = arg0;
     (*((u16*)((char*)(p)+0xA))) = arg1;
     (*((u16*)((char*)(p)+0xC))) = arg2;
@@ -334,24 +334,24 @@ void func_800B3A40(unsigned short arg0, unsigned short arg1, unsigned short arg2
  * the asm returns func_800B3A0C's v0, but that callee's header
  * prototype is void, so the clean C calls it and returns 0 --
  * the passthrough is not representable against the header.
- * D_80208FB4 and D_8020A7E0 are header struct pointers, cast
+ * gameMatchEventRingReadCursor and D_8020A7E0 are header struct pointers, cast
  * to char* at the use site. The asm loop over the 14 entries
  * is unrolled 4x with a 2-entry prologue; clean C is rolled.)
  *
- * rec is D_80208FB4+8. If bit 0x8000 of the u16 at rec+0 is
+ * rec is gameMatchEventRingReadCursor+8. If bit 0x8000 of the u16 at rec+0 is
  * set, each of the 14 entries (stride 0x2C) at D_8020A7E0
  * whose u16 at +0x14 is not 0xFFFF and whose u16 at +0x16
  * equals the u16 at rec+2 gets that flags word stored through
  * the u16 pointer at entry+0. Otherwise func_800C7280 is
  * called with the rec fields (u16s at +0/+2/+4, words at
  * +8/+0x1C/+0x20/+0x24, f32 at +0x28, words at +0x2C/+0x30).
- * Either way func_800B2ED4(D_80208FB4, &hi, &lo) fills two
+ * Either way gameReadMatchEventHeader(gameMatchEventRingReadCursor, &hi, &lo) fills two
  * stack bytes and func_800B3A0C(lo) is called.
  */
 
 #ifdef NON_MATCHING
 s32 func_800B3B04(void) {
-    char *rec = (char *)D_80208FB4 + 8;
+    char *rec = (char *)gameMatchEventRingReadCursor + 8;
     u16 flags = *(u16 *)rec;
     u8 hi;
     u8 lo;
@@ -372,7 +372,7 @@ s32 func_800B3B04(void) {
                       *(f32 *)(rec + 0x28), *(s32 *)(rec + 0x2C),
                       *(s32 *)(rec + 0x30));
     }
-    func_800B2ED4((char *)D_80208FB4, &hi, &lo);
+    gameReadMatchEventHeader((char *)gameMatchEventRingReadCursor, &hi, &lo);
     func_800B3A0C(lo);
     return 0;
 }

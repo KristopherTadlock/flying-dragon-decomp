@@ -6,7 +6,7 @@
 #include "globals.h"
 #include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
-void func_800B2EA8(char *arg0, char arg1, char arg2) {
+void gameWriteMatchEventHeader(char *arg0, char arg1, char arg2) {
     (*((char*)((char*)(arg0)))) = arg1;
     (*((char*)((char*)(arg0)+0x1))) = arg2;
     (*((s16*)((char*)(arg0)+0x2))) = D_8020C050;

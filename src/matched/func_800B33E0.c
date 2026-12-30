@@ -15,8 +15,8 @@ void func_800B33E0(void) {
     u8 x;
     u8 y;
     Struct_D_80208FB4 *p;
-    p = D_80208FB4;
-    func_800B2ED4(p, &x, &y);
+    p = gameMatchEventRingReadCursor;
+    gameReadMatchEventHeader(p, &x, &y);
     r = D_801224C0 + 1;
     q = D_801224C0;
     (*((f32*)((char*)(q)+0x24))) = 0.0f;

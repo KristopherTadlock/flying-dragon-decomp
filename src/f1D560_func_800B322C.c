@@ -2,7 +2,7 @@
 #include "structs.h"
 #include "globals.h"
 #include "prototypes.h"
-void func_800B2ED4_func_800B322C(char*,u8*,u8*);
+void gameReadMatchEventHeader_func_800B322C(char*,u8*,u8*);
 u8 func_800B2FC8_func_800B322C();
 void func_800B32EC_func_800B322C(void);
 void func_800B33E0_func_800B322C(void);
@@ -24,10 +24,10 @@ s32 func_800B3B04_func_800B322C();
 int func_800B322C(void) {
     unsigned char c;
     unsigned char d;
-    c = *(*((u8**)&D_80208FB4));
+    c = *(*((u8**)&gameMatchEventRingReadCursor));
     switch (c) {
     case 0:
-        func_800B2ED4_func_800B322C((*((u8**)&D_80208FB4)), &c, &d);
+        gameReadMatchEventHeader_func_800B322C((*((u8**)&gameMatchEventRingReadCursor)), &c, &d);
         func_800B3A0C_func_800B322C(d);
         break;
     case 1:
@@ -38,7 +38,7 @@ int func_800B322C(void) {
         break;
     case 3:
         func_800B33E0_func_800B322C();
-        c = func_800B2FC8_func_800B322C((*((u8**)&D_80208FB4)));
+        c = func_800B2FC8_func_800B322C((*((u8**)&gameMatchEventRingReadCursor)));
         break;
     case 4:
         func_800B3508_func_800B322C();

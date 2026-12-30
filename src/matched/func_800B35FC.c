@@ -32,31 +32,31 @@ s32 func_800B35FC(s32 arg) {
     (D_801224C0->unk2B9) = (*((u8*)((char*)(D_801224C0)+0x591)));
     func_800AFB10(0, &D_801224C0, ~0x20000000);
     D_80208FB8 = 0;
-    D_80208FA0 = 1;
-    (*((s32*)&D_80208FB4)) = D_80208FA8;
+    gameMatchPlaybackState = 1;
+    (*((s32*)&gameMatchEventRingReadCursor)) = gameMatchEventRingOldest;
     ret = func_800B322C();
     if (ret == 0) {
         for (;;) {
-            D_8020904C = D_8020904C + 1;
+            gameMatchPlaybackFrame = gameMatchPlaybackFrame + 1;
             D_801224A4 &= -0x100;
             ret = func_800B3578();
             if (ret != 0) {
                 break;
             }
-            if (D_8020904C + 2 >= arg && D_80208FB8 == 3) {
+            if (gameMatchPlaybackFrame + 2 >= arg && D_80208FB8 == 3) {
                 D_80209048 = 0;
             }
             func_800B3844(1);
             func_80097A98();
             func_800C7D1C();
             func_800FFA98();
-            if (D_80208FB8 == 3 && D_8020904C >= arg) {
+            if (D_80208FB8 == 3 && gameMatchPlaybackFrame >= arg) {
                 break;
             }
         }
     }
     osSetThreadPri(0, 5);
     D_80209048 = 0;
-    D_80208FA0 = 2;
+    gameMatchPlaybackState = 2;
     return ret;
 }

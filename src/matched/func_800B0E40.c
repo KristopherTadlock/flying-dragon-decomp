@@ -27,7 +27,7 @@ void func_800B0E40(char *a) {
     }
     (*((s32*)((char*)(a)+0x104))) &= ~0x1000;
     if ((*((s32*)((char*)(a)+0x1D0))) != 0) {
-        if (D_80208FA0 == 0) {
+        if (gameMatchPlaybackState == 0) {
             old = (*((f32*)((char*)(a)+0x1C4)));
             (*((f32*)((char*)(a)+0x1B8))) += (*((f32*)((char*)(a)+0x1A0)));
             (*((f32*)((char*)(a)+0x1BC))) += (*((f32*)((char*)(a)+0x1A4)));
@@ -41,7 +41,7 @@ void func_800B0E40(char *a) {
         }
         (*((f32*)((char*)(a)+0x2B0))) = (*((f32*)((char*)(a)+0x1BC)));
     } else {
-        if (D_80208FA0 == 0) {
+        if (gameMatchPlaybackState == 0) {
             old = (*((f32*)((char*)(a)+0x100)));
             (*((f32*)((char*)(a)+0x18))) += (*((f32*)((char*)(a)+0x1A0)));
             (*((f32*)((char*)(a)+0x1C))) += (*((f32*)((char*)(a)+0x1A4)));

@@ -20,7 +20,7 @@ void func_800B03E4(Struct_801224C0 *arg0) {
     Struct_801224C0 *p;
     oz = 0.0f;
     ox = 0.0f;
-    if (D_80208FA0 == 0) {
+    if (gameMatchPlaybackState == 0) {
         ox = (arg0->unk1B8);
         z = (arg0->unk1BC);
         oz = (arg0->unk1C0);

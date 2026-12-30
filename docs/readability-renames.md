@@ -1068,3 +1068,68 @@ clean, and `make verify` byte-identical ROM
 (SHA-1 5472fe1dcaaacaecba8d1bed8eab4a2146e58665). Combined
 unchanged 1459/1884 C-matched (77.4%), 419348/864948 bytes
 (48.5%) + 39 asm-documented + 148 NON_MATCHING.
+
+## Wave200 tranche 16
+
+5 more functions and 8 globals renamed, same mechanism as
+wave184-199 (`docs/renames.json` is the map, now 416 functions +
+145 globals; inventory/registries/piece filenames keep address
+names). All names are descriptive `game*` names, not claimed
+original. Every name below is proven by the matched body or its
+matched callers; no tentative names this tranche. Selection:
+the match-event ring buffer whose writers record fighter-state
+records during a match and whose reader (`func_800B322C`)
+dispatches them back into the fighter records during playback.
+
+Functions: `func_800B2960` -> `gameAllocMatchEventRing`
+(zeroes the playback state and log-ended flag, then
+`gameMalloc`s the 0x3E84-byte ring buffer),
+`func_800B2998` -> `gameResetMatchEventRing` (zeroes the same
+two flags, points the oldest/write cursors at the buffer base,
+sets the end to base + 0x3E80 and zeroes the first record word),
+`func_800B2EA8` -> `gameWriteMatchEventHeader` (writes the
+record header: type byte +0, size byte +1, `D_8020C050` s16
++2, `gameFrameCount` +4; every writer calls it right after
+allocating a record), `func_800B2ED4` ->
+`gameReadMatchEventHeader` (the inverse: type/size out through
+the two byte pointers, restores `D_8020C050` and the playback
+frame from +2/+4; every record handler calls it first),
+`func_800B2F00` -> `gameAllocMatchEventRecord` (ring-allocates
+a record of the given size at the write cursor, wrapping to
+the buffer base at the end and advancing the oldest cursor
+past any records it overwrites).
+
+Globals: `D_80208FA4` -> `gameMatchEventRingBuffer` (the
+0x3E84-byte allocation), `D_80208FA8` ->
+`gameMatchEventRingOldest` (oldest live record; playback
+starts reading there), `D_80208FAC` -> `gameMatchEventRingEnd`
+(base + 0x3E80), `D_80208FB0` -> `gameMatchEventRingWriteCursor`,
+`D_80208FB4` -> `gameMatchEventRingReadCursor` (the record
+`func_800B322C` dispatches on), `D_80209004` ->
+`gameMatchEventLogEnded` (set by `func_800B2C3C` after it
+writes the type-0x63 end record; every writer gates on it
+being zero), `D_80208FA0` -> `gameMatchPlaybackState` (0 =
+normal play, set to 1 by the playback driver `func_800B35FC`
+while it dispatches records and to 2 when it returns; normal
+fighter updates gate on 0), `D_8020904C` ->
+`gameMatchPlaybackFrame` (restored from each record header by
+`gameReadMatchEventHeader`, incremented and compared against
+the playback length by `func_800B35FC`).
+
+Left alone: `D_8020C050` (the s16 saved/restored in every
+record header; exact meaning unproven), `func_800B3A0C`
+(advances the read cursor by the record size, wrapping to the
+base on a zero size byte; left for a later tranche with the
+record handlers), the record-handler/writer functions
+`func_800B29E0`/`func_800B2A68`/`func_800B2BD0`/
+`func_800B2C3C`/`func_800B322C`/`func_800B32EC`/
+`func_800B33E0`/`func_800B3508` (record types 1-4 and 0x63
+identified mechanically, but each handler's exact role is not
+yet proven individually), `D_80208FB8`/`D_80208FBC` (playback
+flags / end frame stamp, exact meanings unproven).
+
+Verification (wave200): gen_src regenerated, `make split`
+clean, and `make verify` byte-identical ROM
+(SHA-1 5472fe1dcaaacaecba8d1bed8eab4a2146e58665). Combined
+unchanged 1459/1884 C-matched (77.4%), 419348/864948 bytes
+(48.5%) + 39 asm-documented + 158 NON_MATCHING.

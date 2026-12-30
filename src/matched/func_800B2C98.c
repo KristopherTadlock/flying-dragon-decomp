@@ -53,7 +53,7 @@ void func_800B2C98(void) {
             while (1) {
                 D_801224A4 &= ~0xFF;
                 gameWaitFrameCounterChange(1);
-                D_8020904C += 1;
+                gameMatchPlaybackFrame += 1;
                 if (func_800B3578() != 0) {
                     break;
                 }

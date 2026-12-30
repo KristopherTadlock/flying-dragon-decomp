@@ -280,7 +280,7 @@ int func_800C9490_func_800C9490(char *arg0, int arg1, int arg2, int arg3, int ar
     if (func_800C9FE8_func_800C9490(arg0) == 0 || ((*((u16*)((char*)(arg0)))) & 0x5000) != 0) {
         (*((u16*)((char*)(v1)+0x14))) = 0xFFFF;
         (*((u16*)((char*)(arg0)))) |= 0x1000;
-        if (D_80208FA0 == 0) {
+        if (gameMatchPlaybackState == 0) {
             func_800B3A40_func_800C9490((*((u16*)((char*)(arg0)))), (*((u16*)((char*)(v1)+0x16))), 0, 0, 0, 0, 0, 0.0f, 0, 0);
         }
         return 0;
@@ -297,7 +297,7 @@ int func_800C9654(char *a0) {
     if (((*((u16*)((char*)(a0)))) & 0x4000) || (*((u8*)((char*)((*((char**)((char*)(a0)+0x70))))+0x2C1))) != 0) {
     (*((u16*)((char*)((*((char**)((char*)(a0)+0x74))))+0x14))) = 0xFFFF;
     (*((u16*)((char*)(a0)))) |= 0x4000;
-    if (D_80208FA0 == 0) {
+    if (gameMatchPlaybackState == 0) {
         func_800B3A40_func_800C9654((*((u16*)((char*)(a0)))), (*((u16*)((char*)((*((char**)((char*)(a0)+0x74))))+0x16))), 0, 0, 0, 0, 0, 0.0f, 0, 0);
     }
         return 0;
@@ -328,7 +328,7 @@ s32 func_800C9730(char *arg0, s32 arg1) {
     if (func_800C9FE8(arg0, arg1) == 0 || ((*((u16*)((char*)(arg0)))) & 0x5000) != 0) {
         (*((u16*)((char*)(arg0)))) |= 0x1000;
         (*((u16*)((char*)((*((char**)((char*)(arg0)+0x74))))+0x14))) = 0xFFFF;
-        if (D_80208FA0 == 0)
+        if (gameMatchPlaybackState == 0)
             func_800B3A40_func_800C9730((*((u16*)((char*)(arg0)))), (*((u16*)((char*)((*((char**)((char*)(arg0)+0x74))))+0x16))), 0, 0, 0, 0, 0, 0.0f, 0, 0);
         return 0;
     }
@@ -486,7 +486,7 @@ s32 func_800C9AE8(char*arg0){
   (*((s32*)((char*)(arg0)+0xC)))=0;
   (*((u16*)((char*)(arg0))))|=0x5000;
   if((*((u8*)((char*)(arg0)+0x5C)))==0){
-   if(D_80208FA0==0) func_800B3A40_func_800C9AE8((*((u16*)((char*)(arg0)))),(*((u16*)((char*)((*((char**)((char*)(arg0)+0x74))))+0x16))),0,0,0,0,0,0.0f,0,0);
+   if(gameMatchPlaybackState==0) func_800B3A40_func_800C9AE8((*((u16*)((char*)(arg0)))),(*((u16*)((char*)((*((char**)((char*)(arg0)+0x74))))+0x16))),0,0,0,0,0,0.0f,0,0);
    gamePlaySound_func_800C9AE8(0x81); gamePlaySound_func_800C9AE8(0x90); gamePlaySound_func_800C9AE8(0x96);
   }
   if((*((u8*)((char*)(arg0)+0x5E)))==0){

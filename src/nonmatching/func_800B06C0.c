@@ -3,7 +3,7 @@
  *
  * Game code, no canonical name; semantics read from the asm.
  * void func_800B06C0(void *obj, s32 index, s32 arg2)
- * (matches include/prototypes.h. D_8012A084/D_80208FA0 are
+ * (matches include/prototypes.h. D_8012A084/gameMatchPlaybackState are
  * s32 in include/globals.h.)
  *
  * Entry table is the pointer at obj+0x180, 8-byte entries
@@ -14,7 +14,7 @@
  * low s16 of the packed word at obj+0x188. Returns.
  * Else: stores index at obj+0x17C (even when index < 0, which
  * then returns), arg2 at obj+0x190, 0 at obj+0x194. If the
- * word at obj+0x1D0 is 1 and D_80208FA0 == 0, adds the float
+ * word at obj+0x1D0 is 1 and gameMatchPlaybackState == 0, adds the float
  * triple at obj+0x1B8 to the one at obj+0x18, adds the float
  * at obj+0x1C4 to the one at obj+0x100, and copies the new
  * obj+0x1C float to obj+0x2B0. Sets the word at obj+0x184 to
@@ -51,7 +51,7 @@ void func_800B06C0(void *obj, s32 index, s32 arg2) {
     }
     *(s32 *)(o + 0x190) = arg2;
     *(s32 *)(o + 0x194) = 0;
-    if (*(s32 *)(o + 0x1D0) == 1 && D_80208FA0 == 0) {
+    if (*(s32 *)(o + 0x1D0) == 1 && gameMatchPlaybackState == 0) {
         *(f32 *)(o + 0x18) += *(f32 *)(o + 0x1B8);
         *(f32 *)(o + 0x1C) += *(f32 *)(o + 0x1BC);
         *(f32 *)(o + 0x20) += *(f32 *)(o + 0x1C0);

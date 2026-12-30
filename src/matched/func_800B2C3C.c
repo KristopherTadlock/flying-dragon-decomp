@@ -10,10 +10,10 @@
 
 
 void func_800B2C3C(void) {
-    if (D_80209004 == 0) {
-        D_80209004 = 1;
+    if (gameMatchEventLogEnded == 0) {
+        gameMatchEventLogEnded = 1;
         func_800B2A68();
-        func_800B2EA8(func_800B2F00(8), 0x63, 8);
+        gameWriteMatchEventHeader(gameAllocMatchEventRecord(8), 0x63, 8);
         D_80208FBC = gameFrameCount;
     }
 }

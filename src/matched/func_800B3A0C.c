@@ -8,8 +8,8 @@
 #include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
 void func_800B3A0C(int a0) {
-    (*((char**)&D_80208FB4)) += a0;
-    if (((char*)D_80208FB4)[1] == 0) {
-        (*((char**)&D_80208FB4)) = (*((char**)&D_80208FA4));
+    (*((char**)&gameMatchEventRingReadCursor)) += a0;
+    if (((char*)gameMatchEventRingReadCursor)[1] == 0) {
+        (*((char**)&gameMatchEventRingReadCursor)) = (*((char**)&gameMatchEventRingBuffer));
     }
 }

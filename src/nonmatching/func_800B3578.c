@@ -3,12 +3,12 @@
  *
  * Game code, no canonical name; semantics read from the asm.
  * s32 func_800B3578(void)  (include/prototypes.h has it
- * unspecified; D_80208FB4 is a struct pointer and D_8020904C an
+ * unspecified; gameMatchEventRingReadCursor is a struct pointer and gameMatchPlaybackFrame an
  * s32 in include/globals.h, both cast to the asm's word view.)
  *
  * Poll loop: calls func_800B322C until it returns nonzero
- * (returned as-is) or the unsigned counter D_8020904C falls
- * below the word at (*D_80208FB4)+4, in which case it returns
+ * (returned as-is) or the unsigned counter gameMatchPlaybackFrame falls
+ * below the word at (*gameMatchEventRingReadCursor)+4, in which case it returns
  * 0. Both globals are re-read on every iteration, as in the asm.
  */
 
@@ -22,7 +22,7 @@ s32 func_800B3578(void) {
         if (result != 0) {
             return result;
         }
-        if ((u32)D_8020904C < (u32)((s32 *)D_80208FB4)[1]) {
+        if ((u32)gameMatchPlaybackFrame < (u32)((s32 *)gameMatchEventRingReadCursor)[1]) {
             return 0;
         }
     }

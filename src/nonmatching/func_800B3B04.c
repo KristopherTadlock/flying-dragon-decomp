@@ -7,24 +7,24 @@
  * the asm returns func_800B3A0C's v0, but that callee's header
  * prototype is void, so the clean C calls it and returns 0 --
  * the passthrough is not representable against the header.
- * D_80208FB4 and D_8020A7E0 are header struct pointers, cast
+ * gameMatchEventRingReadCursor and D_8020A7E0 are header struct pointers, cast
  * to char* at the use site. The asm loop over the 14 entries
  * is unrolled 4x with a 2-entry prologue; clean C is rolled.)
  *
- * rec is D_80208FB4+8. If bit 0x8000 of the u16 at rec+0 is
+ * rec is gameMatchEventRingReadCursor+8. If bit 0x8000 of the u16 at rec+0 is
  * set, each of the 14 entries (stride 0x2C) at D_8020A7E0
  * whose u16 at +0x14 is not 0xFFFF and whose u16 at +0x16
  * equals the u16 at rec+2 gets that flags word stored through
  * the u16 pointer at entry+0. Otherwise func_800C7280 is
  * called with the rec fields (u16s at +0/+2/+4, words at
  * +8/+0x1C/+0x20/+0x24, f32 at +0x28, words at +0x2C/+0x30).
- * Either way func_800B2ED4(D_80208FB4, &hi, &lo) fills two
+ * Either way gameReadMatchEventHeader(gameMatchEventRingReadCursor, &hi, &lo) fills two
  * stack bytes and func_800B3A0C(lo) is called.
  */
 
 #ifdef NON_MATCHING
 s32 func_800B3B04(void) {
-    char *rec = (char *)D_80208FB4 + 8;
+    char *rec = (char *)gameMatchEventRingReadCursor + 8;
     u16 flags = *(u16 *)rec;
     u8 hi;
     u8 lo;
@@ -45,7 +45,7 @@ s32 func_800B3B04(void) {
                       *(f32 *)(rec + 0x28), *(s32 *)(rec + 0x2C),
                       *(s32 *)(rec + 0x30));
     }
-    func_800B2ED4((char *)D_80208FB4, &hi, &lo);
+    gameReadMatchEventHeader((char *)gameMatchEventRingReadCursor, &hi, &lo);
     func_800B3A0C(lo);
     return 0;
 }

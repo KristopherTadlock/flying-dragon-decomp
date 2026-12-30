@@ -11,7 +11,7 @@ int func_800C9654(char *a0) {
     if (((*((u16*)((char*)(a0)))) & 0x4000) || (*((u8*)((char*)((*((char**)((char*)(a0)+0x70))))+0x2C1))) != 0) {
     (*((u16*)((char*)((*((char**)((char*)(a0)+0x74))))+0x14))) = 0xFFFF;
     (*((u16*)((char*)(a0)))) |= 0x4000;
-    if (D_80208FA0 == 0) {
+    if (gameMatchPlaybackState == 0) {
         func_800B3A40((*((u16*)((char*)(a0)))), (*((u16*)((char*)((*((char**)((char*)(a0)+0x74))))+0x16))), 0, 0, 0, 0, 0, 0.0f, 0, 0);
     }
         return 0;

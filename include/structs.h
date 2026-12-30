@@ -1946,7 +1946,7 @@ typedef struct Struct_D_8020836C {
     u8 unk2AC;                        /* +0x2AC */ /* 1 obs */
 } Struct_D_8020836C; /* emitted size 0x2AD, lower bound only */
 
-/* D_80208FA4: 10 field obs, 0 offset conflicts */
+/* gameMatchEventRingBuffer: 10 field obs, 0 offset conflicts */
 typedef struct Struct_D_80208FA4 {
     u8 unk0;                          /* +0x0 */ /* 1 obs */
     u8 unk1;                          /* +0x1 */ /* 1 obs */
@@ -1962,7 +1962,7 @@ typedef struct Struct_D_80208FA4 {
     f32 unk2C;                        /* +0x2C */ /* 1 obs */
 } Struct_D_80208FA4; /* emitted size 0x30, lower bound only */
 
-/* D_80208FB4: 20 field obs, 2 offset conflicts */
+/* gameMatchEventRingReadCursor: 20 field obs, 2 offset conflicts */
 typedef struct Struct_D_80208FB4 {
     u8 pad_0[0x8];
     u8 unk8;                          /* +0x8 */ /* 3 obs, alt: f32 */

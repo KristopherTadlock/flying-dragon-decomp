@@ -410,7 +410,12 @@
     "func_800A1CF4": "gameUpdateStateChecksum",
     "func_800AF1B4": "gameGetPressedButtons",
     "func_8009F958": "gameInitVertex",
-    "func_8009CFE4": "gameEmitPerspective"
+    "func_8009CFE4": "gameEmitPerspective",
+    "func_800B2960": "gameAllocMatchEventRing",
+    "func_800B2998": "gameResetMatchEventRing",
+    "func_800B2EA8": "gameWriteMatchEventHeader",
+    "func_800B2ED4": "gameReadMatchEventHeader",
+    "func_800B2F00": "gameAllocMatchEventRecord"
   },
   "globals": {
     "D_80000300": "osTvType",
@@ -549,6 +554,14 @@
     "D_8013F86C": "gamePerspectiveFovy",
     "D_8013F870": "gamePerspectiveNear",
     "D_8013F874": "gamePerspectiveFar",
-    "D_8013F878": "gamePerspectiveNorm"
+    "D_8013F878": "gamePerspectiveNorm",
+    "D_80208FA0": "gameMatchPlaybackState",
+    "D_80208FA4": "gameMatchEventRingBuffer",
+    "D_80208FA8": "gameMatchEventRingOldest",
+    "D_80208FAC": "gameMatchEventRingEnd",
+    "D_80208FB0": "gameMatchEventRingWriteCursor",
+    "D_80208FB4": "gameMatchEventRingReadCursor",
+    "D_80209004": "gameMatchEventLogEnded",
+    "D_8020904C": "gameMatchPlaybackFrame"
   }
 }
