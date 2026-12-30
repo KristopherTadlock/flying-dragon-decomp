@@ -1356,3 +1356,28 @@ split+verify byte-identical, local only, push
 pending Michael relay approval. Push-worthy
 checkpoint: waves 184-191 local ahead of
 public 2191075.
+
+Wave 192: 1 exact func_80336140 (628B ov1,
+sparse switch assign+break, 2D glyph-entry
+indexing, rodata carve 40B). Combined
+1434/1862 C-matched (77.0%), 395820/843124
+bytes (46.9%) +39 asm +88 NON_MATCHING;
+main 1020/1322, ov1 294/394, ov0 90/115,
+ov5 14/14, char 16/16, ov4 0/1. Continuation
+gains exact-length: B223C bd95, A70A0 bd103,
+4B464 bd100 (permuter chained-assign find;
+permuter score anti-correlates with masked
+bd, re-score all outputs); DA pair bd187
+stands. Rotation closest CB8D0 bd92 exact
+length. Data: model/animation chunks
+812736B/38 unique extents byte-identical
+(42 entries, anim_root+anim_script, no
+geometry). NON_MATCHING tranche9 +10/5668B
+(total 88). Readability tranche8 +7/+11
+renames (320+46), text interpreter, FF70
+preset-number correction. Commits a7b0825,
+17bacb5, 940279a, f0d261b; split+verify
+byte-identical, local only, push pending
+Michael relay approval. Push-worthy
+checkpoint: waves 184-192 local ahead of
+public 2191075.
