@@ -1508,3 +1508,17 @@ byte-identical, local only, push pending
 Michael relay approval. Wave 199:
 1E57C/B223C permuter, 4B464 direct base,
 rotation, char data schema, NM16, read15.
+
+Wave 199: 0 exact. Combined unchanged
+1459/1884 (77.4%), 419348/864948 (48.5%)
++39 asm +158 NON_MATCHING. Closers:
+1E57C bd10, B223C bd4, 418F8 bd6 w2,
+E4380 bd33, 4B464/1E948 stand. Rotation
+band now 1028B+. Data: char schema
+397152B/38 byte-identical 19 datasets.
+NM16 +10 (158). Readability15 +5/+6/+10
+(411+137). Verify byte-identical, local
+only, push pending Michael relay approval.
+Wave 200: 418F8 TU, 1E57C/B223C permuter,
+rotation, NM17, readability16, JP/PAL
+merge assessment.
