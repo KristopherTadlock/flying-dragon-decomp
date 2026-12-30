@@ -3371,5 +3371,147 @@
    "missing struct fields by offset cast",
    "fields by offset"
   ]
+ },
+ {
+  "name": "func_8031682C",
+  "canonical": null,
+  "confidence": "game code, semantics from asm",
+  "piece": "src/ov1_A9DD8.c",
+  "size": 88,
+  "best_diff": null,
+  "validation": "IDO 5.3 -O2: compiled 80B, raw diff 20/22 words; jal sequence identical (none)",
+  "caveats": [
+   "no prototype in prototypes.h; definition void(void)",
+   "globals D_8035E834/D_8035E83C/D_8035E848/D_8035E84C/D_8035E850 absent from shared headers, local externs",
+   "fields by offset"
+  ]
+ },
+ {
+  "name": "func_8034D42C",
+  "canonical": null,
+  "confidence": "game code, semantics from asm",
+  "piece": "src/ov1_E0BCC.c",
+  "size": 96,
+  "best_diff": null,
+  "validation": "IDO 5.3 -O2: compiled 96B, raw diff 9/24 words; jal sequence identical (gameRandBelow)",
+  "caveats": [
+   "prototype s32(s32,s32,s32) in prototypes.h",
+   "table D_8035770C absent from shared headers, local extern",
+   "gameRandBelow declared locally with two arguments (high+low, arg1 still in $a1 at jal); prototypes.h lists one"
+  ]
+ },
+ {
+  "name": "func_8033BC20",
+  "canonical": null,
+  "confidence": "game code, semantics from asm",
+  "piece": "src/ov1_CA1B4.c",
+  "size": 172,
+  "best_diff": null,
+  "validation": "IDO 5.3 -O2: compiled 176B, raw diff 42/43 words; jal sequence identical (none)",
+  "caveats": [
+   "prototype u16(s32,s32,s32) in prototypes.h",
+   "globals D_8013F974/D_8013F976/D_8013F97E/D_8013F986/D_8035E778/D_8035E784/D_8035E78C absent from shared headers, local externs"
+  ]
+ },
+ {
+  "name": "func_80344220",
+  "canonical": null,
+  "confidence": "game code, semantics from asm",
+  "piece": "src/ov1_D4980.c",
+  "size": 208,
+  "best_diff": null,
+  "validation": "IDO 5.3 -O2: compiled 224B, raw diff 52/52 words; jal sequence identical (none)",
+  "caveats": [
+   "prototype void(char*,s32,s32,s32,s32,char*) in prototypes.h",
+   "image descriptor/pixels/stride by offset via local Image44220 view",
+   "asm inner copy unrolled by four with remainder; plain loops equivalent"
+  ]
+ },
+ {
+  "name": "func_803442F0",
+  "canonical": null,
+  "confidence": "game code, semantics from asm",
+  "piece": "src/ov1_D4980.c",
+  "size": 208,
+  "best_diff": null,
+  "validation": "IDO 5.3 -O2: compiled 224B, raw diff 52/52 words; jal sequence identical (none)",
+  "caveats": [
+   "no prototype in prototypes.h; definition void(char*,s32,s32,s32,s32,char*)",
+   "image descriptor/pixels/stride by offset via local Image442F0 view",
+   "asm inner copy unrolled by four with remainder; plain loops equivalent"
+  ]
+ },
+ {
+  "name": "func_803228EC",
+  "canonical": null,
+  "confidence": "game code, semantics from asm",
+  "piece": "src/ov1_B2DC8.c",
+  "size": 212,
+  "best_diff": null,
+  "validation": "IDO 5.3 -O2: compiled 212B, raw diff 40/53 words; jal sequence identical (func_8031F6C0, func_8031F6C0)",
+  "caveats": [
+   "prototype void(s32,s32) in prototypes.h",
+   "tables D_8020ABC8/D_8035E7D8/D_8035E8CC and callee func_8031F6C0 absent from shared headers under these names, local externs",
+   "first call is func_8031F6C0(arg0, 0x81, arg1, 0), $a0 unchanged at jal",
+   "fields by offset"
+  ]
+ },
+ {
+  "name": "func_803256BC",
+  "canonical": null,
+  "confidence": "game code, semantics from asm",
+  "piece": "src/ov1_B8190.c",
+  "size": 216,
+  "best_diff": null,
+  "validation": "IDO 5.3 -O2: compiled 216B, raw diff 35/54 words; jal sequence identical (none)",
+  "caveats": [
+   "no prototype in prototypes.h; definition s32(s32)",
+   "globals D_8013F974/D_80208330/D_80208344/D_8035FB28 absent from shared headers, local externs"
+  ]
+ },
+ {
+  "name": "func_8036FDF4",
+  "canonical": null,
+  "confidence": "game code, semantics from asm",
+  "piece": "src/ov0_F8040.c",
+  "size": 260,
+  "best_diff": null,
+  "validation": "IDO 5.3 -O2: compiled 264B, raw diff 62/65 words; jal sequence identical (none)",
+  "caveats": [
+   "prototype s32(void*) in prototypes.h",
+   "globals D_8013F974/D_8013F97E/D_8013F986/D_8020C038 absent from shared headers, local externs",
+   "arg0 fields by offset (u16 +0x1C, s32 +0x20)"
+  ]
+ },
+ {
+  "name": "func_8036AE5C",
+  "canonical": null,
+  "confidence": "game code, semantics from asm",
+  "piece": "src/ov0_F0520.c",
+  "size": 288,
+  "best_diff": null,
+  "validation": "IDO 5.3 -O2: compiled 316B, raw diff 71/72 words; jal sequence identical (none)",
+  "caveats": [
+   "prototype s32() in prototypes.h; definition void(u16*,s32) from asm",
+   "globals D_80373A40/D_80375D90 absent from shared headers, local externs",
+   "asm prefix copy unrolled by four; plain loop equivalent"
+  ]
+ },
+ {
+  "name": "func_8009D6C4",
+  "canonical": null,
+  "confidence": "game code, semantics from asm",
+  "piece": "src/f8270.c",
+  "size": 8424,
+  "best_diff": null,
+  "validation": "IDO 5.3 -O2: compiled 9180B, raw diff 2102/2106 words; jal sequence identical (osSetThreadPri, func_8009CB00, func_800AD32C, osWritebackDCacheAll, gameSubmitGfxTask, func_800975C8, func_8009C7A4, gameEmitPerspective, func_8009F7AC, osWritebackDCacheAll, gameSubmitGfxTask, func_800975C8, func_80097720, func_8009C7A4, gameEmitPerspective, gameEmitPerspective, func_8009F7AC, osWritebackDCacheAll, gameSubmitGfxTask, func_8009D438, func_8009CB00, func_800AD32C, func_8009CB00, gameEmitSpriteDraw, osWritebackDCacheAll, gameSubmitGfxTask, func_8009D438, gameEmitPerspective, func_8009C314, func_8009D670, func_8011C978, func_8011C978, func_800C7E20, osWritebackDCacheAll, gameSubmitGfxTask, func_8009D438, func_8009CB00, func_800ACC84, osWritebackDCacheAll, gameSubmitGfxTask, func_8009C314, gameEmitPerspective, func_800993A8, osWritebackDCacheAll, gameSubmitGfxTask, func_8009D438, func_8009CB00, gameEmitQueuedSprites, osWritebackDCacheAll, gameSubmitGfxTask, func_8009CB00, gameTilemapLayerRender, func_8009CB00, gameTilemapLayerRender, gameTilemapLayerRender, gameTilemapLayerRender, func_8009CB00, gameTilemapLayerRender, gameTilemapLayerRender, gameEmitSpriteDraw, gameEmitSpriteDraw, osWritebackDCacheAll, gameSubmitGfxTask, func_8009D438, osSetThreadPri)",
+  "caveats": [
+   "no prototype in prototypes.h; definition void(void), registered as overlay entry callback",
+   "most globals/callees absent from shared headers, local externs; D_801224C0/D_8012A084 from globals.h, D_8013F9F0/D_8013FA28 fields by offset",
+   "jump tables jtbl_80134A00/jtbl_80134A20 (8 cases each) read from ROM",
+   "EMIT9D6C4 macro inside #ifdef, #undefed after",
+   "func_8011C978 stack args &D_8013F5A0/&D_8013F5B8/&D_8013F5A8 set up in locals but not expressible through its two-arg prototype",
+   "fields by offset"
+  ]
  }
 ]
