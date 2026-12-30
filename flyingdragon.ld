@@ -1733,9 +1733,23 @@ SECTIONS
     asset_pool_mid_ROM_END = __romPos;
     asset_pool_mid_VRAM_END = .;
 
+    geometry_chunks_ROM_START = __romPos;
+    geometry_chunks_VRAM = ADDR(.geometry_chunks);
+    .geometry_chunks asset_pool_mid_VRAM_END : AT(geometry_chunks_ROM_START) SUBALIGN(16)
+    {
+        FILL(0x00000000);
+        geometry_chunks_DATA_START = .;
+        build/generated/geometry_chunks_data.o(.data);
+        geometry_chunks_DATA_END = .;
+        geometry_chunks_DATA_SIZE = ABSOLUTE(geometry_chunks_DATA_END - geometry_chunks_DATA_START);
+    }
+    __romPos += SIZEOF(.geometry_chunks);
+    geometry_chunks_ROM_END = __romPos;
+    geometry_chunks_VRAM_END = .;
+
     effect_chunks_ROM_START = __romPos;
     effect_chunks_VRAM = ADDR(.effect_chunks);
-    .effect_chunks asset_pool_mid_VRAM_END : AT(effect_chunks_ROM_START) SUBALIGN(16)
+    .effect_chunks geometry_chunks_VRAM_END : AT(effect_chunks_ROM_START) SUBALIGN(16)
     {
         FILL(0x00000000);
         effect_chunks_DATA_START = .;

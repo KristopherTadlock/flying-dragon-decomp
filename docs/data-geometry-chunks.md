@@ -163,15 +163,64 @@ cross-checked against the wave-192/193 character tables here.
   `0x4F0420–0x637740` (1.34 MB), the ADPCM sample pools inside
   `0x925C40–0xB93EF0`, and the tail bin `0xBC1FB0–0xC00000`.
 
-## Integration steps for the coordinator
+## Build integration (wave209 W4)
 
-1. Copy `tools/gen_geometry_chunks.py` → repo `tools/`,
-   `include/geometry_chunks.h` → repo `include/`, and this file
-   → `docs/data-geometry-chunks.md`.
-2. `generated/` is already gitignored; run the tool with
-   `--rom baserom.z64`, then `--verify`, and confirm
-   `BYTE-IDENTICAL: 481 unique extents … 2263152 bytes`.
-3. No yaml/build wiring (same as waves 188–193: generated asset
-   form only). Optionally note in `docs/data-model-chunks.md` /
-   `docs/data-joint-anim-chunks.md` that model geometry is now
-   converted in this region, keying still unproven.
+The geometry region now builds from generated C instead of the
+raw asset-pool bin blob, applying the wave207 stage / wave208
+joint-anim pattern unchanged (token serializer storage form;
+see `docs/data-stage-chunks.md` for the decision record):
+
+- yaml: `asset_pool_mid` shrinks to the 27,056 B tilemap gap
+  `0x637740–0x63E0F0` (two wave189 tilemap chunks,
+  `0x637740–0x63A060` + `0x63A060–0x63E0F0`; stays raw bin —
+  its own generator wiring is a separate step), and a new
+  `geometry_chunks` bin segment covers `0x63E0F0–0x866970`;
+  `effect_chunks` now follows it. Split still extracts
+  `assets/geometry_chunks.bin`, but nothing links it.
+- `tools/gen_geometry_chunks.py --emit-c generated` emits only
+  `generated/geometry_chunks_data.c` (gitignored; no
+  JSON/inc.c/proof writes, so builds never dirty the tree):
+  one `GeometryChunksData` struct object, 481 per-extent `u32`
+  word-array members in ROM order with provenance comments
+  (class, table entries/gap, records, decompressed size, token
+  count), words from `lz_serialize` over parsed tokens + extra
+  token + trailing pad, asserted byte-identical to each ROM
+  slice, decompressed structure re-asserted on every emit.
+  Every extent size is a multiple of 16, so no padding;
+  `FD_STATIC_ASSERT` pins `sizeof(GeometryChunksData)` to
+  `GEOMETRY_TOTAL_BYTES` (2,263,168).
+- **Sliver**: the 16 B at `0x794B40–0x794B50` (between
+  `texture_archive` extents `0x794720–0x794B40` and
+  `0x794B50–0x794CC0`, contents unproven, no table names it)
+  is an explicit named member `sliver_794b40[4]` in its ROM
+  position, words verbatim from the ROM slice and commented
+  as the one non-serializer exception — rather than splitting
+  the yaml segment around 16 B. It is counted separately from
+  the 481 converted extents / 2,263,152 B everywhere.
+- `tools/fix_ld.py` swaps the `geometry_chunks` bin line for
+  `build/generated/geometry_chunks_data.o(.data)` (asserting
+  yaml start `0x63E0F0`); Makefile stamp rule +
+  `GEOMETRY_OBJ` (`BIN_OBJS` unchanged — `asset_pool_mid.o`
+  now covers only the tilemap gap); `include/geometry_chunks.h`
+  gains region defines + wiring note; `flyingdragon.ld`
+  regenerated.
+- The raw `0x987C8` extents after the region
+  (`0x866970–0x86C680`) are the effect-chunk region, already
+  build-wired in wave206 (`docs/data-effect-chunks.md`); they
+  are not part of this segment.
+
+Gate (clean slate: `rm -rf build asm assets generated
+flyingdragon.ld flyingdragon.d`, then `make split`,
+`make -j4 verify`, mips-binutils on PATH): byte-identical,
+SHA-1 `5472fe1dcaaacaecba8d1bed8eab4a2146e58665` both sides.
+Generated C is 7.2 MB (565,792 words) in one TU; IDO 5.3
+compiles it in ~6 s, `.data` exactly 2,263,168 B (`0x228880`,
+align 16), `cmp`-identical to the ROM slice — no per-extent
+TU split needed. Generator run ~19 s clean-build,
+stamp-gated after.
+
+Remaining raw bin after this wave: `asset_pool`
+1,286,800 B (`0x3B6190–0x4F0420`, middle band) +
+`asset_pool_mid` 27,056 B (tilemap gap above) +
+`asset_pool_tail` 3,307,632 B (`0x86C680–0xB93EF0`) =
+4,621,488 B, plus ipl3 4,032 B and tail pad 7,792 B.

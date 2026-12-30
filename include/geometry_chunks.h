@@ -139,4 +139,42 @@ typedef struct GeometryChunkInfo {
     u8 trailing_len;    /* extent bytes past the LZ stream end */
 } GeometryChunkInfo;
 
+/* Build integration (wave209 W4): the region builds from
+ * generated C instead of the raw asset-pool bin blob, following
+ * the wave207 stage / wave208 joint-anim pattern.  The yaml
+ * splits the asset pool at this region, tools/fix_ld.py swaps
+ * the geometry_chunks bin line for
+ * build/generated/geometry_chunks_data.o(.data), and
+ * tools/gen_geometry_chunks.py --emit-c emits that source: one
+ * GeometryChunksData-shaped struct object (typedef emitted into
+ * the generated file, as with JointAnimChunksData) whose
+ * members are the 481 extents in ROM order, each a u32 word
+ * array of the LZ stream bytes, plus the 16 B sliver at
+ * 0x794B40-0x794B50 as an explicit named member
+ * (sliver_794b40) in its ROM position.  Extent words come from
+ * the token-list serializer (lz_serialize over the parsed
+ * tokens + extra token + trailing pad), asserted
+ * byte-identical to the ROM slice in the generator -- never
+ * copied raw -- and the decompressed structure is re-asserted
+ * on every emit.  The sliver is the one verbatim exception:
+ * contents unproven, not an LZ stream, no table names it.
+ * The token list stays the source form inside the generator;
+ * the linked form is the compressed storage bytes, because the
+ * exact LZ encoder is unrecovered (a greedy encoder does not
+ * reproduce the original token choices in general) and a
+ * linked token array would be ~2.5x the region size
+ * (1,427,488 tokens x 4 B).  If an exact encoder is ever
+ * proven, only the generator's emitter changes; the
+ * yaml/Makefile/fix_ld wiring does not.  The 27,056 B before
+ * the region (0x637740-0x63E0F0, two wave189 tilemap chunks)
+ * stays raw bin in asset_pool_mid.  See
+ * docs/data-geometry-chunks.md. */
+#define GEOMETRY_REGION_START 0x63E0F0
+#define GEOMETRY_REGION_END 0x866970
+#define GEOMETRY_EXTENT_COUNT 481
+#define GEOMETRY_CONVERTED_BYTES 2263152
+#define GEOMETRY_SLIVER_START 0x794B40
+#define GEOMETRY_SLIVER_BYTES 16
+#define GEOMETRY_TOTAL_BYTES 2263168
+
 #endif /* FD_GEOMETRY_CHUNKS_H */

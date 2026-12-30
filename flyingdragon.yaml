@@ -737,14 +737,18 @@ segments:
 
   # Asset pool (DMA source, no VRAM of its own). Split at the
   # joint-anim region 0x102610-0x3B6190, the stage region
-  # 0x4F0420-0x637740 and the effect-chunk region
+  # 0x4F0420-0x637740, the geometry region
+  # 0x63E0F0-0x866970 and the effect-chunk region
   # 0x866970-0x86C680 so each is a whole bin segment: split
   # still extracts assets/joint_anim_chunks.bin /
-  # assets/stage_chunks.bin / assets/effect_chunks.bin, but
-  # the build links generated C instead (tools/fix_ld.py
-  # swaps, docs/data-joint-anim-chunks.md,
-  # docs/data-stage-chunks.md, docs/data-effect-chunks.md).
-  # The rest stays raw bin for now.
+  # assets/stage_chunks.bin / assets/geometry_chunks.bin /
+  # assets/effect_chunks.bin, but the build links generated C
+  # instead (tools/fix_ld.py swaps,
+  # docs/data-joint-anim-chunks.md, docs/data-stage-chunks.md,
+  # docs/data-geometry-chunks.md, docs/data-effect-chunks.md).
+  # asset_pool_mid is the 27,056 B tilemap gap
+  # 0x637740-0x63E0F0 before the geometry region.  The rest
+  # stays raw bin for now.
   - name: joint_anim_chunks
     type: bin
     start: 0x102610
@@ -765,10 +769,15 @@ segments:
     start: 0x637740
     follows_vram: stage_chunks
 
+  - name: geometry_chunks
+    type: bin
+    start: 0x63E0F0
+    follows_vram: asset_pool_mid
+
   - name: effect_chunks
     type: bin
     start: 0x866970
-    follows_vram: asset_pool_mid
+    follows_vram: geometry_chunks
 
   - name: asset_pool_tail
     type: bin
