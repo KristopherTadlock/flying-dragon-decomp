@@ -405,7 +405,7 @@ D_802082C0=0;
  * Best known diff: none recorded.
  * gameDrawGlyphStream (renames.json), 456B;
  * void gameDrawGlyphStream(s32*, s32, s32, u16*) matches
- * prototypes.h. gameGlyphTable (D_80129B90 renamed) absent
+ * prototypes.h. gameGlyphTable (gameGlyphTable renamed) absent
  * from globals.h, local extern.
  * Draws a u16 glyph stream into the layer's tilemap
  * (*(layer+0x10) font record: u16* cells at +0, row width

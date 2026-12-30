@@ -8,7 +8,7 @@
  * in prototypes.h; piece includes only common.h, so all
  * globals/callees are local externs with header types
  * (gameTextLayer0 is s32 in globals.h, address cast;
- * gameCreditsOrder is D_80129368 renamed, absent there).
+ * gameCreditsOrder is gameCreditsOrder renamed, absent there).
  * Credits scroll tick: sets the D_8020B780 s16 fields
  * +0x48C/+0x30 to 0xC8, advances D_8020C05C by 2, and
  * initializes the D_80122450 record (320x240, alpha 0x80,
