@@ -16,7 +16,7 @@
  * 0x162, or when the other record's unk0 < 0. A set unk104 bit
  * 0x10000 is cleared first, zeroing unk1A0/unk1A8 unless
  * unk1D0 == 2. Per-axis offsets unk1B8/unk1C4/unk1C0 of both
- * records (all zero when D_80208FA0 != 0) give dx/dz (unk18/unk20
+ * records (all zero when gameMatchPlaybackState != 0) give dx/dz (unk18/unk20
  * differences), the absolute unk100 difference plus unk1A4, all
  * truncated into unk160/unk164/unk168; minDist is
  * arg0->unk158 + other->unk158 when the D_8020B780 unk26 bytes
@@ -24,7 +24,7 @@
  * D_80133074[other->unk4] + arg0->unk158. unk170 is
  * atan2(dz, dx) in degrees, minus 360 when >= 360; dist is
  * sqrt(dx*dx + dz*dz), truncated into unk16C.
- * When D_80208FA0 == 0 the other record is pushed away along the
+ * When gameMatchPlaybackState == 0 the other record is pushed away along the
  * separation angle (its unk18/unk20 move by the signed
  * |cos|/|sin| components) and the function returns, in three
  * cases: (1) neither unk104 has bit 0x40000, both have 0x80000,
@@ -93,7 +93,7 @@ extern struct FighterView801017B0 *D_801224C0;
 extern s32 D_8012A084;
 extern s32 D_80133074[];
 extern s32 D_8013FA0C;
-extern s32 D_80208FA0;
+extern s32 gameMatchPlaybackState;
 extern AuxView80100EDC *D_8020AD70;
 extern u8 D_8020B780[];
 extern f32 gameAtan2f(f32, f32);
@@ -161,7 +161,7 @@ void func_80100EDC(char *arg0) {
     if (other->unk0 < 0) {
         return;
     }
-    if (D_80208FA0 == 0) {
+    if (gameMatchPlaybackState == 0) {
         selfX = self->unk1B8;
         selfY = self->unk1C4;
         selfZ = self->unk1C0;
@@ -201,7 +201,7 @@ void func_80100EDC(char *arg0) {
     }
     dist = sqrtf(dx * dx + dz * dz);
     self->unk16C = (s32)dist;
-    if (D_80208FA0 != 0) {
+    if (gameMatchPlaybackState != 0) {
         return;
     }
     if (!((self->unk104 | other->unk104) & 0x40000) &&

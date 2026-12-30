@@ -18,7 +18,7 @@ s32 func_800C9AE8(char*arg0){
    gamePlaySound(0x81); gamePlaySound(0x90); gamePlaySound(0x96);
   }
   if((*((u8*)((char*)(arg0)+0x5E)))==0){
-   func_800C8CD8(arg0,0x19,0,0xF,5,0x1A,D_80135C10+(*((u8*)((char*)(arg0)+0x5C)))*8);
+   gameSpawnTrackedEffect(arg0,0x19,0,0xF,5,0x1A,D_80135C10+(*((u8*)((char*)(arg0)+0x5C)))*8);
    (*((u8*)((char*)(arg0)+0x5C)))++;
    (*((u8*)((char*)(arg0)+0x5E)))=2;
    if((*((u8*)((char*)(arg0)+0x5C)))>=8){ (*((u16*)((char*)((*((char**)((char*)(arg0)+0x74))))+0x14)))=0xFFFF; return 0; }

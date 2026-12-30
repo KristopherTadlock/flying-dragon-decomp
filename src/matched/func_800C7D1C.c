@@ -19,9 +19,9 @@ void gameUpdateEffects(void)
 
     if (D_8020A7D8 != 0) {
         gameUpdateEffectCameraYaw();
-        func_800C7B80(0, (*((s32*)&D_8020A7EC)));
-        func_800C7B80(1, (*((s32*)&D_8020A7F0)));
-        func_800C7B80(2, (*((s32*)&D_8020A7F4)));
+        gameUpdateEffectRecordStream(0, (*((s32*)&D_8020A7EC)));
+        gameUpdateEffectRecordStream(1, (*((s32*)&D_8020A7F0)));
+        gameUpdateEffectRecordStream(2, (*((s32*)&D_8020A7F4)));
         p = (*((Struct_D_80129F40**)&D_8020A7D0));
         for (i = 0; i < 0x1A; i++) {
             if ((*((s32*)((char*)(p)+0x8))) != 0) {

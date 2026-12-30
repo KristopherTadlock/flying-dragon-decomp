@@ -23,7 +23,7 @@ s32 func_800C9490_func_800C9A88(char*,s32,s32,s32,s32);
 s32 func_800C9490_func_800C9AB8(char*,s32,s32,s32,s32);
 s32 gamePlaySound_func_800C9AE8();
 void gameWriteMatchEventEffectSpawn_func_800C9AE8(u16,u16,u16,char*,s32,s32,s32,f32,s32,s32);
-void func_800C8CD8_func_800C9AE8(Struct_800C8CD8A*, s32, u16, s16, s16, s16, Struct_800C8CD8S16*);
+void gameSpawnTrackedEffect_func_800C9AE8(Struct_800C8CD8A*, s32, u16, s16, s16, s16, Struct_800C8CD8S16*);
 s32 func_800C9730_func_800C9C28(char*,s32);
 s32 func_800C9700_func_800C9C48(char*);
 s32 func_800C9654_func_800C9C68();
@@ -31,7 +31,7 @@ s32 func_800C9490_func_800C9D5C(char*,s32,s32,s32,s32);
 s32 func_800C9730_func_800C9DE4(char*,s32);
 s32 func_800C9490_func_800C9E04(char*,s32,s32,s32,s32);
 s32 func_800C9730_func_800C9E34(char*,s32);
-void func_800C8CD8_func_800C9E34(Struct_800C8CD8A*, s32, u16, s16, s16, s16, Struct_800C8CD8S16*);
+void gameSpawnTrackedEffect_func_800C9E34(Struct_800C8CD8A*, s32, u16, s16, s16, s16, Struct_800C8CD8S16*);
 
 /* Converted wave179 w1 tranche 9: local struct/extern views replaced
    by shared headers; unanchored/named fields via canonical unkXX or
@@ -490,7 +490,7 @@ s32 func_800C9AE8(char*arg0){
    gamePlaySound_func_800C9AE8(0x81); gamePlaySound_func_800C9AE8(0x90); gamePlaySound_func_800C9AE8(0x96);
   }
   if((*((u8*)((char*)(arg0)+0x5E)))==0){
-   func_800C8CD8_func_800C9AE8(arg0,0x19,0,0xF,5,0x1A,D_80135C10+(*((u8*)((char*)(arg0)+0x5C)))*8);
+   gameSpawnTrackedEffect_func_800C9AE8(arg0,0x19,0,0xF,5,0x1A,D_80135C10+(*((u8*)((char*)(arg0)+0x5C)))*8);
    (*((u8*)((char*)(arg0)+0x5C)))++;
    (*((u8*)((char*)(arg0)+0x5E)))=2;
    if((*((u8*)((char*)(arg0)+0x5C)))>=8){ (*((u16*)((char*)((*((char**)((char*)(arg0)+0x74))))+0x14)))=0xFFFF; return 0; }
@@ -570,7 +570,7 @@ void func_800C9E04(s32 arg0) {
 
 void func_800C9E34(char *a) {
     if ((*((f32*)((char*)(a)+0x38))) < 0.0f) {
-        func_800C8CD8_func_800C9E34(a, 0x25, 0, 0x96, 6, 16, D_80135C10);
+        gameSpawnTrackedEffect_func_800C9E34(a, 0x25, 0, 0x96, 6, 16, D_80135C10);
     }
     func_800C9730_func_800C9E34(a, 10);
 }

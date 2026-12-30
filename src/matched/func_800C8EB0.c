@@ -8,7 +8,7 @@
 
 
 
-void func_800C8EB0(char *arg0, char *arg1, float arg2) {
+void gameAddYRotatedVectorOffset(char *arg0, char *arg1, float arg2) {
     float x;
     float z;
     float pad;

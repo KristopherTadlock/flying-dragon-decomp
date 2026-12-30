@@ -447,7 +447,12 @@
     "func_800C683C": "gameInitEffectsForFighter",
     "func_800C6ABC": "gameLoadEffectChunk",
     "func_800C6C9C": "gameLoadEffectRegistryResources",
-    "func_800C8BE8": "gameResetEffectState"
+    "func_800C8BE8": "gameResetEffectState",
+    "func_800C6E98": "gameSpawnExtraExtentEffectObject",
+    "func_800C7B80": "gameUpdateEffectRecordStream",
+    "func_800C7F5C": "gameUpdateAllEffectObjectTransforms",
+    "func_800C8CD8": "gameSpawnTrackedEffect",
+    "func_800C8EB0": "gameAddYRotatedVectorOffset"
   },
   "globals": {
     "D_80000300": "osTvType",

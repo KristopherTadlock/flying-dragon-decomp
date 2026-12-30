@@ -6,7 +6,7 @@
 #include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
 
-void func_800C7F5C(void) {
+void gameUpdateAllEffectObjectTransforms(void) {
     Struct_D_8020A7DC *p;
     int i;
     p = D_8020A7DC;

@@ -997,7 +997,7 @@ void func_800B1184(Struct_801224C0 *arg0) {
  * declares void *(Struct_801224C0 *, void *, s32) above.
  * Globals D_801224B4/D_8012A080/D_8012A098/D_8012A09C/
  * D_8012A0FC/D_8013FD18/D_8013FD28/D_8016B510/D_80208F80/
- * 84/88/8C/90/D_80208FA0 absent from globals.h, local externs.
+ * 84/88/8C/90/gameMatchPlaybackState absent from globals.h, local externs.
  * D_8013FCC8 unkC and arg0 unk2A8 absent from
  * structs.h, offset casts. Jump table jtbl_80135648 (7 entries) read from ROM. ROM f64
  * constants at D_80135668/70/78/98 = 360.0, D_80135680 = 90.0,
@@ -1011,7 +1011,7 @@ void func_800B1184(Struct_801224C0 *arg0) {
  * advances 0xC; when D_8012A084 != 0 nothing else happens):
  * D_8013FD40 = arg0; mode = D_8013FCE8.unkC; mode 0 copies
  * D_8013FCC8 to D_8013FD28 and D_8013FCB8 to D_8013FD18 and
- * sets unkC = 1; D_80208FA0 != 0 with mode 0 zeroes
+ * sets unkC = 1; gameMatchPlaybackState != 0 with mode 0 zeroes
  * D_8013FCE8.unk0, sets unk4 = arg0->unk2BC and arg2 = 0.
  * Deltas dAng0/dAng4/dPos0/dPos4/dPos8: when
  * arg0->unk1C8[arg0->unk17C] & 0x40, D_8013FCD8.unkC = 1,
@@ -1039,7 +1039,7 @@ void func_800B1184(Struct_801224C0 *arg0) {
  * D_8013FCE8 unk0/unk4 to D_8013FCC8.unk0/D_8013FCCC.
  * Types 2/3 (advance 4): when D_8012A084 == 0 and
  * (func_800AFB10(arg0) leaves D_8013FCE8.unkC != 2, or
- * D_8020C050 == 0): D_80208FA0 != 0 sets D_8013FCE8 unk0/unk4
+ * D_8020C050 == 0): gameMatchPlaybackState != 0 sets D_8013FCE8 unk0/unk4
  * (and D_8013FCC8.unk0/D_8013FCCC) from -unk0/unk4 of
  * D_8012A650[D_80209050] and arg2 = 2; arg2 == 2 copies
  * D_8013FCD8 to D_8013FCB8 and D_8013FCE8.unk0 to
@@ -1049,7 +1049,7 @@ void func_800B1184(Struct_801224C0 *arg0) {
  * / 10.
  * Type 5: D_8012A084 == 0 sets D_801224B4 = 1, advances 4,
  * and when (D_8020FED8 != 1 or D_8020C104 != 0),
- * D_80208FA0 == 0, D_8016B510 != 0 and D_8012A084 == 0 sets
+ * gameMatchPlaybackState == 0, D_8016B510 != 0 and D_8012A084 == 0 sets
  * D_8016B514 = D_801224B4 ^ 1.
  * Fields by offset.
  */
@@ -1073,7 +1073,7 @@ extern f32 D_80208F84;
 extern f32 D_80208F88;
 extern f32 D_80208F8C;
 extern f32 D_80208F90;
-extern s32 D_80208FA0;
+extern s32 gameMatchPlaybackState;
 
 #ifdef NON_MATCHING
 void *func_800B162C(Struct_801224C0 *arg0, void *arg1, s32 arg2) {
@@ -1113,7 +1113,7 @@ void *func_800B162C(Struct_801224C0 *arg0, void *arg1, s32 arg2) {
             D_8013FD18.unkC = D_8013FCB8.unkC;
             D_8013FCE8.unkC = 1;
         }
-        if (D_80208FA0 != 0 && mode == 0) {
+        if (gameMatchPlaybackState != 0 && mode == 0) {
             arg2 = 0;
             D_8013FCE8.unk0 = 0.0f;
             D_8013FCE8.unk4 = arg0->unk2BC;
@@ -1218,7 +1218,7 @@ void *func_800B162C(Struct_801224C0 *arg0, void *arg1, s32 arg2) {
         if (D_8012A084 == 0) {
             func_800AFB10(arg0);
             if (D_8013FCE8.unkC != 2 || D_8020C050 == 0) {
-                if (D_80208FA0 != 0) {
+                if (gameMatchPlaybackState != 0) {
                     arg2 = 2;
                     D_8013FCE8.unk0 =
                         -(&D_8012A650)[D_80209050].unk0;
@@ -1253,7 +1253,7 @@ void *func_800B162C(Struct_801224C0 *arg0, void *arg1, s32 arg2) {
             D_801224B4 = 1;
             entry += 2;
             if ((D_8020FED8 != 1 || D_8020C104 != 0) &&
-                D_80208FA0 == 0 && D_8016B510 != 0 &&
+                gameMatchPlaybackState == 0 && D_8016B510 != 0 &&
                 D_8012A084 == 0) {
                 D_8016B514 = D_801224B4 ^ 1;
             }

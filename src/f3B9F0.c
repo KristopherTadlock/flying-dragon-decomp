@@ -956,7 +956,7 @@ clear:
 
 /* NON_MATCHING candidate (wave207 w2) -- NOT matched. Piece: src/f3B9F0.c.
  * func_800D2A08, 2608B. Prototype void(Struct_801224C0 *) in
- * prototypes.h. Globals D_80122488/D_8012F788/D_8012F8A8/
+ * prototypes.h. Globals gameFrameCount/D_8012F788/D_8012F8A8/
  * D_8012F8B8/D_80130500/D_80130520/D_80130754 absent from
  * globals.h, local externs; D_8020AD68 unk18/1C/20/58/98,
  * D_8020AD70 unk17C and D_8020AD6C unk12A absent from
@@ -1008,7 +1008,7 @@ clear:
  * and returns.
  * Finish: unk28 |= 0xC0, D_8020AD60->unk2 = 8 (0x10 when
  * unk54 == 0), unk4 = D_8012F788[((D_8020AD74->unk174 * 8) &
- * 0xF8) + (D_80122488 & 7)] / 2, plus D_8020AD74->unk3FC + 5
+ * 0xF8) + (gameFrameCount & 7)] / 2, plus D_8020AD74->unk3FC + 5
  * when unk2F0 & 0x4000000 and plus unk3FC * 2 + 5 when
  * unk2F0 & 0x8000000, doubled when unk54 == 0, zeroed when
  * unk14 in {3, 0xA, 0x3B} or kind == 5; nonzero unk4 sets
@@ -1019,7 +1019,7 @@ clear:
  * Fields by offset.
  */
 
-extern s32 D_80122488;
+extern s32 gameFrameCount;
 extern u8 D_8012F788[];
 extern s32 D_8012F8A8[];
 extern u8 D_8012F8B8[];
@@ -1227,7 +1227,7 @@ finish:
     D_8020AD60->unk2 = D_8020FE80.unk54 == 0 ? 0x10 : 8;
     D_8020AD60->unk4 =
         D_8012F788[((D_8020AD74->unk174 * 8) & 0xF8) +
-                   (D_80122488 & 7)] /
+                   (gameFrameCount & 7)] /
         2;
     if (D_8020AD64->unk2F0 & 0x04000000) {
         D_8020AD60->unk4 += D_8020AD74->unk3FC + 5;

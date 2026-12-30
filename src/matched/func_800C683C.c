@@ -62,5 +62,5 @@ void gameInitEffectsForFighter(void *a0) {
         gameLoadEffectChunk(D_8012DCD8[(((s32*)((char*)(a0)+0x4))[0])], (((u8*)((char*)(a0)+0x284))[0]), 0, 2);
     }
     gameLoadEffectRegistryResources();
-    func_800C6E98(a0);
+    gameSpawnExtraExtentEffectObject(a0);
 }

@@ -7,7 +7,7 @@
 #include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
 
-void func_800C6E98(Struct_801224C0 *arg0) {
+void gameSpawnExtraExtentEffectObject(Struct_801224C0 *arg0) {
     s32 pad[2];
     char *t;
     Struct_D_8020A7D4 *p;

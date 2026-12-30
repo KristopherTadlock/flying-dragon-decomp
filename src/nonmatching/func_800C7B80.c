@@ -2,8 +2,8 @@
  * Best known diff: none recorded (not in docs/near-misses.md).
  *
  * Game code, no canonical name; semantics read from the asm.
- * s32 func_800C7B80(s32 index, char *a1, char *a2)
- * (unspecified prototype s32 func_800C7B80() in
+ * s32 gameUpdateEffectRecordStream(s32 index, char *a1, char *a2)
+ * (unspecified prototype s32 gameUpdateEffectRecordStream() in
  * include/prototypes.h; asm return value is leftover state,
  * clean C returns 0. D_801224C0/D_8020A7F4 are struct
  * pointers in include/globals.h, cast to char* at the use
@@ -32,7 +32,7 @@ extern u8 D_8012DE89[];
 extern u8 D_8012DCF0[];
 
 #ifdef NON_MATCHING
-s32 func_800C7B80(s32 index, char *a1, char *a2) {
+s32 gameUpdateEffectRecordStream(s32 index, char *a1, char *a2) {
     char *rec = (char *)D_801224C0 + index * 728;
     s32 value;
     if (a1 == 0 || *(s32 *)a1 == 0) {
@@ -76,5 +76,5 @@ s32 func_800C7B80(s32 index, char *a1, char *a2) {
     return 0;
 }
 #else
-#pragma GLOBAL_ASM("asm/nonmatchings/f313E0/func_800C7B80.s")
+#pragma GLOBAL_ASM("asm/nonmatchings/f313E0/gameUpdateEffectRecordStream.s")
 #endif

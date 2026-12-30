@@ -2,7 +2,7 @@
 #include "structs.h"
 #include "globals.h"
 #include "prototypes.h"
-void func_800C6E98_func_800C683C(Struct_801224C0*);
+void gameSpawnExtraExtentEffectObject_func_800C683C(Struct_801224C0*);
 void gameResetEffectState_func_800C683C(void);
 void gameLoadEffectChunk_func_800C683C();
 void gameLoadEffectRegistryResources_func_800C683C();
@@ -12,14 +12,14 @@ u16* gameAllocEffectObject_func_800C6E98(s32,s32,s32,Struct_801224C0*,char*,f32,
 void gameUpdateEffectObject_func_800C7D1C(char*);
 void gameUpdateEffectCameraYaw_func_800C7D1C(void);
 s32 gameTickEffectSpawner_func_800C7D1C();
-s32 func_800C7B80_func_800C7D1C();
+s32 gameUpdateEffectRecordStream_func_800C7D1C();
 void gameUpdateEffectObjectTransform_func_800C7F5C(char*);
 void gameUpdateEffectObjectTransform_func_800C7FBC(char*);
 void gameFreeEffectObject_func_800C7FBC(char*);
 f32 cosf_func_800C8270(f32);
 f32 sinf_func_800C8270(f32);
 s32 func_8011DE64_func_800C8270(s32);
-void func_800C8EB0_func_800C86D0(char*,char*,f32);
+void gameAddYRotatedVectorOffset_func_800C86D0(char*,char*,f32);
 void func_800CA190_func_800C86D0(char*,s32,Struct_D_8012C3C4*,f32);
 void guRotateF_func_800C86D0(f32 (*)[4],f32,f32,f32,f32);
 void guMtxCatF_func_800C86D0(f32 (*)[4],f32 (*)[4],f32 (*)[4]);
@@ -113,7 +113,7 @@ void gameInitEffectsForFighter(void *a0) {
         gameLoadEffectChunk_func_800C683C(D_8012DCD8[(((s32*)((char*)(a0)+0x4))[0])], (((u8*)((char*)(a0)+0x284))[0]), 0, 2);
     }
     gameLoadEffectRegistryResources_func_800C683C();
-    func_800C6E98_func_800C683C(a0);
+    gameSpawnExtraExtentEffectObject_func_800C683C(a0);
 }
 
 /* NON_MATCHING candidate (wave191 w4) -- NOT matched. Piece: src/f313E0.c.
@@ -302,7 +302,7 @@ void gameLoadEffectRegistryResources(void) {
    byte-offset exception views. Local prototypes kept. */
 
 
-void func_800C6E98(Struct_801224C0 *arg0) {
+void gameSpawnExtraExtentEffectObject(Struct_801224C0 *arg0) {
     s32 pad[2];
     char *t;
     Struct_D_8020A7D4 *p;
@@ -469,7 +469,7 @@ void func_800C6FCC(char *arg0, s16 arg1, char *rec) {
  *      Else arg8 = 0 and, if arg9 != 0: arg9 ==
  *      D_8013FB3C runs func_800CA190(arg5, arg3, arg7)
  *      [arg7 in the a3 slot], else func_8011D3B8(arg9,
- *      buf) and, if arg3 != 0, func_800C8EB0(arg3, buf,
+ *      buf) and, if arg3 != 0, gameAddYRotatedVectorOffset(arg3, buf,
  *      arg7), then arg9 = 0; both set arg3 = buf and the
  *      s32 at arg3+0xC is kept in a local the asm stores
  *      but never reads. arg9 == 0 leaves arg3 alone.
@@ -579,7 +579,7 @@ s32 gameSpawnEffect(s32 arg0, s32 arg1, u16 arg2, void *arg3, s32 arg4,
                 } else {
                     func_8011D3B8(arg9, (f32 *)buf);
                     if (arg3 != 0) {
-                        func_800C8EB0((char *)arg3, buf, arg7);
+                        gameAddYRotatedVectorOffset((char *)arg3, buf, arg7);
                         unused = *(s32 *)((char *)arg3 + 0xC);
                     }
                     arg9 = 0;
@@ -890,8 +890,8 @@ u16 *gameAllocEffectObject(s32 flags, s32 vec, s32 a2, Struct_801224C0 *a3,
  * Best known diff: none recorded (not in docs/near-misses.md).
  *
  * Game code, no canonical name; semantics read from the asm.
- * s32 func_800C7B80(s32 index, char *a1, char *a2)
- * (unspecified prototype s32 func_800C7B80() in
+ * s32 gameUpdateEffectRecordStream(s32 index, char *a1, char *a2)
+ * (unspecified prototype s32 gameUpdateEffectRecordStream() in
  * include/prototypes.h; asm return value is leftover state,
  * clean C returns 0. D_801224C0/D_8020A7F4 are struct
  * pointers in include/globals.h, cast to char* at the use
@@ -920,7 +920,7 @@ extern u8 D_8012DE89[];
 extern u8 D_8012DCF0[];
 
 #ifdef NON_MATCHING
-s32 func_800C7B80(s32 index, char *a1, char *a2) {
+s32 gameUpdateEffectRecordStream(s32 index, char *a1, char *a2) {
     char *rec = (char *)D_801224C0 + index * 728;
     s32 value;
     if (a1 == 0 || *(s32 *)a1 == 0) {
@@ -964,7 +964,7 @@ s32 func_800C7B80(s32 index, char *a1, char *a2) {
     return 0;
 }
 #else
-#pragma GLOBAL_ASM("asm/nonmatchings/f313E0/func_800C7B80.s")
+#pragma GLOBAL_ASM("asm/nonmatchings/f313E0/gameUpdateEffectRecordStream.s")
 #endif
 
 /* Converted wave180 w1 tranche 10: local struct/extern views replaced
@@ -984,9 +984,9 @@ void gameUpdateEffects(void)
 
     if (D_8020A7D8 != 0) {
         gameUpdateEffectCameraYaw_func_800C7D1C();
-        func_800C7B80_func_800C7D1C(0, (*((s32*)&D_8020A7EC)));
-        func_800C7B80_func_800C7D1C(1, (*((s32*)&D_8020A7F0)));
-        func_800C7B80_func_800C7D1C(2, (*((s32*)&D_8020A7F4)));
+        gameUpdateEffectRecordStream_func_800C7D1C(0, (*((s32*)&D_8020A7EC)));
+        gameUpdateEffectRecordStream_func_800C7D1C(1, (*((s32*)&D_8020A7F0)));
+        gameUpdateEffectRecordStream_func_800C7D1C(2, (*((s32*)&D_8020A7F4)));
         p = (*((Struct_D_80129F40**)&D_8020A7D0));
         for (i = 0; i < 0x1A; i++) {
             if ((*((s32*)((char*)(p)+0x8))) != 0) {
@@ -1014,7 +1014,7 @@ void gameUpdateEffects(void)
    shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
 
-void func_800C7F5C(void) {
+void gameUpdateAllEffectObjectTransforms(void) {
     Struct_D_8020A7DC *p;
     int i;
     p = D_8020A7DC;
@@ -1299,7 +1299,7 @@ void gameUpdateEffectObjectTransform(char *arg0) {
                     var_fv0 -= 360.0f;
                 }
             }
-            func_800C8EB0_func_800C86D0(&(((f32*)((char*)(arg0)+0x34))[0]), &(((f32*)((char*)(&(spB))))[0]), var_fv0);
+            gameAddYRotatedVectorOffset_func_800C86D0(&(((f32*)((char*)(arg0)+0x34))[0]), &(((f32*)((char*)(&(spB))))[0]), var_fv0);
         } else {
             func_800CA190_func_800C86D0(spCC, &(((f32*)((char*)(arg0)+0x34))[0]), &(((f32*)((char*)(&(spB))))[0]), (*((f32*)((char*)(arg0)+0x20))));
         }
@@ -1421,7 +1421,7 @@ void gameResetEffectState(void) {
    proposals/structs-additions.diff, externs via shared headers.
    Local prototypes kept. */
 
-void func_800C8CD8(Struct_800C8CD8A *a0, s32 a1, u16 a2, s16 a3, s16 arg4, s16 arg5, Struct_800C8CD8S16 *arg6) {
+void gameSpawnTrackedEffect(Struct_800C8CD8A *a0, s32 a1, u16 a2, s16 a3, s16 arg4, s16 arg5, Struct_800C8CD8S16 *arg6) {
     Struct_800C8CD8B *b;
     Struct_D_8020A7E0 *e;
     s32 i;
@@ -1482,7 +1482,7 @@ void func_800C8CD8(Struct_800C8CD8A *a0, s32 a1, u16 a2, s16 a3, s16 arg4, s16 a
 
 
 
-void func_800C8EB0(char *arg0, char *arg1, float arg2) {
+void gameAddYRotatedVectorOffset(char *arg0, char *arg1, float arg2) {
     float x;
     float z;
     float pad;

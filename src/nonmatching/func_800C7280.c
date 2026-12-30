@@ -22,7 +22,7 @@
  *      Else arg8 = 0 and, if arg9 != 0: arg9 ==
  *      D_8013FB3C runs func_800CA190(arg5, arg3, arg7)
  *      [arg7 in the a3 slot], else func_8011D3B8(arg9,
- *      buf) and, if arg3 != 0, func_800C8EB0(arg3, buf,
+ *      buf) and, if arg3 != 0, gameAddYRotatedVectorOffset(arg3, buf,
  *      arg7), then arg9 = 0; both set arg3 = buf and the
  *      s32 at arg3+0xC is kept in a local the asm stores
  *      but never reads. arg9 == 0 leaves arg3 alone.
@@ -132,7 +132,7 @@ s32 gameSpawnEffect(s32 arg0, s32 arg1, u16 arg2, void *arg3, s32 arg4,
                 } else {
                     func_8011D3B8(arg9, (f32 *)buf);
                     if (arg3 != 0) {
-                        func_800C8EB0((char *)arg3, buf, arg7);
+                        gameAddYRotatedVectorOffset((char *)arg3, buf, arg7);
                         unused = *(s32 *)((char *)arg3 + 0xC);
                     }
                     arg9 = 0;

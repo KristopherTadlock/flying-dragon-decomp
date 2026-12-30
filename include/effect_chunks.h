@@ -67,7 +67,7 @@
  * 0x0E00-0x0E09, body_off 0): body is a 384-entry u16 offset
  * table, a zero separator, looping frame sub-streams each
  * ending 0x900N with N its length (every table value is a
- * sub-stream start), then zero pad.  Matched func_800C6E98
+ * sub-stream start), then zero pad.  Matched gameSpawnExtraExtentEffectObject
  * hands the body to a spawned object; what indexes the 384
  * entries is not proven.
  */

@@ -56,7 +56,7 @@ void gameUpdateEffectObjectTransform(char *arg0) {
                     var_fv0 -= 360.0f;
                 }
             }
-            func_800C8EB0(&(((f32*)((char*)(arg0)+0x34))[0]), &(((f32*)((char*)(&(spB))))[0]), var_fv0);
+            gameAddYRotatedVectorOffset(&(((f32*)((char*)(arg0)+0x34))[0]), &(((f32*)((char*)(&(spB))))[0]), var_fv0);
         } else {
             func_800CA190(spCC, &(((f32*)((char*)(arg0)+0x34))[0]), &(((f32*)((char*)(&(spB))))[0]), (*((f32*)((char*)(arg0)+0x20))));
         }

@@ -7,7 +7,7 @@
 #include "globals.h"
 #include "prototypes.h"  /* wave183 w1: local prototypes dropped */
 
-void func_800C8CD8(Struct_800C8CD8A *a0, s32 a1, u16 a2, s16 a3, s16 arg4, s16 arg5, Struct_800C8CD8S16 *arg6) {
+void gameSpawnTrackedEffect(Struct_800C8CD8A *a0, s32 a1, u16 a2, s16 a3, s16 arg4, s16 arg5, Struct_800C8CD8S16 *arg6) {
     Struct_800C8CD8B *b;
     Struct_D_8020A7E0 *e;
     s32 i;

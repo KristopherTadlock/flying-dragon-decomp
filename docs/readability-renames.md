@@ -1519,3 +1519,82 @@ clean, and `make verify` byte-identical ROM
 (SHA-1 5472fe1dcaaacaecba8d1bed8eab4a2146e58665). Combined
 unchanged 1459/1884 C-matched (77.4%), 419348/864948 bytes
 (48.5%) + 39 asm-documented + 218 NON_MATCHING.
+
+## Wave207 tranche 23
+
+5 more functions renamed, no globals, same mechanism as
+wave184-206 (`docs/renames.json` is the map, now 453 functions +
+152 globals; inventory/registries/piece filenames keep address
+names). All names are descriptive `game*` names, not claimed
+original. Every name below is proven by the matched or
+NON_MATCHING body, its matched/NON_MATCHING callers, or
+`include/effect_chunks.h`; no tentative names this tranche.
+Selection: the five effect-system leftovers left alone in
+wave205/206 tranches 21/22, named only for what their bodies
+prove -- the parts tranche 21/22 flagged as unproven (what
+indexes the extra extent's 384 entries, the exact meaning of
+the tracked-effect type/id argument, the +180-degree
+convention's meaning at the call sites, and the value/table
+fields of the record sync) are deliberately not claimed by
+these names.
+
+Functions: `func_800C6E98` ->
+`gameSpawnExtraExtentEffectObject` (matched: for a fighter
+whose character id `unk4` is 9..0x13, bumps its
+`D_8020A7EC`/`D_8020A7F0`/`D_8020A7F4` record's +4 count by
+2 and, unless `unk2C2` is set or the id is 0x13, looks the
+extra extent up in the registry by key
+`D_8012DCD8[character_id] + 0x400`, stores the entry's body
+pointer/count fields in the record, clears the previously
+linked object's head word, and spawns the object via
+`gameAllocEffectObject` handing it the record and the
+entry's resource at +0xC, per `include/effect_chunks.h`;
+only caller is `gameInitEffectsForFighter`),
+`func_800C7B80` -> `gameUpdateEffectRecordStream`
+(NON_MATCHING: `gameUpdateEffects` calls it once per frame
+for each of the three records `D_8020A7EC`/`D_8020A7F0`/
+`D_8020A7F4` with fighter indices 0/1/2; it recomputes the
+record's +8 value from the fighter's `unk8` state and the
+`D_8020A710`/`D_8020A714`/`D_8012DE89` tables, derives the
+record's +0xC stream index via `D_8012DCF0`, and resets the
+linked object's stream pointer at +8 to the indexed
+sub-stream of the record's +4 table, clearing its wait s16
+at +2 and bit 0x4000 of its flags -- or sets the wait to
+0xFF when the fighter's `unk8` is -1), `func_800C7F5C` ->
+`gameUpdateAllEffectObjectTransforms` (matched: walks all
+0x22 records of the `D_8020A7DC` effect-object pool and
+calls `gameUpdateEffectObjectTransform` on every active
+`0x8000`-flagged record; no caller found in
+matched/NON_MATCHING sources, as noted in tranche 21/22),
+`func_800C8CD8` -> `gameSpawnTrackedEffect` (matched: takes
+a free slot in the caller's fighter's 7-entry tracked-effect
+table `D_8020A7E0`/`D_8020A7E4` -- at most 4 live entries
+with the same type/id argument, each duplicate bumping the
+spawn key by 0x800 over `D_8012E468[id]` -- fills the slot
+from the caller's fields and its three s16 arguments, and
+spawns it via `gameSpawnEffect` with the `D_8012E274[id]`
+argument, freeing the slot again if the spawn returns 0;
+matched callers pass ids 0x19 and 0x25), `func_800C8EB0` ->
+`gameAddYRotatedVectorOffset` (matched: adds its first
+vector argument, rotated about Y by its angle argument
+flipped by 180 degrees, into its second vector argument,
+y component unrotated; called by
+`gameUpdateEffectObjectTransform`, `func_800CA190` and
+`gameSpawnEffect` to offset effect positions).
+
+Left alone: `D_8020C050` (as wave200-206), the type-4
+writer/handler pair `func_800B2BD0`/`func_800B3508` (as
+wave202-206: what the fighter's `unk2C3` countdown means is
+not yet proven), the snapshot tail triple
+`D_8020C2B4`/`D_8020C2AC`/`D_8020C2B0` (exact meaning
+unproven), and the interp delta fields `D_80208FC8`..`D_80208FEC`
+(they are the +8..+0x2C fields of
+`gameMatchPlaybackSnapshotInterp`, not separate globals).
+
+Verification (wave207): gen_src regenerated (stale churn in
+`src/f79D14.c`/`src/f79E60.c`/`src/f7A530.c`/`src/f7E640.c`
+reverted), `make split` clean, and `make verify`
+byte-identical ROM
+(SHA-1 5472fe1dcaaacaecba8d1bed8eab4a2146e58665). Combined
+unchanged 1460/1884 C-matched (77.5%), 421096/864948 bytes
+(48.7%) + 39 asm-documented + 228 NON_MATCHING.
