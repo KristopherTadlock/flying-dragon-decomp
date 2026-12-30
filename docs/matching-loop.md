@@ -1554,3 +1554,19 @@ Wave 202: 0 exact (4th zero). Combined
 NM19 +10 (188). Readability18 +6
 (427+151). Verify byte-identical, local
 only, push/JP-PAL merge pending Michael.
+
+Wave 203: 0 exact (5th zero-exact wave,
+NM/readability progress continues, stop
+rule all-progress not triggered).
+Combined 1459/1884 (77.4%), 419348/864948
+(48.5%) +39 asm +198 NON_MATCHING.
+2CA94 bd13 permuter reseed dead (18274
+iter, outputs bd13/bd85, score anti-
+correlation again). Rotation 8 new:
+func_800D3C30 1592B bd7 w4 new closer
+(next: permuter), 3477D8 bd191, 33C040
+bd198, rest bd503+. NM20 +10 (198,
+incl. D3C30 readable variant).
+Readability19 +5 (432+151). Verify
+byte-identical, local only, push/JP-PAL
+merge pending Michael approval.
