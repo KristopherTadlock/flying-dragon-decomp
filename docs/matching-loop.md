@@ -1608,3 +1608,22 @@ byte-identical (ca6aad9). NM22 +10
 (218) + NM compile fixes. Readability21
 +6/+1 (443+152). Verify byte-identical,
 local only, push/JP-PAL merge pending.
+
+Wave 206: +1 EXACT func_803454F0 1748B
+ov1 (zero-exact streak broken; type
+audit -> exact length -> 3 manual
+source-order fixes; permuter bd107).
+Combined 1460/1884 (77.5%), 421096/
+864948 (48.7%) +39 asm +228 NON_MATCHING.
+Rotation: 2EFC8 bd124 exact len
+(counter++ structural fix, permuter
+next), 481B8 bd353, 3A140 exact len
+bd1335 (u16 type fix), audio pair
+stubs need fresh manual, EFE44
+skeleton. Effect chunks 23824B/32
+build-wired byte-identical; remaining
+raw bin 11069952B (LZ classes need
+token-vs-compressed decision). NM23
++10 (228). Readability22 +5 (448+152).
+Verify byte-identical, local only,
+push/JP-PAL merge pending Michael.
