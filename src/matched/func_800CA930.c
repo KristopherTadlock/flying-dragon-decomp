@@ -7,7 +7,7 @@
 
 
 int func_800CA930(void) {
-    func_8009B2A4(1, 0x2F);
+    gameLoadOverlay(1, 0x2F);
     if (D_8020A808 == 0) {
         return 0;
     }

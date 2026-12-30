@@ -9,7 +9,7 @@ extern s32 D_8020C038;
 extern u32 D_8035EB5C;
 extern s32 func_8032A62C(void);
 extern void func_8032AA50(void);
-extern void func_800A1CF4(Big *);
+extern void gameUpdateStateChecksum(Big *);
 extern void func_80335AA0(s32, s32, s32, s32, s32, s32);
 s32 func_8032A900(void)
 {
@@ -36,7 +36,7 @@ s32 func_8032A900(void)
             D_8020FE80.e[D_8020C038].s[D_8035EB5C].b[1] =
             D_8020FE80.e[D_8020C038].s[D_8035EB5C].b[2] =
             D_8020FE80.e[D_8020C038].s[D_8035EB5C].b[3] = 0xFF;
-            func_800A1CF4(&D_8020FE80);
+            gameUpdateStateChecksum(&D_8020FE80);
             func_80335AA0(0, 0, 0, 0, 0, 0);
             done = 1;
             break;

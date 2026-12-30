@@ -4,7 +4,7 @@
  * Renames checked: no renamed global used. D_80134A64
  * absent from globals.h, local extern; header struct/
  * struct-pointer/array globals cast at use sites, none
- * redeclared. Prototype conflicts flagged: func_8009B2A4
+ * redeclared. Prototype conflicts flagged: gameLoadOverlay
  * is unspecified in the header and is called here with
  * the asm registers (id*2+6/7, dest, 0, leftover a3,
  * stack 0); func_80115F60 header is (s32,s32) but the asm
@@ -36,12 +36,12 @@ void func_800A19F4(void) {
         *(s32 *)(records + i * 0x2D8) = -1;
     }
     if (D_8020B7BC != 0xFF) {
-        func_8009B2A4(D_8020B7BC * 2 + 6, (char *)D_8020B4A0, 0,
+        gameLoadOverlay(D_8020B7BC * 2 + 6, (char *)D_8020B4A0, 0,
                       (s32)records, 0);
     }
     id1 = D_8020BC18;
     if (id1 != 0xFF) {
-        func_8009B2A4(id1 * 2 + 7, (char *)D_8020B610, 0, id1, 0);
+        gameLoadOverlay(id1 * 2 + 7, (char *)D_8020B610, 0, id1, 0);
     }
     func_80115F60(D_8020B7BC, id1);
     for (i = 0; i < 2; i++) {

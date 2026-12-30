@@ -5,7 +5,7 @@
 #include "globals.h"
 #include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
-int func_800AF1B4(unsigned char a){
+int gameGetPressedButtons(unsigned char a){
 switch(a){
 case 1:return gamePadPressed;
 case 2:return gamePad2Pressed;

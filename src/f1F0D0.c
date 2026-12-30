@@ -80,7 +80,7 @@ s32* func_800C08AC_func_800B6064(void);
 void gameDrawGlyphStream_func_800B60D8(s32*, s32, s32, u16*);
 void func_800B44D0_func_800B61A4();
 void func_800B60D8_func_800B61A4(s32);
-s32 func_8009B2A4_func_800B61A4();
+s32 gameLoadOverlay_func_800B61A4();
 void gameSetVideoMode_func_800B61A4(s32, s32, f32, f32);
 void gameLoadFontChunk_func_800B61A4(void);
 void gameUnloadFontChunk_func_800B61A4(void);
@@ -756,7 +756,7 @@ s32 func_800B61A4(s32 a0) {
         gameSetVideoMode_func_800B61A4(0, 0, 1.0f, 1.0f);
     }
     if ((*((s32*)((char*)(&D_8020FE80)+0x58))) == 3) {
-        return func_8009B2A4_func_800B61A4(0, 0x13);
+        return gameLoadOverlay_func_800B61A4(0, 0x13);
     }
     gameLoadIndexedTextureDesc_func_800B61A4(1);
     s3 = 1;

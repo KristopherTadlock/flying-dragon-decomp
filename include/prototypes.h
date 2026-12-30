@@ -53,7 +53,7 @@ s32 gameCancelScreenFade(void);                                        /* defini
 void gameUpdateScreenFade(void);                                       /* definition, 1 protos (0 unspecified); */
 void func_8009AD84(s16, s16, s32, u8, u8, u8, u8);              /* modal-prototype, 1 protos (0 unspecified); */
 void gameThreadEntry(s32);                                        /* definition, 1 protos (0 unspecified); conflicts: arg-count; */
-s32 func_8009B2A4(); /* wave180w3 v5: unspecified - dead-arg caller(s) x2 in converted set; was s32 func_8009B2A4(s32, s32); */
+s32 gameLoadOverlay(); /* wave180w3 v5: unspecified - dead-arg caller(s) x2 in converted set; was s32 gameLoadOverlay(s32, s32); */
 void gameSchedCreate(char*,u8,u8);  /* wave180w3 v2: definition-literal(converted); was void(void*,u8,u8) */
 s32 gameSchedAudioCmdQueue(s32);                                         /* definition, 0 protos (0 unspecified); */
 void* gameSchedGfxCmdQueue(void*);                                     /* definition, 0 protos (0 unspecified); */
@@ -73,10 +73,10 @@ s16 func_8009C174(void);                                        /* definition, 0
 void gameSubmitGfxTask(void*, void*, s32, s32, s32);                /* modal-prototype, 6 protos (1 unspecified); conflicts: arg-types; */
 void func_8009C314(s32);                                        /* modal-prototype, 3 protos (1 unspecified); */
 void func_8009CB00(s32);                                        /* definition, 5 protos (1 unspecified); */
-void func_8009CFE4(s32);                                        /* definition, 0 protos (0 unspecified); */
+void gameEmitPerspective(s32);                                        /* definition, 0 protos (0 unspecified); */
 void func_8009D438(void*, s32);                                 /* definition, 5 protos (1 unspecified); conflicts: arg-types; */
 s32 func_8009F7AC(char*,s32,s32,s32);  /* wave180w3 v2: definition-literal(converted); was s32(void*,s32,s32,s32) */
-void func_8009F958(char*,s16,s16,s16,u8,u8,u8,u8);  /* wave180w3 v2: definition-literal(converted); was void(void*,s16,s16,s16,u8,u8,u8,u8) */
+void gameInitVertex(char*,s16,s16,s16,u8,u8,u8,u8);  /* wave180w3 v2: definition-literal(converted); was void(void*,s16,s16,s16,u8,u8,u8,u8) */
 void func_8009F9A0(void);                                       /* definition, 0 protos (0 unspecified); */
 void func_8009F9A8(s32);                                        /* definition, 1 protos (0 unspecified); */
 s32 gameLoadLayerChunkA(s32, s32);                                    /* definition, 1 protos (0 unspecified); conflicts: return-type,arg-types; */
@@ -91,7 +91,7 @@ void func_800A10B0(char*);                                      /* modal-prototy
 void gameUpdatePadButtons(s32);                                        /* definition, 0 protos (0 unspecified); */
 void func_800A1870(void);                                       /* definition, 1 protos (0 unspecified); */
 void gameLoadPlayerModels(s32);                                        /* definition, 0 protos (0 unspecified); */
-void func_800A1CF4(); /* wave180w3 v5: unspecified - dead-arg caller(s) x1 in converted set; was void func_800A1CF4(u8*); */
+void gameUpdateStateChecksum(); /* wave180w3 v5: unspecified - dead-arg caller(s) x1 in converted set; was void gameUpdateStateChecksum(u8*); */
 void func_800A1EE4(void);                                       /* definition, 0 protos (0 unspecified); */
 void func_800A2180(s32, s32, s32, s32);                         /* modal-prototype, 5 protos (3 unspecified); */
 void func_800A278C(s32);                                        /* definition, 0 protos (0 unspecified); */
@@ -216,7 +216,7 @@ void gameLoadFontChunk(void);                                       /* definitio
 void gameUnloadFontChunk(void);                                       /* definition, 12 protos (3 unspecified); */
 void gameDrawGlyphStream(s32*, s32, s32, u16*);                       /* modal-prototype, 26 protos (3 unspecified); conflicts: arg-types; */
 s32 func_800AEC04(s32, s32, s32);                               /* modal-prototype, 5 protos (1 unspecified); conflicts: return-type,arg-types; */
-s32 func_800AF1B4(u8);                                          /* definition, 0 protos (0 unspecified); */
+s32 gameGetPressedButtons(u8);                                          /* definition, 0 protos (0 unspecified); */
 void func_800AF3EC(void);                                       /* definition, 0 protos (0 unspecified); */
 void gameLoadTilemapLayer(s32, s32, s32);                              /* modal-prototype, 2 protos (0 unspecified); conflicts: arg-types; */
 s32 func_800AF790(s32, s32);                                    /* definition, 0 protos (0 unspecified); */

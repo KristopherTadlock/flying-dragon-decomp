@@ -5,7 +5,7 @@
 s32 gameSetScreenFadeState_func_800A2A18(s32);
 void gameResetScreenFadeAndRumble_func_800A2A18();
 void func_800A1870_func_800A2A18(void);
-void func_800A1CF4_func_800A2A18();
+void gameUpdateStateChecksum_func_800A2A18();
 void func_800A4F5C_func_800A2A18(void);
 void func_800A5D14_func_800A2A18(void);
 
@@ -34,7 +34,7 @@ void func_800A2A18(void) {
         case 5:
         case 6:
             (D_8020FE80.unk174) = D_8016B438;
-            func_800A1CF4_func_800A2A18(&D_8020FE80);
+            gameUpdateStateChecksum_func_800A2A18(&D_8020FE80);
             func_800A1870_func_800A2A18();
             if (D_80129064[D_8016B444] != 0 && D_8016B448 == 0) {
                 func_800A4F5C_func_800A2A18();
@@ -48,9 +48,9 @@ void func_800A2A18(void) {
     (D_8013FA28.unk20) = 0.8f;
     (D_8013FA28.unk1C) = (D_8013FA28.unk20);
     (D_8013FA28.unk18) = (D_8013FA28.unk1C);
-    (*((f32*)&D_8013F86C)) = 33.0f;
-    D_8013F870 = 20.0f;
-    D_8013F874 = 2000.0f;
+    (*((f32*)&gamePerspectiveFovy)) = 33.0f;
+    gamePerspectiveNear = 20.0f;
+    gamePerspectiveFar = 2000.0f;
     D_8012A084 = 2;
     gameSetScreenFadeState_func_800A2A18(local);
 }

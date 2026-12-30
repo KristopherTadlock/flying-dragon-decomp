@@ -6,4 +6,4 @@
 #include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
  
-void func_800BDB40(void){ if(D_8020C038==0){ func_8009B2A4(1,0x32); } else { func_8009B2A4(1,0x33); } }
+void func_800BDB40(void){ if(D_8020C038==0){ gameLoadOverlay(1,0x32); } else { gameLoadOverlay(1,0x33); } }

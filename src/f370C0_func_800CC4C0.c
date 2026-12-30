@@ -3,8 +3,8 @@
 #include "globals.h"
 #include "prototypes.h"
 s32 gameWaitFrames_func_800CC4C0();
-s32 func_8009B2A4_func_800CC4C0();
-void func_800A1CF4_func_800CC4C0();
+s32 gameLoadOverlay_func_800CC4C0();
+void gameUpdateStateChecksum_func_800CC4C0();
 s32 func_800A6424_func_800CC4C0(s32,s32,s32,s32,void (*)(),s32 (*)(),void (*)(),s32 (*)());
 void gameStopSequence_func_800CC4C0(void);
 void func_800CC97C_func_800CC4C0(void);
@@ -51,7 +51,7 @@ void func_800CC4C0(void) {
     gameStopSequence_func_800CC4C0();
     gameWaitFrames_func_800CC4C0(0);
     while (1) {
-        func_8009B2A4_func_800CC4C0(1, 0x47);
+        gameLoadOverlay_func_800CC4C0(1, 0x47);
         if (D_8020ACE8 != 0x80) {
             break;
         }
@@ -102,12 +102,12 @@ void func_800CC4C0(void) {
             (*((s32*)((char*)(&D_8020FE80)+0x15C))) = (s32)((char**)&D_8012E670)[D_8020ACD0];
             (*((s32*)((char*)(&D_8020FE80)+0x160))) = (*((s32*)((char*)(&D_8020FE80)+0x164))) = 0;
             D_8020C288 = 0;
-            func_800A1CF4_func_800CC4C0(((char*)&D_8020FE80));
+            gameUpdateStateChecksum_func_800CC4C0(((char*)&D_8020FE80));
             func_800CCBFC_func_800CC4C0();
             (*((s32*)((char*)(&D_8020FE80)+0x15C))) = var_s3;
             (*((s32*)((char*)(&D_8020FE80)+0x160))) = var_s4;
             (*((s32*)((char*)(&D_8020FE80)+0x164))) = var_s5;
-            func_800A1CF4_func_800CC4C0(((char*)&D_8020FE80));
+            gameUpdateStateChecksum_func_800CC4C0(((char*)&D_8020FE80));
             break;
         }
         D_8020ACE8 = 0;

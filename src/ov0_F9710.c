@@ -204,7 +204,7 @@ extern struct Big_func_8037180C D_80215BC0_func_8037180C[];
 s32 func_80372210_func_8037180C(struct Elem_func_8037180C *, s32, s32 *, s32);
 void func_80371C6C_func_8037180C(struct Local_func_8037180C *);
 void func_8037175C_func_8037180C(s32, s32, s32, s32);
-void func_800A1CF4_func_8037180C(struct G_func_8037180C *);
+void gameUpdateStateChecksum_func_8037180C(struct G_func_8037180C *);
 void func_803712F8_func_8037180C(void);
 s32 func_8037180C(void) {
 struct Elem_func_8037180C *s0; struct Elem_func_8037180C *s1; struct Local_func_8037180C local; s32 old; s32 v; s32 t;
@@ -235,7 +235,7 @@ struct Elem_func_8037180C *s0; struct Elem_func_8037180C *s1; struct Local_func_
     t = local.h.u_func_8037180C.p_func_8037180C.lo; s0->fB8 = t; s1->fB8 = t;
     func_8037175C_func_8037180C(0, 0, D_8020C038_func_8037180C, v);
     s1->fA0 = s0->fA0;
-    func_800A1CF4_func_8037180C(&D_8020FE80_func_8037180C);
+    gameUpdateStateChecksum_func_8037180C(&D_8020FE80_func_8037180C);
     func_803712F8_func_8037180C();
     return old - s0->fA0;
 }

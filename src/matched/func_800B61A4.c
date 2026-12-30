@@ -30,7 +30,7 @@ s32 func_800B61A4(s32 a0) {
         gameSetVideoMode(0, 0, 1.0f, 1.0f);
     }
     if ((*((s32*)((char*)(&D_8020FE80)+0x58))) == 3) {
-        return func_8009B2A4(0, 0x13);
+        return gameLoadOverlay(0, 0x13);
     }
     gameLoadIndexedTextureDesc(1);
     s3 = 1;

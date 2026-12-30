@@ -22,8 +22,8 @@ int func_800BF6D4(void) {
         return 0;
     }
     (*((Struct_800BF6D4Big*)&D_8020FE80)).elems[D_8020C038].v = v | 0x80000000;
-    func_800A1CF4(&(*((Struct_800BF6D4Big*)&D_8020FE80)));
-    func_8009B2A4(1, 0x5A);
+    gameUpdateStateChecksum(&(*((Struct_800BF6D4Big*)&D_8020FE80)));
+    gameLoadOverlay(1, 0x5A);
     D_80209170 = 0xFF;
     return 1;
 }

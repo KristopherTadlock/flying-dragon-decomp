@@ -42,6 +42,6 @@ void func_800CC26C(void) {
         }
     }
     (*((u16*)((char*)(&D_8020FE80)+0x11EC))) = (*((u16*)((char*)(&D_8020FE80)+0x11EE))) = 0x270F;
-    func_800A1CF4(&D_8020FE80);
+    gameUpdateStateChecksum(&D_8020FE80);
 }
 void func_800CC26C_stub(void) {}

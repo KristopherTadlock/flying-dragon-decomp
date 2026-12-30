@@ -405,7 +405,12 @@
     "func_800972F4": "gameFreePaletteCycleLayer",
     "func_8009732C": "gameCycleLayerPalette",
     "func_800973C4": "gameLoadPaletteCycleLayerWithCellmap",
-    "func_80098E8C": "gameResetScreenFadeAndRumble"
+    "func_80098E8C": "gameResetScreenFadeAndRumble",
+    "func_8009B2A4": "gameLoadOverlay",
+    "func_800A1CF4": "gameUpdateStateChecksum",
+    "func_800AF1B4": "gameGetPressedButtons",
+    "func_8009F958": "gameInitVertex",
+    "func_8009CFE4": "gameEmitPerspective"
   },
   "globals": {
     "D_80000300": "osTvType",
@@ -538,6 +543,12 @@
     "D_8016B530": "gameStaticTilemapLayer1",
     "D_8013FA10": "gamePaletteCycleLayer",
     "D_8013FA20": "gamePaletteCycleLayerDesc",
-    "D_8013FA24": "gamePaletteCycleState"
+    "D_8013FA24": "gamePaletteCycleState",
+    "D_80122990": "gameOverlayTable",
+    "D_80181DB0": "gameOverlayDmaMesg",
+    "D_8013F86C": "gamePerspectiveFovy",
+    "D_8013F870": "gamePerspectiveNear",
+    "D_8013F874": "gamePerspectiveFar",
+    "D_8013F878": "gamePerspectiveNorm"
   }
 }

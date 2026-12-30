@@ -2,15 +2,15 @@
 #include "structs.h"
 #include "globals.h"
 #include "prototypes.h"
-s32 func_8009B2A4_func_800CA930();
-s32 func_8009B2A4_func_800CA96C();
+s32 gameLoadOverlay_func_800CA930();
+s32 gameLoadOverlay_func_800CA96C();
 
 /* Converted wave176 w1 tranche 6: local typedefs/externs replaced by
    shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
 
 int func_800CA930(void) {
-    func_8009B2A4_func_800CA930(1, 0x2F);
+    gameLoadOverlay_func_800CA930(1, 0x2F);
     if (D_8020A808 == 0) {
         return 0;
     }
@@ -22,7 +22,7 @@ int func_800CA930(void) {
 
 
 int func_800CA96C(char a0) {
-    return func_8009B2A4_func_800CA96C(1, 0x2E);
+    return gameLoadOverlay_func_800CA96C(1, 0x2E);
 }
 
 /* Converted wave177 w1 tranche 7: local typedefs/externs replaced by

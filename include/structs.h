@@ -1236,19 +1236,19 @@ typedef struct Struct_D_8012263C {
     s32 unkC;                         /* +0xC */ /* 1 obs */
 } Struct_D_8012263C; /* emitted size 0x10, lower bound only */
 
-/* D_80122990: 10 field obs, 0 offset conflicts */
-typedef struct Struct_D_80122990 {
-    s32 unk0;                         /* +0x0 */ /* 1 obs */
-    s32 unk4;                         /* +0x4 */ /* 1 obs */
-    s32 unk8;                         /* +0x8 */ /* 1 obs */
-    s32 unkC;                         /* +0xC */ /* 1 obs */
-    s32 unk10;                        /* +0x10 */ /* 1 obs */
-    s32 unk14;                        /* +0x14 */ /* 1 obs */
-    s32 unk18;                        /* +0x18 */ /* 1 obs */
-    s32 unk1C;                        /* +0x1C */ /* 1 obs */
-    s32 unk20;                        /* +0x20 */ /* 1 obs */
-    u8 unk24[0x4];                    /* +0x24 */ /* int ()() *, 1 obs */
-} Struct_D_80122990; /* emitted size 0x28, lower bound only */
+/* gameOverlayTable: 10 field obs, 0 offset conflicts */
+typedef struct GameOverlayEntry { /* wave199: gameOverlayTable entry, fields from gameLoadOverlay */
+    s32 loadAddr;                     /* +0x0 */ /* 1 obs */
+    s32 textStart;                    /* +0x4 */ /* 1 obs */
+    s32 textEnd;                      /* +0x8 */ /* 1 obs */
+    s32 dataStart;                    /* +0xC */ /* 1 obs */
+    s32 dataEnd;                      /* +0x10 */ /* 1 obs */
+    s32 bssStart;                     /* +0x14 */ /* 1 obs */
+    s32 bssEnd;                       /* +0x18 */ /* 1 obs */
+    s32 romStart;                     /* +0x1C */ /* 1 obs */
+    s32 romEnd;                       /* +0x20 */ /* 1 obs */
+    u8 entry[0x4];                    /* +0x24 */ /* int ()() *, 1 obs */
+} GameOverlayEntry; /* emitted size 0x28, lower bound only */
 
 /* gameFramebuffers: 2 field obs, 0 offset conflicts */
 typedef struct Struct_D_80123120 {

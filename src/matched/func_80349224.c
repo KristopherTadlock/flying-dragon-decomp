@@ -14,7 +14,7 @@ extern struct Src D_8035EC68[];
 extern struct Src D_8035ED30[];
 extern struct Src D_8035EE00[];
 extern struct Idx D_8035EBD0[];
-extern void func_800A1CF4(struct Dest *);
+extern void gameUpdateStateChecksum(struct Dest *);
 void func_80349224(s32 arg0, s32 arg1) {
     s32 i; u8 val;
     for (i = 0; i < 4; i++) {
@@ -37,5 +37,5 @@ void func_80349224(s32 arg0, s32 arg1) {
             break;
         }
     }
-    func_800A1CF4(&D_8020FE80);
+    gameUpdateStateChecksum(&D_8020FE80);
 }

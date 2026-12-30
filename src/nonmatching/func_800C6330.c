@@ -9,7 +9,7 @@
  * max(func_800C6244(i) table value / 10, 1) to the u16 counter at
  * base + mode*2200 + (idx-9)*200 + 0x2E5E + i*2, clamped to
  * 0x3E7 (zero table values skipped), and calls
- * func_800A1CF4(&D_8020FE80).
+ * gameUpdateStateChecksum(&D_8020FE80).
  */
 
 #ifdef NON_MATCHING
@@ -64,7 +64,7 @@ void func_800C6330(void) {
         }
         counters++;
     }
-    func_800A1CF4(base);
+    gameUpdateStateChecksum(base);
 }
 #else
 #pragma GLOBAL_ASM("asm/nonmatchings/f3019C/func_800C6330.s")

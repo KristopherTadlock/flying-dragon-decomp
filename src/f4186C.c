@@ -9,7 +9,7 @@ void func_800DA21C_func_800D7E44(s32);
 void func_800DA290_func_800D7E44(s32);
 void func_800D80A8_func_800D7EBC();
 void func_800D7EBC_func_800D7FD8(char*);
-s32 func_8009B2A4_func_800D7FD8();
+s32 gameLoadOverlay_func_800D7FD8();
 void func_800D8C18_func_800D7FD8(s32, s32);
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f4186C/func_800D6C6C.s")
@@ -287,8 +287,8 @@ void func_800D7EBC(char *arg0) {
 
 
 void func_800D7FD8(s32 arg0, s32 arg1, s32 arg2) {
-    func_8009B2A4_func_800D7FD8((*((u8*)((char*)(&D_8020B780)+0x3C))) * 2 + 6, ((char*)&D_8020B4A0));
-    func_8009B2A4_func_800D7FD8((*((u8*)((char*)(&D_8020B780)+0x498))) * 2 + 7, ((char*)&D_8020B610));
+    gameLoadOverlay_func_800D7FD8((*((u8*)((char*)(&D_8020B780)+0x3C))) * 2 + 6, ((char*)&D_8020B4A0));
+    gameLoadOverlay_func_800D7FD8((*((u8*)((char*)(&D_8020B780)+0x498))) * 2 + 7, ((char*)&D_8020B610));
     if (D_8020FED4 != 0) {
         if (arg2 == 0) {
             func_800D8C18_func_800D7FD8(arg0, arg1);

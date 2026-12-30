@@ -9,7 +9,7 @@ extern B D_80373BBC;
 extern u8 D_8016B3D0[];
 s32 gameSetScreenFadeState(s32);
 void gameResetScreenFadeAndRumble(void);
-void func_800A1CF4(void *);
+void gameUpdateStateChecksum(void *);
 s32 func_800AEC04(s32, s32, s32);
 void longjmp(void *, s32);
 s32 func_8036B4DC(s32);
@@ -72,7 +72,7 @@ s32 func_8036DD14(void) {
                 if (D_8020FE80.arr[D_8020C038][out][idx] == 0xFF) { D_8020FE80.arr[D_8020C038][out][idx] = code; break; }
             }
         }
-        func_800A1CF4(&D_8020FE80);
+        gameUpdateStateChecksum(&D_8020FE80);
         if (idx < 0) {
             gameSetScreenFadeState(2);
             func_800AEC04(0x12D, 0, 0);

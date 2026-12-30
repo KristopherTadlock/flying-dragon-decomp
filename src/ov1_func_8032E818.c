@@ -19,7 +19,7 @@ extern s32 D_8035EB0C_func_8032E818;
 extern s32 D_8035EB30_func_8032E818;
 extern s32 D_8035EB34_func_8032E818;
 extern void func_80333D80_func_8032E818(void);
-extern void func_8009B2A4_func_8032E818(s32, s32);
+extern void gameLoadOverlay_func_8032E818(s32, s32);
 extern void func_803326B0_func_8032E818(void);
 extern void gameTilemapFillRect_func_8032E818(char *, s32, s32, s32, s32, s32);
 extern void gameDrawTextOrTiles_func_8032E818(char *, s32, s32, s32, s32, s32, s32);
@@ -37,7 +37,7 @@ void func_8032E818(s32 arg0, s16 arg1) {
     switch (*state) {
     case 0:
         func_80333D80_func_8032E818();
-        func_8009B2A4_func_8032E818(0, 5);
+        gameLoadOverlay_func_8032E818(0, 5);
         func_803326B0_func_8032E818();
         *timer = 10;
         (*state)++;

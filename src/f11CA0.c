@@ -2,9 +2,9 @@
 #include "structs.h"
 #include "globals.h"
 #include "prototypes.h"
-s32 func_8009B2A4_func_800A72D8();
+s32 gameLoadOverlay_func_800A72D8();
 void func_800A739C_func_800A7324(void);
-s32 func_8009B2A4_func_800A7324();
+s32 gameLoadOverlay_func_800A7324();
 void func_800C0258_func_800A7324(void);
 void func_800C027C_func_800A7324(void);
 void func_800F9E58_func_800A7324(void);
@@ -31,9 +31,9 @@ void func_800B4C64_func_800A8FE4(void);
 void func_800B5EA4_func_800A8FE4(void);
 void func_800B5F08_func_800A8FE4(void);
 void func_800C62D4_func_800A8FE4(s32, s32);
-void func_800A1CF4_func_800A91B8();
+void gameUpdateStateChecksum_func_800A91B8();
 s32 func_800CD49C_func_800A91B8();
-void func_800A1CF4_func_800A9384();
+void gameUpdateStateChecksum_func_800A9384();
 s32 gameWaitFrames_func_800A9630();
 void func_80098A80_func_800A9630();
 s32 gameRand_func_800A9630(void);
@@ -62,7 +62,7 @@ void func_800AC91C_func_800A9DE8();
  * unless state+0x58==1 with D_8020C104==0 and
  * D_8020C2E4!=0, runs A7324, maybe 0xFF-fills sprite
  * bytes and loads chunk 0x32/0x33/0x34/0x64 via
- * func_8009B2A4(1, id) depending on +0x58/+0x54/mode,
+ * gameLoadOverlay(1, id) depending on +0x58/+0x54/mode,
  * and DB4E4 if +0x54. Then A7708, clear sprite queue,
  * ACA94, chunks 0x5B/0x5C if +0x58==3. Exits when
  * D_8020C278!=0, or A7708 returned 2 in the +0x58==1/
@@ -109,12 +109,12 @@ s32 func_800A70A0(void) {
                     p[0x2C2] = 0xFF;
                 } while (p != D_8020AEC8);
                 if (*(s32 *)(state + 0x54) != 0) {
-                    func_8009B2A4(1, D_8020C038 == 0 ? 0x32 : 0x33);
+                    gameLoadOverlay(1, D_8020C038 == 0 ? 0x32 : 0x33);
                 }
             } else if (*(s32 *)(state + 0x54) != 0) {
-                func_8009B2A4(1, 0x34);
+                gameLoadOverlay(1, 0x34);
             } else {
-                func_8009B2A4(1, 0x64);
+                gameLoadOverlay(1, 0x64);
             }
             if (*(s32 *)(state + 0x54) != 0) {
                 func_800DB4E4();
@@ -124,8 +124,8 @@ s32 func_800A70A0(void) {
         gameClearSpriteQueue();
         func_800ACA94();
         if (*(s32 *)(state + 0x58) == 3) {
-            func_8009B2A4(1, 0x5B);
-            func_8009B2A4(1, 0x5C);
+            gameLoadOverlay(1, 0x5B);
+            gameLoadOverlay(1, 0x5C);
         }
         if (D_8020C278 != 0) {
             break;
@@ -153,9 +153,9 @@ void func_800A72D8(void) {
         return;
     }
     if (D_8020C288 == 0) {
-        func_8009B2A4_func_800A72D8(1, 0x5C);
+        gameLoadOverlay_func_800A72D8(1, 0x5C);
     } else {
-        func_8009B2A4_func_800A72D8(1, 0x5B);
+        gameLoadOverlay_func_800A72D8(1, 0x5B);
     }
 }
 
@@ -170,9 +170,9 @@ void func_800A72D8(void) {
 void func_800A7324(void) {
     func_800F9E58_func_800A7324();
     if (D_8020FED8 == 1 && D_8020C104 == 0) {
-        func_8009B2A4_func_800A7324(1, 3);
+        gameLoadOverlay_func_800A7324(1, 3);
     } else {
-        func_8009B2A4_func_800A7324(1, 0);
+        gameLoadOverlay_func_800A7324(1, 0);
     }
     func_800A739C_func_800A7324();
     func_800C0258_func_800A7324();
@@ -705,7 +705,7 @@ void func_800A91B8(void) {
             break;
         }
     }
-    func_800A1CF4_func_800A91B8(&D_8020FE80);
+    gameUpdateStateChecksum_func_800A91B8(&D_8020FE80);
 }
 
 /* Converted wave179 w1 tranche 9: local struct/extern views replaced
@@ -739,7 +739,7 @@ void func_800A9384(void) {
             *(unsigned int *)(((char*)&D_8020FE80) + a2 * 0x5C + 0x960) = v;
         }
     }
-    func_800A1CF4_func_800A9384(((char*)&D_8020FE80));
+    gameUpdateStateChecksum_func_800A9384(((char*)&D_8020FE80));
 }
 
 /* NON_MATCHING candidate (wave185 w4) -- NOT matched. Piece: src/f11CA0.c.

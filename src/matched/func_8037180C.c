@@ -12,7 +12,7 @@ extern struct Big D_80215BC0[];
 s32 func_80372210(struct Elem *, s32, s32 *, s32);
 void func_80371C6C(struct Local *);
 void func_8037175C(s32, s32, s32, s32);
-void func_800A1CF4(struct G *);
+void gameUpdateStateChecksum(struct G *);
 void func_803712F8(void);
 s32 func_8037180C(void) {
 struct Elem *s0; struct Elem *s1; struct Local local; s32 old; s32 v; s32 t;
@@ -43,7 +43,7 @@ struct Elem *s0; struct Elem *s1; struct Local local; s32 old; s32 v; s32 t;
     t = local.h.u.p.lo; s0->fB8 = t; s1->fB8 = t;
     func_8037175C(0, 0, D_8020C038, v);
     s1->fA0 = s0->fA0;
-    func_800A1CF4(&D_8020FE80);
+    gameUpdateStateChecksum(&D_8020FE80);
     func_803712F8();
     return old - s0->fA0;
 }

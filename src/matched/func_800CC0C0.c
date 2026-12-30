@@ -34,5 +34,5 @@ void func_800CC0C0(void) {
             ((s32 (*)[7])((char*)(&D_8020FE80)+0x5C98))[i][j] = -1;
         }
     }
-    func_800A1CF4(&D_8020FE80);
+    gameUpdateStateChecksum(&D_8020FE80);
 }

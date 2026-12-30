@@ -116,7 +116,7 @@ done:
             savedC0 = D_802091C0;
             D_80209170 = 0x6E;
             D_802091C0 = 1;
-            func_800A1CF4(((char*)&D_8020FE80));
+            gameUpdateStateChecksum(((char*)&D_8020FE80));
             D_8020C07C = 0;
             D_802091B4 = D_8020916C;
             func_800A7708();
@@ -124,7 +124,7 @@ done:
             *D_80209210 = D_802091DC;
             *D_80209214 = D_802091E0;
             *D_80209218 = D_802091E4;
-            func_800A1CF4(((char*)&D_8020FE80));
+            gameUpdateStateChecksum(((char*)&D_8020FE80));
             func_800BF3E8();
             func_800BF550();
             D_80209170 = savedByte;

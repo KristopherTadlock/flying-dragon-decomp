@@ -23,7 +23,7 @@
  * is nonzero, fifteen bytes from state + 165*side +
  * 15*first + 0x5AC7 (first is the first of the three
  * s32s above) go to elem+0x434. Ends with
- * func_800A1CF4(state).
+ * gameUpdateStateChecksum(state).
  */
 
 #ifdef NON_MATCHING
@@ -67,7 +67,7 @@ void func_800C02A0(s32 idx, s32 side) {
             elem[0x434 + i] = table[i];
         }
     }
-    func_800A1CF4((s32)state);
+    gameUpdateStateChecksum((s32)state);
 }
 #else
 #pragma GLOBAL_ASM("asm/nonmatchings/f2908C/func_800C02A0.s")

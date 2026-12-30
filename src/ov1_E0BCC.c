@@ -70,7 +70,7 @@ s32 func_8034D094(void){ s32 v1=0; s32 v0; if(D_8020C038_func_8034D094==0) v0=ga
 extern s32 D_8020C038_func_8034D0EC;
 extern u8 D_8020FE80_func_8034D0EC[];
 extern s32 D_8035782C_func_8034D0EC[];
-extern void func_800A1CF4_func_8034D0EC(u8 *);
+extern void gameUpdateStateChecksum_func_8034D0EC(u8 *);
 void func_8034D0EC(s32 arg0) {
     s32 mask;
     s32 idx;
@@ -84,7 +84,7 @@ void func_8034D0EC(s32 arg0) {
     }
     p = D_8020FE80_func_8034D0EC + D_8020C038_func_8034D0EC * 28 + idx * 4;
     *(s32 *)(p + 0x5CD0) |= mask;
-    func_800A1CF4_func_8034D0EC(D_8020FE80_func_8034D0EC);
+    gameUpdateStateChecksum_func_8034D0EC(D_8020FE80_func_8034D0EC);
 }
 
 

@@ -11,8 +11,8 @@ void func_800A72D8(void) {
         return;
     }
     if (D_8020C288 == 0) {
-        func_8009B2A4(1, 0x5C);
+        gameLoadOverlay(1, 0x5C);
     } else {
-        func_8009B2A4(1, 0x5B);
+        gameLoadOverlay(1, 0x5B);
     }
 }

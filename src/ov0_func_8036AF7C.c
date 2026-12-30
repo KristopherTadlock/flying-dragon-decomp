@@ -4,8 +4,8 @@
 struct Words_func_8036AF7C { s32 w[8]; };
 #define NULL ((void*)0)
 s32 gameSetScreenFadeState_func_8036AF7C();
-s32 func_8009B2A4();
-s32 func_800A1CF4_func_8036AF7C();
+s32 gameLoadOverlay();
+s32 gameUpdateStateChecksum_func_8036AF7C();
 s32 gameRequestControllerQuery_func_8036AF7C();
 u32 gameSubmitPakRequest_func_8036AF7C();
 s32 func_800AEC04_func_8036AF7C();
@@ -145,7 +145,7 @@ success:
     (*(s32 *)(D_80215BA8_func_8036AF7C + 0x10)) = arg0;
     (*(s32 *)(D_80215BA8_func_8036AF7C + 0xC)) = 0;
     (*(s32 *)(D_80215BA8_func_8036AF7C + 0x8)) = (*(s32 *)(D_80181DF8_func_8036AF7C + 0x3C));
-    if (func_8009B2A4(5, D_80215BA8_func_8036AF7C) == 0) {
+    if (gameLoadOverlay(5, D_80215BA8_func_8036AF7C) == 0) {
         tmp = (arg0 * 0x64) + 0x6D;
         gameSetScreenFadeState_func_8036AF7C(2);
         func_800AEC04_func_8036AF7C(tmp, 0, 0);
@@ -162,7 +162,7 @@ success:
         }
     }
     *(s32 *)(D_8020FF28_func_8036AF7C + (arg0 * 4)) = 1;
-    func_800A1CF4_func_8036AF7C(D_8020FE80_func_8036AF7C);
+    gameUpdateStateChecksum_func_8036AF7C(D_8020FE80_func_8036AF7C);
     gameSetScreenFadeState_func_8036AF7C(saved);
     return 1;
 error:

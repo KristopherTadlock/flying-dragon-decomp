@@ -333,11 +333,11 @@ void func_8033048C(void) {
        
 
 extern void func_80330914_func_803308E8(s32);
-extern void func_800A1CF4_func_803308E8(void *);
+extern void gameUpdateStateChecksum_func_803308E8(void *);
 extern s32 D_8020FE80_func_803308E8;
 void func_803308E8(s32 a0) {
     func_80330914_func_803308E8(a0);
-    func_800A1CF4_func_803308E8(&D_8020FE80_func_803308E8);
+    gameUpdateStateChecksum_func_803308E8(&D_8020FE80_func_803308E8);
 }
 
 #pragma GLOBAL_ASM("asm/nonmatchings/ov1_C2828/func_80330914.s")
@@ -353,7 +353,7 @@ struct Idx_func_803319E8 { s32 v[4]; };
 extern s32 D_8020C038_func_803319E8; extern s32 D_8035EB5C_func_803319E8; extern struct Idx_func_803319E8 D_8035EBD0_func_803319E8[];
 extern struct Src_func_803319E8 D_8035EC68_func_803319E8[]; extern struct Src_func_803319E8 D_8035ED30_func_803319E8[]; extern struct Src_func_803319E8 D_8035EE00_func_803319E8[];
 extern struct Dest_func_803319E8 D_8020FE80_func_803319E8;
-extern void func_800A1CF4_func_803319E8(struct Dest_func_803319E8 *);
+extern void gameUpdateStateChecksum_func_803319E8(struct Dest_func_803319E8 *);
 void func_803319E8(void) {
     s32 i; s32 val; u8 tmp; u8 tmp2; s32 c; s32 e;
     c = D_8020C038_func_803319E8; e = D_8035EB5C_func_803319E8;
@@ -385,7 +385,7 @@ case 3: tmp = D_8035EE00_func_803319E8[c].data[val - 1];
             }
         }
     }
-    func_800A1CF4_func_803319E8(&D_8020FE80_func_803319E8);
+    gameUpdateStateChecksum_func_803319E8(&D_8020FE80_func_803319E8);
 }
 
 #pragma GLOBAL_ASM("asm/nonmatchings/ov1_C2828/func_80331BF8.s")
@@ -401,7 +401,7 @@ case 3: tmp = D_8035EE00_func_803319E8[c].data[val - 1];
 extern s32 D_8020C038_func_803324C0;
 extern s32 D_8035EB5C_func_803324C0;
 extern u8 D_8020FE80_func_803324C0[];
-extern void func_800A1CF4_func_803324C0(u8 *);
+extern void gameUpdateStateChecksum_func_803324C0(u8 *);
 void func_803324C0(u8 *arg0) {
     u8 *dst;
     dst = D_8020FE80_func_803324C0 + D_8020C038_func_803324C0 * 66 + D_8035EB5C_func_803324C0 * 6;
@@ -409,7 +409,7 @@ void func_803324C0(u8 *arg0) {
     dst[0x3F8F] = arg0[1];
     dst[0x3F90] = arg0[2];
     dst[0x3F91] = arg0[3];
-    func_800A1CF4_func_803324C0(D_8020FE80_func_803324C0);
+    gameUpdateStateChecksum_func_803324C0(D_8020FE80_func_803324C0);
 }
 
 
@@ -452,13 +452,13 @@ s32 func_80332538(s32 a0, s32 a1, s32 a2) {
        
 
 extern void func_80330914_func_80335A68(s32, s32);
-extern void func_800A1CF4_func_80335A68(void *);
+extern void gameUpdateStateChecksum_func_80335A68(void *);
 extern s32 D_8020ABBC_func_80335A68;
 extern s32 D_8020ABC0_func_80335A68;
 extern s32 D_8020FE80_func_80335A68;
 void func_80335A68(void) {
     func_80330914_func_80335A68(D_8020ABBC_func_80335A68, D_8020ABC0_func_80335A68);
-    func_800A1CF4_func_80335A68(&D_8020FE80_func_80335A68);
+    gameUpdateStateChecksum_func_80335A68(&D_8020FE80_func_80335A68);
 }
 
 

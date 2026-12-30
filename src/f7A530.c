@@ -1,7 +1,7 @@
 #include "types.h"
 #include "structs.h"
 #include "prototypes.h"
-void __alMainBusProcess_func_8010F930(void);
+s32 * __alMainBusProcess_func_8010F930(void*, s16*, s32, s32, s32*);
 void __alAuxBusProcess_func_8010F930(void);
 void __alCopyBytes_func_8010F930(u8*, u8*, s32);
 
@@ -102,7 +102,7 @@ void func_8010F930_func_8010F930(A_func_8010F930 *arg0, s32 arg1, B_func_8010F93
 }
 
 /* NON_MATCHING candidate (wave198 w4) -- NOT matched. Piece: src/f7A530.c.
- * __alMainBusProcess (func_8010FB04, renames.json;
+ * __alMainBusProcess (__alMainBusProcess, renames.json;
  * libultra audio, tentative), 940B. PROTOTYPE FIX
  * REQUIRED: include/prototypes.h declares
  * void __alMainBusProcess(void); the asm takes

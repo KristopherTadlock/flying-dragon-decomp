@@ -808,7 +808,7 @@ void func_800DB80C(Struct_801224C0 *arg0, Struct_801224C0 *arg1, s32 arg2) {
  * 1) is 1, clears that record (+0x424E=0xFF u16,
  * +0x425E/+0x4250=0 u16), sets the four companion bytes
  * to 0xFF, and calls func_800C5B6C(mode, id). Ends with
- * func_800A1CF4(state).
+ * gameUpdateStateChecksum(state).
  */
 
 #ifdef NON_MATCHING
@@ -845,7 +845,7 @@ void func_800DB9F8(s32 arg) {
         flags[base] = 0xFF;
         func_800C5B6C(mode, id);
     }
-    func_800A1CF4((s32)state);
+    gameUpdateStateChecksum((s32)state);
 }
 #else
 #pragma GLOBAL_ASM("asm/nonmatchings/f436B0/func_800DB9F8.s")

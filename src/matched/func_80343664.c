@@ -20,7 +20,7 @@ extern s32 D_8035FB5C;
 extern s32 D_803659A4;
 extern s32 D_803659A8;
 extern s32 D_803659C8;
-extern void func_800A1CF4(Big *);
+extern void gameUpdateStateChecksum(Big *);
 extern void func_803412E4(void);
 extern s32 func_80343290(void);
 extern s32 func_8034331C(void);
@@ -66,6 +66,6 @@ s32 func_80343664(u8 arg0, s32 arg1) {
             D_803659C8 = 1;
         }
     }
-    func_800A1CF4(&D_8020FE80);
+    gameUpdateStateChecksum(&D_8020FE80);
     return 1;
 }

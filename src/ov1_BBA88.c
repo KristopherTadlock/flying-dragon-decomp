@@ -412,7 +412,7 @@ extern s32 D_8020C038_func_8032A900;
 extern u32 D_8035EB5C_func_8032A900;
 extern s32 func_8032A62C_func_8032A900(void);
 extern void func_8032AA50_func_8032A900(void);
-extern void func_800A1CF4_func_8032A900(Big_func_8032A900 *);
+extern void gameUpdateStateChecksum_func_8032A900(Big_func_8032A900 *);
 extern void func_80335AA0_func_8032A900(s32, s32, s32, s32, s32, s32);
 s32 func_8032A900(void)
 {
@@ -439,7 +439,7 @@ s32 func_8032A900(void)
             D_8020FE80_func_8032A900.e[D_8020C038_func_8032A900].s[D_8035EB5C_func_8032A900].b[1] =
             D_8020FE80_func_8032A900.e[D_8020C038_func_8032A900].s[D_8035EB5C_func_8032A900].b[2] =
             D_8020FE80_func_8032A900.e[D_8020C038_func_8032A900].s[D_8035EB5C_func_8032A900].b[3] = 0xFF;
-            func_800A1CF4_func_8032A900(&D_8020FE80_func_8032A900);
+            gameUpdateStateChecksum_func_8032A900(&D_8020FE80_func_8032A900);
             func_80335AA0_func_8032A900(0, 0, 0, 0, 0, 0);
             done = 1;
             break;
@@ -882,14 +882,14 @@ void func_8032C540(s32 arg0) {
 }
 
 
-s32 func_8009B2A4_func_8032C644(s32, s32);
+s32 gameLoadOverlay_func_8032C644(s32, s32);
 s32 func_8033B638(void);
 void func_8032C6A4_func_8032C644(void);
 s32 func_8032C644(void) {
     volatile s32 ret = 1;
-    if (func_8009B2A4_func_8032C644(0, 4) != 0 && func_8033B638() != 0) {
+    if (gameLoadOverlay_func_8032C644(0, 4) != 0 && func_8033B638() != 0) {
         func_8032C6A4_func_8032C644();
-        func_8009B2A4_func_8032C644(0, 5);
+        gameLoadOverlay_func_8032C644(0, 5);
         ret = 0;
     }
     return ret;

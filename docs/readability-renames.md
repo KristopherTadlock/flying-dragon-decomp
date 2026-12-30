@@ -1000,3 +1000,71 @@ fade starters; exact meaning unproven), `func_80098A80`/
 `func_80098AF0` (callback setters, as wave195), the
 `func_800975C8`/`func_80097720` s16-quad adjusters (record type
 unproven; only asm caller `func_8009D6C4`).
+
+## Wave199 tranche 15
+
+5 more functions and 6 globals renamed, same mechanism as
+wave184-198 (`docs/renames.json` is the map, now 411 functions +
+137 globals; inventory/registries/piece filenames keep address
+names). All names are descriptive `game*` names, not claimed
+original. Every name below is proven by the matched body or its
+matched callers; no tentative names this tranche. Selection:
+core services left unnamed around the overlay loader, the
+game-state checksum, pad input, vertex setup and perspective
+projection.
+
+Functions: `func_8009B2A4` -> `gameLoadOverlay` (loads
+`gameOverlayTable[arg0]`: empty entry returns 0, otherwise
+invalidates the text/data ranges, DMAs `romStart..romEnd` to
+`loadAddr` on `gameDmaMsgQueue`, zeroes BSS when present, and
+returns `entry(arg1)`; matched callers load entries 0, 1, 5 and
+the 6+ character entries), `func_800A1CF4` ->
+`gameUpdateStateChecksum` (sums bytes 4..0x5D27 of the block
+and stores the sum at +0; every matched caller passes the
+`D_8020FE80` game-state blob), `func_800AF1B4` ->
+`gameGetPressedButtons` (mode 1 = pad 1 pressed, 2 = pad 2,
+3 = either pad, 4 = the pad selected by `D_8020C038`, else 0),
+`func_8009F958` -> `gameInitVertex` (writes the 16-byte vertex
+layout: s16 x/y/z, zero flag and texture coordinates, then the
+four colour bytes), `func_8009CFE4` -> `gameEmitPerspective`
+(`guPerspective` into the caller's matrix buffer with the
+fovy/near/far globals below at 4:3 aspect, `guMtxF2L` of
+`D_8013F7C8` into buffer+0x40, then emits the perspective-norm
+moveword, both matrix loads and a pipe sync).
+
+Globals: `D_80122990` -> `gameOverlayTable` (the 0x28-byte
+entry table `gameLoadOverlay` indexes; decoded in
+`docs/overlay.md`), `D_80181DB0` -> `gameOverlayDmaMesg` (the
+static IO message block immediately after `gameDmaMsgQueue`,
+passed to `osPiStartDma` by `gameLoadOverlay`),
+`D_8013F86C` -> `gamePerspectiveFovy` (33.0 where set),
+`D_8013F870` -> `gamePerspectiveNear` (20.0),
+`D_8013F874` -> `gamePerspectiveFar` (2000.0) and
+`D_8013F878` -> `gamePerspectiveNorm` (the `guPerspective`
+norm output, emitted as the moveword value).
+
+Struct fields (10): `Struct_D_80122990` renamed
+`GameOverlayEntry` with fields `loadAddr` (+0), `textStart`
+(+4) / `textEnd` (+8, the I-cache invalidate range),
+`dataStart` (+0xC) / `dataEnd` (+0x10, the D-cache invalidate
+range), `bssStart` (+0x14) / `bssEnd` (+0x18, zeroed when
+`bssStart` is nonzero), `romStart` (+0x1C) / `romEnd` (+0x20,
+the DMA source range) and `entry` (+0x24, called with the
+loader's second argument).
+
+Left alone: `D_8020FE80` (the game-state blob itself; renaming
+it touches 168 source/header files, deferred as its own
+tranche), `D_8013F7C8` (the float matrix converted by
+`gameEmitPerspective`; writers are asm-only so far),
+`D_8012A084`/`D_8013F868` (gate the optional movemem pair,
+exact meaning unproven), `D_8020C038` (selects pad/player in
+several places, exact meaning unproven), the wave196
+sound-bank loaders `func_800AC674`/`func_800AC718`/
+`func_800AC7BC`/`func_800AC92C` (distinct roles still
+unproven).
+
+Verification (wave199): gen_src regenerated, `make split`
+clean, and `make verify` byte-identical ROM
+(SHA-1 5472fe1dcaaacaecba8d1bed8eab4a2146e58665). Combined
+unchanged 1459/1884 C-matched (77.4%), 419348/864948 bytes
+(48.5%) + 39 asm-documented + 148 NON_MATCHING.

@@ -12,7 +12,7 @@ typedef struct { u8 b[6]; } Inner_func_803363B4;
 typedef struct { Inner_func_803363B4 in[11]; } Outer_func_803363B4;
 typedef struct { char pad[0x3F8E]; Outer_func_803363B4 out[1]; } Big_func_803363B4;
 extern Big_func_803363B4 D_8020FE80_func_803363B4;
-extern void func_800A1CF4_func_803363B4(Big_func_803363B4 *);
+extern void gameUpdateStateChecksum_func_803363B4(Big_func_803363B4 *);
 
 void func_803363B4(s32 arg0, s32 arg1) {
     s32 i;
@@ -43,7 +43,7 @@ void func_803363B4(s32 arg0, s32 arg1) {
             }
         }
     }
-    func_800A1CF4_func_803363B4(&D_8020FE80_func_803363B4);
+    gameUpdateStateChecksum_func_803363B4(&D_8020FE80_func_803363B4);
 }
 
 

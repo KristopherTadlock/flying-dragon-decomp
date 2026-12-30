@@ -85,7 +85,7 @@ extern s32 D_801224C4;                              /* 3 decls; */
 extern Struct_D_801224CC gameStickDirectionTable;                /* 1 decls; */
 extern Struct_D_8012263C D_8012263C;                /* 1 decls; */
 extern u8 gameFadeColorTable[];                             /* 2 decls; */
-extern Struct_D_80122990 D_80122990;                /* 1 decls; */
+extern GameOverlayEntry gameOverlayTable;                /* 1 decls; */
 extern s32 gameSchedEventCount;                              /* 1 decls; */
 extern Struct_D_80123120 gameFramebuffers;                /* 2 decls; conflicts: array-vs-scalar,struct-vs-scalar/array-view; */
 extern s32 gameFramebufferIndex;                              /* 1 decls; */
@@ -439,10 +439,10 @@ extern char D_8013F808[];                           /* 1 decls; */
 extern s32 D_8013F848;                              /* 1 decls; */
 extern s32 D_8013F858;                              /* 1 decls; */
 extern s32 D_8013F868;                              /* 2 decls; */
-extern s32 D_8013F86C;                              /* 2 decls; conflicts: signedness/type; */
-extern f32 D_8013F870;                              /* 3 decls; */
-extern f32 D_8013F874;                              /* 3 decls; */
-extern u16 D_8013F878;                              /* 1 decls; */
+extern s32 gamePerspectiveFovy;                              /* 2 decls; conflicts: signedness/type; */
+extern f32 gamePerspectiveNear;                              /* 3 decls; */
+extern f32 gamePerspectiveFar;                              /* 3 decls; */
+extern u16 gamePerspectiveNorm;                              /* 1 decls; */
 extern void *D_8013F880;                            /* 1 decls; */
 extern s32 D_8013F960;                              /* 1 decls; */
 extern s32 D_8013F968;                              /* 1 decls; */
@@ -594,7 +594,7 @@ extern char D_80181CB0[];                           /* 1 decls; */
 extern char D_80181D78[];                           /* 1 decls; */
 extern char D_80181D90;                             /* 1 decls; */
 extern char gameDmaMsgQueue;                             /* 3 decls; conflicts: array-vs-scalar; */
-extern char D_80181DB0[];                           /* 1 decls; */
+extern char gameOverlayDmaMesg[];                           /* 1 decls; */
 extern char gameContMsgQueue;                             /* 1 decls; */
 extern char gameContMsgBuffer;                             /* 1 decls; */
 extern Struct_D_80181DF8 D_80181DF8;                /* 4 decls; conflicts: array-vs-scalar,struct-vs-scalar/array-view; */

@@ -2,8 +2,8 @@ typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef uns
 struct Words { s32 w[8]; };
 #define NULL ((void*)0)
 s32 gameSetScreenFadeState();
-s32 func_8009B2A4();
-s32 func_800A1CF4();
+s32 gameLoadOverlay();
+s32 gameUpdateStateChecksum();
 s32 gameRequestControllerQuery();
 u32 gameSubmitPakRequest();
 s32 func_800AEC04();
@@ -143,7 +143,7 @@ success:
     (*(s32 *)(D_80215BA8 + 0x10)) = arg0;
     (*(s32 *)(D_80215BA8 + 0xC)) = 0;
     (*(s32 *)(D_80215BA8 + 0x8)) = (*(s32 *)(D_80181DF8 + 0x3C));
-    if (func_8009B2A4(5, D_80215BA8) == 0) {
+    if (gameLoadOverlay(5, D_80215BA8) == 0) {
         tmp = (arg0 * 0x64) + 0x6D;
         gameSetScreenFadeState(2);
         func_800AEC04(tmp, 0, 0);
@@ -160,7 +160,7 @@ success:
         }
     }
     *(s32 *)(D_8020FF28 + (arg0 * 4)) = 1;
-    func_800A1CF4(D_8020FE80);
+    gameUpdateStateChecksum(D_8020FE80);
     gameSetScreenFadeState(saved);
     return 1;
 error:

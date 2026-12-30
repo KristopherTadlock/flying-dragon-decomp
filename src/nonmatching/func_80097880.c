@@ -5,7 +5,7 @@
  * guRotateF/guMtxCatF/guMtxXFMF are the renamed callees.
  * D_801347E8/D_8013F794/D_8013F798/D_8013FA08 absent from
  * globals.h, local externs; struct, void-pointer and s32 header globals
- * cast at use sites, none redeclared. D_8013F86C is header
+ * cast at use sites, none redeclared. gamePerspectiveFovy is header
  * s32 but stores 33.0f bits.
  * Zeroes the FCC8/FCB8 vec4s, copies FCB8->FCD8 and
  * FCC8->FCE8 (+0xC then zeroed), zeroes FD3C/FD38/FB20/
@@ -67,9 +67,9 @@ void func_80097880(void) {
     guRotateF(mtxB, f[10], 0.0f, 1.0f, 0.0f);
     guMtxCatF(mtxA, mtxB, mtxB);
     guMtxXFMF(mtxB, 0.0f, 0.0f, f[12], &f[0], &D_8013F794, &D_8013F798);
-    *(f32 *)&D_8013F86C = 33.0f;
-    D_8013F870 = 20.0f;
-    D_8013F874 = D_801347E8;
+    *(f32 *)&gamePerspectiveFovy = 33.0f;
+    gamePerspectiveNear = 20.0f;
+    gamePerspectiveFar = D_801347E8;
 }
 #else
 #pragma GLOBAL_ASM("asm/nonmatchings/f1050/func_80097880.s")

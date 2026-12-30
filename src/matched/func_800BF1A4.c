@@ -36,7 +36,7 @@ void func_800BF1A4(void) {
         D_8020C274 = 1;
     }
     (D_80209220->unk3C) = *D_80209210;
-    func_800A1CF4(&D_8020FE80);
+    gameUpdateStateChecksum(&D_8020FE80);
     D_8020917C = D_802091C8 + 1;
     if (D_802091C8 == D_802091D0) {
         if (D_802091E8 == 1) {
@@ -55,5 +55,5 @@ void func_800BF1A4(void) {
         ((u8*)&D_802091EC)[1] = *D_80209214;
         ((u8*)&D_802091EC)[2] = *D_80209218;
     }
-    func_8009B2A4(1, 0x46);
+    gameLoadOverlay(1, 0x46);
 }

@@ -33,5 +33,5 @@ void func_800A9384(void) {
             *(unsigned int *)(((char*)&D_8020FE80) + a2 * 0x5C + 0x960) = v;
         }
     }
-    func_800A1CF4(((char*)&D_8020FE80));
+    gameUpdateStateChecksum(((char*)&D_8020FE80));
 }

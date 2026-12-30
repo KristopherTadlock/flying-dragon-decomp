@@ -24,9 +24,9 @@ s32 func_800BF550(void) {
     D_80209174 = 0;
     func_800BE2F8(D_80209170, x);
     if (D_8020C038 == 0) {
-        func_8009B2A4(1, 0x4C);
+        gameLoadOverlay(1, 0x4C);
     } else {
-        func_8009B2A4(1, 0x4D);
+        gameLoadOverlay(1, 0x4D);
     }
     D_80209170 = 0xFF;
     return 1;

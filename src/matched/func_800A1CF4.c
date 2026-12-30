@@ -5,7 +5,7 @@
 #include "globals.h"
 #include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
-void func_800A1CF4(unsigned char *p) {
+void gameUpdateStateChecksum(unsigned char *p) {
     int sum;
     int i;
     unsigned char *q;

@@ -52,5 +52,5 @@ void func_800CB8D0(void) {
     }
     D_8020FE80.unk11EC[0] = (D_8020FE80.unk11EC[1] = 0x270F);
     state = &D_8020FE80;
-    func_800A1CF4(state);
+    gameUpdateStateChecksum(state);
 }

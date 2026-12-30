@@ -8,7 +8,7 @@ extern s32 D_8037288C;
 extern u8 D_803736E4[];
 extern u8 D_803736F4[];
 extern s32 D_80373978[];
-extern void func_800A1CF4(void *);
+extern void gameUpdateStateChecksum(void *);
 extern void gamePlaySound(s32);
 extern void gameClearTilemapLayer(u8 *);
 extern void gameDrawGlyphStream(u8 *, s32, s32, u8 *);
@@ -74,7 +74,7 @@ s32 func_80367734(void) {
         D_8020FE80.f84 = x[2];
         D_8020FE80.f8C = x[1];
         D_8020FE80.f90 = x[0];
-        func_800A1CF4(&D_8020FE80);
+        gameUpdateStateChecksum(&D_8020FE80);
     } else {
         gamePlaySound(0xC9);
     }

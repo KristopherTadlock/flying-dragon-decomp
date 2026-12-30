@@ -16,8 +16,8 @@
  * D_8020AAE0, and values 6/7 set state+0x164 to 5/7 and
  * state+0x170 to 6/8 respectively, else both bytes are
  * zeroed. Zeroes D_8020C274, sets state+0x174 to state+0x168
- * or +0x15C by gameRand() & 1, calls func_8009B2A4(1, 0x34)
- * when state+0x54 is set and then func_8009B2A4(1, 0x4A or
+ * or +0x15C by gameRand() & 1, calls gameLoadOverlay(1, 0x34)
+ * when state+0x54 is set and then gameLoadOverlay(1, 0x4A or
  * 100) by the same flag, then func_800C0258, func_800C027C,
  * func_800DB4E4 and func_800A7708, increments D_8020ABB8,
  * and repeats until func_800CB560(D_8020C288) returns
@@ -82,12 +82,12 @@ s32 func_800CB2D8(void) {
             *(s32 *)(state + 0x174) = *(s32 *)(state + 0x15C);
         }
         if (*(s32 *)(state + 0x54) != 0) {
-            func_8009B2A4(1, 0x34);
+            gameLoadOverlay(1, 0x34);
         }
         if (*(s32 *)(state + 0x54) != 0) {
-            func_8009B2A4(1, 0x4A);
+            gameLoadOverlay(1, 0x4A);
         } else {
-            func_8009B2A4(1, 100);
+            gameLoadOverlay(1, 100);
         }
         func_800C0258();
         func_800C027C();

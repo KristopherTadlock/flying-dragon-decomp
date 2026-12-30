@@ -1,11 +1,11 @@
 /* NON_MATCHING candidate (wave193 w4) -- NOT matched. Piece: src/f355E0.c.
  * Best known diff: none recorded.
- * No prototype in prototypes.h (func_800A1CF4 unspecified
+ * No prototype in prototypes.h (gameUpdateStateChecksum unspecified
  * there). D_8020FE80 header struct cast to char*;
  * D_8012E528 header u16[]; D_8012E65C/E660/E664/E668
  * absent from globals.h, local externs.
  * Initializes tables inside D_8020FE80, then calls
- * func_800A1CF4(state): two blocks of 100 records (stride
+ * gameUpdateStateChecksum(state): two blocks of 100 records (stride
  * 0x12, block stride 0x708) get s16s at +0x424E =
  * [i, 0, D_8012E528[0..5], 0]; two blocks of 85 records
  * (stride 0xE, block stride 0x578) get s16s at +0x505E =
@@ -72,7 +72,7 @@ void func_800CBE50(void) {
             }
         }
     }
-    func_800A1CF4(state);
+    gameUpdateStateChecksum(state);
 }
 #else
 #pragma GLOBAL_ASM("asm/nonmatchings/f355E0/func_800CBE50.s")

@@ -16,7 +16,7 @@ void func_800CBB80(void) {
     u16 *src;
     u16 val;
     D_8035EAE4 = 0;
-    func_8009B2A4(1, 0x63);
+    gameLoadOverlay(1, 0x63);
     for (i = 0; i < 2; i++) {
     if (&D_8012E534) {}
         for (j = 0; j < 100; j++) {
@@ -63,5 +63,5 @@ void func_800CBB80(void) {
         }
     }
     func_800BE0F4(0xC1);
-    func_800A1CF4(((char*)&D_8020FE80));
+    gameUpdateStateChecksum(((char*)&D_8020FE80));
 }

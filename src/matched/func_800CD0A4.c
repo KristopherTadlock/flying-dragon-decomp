@@ -23,5 +23,5 @@ void func_800CD0A4(s32 arg0, s32 arg1) {
         arg1 = 8;
     }
     ((Struct_Copy196_4 (*)[2][9])((char*)(&D_8020FE80)+0x11F0))[arg0][v][arg1] = (*((Struct_Copy196_4*)((char*)(((char*)&D_80215BC0+(arg0)*256)))));
-    func_800A1CF4(((char*)&D_8020FE80));
+    gameUpdateStateChecksum(((char*)&D_8020FE80));
 }

@@ -6,11 +6,11 @@
  * (no prototype in include/prototypes.h. D_802082C8 is not in
  * include/globals.h, local extern below; its address is the
  * first arg of func_800AEA3C, whose prototype is in
- * include/prototypes.h, as are func_800AF1B4's and
+ * include/prototypes.h, as are gameGetPressedButtons's and
  * gamePlaySound's.)
  *
  * limit is 2 if bit 0x40 of the s8 at rec+9 is set, else 1.
- * input = func_800AF1B4(rec[8]); if input & 0x8000, returns
+ * input = gameGetPressedButtons(rec[8]); if input & 0x8000, returns
  * 0. If rec[8] == 4 and arg2 != 0, input = 0. If input &
  * 0x800 and *count != 0: (*count)-- and gamePlaySound(0x1F).
  * If input & 0x400 and *count < limit: (*count)++ and
@@ -26,7 +26,7 @@ extern s32 D_802082C8;
 #ifdef NON_MATCHING
 s32 func_800AF248(char *rec, s32 *count, s32 arg2) {
     s32 limit = (*(s8 *)(rec + 9) & 0x40) != 0 ? 2 : 1;
-    s32 input = func_800AF1B4(*(u8 *)(rec + 8));
+    s32 input = gameGetPressedButtons(*(u8 *)(rec + 8));
     s16 buf[6];
     if ((input & 0x8000) != 0) {
         return 0;

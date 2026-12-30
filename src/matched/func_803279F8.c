@@ -42,8 +42,8 @@ extern void func_800ACA94(void);
 extern void gameStopSequence(void);
 extern void gameClearSpriteQueue(void);
 extern void func_80098A80(void *, s32);
-extern void func_800A1CF4(char *);
-extern void func_8009B2A4(s32, s32);
+extern void gameUpdateStateChecksum(char *);
+extern void gameLoadOverlay(s32, s32);
 void func_803279F8(void) {
     s32 s0;
     s32 s3;
@@ -135,6 +135,6 @@ void func_803279F8(void) {
     gameStopSequence();
     gameClearSpriteQueue();
     func_80098A80(0, 0);
-    func_800A1CF4(D_8020FE80);
-    func_8009B2A4(0, D_8020C038 + 0xF);
+    gameUpdateStateChecksum(D_8020FE80);
+    gameLoadOverlay(0, D_8020C038 + 0xF);
 }

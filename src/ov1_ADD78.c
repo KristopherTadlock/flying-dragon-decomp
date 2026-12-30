@@ -562,7 +562,7 @@ extern struct S_func_8031C508 D_8020FE80_func_8031C508;
 extern s32 D_8035F138_func_8031C508; extern s32 D_8035F208_func_8031C508[]; extern s32 D_80352A24_func_8031C508[]; extern s32 D_8035F2D8_func_8031C508[];
 extern s32 D_8035F3A8_func_8031C508; extern s32 D_8035F478_func_8031C508; extern s32 D_8035F548_func_8031C508; extern s32 D_8035F574_func_8031C508;
 extern s32 D_8035F8A0_func_8031C508[]; extern s32 D_8035F8B0_func_8031C508; extern s32 D_8035F8B4_func_8031C508;
-extern void func_800A1CF4_func_8031C508(struct S_func_8031C508 *);
+extern void gameUpdateStateChecksum_func_8031C508(struct S_func_8031C508 *);
 void func_8031C508(void) {
     D_8020FE80_func_8031C508.f88 = D_8035F138_func_8031C508;
     D_8020FE80_func_8031C508.fE0 = D_8035F208_func_8031C508[0];
@@ -577,7 +577,7 @@ void func_8031C508(void) {
     D_8020FE80_func_8031C508.f104 = D_8035F8A0_func_8031C508[1];
     D_8020FE80_func_8031C508.f70 = D_8035F8B0_func_8031C508;
     D_8020FE80_func_8031C508.f78 = D_8035F8B4_func_8031C508;
-    func_800A1CF4_func_8031C508(&D_8020FE80_func_8031C508);
+    gameUpdateStateChecksum_func_8031C508(&D_8020FE80_func_8031C508);
 }
 
 
@@ -599,7 +599,7 @@ extern s32 D_8035EF90_func_8031C5F0[4];
 extern s32 D_8035F068_func_8031C5F0[2];
 extern s32 D_8035F8B8_func_8031C5F0[2][2][9];
 extern s32 D_8035F950_func_8031C5F0[2][2][9];
-extern void func_800A1CF4_func_8031C5F0(Big_func_8031C5F0 *);
+extern void gameUpdateStateChecksum_func_8031C5F0(Big_func_8031C5F0 *);
 
 void func_8031C5F0(void) {
     s32 i;
@@ -619,7 +619,7 @@ void func_8031C5F0(void) {
             }
         }
     }
-    func_800A1CF4_func_8031C5F0(&D_8020FE80_func_8031C5F0);
+    gameUpdateStateChecksum_func_8031C5F0(&D_8020FE80_func_8031C5F0);
 }
 
        

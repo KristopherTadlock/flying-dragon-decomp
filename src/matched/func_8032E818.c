@@ -17,7 +17,7 @@ extern s32 D_8035EB0C;
 extern s32 D_8035EB30;
 extern s32 D_8035EB34;
 extern void func_80333D80(void);
-extern void func_8009B2A4(s32, s32);
+extern void gameLoadOverlay(s32, s32);
 extern void func_803326B0(void);
 extern void gameTilemapFillRect(char *, s32, s32, s32, s32, s32);
 extern void gameDrawTextOrTiles(char *, s32, s32, s32, s32, s32, s32);
@@ -35,7 +35,7 @@ void func_8032E818(s32 arg0, s16 arg1) {
     switch (*state) {
     case 0:
         func_80333D80();
-        func_8009B2A4(0, 5);
+        gameLoadOverlay(0, 5);
         func_803326B0();
         *timer = 10;
         (*state)++;

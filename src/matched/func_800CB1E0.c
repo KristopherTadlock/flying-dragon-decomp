@@ -19,14 +19,14 @@ void func_800CB1E0(void) {
     D_8020AAA0 = D_8020FE80.unkF8;
     while (1) {
         D_8020ABB8 = 1;
-        func_8009B2A4(1, 0x28);
+        gameLoadOverlay(1, 0x28);
         if (D_8020ABB4 != 0) {
             break;
         }
         D_8020FE80.unkF8 = 1;
-        func_800A1CF4(&D_8020FE80);
+        gameUpdateStateChecksum(&D_8020FE80);
         func_800CB2D8();
-        func_8009B2A4(1, 0x29);
+        gameLoadOverlay(1, 0x29);
         if (D_8020ABB4 == 0) {
             break;
         }
@@ -39,5 +39,5 @@ void func_800CB1E0(void) {
     func_80098A80(0, 0);
     gameWaitFrames(0);
     D_8020FE80.unkF8 = D_8020AAA0;
-    func_800A1CF4(&D_8020FE80);
+    gameUpdateStateChecksum(&D_8020FE80);
 }

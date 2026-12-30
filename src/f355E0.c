@@ -5,17 +5,17 @@
 s32 gameWaitFrames_func_800CB1E0();
 void func_80098A80_func_800CB1E0();
 void gameFadeOutBlocking_func_800CB1E0(s32);
-s32 func_8009B2A4_func_800CB1E0();
-void func_800A1CF4_func_800CB1E0();
+s32 gameLoadOverlay_func_800CB1E0();
+void gameUpdateStateChecksum_func_800CB1E0();
 void gameClearSpriteQueue_func_800CB1E0();
 void gameUnloadFontChunk_func_800CB1E0(void);
 s32 func_800CB2D8_func_800CB1E0();
-void func_800A1CF4_func_800CB8D0();
-s32 func_8009B2A4_func_800CBB80();
-void func_800A1CF4_func_800CBB80();
+void gameUpdateStateChecksum_func_800CB8D0();
+s32 gameLoadOverlay_func_800CBB80();
+void gameUpdateStateChecksum_func_800CBB80();
 void func_800BE0F4_func_800CBB80(s32);
-void func_800A1CF4_func_800CC0C0();
-void func_800A1CF4_func_800CC26C();
+void gameUpdateStateChecksum_func_800CC0C0();
+void gameUpdateStateChecksum_func_800CC26C();
 
 /* NON_MATCHING candidate (wave191 w4) -- NOT matched. Piece: src/f355E0.c.
  * Best known diff: none recorded (not in docs/near-misses.md).
@@ -35,12 +35,12 @@ void func_800A1CF4_func_800CC26C();
  * is zero, calls gameSetScreenFadeState(2) and returns early if
  * func_800AEC04(0x130, 0, 0) is nonzero. Then repeats:
  * D_8020A870 = 0, fills D_8020A818[0..14] and
- * D_8020A858[0..5] with 0x80, calls func_8009B2A4(1,
+ * D_8020A858[0..5] with 0x80, calls gameLoadOverlay(1,
  * 0x2A); if D_8020A870 is still zero, runs seven rounds
- * of func_8009B2A4(1, 0x2B), func_8009B2A4(1, 0x2C),
+ * of gameLoadOverlay(1, 0x2B), gameLoadOverlay(1, 0x2C),
  * func_800CABCC(), plus func_800CB1D8() when
  * *(s32 *)(D_8020FE80+0x54) is nonzero, counting
- * D_8020A810 up to 7, then func_8009B2A4(1, 0x2D);
+ * D_8020A810 up to 7, then gameLoadOverlay(1, 0x2D);
  * repeats while D_8020A870 is nonzero. Finally zeroes
  * D_802082C0/gamePadSwapPlayers/D_802082BC/D_802082A4, calls
  * gameClearSpriteQueue(), gameFadeOutBlocking(0xC), zeroes the
@@ -72,21 +72,21 @@ void func_800CA9E0(void) {
         for (i = 0; i < 6; i++) {
             D_8020A858[i] = 0x80;
         }
-        func_8009B2A4(1, 0x2A);
+        gameLoadOverlay(1, 0x2A);
         if (D_8020A870 != 0) {
             break;
         }
         D_8020A810 = 0;
         do {
-            func_8009B2A4(1, 0x2B);
-            func_8009B2A4(1, 0x2C);
+            gameLoadOverlay(1, 0x2B);
+            gameLoadOverlay(1, 0x2C);
             func_800CABCC();
             if (*(s32 *)(state + 0x54) != 0) {
                 func_800CB1D8();
             }
             D_8020A810++;
         } while (D_8020A810 != 7);
-        func_8009B2A4(1, 0x2D);
+        gameLoadOverlay(1, 0x2D);
         if (D_8020A870 == 0) {
             break;
         }
@@ -205,14 +205,14 @@ void func_800CB1E0(void) {
     D_8020AAA0 = D_8020FE80.unkF8;
     while (1) {
         D_8020ABB8 = 1;
-        func_8009B2A4_func_800CB1E0(1, 0x28);
+        gameLoadOverlay_func_800CB1E0(1, 0x28);
         if (D_8020ABB4 != 0) {
             break;
         }
         D_8020FE80.unkF8 = 1;
-        func_800A1CF4_func_800CB1E0(&D_8020FE80);
+        gameUpdateStateChecksum_func_800CB1E0(&D_8020FE80);
         func_800CB2D8_func_800CB1E0();
-        func_8009B2A4_func_800CB1E0(1, 0x29);
+        gameLoadOverlay_func_800CB1E0(1, 0x29);
         if (D_8020ABB4 == 0) {
             break;
         }
@@ -225,7 +225,7 @@ void func_800CB1E0(void) {
     func_80098A80_func_800CB1E0(0, 0);
     gameWaitFrames_func_800CB1E0(0);
     D_8020FE80.unkF8 = D_8020AAA0;
-    func_800A1CF4_func_800CB1E0(&D_8020FE80);
+    gameUpdateStateChecksum_func_800CB1E0(&D_8020FE80);
 }
 
 /* NON_MATCHING candidate (wave194 w4) -- NOT matched. Piece: src/f355E0.c.
@@ -246,8 +246,8 @@ void func_800CB1E0(void) {
  * D_8020AAE0, and values 6/7 set state+0x164 to 5/7 and
  * state+0x170 to 6/8 respectively, else both bytes are
  * zeroed. Zeroes D_8020C274, sets state+0x174 to state+0x168
- * or +0x15C by gameRand() & 1, calls func_8009B2A4(1, 0x34)
- * when state+0x54 is set and then func_8009B2A4(1, 0x4A or
+ * or +0x15C by gameRand() & 1, calls gameLoadOverlay(1, 0x34)
+ * when state+0x54 is set and then gameLoadOverlay(1, 0x4A or
  * 100) by the same flag, then func_800C0258, func_800C027C,
  * func_800DB4E4 and func_800A7708, increments D_8020ABB8,
  * and repeats until func_800CB560(D_8020C288) returns
@@ -312,12 +312,12 @@ s32 func_800CB2D8(void) {
             *(s32 *)(state + 0x174) = *(s32 *)(state + 0x15C);
         }
         if (*(s32 *)(state + 0x54) != 0) {
-            func_8009B2A4(1, 0x34);
+            gameLoadOverlay(1, 0x34);
         }
         if (*(s32 *)(state + 0x54) != 0) {
-            func_8009B2A4(1, 0x4A);
+            gameLoadOverlay(1, 0x4A);
         } else {
-            func_8009B2A4(1, 100);
+            gameLoadOverlay(1, 100);
         }
         func_800C0258();
         func_800C027C();
@@ -484,7 +484,7 @@ void func_800CB8D0(void) {
     }
     D_8020FE80.unk11EC[0] = (D_8020FE80.unk11EC[1] = 0x270F);
     state = &D_8020FE80;
-    func_800A1CF4_func_800CB8D0(state);
+    gameUpdateStateChecksum_func_800CB8D0(state);
 }
 
 /* Converted wave180 w1 tranche 10: local struct/extern views replaced
@@ -501,7 +501,7 @@ void func_800CBB80(void) {
     u16 *src;
     u16 val;
     D_8035EAE4 = 0;
-    func_8009B2A4_func_800CBB80(1, 0x63);
+    gameLoadOverlay_func_800CBB80(1, 0x63);
     for (i = 0; i < 2; i++) {
     if (&D_8012E534) {}
         for (j = 0; j < 100; j++) {
@@ -548,17 +548,17 @@ void func_800CBB80(void) {
         }
     }
     func_800BE0F4_func_800CBB80(0xC1);
-    func_800A1CF4_func_800CBB80(((char*)&D_8020FE80));
+    gameUpdateStateChecksum_func_800CBB80(((char*)&D_8020FE80));
 }
 
 /* NON_MATCHING candidate (wave193 w4) -- NOT matched. Piece: src/f355E0.c.
  * Best known diff: none recorded.
- * No prototype in prototypes.h (func_800A1CF4 unspecified
+ * No prototype in prototypes.h (gameUpdateStateChecksum unspecified
  * there). D_8020FE80 header struct cast to char*;
  * D_8012E528 header u16[]; D_8012E65C/E660/E664/E668
  * absent from globals.h, local externs.
  * Initializes tables inside D_8020FE80, then calls
- * func_800A1CF4(state): two blocks of 100 records (stride
+ * gameUpdateStateChecksum(state): two blocks of 100 records (stride
  * 0x12, block stride 0x708) get s16s at +0x424E =
  * [i, 0, D_8012E528[0..5], 0]; two blocks of 85 records
  * (stride 0xE, block stride 0x578) get s16s at +0x505E =
@@ -625,7 +625,7 @@ void func_800CBE50(void) {
             }
         }
     }
-    func_800A1CF4(state);
+    gameUpdateStateChecksum(state);
 }
 #else
 #pragma GLOBAL_ASM("asm/nonmatchings/f355E0/func_800CBE50.s")
@@ -663,7 +663,7 @@ void func_800CC0C0(void) {
             ((s32 (*)[7])((char*)(&D_8020FE80)+0x5C98))[i][j] = -1;
         }
     }
-    func_800A1CF4_func_800CC0C0(&D_8020FE80);
+    gameUpdateStateChecksum_func_800CC0C0(&D_8020FE80);
 }
 
 /* Converted wave180 w1 tranche 10: local struct/extern views replaced
@@ -706,6 +706,6 @@ void func_800CC26C(void) {
         }
     }
     (*((u16*)((char*)(&D_8020FE80)+0x11EC))) = (*((u16*)((char*)(&D_8020FE80)+0x11EE))) = 0x270F;
-    func_800A1CF4_func_800CC26C(&D_8020FE80);
+    gameUpdateStateChecksum_func_800CC26C(&D_8020FE80);
 }
 void func_800CC26C_stub(void) {}

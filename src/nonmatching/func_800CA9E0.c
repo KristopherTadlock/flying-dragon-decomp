@@ -16,12 +16,12 @@
  * is zero, calls gameSetScreenFadeState(2) and returns early if
  * func_800AEC04(0x130, 0, 0) is nonzero. Then repeats:
  * D_8020A870 = 0, fills D_8020A818[0..14] and
- * D_8020A858[0..5] with 0x80, calls func_8009B2A4(1,
+ * D_8020A858[0..5] with 0x80, calls gameLoadOverlay(1,
  * 0x2A); if D_8020A870 is still zero, runs seven rounds
- * of func_8009B2A4(1, 0x2B), func_8009B2A4(1, 0x2C),
+ * of gameLoadOverlay(1, 0x2B), gameLoadOverlay(1, 0x2C),
  * func_800CABCC(), plus func_800CB1D8() when
  * *(s32 *)(D_8020FE80+0x54) is nonzero, counting
- * D_8020A810 up to 7, then func_8009B2A4(1, 0x2D);
+ * D_8020A810 up to 7, then gameLoadOverlay(1, 0x2D);
  * repeats while D_8020A870 is nonzero. Finally zeroes
  * D_802082C0/gamePadSwapPlayers/D_802082BC/D_802082A4, calls
  * gameClearSpriteQueue(), gameFadeOutBlocking(0xC), zeroes the
@@ -53,21 +53,21 @@ void func_800CA9E0(void) {
         for (i = 0; i < 6; i++) {
             D_8020A858[i] = 0x80;
         }
-        func_8009B2A4(1, 0x2A);
+        gameLoadOverlay(1, 0x2A);
         if (D_8020A870 != 0) {
             break;
         }
         D_8020A810 = 0;
         do {
-            func_8009B2A4(1, 0x2B);
-            func_8009B2A4(1, 0x2C);
+            gameLoadOverlay(1, 0x2B);
+            gameLoadOverlay(1, 0x2C);
             func_800CABCC();
             if (*(s32 *)(state + 0x54) != 0) {
                 func_800CB1D8();
             }
             D_8020A810++;
         } while (D_8020A810 != 7);
-        func_8009B2A4(1, 0x2D);
+        gameLoadOverlay(1, 0x2D);
         if (D_8020A870 == 0) {
             break;
         }

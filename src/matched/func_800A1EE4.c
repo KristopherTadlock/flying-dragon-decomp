@@ -6,4 +6,4 @@
 #include "prototypes.h"  /* wave181 w1: local prototypes dropped */
 
 
-void func_800A1EE4(void) { func_8009B2A4(0, 3); }
+void func_800A1EE4(void) { gameLoadOverlay(0, 3); }

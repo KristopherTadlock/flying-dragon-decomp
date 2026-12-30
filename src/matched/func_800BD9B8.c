@@ -22,7 +22,7 @@ void func_800BD9B8(int arg0) {
         D_80209190 = v;
     }
     (((char*)&D_8020FE80) + D_8020C038 * 0x58 + D_80209168 * 8)[0x2D39] = D_80209190;
-    func_800A1CF4(((char*)&D_8020FE80));
+    gameUpdateStateChecksum(((char*)&D_8020FE80));
     D_802091D8 = (*((s32*)((char*)(((char*)&D_8012CBC8+(arg0)*16)))));
     D_802091D4 = (*((s32*)((char*)(((char*)&D_8012CBC8+(arg0)*16))+0x4)));
     D_802091D0 = (*((s32*)((char*)(((char*)&D_8012CBC8+(arg0)*16))+0x8)));

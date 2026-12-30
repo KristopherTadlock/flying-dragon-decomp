@@ -186,8 +186,8 @@ void func_800A4CD4(void) {
     D_8013FB80 = 0;
     D_8013FB84 = 0xFF;
     func_80097880_func_800A4CD4();
-    D_8013F870 = 20.0f;
-    D_8013F874 = 2000.0f;
+    gamePerspectiveNear = 20.0f;
+    gamePerspectiveFar = 2000.0f;
     func_80097A98_func_800A4CD4();
 }
 

@@ -7,7 +7,7 @@
 u8 func_800BB008(void);
 void func_800CCBFC(void);
 void func_800BD030(void);
-void func_800A1CF4(char *);
+void gameUpdateStateChecksum(char *);
 int func_800BF6D4(void);
 void func_800CB6A0(s32, void *);
 void func_800BF3E8(void) {
@@ -21,7 +21,7 @@ void func_800BF3E8(void) {
         D_80209174 = 0;
         func_800CCBFC();
         func_800BD030();
-        func_800A1CF4(&D_8020FE80);
+        gameUpdateStateChecksum(&D_8020FE80);
         v = func_800BF6D4();
         D_80209170 = saved;
     }
@@ -36,7 +36,7 @@ void func_800BF3E8(void) {
                 D_80209174 = 0;
             }
             func_800BD030();
-            func_800A1CF4(&D_8020FE80);
+            gameUpdateStateChecksum(&D_8020FE80);
             func_800BF6D4();
         } else {
             func_800CB6A0(D_80209170, buf);
@@ -47,7 +47,7 @@ void func_800BF3E8(void) {
             } else {
                 D_80209174 = 0;
             }
-            func_800A1CF4(&D_8020FE80);
+            gameUpdateStateChecksum(&D_8020FE80);
         }
     }
     D_802091C0 = 0;

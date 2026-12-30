@@ -118,7 +118,7 @@ int func_8009F7AC_func_8009F7AC(char *arg0, int arg1, int arg2, int arg3) {
    by shared headers; unanchored/named fields via canonical unkXX or
    byte-offset exception views. Local prototypes kept. */
 
-void func_8009F958(char *s, short x, short y, short z, unsigned char d, unsigned char e, unsigned char f, unsigned char g) {
+void gameInitVertex(char *s, short x, short y, short z, unsigned char d, unsigned char e, unsigned char f, unsigned char g) {
     (*((s16*)((char*)(s)))) = x;
     (*((s16*)((char*)(s)+0x2))) = y;
     (*((s16*)((char*)(s)+0x4))) = z;

@@ -8,15 +8,15 @@
  * D_8020C2C8 = 1, the D_8020FE80 words at
  * +0x15C..+0x178 and +0x54 are saved, then +0x54 = 1,
  * +0x15C/+0x174/+0x178 = arg0, +0x160 = arg1,
- * +0x164 = arg2 and func_800A1CF4(&D_8020FE80) runs;
+ * +0x164 = arg2 and gameUpdateStateChecksum(&D_8020FE80) runs;
  * D_8020C038 is saved and zeroed. When arg5 == -1:
- * +0x168 = arg3, func_800A1CF4 again, and arg4 == 1
+ * +0x168 = arg3, gameUpdateStateChecksum again, and arg4 == 1
  * sets D_8020C288 = 0 with bytes D_8020B780+0x3C =
  * arg0 and +0x3A = arg1, else D_8020C288 = 1 with
  * bytes D_8020B780+0x45C+0x3A = 1 and +0x3C = arg3;
  * then func_800AC92C, func_800A9630(D_8020C288) and
  * func_800C3940(arg4). Otherwise +0x170 = arg5,
- * +0x168 = arg3, +0x16C = arg4, func_800A1CF4,
+ * +0x168 = arg3, +0x16C = arg4, gameUpdateStateChecksum,
  * gameHeapReset, func_80098A80(func_8009D6C4, 0),
  * func_80098AF0(0), gameClearSpriteQueue,
  * func_800A1870 and func_800F9E58 run; the
@@ -38,7 +38,7 @@
  * func_80098A80(0, 0), gameClearSpriteQueue,
  * D_8020C2C8 = 0, D_8020C038 and the saved
  * D_8020FE80 words restored, and a final
- * func_800A1CF4(&D_8020FE80).
+ * gameUpdateStateChecksum(&D_8020FE80).
  */
 
 #ifdef NON_MATCHING
@@ -68,12 +68,12 @@ void func_800C501C(s32 arg0, s32 arg1, s32 arg2, s32 arg3,
     *(s32 *)(state + 0x178) = arg0;
     *(s32 *)(state + 0x160) = arg1;
     *(s32 *)(state + 0x164) = arg2;
-    func_800A1CF4(state);
+    gameUpdateStateChecksum(state);
     saved038 = D_8020C038;
     D_8020C038 = 0;
     if (arg5 == -1) {
         *(s32 *)(state + 0x168) = arg3;
-        func_800A1CF4(state);
+        gameUpdateStateChecksum(state);
         if (arg4 == 1) {
             D_8020C288 = 0;
             ((char *)D_8020B780)[0x3C] = arg0;
@@ -90,7 +90,7 @@ void func_800C501C(s32 arg0, s32 arg1, s32 arg2, s32 arg3,
         *(s32 *)(state + 0x170) = arg5;
         *(s32 *)(state + 0x168) = arg3;
         *(s32 *)(state + 0x16C) = arg4;
-        func_800A1CF4(state);
+        gameUpdateStateChecksum(state);
         gameHeapReset();
         func_80098A80((s32)func_8009D6C4, 0);
         func_80098AF0(0);
@@ -139,7 +139,7 @@ void func_800C501C(s32 arg0, s32 arg1, s32 arg2, s32 arg3,
         *(s32 *)(state + 0x15C + i * 4) = saved[i];
     }
     *(s32 *)(state + 0x54) = saved[8];
-    func_800A1CF4(state);
+    gameUpdateStateChecksum(state);
 }
 #else
 #pragma GLOBAL_ASM("asm/nonmatchings/f2F130/func_800C501C.s")

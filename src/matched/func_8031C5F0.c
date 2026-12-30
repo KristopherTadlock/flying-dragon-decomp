@@ -17,7 +17,7 @@ extern s32 D_8035EF90[4];
 extern s32 D_8035F068[2];
 extern s32 D_8035F8B8[2][2][9];
 extern s32 D_8035F950[2][2][9];
-extern void func_800A1CF4(Big *);
+extern void gameUpdateStateChecksum(Big *);
 
 void func_8031C5F0(void) {
     s32 i;
@@ -37,5 +37,5 @@ void func_8031C5F0(void) {
             }
         }
     }
-    func_800A1CF4(&D_8020FE80);
+    gameUpdateStateChecksum(&D_8020FE80);
 }

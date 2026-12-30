@@ -24,7 +24,7 @@
  * D_8020C120/D_8020C123 and every 3rd byte from
  * D_8020C126 to D_8020C13B set to 0xFF, word
  * D_8020FE80+0x178 = 1, D_802091B0/D_802091B8/
- * D_802091BC/D_802091C0 = 0, and func_800A1CF4().
+ * D_802091BC/D_802091C0 = 0, and gameUpdateStateChecksum().
  */
 
 #ifdef NON_MATCHING
@@ -93,7 +93,7 @@ void func_800BD520(void) {
     D_802091B8 = 0;
     D_802091BC = 0;
     D_802091C0 = 0;
-    func_800A1CF4();
+    gameUpdateStateChecksum();
 }
 #else
 #pragma GLOBAL_ASM("asm/nonmatchings/f25E34/func_800BD520.s")

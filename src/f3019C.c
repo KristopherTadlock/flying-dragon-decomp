@@ -2,7 +2,7 @@
 #include "structs.h"
 #include "globals.h"
 #include "prototypes.h"
-void func_800A1CF4_func_800C5B6C();
+void gameUpdateStateChecksum_func_800C5B6C();
 void func_800CB6A0_func_800C6244(s32, u8*);
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f3019C/func_800C559C.s")
@@ -20,7 +20,7 @@ case 1: p = (char *)&(((char (*)[11][6])&D_8020FE80)[arg0][j]); if (v == (*((u8*
 case 2: p = (char *)&(((char (*)[11][6])&D_8020FE80)[arg0][j]); if (v == (*((u8*)((char*)(p)+0x3F90)))) (*((u8*)((char*)(p)+0x3F90))) = 0xFF; break;
 case 3: p = (char *)&(((char (*)[11][6])&D_8020FE80)[arg0][j]); if (v == (*((u8*)((char*)(p)+0x3F91)))) (*((u8*)((char*)(p)+0x3F91))) = 0xFF; break;
  }
- func_800A1CF4_func_800C5B6C((char*)&D_8020FE80);
+ gameUpdateStateChecksum_func_800C5B6C((char*)&D_8020FE80);
 }
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f3019C/func_800C5CC8.s")
@@ -100,7 +100,7 @@ void func_800C62F4(void) {
  * max(func_800C6244(i) table value / 10, 1) to the u16 counter at
  * base + mode*2200 + (idx-9)*200 + 0x2E5E + i*2, clamped to
  * 0x3E7 (zero table values skipped), and calls
- * func_800A1CF4(&D_8020FE80).
+ * gameUpdateStateChecksum(&D_8020FE80).
  */
 
 #ifdef NON_MATCHING
@@ -155,7 +155,7 @@ void func_800C6330(void) {
         }
         counters++;
     }
-    func_800A1CF4(base);
+    gameUpdateStateChecksum(base);
 }
 #else
 #pragma GLOBAL_ASM("asm/nonmatchings/f3019C/func_800C6330.s")
@@ -187,7 +187,7 @@ void func_800C6330(void) {
  * match stores want to gameTextSubstIndexA, calls
  * gameDrawTextOrTiles(gameTextLayer0, 4, 0x14, 0xC186, 0, 10, 0),
  * overwrites the matched u16 with 0xFF, and calls
- * func_800A1CF4(state).
+ * gameUpdateStateChecksum(state).
  */
 
 extern s32 D_8012DB78[];
@@ -226,7 +226,7 @@ void func_800C65D0(void) {
     gameTextSubstIndexA = want;
     gameDrawTextOrTiles((s32)&gameTextLayer0, 4, 0x14, 0xC186, 0, 10, (s32 *)0);
     *(u16 *)(state + 1400 * D_8020C038 + off + 0x505E) = 0xFF;
-    func_800A1CF4((s32)state);
+    gameUpdateStateChecksum((s32)state);
 }
 #else
 #pragma GLOBAL_ASM("asm/nonmatchings/f3019C/func_800C65D0.s")

@@ -14,7 +14,7 @@ void func_800C0130(arg0) int arg0; {
     int a1;
     a1 = arg0 ? arg0 : 1;
     func_800F9E58();
-    func_8009B2A4(1, a1);
+    gameLoadOverlay(1, a1);
     switch (arg0) {
     case 0:
         func_800C0258();

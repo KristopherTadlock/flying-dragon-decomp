@@ -895,7 +895,7 @@ extern s32 D_8035FB5C_func_80343664;
 extern s32 D_803659A4_func_80343664;
 extern s32 D_803659A8_func_80343664;
 extern s32 D_803659C8_func_80343664;
-extern void func_800A1CF4_func_80343664(Big_func_80343664 *);
+extern void gameUpdateStateChecksum_func_80343664(Big_func_80343664 *);
 extern void func_803412E4_func_80343664(void);
 extern s32 func_80343290_func_80343664(void);
 extern s32 func_8034331C_func_80343664(void);
@@ -941,7 +941,7 @@ s32 func_80343664(u8 arg0, s32 arg1) {
             D_803659C8_func_80343664 = 1;
         }
     }
-    func_800A1CF4_func_80343664(&D_8020FE80_func_80343664);
+    gameUpdateStateChecksum_func_80343664(&D_8020FE80_func_80343664);
     return 1;
 }
 
@@ -1000,7 +1000,7 @@ s32 func_80343290_func_803439AC(void);
 s32 func_8034331C_func_803439AC(void);
 s32 func_8034358C_func_803439AC(void);
 void func_803412E4_func_803439AC(void);
-void func_800A1CF4_func_803439AC(char *);
+void gameUpdateStateChecksum_func_803439AC(char *);
 void func_803439AC(u8 a0, s32 a1, s32 a2) {
     s32 i;
     if (a0 < 100) {
@@ -1022,7 +1022,7 @@ void func_803439AC(u8 a0, s32 a1, s32 a2) {
     D_8035FB44_func_803439AC = func_8034331C_func_803439AC();
     D_8035FB5C_func_803439AC = func_8034358C_func_803439AC();
     func_803412E4_func_803439AC();
-    func_800A1CF4_func_803439AC((char *)&D_8020FE80_func_803439AC);
+    gameUpdateStateChecksum_func_803439AC((char *)&D_8020FE80_func_803439AC);
 }
 
 
@@ -1223,7 +1223,7 @@ extern void gameWaitFrames_func_8034443C(s32);
 extern void gameFadeInBlocking_func_8034443C(s32, s32);
 extern void gameFadeOutBlocking_func_8034443C(s32);
 extern void func_800A0374_func_8034443C(s32);
-extern void func_800A1CF4_func_8034443C(char *);
+extern void gameUpdateStateChecksum_func_8034443C(char *);
 extern void gameStopSequence_func_8034443C(void);
 extern void gameLoadSoundBank_func_8034443C(s32, s32);
 extern void gamePlaySound_func_8034443C(s32);
@@ -1239,7 +1239,7 @@ void func_8034443C(void) {
     s32 v;
     saved = *(s32 *)(D_8020FE80_func_8034443C + 0x54);
     *(s32 *)(D_8020FE80_func_8034443C + 0x54) = 0;
-    func_800A1CF4_func_8034443C(D_8020FE80_func_8034443C);
+    gameUpdateStateChecksum_func_8034443C(D_8020FE80_func_8034443C);
     D_8035FAD8_func_8034443C = 0;
     D_8035FAE0_func_8034443C = 0;
     D_8035FB14_func_8034443C = 0;
@@ -1306,7 +1306,7 @@ extern volatile s32 D_8020FE80_func_8034473C[];
 extern s32 gameTextLayer0_func_8034473C;
 extern s32 D_80357B58_func_8034473C[];
 void gamePlaySound_func_8034473C(s32);
-void func_800A1CF4_func_8034473C(volatile s32 *);
+void gameUpdateStateChecksum_func_8034473C(volatile s32 *);
 void gameTilemapFillRect_func_8034473C(s32 *, s32, s32, s32, s32, s32);
 void gameDrawTextOrTiles_func_8034473C(s32 *, s32, s32, s32, s32, s32, s32);
 void func_8034473C(void) {
@@ -1320,7 +1320,7 @@ void func_8034473C(void) {
         D_8035FB14_func_8034473C = 0;
         if (D_8035FAE0_func_8034473C >= 0 && D_8035FAE0_func_8034473C < 9) D_8020FE80_func_8034473C[0x15] = 0;
         else D_8020FE80_func_8034473C[0x15] = 1;
-        func_800A1CF4_func_8034473C(D_8020FE80_func_8034473C);
+        gameUpdateStateChecksum_func_8034473C(D_8020FE80_func_8034473C);
     }
     gameTilemapFillRect_func_8034473C(&gameTextLayer0_func_8034473C, 12, 19, 18, 2, 0xFFFF);
     gameDrawTextOrTiles_func_8034473C(&gameTextLayer0_func_8034473C, 12, 19, D_80357B58_func_8034473C[D_8035FAE0_func_8034473C], 0, 0, 0);
@@ -2014,7 +2014,7 @@ extern struct Src_func_80349224 D_8035EC68_func_80349224[];
 extern struct Src_func_80349224 D_8035ED30_func_80349224[];
 extern struct Src_func_80349224 D_8035EE00_func_80349224[];
 extern struct Idx_func_80349224 D_8035EBD0_func_80349224[];
-extern void func_800A1CF4_func_80349224(struct Dest_func_80349224 *);
+extern void gameUpdateStateChecksum_func_80349224(struct Dest_func_80349224 *);
 void func_80349224(s32 arg0, s32 arg1) {
     s32 i; u8 val;
     for (i = 0; i < 4; i++) {
@@ -2037,7 +2037,7 @@ void func_80349224(s32 arg0, s32 arg1) {
             break;
         }
     }
-    func_800A1CF4_func_80349224(&D_8020FE80_func_80349224);
+    gameUpdateStateChecksum_func_80349224(&D_8020FE80_func_80349224);
 }
 
 #pragma GLOBAL_ASM("asm/nonmatchings/ov1_D4980/func_80349410.s")

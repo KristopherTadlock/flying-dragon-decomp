@@ -7,5 +7,5 @@
 
 
 int func_800CA96C(char a0) {
-    return func_8009B2A4(1, 0x2E);
+    return gameLoadOverlay(1, 0x2E);
 }

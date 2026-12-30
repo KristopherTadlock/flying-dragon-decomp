@@ -14,7 +14,7 @@ extern void gameWaitFrames(s32);
 extern void gameFadeInBlocking(s32, s32);
 extern void gameFadeOutBlocking(s32);
 extern void func_800A0374(s32);
-extern void func_800A1CF4(char *);
+extern void gameUpdateStateChecksum(char *);
 extern void gameStopSequence(void);
 extern void gameLoadSoundBank(s32, s32);
 extern void gamePlaySound(s32);
@@ -30,7 +30,7 @@ void func_8034443C(void) {
     s32 v;
     saved = *(s32 *)(D_8020FE80 + 0x54);
     *(s32 *)(D_8020FE80 + 0x54) = 0;
-    func_800A1CF4(D_8020FE80);
+    gameUpdateStateChecksum(D_8020FE80);
     D_8035FAD8 = 0;
     D_8035FAE0 = 0;
     D_8035FB14 = 0;

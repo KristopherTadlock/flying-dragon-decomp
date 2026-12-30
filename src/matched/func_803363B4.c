@@ -10,7 +10,7 @@ typedef struct { u8 b[6]; } Inner;
 typedef struct { Inner in[11]; } Outer;
 typedef struct { char pad[0x3F8E]; Outer out[1]; } Big;
 extern Big D_8020FE80;
-extern void func_800A1CF4(Big *);
+extern void gameUpdateStateChecksum(Big *);
 
 void func_803363B4(s32 arg0, s32 arg1) {
     s32 i;
@@ -41,5 +41,5 @@ void func_803363B4(s32 arg0, s32 arg1) {
             }
         }
     }
-    func_800A1CF4(&D_8020FE80);
+    gameUpdateStateChecksum(&D_8020FE80);
 }

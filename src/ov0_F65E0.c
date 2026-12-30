@@ -86,7 +86,7 @@ extern B_func_8036DD14 D_80373BBC_func_8036DD14;
 extern u8 D_8016B3D0_func_8036DD14[];
 s32 gameSetScreenFadeState_func_8036DD14(s32);
 void gameResetScreenFadeAndRumble_func_8036DD14(void);
-void func_800A1CF4_func_8036DD14(void *);
+void gameUpdateStateChecksum_func_8036DD14(void *);
 s32 func_800AEC04_func_8036DD14(s32, s32, s32);
 void longjmp_func_8036DD14(void *, s32);
 s32 func_8036B4DC(s32);
@@ -149,7 +149,7 @@ s32 func_8036DD14(void) {
                 if (D_8020FE80_func_8036DD14.arr[D_8020C038_func_8036DD14][out][idx] == 0xFF) { D_8020FE80_func_8036DD14.arr[D_8020C038_func_8036DD14][out][idx] = code; break; }
             }
         }
-        func_800A1CF4_func_8036DD14(&D_8020FE80_func_8036DD14);
+        gameUpdateStateChecksum_func_8036DD14(&D_8020FE80_func_8036DD14);
         if (idx < 0) {
             gameSetScreenFadeState_func_8036DD14(2);
             func_800AEC04_func_8036DD14(0x12D, 0, 0);

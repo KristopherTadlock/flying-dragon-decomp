@@ -94,11 +94,11 @@ void func_8009CD20(void) {
 
 void guMtxF2L_func_8009CFE4(s32 *, s32);
 void guPerspective_func_8009CFE4(s32, u16 *, s32, s32, f32, f32, f32);
-void func_8009CFE4_func_8009CFE4(s32 arg0) {
+void gameEmitPerspective_func_8009CFE4(s32 arg0) {
     s32 pad[6];
     s32 sp2C;
     Gfx *g;
-    guPerspective_func_8009CFE4(arg0, &D_8013F878, D_8013F86C, 0x3FAAAAAB, D_8013F870, D_8013F874, 1.0f);
+    guPerspective_func_8009CFE4(arg0, &gamePerspectiveNorm, gamePerspectiveFovy, 0x3FAAAAAB, gamePerspectiveNear, gamePerspectiveFar, 1.0f);
     sp2C = arg0 + 0x40;
     guMtxF2L_func_8009CFE4(&D_8013F7C8, sp2C);
     if (D_8012A084 != 0 || D_8013F868 != 0) {
@@ -112,7 +112,7 @@ void func_8009CFE4_func_8009CFE4(s32 arg0) {
     g = ((Gfx**)&gameGfxPtr)[0];
     ((Gfx**)&gameGfxPtr)[0] = g + 1;
     (*((s32*)((char*)(g)))) = 0xBC00000E;
-    (*((s32*)((char*)(g)+0x4))) = D_8013F878;
+    (*((s32*)((char*)(g)+0x4))) = gamePerspectiveNorm;
     g = ((Gfx**)&gameGfxPtr)[0];
     ((Gfx**)&gameGfxPtr)[0] = g + 1;
     (*((s32*)((char*)(g)))) = 0x01030040;

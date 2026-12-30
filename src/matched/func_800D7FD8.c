@@ -11,8 +11,8 @@
 
 
 void func_800D7FD8(s32 arg0, s32 arg1, s32 arg2) {
-    func_8009B2A4((*((u8*)((char*)(&D_8020B780)+0x3C))) * 2 + 6, ((char*)&D_8020B4A0));
-    func_8009B2A4((*((u8*)((char*)(&D_8020B780)+0x498))) * 2 + 7, ((char*)&D_8020B610));
+    gameLoadOverlay((*((u8*)((char*)(&D_8020B780)+0x3C))) * 2 + 6, ((char*)&D_8020B4A0));
+    gameLoadOverlay((*((u8*)((char*)(&D_8020B780)+0x498))) * 2 + 7, ((char*)&D_8020B610));
     if (D_8020FED4 != 0) {
         if (arg2 == 0) {
             func_800D8C18(arg0, arg1);

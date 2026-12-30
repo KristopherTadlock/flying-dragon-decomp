@@ -36,7 +36,7 @@ void func_800CC4C0(void) {
     gameStopSequence();
     gameWaitFrames(0);
     while (1) {
-        func_8009B2A4(1, 0x47);
+        gameLoadOverlay(1, 0x47);
         if (D_8020ACE8 != 0x80) {
             break;
         }
@@ -87,12 +87,12 @@ void func_800CC4C0(void) {
             (*((s32*)((char*)(&D_8020FE80)+0x15C))) = (s32)((char**)&D_8012E670)[D_8020ACD0];
             (*((s32*)((char*)(&D_8020FE80)+0x160))) = (*((s32*)((char*)(&D_8020FE80)+0x164))) = 0;
             D_8020C288 = 0;
-            func_800A1CF4(((char*)&D_8020FE80));
+            gameUpdateStateChecksum(((char*)&D_8020FE80));
             func_800CCBFC();
             (*((s32*)((char*)(&D_8020FE80)+0x15C))) = var_s3;
             (*((s32*)((char*)(&D_8020FE80)+0x160))) = var_s4;
             (*((s32*)((char*)(&D_8020FE80)+0x164))) = var_s5;
-            func_800A1CF4(((char*)&D_8020FE80));
+            gameUpdateStateChecksum(((char*)&D_8020FE80));
             break;
         }
         D_8020ACE8 = 0;

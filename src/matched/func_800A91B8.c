@@ -61,5 +61,5 @@ void func_800A91B8(void) {
             break;
         }
     }
-    func_800A1CF4(&D_8020FE80);
+    gameUpdateStateChecksum(&D_8020FE80);
 }

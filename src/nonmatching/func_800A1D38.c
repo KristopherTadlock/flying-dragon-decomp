@@ -7,10 +7,10 @@
  * D_80182006, D_8018201A, D_80210F14, D_80210FB4, D_8020FFFC
  * and D_80210788 are not in include/globals.h, local externs
  * below; D_80215BA8 is a header u8 array and D_8020FE80 a
- * header struct, cast to char*. func_8009B2A4 and
- * func_800A1CF4 have unspecified prototypes.)
+ * header struct, cast to char*. gameLoadOverlay and
+ * gameUpdateStateChecksum have unspecified prototypes.)
  *
- * Sends a series of messages through func_8009B2A4(5, msg),
+ * Sends a series of messages through gameLoadOverlay(5, msg),
  * where msg is D_80215BA8 with a type word at +0 and a
  * pointer at +4 (fields at +0xC/+0x10 persist between sends
  * where not rewritten): first {0, &D_8020FE80}; if that call
@@ -22,7 +22,7 @@
  * +0x10=0, {5, &D_8020FE80} with +0x10=1. D_8020FE70[0..1]
  * are zeroed before the series and set to 1 after it (only
  * when the series ran). Finally the words at D_8020FE80+0x100
- * and +0x104 are set to 1 and func_800A1CF4(&D_8020FE80) is
+ * and +0x104 are set to 1 and gameUpdateStateChecksum(&D_8020FE80) is
  * called.
  */
 
@@ -38,7 +38,7 @@ extern char D_80210788[];
     do {                                                             \
         *(s32 *)msg = (type);                                        \
         *(char **)(msg + 4) = (ptr);                                 \
-        func_8009B2A4(5, (s32)msg);                                  \
+        gameLoadOverlay(5, (s32)msg);                                  \
     } while (0)
 
 #ifdef NON_MATCHING
@@ -50,7 +50,7 @@ void func_800A1D38(void) {
     D_8020FE70[0] = 0;
     *(s32 *)msg = 0;
     *(char **)(msg + 4) = fe80;
-    if (func_8009B2A4(5, (s32)msg) == 0) {
+    if (gameLoadOverlay(5, (s32)msg) == 0) {
         FD_A1D38_SEND(3, fe80);
         *(s32 *)(msg + 0x10) = 0;
         *(s32 *)(msg + 0xC) = D_80182006;
@@ -71,7 +71,7 @@ void func_800A1D38(void) {
     }
     *(s32 *)(fe80 + 0x100) = 1;
     *(s32 *)(fe80 + 0x104) = 1;
-    func_800A1CF4((s32)fe80);
+    gameUpdateStateChecksum((s32)fe80);
 }
 #else
 #pragma GLOBAL_ASM("asm/nonmatchings/fBCB0/func_800A1D38.s")

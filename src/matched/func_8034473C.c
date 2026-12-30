@@ -7,7 +7,7 @@ extern volatile s32 D_8020FE80[];
 extern s32 gameTextLayer0;
 extern s32 D_80357B58[];
 void gamePlaySound(s32);
-void func_800A1CF4(volatile s32 *);
+void gameUpdateStateChecksum(volatile s32 *);
 void gameTilemapFillRect(s32 *, s32, s32, s32, s32, s32);
 void gameDrawTextOrTiles(s32 *, s32, s32, s32, s32, s32, s32);
 void func_8034473C(void) {
@@ -21,7 +21,7 @@ void func_8034473C(void) {
         D_8035FB14 = 0;
         if (D_8035FAE0 >= 0 && D_8035FAE0 < 9) D_8020FE80[0x15] = 0;
         else D_8020FE80[0x15] = 1;
-        func_800A1CF4(D_8020FE80);
+        gameUpdateStateChecksum(D_8020FE80);
     }
     gameTilemapFillRect(&gameTextLayer0, 12, 19, 18, 2, 0xFFFF);
     gameDrawTextOrTiles(&gameTextLayer0, 12, 19, D_80357B58[D_8035FAE0], 0, 0, 0);

@@ -38,21 +38,21 @@ s32 gameLoadSequence_func_800BC77C(s32);
 s32 gameStartLoadedSequence_func_800BC77C(void);
 void gameSetTextArchiveStream_func_800BC77C(s32, s32, s32, s32, s32);
 s32 gameStepTextStream_func_800BC830(s32, s32, s32, s32, s32, s32);
-s32 func_8009B2A4_func_800BC86C();
-s32 func_8009B2A4_func_800BD030();
+s32 gameLoadOverlay_func_800BC86C();
+s32 gameLoadOverlay_func_800BD030();
 s32 func_800B95F0_func_800BD088(s32, s32);
-void func_800A1CF4_func_800BD878();
+void gameUpdateStateChecksum_func_800BD878();
 void func_800C0130_func_800BD878(s32);
-s32 func_8009B2A4_func_800BD980();
+s32 gameLoadOverlay_func_800BD980();
 s32 func_800BDAB8_func_800BD9B8(void);
-void func_800A1CF4_func_800BD9B8();
+void gameUpdateStateChecksum_func_800BD9B8();
 s32 func_80339D50_func_800BDAB8(s32);
 s32 func_80339D90_func_800BDAB8(s32, s32);
-s32 func_8009B2A4_func_800BDB18();
-s32 func_8009B2A4_func_800BDB40();
+s32 gameLoadOverlay_func_800BDB18();
+s32 gameLoadOverlay_func_800BDB40();
 void func_800BC174_func_800BDB84(void);
 void func_800BE0BC_func_800BDB84(void);
-void func_800A1CF4_func_800BDB84();
+void gameUpdateStateChecksum_func_800BDB84();
 void func_800B9D90_func_800BDB84(void);
 s32 func_800BE48C_func_800BDB84(void);
 void func_800BF1A4_func_800BDB84(void);
@@ -60,7 +60,7 @@ s32 func_800BF3E8_func_800BDB84();
 s32 func_800BF550_func_800BDB84(void);
 void func_800C0258_func_800BDB84(void);
 void func_800C027C_func_800BDB84(void);
-void func_800A1CF4_func_800BE0F4();
+void gameUpdateStateChecksum_func_800BE0F4();
 void func_800BE0F4_func_800BE2F8(s32);
 
 /* Converted wave178 w1 tranche 8: local typedefs/externs replaced by
@@ -549,10 +549,10 @@ void func_800BC830(void){ gameStepTextStream_func_800BC830(&gameTextLayer0,4,0x1
 
 void func_800BC86C(void) {
     if (D_8020C038 == 0) {
-        func_8009B2A4_func_800BC86C(1, 0x50);
+        gameLoadOverlay_func_800BC86C(1, 0x50);
         return;
     }
-    func_8009B2A4_func_800BC86C(1, 0x51);
+    gameLoadOverlay_func_800BC86C(1, 0x51);
 }
 
 #pragma GLOBAL_ASM("asm/nonmatchings/f25E34/func_800BC8B0.s")
@@ -564,9 +564,9 @@ void func_800BC86C(void) {
 void func_800BD030(void) {
     if (D_80209170 < 200) {
         if (D_8020C038 == 0) {
-            func_8009B2A4_func_800BD030(1, 0x3C);
+            gameLoadOverlay_func_800BD030(1, 0x3C);
         } else {
-            func_8009B2A4_func_800BD030(1, 0x3D);
+            gameLoadOverlay_func_800BD030(1, 0x3D);
         }
     }
 }
@@ -706,7 +706,7 @@ void func_800BD388(void) {
  * D_8020C120/D_8020C123 and every 3rd byte from
  * D_8020C126 to D_8020C13B set to 0xFF, word
  * D_8020FE80+0x178 = 1, D_802091B0/D_802091B8/
- * D_802091BC/D_802091C0 = 0, and func_800A1CF4().
+ * D_802091BC/D_802091C0 = 0, and gameUpdateStateChecksum().
  */
 
 #ifdef NON_MATCHING
@@ -775,7 +775,7 @@ void func_800BD520(void) {
     D_802091B8 = 0;
     D_802091BC = 0;
     D_802091C0 = 0;
-    func_800A1CF4();
+    gameUpdateStateChecksum();
 }
 #else
 #pragma GLOBAL_ASM("asm/nonmatchings/f25E34/func_800BD520.s")
@@ -785,7 +785,7 @@ void func_800BD520(void) {
    shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
  
-void func_800BD878(void){ *D_80209210=0xF; func_800C0130_func_800BD878(D_8020C038==0?0:2); D_80209168=*D_80209204; D_80209220->unk1A4=1; D_8020921C->unk1A4=D_80209220->unk1A4; func_800A1CF4_func_800BD878(&D_8020FE80); }
+void func_800BD878(void){ *D_80209210=0xF; func_800C0130_func_800BD878(D_8020C038==0?0:2); D_80209168=*D_80209204; D_80209220->unk1A4=1; D_8020921C->unk1A4=D_80209220->unk1A4; gameUpdateStateChecksum_func_800BD878(&D_8020FE80); }
 
 /* Converted wave174 w1 tranche 4: local typedefs/externs replaced by
    shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
@@ -808,7 +808,7 @@ int func_800BD90C(void) {
    shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
 
-int func_800BD980(int arg0) { if (arg0 != 0) { return func_8009B2A4_func_800BD980(0, arg0 + 0x13, arg0); } return 1; }
+int func_800BD980(int arg0) { if (arg0 != 0) { return gameLoadOverlay_func_800BD980(0, arg0 + 0x13, arg0); } return 1; }
 
 /* Converted wave179 w1 tranche 9: local struct/extern views replaced
    by shared headers; unanchored/named fields via canonical unkXX or
@@ -830,7 +830,7 @@ void func_800BD9B8(int arg0) {
         D_80209190 = v;
     }
     (((char*)&D_8020FE80) + D_8020C038 * 0x58 + D_80209168 * 8)[0x2D39] = D_80209190;
-    func_800A1CF4_func_800BD9B8(((char*)&D_8020FE80));
+    gameUpdateStateChecksum_func_800BD9B8(((char*)&D_8020FE80));
     D_802091D8 = (*((s32*)((char*)(((char*)&D_8012CBC8+(arg0)*16)))));
     D_802091D4 = (*((s32*)((char*)(((char*)&D_8012CBC8+(arg0)*16))+0x4)));
     D_802091D0 = (*((s32*)((char*)(((char*)&D_8012CBC8+(arg0)*16))+0x8)));
@@ -860,13 +860,13 @@ int func_800BDAB8(void) {
    shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
 
-int func_800BDB18(int a) { return func_8009B2A4_func_800BDB18(0, a + 9, a); }
+int func_800BDB18(int a) { return gameLoadOverlay_func_800BDB18(0, a + 9, a); }
 
 /* Converted wave176 w1 tranche 6: local typedefs/externs replaced by
    shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
 
  
-void func_800BDB40(void){ if(D_8020C038==0){ func_8009B2A4_func_800BDB40(1,0x32); } else { func_8009B2A4_func_800BDB40(1,0x33); } }
+void func_800BDB40(void){ if(D_8020C038==0){ gameLoadOverlay_func_800BDB40(1,0x32); } else { gameLoadOverlay_func_800BDB40(1,0x33); } }
 
 /* Converted wave180 w1 tranche 10: local struct/extern views replaced
    by shared headers; unanchored/named fields via canonical unkXX or
@@ -982,7 +982,7 @@ done:
             savedC0 = D_802091C0;
             D_80209170 = 0x6E;
             D_802091C0 = 1;
-            func_800A1CF4_func_800BDB84(((char*)&D_8020FE80));
+            gameUpdateStateChecksum_func_800BDB84(((char*)&D_8020FE80));
             D_8020C07C = 0;
             D_802091B4 = D_8020916C;
             func_800A7708_func_800BDB84();
@@ -990,7 +990,7 @@ done:
             *D_80209210 = D_802091DC;
             *D_80209214 = D_802091E0;
             *D_80209218 = D_802091E4;
-            func_800A1CF4_func_800BDB84(((char*)&D_8020FE80));
+            gameUpdateStateChecksum_func_800BDB84(((char*)&D_8020FE80));
             func_800BF3E8_func_800BDB84();
             func_800BF550_func_800BDB84();
             D_80209170 = savedByte;
@@ -1028,7 +1028,7 @@ void func_800BE0F4(int arg0) {
     }
     p = (int *)(((char*)&D_8020FE80) + D_8020C038 * 0x1C + idx * 4);
     p[0x5C98 / 4] |= v;
-    func_800A1CF4_func_800BE0F4(((char*)&D_8020FE80), idx);
+    gameUpdateStateChecksum_func_800BE0F4(((char*)&D_8020FE80), idx);
 }
 
 /* Converted wave179 w1 tranche 9: local struct/extern views replaced

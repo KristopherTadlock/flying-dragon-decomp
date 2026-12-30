@@ -16,7 +16,7 @@ s32 func_80343290(void);
 s32 func_8034331C(void);
 s32 func_8034358C(void);
 void func_803412E4(void);
-void func_800A1CF4(char *);
+void gameUpdateStateChecksum(char *);
 void func_803439AC(u8 a0, s32 a1, s32 a2) {
     s32 i;
     if (a0 < 100) {
@@ -38,5 +38,5 @@ void func_803439AC(u8 a0, s32 a1, s32 a2) {
     D_8035FB44 = func_8034331C();
     D_8035FB5C = func_8034358C();
     func_803412E4();
-    func_800A1CF4((char *)&D_8020FE80);
+    gameUpdateStateChecksum((char *)&D_8020FE80);
 }

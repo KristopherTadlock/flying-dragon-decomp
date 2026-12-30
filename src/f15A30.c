@@ -13,7 +13,7 @@ void* alHeapAlloc_func_800AB18C(s32,s32,char*,u32,u32);
 void __alLink_func_800AB18C(char*,char**);
 void __alUnlink_func_800AB284(char*);
 void __alLink_func_800AB284(char*,char**);
-void gameAudioThread_func_800AB78C(void);
+void gameAudioThread_func_800AB78C(void*);
 void osCreateThread_func_800AB78C(Struct_D_8013431C*,s32,s32,s32,s32,s32);
 void osStartThread_func_800AB78C(Struct_D_80134320*);
 void gameLoadSequenceTable_func_800AB7E0(s32);
@@ -236,14 +236,14 @@ void gameAudioDmaCacheAge(void) {
 }
 
 /* NON_MATCHING candidate (wave198 w4) -- NOT matched. Piece: src/f15A30.c.
- * gameAudioThread (func_800AB350, renames.json), 916B.
+ * gameAudioThread (gameAudioThread, renames.json), 916B.
  * PROTOTYPE FIX REQUIRED: include/prototypes.h
  * declares void gameAudioThread(void); the asm
  * takes the scheduler pointer in $a0
  * (osCreateThread argument) -- patch changes that
  * one line to void gameAudioThread(void *).
- * alAudioFrame and globals D_801295B0, D_802008A0,
- * D_801295C4, D_801295C8, D_801295CC, D_802008D0 and
+ * alAudioFrame and globals gameRetracePeriod, D_802008A0,
+ * D_801295C4, D_801295C8, D_801295CC, gameSeqPlayer and
  * D_80137650 are absent from the headers, local
  * externs; D_801FE320/D_801FE330 are s32 there,
  * address cast. Creates two 8-message queues,
@@ -251,10 +251,10 @@ void gameAudioDmaCacheAge(void) {
  * queue), and fetches the command queue from
  * gameSchedAudioCmdQueue(arg). Message loop on the
  * first queue: type 3 increments the stop count and
- * calls alSeqpStop(&D_802008D0); type 1 is ignored
+ * calls alSeqpStop(&gameSeqPlayer); type 1 is ignored
  * once the stop count is exactly 1, other types are
  * ignored. A type-1 frame computes samples =
- * ceil((u8)D_801295B0 * D_802008A0 / 60.0f) rounded
+ * ceil((u8)gameRetracePeriod * D_802008A0 / 60.0f) rounded
  * up to a multiple of 16, picks task slot
  * D_801295C4 (88-byte records) and buffer index
  * D_801295C8 % 3, ages the DMA cache, sets
@@ -274,12 +274,12 @@ void gameAudioDmaCacheAge(void) {
  */
 
 #ifdef NON_MATCHING
-extern u8 D_801295B0;
+extern u8 gameRetracePeriod;
 extern s32 D_802008A0;
 extern s32 D_801295C4;
 extern s32 D_801295C8;
 extern s16 D_801295CC[];
-extern char D_802008D0[];
+extern char gameSeqPlayer[];
 extern char D_80137650[];
 extern void func_80115FD0(void);
 extern void func_801160A0(void);
@@ -319,7 +319,7 @@ void gameAudioThread(void *arg) {
             if (stopCount == 1) {
                 continue;
             }
-            exact = (f32)D_801295B0 * (f32)D_802008A0 / 60.0f;
+            exact = (f32)gameRetracePeriod * (f32)D_802008A0 / 60.0f;
             samples = (s32)exact;
             if ((f32)samples < exact) {
                 samples++;
@@ -368,7 +368,7 @@ void gameAudioThread(void *arg) {
             osAiSetNextBuffer((void *)*aiBuffer, *length * 4);
         } else if (type == 3) {
             stopCount++;
-            alSeqpStop(D_802008D0);
+            alSeqpStop(gameSeqPlayer);
         }
     }
 }

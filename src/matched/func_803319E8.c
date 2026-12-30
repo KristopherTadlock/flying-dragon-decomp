@@ -5,7 +5,7 @@ struct Idx { s32 v[4]; };
 extern s32 D_8020C038; extern s32 D_8035EB5C; extern struct Idx D_8035EBD0[];
 extern struct Src D_8035EC68[]; extern struct Src D_8035ED30[]; extern struct Src D_8035EE00[];
 extern struct Dest D_8020FE80;
-extern void func_800A1CF4(struct Dest *);
+extern void gameUpdateStateChecksum(struct Dest *);
 void func_803319E8(void) {
     s32 i; s32 val; u8 tmp; u8 tmp2; s32 c; s32 e;
     c = D_8020C038; e = D_8035EB5C;
@@ -37,5 +37,5 @@ case 3: tmp = D_8035EE00[c].data[val - 1];
             }
         }
     }
-    func_800A1CF4(&D_8020FE80);
+    gameUpdateStateChecksum(&D_8020FE80);
 }

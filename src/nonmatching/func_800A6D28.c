@@ -10,7 +10,7 @@
  * triple at D_8020C120 + D_8016B4E4*3 into words
  * D_8020FE80+0x168/+0x16C/+0x170 when D_8020C038 is
  * zero, else +0x15C/+0x160/+0x164. Then a fixed init
- * call sequence (func_800A1CF4, func_800C0258,
+ * call sequence (gameUpdateStateChecksum, func_800C0258,
  * func_800C027C, func_800A985C, func_800C67E0,
  * func_800B2960, func_800A8830, func_800A19F4,
  * gameLoadPlayerModels(0), func_800C683C on
@@ -69,7 +69,7 @@ extern char D_80122450[];
 extern s32 D_8013F974;
 extern s32 D_8013F980;
 extern void func_800F9E58(void);
-extern void func_800A1CF4(void);
+extern void gameUpdateStateChecksum(void);
 extern void func_800C0258(void);
 extern void func_800C027C(void);
 extern void func_800A985C(void);
@@ -115,7 +115,7 @@ void func_800A6D28(void) {
         *(s32 *)(D_8020FE80 + 0x160) = rgb[1];
         *(s32 *)(D_8020FE80 + 0x164) = rgb[2];
     }
-    func_800A1CF4();
+    gameUpdateStateChecksum();
     func_800C0258();
     func_800C027C();
     func_800A985C();

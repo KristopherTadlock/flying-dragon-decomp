@@ -19,7 +19,7 @@
  * against state+0x15C, as in the asm). Then +0x178=1,
  * +0x174=second, +0x16C/+0x160=0, calls C0258/C027C,
  * D_8020C274=3, D_8020C104=1 around A7708/ACA94, restores
- * the saved fields, func_800A1CF4(state).
+ * the saved fields, gameUpdateStateChecksum(state).
  */
 
 #ifdef NON_MATCHING
@@ -40,7 +40,7 @@ extern s32 D_8020C278;
 extern s32 D_8020FFDC;
 extern s32 D_8020FFE8;
 s32 gameRand(void);
-void func_800A1CF4();
+void gameUpdateStateChecksum();
 void func_800A7708();
 void func_800A985C(void);
 void func_800ACA94(void);
@@ -119,7 +119,7 @@ void func_800C04E0(s32 arg) {
     *(s32 *)(state + 0x174) = saved174;
     *(s32 *)(state + 0x178) = saved178;
     *(s32 *)(state + 0x54) = saved54;
-    func_800A1CF4((s32)state);
+    gameUpdateStateChecksum((s32)state);
 }
 #else
 #pragma GLOBAL_ASM("asm/nonmatchings/f2B0E0/func_800C04E0.s")

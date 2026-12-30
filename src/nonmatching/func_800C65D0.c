@@ -24,7 +24,7 @@
  * match stores want to gameTextSubstIndexA, calls
  * func_800C1F70(D_80208290, 4, 0x14, 0xC186, 0, 10, 0),
  * overwrites the matched u16 with 0xFF, and calls
- * func_800A1CF4(state).
+ * gameUpdateStateChecksum(state).
  */
 
 extern s32 D_8012DB78[];
@@ -63,7 +63,7 @@ void func_800C65D0(void) {
     gameTextSubstIndexA = want;
     func_800C1F70((s32)&D_80208290, 4, 0x14, 0xC186, 0, 10, (s32 *)0);
     *(u16 *)(state + 1400 * D_8020C038 + off + 0x505E) = 0xFF;
-    func_800A1CF4((s32)state);
+    gameUpdateStateChecksum((s32)state);
 }
 #else
 #pragma GLOBAL_ASM("asm/nonmatchings/f3019C/func_800C65D0.s")
