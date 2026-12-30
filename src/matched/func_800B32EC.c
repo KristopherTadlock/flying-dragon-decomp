@@ -27,7 +27,7 @@ void func_800B32EC(void) {
     q->unk2BC = (s32)p->unk10;
     q->unk174 = p->unkC;
     func_800AFCA0(q, p->unkA, 0, &D_80208FB8);
-    func_800B103C(q);
+    gamePreparePlayerModel(q);
     func_800B06C0(q, p->unkA, 0);
     func_800B085C(q);
     func_800B0E40(q);

@@ -18,13 +18,13 @@ void func_800DB698(int arg0) {
         p = &D_8020BBDC;
     }
     if (D_8020C08C == 1) {
-        func_800AC384(0x81);
-        func_800AC384(0x90);
-        func_800AC384(0x96);
+        gamePlaySound(0x81);
+        gamePlaySound(0x90);
+        gamePlaySound(0x96);
     } else {
         D_8020C084 += 1;
         D_8020C088 -= 0xA;
-        func_800AC384(0xC6);
+        gamePlaySound(0xC6);
     }
     if (D_8020C084 >= 0x42) {
         D_8020C084 = 0x41;

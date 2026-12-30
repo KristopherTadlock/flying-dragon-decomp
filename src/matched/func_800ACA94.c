@@ -7,5 +7,5 @@
 
 
 void func_800ACA94(void) {
-    func_800AC05C();
+    gameStopAllSounds();
 }

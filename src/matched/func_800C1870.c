@@ -19,7 +19,7 @@ s32 func_800C1870(char *arg0, s32 arg1) {
         switch ((*((s32*)((char*)(arg0))))) {
         case 0:
             p = func_80122324(8);
-            func_800AC384(0x2A);
+            gamePlaySound(0x2A);
             (*((s16**)((char*)(p)))) = func_800C09D0(0);
             (*((s32*)((char*)(p)+0x4))) = func_800C0A68(3);
             (*((char**)((char*)(arg0)+0x14))) = p;

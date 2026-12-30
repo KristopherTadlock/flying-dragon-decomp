@@ -312,7 +312,14 @@
     "func_800C2300": "gameStepTextStream",
     "func_800C2F50": "gameClearTextRect",
     "func_800C2FA0": "gameDrawBlinkingCursor",
-    "func_800C3080": "gameDrawGlyphDelayed"
+    "func_800C3080": "gameDrawGlyphDelayed",
+    "func_800C2360": "gameInterpretTextStream",
+    "func_800C3284": "gameFormatNumberGlyphs",
+    "func_800C2AB8": "gameCopyPlayerNameGlyphs",
+    "func_800B103C": "gamePreparePlayerModel",
+    "func_800AC384": "gamePlaySound",
+    "func_800AC05C": "gameStopAllSounds",
+    "func_800AC30C": "gameLoadSoundBank"
   },
   "globals": {
     "D_80000300": "osTvType",
@@ -349,6 +356,17 @@
     "D_802092B0": "gameTextStreamPtr",
     "D_802092B4": "gameTextStreamBase",
     "D_802092E8": "gameTextGlyphDelay",
-    "D_802092EC": "gameTextBlinkCounter"
+    "D_802092EC": "gameTextBlinkCounter",
+    "D_802092B8": "gameTextSpliceDepth",
+    "D_802092C0": "gameTextSpliceReturnStack",
+    "D_802092F0": "gameTextPaletteSaved",
+    "D_802092F4": "gameTextPaletteMask",
+    "D_802092F8": "gameTextSubstIndexA",
+    "D_802092FC": "gameTextSubstIndexB",
+    "D_80209300": "gameTextNumberValue",
+    "D_80209304": "gameTextNumberWidth",
+    "D_80209308": "gameTextNumberFlags",
+    "D_80209510": "gameTextCopyBuffer",
+    "D_80208370": "gameSpriteDescCurrent"
   }
 }

@@ -1,5 +1,5 @@
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef float f32; typedef double f64;
-extern void func_800AC384(s32);
+extern void gamePlaySound(s32);
 extern void gameTilemapFillRect(char *, s32, s32, s32, s32, s32);
 extern void gameDrawTextOrTiles(char *, s32, s32, s32, s32, s32, s32);
 extern void func_80332BFC(s32, s32);
@@ -14,7 +14,7 @@ extern s32 D_8035EB14;
 extern s32 D_8035EBF0;
 void func_8032F9E8(s32 arg0, s32 arg1) {
     if (arg1 & 0xC000) {
-        func_800AC384(0x1F);
+        gamePlaySound(0x1F);
         if (arg0 == 0) {
             func_8033B734(0x37);
             D_8035EB08 = 1;

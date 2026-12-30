@@ -16,8 +16,8 @@ extern void func_80099650(s32);
 extern void func_800A0374(s32);
 extern void func_800A1CF4(char *);
 extern void func_800ABA5C(void);
-extern void func_800AC30C(s32, s32);
-extern void func_800AC384(s32);
+extern void gameLoadSoundBank(s32, s32);
+extern void gamePlaySound(s32);
 extern void func_800ACA94(void);
 extern void gameDrawTextOrTiles(s32 *, s32, s32, s32, s32, s32, s32);
 extern void func_8031EE1C(s32, s32);
@@ -56,7 +56,7 @@ void func_8034443C(void) {
         func_8034473C();
         func_80344884();
         if (D_8013F97C & 0x0C000C00) {
-            func_800AC384(0x1F);
+            gamePlaySound(0x1F);
             D_8035FAD8 ^= 1;
             func_8031EE1C((D_8035FAD8 ^ 1) + 0x11, 1);
             func_8031EE1C(D_8035FAD8 + 0x11, 0);
@@ -67,9 +67,9 @@ void func_8034443C(void) {
             if (prev != p[D_8035FB14].unk0) {
                 prev = p[D_8035FB14].unk0;
                 if (D_8035FAE0 == 0x13 || D_8035FAE0 == 0x14) {
-                    func_800AC30C(1, prev & 0xFF);
+                    gameLoadSoundBank(1, prev & 0xFF);
                 } else {
-                    func_800AC30C(2, prev & 0xFF);
+                    gameLoadSoundBank(2, prev & 0xFF);
                 }
             }
             {
@@ -79,11 +79,11 @@ void func_8034443C(void) {
                 } else {
                     a = p[D_8035FB14].unk4 + 0x41;
                 }
-                func_800AC384(a);
+                gamePlaySound(a);
             }
         }
     } while (!(D_8013F97C & 0x40004000));
-    func_800AC384(0xC9);
+    gamePlaySound(0xC9);
     func_800ACA94();
     D_8020FED4 = saved;
 }

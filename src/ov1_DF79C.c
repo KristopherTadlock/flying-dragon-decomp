@@ -97,7 +97,7 @@ extern s32 D_8035ACCC_func_8034BB70;
 extern s32 D_8035ACE4_func_8034BB70;
 extern s32 func_800AB910_func_8034BB70(s32);
 extern s32 func_800AB9B4_func_8034BB70(void);
-extern s32 func_800AC384_func_8034BB70(u32);
+extern s32 gamePlaySound_func_8034BB70(u32);
 extern void gameSetTextArchiveStream_func_8034BB70(s32 *, s32, s32, s32, s32);
 extern s32 gameStepTextStream_func_8034BB70(s32 *, s32, s32, s32, s32, s32);
 extern void func_8033B754_func_8034BB70(s32);
@@ -120,7 +120,7 @@ s32 func_8034BB70(void) {
         if (result != 0) {
             if (D_80209174_func_8034BB70 != 0) {
                 D_8020C2C8_func_8034BB70 = 0;
-                func_800AC384_func_8034BB70(0xB8);
+                gamePlaySound_func_8034BB70(0xB8);
                 D_8020C2C8_func_8034BB70 = 1;
                 gameSetTextArchiveStream_func_8034BB70(&gameTextLayer0_func_8034BB70, 4, 0x14, 0xC0A8, 0xB);
                 D_8035ACAC_func_8034BB70 = 2;
@@ -242,8 +242,8 @@ s32 func_8034BED0(void) {
 
 extern s16 D_80123138_func_8034C1E4;
 extern s32 D_80209170_func_8034C1E4[];
-extern s32 D_802092F8_func_8034C1E4;
-extern s32 D_802092FC_func_8034C1E4;
+extern s32 gameTextSubstIndexA_func_8034C1E4;
+extern s32 gameTextSubstIndexB_func_8034C1E4;
 extern s32 D_8020FE80_func_8034C1E4[];
 extern s32 D_8035ACF4_func_8034C1E4;
 void gameWaitFrames_func_8034C1E4(s32);
@@ -272,8 +272,8 @@ void func_8034C1E4(s32 arg0, s32 arg1, s32 arg2) {
     func_800AB910_func_8034C1E4(0x2E);
     gameWaitFrames_func_8034C1E4(1);
     func_800AB9B4_func_8034C1E4();
-    D_802092F8_func_8034C1E4 = D_80209170_func_8034C1E4[0] = arg0;
-    D_802092FC_func_8034C1E4 = arg1;
+    gameTextSubstIndexA_func_8034C1E4 = D_80209170_func_8034C1E4[0] = arg0;
+    gameTextSubstIndexB_func_8034C1E4 = arg1;
     func_800A59BC_func_8034C1E4(2, 0, x, y, z, func_8034C328_func_8034C1E4, func_8034C404, 0, 0);
     func_80098E70_func_8034C1E4(1);
     func_8034CDCC_func_8034C1E4();
@@ -325,7 +325,7 @@ void func_8034C328(void)
 typedef struct { char unk0[4]; u8 unk4; char unk5[0x13]; } Local_func_8034C6EC;
 typedef struct { char pad[0x5FC]; s16 f5FC; s16 f5FE; } Big_func_8034C6EC;
 extern s32 D_8035ACF4_func_8034C6EC;
-extern s32 D_802092FC_func_8034C6EC;
+extern s32 gameTextSubstIndexB_func_8034C6EC;
 extern s32 D_80209170_func_8034C6EC;
 extern char gameTextLayer0_func_8034C6EC[];
 extern Big_func_8034C6EC D_8035E158_func_8034C6EC;
@@ -339,12 +339,12 @@ extern void gameWaitFrames_func_8034C6EC(s32);
 extern void func_800AB9B4_func_8034C6EC(void);
 extern void gameSetTextArchiveStream_func_8034C6EC(char *, s32, s32, s32, s32);
 extern void func_8033E048_func_8034C6EC(s32, s32, s32, s32);
-extern void func_800AC384_func_8034C6EC(s32);
+extern void gamePlaySound_func_8034C6EC(s32);
 extern void func_8033B754_func_8034C6EC(s32);
 void func_8034C6EC(void) {
     Local_func_8034C6EC local;
     if (D_8035ACF4_func_8034C6EC == 0) {
-        func_800CB6A0_func_8034C6EC(D_802092FC_func_8034C6EC, &local);
+        func_800CB6A0_func_8034C6EC(gameTextSubstIndexB_func_8034C6EC, &local);
         switch (local.unk4) {
         case 0:
         case 1:
@@ -363,7 +363,7 @@ void func_8034C6EC(void) {
         gameWaitFrames_func_8034C6EC(1);
         func_800AB9B4_func_8034C6EC();
         gameSetTextArchiveStream_func_8034C6EC(gameTextLayer0_func_8034C6EC, 4, 0x14, 0xC13C, 0xB);
-        func_8033E048_func_8034C6EC(D_802092FC_func_8034C6EC, 0x80, 0x50, 0x3F);
+        func_8033E048_func_8034C6EC(gameTextSubstIndexB_func_8034C6EC, 0x80, 0x50, 0x3F);
         D_8035E158_func_8034C6EC.f5FC = 0x400;
         D_8035E158_func_8034C6EC.f5FE = 0x400;
     } else {
@@ -374,9 +374,9 @@ void func_8034C6EC(void) {
     }
     D_8020C2C8_func_8034C6EC = 0;
     if (D_8035ACF4_func_8034C6EC == 0) {
-        func_800AC384_func_8034C6EC(0x8E);
+        gamePlaySound_func_8034C6EC(0x8E);
     } else {
-        func_800AC384_func_8034C6EC(0xC9);
+        gamePlaySound_func_8034C6EC(0xC9);
     }
     D_8020C2C8_func_8034C6EC = 1;
     func_8033B754_func_8034C6EC(0);
@@ -389,7 +389,7 @@ extern s32 D_8035ACB4_func_8034C894;
 extern s32 gameTextLayer0_func_8034C894;
 extern s16 D_8016B430_func_8034C894;
 extern s32 D_8035ACF4_func_8034C894;
-extern s32 D_802092FC_func_8034C894;
+extern s32 gameTextSubstIndexB_func_8034C894;
 extern s32 D_80357658_func_8034C894[];
 extern s32 D_8035770C_func_8034C894[];
 extern s32 D_8035ACF0_func_8034C894;
@@ -419,14 +419,14 @@ s32 func_8034C894(void) {
             {
                 s32 i;
                 for (i = 0; i < 45; i++) {
-                    if (D_80357658_func_8034C894[i] == D_802092FC_func_8034C894) {
+                    if (D_80357658_func_8034C894[i] == gameTextSubstIndexB_func_8034C894) {
                         found = 1;
                         break;
                     }
                 }
             }
             if (!found) {
-                gameSetTextArchiveStream_func_8034C894(&gameTextLayer0_func_8034C894, 4, 0x14, D_802092FC_func_8034C894 + 0xC000, 0xE);
+                gameSetTextArchiveStream_func_8034C894(&gameTextLayer0_func_8034C894, 4, 0x14, gameTextSubstIndexB_func_8034C894 + 0xC000, 0xE);
                 D_8035ACAC_func_8034C894++;
                 result = 0;
             }

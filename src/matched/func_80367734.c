@@ -9,7 +9,7 @@ extern u8 D_803736E4[];
 extern u8 D_803736F4[];
 extern s32 D_80373978[];
 extern void func_800A1CF4(void *);
-extern void func_800AC384(s32);
+extern void gamePlaySound(s32);
 extern void func_800ADA54(u8 *);
 extern void gameDrawGlyphStream(u8 *, s32, s32, u8 *);
 extern void func_803671B4(s32, s32 *);
@@ -68,7 +68,7 @@ s32 func_80367734(void) {
         if (s0 & 0xC000) break;
     }
     if (s0 & 0x8000) {
-        func_800AC384(0x1F);
+        gamePlaySound(0x1F);
         D_8020FE80.f74 = x[4];
         D_8020FE80.f80 = x[3];
         D_8020FE80.f84 = x[2];
@@ -76,7 +76,7 @@ s32 func_80367734(void) {
         D_8020FE80.f90 = x[0];
         func_800A1CF4(&D_8020FE80);
     } else {
-        func_800AC384(0xC9);
+        gamePlaySound(0xC9);
     }
     func_800ADA54(gameTextLayer0);
     return s0 & 0xC000;

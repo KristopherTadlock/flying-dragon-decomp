@@ -21,14 +21,15 @@ zero slack bytes to the directory-given extent end.  The 12
 archives tile ROM 0x4A3830-0x4CEA70 contiguously (directory order
 is not ROM order: archive 7 sits between 9 and 10).
 
-Inner code layer (interpreter func_800C2360, jump tables
+Inner code layer (interpreter gameInterpretTextStream, jump tables
 jtbl_801359DC for 0xFF41-0xFF80 and jtbl_801359A0 for
 0xFFF0-0xFFFE; drawer controls per wave 188): glyph codes are
 {palette, index} with palette 0 and index <= 0x1C3 in all 1,818
 streams; controls space/wide/wait/end/nl (0xFFF9/FFFA/FFFB/FFFC/
 FFFD; no 0xFFFE occurs); escapes 0xFF61/62 palette 8/9,
-0xFF63 palette restore, 0xFF70/0xFFF0 item-name substitution
-(archive 5), 0xFFF3 second item name, 0xFF71 player name,
+0xFF63 palette restore, 0xFF70 preset-number substitution
+(wave192 correction: not item name), 0xFFF0 item-name
+substitution (archive 5), 0xFFF3 second item name, 0xFF71 player name,
 0xFF73 numeric substitution with one following parameter code,
 0xFFF2 with two following parameter codes (semantics unproven).
 Every stream ends with exactly one 0xFFFC, at the end.
@@ -62,17 +63,17 @@ GLYPH_TABLE_188 = (0x94790, 0x94790 + 460 * 2)
 
 CONTROLS = {0xFFF9: "space", 0xFFFA: "wide", 0xFFFB: "wait",
             0xFFFC: "end", 0xFFFD: "nl", 0xFFFE: "cr"}
-# Escapes with no parameter code, as proven from func_800C2360.
+# Escapes with no parameter code, as proven from
+# gameInterpretTextStream (wave192: 0xFF70 is the preset number,
+# 0xFFF0 the item name -- wave191 lumped them).
 ESCAPES = {0xFF61: "palette8", 0xFF62: "palette9",
-           0xFF63: "palette_restore", 0xFF70: "item_name",
+           0xFF63: "palette_restore", 0xFF70: "number_preset",
            0xFF71: "player_name", 0xFFF0: "item_name",
            0xFFF3: "item_name2"}
 # Escapes followed by parameter codes (consumed by the handler):
 # 0xFF73 numeric substitution, 1 param; 0xFFF2, 2 params.
 PARAM_ESCAPES = {0xFF73: ("number", 1), 0xFFF2: ("esc_fff2", 2)}
 NAME_CODES = {v: k for k, v in CONTROLS.items()}
-# item_name is both 0xFF70 and 0xFFF0; keep the exact code in JSON
-# for that one (["item_name", 0xFF70]) so serialization is exact.
 
 # --- prior-extent inventory, reused from gen_texture_chunks.py ---
 TABLES = [
@@ -224,8 +225,9 @@ def parse_codes(out):
     """Decompressed bytes -> structured code list (asserted shape).
 
     Entries: [palette, index] glyph, "space"/"wide"/"wait"/"end"/
-    "nl"/"cr" control, "palette8"/... escape, ["item_name", code]
-    (0xFF70 vs 0xFFF0), ["number", param], ["esc_fff2", p0, p1].
+    "nl"/"cr" control, "palette8"/... escape (incl. "number_preset"
+    0xFF70, "item_name" 0xFFF0), ["number", param],
+    ["esc_fff2", p0, p1].
     """
     assert len(out) % 2 == 0 and len(out) >= 2
     raw = struct.unpack(f">{len(out) // 2}H", out)
@@ -240,10 +242,7 @@ def parse_codes(out):
             assert i + n <= len(raw) - 1, (hex(c), i)
             codes.append([name] + list(raw[i:i + n])); i += n
         elif c in ESCAPES:
-            if ESCAPES[c] == "item_name":
-                codes.append(["item_name", c])
-            else:
-                codes.append(ESCAPES[c])
+            codes.append(ESCAPES[c])
         else:
             assert c >> 12 == 0 and (c & 0xFFF) <= 0x1C3, hex(c)
             codes.append([0, c & 0xFFF])
@@ -256,12 +255,9 @@ def codes_to_bytes(codes):
     for c in codes:
         if isinstance(c, str):
             raw.append(NAME_CODES.get(c) or
-                       {v: k for k, v in ESCAPES.items()
-                        if v != "item_name"}[c])
+                       {v: k for k, v in ESCAPES.items()}[c])
         elif isinstance(c[0], str):
-            if c[0] == "item_name":
-                raw.append(c[1])
-            elif c[0] == "number":
+            if c[0] == "number":
                 raw += [0xFF73, c[1]]
             else:
                 assert c[0] == "esc_fff2"
@@ -281,11 +277,11 @@ def decode_text(codes):
                   "palette8": "[palette8]", "palette9": "[palette9]",
                   "palette_restore": "[palette]",
                   "player_name": "[player]",
+                  "number_preset": "[num-preset]",
+                  "item_name": "[item]",
                   "item_name2": "[item2]"}[c]
         elif isinstance(c[0], str):
-            if c[0] == "item_name":
-                s += "[item]"
-            elif c[0] == "number":
+            if c[0] == "number":
                 s += f"[num:{c[1]}]"
             else:
                 s += f"[fff2:{c[1]},{c[2]}]"
@@ -483,12 +479,11 @@ def emit_c(data):
                         "palette9": "FD_TEXT_PALETTE9",
                         "palette_restore": "FD_TEXT_PALETTE_RESTORE",
                         "player_name": "FD_TEXT_PLAYER_NAME",
+                        "number_preset": "FD_TEXT_NUMBER_PRESET",
+                        "item_name": "FD_TEXT_ITEM_NAME",
                         "item_name2": "FD_TEXT_ITEM_NAME2"}[c])
                 elif isinstance(c[0], str):
-                    if c[0] == "item_name":
-                        vals.append("FD_TEXT_ITEM_NAME" if c[1] == 0xFF70
-                                    else "FD_TEXT_ITEM_NAME_ALT")
-                    elif c[0] == "number":
+                    if c[0] == "number":
                         vals += ["FD_TEXT_NUMBER", str(c[1])]
                     else:
                         vals += ["FD_TEXT_ESC_FFF2", str(c[1]), str(c[2])]

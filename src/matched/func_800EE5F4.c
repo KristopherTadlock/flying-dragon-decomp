@@ -188,7 +188,7 @@ block_60:
 block_62:
     if (var_t3 != 0) {
         if ((((D_8020AD64->unk2F0) & 0x10) || ((D_8020AD74->unk2F8) & 4)) && ((D_8020AD60->unk42) & 0x100)) {
-            func_800AC384(0xC9);
+            gamePlaySound(0xC9);
             func_800ED978(0x5A);
             return 1;
         }

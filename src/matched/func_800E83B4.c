@@ -26,7 +26,7 @@ void func_800E83B4(void) {
         }
         D_8020C26E = 0x3C;
         if (D_8020FE80.unk58 == 1 && D_8020C104 == 0 && D_8020C2E4 != 0 && D_8020AE9C == D_8020C038) {
-            func_800AC384(0xC5);
+            gamePlaySound(0xC5);
             D_8020C088 += 10;
             D_8020C084 = func_800DB5B0(D_8020C084);
         }
@@ -48,7 +48,7 @@ void func_800E83B4(void) {
             }
             D_8020C26E = 0x3C;
             if (D_8020FED8 == 1 && D_8020C104 == 0 && D_8020C2E4 != 0 && D_8020AE9C == D_8020C038) {
-                func_800AC384(0xC5);
+                gamePlaySound(0xC5);
                 D_8020C088 += 10;
                 D_8020C084 = func_800DB5B0(D_8020C084);
             }

@@ -5,7 +5,7 @@ s32 func_80096450();
 void func_8031CF40(s32, s32);
 void func_8031D148(s32, s32);
 void func_8031EE1C(s32, s32);
-s32 func_800AC384();
+s32 gamePlaySound();
 /* Definition lever (wave189 exact): these tentative in-TU
  * definitions of the saved-settings pairs make IDO CSE the
  * pair-restore lui; as plain externs the function was 17-33
@@ -83,7 +83,7 @@ void gameOv1SettingsLoop(void) {
         }
     }
     if ((pad0 & 0x4000) || (pad1 & 0x4000)) {
-        func_800AC384(0xC9);
+        gamePlaySound(0xC9);
         D_8035F3A8 = a;
         D_8035F478 = b;
         D_8035F548 = c;
@@ -96,6 +96,6 @@ void gameOv1SettingsLoop(void) {
         D_8035F8B4 = j;
         D_8035F138 = k;
     } else {
-        func_800AC384(0x1F);
+        gamePlaySound(0x1F);
     }
 }

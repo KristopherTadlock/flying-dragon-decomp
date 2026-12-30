@@ -37,7 +37,7 @@ void func_800DB80C(Struct_801224C0 *arg0, Struct_801224C0 *arg1, s32 arg2) {
             } else if (arg0->unk145 == 0) {
                 if (arg2 == 0) {
                     if (arg1->unk126 != 0 || arg0->unk14 == 0xB) {
-                        func_800AC384(0xC5);
+                        gamePlaySound(0xC5);
                         D_8020C088 += 2;
                         D_8020C084 = func_800DB5B0(D_8020C084);
                     } else {

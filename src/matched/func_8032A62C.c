@@ -15,7 +15,7 @@ extern s32 D_80354FF4;
 extern u16 D_8035513C[];
 extern s32 D_8035E780;
 void gameWaitFrames(s32);
-void func_800AC384(s32);
+void gamePlaySound(s32);
 void gameTilemapFillRect(s32 *, s32, s32, s32, s32, s32);
 void gameDrawTextOrTiles(s32 *, s32, s32, s32, s32, s32, s32);
 void func_8031F450(void);
@@ -42,17 +42,17 @@ s32 func_8032A62C(void) {
             buttons = D_8013F984;
         }
         if (buttons & 0x8000) {
-            func_800AC384(0x1F);
+            gamePlaySound(0x1F);
             result = D_8035E780 + 1;
             break;
         }
         if (buttons & 0x4000) {
-            func_800AC384(0xC9);
+            gamePlaySound(0xC9);
             result = 0;
             break;
         }
         if (buttons & 0xC00) {
-            func_800AC384(0x1F);
+            gamePlaySound(0x1F);
             func_80326CF4(&D_80354FF4, D_8035E780, 1);
             if (buttons & 0x800) {
                 if (D_8035E780 == 0) {

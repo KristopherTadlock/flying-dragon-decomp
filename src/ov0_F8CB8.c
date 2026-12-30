@@ -1,10 +1,10 @@
 #include "common.h"
 
        
-extern void func_800AC384_func_80370128(s32);
+extern void gamePlaySound_func_80370128(s32);
 extern void func_803701BC_func_80370128(s32);
 void func_80370128(s32 a0) {
-    func_800AC384_func_80370128(0x1F);
+    gamePlaySound_func_80370128(0x1F);
     func_803701BC_func_80370128(a0);
 }
 

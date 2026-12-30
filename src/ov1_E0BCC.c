@@ -56,8 +56,8 @@ void func_8034CF94(void) {
 }
 
 
- extern s32 D_8020C038_func_8034D094; extern s32 D_8013F97C_func_8034D094; extern s32 D_8013F984_func_8034D094; void func_800AC384(s32);
-s32 func_8034D094(void){ s32 v1=0; s32 v0; if(D_8020C038_func_8034D094==0) v0=D_8013F97C_func_8034D094; else v0=D_8013F984_func_8034D094; if(v0&0x9000){func_800AC384(0x1F); v1=1;} return v1; }
+ extern s32 D_8020C038_func_8034D094; extern s32 D_8013F97C_func_8034D094; extern s32 D_8013F984_func_8034D094; void gamePlaySound(s32);
+s32 func_8034D094(void){ s32 v1=0; s32 v0; if(D_8020C038_func_8034D094==0) v0=D_8013F97C_func_8034D094; else v0=D_8013F984_func_8034D094; if(v0&0x9000){gamePlaySound(0x1F); v1=1;} return v1; }
 
 
 

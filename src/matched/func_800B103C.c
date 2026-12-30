@@ -7,7 +7,10 @@
 
 
 
-void func_800B103C(Struct_D_8020836C *arg0) {
+/* Prepare a player object (wave192, tentative name): clears the
+ * per-frame fields and resolves model_entry from model_archive's
+ * offset table at index unk8+1. */
+void gamePreparePlayerModel(Struct_D_8020836C *arg0) {
     s32 temp;
     if (D_8013FCF4 < 8) {
         if (!(arg0->unk104 & 0x2000)) {
@@ -42,12 +45,12 @@ void func_800B103C(Struct_D_8020836C *arg0) {
     } else {
         arg0->unk104 &= 0xF8CFFBFF;
     }
-    if (arg0->unk108 != 0) {
-        temp = ((s32 *) arg0->unk108)[arg0->unk8 + 1];
+    if (arg0->model_archive != 0) {
+        temp = ((s32 *) arg0->model_archive)[arg0->unk8 + 1];
         if (temp != 0) {
-            temp = arg0->unk108 + temp;
+            temp = arg0->model_archive + temp;
         }
-        arg0->unk10C = temp;
+        arg0->model_entry = temp;
     }
     if ((D_80129F30 != 0) && (arg0 == D_8020836C)) {
         func_800AF820(arg0);

@@ -19,7 +19,7 @@ extern u8 D_8D6B10[];
 extern u8 D_8D6E00[];
 extern void gameWaitFrames(s32);
 extern s32 gameLzDecompress(u8 *, s32, s32);
-extern void func_800AC384(s32);
+extern void gamePlaySound(s32);
 extern void func_800ADA54(s32 *);
 extern void gameDrawTextOrTiles(s32 *, s32, s32, s32, s32, s32, s32);
 extern void func_80326CF4(s32 *, s32, s32);
@@ -68,17 +68,17 @@ s32 func_8032EA9C(void) {
             buttons = D_8013F984;
         }
         if (buttons & 0x8000) {
-            func_800AC384(0x1F);
+            gamePlaySound(0x1F);
             ret = 1;
             break;
         }
         if (buttons & 0x4000) {
-            func_800AC384(0xC9);
+            gamePlaySound(0xC9);
             ret = 0;
             break;
         }
         if (buttons & 0xC00) {
-            func_800AC384(0x1F);
+            gamePlaySound(0x1F);
             if (buttons & 0x800) {
                 buttons = 0;
                 if (D_8035EAE8 == 0) {

@@ -43,7 +43,7 @@ void func_8009BB2C_func_800A9630(s32, s32, f32, f32);
 void func_800A2180_func_800A9630(s32, s32, s32, s32);
 s32 func_800AB910_func_800A9630(s32);
 s32 func_800AB9B4_func_800A9630(void);
-s32 func_800AC384_func_800A9DE8();
+s32 gamePlaySound_func_800A9DE8();
 void func_800AC91C_func_800A9DE8();
 
 /* NON_MATCHING candidate (wave192 w4) -- NOT matched. Piece: src/f11CA0.c.
@@ -761,7 +761,7 @@ void func_800A9384(void) {
  * with 0x7FFF, or (after func_800B5A34(idx)) D_8013F97C has either
  * 0x10001000 bit -- setting bit 0x20000000 at obj+0x104 on exit.
  * Finally clears D_8013F96C, restores the other fighter's first
- * word (base re-read) and calls func_800AC05C. D_8020B784 is not
+ * word (base re-read) and calls gameStopAllSounds. D_8020B784 is not
  * in include/globals.h yet -- local extern below. The first
  * func_800FF440 call in the asm carries leftover registers; its
  * prototype is void(void), so they are not reproduced.
@@ -807,7 +807,7 @@ void func_800A9470(s32 idx, s16 arg1) {
     }
     D_8013F96C = 0;
     *(s32 *)((char *)D_801224C0 + (idx ^ 1) * 0x2D8) = saved;
-    func_800AC05C();
+    gameStopAllSounds();
 }
 #else
 #pragma GLOBAL_ASM("asm/nonmatchings/f11CA0/func_800A9470.s")
@@ -992,7 +992,7 @@ s32 func_800A9DE8(void) {
         }
         break;
     case 1:
-        func_800AC384_func_800A9DE8(0x21, &D_8016B544);
+        gamePlaySound_func_800A9DE8(0x21, &D_8016B544);
         D_8020833C = 0x10;
         D_8016B544 += 1;
         break;

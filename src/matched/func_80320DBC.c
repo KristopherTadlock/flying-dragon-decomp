@@ -13,13 +13,13 @@ extern s32 D_8020AAB0[];
 extern s32 D_8020AAC8[];
 extern s32 D_8020FED4;
 extern u16 D_80353258[];
-void func_800AC384(s32);
+void gamePlaySound(s32);
 void gameDrawTextOrTiles(s32 *, s32, s32, s32, s32, s32, s32);
 void func_8031F22C(s32, s32, s32, s32);
 void func_803228EC(s32, s32);
 s32 func_80320DBC(s32 arg0) {
     s32 result;
-    func_800AC384(0xC9);
+    gamePlaySound(0xC9);
     result = 0;
     if (arg0 == 0) {
         if (D_8020AAA4 != 0) {

@@ -6,7 +6,7 @@ extern s32 D_80355034;
 extern s32 D_8035EB60;
 extern s32 D_8035EB68[];
 void gameWaitFrames(s32);
-void func_800AC384(s32);
+void gamePlaySound(s32);
 void func_8031F450(void);
 void func_80326EA8(s32 *, s32, s32);
 void func_8034A2A8(void);
@@ -23,19 +23,19 @@ s32 func_8032AF20(void) {
         }
         if (s0 & 0x8000) {
             if (D_8035EB68[D_8035EB60] != 0) {
-                func_800AC384(0x1F);
+                gamePlaySound(0x1F);
                 ret = 0;
                 break;
             }
-            func_800AC384(0xC9);
+            gamePlaySound(0xC9);
         }
         if (s0 & 0x4000) {
-            func_800AC384(0xC9);
+            gamePlaySound(0xC9);
             ret = 1;
             break;
         }
         if (s0 & 0x300) {
-            func_800AC384(0x1F);
+            gamePlaySound(0x1F);
             if (s0 & 0x200) {
                 if (D_8035EB60 == 1 || D_8035EB60 == 2 || D_8035EB60 == 3 || D_8035EB60 == 4 || D_8035EB60 == 6 || D_8035EB60 == 7 || D_8035EB60 == 8 || D_8035EB60 == 9) {
                     D_8035EB60 -= 1;
@@ -47,7 +47,7 @@ s32 func_8032AF20(void) {
             }
         }
         if (s0 & 0xC00) {
-            func_800AC384(0x1F);
+            gamePlaySound(0x1F);
             if (s0 & 0x800) {
                 if (D_8035EB60 == 5 || D_8035EB60 == 6 || D_8035EB60 == 7 || D_8035EB60 == 8 || D_8035EB60 == 9) {
                     D_8035EB60 -= 5;

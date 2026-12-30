@@ -7,14 +7,14 @@
  * include/globals.h, local extern below; its address is the
  * first arg of func_800AEA3C, whose prototype is in
  * include/prototypes.h, as are func_800AF1B4's and
- * func_800AC384's.)
+ * gamePlaySound's.)
  *
  * limit is 2 if bit 0x40 of the s8 at rec+9 is set, else 1.
  * input = func_800AF1B4(rec[8]); if input & 0x8000, returns
  * 0. If rec[8] == 4 and arg2 != 0, input = 0. If input &
- * 0x800 and *count != 0: (*count)-- and func_800AC384(0x1F).
+ * 0x800 and *count != 0: (*count)-- and gamePlaySound(0x1F).
  * If input & 0x400 and *count < limit: (*count)++ and
- * func_800AC384(0x1F). Then draws a 6-glyph buffer via
+ * gamePlaySound(0x1F). Then draws a 6-glyph buffer via
  * func_800AEA3C(&D_802082C8, u16 at rec+0 + 2, u16 at rec+2 +
  * (rec[9] & 0x3F), buf) where buf is {*count ? 0xFFFA : 0xF3,
  * 0xFFFD, *count == 1 ? 0xF3 : 0xFFFA, 0xFFFD,
@@ -36,11 +36,11 @@ s32 func_800AF248(char *rec, s32 *count, s32 arg2) {
     }
     if ((input & 0x800) != 0 && *count != 0) {
         (*count)--;
-        func_800AC384(0x1F);
+        gamePlaySound(0x1F);
     }
     if ((input & 0x400) != 0 && *count < limit) {
         (*count)++;
-        func_800AC384(0x1F);
+        gamePlaySound(0x1F);
     }
     buf[0] = *count != 0 ? (s16)0xFFFA : 0xF3;
     buf[1] = (s16)0xFFFD;

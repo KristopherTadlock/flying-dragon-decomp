@@ -9,7 +9,7 @@
 
 
 
-void func_800AC30C(unsigned char arg0, unsigned char arg1) {
+void gameLoadSoundBank(unsigned char arg0, unsigned char arg1) {
     unsigned char *p[2];
     if (arg1 != D_80129B84[arg0]) {
         p[1] = &D_80129B84[arg0];

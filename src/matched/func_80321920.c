@@ -23,7 +23,7 @@ extern void func_8009F9A8(s32);
 extern void func_800AB910(s32);
 extern void func_800AB9B4(void);
 extern void func_800ABA5C(void);
-extern void func_800AC384(s32);
+extern void gamePlaySound(s32);
 extern void func_800ACA94(void);
 extern void func_800ADA54(s32 *);
 extern void gameDrawTextOrTiles(s32 *, s32, s32, s32, s32, s32, s32);
@@ -87,13 +87,13 @@ s32 func_80321920(void) {
         case 2:
             input = D_8013F97C | D_8013F984;
             if (input & 0xC00) {
-                func_800AC384(0x1F);
+                gamePlaySound(0x1F);
                 func_80321CB0(1);
                 D_8035E77C ^= 1;
                 func_80321CB0(1);
             }
             if (input & 0x8000) {
-                func_800AC384(0x1F);
+                gamePlaySound(0x1F);
                 state++;
                 result[0] = D_8035E77C ^ 1;
             }

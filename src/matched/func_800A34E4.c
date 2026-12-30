@@ -7,5 +7,5 @@
 
 
 void func_800A34E4(void) {
-    func_800AC384(D_8016B438);
+    gamePlaySound(D_8016B438);
 }

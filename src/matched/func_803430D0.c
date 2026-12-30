@@ -11,7 +11,7 @@ extern s32 D_8013F984;
 extern s32 D_8020C038;
 extern s32 D_8035665C;
 void gameWaitFrames(s32);
-void func_800AC384(s32);
+void gamePlaySound(s32);
 void func_8033BA70(s32 *, s32, s32);
 void func_80343D70(s32);
 s32 func_803430D0(void) {
@@ -27,12 +27,12 @@ s32 func_803430D0(void) {
             v = D_8013F984;
         }
         if (v & 0x8000) {
-            func_800AC384(0x1F);
+            gamePlaySound(0x1F);
             ret = 1;
             break;
         }
         if (v & 0x4000) {
-            func_800AC384(0xC9);
+            gamePlaySound(0xC9);
             ret = 0;
             break;
         }

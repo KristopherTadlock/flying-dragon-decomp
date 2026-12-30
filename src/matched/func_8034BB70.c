@@ -9,7 +9,7 @@ extern s32 D_8035ACCC;
 extern s32 D_8035ACE4;
 extern s32 func_800AB910(s32);
 extern s32 func_800AB9B4(void);
-extern s32 func_800AC384(u32);
+extern s32 gamePlaySound(u32);
 extern void gameSetTextArchiveStream(s32 *, s32, s32, s32, s32);
 extern s32 gameStepTextStream(s32 *, s32, s32, s32, s32, s32);
 extern void func_8033B754(s32);
@@ -32,7 +32,7 @@ s32 func_8034BB70(void) {
         if (result != 0) {
             if (D_80209174 != 0) {
                 D_8020C2C8 = 0;
-                func_800AC384(0xB8);
+                gamePlaySound(0xB8);
                 D_8020C2C8 = 1;
                 gameSetTextArchiveStream(&gameTextLayer0, 4, 0x14, 0xC0A8, 0xB);
                 D_8035ACAC = 2;

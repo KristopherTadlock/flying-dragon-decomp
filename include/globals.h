@@ -673,7 +673,7 @@ extern s16 D_80208352;                              /* 2 decls; */
 extern s16 D_80208354;                              /* 1 decls; */
 extern s16 D_80208356;                              /* 1 decls; */
 extern Struct_D_8020836C *D_8020836C;               /* 1 decls; */
-extern s32 D_80208370;                              /* wave173: 2 seeds, both s32 */
+extern s32 gameSpriteDescCurrent;                              /* wave173: 2 seeds, both s32 */
 extern s32 D_80208FA0;                              /* 13 decls; */
 extern Struct_D_80208FA4 *D_80208FA4;               /* 5 decls; conflicts: pointer-vs-value,struct-vs-scalar/array-view; */
 extern s32 D_80208FA8;                              /* 3 decls; conflicts: pointer-vs-value; */
@@ -755,16 +755,20 @@ extern Struct_D_80209298 *D_80209298;               /* 1 decls; */
 extern void *D_802092A0;                            /* 1 decls; */
 extern void *gameTextStreamPtr;                            /* 3 decls; conflicts: pointer-vs-value; */
 extern s32 gameTextStreamBase;                              /* 3 decls; conflicts: pointer-vs-value; */
-extern s32 D_802092B8;                              /* 2 decls; */
+extern s32 gameTextSpliceDepth;                              /* 2 decls; */
+extern s32 *gameTextSpliceReturnStack[];                     /* wave192: asm-only, gameInterpretTextStream */
+extern s32 gameTextNumberValue;                              /* wave192: asm-only */
+extern s32 gameTextNumberWidth;                              /* wave192: asm-only */
+extern s32 gameTextNumberFlags;                              /* wave192: asm-only */
 extern s32 gameTextCursorX;                              /* 2 decls; */
 extern s32 gameTextCursorY;                              /* 2 decls; */
 extern s32 gameTextGlyphDelay;                              /* 3 decls; */
 extern s32 gameTextBlinkCounter;                              /* 3 decls; */
-extern s32 *D_802092F0;                             /* 1 decls; */
-extern s32 D_802092F4;                              /* 1 decls; */
-extern s32 D_802092F8;                              /* 1 decls; */
-extern s32 D_802092FC;                              /* 3 decls; */
-extern u16 D_80209510[];                            /* 1 decls; */
+extern s32 *gameTextPaletteSaved;                             /* 1 decls; */
+extern s32 gameTextPaletteMask;                              /* 1 decls; */
+extern s32 gameTextSubstIndexA;                              /* 1 decls; */
+extern s32 gameTextSubstIndexB;                              /* 3 decls; */
+extern u16 gameTextCopyBuffer[];                            /* 1 decls; */
 extern s32 D_8020A710;                              /* 21 decls; */
 extern s32 D_8020A714;                              /* 21 decls; */
 extern s32 D_8020A718;                              /* 2 decls; */

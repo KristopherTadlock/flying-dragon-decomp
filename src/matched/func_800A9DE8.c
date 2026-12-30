@@ -34,7 +34,7 @@ s32 func_800A9DE8(void) {
         }
         break;
     case 1:
-        func_800AC384(0x21, &D_8016B544);
+        gamePlaySound(0x21, &D_8016B544);
         D_8020833C = 0x10;
         D_8016B544 += 1;
         break;

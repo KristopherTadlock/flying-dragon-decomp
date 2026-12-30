@@ -15,7 +15,7 @@ s32 func_800C9AE8(char*arg0){
   (*((u16*)((char*)(arg0))))|=0x5000;
   if((*((u8*)((char*)(arg0)+0x5C)))==0){
    if(D_80208FA0==0) func_800B3A40((*((u16*)((char*)(arg0)))),(*((u16*)((char*)((*((char**)((char*)(arg0)+0x74))))+0x16))),0,0,0,0,0,0.0f,0,0);
-   func_800AC384(0x81); func_800AC384(0x90); func_800AC384(0x96);
+   gamePlaySound(0x81); gamePlaySound(0x90); gamePlaySound(0x96);
   }
   if((*((u8*)((char*)(arg0)+0x5E)))==0){
    func_800C8CD8(arg0,0x19,0,0xF,5,0x1A,D_80135C10+(*((u8*)((char*)(arg0)+0x5C)))*8);

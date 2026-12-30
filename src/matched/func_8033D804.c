@@ -7,9 +7,9 @@ extern A D_803565CC;
 extern B D_803565DC;
 extern s32 D_8020AE9C;
 extern s32 gameRand(void);
-extern void func_800AC30C(s32, s32);
+extern void gameLoadSoundBank(s32, s32);
 extern void gameWaitFrames(s32);
-extern void func_800AC384(s32);
+extern void gamePlaySound(s32);
 void func_8033D804(void)
 {
     A a;
@@ -19,7 +19,7 @@ void func_8033D804(void)
     b = D_803565DC;
     D_8020AE9C = 0;
     r = gameRand() % 3;
-    func_800AC30C(2, a.e[r].b);
+    gameLoadSoundBank(2, a.e[r].b);
     gameWaitFrames(1);
-    func_800AC384(b.w[r] + 0x41);
+    gamePlaySound(b.w[r] + 0x41);
 }

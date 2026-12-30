@@ -3,8 +3,8 @@
  * include/charset_font.h (wave 188, LzToken and the glyph codes).
  * See docs/data-text-archives.md.
  *
- * FORMAT (consumer gameLoadTextArchiveStream, func_800C21BC).
- * The directory D_8012D0E4 (ROM 0x97CE4, 12 entries) holds
+ * FORMAT (consumer gameLoadTextArchiveStream).
+ * The directory gameTextArchiveTable (ROM 0x97CE4, 12 entries) holds
  * {rom_start, rom_end} pairs.  An outer archive is not itself
  * compressed: it is DMA'd raw and begins with an inner pair table
  * of {offset, size} u32 BE pairs, offset relative to the archive
@@ -21,30 +21,44 @@
  *
  * INNER CODES.  Glyph codes are {palette, index} as in wave 188
  * (palette 0, index <= 0x1C3 in every archive stream).  The
- * typewriter interpreter func_800C2360 intercepts escapes before
+ * typewriter interpreter gameInterpretTextStream intercepts escapes before
  * the drawer (jump tables jtbl_801359DC, 0xFF41-0xFF80, and
  * jtbl_801359A0, 0xFFF0-0xFFFE):
- *   0xFFF9/FFFA space / wide space, 0xFFFD next row (drawer)
- *   0xFFFB wait for input (blinking prompt, func_800C2FA0; the
- *          drawer alone would read it as advance-2)
+ * Escape handlers are inline in the interpreter (wave192, read
+ * from the jump tables; this corrects the wave191 0xFF70 entry):
+ *   0xFFF9/FFFA space / wide space (drawer fallthrough)
+ *   0xFFFD next row: cursor y += 2, cursor x = entry x
+ *   0xFFFE clear the rect, cursor back to entry (x, y)
+ *   0xFFFB wait for input (gameDrawBlinkingCursor; on pad input
+ *          clear the rect and reset the cursor, else re-read it)
  *   0xFFFC end of stream (exactly one, last, in all 1,818)
- *   0xFF61 set current palette mask 0x8000 (palette 8)
- *   0xFF62 set current palette mask 0x9000 (palette 9)
- *   0xFF63 restore caller-supplied palette mask
- *   0xFF70 / 0xFFF0 splice archive 5 stream D_802092F8 (item name)
- *   0xFFF3 splice archive 5 stream D_802092FC (second item name)
- *   0xFF71 splice the 6-glyph player name (func_800C2AB8)
+ *   0xFF80 pop a spliced stream (gameTextSpliceDepth--, restore
+ *          gameTextStreamPtr from gameTextSpliceReturnStack)
+ *   0xFF61/FF62 gameTextPaletteMask := 0x8000 / 0x9000
+ *   0xFF63 gameTextPaletteMask := gameTextPaletteSaved
+ *   0xFF70 splice gameFormatNumberGlyphs(gameTextNumberValue,
+ *          gameTextNumberWidth, gameTextNumberFlags) -- a preset
+ *          number, NOT an item name
+ *   0xFFF0 splice archive 5 stream gameTextSubstIndexA (item name)
+ *   0xFFF3 splice archive 5 stream gameTextSubstIndexB (2nd item)
+ *   0xFF71 splice the 6-glyph player name (gameCopyPlayerNameGlyphs)
+ *   0xFF72 splice gameLookupGlyphEntry(gameTextSubstIndexA)
  *   0xFF73 numeric substitution; one parameter code follows
- *          (values 0-5, 7-10 in the data; selects via a table at
- *          D_8012CDE, formatted by func_800C3284)
- *   0xFFF2 two parameter codes follow and are skipped by the
- *          interpreter; their semantics are unproven
- * Spliced streams are terminated with 0xFF80, which pops back to
- * the outer stream (gameCopyTextArchiveStream appends it); 0xFF80
- * itself never occurs in the archive data.  Other interpreter
- * escapes (0xFF41/4F/50/51 sound, 0xFF60 no-op, 0xFF72 glyph-entry
- * lookup, 0xFF75/76 archive 0 splice, 0xFFF1 sound with parameter,
- * 0xFFFE row start) do not occur in these archives.
+ *          (values 0-5, 7-10 in the data; value looked up via
+ *          D_8012CDE indexed by D_8020C038/D_8020C288-ish state and
+ *          gameTextSubstIndexA, formatted width 3 flags 1 by
+ *          gameFormatNumberGlyphs)
+ *   0xFF75/FF76 splice archive 0 stream gameTextSubstIndexA/B
+ *   0xFF41/FF4F/FF50/FF51 gameStopAllSounds, gameLoadSoundBank(2,
+ *          table byte), gamePlaySound(code & 0xFF)
+ *   0xFFF1 gamePlaySound(next code); 0xFFF2 skip two parameter
+ *          codes (semantics unproven); 0xFF60 no-op
+ * Splices push the return pointer on gameTextSpliceReturnStack
+ * and copy into 0x200-byte buffers at D_80209710[depth]; spliced
+ * streams end in 0xFF80 (gameCopyTextArchiveStream appends it),
+ * which never occurs in the archive data.  Entry also returns
+ * done at once when the pad state D_8013F974 has bits
+ * 0x10001000 set and the last argument is non-negative.
  */
 #ifndef FD_TEXT_ARCHIVES_H
 #define FD_TEXT_ARCHIVES_H
@@ -55,8 +69,8 @@
 #define FD_TEXT_PALETTE8        0xFF61
 #define FD_TEXT_PALETTE9        0xFF62
 #define FD_TEXT_PALETTE_RESTORE 0xFF63
-#define FD_TEXT_ITEM_NAME       0xFF70
-#define FD_TEXT_ITEM_NAME_ALT   0xFFF0
+#define FD_TEXT_NUMBER_PRESET   0xFF70 /* wave192: was mislabelled item name */
+#define FD_TEXT_ITEM_NAME       0xFFF0
 #define FD_TEXT_ITEM_NAME2      0xFFF3
 #define FD_TEXT_PLAYER_NAME     0xFF71
 #define FD_TEXT_NUMBER          0xFF73 /* + 1 parameter code */

@@ -10,5 +10,5 @@
 void func_800B8BE4(void) {
     func_800B44D0(0);
     gameTextLayer1.unkA = gameTextLayer1.unkA - 0x10;
-    func_800AC384(0x1F);
+    gamePlaySound(0x1F);
 }

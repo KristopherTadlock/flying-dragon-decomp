@@ -21,7 +21,7 @@ void gameDrawTextOrTiles(char *, s32, s32, s32, s32, s32, s32);
 void func_80340890(u16);
 void gameWaitFrames(s32);
 void func_80343D70(s32);
-void func_800AC384(s32);
+void gamePlaySound(s32);
 s32 func_80341DD4(s32 *arg0, s32 *arg1, s32 arg2) {
     s32 idx;
     s32 v;
@@ -47,17 +47,17 @@ s32 func_80341DD4(s32 *arg0, s32 *arg1, s32 arg2) {
             v = D_8013F984;
         }
         if (v & 0x8000) {
-            func_800AC384(0x1F);
+            gamePlaySound(0x1F);
             result = 1;
             break;
         }
         if (v & 0x4000) {
-            func_800AC384(0xC9);
+            gamePlaySound(0xC9);
             result = 0;
             break;
         }
         if (v & 0xF00) {
-            func_800AC384(0x1F);
+            gamePlaySound(0x1F);
             func_803418AC(code, 2);
             if (v & 0x200) {
                 idx = D_803568D8[arg2][idx].f8;

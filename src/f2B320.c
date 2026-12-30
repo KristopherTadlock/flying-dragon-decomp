@@ -15,18 +15,18 @@ void func_800C0A10_func_800C0B00(char*,s32,s32,s32,s32);
 void func_800C0974_func_800C0B5C(char*,char*);
 void func_800C0A10_func_800C10D8(char*,s32,s32,s32,s32);
 char* func_800C0A68_func_800C10D8(s32);
-s32 func_800AC384_func_800C10D8();
+s32 gamePlaySound_func_800C10D8();
 void func_800C082C_func_800C10D8(s32);
 void func_800C1BE4_func_800C10D8(Struct_8020FE80*);
 char* func_800C0A68_func_800C131C(s32);
 void* func_800C0B00_func_800C131C(char*,s32,s32,s32,s32);
-s32 func_800AC384_func_800C131C();
+s32 gamePlaySound_func_800C131C();
 void func_800C082C_func_800C131C(s32);
 void func_800C1BE4_func_800C131C(Struct_8020FE80*);
 Struct_D_80122450* func_800C09D0_func_800C1870(s32);
 char* func_800C0A68_func_800C1870(s32);
 void* func_800C0B00_func_800C1870(char*,s32,s32,s32,s32);
-s32 func_800AC384_func_800C1870();
+s32 gamePlaySound_func_800C1870();
 void func_800C082C_func_800C1870(s32);
 void func_800C1BE4_func_800C1870(Struct_8020FE80*);
 void* func_80122324_func_800C1870(s32);
@@ -35,7 +35,7 @@ void gameClearSpriteQueue_func_800C1A64();
 void gameQueueSpriteDraw_func_800C1A64(char*,s16,s16,s16,s16,s16,s16,s16,s16,s16,s16);
 char* func_800C0A68_func_800C1AF0(s32);
 void* func_800C0B00_func_800C1AF0(char*,s32,s32,s32,s32);
-s32 func_800AC384_func_800C1AF0();
+s32 gamePlaySound_func_800C1AF0();
 void func_800C082C_func_800C1AF0(s32);
 void func_800C1BE4_func_800C1AF0(Struct_8020FE80*);
 
@@ -286,7 +286,7 @@ s32 func_800C10D8(char *arg0) {
                 } else {
                     (*((s32*)((char*)(s)+0x8))) = 0xC;
                 }
-                func_800AC384_func_800C10D8(0x27);
+                gamePlaySound_func_800C10D8(0x27);
                 (*((s32*)((char*)(s))))++;
             } else {
                 switch (D_8020C274) {
@@ -297,24 +297,24 @@ s32 func_800C10D8(char *arg0) {
                     } else {
                         func_800C0A10_func_800C10D8(p, 0xF, 0x70, 0x80, &D_8012CE1C);
                     }
-                    func_800AC384_func_800C10D8(0x25);
+                    gamePlaySound_func_800C10D8(0x25);
                     break;
                 case 1:
                     if (D_8020C288 != 0) {
                         func_800C0A10_func_800C10D8(p, 0xF, 0x70, 0x80, &D_8012CE1C);
-                        func_800AC384_func_800C10D8(0x25);
+                        gamePlaySound_func_800C10D8(0x25);
                     } else {
                         func_800C0A10_func_800C10D8(p, 0xF, 0x68, 0x80, &D_8012CE28);
-                        func_800AC384_func_800C10D8(0x26);
+                        gamePlaySound_func_800C10D8(0x26);
                     }
                     break;
                 case 2:
                     if (D_8020C288 == 0) {
                         func_800C0A10_func_800C10D8(p, 0xF, 0x70, 0x80, &D_8012CE1C);
-                        func_800AC384_func_800C10D8(0x25);
+                        gamePlaySound_func_800C10D8(0x25);
                     } else {
                         func_800C0A10_func_800C10D8(p, 0xF, 0x68, 0x80, &D_8012CE28);
-                        func_800AC384_func_800C10D8(0x26);
+                        gamePlaySound_func_800C10D8(0x26);
                     }
                     break;
                 }
@@ -362,7 +362,7 @@ int func_800C131C(char *arg0) {
                 (*((s32*)((char*)(arg0)+0x8))) = 0x50;
             }
             (*((s32*)((char*)(arg0))))++;
-            func_800AC384_func_800C131C(0x22);
+            gamePlaySound_func_800C131C(0x22);
             break;
         case 1:
             return 0;
@@ -391,7 +391,7 @@ s32 func_800C1870(char *arg0, s32 arg1) {
         switch ((*((s32*)((char*)(arg0))))) {
         case 0:
             p = func_80122324_func_800C1870(8);
-            func_800AC384_func_800C1870(0x2A);
+            gamePlaySound_func_800C1870(0x2A);
             (*((s16**)((char*)(p)))) = func_800C09D0_func_800C1870(0);
             (*((s32*)((char*)(p)+0x4))) = func_800C0A68_func_800C1870(3);
             (*((char**)((char*)(arg0)+0x14))) = p;
@@ -465,7 +465,7 @@ int func_800C1AF0(char *arg0) {
                 (*((s32*)((char*)(arg0)+0x8))) = 0xC;
             }
             (*((s32*)((char*)(arg0))))++;
-            func_800AC384_func_800C1AF0(0x23);
+            gamePlaySound_func_800C1AF0(0x23);
             break;
         case 1:
             if (*(*((s32**)((char*)(arg0)+0x14))) == 0) {

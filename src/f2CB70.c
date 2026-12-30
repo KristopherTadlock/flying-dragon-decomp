@@ -7,11 +7,11 @@ s32 gameCopyTextArchiveStream_func_800C1F70(u16*, s32, s32);
 s32 gameDrawNumberTiles_func_800C1F70();
 s32 gameWaitFrames_func_800C1F70();
 s16* gameTilemapSetCell_func_800C1F70(Struct_D_801342CC*,s32,s32,u16);
-s32 func_800C2360_func_800C1F70(s32, s32, s32, s32, s32, s32);
+s32 gameInterpretTextStream_func_800C1F70(s32, s32, s32, s32, s32, s32);
 void func_801223E8_func_800C1F70(s32);
 s32 gameLoadTextArchiveStream_func_800C2270(s32, s32);
 void gameClearTextRect_func_800C2270(s32, s32, s32, s32);
-s32 func_800C2360_func_800C2300(s32, s32, s32, s32, s32, s32);
+s32 gameInterpretTextStream_func_800C2300(s32, s32, s32, s32, s32, s32);
 void func_801223E8_func_800C2300(s32);
 s32 gameLoadTextArchiveStream_func_800C2A1C(s32, s32);
 void func_801223E8_func_800C2A1C(s32);
@@ -39,7 +39,7 @@ void gameDrawTextOrTiles(s32 a0, s32 a1, s32 a2, s32 a3, s32 arg4, s32 arg5, s32
     s32 i;
     s32 j;
     s32 v0;
-    D_802092F0 = D_802092F4 = arg6;
+    gameTextPaletteSaved = gameTextPaletteMask = arg6;
     if ((a3 & 0xF000) == 0xC000) {
         gameSetTextArchiveStream_func_800C1F70(a0, a1, a2, a3, arg5);
         if (gameTextStreamBase == 0) {
@@ -47,7 +47,7 @@ void gameDrawTextOrTiles(s32 a0, s32 a1, s32 a2, s32 a3, s32 arg4, s32 arg5, s32
         }
         do {
             gameWaitFrames_func_800C1F70(1);
-        } while (func_800C2360_func_800C1F70(a0, a1, a2, arg4, arg5, D_802092F4) == 0);
+        } while (gameInterpretTextStream_func_800C1F70(a0, a1, a2, arg4, arg5, gameTextPaletteMask) == 0);
         func_801223E8_func_800C1F70(gameTextStreamBase);
     } else if ((a3 & 0xF000) == 0xE000) {
         a3 &= 0x1FFF;
@@ -59,16 +59,16 @@ void gameDrawTextOrTiles(s32 a0, s32 a1, s32 a2, s32 a3, s32 arg4, s32 arg5, s32
             }
         }
     } else {
-        D_802092B8 = 0;
-        v0 = gameCopyTextArchiveStream_func_800C1F70(D_80209510, arg5, a3 & 0x7FFF);
-        D_80209510[v0] = 0xFFFC;
+        gameTextSpliceDepth = 0;
+        v0 = gameCopyTextArchiveStream_func_800C1F70(gameTextCopyBuffer, arg5, a3 & 0x7FFF);
+        gameTextCopyBuffer[v0] = 0xFFFC;
         gameTextCursorX = a1;
         gameTextCursorY = a2;
         gameTextGlyphDelay = 0;
         gameTextBlinkCounter = 0;
-        gameTextStreamPtr = D_80209510;
+        gameTextStreamPtr = gameTextCopyBuffer;
         do {
-        } while (func_800C2360_func_800C1F70(a0, a1, a2, 0, -1, D_802092F4) == 0);
+        } while (gameInterpretTextStream_func_800C1F70(a0, a1, a2, 0, -1, gameTextPaletteMask) == 0);
     }
 }
 
@@ -104,7 +104,7 @@ gameTextCursorX=b;
 gameTextCursorY=c;
 gameTextGlyphDelay=0;
 gameTextBlinkCounter=0;
-D_802092B8=0;
+gameTextSpliceDepth=0;
 gameClearTextRect_func_800C2270(a,b,c,e);
 }
 
@@ -121,14 +121,14 @@ int gameStepTextStream(int a, int b, int c, int d, int e, int f) {
     if (!gameTextStreamBase) {
         return 1;
     }
-    v = func_800C2360_func_800C2300(a, b, c, d, e, f);
+    v = gameInterpretTextStream_func_800C2300(a, b, c, d, e, f);
     if (v) {
         func_801223E8_func_800C2300(gameTextStreamBase);
     }
     return v;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f2CB70/func_800C2360.s")
+#pragma GLOBAL_ASM("asm/nonmatchings/f2CB70/gameInterpretTextStream.s")
 
 /* Converted wave179 w1 tranche 9: local typedefs/externs replaced by
    shared headers; prototypes.h adopted wave181 w1 (local prototypes dropped). */
@@ -149,7 +149,7 @@ int gameCopyTextArchiveStream(unsigned short *arg0, int arg1, int arg2) {
 /* Converted wave182 w1 tranche 12: typed reconstruction; local
    struct layouts moved to proposals/structs-additions.diff,
    externs via shared headers. Local prototypes kept. */
-int func_800C2AB8(u16 *a0){int i;for(i=0;i<6;i++)
+int gameCopyPlayerNameGlyphs(u16 *a0){int i;for(i=0;i<6;i++)
 a0[i]=(*((Struct_800C2AB8S*)&D_8020FE80)).arr[D_8020C038].f[i];
 a0[i]=0xFF80;
 return i;}
@@ -312,7 +312,7 @@ s32 gameDrawGlyphAtCursor(s32 *arg0, s32 code, s32 arg2) {
 #pragma GLOBAL_ASM("asm/nonmatchings/f2CB70/gameDrawGlyphAtCursor.s")
 #endif
 
-#pragma GLOBAL_ASM("asm/nonmatchings/f2CB70/func_800C3284.s")
+#pragma GLOBAL_ASM("asm/nonmatchings/f2CB70/gameFormatNumberGlyphs.s")
 
 void gameTilemapSetCell_func_800C34F8(void *, s32, s32, u16);
 extern s32 D_8012D0A0_func_800C34F8[];

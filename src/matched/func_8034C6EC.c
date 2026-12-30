@@ -9,7 +9,7 @@ typedef double f64;
 typedef struct { char unk0[4]; u8 unk4; char unk5[0x13]; } Local;
 typedef struct { char pad[0x5FC]; s16 f5FC; s16 f5FE; } Big;
 extern s32 D_8035ACF4;
-extern s32 D_802092FC;
+extern s32 gameTextSubstIndexB;
 extern s32 D_80209170;
 extern char gameTextLayer0[];
 extern Big D_8035E158;
@@ -23,12 +23,12 @@ extern void gameWaitFrames(s32);
 extern void func_800AB9B4(void);
 extern void gameSetTextArchiveStream(char *, s32, s32, s32, s32);
 extern void func_8033E048(s32, s32, s32, s32);
-extern void func_800AC384(s32);
+extern void gamePlaySound(s32);
 extern void func_8033B754(s32);
 void func_8034C6EC(void) {
     Local local;
     if (D_8035ACF4 == 0) {
-        func_800CB6A0(D_802092FC, &local);
+        func_800CB6A0(gameTextSubstIndexB, &local);
         switch (local.unk4) {
         case 0:
         case 1:
@@ -47,7 +47,7 @@ void func_8034C6EC(void) {
         gameWaitFrames(1);
         func_800AB9B4();
         gameSetTextArchiveStream(gameTextLayer0, 4, 0x14, 0xC13C, 0xB);
-        func_8033E048(D_802092FC, 0x80, 0x50, 0x3F);
+        func_8033E048(gameTextSubstIndexB, 0x80, 0x50, 0x3F);
         D_8035E158.f5FC = 0x400;
         D_8035E158.f5FE = 0x400;
     } else {
@@ -58,9 +58,9 @@ void func_8034C6EC(void) {
     }
     D_8020C2C8 = 0;
     if (D_8035ACF4 == 0) {
-        func_800AC384(0x8E);
+        gamePlaySound(0x8E);
     } else {
-        func_800AC384(0xC9);
+        gamePlaySound(0xC9);
     }
     D_8020C2C8 = 1;
     func_8033B754(0);

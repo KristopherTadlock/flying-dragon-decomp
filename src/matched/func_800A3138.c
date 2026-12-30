@@ -21,6 +21,6 @@ void func_800A3138(void) {
         func_800AFCA0(s, (temp.unk4), 0);
         func_800B06C0(s, (temp.unk4), 0);
         func_800B085C(s);
-        func_800B103C(s);
+        gamePreparePlayerModel(s);
     }
 }

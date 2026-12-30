@@ -5,7 +5,7 @@
 void func_800AFCA0_func_800A3138();
 void func_800B06C0_func_800A3138(void*, s32, s32);
 void func_800B085C_func_800A3138(char*);
-void func_800B103C_func_800A3138(Struct_D_8020836C*);
+void gamePreparePlayerModel_func_800A3138(Struct_D_8020836C*);
 
 #pragma GLOBAL_ASM("asm/nonmatchings/fD758/func_800A2B58.s")
 
@@ -39,7 +39,7 @@ void func_800A3138(void) {
         func_800AFCA0_func_800A3138(s, (temp.unk4), 0);
         func_800B06C0_func_800A3138(s, (temp.unk4), 0);
         func_800B085C_func_800A3138(s);
-        func_800B103C_func_800A3138(s);
+        gamePreparePlayerModel_func_800A3138(s);
     }
 }
 

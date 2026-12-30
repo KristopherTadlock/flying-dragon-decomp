@@ -20,7 +20,7 @@ extern s32 func_80098E70_func_80370B80(s32);
 extern void func_80099650_func_80370B80(s32);
 extern void func_800A0374_func_80370B80(s32);
 extern void func_800AA2E0_func_80370B80(s32);
-extern void func_800AC384_func_80370B80(s32);
+extern void gamePlaySound_func_80370B80(s32);
 extern void gameClearSpriteQueue_func_80370B80(void);
 extern void gameQueueSpriteDraw_func_80370B80(u8 *, s16, s16, s32, s32, s32, s32, s32, s32, s32, s32);
 extern void gameDrawGlyphStream_func_80370B80(u8 *, s32, s32, u8 *);
@@ -58,11 +58,11 @@ loop:
         }
         if ((input & 0x800) && sel != 0) {
             sel--;
-            func_800AC384_func_80370B80(0x1F);
+            gamePlaySound_func_80370B80(0x1F);
         }
         if ((input & 0x400) && sel < 2) {
             sel++;
-            func_800AC384_func_80370B80(0x1F);
+            gamePlaySound_func_80370B80(0x1F);
         }
         y = sel * 0x10 + 0x50;
         gameClearSpriteQueue_func_80370B80();

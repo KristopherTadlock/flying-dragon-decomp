@@ -26,7 +26,7 @@ int func_800C1AF0(char *arg0) {
                 (*((s32*)((char*)(arg0)+0x8))) = 0xC;
             }
             (*((s32*)((char*)(arg0))))++;
-            func_800AC384(0x23);
+            gamePlaySound(0x23);
             break;
         case 1:
             if (*(*((s32**)((char*)(arg0)+0x14))) == 0) {

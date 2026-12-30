@@ -8,7 +8,7 @@ extern s32 D_8035EB0C;
 extern s32 gameTextLayer0;
 void gameTilemapFillRect(void *, s32, s32, s32, s32, s32);
 void gameDrawTextOrTiles(void *, s32, s32, s32, s32, s32, s32);
-void func_800AC384(s32);
+void gamePlaySound(s32);
 void func_800A56BC(s32);
 void func_8032E65C(s32 arg0, s32 arg1) {
     s32 *state;
@@ -36,7 +36,7 @@ void func_8032E65C(s32 arg0, s32 arg1) {
         }
         break;
     case 2:
-        func_800AC384(0xB9);
+        gamePlaySound(0xB9);
         func_800A56BC(0x10);
         (*state)++;
         break;

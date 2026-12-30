@@ -10,9 +10,9 @@ void func_800B8990_func_800B8A2C(s32, s32, s32, s32);
 void gameDrawGlyphStream_func_800B8A2C(s32*, s32, s32, u16*);
 void func_800B8A2C_func_800B8B6C(void);
 void gameDrawGlyphStream_func_800B8B6C(s32*, s32, s32, u16*);
-s32 func_800AC384_func_800B8BA8();
+s32 gamePlaySound_func_800B8BA8();
 void func_800B44D0_func_800B8BA8();
-s32 func_800AC384_func_800B8BE4();
+s32 gamePlaySound_func_800B8BE4();
 void func_800B44D0_func_800B8BE4();
 void gameDrawGlyphStream_func_800B8C20(s32*, s32, s32, u16*);
 void gameTilemapFillRect_func_800B8D08(char*,s32,s32,s32,s32,u16);
@@ -105,7 +105,7 @@ void func_800B8B6C(void) {
 void func_800B8BA8(void) {
     func_800B44D0_func_800B8BA8(0);
     gameTextLayer1.unkA += 0x10;
-    func_800AC384_func_800B8BA8(0x1F);
+    gamePlaySound_func_800B8BA8(0x1F);
 }
 
 /* Converted wave173 w1 tranche 3: local typedefs/externs replaced by
@@ -116,7 +116,7 @@ void func_800B8BA8(void) {
 void func_800B8BE4(void) {
     func_800B44D0_func_800B8BE4(0);
     gameTextLayer1.unkA = gameTextLayer1.unkA - 0x10;
-    func_800AC384_func_800B8BE4(0x1F);
+    gamePlaySound_func_800B8BE4(0x1F);
 }
 
 /* Converted wave180 w1 tranche 10: local typedefs/externs replaced by

@@ -27,7 +27,7 @@ void func_800DED20_func_800FE04C();
 s32 func_800ED978_func_800FE04C();
 void func_800FD0E8_func_800FE04C(void*, void**);
 f32 sqrtf_func_800FE04C(f32);
-s32 func_800AC384_func_800FE52C();
+s32 gamePlaySound_func_800FE52C();
 void func_800C9010_func_800FE52C(u16, u16, u16, s32, s32, s32, s32, f32, s32, s32);
 s32 func_8011D6EC_func_800FE52C(void*, void*);
 void func_800FE720_func_800FE840(char*,s32);
@@ -779,14 +779,14 @@ void func_800FE52C(void) {
             (*((u16*)((char*)(obj0)))) |= 0x1000;
             if ((*((s32*)((char*)(sub)+0xC))) & 0x1000) (*((s32*)((char*)(sub)+0xC))) |= 0x2000;
             func_800C9010_func_800FE52C(0, (*((s32*)((char*)(sub)+0xC))) & 0xFFF, 0, 0, 0, (*((s32*)((char*)(obj0)+0x70))), (*((s32*)((char*)(obj0)+0x74))), (*((f32*)((char*)(a)+0x10))), 0, (*((void**)((char*)(obj0)+0x14))));
-            func_800AC384_func_800FE52C(0x97);
+            gamePlaySound_func_800FE52C(0x97);
         }
             sub = &(*((char (*)[16])((char*)(obj1)+0x34)));
         if ((*((s32*)((char*)(sub)+0xC))) != 0) {
             (*((u16*)((char*)(obj1)))) |= 0x1000;
             if ((*((s32*)((char*)(sub)+0xC))) & 0x1000) (*((s32*)((char*)(sub)+0xC))) |= 0x2000;
             func_800C9010_func_800FE52C(0, (*((s32*)((char*)(sub)+0xC))) & 0xFFF, 0, 0, 0, (*((s32*)((char*)(obj1)+0x70))), (*((s32*)((char*)(obj1)+0x74))), (*((f32*)((char*)(b)+0x10))), 0, (*((void**)((char*)(obj1)+0x14))));
-            func_800AC384_func_800FE52C(0x97);
+            gamePlaySound_func_800FE52C(0x97);
         }
             break;
         }

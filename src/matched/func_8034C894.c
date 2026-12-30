@@ -4,7 +4,7 @@ extern s32 D_8035ACB4;
 extern s32 gameTextLayer0;
 extern s16 D_8016B430;
 extern s32 D_8035ACF4;
-extern s32 D_802092FC;
+extern s32 gameTextSubstIndexB;
 extern s32 D_80357658[];
 extern s32 D_8035770C[];
 extern s32 D_8035ACF0;
@@ -34,14 +34,14 @@ s32 func_8034C894(void) {
             {
                 s32 i;
                 for (i = 0; i < 45; i++) {
-                    if (D_80357658[i] == D_802092FC) {
+                    if (D_80357658[i] == gameTextSubstIndexB) {
                         found = 1;
                         break;
                     }
                 }
             }
             if (!found) {
-                gameSetTextArchiveStream(&gameTextLayer0, 4, 0x14, D_802092FC + 0xC000, 0xE);
+                gameSetTextArchiveStream(&gameTextLayer0, 4, 0x14, gameTextSubstIndexB + 0xC000, 0xE);
                 D_8035ACAC++;
                 result = 0;
             }

@@ -491,7 +491,7 @@ void func_800ABF74(u8 arg0) {
 
 
 
-void func_800AC05C(void) {
+void gameStopAllSounds(void) {
     unsigned char i;
     unsigned int j;
     for (i = 0; i < 4; i++) {

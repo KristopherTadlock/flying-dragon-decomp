@@ -23,7 +23,7 @@ extern struct Big D_8020FE80;
 extern s32 D_8035FB1C;
 extern s32 D_8035FB20;
 extern s32 D_8035FB24;
-void func_800AC384(s32);
+void gamePlaySound(s32);
 void func_8031F22C(s32, s32, s32, s32);
 void func_8031F6C0(s32, s32, s32, s32);
 void func_80324854(s32, s32);
@@ -31,7 +31,7 @@ void func_80326490(void);
 void func_80323D78(void) {
     s32 i;
     s32 tmp;
-    func_800AC384(0x1F);
+    gamePlaySound(0x1F);
     if (D_8035FB24 == 0) {
         D_8035FB20 = D_8035FB1C + 1;
         if (D_8035FB20 == 8) {

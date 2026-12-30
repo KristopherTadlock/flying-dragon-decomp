@@ -36,7 +36,7 @@ void func_800E903C(void) {
         v = D_8020AD64->unk30;
         if (v == 0) {
             D_8020C2C0 = 1;
-            func_800AC384(0x45);
+            gamePlaySound(0x45);
             v = D_8020AD64->unk30;
         }
         if (v == 0 && D_8020AD64->unk32 == 0 && (D_8020AD74->unk79 & 8)) {

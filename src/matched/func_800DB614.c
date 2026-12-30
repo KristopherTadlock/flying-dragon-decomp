@@ -16,7 +16,7 @@ void func_800DB614(int arg0) {
     } else {
         var = &D_8020BBDC;
     }
-    x = func_800AC384(0xC5, var);
+    x = gamePlaySound(0xC5, var);
     if (D_8020C088 < 0x3E7) {
         D_8020C088++;
     }

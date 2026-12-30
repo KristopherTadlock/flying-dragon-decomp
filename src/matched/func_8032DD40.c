@@ -11,7 +11,7 @@ extern s32 D_8035EB08;
 extern s32 D_8035EB0C;
 extern s32 D_8035EB30;
 extern s32 D_8035EB34;
-extern void func_800AC384(s32);
+extern void gamePlaySound(s32);
 extern void gameTilemapFillRect(s32 *, s32, s32, s32, s32, s32);
 extern void gameDrawTextOrTiles(s32 *, s32, s32, s32, s32, s32, s32);
 s32 func_8032DD40(s32 arg0, s32 arg1)
@@ -49,14 +49,14 @@ s32 func_8032DD40(s32 arg0, s32 arg1)
         }
         if (arg1 & 0x8000) {
             if (w == 0) {
-                func_800AC384(0x1F);
+                gamePlaySound(0x1F);
                 if (arg0 == 0) {
                     D_8035EB08 = 8;
                 } else {
                     D_8035EB0C = 8;
                 }
             } else {
-                func_800AC384(0xC9);
+                gamePlaySound(0xC9);
                 if (arg0 == 0) {
                     D_8035EB30 = 1; D_8035EB34 = 0;
                 } else {
@@ -67,7 +67,7 @@ s32 func_8032DD40(s32 arg0, s32 arg1)
             }
         }
         if (arg1 & 0xC00) {
-            func_800AC384(0x1F);
+            gamePlaySound(0x1F);
             if (arg1 & 0x800) {
                 if (w != 0) {
                     w -= 1;

@@ -14,7 +14,7 @@ extern void func_800ADA54(s32 *);
 extern void gameDrawTextOrTiles(s32 *, s32, s32, s32, s32, s32, s32);
 extern void gameDrawGlyphStream(s32 *, s32, s32, u16 *);
 extern void func_800995AC(s32, s32);
-extern void func_800AC384(s32);
+extern void gamePlaySound(s32);
 extern void gameWaitFrames(s32);
 extern void func_80099650(s32);
 extern void func_80098A80(s32, s32);
@@ -49,13 +49,13 @@ s32 func_8036DA50(s32 arg0) {
         if (var_v0 & 0x800) {
             if (var_s0 == 0) {
                 var_s0++;
-                func_800AC384(0x1F);
+                gamePlaySound(0x1F);
             }
         }
         if (var_v0 & 0x400) {
             if (var_s0 != 0) {
                 var_s0--;
-                func_800AC384(0x1F);
+                gamePlaySound(0x1F);
             }
         }
         buf[0] = var_s0 == 1 ? 0xF3 : 0xFFFA;
@@ -66,7 +66,7 @@ s32 func_8036DA50(s32 arg0) {
         gameDrawGlyphStream(&gameTextLayer0, 10, 14, buf);
         gameWaitFrames(1);
     }
-    func_800AC384(0x1F);
+    gamePlaySound(0x1F);
     func_80099650(12);
     D_802082A4 = D_802082BC = D_8037286C = 0;
     func_80098A80(0, 0);

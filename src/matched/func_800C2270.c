@@ -14,6 +14,6 @@ gameTextCursorX=b;
 gameTextCursorY=c;
 gameTextGlyphDelay=0;
 gameTextBlinkCounter=0;
-D_802092B8=0;
+gameTextSpliceDepth=0;
 gameClearTextRect(a,b,c,e);
 }

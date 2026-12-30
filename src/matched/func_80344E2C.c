@@ -10,12 +10,12 @@ extern s32 D_8013F97C;
 extern s32 gameTextLayer0;
 extern s32 D_80357BAC[];
 extern s32 D_8035FB14;
-void func_800AC384(s32);
+void gamePlaySound(s32);
 void gameTilemapFillRect(s32 *, s32, s32, s32, s32, s32);
 void gameDrawTextOrTiles(s32 *, s32, s32, s32, s32, s32, s32);
 void func_80344E2C(void) {
     if (D_8013F97C & 0x03000300) {
-        func_800AC384(0x1F);
+        gamePlaySound(0x1F);
         if (D_8013F97C & 0x02000200) {
             D_8035FB14--;
             if (D_8035FB14 < 0) {

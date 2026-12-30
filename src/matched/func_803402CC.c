@@ -46,8 +46,8 @@ extern void gameWaitFrames(s32);
 extern void func_800AB910(s32);
 extern void func_800AB9B4(void);
 extern void func_800ABA5C(void);
-extern void func_800AC30C(s32, s32);
-extern void func_800AC384(s32);
+extern void gameLoadSoundBank(s32, s32);
+extern void gamePlaySound(s32);
 extern void func_80340654(void);
 extern void func_8034071C(u16);
 extern s32 func_80340B80(void);
@@ -89,10 +89,10 @@ void func_803402CC(void)
     func_800ABA5C();
     gameWaitFrames(1);
     func_800AB910(3);
-    func_800AC30C(1, 0x1F);
+    gameLoadSoundBank(1, 0x1F);
     func_80340654();
     func_800AB9B4();
-    func_800AC384(0x2C);
+    gamePlaySound(0x2C);
     func_8034071C(D_80356678[D_803659C0].x[D_803659B8]);
     v = func_80340B80();
     switch (v) {

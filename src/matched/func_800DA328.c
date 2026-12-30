@@ -18,7 +18,7 @@ void func_800DA328(void) {
         if (D_8020AD64->unk2FC[i] != 0 && D_8020AD64->unk2FC[i] != -1) {
             D_8020AD64->unk2FC[i]--;
             if (D_8020AD64->unk2FC[i] == 0 && !(D_8020AD64->unk2F4 & bit)) {
-                func_800AC384(0xB9);
+                gamePlaySound(0xB9);
                 D_8020AD64->unk2F0 &= bit ^ 0xFFFFFFFF;
                 if (bit == 0x80) {
                     func_800AB9B4();

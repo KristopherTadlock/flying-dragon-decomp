@@ -2,13 +2,13 @@ typedef signed char s8;typedef unsigned char u8;typedef short s16;typedef unsign
 extern s32 D_8035FB1C;
 extern s32 D_8035FB20;
 extern s32 D_8035FB24;
-void func_800AC384(s32);
+void gamePlaySound(s32);
 void func_80324854(s32, s32);
 void func_80323F40(s32 a0) {
     s32 v0;
     s32 v1;
     if (a0 & 0x100) {
-        func_800AC384(31);
+        gamePlaySound(31);
         if (D_8035FB24 == 0) {
             func_80324854(0, 1);
             D_8035FB1C++;
@@ -32,7 +32,7 @@ void func_80323F40(s32 a0) {
             func_80324854(1, 0);
         }
     } else {
-        func_800AC384(31);
+        gamePlaySound(31);
         if (D_8035FB24 == 0) {
             func_80324854(0, 1);
             v1 = D_8035FB1C;

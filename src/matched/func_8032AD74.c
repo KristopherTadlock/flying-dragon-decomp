@@ -11,7 +11,7 @@ extern s32 D_8013F984;
 extern s32 gameTextLayer0;
 extern s32 D_8020C038;
 void gameWaitFrames(s32);
-void func_800AC384(s32);
+void gamePlaySound(s32);
 void gameDrawTextOrTiles(s32 *, s32, s32, s32, s32, s32, s32);
 void func_8031F450(void);
 s32 func_8032AD74(void) {
@@ -26,12 +26,12 @@ s32 func_8032AD74(void) {
             v = D_8013F984;
         }
         if (v & 0x8000) {
-            func_800AC384(0x1F);
+            gamePlaySound(0x1F);
             ret = 0;
             break;
         }
         if (v & 0x4000) {
-            func_800AC384(0xC9);
+            gamePlaySound(0xC9);
             ret = 1;
             break;
         }

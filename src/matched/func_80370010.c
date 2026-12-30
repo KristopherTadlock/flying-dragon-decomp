@@ -12,14 +12,14 @@ typedef struct {
     char pad30[4];
     u8 unk34[1];
 } S;
-extern s32 func_800AC384(s32);
+extern s32 gamePlaySound(s32);
 extern s32 func_80370218(S *);
 extern void func_80370B40(S *);
 extern void func_80370154(S *, s32);
 extern void func_80370180(S *);
 extern s32 func_803701BC(S *);
 s32 func_80370010(S *a0) {
-    func_800AC384(0x1F);
+    gamePlaySound(0x1F);
     if (a0->unk4 < 0xFA) {
         if (func_80370218(a0) == 0) {
             if (a0->unk28 < a0->unk2C) {

@@ -32,7 +32,7 @@ int func_800C131C(char *arg0) {
                 (*((s32*)((char*)(arg0)+0x8))) = 0x50;
             }
             (*((s32*)((char*)(arg0))))++;
-            func_800AC384(0x22);
+            gamePlaySound(0x22);
             break;
         case 1:
             return 0;

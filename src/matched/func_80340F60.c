@@ -22,7 +22,7 @@ extern void func_8034071C(s32);
 extern s32 func_803418C8(void);
 extern void func_803418F8(void);
 extern void func_803429D8(void);
-extern void func_800AC384(s32);
+extern void gamePlaySound(s32);
 void func_80340F60(void) {
     func_8034112C();
     func_803412E4();
@@ -43,7 +43,7 @@ void func_80340F60(void) {
             break;
         case 0:
         case 3:
-            func_800AC384(0x2D);
+            gamePlaySound(0x2D);
             func_8034071C(D_803566D8[D_803659BC].f[D_803659B8]);
             D_8035A7B4 = 1;
             break;

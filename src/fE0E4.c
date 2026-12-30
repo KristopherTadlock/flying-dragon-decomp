@@ -2,7 +2,7 @@
 #include "structs.h"
 #include "globals.h"
 #include "prototypes.h"
-s32 func_800AC384_func_800A34E4();
+s32 gamePlaySound_func_800A34E4();
 s32 gameRomDmaRead_func_800A3F24(s32, s32, s32);
 void* func_80122324_func_800A3F24(s32);
 s32 gameWaitFrames_func_800A3F98();
@@ -13,7 +13,7 @@ s32 func_8011C920_func_800A4338();
 
 
 void func_800A34E4(void) {
-    func_800AC384_func_800A34E4(D_8016B438);
+    gamePlaySound_func_800A34E4(D_8016B438);
 }
 
 /* Converted wave178 w1 tranche 8: local typedefs/externs replaced by

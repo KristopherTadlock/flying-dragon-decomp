@@ -35,7 +35,7 @@ extern u8 D_8D6B10[];
 extern u8 D_8D6E00[];
 extern void gameWaitFrames_func_8032EA9C(s32);
 extern s32 gameLzDecompress_func_8032EA9C(u8 *, s32, s32);
-extern void func_800AC384_func_8032EA9C(s32);
+extern void gamePlaySound_func_8032EA9C(s32);
 extern void func_800ADA54_func_8032EA9C(s32 *);
 extern void gameDrawTextOrTiles_func_8032EA9C(s32 *, s32, s32, s32, s32, s32, s32);
 extern void func_80326CF4_func_8032EA9C(s32 *, s32, s32);
@@ -84,17 +84,17 @@ s32 func_8032EA9C(void) {
             buttons = D_8013F984_func_8032EA9C;
         }
         if (buttons & 0x8000) {
-            func_800AC384_func_8032EA9C(0x1F);
+            gamePlaySound_func_8032EA9C(0x1F);
             ret = 1;
             break;
         }
         if (buttons & 0x4000) {
-            func_800AC384_func_8032EA9C(0xC9);
+            gamePlaySound_func_8032EA9C(0xC9);
             ret = 0;
             break;
         }
         if (buttons & 0xC00) {
-            func_800AC384_func_8032EA9C(0x1F);
+            gamePlaySound_func_8032EA9C(0x1F);
             if (buttons & 0x800) {
                 buttons = 0;
                 if (D_8035EAE8_func_8032EA9C == 0) {
@@ -223,7 +223,7 @@ void func_8032F7A4(s32 arg0) {
 }
 
        
-extern void func_800AC384_func_8032F9E8(s32);
+extern void gamePlaySound_func_8032F9E8(s32);
 extern void gameTilemapFillRect_func_8032F9E8(char *, s32, s32, s32, s32, s32);
 extern void gameDrawTextOrTiles_func_8032F9E8(char *, s32, s32, s32, s32, s32, s32);
 extern void func_80332BFC_func_8032F9E8(s32, s32);
@@ -238,7 +238,7 @@ extern s32 D_8035EB14_func_8032F9E8;
 extern s32 D_8035EBF0_func_8032F9E8;
 void func_8032F9E8(s32 arg0, s32 arg1) {
     if (arg1 & 0xC000) {
-        func_800AC384_func_8032F9E8(0x1F);
+        gamePlaySound_func_8032F9E8(0x1F);
         if (arg0 == 0) {
             func_8033B734_func_8032F9E8(0x37);
             D_8035EB08_func_8032F9E8 = 1;

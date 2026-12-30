@@ -279,19 +279,19 @@ void func_800ADC70(char *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5,
  *                    s32 a4, s32 a5, s32 a6, s32 a7, s32 a8,
  *                    s32 a9, s32 a10, s32 a11)
  * (matches include/prototypes.h; stack args a4..a11 are read
- * as s16 by the asm. gameSpriteDescCount/gameSpriteDescPool/D_80208370 are s32
+ * as s16 by the asm. gameSpriteDescCount/gameSpriteDescPool/gameSpriteDescCurrent are s32
  * in include/globals.h; callee gameSpriteDescInit prototype is in
  * include/prototypes.h.)
  *
  * If the pointer at a1+0x10 is null, returns gfx untouched.
- * Else D_80208370 = gameSpriteDescPool + gameSpriteDescCount * 24 and
+ * Else gameSpriteDescCurrent = gameSpriteDescPool + gameSpriteDescCount * 24 and
  * gameSpriteDescCount++. If ((s16)a9 >> 8) & 0xFF is nonzero, emits
  * {0xFA000000, that byte} and advances gfx. Calls
- * gameSpriteDescInit(D_80208370, word at obj+0xC,
+ * gameSpriteDescInit(gameSpriteDescCurrent, word at obj+0xC,
  * word at obj+8 + 2 * (s16)a8, s16 at obj+0x10, (s16)a4,
  * (s16)a5, 2, (s16 at obj+0x12) & 3, (s16)a6, (s16)a7) where
  * obj is the pointer at a1+0x10. Then emits three commands:
- * {0x09000018, D_80208370 | 0x80000000},
+ * {0x09000018, gameSpriteDescCurrent | 0x80000000},
  * {0xBE000000 | (((s16)a9 & 1) << 8) | (((s16)a9 & 2) >> 1),
  *  ((s16)a10 << 16) | (u16)a11}, and
  * {0xBD000000, (a2 << 16) | (u16)a3}. Returns gfx past them.
@@ -305,19 +305,19 @@ Gfx *gameEmitSpriteDraw(Gfx *gfx, void *a1, s16 a2, s16 a3, s32 a4,
     if (obj == 0) {
         return gfx;
     }
-    D_80208370 = gameSpriteDescPool + gameSpriteDescCount * 24;
+    gameSpriteDescCurrent = gameSpriteDescPool + gameSpriteDescCount * 24;
     gameSpriteDescCount++;
     if ((((s16)a9 >> 8) & 0xFF) != 0) {
         gfx[0].w0 = 0xFA000000;
         gfx[0].w1 = ((s16)a9 >> 8) & 0xFF;
         gfx++;
     }
-    gameSpriteDescInit((char *)D_80208370, *(s32 *)(obj + 0xC),
+    gameSpriteDescInit((char *)gameSpriteDescCurrent, *(s32 *)(obj + 0xC),
                   *(s32 *)(obj + 8) + 2 * (s16)a8,
                   *(s16 *)(obj + 0x10), (s16)a4, (s16)a5, 2,
                   *(s16 *)(obj + 0x12) & 3, (s16)a6, (s16)a7);
     gfx[0].w0 = 0x09000018;
-    gfx[0].w1 = D_80208370 | 0x80000000;
+    gfx[0].w1 = gameSpriteDescCurrent | 0x80000000;
     gfx[1].w0 = 0xBE000000 | (((s16)a9 & 1) << 8) |
                 (((s16)a9 & 2) >> 1);
     gfx[1].w1 = ((s16)a10 << 16) | (u16)a11;
@@ -427,14 +427,14 @@ default:return 0;
  * include/globals.h, local extern below; its address is the
  * first arg of gameDrawGlyphStream, whose prototype is in
  * include/prototypes.h, as are func_800AF1B4's and
- * func_800AC384's.)
+ * gamePlaySound's.)
  *
  * limit is 2 if bit 0x40 of the s8 at rec+9 is set, else 1.
  * input = func_800AF1B4(rec[8]); if input & 0x8000, returns
  * 0. If rec[8] == 4 and arg2 != 0, input = 0. If input &
- * 0x800 and *count != 0: (*count)-- and func_800AC384(0x1F).
+ * 0x800 and *count != 0: (*count)-- and gamePlaySound(0x1F).
  * If input & 0x400 and *count < limit: (*count)++ and
- * func_800AC384(0x1F). Then draws a 6-glyph buffer via
+ * gamePlaySound(0x1F). Then draws a 6-glyph buffer via
  * gameDrawGlyphStream(&D_802082C8, u16 at rec+0 + 2, u16 at rec+2 +
  * (rec[9] & 0x3F), buf) where buf is {*count ? 0xFFFA : 0xF3,
  * 0xFFFD, *count == 1 ? 0xF3 : 0xFFFA, 0xFFFD,
@@ -456,11 +456,11 @@ s32 func_800AF248(char *rec, s32 *count, s32 arg2) {
     }
     if ((input & 0x800) != 0 && *count != 0) {
         (*count)--;
-        func_800AC384(0x1F);
+        gamePlaySound(0x1F);
     }
     if ((input & 0x400) != 0 && *count < limit) {
         (*count)++;
-        func_800AC384(0x1F);
+        gamePlaySound(0x1F);
     }
     buf[0] = *count != 0 ? (s16)0xFFFA : 0xF3;
     buf[1] = (s16)0xFFFD;

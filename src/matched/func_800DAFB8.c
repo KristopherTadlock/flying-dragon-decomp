@@ -11,7 +11,7 @@ void func_800DAFB8(int arg0) {
     Struct_801224C0 *s0 = (Struct_801224C0 *)(arg0 * 0x2D8 + (char *)D_801224C0);
     Struct_8020B780 *t0;
     if (s0->unk2B9 != 0 && !(D_8020C044 & 0xF)) {
-        func_800AC384(0xC2, arg0);
+        gamePlaySound(0xC2, arg0);
     }
     t0 = (Struct_8020B780 *)((char *)D_8020B780 + arg0 * 0x45C);
     if (t0->unk2F0 & 1) {

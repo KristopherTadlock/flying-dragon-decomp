@@ -12,7 +12,7 @@ extern s32 D_80373614[];
 extern s32 D_80373634[];
 extern s32 D_80373654[];
 extern s32 D_80376068;
-extern s32 func_800AC384();
+extern s32 gamePlaySound();
 extern s32 gameDrawGlyphStream();
 extern s32 func_80367990();
 extern s32 func_80367DD0();
@@ -42,7 +42,7 @@ loop_11:
     temp_v0 = func_80367990();
     if (!(temp_v0 & 0xC000)) {
         if (temp_v0 & 0x300) {
-            func_800AC384(0x1F);
+            gamePlaySound(0x1F);
             if (temp_v0 & 0x200) {
                 if (((D_80372884[D_80372878] < 4) && (D_80372884[D_80372878] > 0)) || (D_80372884[D_80372878] >= 5)) {
                     D_80372884[D_80372878]--;
@@ -67,7 +67,7 @@ loop_11:
             }
         }
         if (temp_v0 & 0xC00) {
-            func_800AC384(0x1F);
+            gamePlaySound(0x1F);
             if (temp_v0 & 0x800) {
                 if ((D_80372884[D_80372878] >= 4) && (((D_80372884[D_80372878] != 5) && (D_80372884[D_80372878] != 7)) || (var_s4 == 0))) {
                     D_80372884[D_80372878] -= 4;
@@ -90,14 +90,14 @@ loop_11:
         goto loop_11;
     }
     if (temp_v0 & 0x8000) {
-        func_800AC384(0x1F);
+        gamePlaySound(0x1F);
         if (D_80372878 == 0) {
             gameDrawGlyphStream(gameTextLayer0, 4, 0x15, D_80373614[D_80372884[0]]);
         } else {
             gameDrawGlyphStream(gameTextLayer0, 4, 0x15, D_80373634[D_80372884[1]]);
         }
     } else {
-        func_800AC384(0xC9);
+        gamePlaySound(0xC9);
     }
     return temp_v0 & 0xC000;
 }

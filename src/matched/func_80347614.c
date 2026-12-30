@@ -4,7 +4,7 @@ extern s32 gameTextLayer0;
 extern s32 D_8035EB08;
 extern s32 D_8035EB10;
 extern u16 D_80355210[];
-extern void func_800AC384(s32);
+extern void gamePlaySound(s32);
 extern void func_8033B734(s32);
 extern void gameTilemapFillRect(s32 *, s32, s32, s32, s32, s32);
 extern void gameDrawTextOrTiles(s32 *, s32, s32, s32, s32, s32, s32);
@@ -12,7 +12,7 @@ extern void func_80332BFC(s32, s32);
 
 void func_80347614(s32 arg0, s32 arg1) {
     if (arg1 & 0xC000) {
-        func_800AC384(0x1F);
+        gamePlaySound(0x1F);
         func_8033B734(0x37);
         D_8035EB08 = 1;
         gameTilemapFillRect(&gameTextLayer0, 0, 0, 0x26, 0x10, 0xFFFF);

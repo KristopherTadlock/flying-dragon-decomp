@@ -23,7 +23,7 @@ extern void func_8009B2A4_func_8032E818(s32, s32);
 extern void func_803326B0_func_8032E818(void);
 extern void gameTilemapFillRect_func_8032E818(char *, s32, s32, s32, s32, s32);
 extern void gameDrawTextOrTiles_func_8032E818(char *, s32, s32, s32, s32, s32, s32);
-extern void func_800AC384_func_8032E818(s32);
+extern void gamePlaySound_func_8032E818(s32);
 void func_8032E818(s32 arg0, s16 arg1) {
     s32 *state;
     s32 *timer;
@@ -53,7 +53,7 @@ void func_8032E818(s32 arg0, s16 arg1) {
         gameTilemapFillRect_func_8032E818(gameTextLayer0_func_8032E818, 4, 0x17, 0x22, 4, 0xFFFF);
         gameDrawTextOrTiles_func_8032E818(gameTextLayer0_func_8032E818, 4, 0x17, 0x803A, 0, 3, 0);
         D_80122450_func_8032E818 = 0;
-        func_800AC384_func_8032E818(0xB8);
+        gamePlaySound_func_8032E818(0xB8);
         (*state)++;
         *timer = 0x3C;
         break;

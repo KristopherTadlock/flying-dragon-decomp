@@ -4,24 +4,24 @@
 #include "prototypes.h"
 void func_800DA304_func_800DA328(s32*);
 s32 func_800AB9B4_func_800DA328(void);
-s32 func_800AC384_func_800DA328();
+s32 gamePlaySound_func_800DA328();
 s32 func_800AB9B4_func_800DACC0(void);
 s32 func_800AB9B4_func_800DAEC4(void);
-s32 func_800AC384_func_800DAFB8();
+s32 gamePlaySound_func_800DAFB8();
 void func_800B21DC_func_800DAFB8(char*,s32,s32,s32,s32,s32,s32,s32);
 void func_800DAFB8_func_800DB2D8(s32);
 void func_8009AAAC_func_800DB2D8(s32, s32, s32, s32, s32, s32);
 s32 func_800DB5B0_func_800DB614();
-s32 func_800AC384_func_800DB614();
+s32 gamePlaySound_func_800DB614();
 void func_800DE5E0_func_800DB698(void);
 void func_800DED20_func_800DB698();
 void func_80097248_func_800DB698();
 void func_8009A674_func_800DB698(s32, s32, s32);
-s32 func_800AC384_func_800DB698();
+s32 gamePlaySound_func_800DB698();
 s32 func_800DB5B0_func_800DB80C();
 void func_800DB614_func_800DB80C(s32);
 void func_800DB698_func_800DB80C(s32);
-s32 func_800AC384_func_800DB80C();
+s32 gamePlaySound_func_800DB80C();
 void func_800B86C0_func_800DB80C();
 s32 gameRand_func_800DC068(void);
 void func_800DC480_func_800DC1D0(void);
@@ -167,7 +167,7 @@ void func_800DA328(void) {
         if (D_8020AD64->unk2FC[i] != 0 && D_8020AD64->unk2FC[i] != -1) {
             D_8020AD64->unk2FC[i]--;
             if (D_8020AD64->unk2FC[i] == 0 && !(D_8020AD64->unk2F4 & bit)) {
-                func_800AC384_func_800DA328(0xB9);
+                gamePlaySound_func_800DA328(0xB9);
                 D_8020AD64->unk2F0 &= bit ^ 0xFFFFFFFF;
                 if (bit == 0x80) {
                     func_800AB9B4_func_800DA328();
@@ -532,7 +532,7 @@ void func_800DAFB8(int arg0) {
     Struct_801224C0 *s0 = (Struct_801224C0 *)(arg0 * 0x2D8 + (char *)D_801224C0);
     Struct_8020B780 *t0;
     if (s0->unk2B9 != 0 && !(D_8020C044 & 0xF)) {
-        func_800AC384_func_800DAFB8(0xC2, arg0);
+        gamePlaySound_func_800DAFB8(0xC2, arg0);
     }
     t0 = (Struct_8020B780 *)((char *)D_8020B780 + arg0 * 0x45C);
     if (t0->unk2F0 & 1) {
@@ -688,7 +688,7 @@ void func_800DB614(int arg0) {
     } else {
         var = &D_8020BBDC;
     }
-    x = func_800AC384_func_800DB614(0xC5, var);
+    x = gamePlaySound_func_800DB614(0xC5, var);
     if (D_8020C088 < 0x3E7) {
         D_8020C088++;
     }
@@ -712,13 +712,13 @@ void func_800DB698(int arg0) {
         p = &D_8020BBDC;
     }
     if (D_8020C08C == 1) {
-        func_800AC384_func_800DB698(0x81);
-        func_800AC384_func_800DB698(0x90);
-        func_800AC384_func_800DB698(0x96);
+        gamePlaySound_func_800DB698(0x81);
+        gamePlaySound_func_800DB698(0x90);
+        gamePlaySound_func_800DB698(0x96);
     } else {
         D_8020C084 += 1;
         D_8020C088 -= 0xA;
-        func_800AC384_func_800DB698(0xC6);
+        gamePlaySound_func_800DB698(0xC6);
     }
     if (D_8020C084 >= 0x42) {
         D_8020C084 = 0x41;
@@ -773,7 +773,7 @@ void func_800DB80C(Struct_801224C0 *arg0, Struct_801224C0 *arg1, s32 arg2) {
             } else if (arg0->unk145 == 0) {
                 if (arg2 == 0) {
                     if (arg1->unk126 != 0 || arg0->unk14 == 0xB) {
-                        func_800AC384_func_800DB80C(0xC5);
+                        gamePlaySound_func_800DB80C(0xC5);
                         D_8020C088 += 2;
                         D_8020C084 = func_800DB5B0_func_800DB80C(D_8020C084);
                     } else {

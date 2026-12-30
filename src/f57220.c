@@ -2,7 +2,7 @@
 #include "structs.h"
 #include "globals.h"
 #include "prototypes.h"
-s32 func_800AC384_func_800EE5F4();
+s32 gamePlaySound_func_800EE5F4();
 s32 func_800D04A8_func_800EE5F4(void);
 void func_800D5ED0_func_800EE5F4(void);
 void func_800DE5E0_func_800EE5F4(void);
@@ -15,7 +15,7 @@ s32 func_800F0890_func_800EE5F4();
 void func_800DE5E0_func_800EEC44(void);
 void func_800DED20_func_800EEC44();
 void func_8009AAAC_func_800EFC38(s32, s32, s32, s32, s32, s32);
-s32 func_800AC384_func_800EFC38();
+s32 gamePlaySound_func_800EFC38();
 void func_800DC480_func_800EFC38(void);
 s32 func_800ED978_func_800EFC38();
 s32 func_800F8990_func_800EFC38();
@@ -305,7 +305,7 @@ block_60:
 block_62:
     if (var_t3 != 0) {
         if ((((D_8020AD64->unk2F0) & 0x10) || ((D_8020AD74->unk2F8) & 4)) && ((D_8020AD60->unk42) & 0x100)) {
-            func_800AC384_func_800EE5F4(0xC9);
+            gamePlaySound_func_800EE5F4(0xC9);
             func_800ED978_func_800EE5F4(0x5A);
             return 1;
         }
@@ -432,12 +432,12 @@ int func_800EFC38(int arg0, unsigned short arg1, unsigned short arg2, unsigned s
     if (func_800F8990_func_800EFC38((unsigned short)arg3) == 1) return 0;
     if (D_8020FED4 != 0) {
         if ((D_8020AD64->unk2F0 & 0x20) || (D_8020AD74->unk2F8 & 4)) {
-            func_800AC384_func_800EFC38(0xC9);
+            gamePlaySound_func_800EFC38(0xC9);
             func_800ED978_func_800EFC38(0x140);
             return 1;
         } else if (D_8020AD74->unk2F0 & 4) {
             func_8009AAAC_func_800EFC38(4, 0, 1, 0xFA, 0xFA, 0xFA);
-            func_800AC384_func_800EFC38(0xC9);
+            gamePlaySound_func_800EFC38(0xC9);
             func_800ED978_func_800EFC38(0x140);
             func_800DC480_func_800EFC38();
             func_800ED978_func_800EFC38(0x140);

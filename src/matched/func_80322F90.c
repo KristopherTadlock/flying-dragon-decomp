@@ -12,12 +12,12 @@ extern s32 D_8035EAD0;
 extern s32 D_8035FA08;
 extern s32 D_8035FA20;
 extern s32 D_8035FA34;
-void func_800AC384(s32);
+void gamePlaySound(s32);
 void func_8031F22C(s32, s32, s32, s32);
 void func_803246B8(s32);
 void func_8032670C(void);
 void func_80322F90(void) {
-    func_800AC384(0x1F);
+    gamePlaySound(0x1F);
     func_803246B8(1);
     D_8035FA20++;
     if (D_8020FED4 == 0) {

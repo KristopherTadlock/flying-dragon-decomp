@@ -6,13 +6,13 @@ extern s32 D_8035FB14;
 extern volatile s32 D_8020FE80[];
 extern s32 gameTextLayer0;
 extern s32 D_80357B58[];
-void func_800AC384(s32);
+void gamePlaySound(s32);
 void func_800A1CF4(volatile s32 *);
 void gameTilemapFillRect(s32 *, s32, s32, s32, s32, s32);
 void gameDrawTextOrTiles(s32 *, s32, s32, s32, s32, s32, s32);
 void func_8034473C(void) {
     if (D_8035FAD8 == 0 && (D_8013F97C & 0x03000300)) {
-        func_800AC384(0x1F);
+        gamePlaySound(0x1F);
         if (D_8013F97C & 0x02000200) {
             if (--D_8035FAE0 < 0) D_8035FAE0 = 20;
         } else {

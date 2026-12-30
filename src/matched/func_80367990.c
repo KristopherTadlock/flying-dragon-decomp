@@ -21,7 +21,7 @@ extern s32 D_80376098;
 extern s32 D_8037609C;
 extern s32 D_803760A0;
 extern void gameWaitFrames(s32);
-extern void func_800AC384(s32);
+extern void gamePlaySound(s32);
 extern void gameClearSpriteQueue(void);
 extern void gameDrawGlyphStream(u8 *, s32, s32, u16 *);
 extern void func_80368158(u8 *, s32, s32, f32, s32);
@@ -117,7 +117,7 @@ s32 func_80367990(void) {
                 buf[1] = 0xFFFC;
                 gameDrawGlyphStream(gameTextLayer0, D_8037609C, D_803760A0, buf);
                 D_8037609C += 1;
-                func_800AC384(0xCB);
+                gamePlaySound(0xCB);
                 break;
             }
             if (D_8037398C == 0) {

@@ -12,7 +12,7 @@ extern s32 D_8013F97C;
 extern s32 D_8013F984;
 extern s32 D_8020C038;
 void gameWaitFrames(s32);
-void func_800AC384(s32);
+void gamePlaySound(s32);
 void gameTilemapFillRect(char *, s32, s32, s32, s32, s32);
 void gameDrawGlyphStream(char *, s32, s32, char *);
 void func_8033BA70(char *, s32, s32);
@@ -50,7 +50,7 @@ s32 func_803426E0(volatile s32 arg0, s32 *arg1) {
             input = D_8013F984;
         }
         if (input & 0x8000) {
-            func_800AC384(0x1F);
+            gamePlaySound(0x1F);
             v = *arg1 + 1;
             if (arg0 != 2 && v >= 2) {
                 v = 0;
@@ -58,12 +58,12 @@ s32 func_803426E0(volatile s32 arg0, s32 *arg1) {
             break;
         }
         if (input & 0x4000) {
-            func_800AC384(0xC9);
+            gamePlaySound(0xC9);
             v = 0;
             break;
         }
         if (input & 0xC00) {
-            func_800AC384(0x1F);
+            gamePlaySound(0x1F);
             func_8033BA70(D_80356670, *arg1, 1);
             if (input & 0x800) {
                 *arg1 = *arg1 - 1;

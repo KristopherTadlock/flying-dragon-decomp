@@ -11,7 +11,7 @@ typedef double f64;
 extern s32 D_8020C038;
 extern s32 D_8035FA38;
 extern s32 D_8035FA40;
-extern void func_800AC384(s32);
+extern void gamePlaySound(s32);
 extern void func_8031D27C(s32, s32);
 extern void func_8031D424(s32, s32);
 extern void func_8031D4C4(s32, s32);
@@ -22,7 +22,7 @@ extern void func_8031D564(s32, s32);
 extern void func_8031D604(s32, s32);
 extern void func_8031D6FC(s32, s32);
 void func_8031D148(s32 arg0, s32 arg1) {
-    func_800AC384(0x1F);
+    gamePlaySound(0x1F);
     if (arg1 == D_8020C038) {
         switch (D_8035FA38) {
         case 0: func_8031D27C(arg0, arg1); break;

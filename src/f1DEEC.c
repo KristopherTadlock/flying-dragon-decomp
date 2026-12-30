@@ -8,7 +8,7 @@ void func_800B03E4_func_800B32EC(Struct_801224C0*);
 void func_800B06C0_func_800B32EC(void*, s32, s32);
 void func_800B085C_func_800B32EC(char*);
 void func_800B0E40_func_800B32EC(char*);
-void func_800B103C_func_800B32EC(Struct_D_8020836C*);
+void gamePreparePlayerModel_func_800B32EC(Struct_D_8020836C*);
 void func_800B1184_func_800B32EC(Struct_801224C0*);
 void func_800B2ED4_func_800B32EC(char*,u8*,u8*);
 void func_800B3A0C_func_800B33E0(s32);
@@ -48,7 +48,7 @@ void func_800B32EC(void) {
     q->unk2BC = (s32)p->unk10;
     q->unk174 = p->unkC;
     func_800AFCA0_func_800B32EC(q, p->unkA, 0, &D_80208FB8);
-    func_800B103C_func_800B32EC(q);
+    gamePreparePlayerModel_func_800B32EC(q);
     func_800B06C0_func_800B32EC(q, p->unkA, 0);
     func_800B085C_func_800B32EC(q);
     func_800B0E40_func_800B32EC(q);

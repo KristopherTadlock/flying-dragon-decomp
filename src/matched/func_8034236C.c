@@ -21,7 +21,7 @@ void func_8033E048(s32, s32, s32, s32);
 u16 func_8033BC20(s32, s32, s32);
 void gameWaitFrames(s32);
 void func_80343D70(s32);
-s32 func_800AC384(u32);
+s32 gamePlaySound(u32);
 void gameTilemapFillRect(char *, s32, s32, s32, s32, u16);
 s32 func_8034236C(Obj *arg0, s32 arg1) {
     s32 idx;
@@ -38,18 +38,18 @@ s32 func_8034236C(Obj *arg0, s32 arg1) {
         func_80343D70(0);
         v = func_8033BC20(D_8020C038, 0, 0xA);
         if ((v & 0x8000) && ((s32 *)((char *)arg0 + arg0->f0 * 4))[2] != 0) {
-            func_800AC384(0x1F);
+            gamePlaySound(0x1F);
             result = 1;
             arg0->f4 = D_803659B0 + idx;
             break;
         }
         if (v & 0x4000) {
-            func_800AC384(0xC9);
+            gamePlaySound(0xC9);
             result = 0;
             break;
         }
         if (v & 0xF00) {
-            func_800AC384(0x1F);
+            gamePlaySound(0x1F);
             func_8033BA70((s32 *)D_8035665C, idx, 1);
             if (v & 0x800) {
                 if (idx > 0) {

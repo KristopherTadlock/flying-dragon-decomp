@@ -4,7 +4,7 @@ extern s32 D_80372874;
 extern s32 *D_80372F18[];
 extern void func_80367DD0(s32 *);
 extern s32 func_80367990(void);
-extern void func_800AC384(s32);
+extern void gamePlaySound(s32);
 s32 func_80366A30(void) {
     s32 v;
     s32 changed;
@@ -17,7 +17,7 @@ s32 func_80366A30(void) {
         }
         changed = 0;
         if ((v & 0x300) != 0) {
-            func_800AC384(0x1F);
+            gamePlaySound(0x1F);
             if (v & 0x200) {
                 if (D_80372878 != 0) {
                     D_80372878 = 0;
@@ -34,6 +34,6 @@ s32 func_80366A30(void) {
             }
         }
     }
-    func_800AC384(0x1F);
+    gamePlaySound(0x1F);
     return v & 0x8000;
 }

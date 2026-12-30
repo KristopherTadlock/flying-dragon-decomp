@@ -16,8 +16,8 @@ extern s32 D_8035FA34;
 extern s32 D_8035FA60;
 extern s32 D_8035FAD0;
 s32 gameRand(void);
-void func_800AC30C(s32, s32);
-void func_800AC384(s32);
+void gameLoadSoundBank(s32, s32);
+void gamePlaySound(s32);
 void func_800ACA94(void);
 void func_8031F22C(s32, s32, s32, s32);
 void func_80324414(void) {
@@ -60,8 +60,8 @@ void func_80324414(void) {
             D_8020A880[D_8035FA34 & 0x7F].unkC = 0xFF;
             func_800ACA94();
             D_8020AE9C = 0;
-            func_800AC30C(2, v & 0xFF);
-            func_800AC384(0x58);
+            gameLoadSoundBank(2, v & 0xFF);
+            gamePlaySound(0x58);
         }
         D_8035FA60 += 1;
     }

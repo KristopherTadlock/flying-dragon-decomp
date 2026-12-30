@@ -7,7 +7,7 @@ extern s32 D_80373134[];
 extern s32 D_8037313C[];
 s32 func_80367990(void);
 void func_80367DD0(s32);
-s32 func_800AC384(u32);
+s32 gamePlaySound(u32);
 s32 func_80366B34(void) {
     s32 btn; s32 changed;
     if (D_80372878 == 0) {
@@ -22,7 +22,7 @@ s32 func_80366B34(void) {
         changed = 0;
         if (D_80372878 == 0) {
             if (btn & 0x300) {
-                func_800AC384(0x1F);
+                gamePlaySound(0x1F);
                 if (btn & 0x200) {
                     if (D_8037287C.a != 0) { D_8037287C.a = 0; changed = 1; }
                 } else if (D_8037287C.a == 0) { D_8037287C.a = 1; changed = 1; }
@@ -30,7 +30,7 @@ s32 func_80366B34(void) {
             }
         } else {
             if (btn & 0x300) {
-                func_800AC384(0x1F);
+                gamePlaySound(0x1F);
                 if (btn & 0x200) {
                     if (D_8037287C.b > 0) { D_8037287C.b--; changed = 1; }
                 } else if (D_8037287C.b < 2) { D_8037287C.b++; changed = 1; }
@@ -38,6 +38,6 @@ s32 func_80366B34(void) {
             }
         }
     }
-    if (btn & 0x8000) func_800AC384(0x1F); else func_800AC384(0xC9);
+    if (btn & 0x8000) gamePlaySound(0x1F); else gamePlaySound(0xC9);
     return btn & 0xC000;
 }

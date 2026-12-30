@@ -39,8 +39,8 @@ extern s32 D_8035FA34_func_80324414;
 extern s32 D_8035FA60_func_80324414;
 extern s32 D_8035FAD0_func_80324414;
 s32 gameRand(void);
-void func_800AC30C_func_80324414(s32, s32);
-void func_800AC384_func_80324414(s32);
+void gameLoadSoundBank_func_80324414(s32, s32);
+void gamePlaySound_func_80324414(s32);
 void func_800ACA94_func_80324414(void);
 void func_8031F22C_func_80324414(s32, s32, s32, s32);
 void func_80324414(void) {
@@ -83,8 +83,8 @@ void func_80324414(void) {
             D_8020A880_func_80324414[D_8035FA34_func_80324414 & 0x7F].unkC = 0xFF;
             func_800ACA94_func_80324414();
             D_8020AE9C_func_80324414 = 0;
-            func_800AC30C_func_80324414(2, v & 0xFF);
-            func_800AC384_func_80324414(0x58);
+            gameLoadSoundBank_func_80324414(2, v & 0xFF);
+            gamePlaySound_func_80324414(0x58);
         }
         D_8035FA60_func_80324414 += 1;
     }
@@ -269,19 +269,19 @@ extern s32 D_8013F984_func_80325C2C;
 extern s32 D_8035FB28_func_80325C2C;
 extern s32 D_8020A874_func_80325C2C;
 extern s32 D_8035FAD0_func_80325C2C;
-extern void func_800AC384_func_80325C2C(s32);
+extern void gamePlaySound_func_80325C2C(s32);
 extern void func_80325D38_func_80325C2C(s32);
 s32 func_80325C2C(s32 arg0) {
     s32 v = D_8013F97C_func_80325C2C | D_8013F984_func_80325C2C;
     if (v & 0xC00) {
         if (D_8035FB28_func_80325C2C != 0x80) {
-        func_800AC384_func_80325C2C(0x1F);
+        gamePlaySound_func_80325C2C(0x1F);
         func_80325D38_func_80325C2C(1);
         D_8035FB28_func_80325C2C ^= 1;
         func_80325D38_func_80325C2C(0);
         }
     } else if (v & 0x8000) {
-        func_800AC384_func_80325C2C(0x1F);
+        gamePlaySound_func_80325C2C(0x1F);
         D_8020A874_func_80325C2C = D_8035FB28_func_80325C2C & 1;
         arg0++;
     } else if (D_8035FB28_func_80325C2C != 0x80) {

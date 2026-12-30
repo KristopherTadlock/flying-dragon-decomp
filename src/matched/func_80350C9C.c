@@ -23,7 +23,7 @@ void func_80350FC4(s32, s32, s16);
 void func_803513CC(s32, s32, s32);
 void func_80351188(s32);
 void gameWaitFrames(s32);
-void func_800AC384(s32);
+void gamePlaySound(s32);
 s32 func_80350C9C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     struct S *p;
     struct S *q;
@@ -66,16 +66,16 @@ loop_12:
     v = arg0 == 0 ? D_8013F97C : D_8013F984;
     if (!(v & 0x4004)) {
         if ((v & 0x300) && arg3 != 0) {
-            func_800AC384(0x1F);
+            gamePlaySound(0x1F);
             arg1 = (arg1 + 1) & 1;
             goto loop_3;
         }
         if ((v & 0x800) && D_803659E0 != 0) {
-            func_800AC384(0x1F);
+            gamePlaySound(0x1F);
             func_80351188(-1);
         }
         if ((v & 0x400) && D_803659E4 == 0) {
-            func_800AC384(0x1F);
+            gamePlaySound(0x1F);
             func_80351188(1);
         }
         goto loop_12;

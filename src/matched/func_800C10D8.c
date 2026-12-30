@@ -28,7 +28,7 @@ s32 func_800C10D8(char *arg0) {
                 } else {
                     (*((s32*)((char*)(s)+0x8))) = 0xC;
                 }
-                func_800AC384(0x27);
+                gamePlaySound(0x27);
                 (*((s32*)((char*)(s))))++;
             } else {
                 switch (D_8020C274) {
@@ -39,24 +39,24 @@ s32 func_800C10D8(char *arg0) {
                     } else {
                         func_800C0A10(p, 0xF, 0x70, 0x80, &D_8012CE1C);
                     }
-                    func_800AC384(0x25);
+                    gamePlaySound(0x25);
                     break;
                 case 1:
                     if (D_8020C288 != 0) {
                         func_800C0A10(p, 0xF, 0x70, 0x80, &D_8012CE1C);
-                        func_800AC384(0x25);
+                        gamePlaySound(0x25);
                     } else {
                         func_800C0A10(p, 0xF, 0x68, 0x80, &D_8012CE28);
-                        func_800AC384(0x26);
+                        gamePlaySound(0x26);
                     }
                     break;
                 case 2:
                     if (D_8020C288 == 0) {
                         func_800C0A10(p, 0xF, 0x70, 0x80, &D_8012CE1C);
-                        func_800AC384(0x25);
+                        gamePlaySound(0x25);
                     } else {
                         func_800C0A10(p, 0xF, 0x68, 0x80, &D_8012CE28);
-                        func_800AC384(0x26);
+                        gamePlaySound(0x26);
                     }
                     break;
                 }

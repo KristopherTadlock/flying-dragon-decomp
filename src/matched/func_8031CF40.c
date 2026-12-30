@@ -2,10 +2,10 @@ typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef uns
 extern s32 D_8020C038;
 extern s32 D_8035FA38;
 extern s32 D_8035FA40;
-void func_800AC384(s32);
+void gamePlaySound(s32);
 void func_8031EE1C(s32, s32);
 void func_8031CF40(s32 arg0, s32 arg1) {
-    func_800AC384(0x1F);
+    gamePlaySound(0x1F);
     if (arg1 == D_8020C038) {
         if ((D_8020C038 == 1 && D_8035FA38 == 7) || (D_8020C038 == 1 && D_8035FA38 == 8)) {
             func_8031EE1C(D_8035FA38 + 8, 1);

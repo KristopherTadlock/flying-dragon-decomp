@@ -13,7 +13,7 @@ extern char D_8D6B10[];
 extern char D_8D6E00[];
 void gameWaitFrames(s32);
 void gameLzDecompress(char *, s32, s32);
-void func_800AC384(s32);
+void gamePlaySound(s32);
 void func_800ADA54(s32 *);
 void gameDrawTextOrTiles(s32 *, s32, s32, s32, s32, s32, s32);
 void func_80326CF4(s32 *, s32, s32);
@@ -59,16 +59,16 @@ s32 func_8032B5B8(void) {
             var_s0 = D_8013F984;
         }
         if (var_s0 & 0x8000) {
-            func_800AC384(0x1F);
+            gamePlaySound(0x1F);
             ret = 1;
             break;
         } else if (var_s0 & 0x4000) {
-            func_800AC384(0xC9);
+            gamePlaySound(0xC9);
             ret = 0;
             break;
         } else {
             if (var_s0 & 0xC00) {
-                func_800AC384(0x1F);
+                gamePlaySound(0x1F);
                 func_80326CF4(D_80354FD4, D_8035E788, 1);
                 if (var_s0 & 0x800) {
                     var_a1 = D_8035E788;

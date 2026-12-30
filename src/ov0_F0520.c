@@ -23,7 +23,7 @@ extern s32 D_80376098_func_80367990;
 extern s32 D_8037609C_func_80367990;
 extern s32 D_803760A0_func_80367990;
 extern void gameWaitFrames_func_80367990(s32);
-extern void func_800AC384_func_80367990(s32);
+extern void gamePlaySound_func_80367990(s32);
 extern void gameClearSpriteQueue_func_80367990(void);
 extern void gameDrawGlyphStream_func_80367990(u8 *, s32, s32, u16 *);
 extern void func_80368158_func_80367990(u8 *, s32, s32, f32, s32);
@@ -119,7 +119,7 @@ s32 func_80367990(void) {
                 buf[1] = 0xFFFC;
                 gameDrawGlyphStream_func_80367990(gameTextLayer0_func_80367990, D_8037609C_func_80367990, D_803760A0_func_80367990, buf);
                 D_8037609C_func_80367990 += 1;
-                func_800AC384_func_80367990(0xCB);
+                gamePlaySound_func_80367990(0xCB);
                 break;
             }
             if (D_8037398C_func_80367990 == 0) {

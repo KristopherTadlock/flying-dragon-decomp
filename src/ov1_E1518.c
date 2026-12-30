@@ -127,7 +127,7 @@ s32 gameWaitFrames_func_8034F7D4();
 s32 gameLzDecompress_func_8034F7D4();
 s32 func_80098E70_func_8034F7D4();
 s32 func_80098E8C_func_8034F7D4();
-s32 func_800AC384_func_8034F7D4();
+s32 gamePlaySound_func_8034F7D4();
 s32 func_800ADA54_func_8034F7D4();
 s32 gameClearSpriteQueue_func_8034F7D4();
 s32 gameDrawTextOrTiles_func_8034F7D4();
@@ -253,40 +253,40 @@ loop_11:
         loc_func_8034F7D4.temp_v0 = D_8013F984_func_8034F7D4;
     }
     if (loc_func_8034F7D4.temp_v0 & 0x4000) {
-        func_800AC384_func_8034F7D4(0xC9);
+        gamePlaySound_func_8034F7D4(0xC9);
         goto end;
     }
         if (loc_func_8034F7D4.temp_v0 & 0x800) { if (D_8035F570_func_8034F7D4 != 0) {
             loc_func_8034F7D4.a64 = 1;
-            func_800AC384_func_8034F7D4(0x1F);
+            gamePlaySound_func_8034F7D4(0x1F);
             D_8035F570_func_8034F7D4 -= 1;
             goto loop_1;
         } }
         if (loc_func_8034F7D4.temp_v0 & 0x400) { if (D_8035F570_func_8034F7D4 != 8) {
             loc_func_8034F7D4.a64 = 1;
-            func_800AC384_func_8034F7D4(0x1F);
+            gamePlaySound_func_8034F7D4(0x1F);
             D_8035F570_func_8034F7D4 += 1;
             goto loop_1;
         } }
         if (loc_func_8034F7D4.temp_v0 & 0x200) { if (D_8035F898_func_8034F7D4 != 0) {
             loc_func_8034F7D4.a64 = 1;
-            func_800AC384_func_8034F7D4(0x1F);
+            gamePlaySound_func_8034F7D4(0x1F);
             D_8035F898_func_8034F7D4 -= 1;
             goto loop_1;
         } }
         if (loc_func_8034F7D4.temp_v0 & 0x100) { if (D_8035F898_func_8034F7D4 == 0) {
             loc_func_8034F7D4.a64 = 1;
-            func_800AC384_func_8034F7D4(0x1F);
+            gamePlaySound_func_8034F7D4(0x1F);
             D_8035F898_func_8034F7D4 += 1;
             goto loop_1;
         } }
         if (loc_func_8034F7D4.temp_v0 & 8) {
-            func_800AC384_func_8034F7D4(0x1F);
+            gamePlaySound_func_8034F7D4(0x1F);
             func_80350910_func_8034F7D4(D_8020C038_func_8034F7D4, D_8035F898_func_8034F7D4, D_8035F570_func_8034F7D4, 1);
             goto loop_1;
         }
         if (loc_func_8034F7D4.temp_v0 & 4) {
-            func_800AC384_func_8034F7D4(0x1F);
+            gamePlaySound_func_8034F7D4(0x1F);
             func_80350C9C_func_8034F7D4(D_8020C038_func_8034F7D4, D_8035F898_func_8034F7D4, D_8035F570_func_8034F7D4, 1);
             goto loop_1;
         }

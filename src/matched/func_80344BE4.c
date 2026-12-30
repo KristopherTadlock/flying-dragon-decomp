@@ -15,7 +15,7 @@ void gameWaitFrames(s32);
 s32 func_800ABA80(void);
 void func_800AB910(s32);
 void func_800AB9B4(void);
-void func_800AC384(s32);
+void gamePlaySound(s32);
 void func_80344BE4(void) {
     D_8035FB14 = 0;
     func_800ABA5C();
@@ -50,7 +50,7 @@ void func_80344BE4(void) {
             break;
         }
     }
-    func_800AC384(0xC9);
+    gamePlaySound(0xC9);
     if (func_800ABA80()) {
         func_800ABA5C();
         while (func_800ABA80()) {

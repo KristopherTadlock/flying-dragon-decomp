@@ -7,7 +7,7 @@
 
   
  void func_800ABDE0(u8, s32);
-s32 func_800AC384(u32 arg0) {
+s32 gamePlaySound(u32 arg0) {
     u8 v1; u8 s1; s32 temp;
     if (((arg0 == 0x63) || (arg0 == 0x64)) && (D_8020AD30 != 0)) return 0;
     if ((arg0 >= 0x60U) && (arg0 < 0x65U)) arg0 -= 0x1E;

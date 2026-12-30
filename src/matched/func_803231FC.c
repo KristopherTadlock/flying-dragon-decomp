@@ -30,15 +30,15 @@ extern s32 D_8020AE9C;
 extern s32 D_8035FA3C;
 extern s32 D_80352D94[];
 extern s32 D_80352DC0[];
-void func_800AC384(s32);
+void gamePlaySound(s32);
 void func_803246B8(s32);
 void func_8031F6C0(s32, s32, s32, s32);
 void func_800ACA94(void);
-void func_800AC30C(s32, s32);
+void gameLoadSoundBank(s32, s32);
 void func_803231FC(void) {
     s32 t1;
     struct S *p;
-    func_800AC384(0x1F);
+    gamePlaySound(0x1F);
     if (D_8035FA20 == 9) {
         D_8035FA34 += 0x80;
         D_8035FA4C = D_8035FA54 = D_8035FA60 = 0;
@@ -55,8 +55,8 @@ void func_803231FC(void) {
             func_8031F6C0(6, 0xC0, D_8035FA34, p->unk4[p->unk0]);
             func_800ACA94();
             D_8020AE9C = 0;
-            func_800AC30C(2, D_8035FAD7);
-            func_800AC384(0x58);
+            gameLoadSoundBank(2, D_8035FAD7);
+            gamePlaySound(0x58);
         }
         D_8035FA3C = 1;
         return;
@@ -74,8 +74,8 @@ void func_803231FC(void) {
         func_8031F6C0(6, 0xC0, D_8035FA34, p->unk4[p->unk0]);
         func_800ACA94();
         D_8020AE9C = 0;
-        func_800AC30C(2, t1 & 0xFF);
-        func_800AC384(0x58);
+        gameLoadSoundBank(2, t1 & 0xFF);
+        gamePlaySound(0x58);
     }
     D_8035FA3C = 1;
 }

@@ -109,7 +109,8 @@ streams are just the terminator). 117,665 structured codes:
 `{palette, index}`), controls `space` 11,985 / `wide` 9,662 /
 `nl` 4,282 / `wait` 678 / `end` 1,818 (no `cr` `0xFFFE`), and
 3,015 escapes. The escape layer is proven from the typewriter
-interpreter `func_800C2360` (jump tables `jtbl_801359DC` for
+interpreter `gameInterpretTextStream`
+(wave192 name; handlers inline, read from the jump tables) (jump tables `jtbl_801359DC` for
 `0xFF41–0xFF80`, `jtbl_801359A0` for `0xFFF0–0xFFFE`), which
 intercepts these before the wave-188 drawer:
 
@@ -118,26 +119,34 @@ intercepts these before the wave-188 drawer:
 | `0xFF61` `palette8` | 285 | current palette mask := `0x8000` |
 | `0xFF62` `palette9` | 270 | current palette mask := `0x9000` |
 | `0xFF63` `palette_restore` | 1,368 | palette mask := caller-supplied |
-| `0xFF70`/`0xFFF0` `item_name` | 9 + 14 | splice archive 5 stream `D_802092F8` |
-| `0xFFF3` `item_name2` | 1 | splice archive 5 stream `D_802092FC` |
-| `0xFF71` `player_name` | 18 | splice 6-glyph player name (`func_800C2AB8`) |
-| `0xFF73` `number` + param | 1,000 | numeric substitution; param ∈ {0–5, 7–10}, selects via table at `D_8012CDE`, formatted by `func_800C3284` |
+| `0xFF70` `number_preset` | 9 | splice `gameFormatNumberGlyphs(gameTextNumberValue, gameTextNumberWidth, gameTextNumberFlags)` (wave192 correction: wave191 lumped this with item name) |
+| `0xFFF0` `item_name` | 14 | splice archive 5 stream `gameTextSubstIndexA` |
+| `0xFFF3` `item_name2` | 1 | splice archive 5 stream `gameTextSubstIndexB` |
+| `0xFF71` `player_name` | 18 | splice 6-glyph player name (`gameCopyPlayerNameGlyphs`) |
+| `0xFF73` `number` + param | 1,000 | numeric substitution; param ∈ {0–5, 7–10}, selects via table at `D_8012CDE`, formatted by `gameFormatNumberGlyphs` (width 3, flags 1) |
 | `0xFFF2` `esc_fff2` + 2 params | 50 | params skipped by the interpreter; semantics unproven |
-| `0xFFFB` `wait` | 678 | wait for input, blinking prompt (`func_800C2FA0`) — not the drawer's advance-2 |
+| `0xFFFB` `wait` | 678 | wait for input, blinking prompt (`gameDrawBlinkingCursor`) — not the drawer's advance-2 |
 
-Spliced streams are terminated with `0xFF80`
-(`gameCopyTextArchiveStream` appends it), which pops back to the
-outer stream; `0xFF80` never occurs in the data. Other
-interpreter escapes (`0xFF41/4F/50/51` sound, `0xFF60` no-op,
-`0xFF72` glyph-entry lookup, `0xFF75/76` archive-0 splice,
-`0xFFF1` sound with parameter) likewise do not occur here.
+Splices push the return pointer on `gameTextSpliceReturnStack`
+(depth `gameTextSpliceDepth`) and copy into 0x200-byte buffers at
+`D_80209710[depth]`; spliced streams are terminated with
+`0xFF80` (`gameCopyTextArchiveStream` appends it), which pops
+back to the outer stream; `0xFF80` never occurs in the data.
+Other interpreter escapes likewise do not occur here:
+`0xFF41/4F/50/51` (`gameStopAllSounds`, `gameLoadSoundBank(2,
+…)`, `gamePlaySound(code & 0xFF)`), `0xFF60` no-op, `0xFF72`
+glyph-entry lookup by `gameTextSubstIndexA`, `0xFF75/76`
+archive-0 splice by subst index A/B, `0xFFF1`
+`gamePlaySound(next code)`, `0xFFFE` clear-and-reset. The
+generator tag for `0xFF70` is now `number_preset` (JSON
+regenerated; serializer still byte-identical, verified wave192).
 Decoded text with escape markers is in the JSON/C comments, e.g.
 archive 2: "LEGEND SAYS THAT THIS CLAW IS MADE / FROM THE SACRED
 BLUE DRAGON… [palette8]THE NUMBER OF EXPERIENCE[palette] …".
 
 ## Opaque remainder
 
-- **Model chunks** (`func_800B28A0`, 42 extents, 897,024 B):
+- **Model chunks** (`gameLoadModelChunks`, 42 extents, 897,024 B):
   still inventoried only (wave 189). With this wave, nested text
   archives leave the opaque list.
 - **Exact LZ encoder** still unrecovered; token list + code list

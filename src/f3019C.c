@@ -100,7 +100,7 @@ void func_800C62F4(void) {
  * extern below; gameTextLayer0 is gameTextLayer0 (s32) in the
  * header, address cast at use site; D_8020FE80 is a
  * header struct cast to char*, D_8020FFE8/D_8020C038/
- * D_8020C294/D_8020C298/D_802092F8 header s32s used
+ * D_8020C294/D_8020C298/gameTextSubstIndexA header s32s used
  * as-is. No global is redeclared. The final
  * gameDrawTextOrTiles argument is 0 in the asm where the header
  * prototype says s32*, cast below.
@@ -114,7 +114,7 @@ void func_800C62F4(void) {
  * being *(s32 *)(state+0x15C) in mode 1 else D_8020FFE8,
  * and scans 14-byte records at state + 1400*mode +
  * 0x505E (100 records) for a u16 equal to want. On a
- * match stores want to D_802092F8, calls
+ * match stores want to gameTextSubstIndexA, calls
  * gameDrawTextOrTiles(gameTextLayer0, 4, 0x14, 0xC186, 0, 10, 0),
  * overwrites the matched u16 with 0xFF, and calls
  * func_800A1CF4(state).
@@ -153,7 +153,7 @@ void func_800C65D0(void) {
     if (off >= 0x578) {
         return;
     }
-    D_802092F8 = want;
+    gameTextSubstIndexA = want;
     gameDrawTextOrTiles((s32)&gameTextLayer0, 4, 0x14, 0xC186, 0, 10, (s32 *)0);
     *(u16 *)(state + 1400 * D_8020C038 + off + 0x505E) = 0xFF;
     func_800A1CF4((s32)state);

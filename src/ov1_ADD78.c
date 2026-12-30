@@ -684,7 +684,7 @@ s32 gameWaitFrames_func_8031CC5C();
 void func_8031CF40_func_8031CC5C(s32, s32);
 void func_8031D148_func_8031CC5C(s32, s32);
 void func_8031EE1C_func_8031CC5C(s32, s32);
-s32 func_800AC384_func_8031CC5C();
+s32 gamePlaySound_func_8031CC5C();
 /* Definition lever (wave189 exact): these tentative in-TU
  * definitions of the saved-settings pairs make IDO CSE the
  * pair-restore lui; as plain externs the function was 17-33
@@ -762,7 +762,7 @@ void gameOv1SettingsLoop(void) {
         }
     }
     if ((pad0 & 0x4000) || (pad1 & 0x4000)) {
-        func_800AC384_func_8031CC5C(0xC9);
+        gamePlaySound_func_8031CC5C(0xC9);
         D_8035F3A8 = a;
         D_8035F478 = b;
         D_8035F548 = c;
@@ -775,7 +775,7 @@ void gameOv1SettingsLoop(void) {
         D_8035F8B4 = j;
         D_8035F138 = k;
     } else {
-        func_800AC384_func_8031CC5C(0x1F);
+        gamePlaySound_func_8031CC5C(0x1F);
     }
 }
 
@@ -783,10 +783,10 @@ void gameOv1SettingsLoop(void) {
 extern s32 D_8020C038_func_8031CF40;
 extern s32 D_8035FA38_func_8031CF40;
 extern s32 D_8035FA40_func_8031CF40;
-void func_800AC384_func_8031CF40(s32);
+void gamePlaySound_func_8031CF40(s32);
 void func_8031EE1C_func_8031CF40(s32, s32);
 void func_8031CF40(s32 arg0, s32 arg1) {
-    func_800AC384_func_8031CF40(0x1F);
+    gamePlaySound_func_8031CF40(0x1F);
     if (arg1 == D_8020C038_func_8031CF40) {
         if ((D_8020C038_func_8031CF40 == 1 && D_8035FA38_func_8031CF40 == 7) || (D_8020C038_func_8031CF40 == 1 && D_8035FA38_func_8031CF40 == 8)) {
             func_8031EE1C_func_8031CF40(D_8035FA38_func_8031CF40 + 8, 1);

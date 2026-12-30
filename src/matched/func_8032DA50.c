@@ -3,7 +3,7 @@ extern s32 D_8035EB30;
 extern s32 D_8035EB34;
 extern s32 D_8035EB08;
 extern s32 D_8035EB0C;
-void func_800AC384(s32);
+void gamePlaySound(s32);
 s32 func_8032DA50(s32 arg0, s32 arg1) {
     s32 val;
     if (arg0 == 0) {
@@ -13,14 +13,14 @@ s32 func_8032DA50(s32 arg0, s32 arg1) {
     }
     if (arg1 & 0x8000) {
         if (val == 0) {
-            func_800AC384(0x1F);
+            gamePlaySound(0x1F);
             if (arg0 == 0) {
                 D_8035EB08 = 4;
             } else {
                 D_8035EB0C = 4;
             }
         } else {
-            func_800AC384(0xC9);
+            gamePlaySound(0xC9);
             if (arg0 == 0) {
                 D_8035EB08 = 0;
             } else {
@@ -29,7 +29,7 @@ s32 func_8032DA50(s32 arg0, s32 arg1) {
         }
     }
     if (arg1 & 0x4000) {
-        func_800AC384(0xC9);
+        gamePlaySound(0xC9);
         if (arg0 == 0) {
             D_8035EB08 = 0;
         } else {
@@ -37,7 +37,7 @@ s32 func_8032DA50(s32 arg0, s32 arg1) {
         }
     }
     if (arg1 & 0xC00) {
-        func_800AC384(0x1F);
+        gamePlaySound(0x1F);
         if (arg1 & 0x800) {
             if (val != 0) {
                 val--;

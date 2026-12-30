@@ -507,3 +507,58 @@ and `make verify` byte-identical ROM
 (SHA-1 5472fe1dcaaacaecba8d1bed8eab4a2146e58665). Combined
 unchanged 1433/1862 C-matched (77.0%), 395192/843124 bytes
 (46.9%) + 39 asm-documented + 78 NON_MATCHING (integrated after tranche8).
+
+## Wave192 tranche 8
+
+7 more functions and 11 globals renamed, same mechanism as
+wave184/185/187/188/189/190/191 (`docs/renames.json` is the map,
+now 320 functions + 46 globals; inventory/registries/piece
+filenames keep address names). All names are descriptive
+`game*` names, not claimed original; tentative where noted.
+
+Text interpreter: `func_800C2360` -> `gameInterpretTextStream`
+(the typewriter interpreter; escape handlers are inline, read
+from jump tables `jtbl_801359DC`/`jtbl_801359A0` and documented
+in `include/text_archives.h`), `func_800C3284` ->
+`gameFormatNumberGlyphs` (decimal value to glyph codes, width/
+flags), `func_800C2AB8` -> `gameCopyPlayerNameGlyphs`
+(tentative; 6 glyphs + `0xFF80`). This corrects wave191:
+`0xFF70` is a preset-number splice
+(`gameTextNumberValue`/`Width`/`Flags`), not an item name;
+`0xFFF0` is the item name. `tools/gen_text_archives.py` tag
+`number_preset` and `FD_TEXT_NUMBER_PRESET` follow; regenerated
+archives still byte-identical. Sound escapes:
+`func_800AC384` -> `gamePlaySound`, `func_800AC05C` ->
+`gameStopAllSounds` (alSndp stop loop), `func_800AC30C` ->
+`gameLoadSoundBank` (tentative; channel bank switch).
+`func_800B103C` -> `gamePreparePlayerModel` (tentative; clears
+player fields, resolves `model_entry`).
+
+Globals: `D_802092B8` -> `gameTextSpliceDepth`, `D_802092C0`
+-> `gameTextSpliceReturnStack`, `D_802092F0` ->
+`gameTextPaletteSaved` (tentative), `D_802092F4` ->
+`gameTextPaletteMask`, `D_802092F8`/`D_802092FC` ->
+`gameTextSubstIndexA`/`B` (tentative; item/archive-0/glyph
+substitution indices), `D_80209300`/`304`/`308` ->
+`gameTextNumberValue`/`Width`/`Flags`, `D_80209510` ->
+`gameTextCopyBuffer` (tentative), `D_80208370` ->
+`gameSpriteDescCurrent` (tentative).
+
+Model fields: `Struct_D_8020836C.unk108` -> `model_archive`
+(as `Struct_801224C0`), `unk10C` -> `model_entry` in both
+views (tentative offset-table entry), used by
+`gamePreparePlayerModel`. `SpriteDesc.right`/`bottom`
+re-checked and still tentative: `gameSpriteDescInit` is the
+pool's only CPU writer and does not write them; the only
+consumer is the RSP sprite command, so no CPU proof exists.
+Screen-setup loaders (`func_800A0BC8`, `func_8009F9A8`,
+`func_800A4F5C`, `func_800A5D14`, `func_800973C4`,
+NON_MATCHING `func_80097248`) re-checked against callers/
+tilemap inventory again: screen still unidentified, left
+alone.
+
+Verification (wave192): gen_src regenerated, `make split`
+clean, and `make verify` byte-identical ROM
+(SHA-1 5472fe1dcaaacaecba8d1bed8eab4a2146e58665). Combined
+unchanged 1433/1862 C-matched (77.0%), 395192/843124 bytes
+(46.9%) + 39 asm-documented + 78 NON_MATCHING.

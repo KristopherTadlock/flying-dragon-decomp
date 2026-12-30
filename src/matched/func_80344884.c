@@ -5,11 +5,11 @@ extern s32 D_8013F97C;
 extern s32 D_8035FB14;
 extern s32 D_8035FAE0;
 extern s32 D_80357D4C[];
-void func_800AC384(s32);
+void gamePlaySound(s32);
 void func_80344F24(s32, s32, s32, s32);
 void func_80344884(void) {
     if (D_8035FAD8 == 1 && (D_8013F97C & 0x03000300)) {
-        func_800AC384(0x1F);
+        gamePlaySound(0x1F);
         if (D_8013F97C & 0x02000200) {
             if (--D_8035FB14 < 0) D_8035FB14 = D_80357D4C[D_8035FAE0];
         } else {

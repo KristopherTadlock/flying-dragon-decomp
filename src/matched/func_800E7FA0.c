@@ -18,7 +18,7 @@ void func_800E7FA0(void) {
         func_800FCFC4();
     }
     if (((*((u32*)&(D_8020AD5C->unk104))) >> 30) != 0 && !(D_8020AD64->unk25 & 0x20)) {
-        func_800AC384(6);
+        gamePlaySound(6);
     }
     if (func_800E11A4() != 1) {
         if (D_8020AD5C->unk190 >= 0x18) {

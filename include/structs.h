@@ -247,8 +247,11 @@ typedef TilemapDesc TextureDesc;
  * 0x20x0x30, ...), format is the constant 2 (CI) and
  * texel_size TilemapDesc.unk12 & 3 at the gameEmitSpriteDraw
  * call site, left/top the texture-space origin callers pass.
- * right/bottom are tentative (the matching source-rectangle
- * corner slots); gameSpriteDescInit does not write them. */
+ * right/bottom stay tentative (wave192 re-check): the matching
+ * source-rectangle corner slots by position, but
+ * gameSpriteDescInit is the pool's only CPU writer and does not
+ * write them, and the only consumer is the RSP sprite command
+ * gameEmitSpriteDraw emits -- no CPU evidence proves them. */
 typedef struct SpriteDesc {
     u8 *texture;        /* +0x00 */
     u16 *palette;       /* +0x04 */
@@ -426,8 +429,10 @@ typedef struct Struct_801224C0 {
     s32 unk104;                       /* +0x104 */ /* 49 obs, alt: u32 */
     s32 model_archive;                /* +0x108, gameModelChunkTableB chunk
                                          (tentative model/graphics archive;
-                                         offset-table head, func_800B103C) */
-    u8 pad_10C[0x8];
+                                         offset-table head, gamePreparePlayerModel) */
+    s32 model_entry;                  /* +0x10C, tentative: model_archive
+                                         offset-table entry (gamePreparePlayerModel) */
+    u8 pad_110[0x4];
     s32 unk114;                       /* +0x114 */ /* 5 obs */
     u8 pad_118[0x8];
     s32 unk120;                       /* +0x120 */ /* 3 obs, alt: u32 */
@@ -1852,8 +1857,8 @@ typedef struct Struct_D_8020836C {
     s32 unk8;                         /* +0x8 */ /* 1 obs */
     u8 pad_C[0xF8];
     s32 unk104;                       /* +0x104 */ /* 1 obs */
-    s32 unk108;                       /* +0x108 */ /* 1 obs */
-    s32 unk10C;                       /* +0x10C */ /* 1 obs */
+    s32 model_archive;                /* +0x108, wave192: as Struct_801224C0 */
+    s32 model_entry;                  /* +0x10C, tentative offset-table entry */
     u8 pad_110[0x14];
     s16 unk124;                       /* +0x124 */ /* 1 obs */
     s16 unk126;                       /* +0x126 */ /* 1 obs */

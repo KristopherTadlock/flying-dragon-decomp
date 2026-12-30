@@ -13,7 +13,7 @@
 extern s32 D_8020C038_func_8031D148;
 extern s32 D_8035FA38_func_8031D148;
 extern s32 D_8035FA40_func_8031D148;
-extern void func_800AC384_func_8031D148(s32);
+extern void gamePlaySound_func_8031D148(s32);
 extern void func_8031D27C_func_8031D148(s32, s32);
 extern void func_8031D424_func_8031D148(s32, s32);
 extern void func_8031D4C4_func_8031D148(s32, s32);
@@ -24,7 +24,7 @@ extern void func_8031D564_func_8031D148(s32, s32);
 extern void func_8031D604_func_8031D148(s32, s32);
 extern void func_8031D6FC_func_8031D148(s32, s32);
 void func_8031D148(s32 arg0, s32 arg1) {
-    func_800AC384_func_8031D148(0x1F);
+    gamePlaySound_func_8031D148(0x1F);
     if (arg1 == D_8020C038_func_8031D148) {
         switch (D_8035FA38_func_8031D148) {
         case 0: func_8031D27C_func_8031D148(arg0, arg1); break;

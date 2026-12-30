@@ -17,7 +17,7 @@
  * with 0x7FFF, or (after func_800B5A34(idx)) D_8013F97C has either
  * 0x10001000 bit -- setting bit 0x20000000 at obj+0x104 on exit.
  * Finally clears D_8013F96C, restores the other fighter's first
- * word (base re-read) and calls func_800AC05C. D_8020B784 is not
+ * word (base re-read) and calls gameStopAllSounds. D_8020B784 is not
  * in include/globals.h yet -- local extern below. The first
  * func_800FF440 call in the asm carries leftover registers; its
  * prototype is void(void), so they are not reproduced.
@@ -63,7 +63,7 @@ void func_800A9470(s32 idx, s16 arg1) {
     }
     D_8013F96C = 0;
     *(s32 *)((char *)D_801224C0 + (idx ^ 1) * 0x2D8) = saved;
-    func_800AC05C();
+    gameStopAllSounds();
 }
 #else
 #pragma GLOBAL_ASM("asm/nonmatchings/f11CA0/func_800A9470.s")

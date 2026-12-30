@@ -48,8 +48,8 @@ extern void gameWaitFrames_func_803402CC(s32);
 extern void func_800AB910_func_803402CC(s32);
 extern void func_800AB9B4_func_803402CC(void);
 extern void func_800ABA5C_func_803402CC(void);
-extern void func_800AC30C_func_803402CC(s32, s32);
-extern void func_800AC384_func_803402CC(s32);
+extern void gameLoadSoundBank_func_803402CC(s32, s32);
+extern void gamePlaySound_func_803402CC(s32);
 extern void func_80340654_func_803402CC(void);
 extern void func_8034071C_func_803402CC(u16);
 extern s32 func_80340B80_func_803402CC(void);
@@ -91,10 +91,10 @@ void func_803402CC(void)
     func_800ABA5C_func_803402CC();
     gameWaitFrames_func_803402CC(1);
     func_800AB910_func_803402CC(3);
-    func_800AC30C_func_803402CC(1, 0x1F);
+    gameLoadSoundBank_func_803402CC(1, 0x1F);
     func_80340654_func_803402CC();
     func_800AB9B4_func_803402CC();
-    func_800AC384_func_803402CC(0x2C);
+    gamePlaySound_func_803402CC(0x2C);
     func_8034071C_func_803402CC(D_80356678_func_803402CC[D_803659C0_func_803402CC].x[D_803659B8_func_803402CC]);
     v = func_80340B80_func_803402CC();
     switch (v) {

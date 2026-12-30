@@ -180,12 +180,12 @@ void func_800ABC0C(u8, u8);                                     /* modal-prototy
 void func_800ABD30(u8);                                         /* definition, 1 protos (0 unspecified); */
 void func_800ABF20(u8, s32);                                    /* definition, 2 protos (1 unspecified); */
 void func_800ABF74(u8);                                         /* definition, 1 protos (0 unspecified); */
-void func_800AC05C(void);                                       /* definition, 1 protos (0 unspecified); */
+void gameStopAllSounds(void);                                       /* definition, 1 protos (0 unspecified); */
 s32 func_800AC160(u8,s32); /* wave180w3 v6: return value used by caller(s); definition return edit exact */
 s32 func_800AC1B4(u8);                                          /* definition, 0 protos (0 unspecified); */
 void func_800AC290(s32);                                        /* definition, 1 protos (0 unspecified); */
-void func_800AC30C(u8, u8);                                     /* definition, 9 protos (1 unspecified); conflicts: arg-types; */
-s32 func_800AC384(); /* wave180w3 v5: unspecified - dead-arg caller(s) x3 in converted set; was s32 func_800AC384(u32); */
+void gameLoadSoundBank(u8, u8);                                     /* definition, 9 protos (1 unspecified); conflicts: arg-types; */
+s32 gamePlaySound(); /* wave180w3 v5: unspecified - dead-arg caller(s) x3 in converted set; was s32 gamePlaySound(u32); */
 void func_800AC66C(void);                                       /* definition, 0 protos (0 unspecified); */
 void func_800AC674(void);                                       /* definition, 0 protos (0 unspecified); */
 void func_800AC718(void);                                       /* definition, 0 protos (0 unspecified); */
@@ -232,7 +232,7 @@ void func_800B06C0(void*, s32, s32);                            /* modal-prototy
 void func_800B085C(char*);  /* wave180w3 v2: modal-literal(converted decls x1); was void(void*) */
 void func_800B0E40(char*);  /* wave180w3 v2: definition-literal(converted); was void(void*) */
 void func_800B1004(char*);  /* wave180w3 v2: definition-literal(converted); was void(void*) */
-void func_800B103C(Struct_D_8020836C*);  /* wave180w3 v2: definition-literal(converted); was void(void*) */
+void gamePreparePlayerModel(Struct_D_8020836C*);  /* wave180w3 v2: definition-literal(converted); was void(void*) */
 void func_800B1184(Struct_801224C0*);  /* wave180w3 v2: modal-literal(converted decls x1); was void(void*) */
 void func_800B2120(Struct_801224C0*);  /* wave180w3 v2: modal-literal(converted decls x1); was void(void*) */
 void func_800B21DC(char*,s32,s32,s32,s32,s32,s32,s32);  /* wave180w3 v2: definition-literal(converted); was void(void*,s32,s32,s32,s32,s32,s32,s32) */
@@ -407,9 +407,10 @@ void gameDrawTextOrTiles(s32, s32, s32, s32, s32, s32, s32*);         /* definit
 s32 gameLoadTextArchiveStream(s32, s32);                                    /* definition, 3 protos (1 unspecified); conflicts: return-type,arg-count; */
 void gameSetTextArchiveStream(s32, s32, s32, s32, s32);                    /* definition, 19 protos (8 unspecified); conflicts: arg-types; */
 s32 gameStepTextStream(s32, s32, s32, s32, s32, s32);                /* definition, 17 protos (9 unspecified); conflicts: return-type,arg-types; */
-s32 func_800C2360(s32, s32, s32, s32, s32, s32);                /* modal-prototype, 2 protos (1 unspecified); */
+s32 gameInterpretTextStream(s32, s32, s32, s32, s32, s32);                /* modal-prototype, 2 protos (1 unspecified); */
 s32 gameCopyTextArchiveStream(u16*, s32, s32);                              /* definition, 1 protos (1 unspecified); */
-s32 func_800C2AB8(u16*);                                        /* definition, 0 protos (0 unspecified); */
+s32 gameFormatNumberGlyphs(u16*, s32, s32, s32);                /* wave192: asm-only definition */
+s32 gameCopyPlayerNameGlyphs(u16*);                                        /* definition, 0 protos (0 unspecified); */
 void gameClearTextRect(s32, s32, s32, s32);                         /* definition, 2 protos (0 unspecified); conflicts: arg-types; */
 s32 gameDrawBlinkingCursor(s32, s32);                                    /* definition, 0 protos (0 unspecified); */
 s32 gameDrawGlyphDelayed(s32, u16, s32);                               /* definition, 0 protos (0 unspecified); */

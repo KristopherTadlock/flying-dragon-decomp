@@ -1444,9 +1444,9 @@ extern A_func_8033D804 D_803565CC_func_8033D804;
 extern B_func_8033D804 D_803565DC_func_8033D804;
 extern s32 D_8020AE9C_func_8033D804;
 extern s32 gameRand_func_8033D804(void);
-extern void func_800AC30C_func_8033D804(s32, s32);
+extern void gameLoadSoundBank_func_8033D804(s32, s32);
 extern void gameWaitFrames_func_8033D804(s32);
-extern void func_800AC384_func_8033D804(s32);
+extern void gamePlaySound_func_8033D804(s32);
 void func_8033D804(void)
 {
     A_func_8033D804 a;
@@ -1456,9 +1456,9 @@ void func_8033D804(void)
     b = D_803565DC_func_8033D804;
     D_8020AE9C_func_8033D804 = 0;
     r = gameRand_func_8033D804() % 3;
-    func_800AC30C_func_8033D804(2, a.e[r].b);
+    gameLoadSoundBank_func_8033D804(2, a.e[r].b);
     gameWaitFrames_func_8033D804(1);
-    func_800AC384_func_8033D804(b.w[r] + 0x41);
+    gamePlaySound_func_8033D804(b.w[r] + 0x41);
 }
 
 
