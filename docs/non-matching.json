@@ -1194,5 +1194,133 @@
    "no prototype in include/prototypes.h",
    "asm passes &D_8020AD64 as a2 to F286C/F2990 (unspecified, passed) and F2C78 (header (s32,s32), header arity); gameRand a0 leftover"
   ]
+ },
+ {
+  "name": "func_80103E80",
+  "canonical": "__osViThread",
+  "confidence": "confident (libultra, renames.json)",
+  "piece": "src/f6E900.c",
+  "size": 396,
+  "best_diff": null,
+  "validation": "IDO 5.3 -O2: compiled 400B, raw diff 93/99 words; jal sequence identical (__osViGetCurrentContext, osRecvMesg, __osTimerInterrupt, __osViSwapContext, __osViGetCurrentContext, osSendMesg, osGetCount)",
+  "caveats": [
+   "prototypes.h void __osViThread(void) and s32 __osViGetCurrentContext(void) conflict with asm arg/context pointer; piece lacks prototypes.h, definition follows asm",
+   "D_8020D540 not in include/globals.h, local extern"
+  ]
+ },
+ {
+  "name": "func_800AEA3C",
+  "canonical": "gameDrawGlyphStream",
+  "confidence": "game code, semantics from asm",
+  "piece": "src/f176C0.c",
+  "size": 456,
+  "best_diff": null,
+  "validation": "IDO 5.3 -O2: compiled 480B, raw diff 112/114 words; no calls in either; control codes from jtbl_80134D90",
+  "caveats": [
+   "gameGlyphTable (D_80129B90) not in include/globals.h, local extern"
+  ]
+ },
+ {
+  "name": "func_801086AC",
+  "canonical": "__alSeqpHandleTempo",
+  "confidence": "confident (libultra audio, renames.json)",
+  "piece": "src/f732AC.c",
+  "size": 464,
+  "best_diff": null,
+  "validation": "IDO 5.3 -O2: compiled 512B, raw diff 115/116 words; jal per-path identical (func_80108670, __alUnlink, __alLink, osSetIntMask, __alLink, osSetIntMask)",
+  "caveats": [
+   "ABI: seqp in s7 (static/IPA); clean prototype source-level only",
+   "func_80108670 declared (char*, f32) to match asm a0/fa0; matched definition is (f32, Player*)"
+  ]
+ },
+ {
+  "name": "func_80110974",
+  "canonical": "__alEnvmixerPitch",
+  "confidence": "confident (libultra audio, renames.json)",
+  "piece": "src/f7B380.c",
+  "size": 464,
+  "best_diff": null,
+  "validation": "IDO 5.3 -O2: compiled 512B, raw diff 115/116 words; jal frexp matches; ln2/65535.0 constants via D_80137270/D_80137278 externs",
+  "caveats": [
+   "ABI: out in s1, f64 args in fa1/ft4 (static/IPA); clean prototype source-level only",
+   "D_801346A0/D_80137270/D_80137278 not in include/globals.h, local externs"
+  ]
+ },
+ {
+  "name": "func_8011056C",
+  "canonical": "__alSynVoiceProcess",
+  "confidence": "confident (libultra audio, renames.json)",
+  "piece": "src/f7B16C.c",
+  "size": 520,
+  "best_diff": null,
+  "validation": "IDO 5.3 -O2: compiled 496B, raw diff 121/124 words; jal osVirtualToPhysical matches; jalr callback in both paths",
+  "caveats": [
+   "piece includes only common.h; osVirtualToPhysical local extern",
+   "clamp constants D_80137258/D_80137260 written as literals"
+  ]
+ },
+ {
+  "name": "func_800A6ADC",
+  "canonical": "gameCreditsEmitLines",
+  "confidence": "game code, semantics from asm",
+  "piece": "src/f11200.c",
+  "size": 588,
+  "best_diff": null,
+  "validation": "IDO 5.3 -O2: compiled 576B, raw diff 138/144 words; jal sequence identical (gameTilemapFillRect, gameDrawGlyphStream)",
+  "caveats": [
+   "piece includes only common.h; globals/callees local externs with header types",
+   "gameCreditsOrder (D_80129368) not in include/globals.h; glyph conversion reads past string terminator, as asm"
+  ]
+ },
+ {
+  "name": "func_8010E6F0",
+  "canonical": "__osPfsWriteRam",
+  "confidence": "confident (libultra, renames.json)",
+  "piece": "src/f792F0.c",
+  "size": 588,
+  "best_diff": null,
+  "validation": "IDO 5.3 -O2: compiled 608B, raw diff 131/147 words; jal sequence identical (osSiGetAccess, __osContAddressCrc, bcopy, __osSiRawStartDma, __osContDataCrc, osRecvMesg, __osSiRawStartDma, osRecvMesg, __osContExchange, osSiRelAccess)",
+  "caveats": [
+   "piece includes only common.h; globals/callees local externs",
+   "osRecvMesg/__osContExchange header pointer types vs asm integers, cast/flagged"
+  ]
+ },
+ {
+  "name": "func_800CCDF0",
+  "canonical": null,
+  "confidence": "game code, semantics from asm",
+  "piece": "src/f379F0.c",
+  "size": 616,
+  "best_diff": "146 words (near-misses)",
+  "validation": "IDO 5.3 -O2: compiled 656B, raw diff 151/154 words; no calls in either",
+  "caveats": [
+   "D_80215BC0/D_8020FE80 header structs cast to char*"
+  ]
+ },
+ {
+  "name": "func_800DD60C",
+  "canonical": null,
+  "confidence": "game code, semantics from asm",
+  "piece": "src/f436B0.c",
+  "size": 620,
+  "best_diff": null,
+  "validation": "IDO 5.3 -O2: compiled 416B, raw diff 104/104 words; no calls in either",
+  "caveats": [
+   "no prototype in include/prototypes.h",
+   "header struct/struct-pointer globals cast to char*"
+  ]
+ },
+ {
+  "name": "func_800CBE50",
+  "canonical": null,
+  "confidence": "game code, semantics from asm",
+  "piece": "src/f355E0.c",
+  "size": 624,
+  "best_diff": null,
+  "validation": "IDO 5.3 -O2: compiled 768B, raw diff 152/156 words; jal func_800A1CF4 matches",
+  "caveats": [
+   "no prototype in include/prototypes.h; func_800A1CF4 unspecified there",
+   "D_8012E65C/E660/E664/E668 not in include/globals.h, local externs"
+  ]
  }
 ]
